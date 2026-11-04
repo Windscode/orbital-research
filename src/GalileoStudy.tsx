@@ -1,9 +1,8 @@
-import manifest from '../public/data/galileo-asi/manifest.json';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowDownToLine,ArrowUpRight,ChevronLeft,ChevronRight,Database,RotateCcw} from 'lucide-react';
 import AssetDownload from './AssetDownload';
 import {assetUrl} from './assetUrl';
-import {observations,observationCSV,summarizeObservations,validateGalileo,type GalileoDataset,type Channel,type Observation} from './galileoData';
+import {observations,observationCSV,summarizeObservations,validateGalileo,validateGalileoProvenance,type GalileoProvenance,type GalileoDataset,type Channel,type Observation} from './galileoData';
 import './galileo-study.css';
 const base='/data/galileo-asi/';
 const fmt=(v:number,d=3)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -23,11 +22,11 @@ function ObservationPlot({rows,index,unit,onSelect}:{rows:Observation[];index:nu
  </svg>;
 }
 export default function GalileoStudy(){
- const [data,setData]=useState<GalileoDataset|null>(null),[error,setError]=useState(false),[attempt,setAttempt]=useState(0),[channel,setChannel]=useState<Channel>('pressure'),[si,setSi]=useState(true),[start,setStart]=useState(0),[end,setEnd]=useState(7),[cursor,setCursor]=useState(0),[page,setPage]=useState(0),[notice,setNotice]=useState('');
- useEffect(()=>{let active=true;setError(false);fetch(assetUrl(base+'dataset.json')).then(r=>{if(!r.ok)throw Error('文件未加载');return r.json();}).then(validateGalileo).then(d=>{if(active)setData(d);}).catch(()=>{if(active)setError(true);});return()=>{active=false;};},[attempt]);
+ const [data,setData]=useState<GalileoDataset|null>(null),[manifest,setManifest]=useState<GalileoProvenance|null>(null),[error,setError]=useState(false),[attempt,setAttempt]=useState(0),[channel,setChannel]=useState<Channel>('pressure'),[si,setSi]=useState(true),[start,setStart]=useState(0),[end,setEnd]=useState(7),[cursor,setCursor]=useState(0),[page,setPage]=useState(0),[notice,setNotice]=useState('');
+ useEffect(()=>{let active=true;setError(false);Promise.all(['dataset.json','manifest.json'].map(file=>fetch(assetUrl(base+file)).then(r=>{if(!r.ok)throw Error('文件未加载');return r.json();}))).then(([raw,source])=>[validateGalileo(raw),validateGalileoProvenance(source)] as const).then(([d,p])=>{if(active){setData(d);setManifest(p);}}).catch(()=>{if(active)setError(true);});return()=>{active=false;};},[attempt]);
  const all=useMemo(()=>data?observations(data,channel,si):[],[data,channel,si]),rows=all.slice(start,end+1),summary=useMemo(()=>rows.length>=2?summarizeObservations(rows):null,[all,start,end]);
  if(error)return <div className="content-wrap asi-loading"><h1>观测文件加载失败</h1><p>请检查网络后重试，页面没有使用替代数据。</p><button className="button secondary" onClick={()=>setAttempt(attempt+1)}>重新加载</button></div>;
- if(!data||!summary)return <p className="content-wrap asi-loading">正在读取并核对 Galileo ASI 观测文件…</p>;
+ if(!data||!manifest||!summary)return <p className="content-wrap asi-loading">正在读取并核对 Galileo ASI 观测文件…</p>;
  const file=channel==='pressure'?'d04p1':'d05t1',unit=channel==='pressure'?(si?'Pa':'mbar'):(si?'K':'°C'),i=Math.min(cursor,rows.length-1),point=rows[i],maxPage=Math.ceil(rows.length/12)-1,currentPage=Math.min(page,maxPage),table=rows.slice(currentPage*12,currentPage*12+12);
  const select=(next:Channel)=>{setChannel(next);setStart(0);setEnd(next==='pressure'?7:820);setCursor(0);setPage(0);setNotice('');};
  const exportData=(format:'csv'|'json')=>{const content=format==='csv'?observationCSV(rows,channel,si):JSON.stringify({format:'orbital-galileo-asi',version:1,source:`https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/${file}.tab`,label:`${file}.lbl`,sourceSha256:manifest.rawFiles.find(f=>f.name===`${file}.tab`)!.sha256,labelSha256:manifest.rawFiles.find(f=>f.name===`${file}.lbl`)!.sha256,retrievedOn:manifest.archive.retrievedOn,channel,unit,selectedArchiveRows:[start+1,end+1],timeConvention:'Relative archive time; no UTC reconstruction or cross-channel registration',method:'Unit conversion, endpoint difference and piecewise-linear trapezoidal time mean; no sensor correction',summary,rows},null,2),url=URL.createObjectURL(new Blob([content],{type:format==='csv'?'text/csv':'application/json'})),a=document.createElement('a');a.href=url;a.download=`galileo-${file}-${start+1}-${end+1}.${format}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice(`已导出 ${rows.length} 行；保留原始行号和相对时间。`);};

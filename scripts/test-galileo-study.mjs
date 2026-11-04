@@ -3,11 +3,13 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {loadTypeScript} from './load-typescript.mjs';
-const {validateGalileo,observations,summarizeObservations,observationCSV}=loadTypeScript('src/galileoData.ts');
+const {validateGalileo,validateGalileoProvenance,observations,summarizeObservations,observationCSV}=loadTypeScript('src/galileoData.ts');
 const {materialReference,ur304l}=loadTypeScript('src/materialReference.ts');
 const {filterStudies}=loadTypeScript('src/studyCatalog.ts');
 const near=(a,b,tol=2e-9)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b}`);
 const root='public/data/galileo-asi/',data=validateGalileo(JSON.parse(await readFile(root+'dataset.json','utf8'))),manifest=JSON.parse(await readFile(root+'manifest.json','utf8'));
+validateGalileoProvenance(manifest);
+assert.throws(()=>validateGalileoProvenance({}));assert.throws(()=>validateGalileoProvenance({...manifest,rawFiles:manifest.rawFiles.slice(2)}));assert.throws(()=>validateGalileoProvenance({...manifest,rawFiles:[...manifest.rawFiles,manifest.rawFiles[1]]}));
 for(const f of manifest.rawFiles){const bytes=await readFile(root+f.name);assert.equal(bytes.length,f.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),f.sha256);}
 for(const [channel,file] of [['pressure','d04p1.tab'],['temperature','d05t1.tab']]){
  const raw=(await readFile(root+file,'ascii')).trim().split(/\r?\n/).map(l=>l.trim().split(/\s+/).map(Number)),rows=observations(data,channel);
