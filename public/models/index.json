@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-10-29",
+  "generatedOn": "2026-11-04",
   "count": 56,
   "models": [
     {
@@ -627,7 +627,7 @@
       "file": "/models/jwst.glb",
       "preview": "/models/jwst.webp",
       "record": "/models/jwst.json",
-      "bytes": 411516,
+      "bytes": 412136,
       "groups": [
         "instruments",
         "frame",
@@ -688,6 +688,22 @@
         {
           "title": "NASA · Webb 冷热端及主动制冷",
           "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-stay-cold/"
+        },
+        {
+          "title": "STScI · NIRCam 绝对流量标定与零点，2026-05 更新",
+          "url": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints"
+        },
+        {
+          "title": "STScI · JWST Science Data Overview，产品、质量数组和误差",
+          "url": "https://jwst-docs.stsci.edu/accessing-jwst-data/jwst-science-data-overview"
+        },
+        {
+          "title": "ESA/Webb · Fact Sheet，发射质量口径",
+          "url": "https://esawebb.org/about/general/fact-sheet/"
+        },
+        {
+          "title": "DOLPHOT JWST · 图像预处理与像元面积图",
+          "url": "https://dolphot-jwst.readthedocs.io/en/latest/pre-processing/masking.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -803,7 +819,7 @@
       "file": "/models/galileo.glb",
       "preview": "/models/galileo.webp",
       "record": "/models/galileo.json",
-      "bytes": 677796,
+      "bytes": 680344,
       "groups": [
         "body",
         "antenna",
@@ -820,6 +836,30 @@
         {
           "title": "官方历史 / 结构补充 · Galileo · 伽利略号",
           "url": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+        },
+        {
+          "title": "NASA PDS · ASI 文件说明与测量/拟合剖面的区别",
+          "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/asiinfo.txt"
+        },
+        {
+          "title": "NASA PDS · D04P1 压力表标签",
+          "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.lbl"
+        },
+        {
+          "title": "NASA PDS · D04P1 原始归档表，8 行",
+          "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.tab"
+        },
+        {
+          "title": "NASA PDS · D05T1 大气温度表标签",
+          "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.lbl"
+        },
+        {
+          "title": "NASA PDS · Galileo Probe 构型资料，引用 1992 年说明",
+          "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/catalog/GPHOST.CAT"
+        },
+        {
+          "title": "NASA PDS · Galileo ASI 数据文件目录",
+          "url": "https://pds-atmospheres.nmsu.edu/cgi-bin/getdir.pl?dir=data/asi&volume=gp_0001"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -831,7 +871,7 @@
       "file": "/models/new-horizons.glb",
       "preview": "/models/new-horizons.webp",
       "record": "/models/new-horizons.json",
-      "bytes": 254260,
+      "bytes": 254696,
       "groups": [
         "body",
         "antenna",
@@ -848,6 +888,18 @@
         {
           "title": "NASA / APL · New Horizons发射新闻资料（2005）",
           "url": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+        },
+        {
+          "title": "NASA PDS SBN · LORRI Pluto Partially Processed Data，PDS4 v1.0",
+          "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/overview.pdf"
+        },
+        {
+          "title": "NASA PDS · NH-A-LORRI-3-KEM2-V1.0 产品说明",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=NH-A-LORRI-3-KEM2-V1.0"
+        },
+        {
+          "title": "NASA PDS RMS · New Horizons LORRI / MVIC 数据检索",
+          "url": "https://pds-rings.seti.org/newhorizons/"
         }
       ],
       "classification": "研究示意模型，非制造CAD"

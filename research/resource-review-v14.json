@@ -1,0 +1,93 @@
+{
+  "reviewedOn": "2026-11-04",
+  "scope": "六项原本只有资源索引的工具增加输入、实际操作顺序、输出判读和误用边界。",
+  "resources": [
+    "celestrak",
+    "nasa-42",
+    "calculix",
+    "cantera",
+    "openmodelica",
+    "fprime"
+  ],
+  "validation": {
+    "externalExecution": "未运行 42、CalculiX、Cantera、OpenModelica 或 F Prime；流程依据官方输入、源码、手册及示例。",
+    "analyticChecks": [
+      "CalculiX 梁例的 Euler–Bernoulli 挠度约 0.08777143 m，是忽略剪切的量级估计。",
+      "自定两热容示例的时间常数为 5 s，5 s 时温度为 341.543972/304.756028 K；不是库默认算例运行结果。"
+    ],
+    "sourceAccess": "CalculiX 2.23 PDF 在网页读取器超时后从作者站下载，用 PDF 文本提取读取第 3–5 章。其他列出页面均已读取。"
+  },
+  "sources": [
+    {
+      "title": "CelesTrak · GP 查询、OMM 字段与格式变更",
+      "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+    },
+    {
+      "title": "CelesTrak · 使用政策与更新周期",
+      "url": "https://celestrak.org/usage-policy.php"
+    },
+    {
+      "title": "CelesTrak · 平均根数、传播模型与一致性检查",
+      "url": "https://celestrak.org/columns/v04n05/index.php"
+    },
+    {
+      "title": "42 · 官方 README 与平台安装说明",
+      "url": "https://github.com/ericstoneking/42"
+    },
+    {
+      "title": "42 · 场景输入样例 Inp_Sim.txt",
+      "url": "https://github.com/ericstoneking/42/blob/master/InOut/Inp_Sim.txt"
+    },
+    {
+      "title": "42 · 输出文件与列的实现 42report.c",
+      "url": "https://github.com/ericstoneking/42/blob/master/Source/42report.c"
+    },
+    {
+      "title": "CalculiX 作者 · 2.23 手册，单位与悬臂梁例题",
+      "url": "https://www.dhondt.de/ccx_2.23.pdf"
+    },
+    {
+      "title": "CalculiX 作者 · 求解器、官方测试包及安装说明",
+      "url": "https://www.dhondt.de/"
+    },
+    {
+      "title": "Cantera 3.1 · 定压绝热动力学示例与可下载脚本",
+      "url": "https://cantera.org/3.1/examples/python/reactors/reactor1.html"
+    },
+    {
+      "title": "Cantera 3.1 · ReactorNet、advance 与推进限值",
+      "url": "https://cantera.org/3.1/python/zerodim.html"
+    },
+    {
+      "title": "Modelica Association · MSL 4.0.0 TwoMasses",
+      "url": "https://doc.modelica.org/Modelica%204.0.0/Resources/helpWSM/Modelica/Modelica.Thermal.HeatTransfer.Examples.TwoMasses.html"
+    },
+    {
+      "title": "Modelica Association · HeatTransfer 端口符号与单位",
+      "url": "https://doc.modelica.org/Modelica%204.0.0/Resources/helpWSM/Modelica/Modelica.Thermal.HeatTransfer.UsersGuide.html"
+    },
+    {
+      "title": "OpenModelica · simulate 与脚本接口",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/scripting_api.html#simulate"
+    },
+    {
+      "title": "NASA/JPL F Prime · Hello World 完整工程流程",
+      "url": "https://fprime.jpl.nasa.gov/latest/tutorials-hello-world/docs/hello-world/"
+    },
+    {
+      "title": "F Prime · 命令、事件、通道与参数语义",
+      "url": "https://fprime.jpl.nasa.gov/latest/docs/user-manual/overview/04-cmd-evt-chn-prm/"
+    }
+  ],
+  "remaining": "其余无 starterWorkflow 条目仍为资源索引；新增操作步骤不代表完成了外部软件数值验证。",
+  "intelligence": {
+    "addedBriefing": "celestrak-gp-format-and-cache-2026",
+    "addedSource": "celestrak",
+    "dates": {
+      "publishedOn": "2026-05-15",
+      "eventDate": "2026-07-11",
+      "verifiedOn": "2026-11-04"
+    },
+    "reason": "来源库原本未收录 CelesTrak，新增以使此接口变更进入后续资料维护。未设置自动抓取任务。"
+  }
+}

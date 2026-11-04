@@ -4037,7 +4037,7 @@
     "organization": "NASA · ESA · CSA",
     "type": "日地 L2 附近红外天文台",
     "status": "在轨科学任务档案 · 2021年发射 / 数据按产品版本使用",
-    "summary": "韦布的分段主镜、展开式遮阳板与低温仪器共同构成红外观测平台。它与哈勃的筒形结构差异显著，建模应突出展开、遮热、太阳指向约束和镜面校准之间的联系，而不是把金色镜面当成普通卫星太阳翼。",
+    "summary": "韦布档案把展开结构、冷热端和科学数据的处理层级联系起来。除了主镜与遮阳板示意，读者可以按同一观测取得 NIRCam 单曝光与组合产品，核对表面亮度、像元面积、质量标志及校准版本，完成可检查的流量换算；质量表则明确发射适配器是否包含在内。",
     "dimensions": [
       {
         "label": "主镜公开尺度",
@@ -4080,6 +4080,21 @@
         "parameter": "热控口径",
         "value": "近红外仪器主要被动冷却；MIRI使用主动低温制冷系统，不能用同一温度节点代表全部仪器",
         "sourceUrl": "https://science.nasa.gov/mission/webb/faqs-full/"
+      },
+      {
+        "parameter": "发射质量的包含项",
+        "value": "ESA/Webb Fact Sheet 给 6200 kg，明确含燃料和运载火箭适配器；不宜直接拿作分离后在轨质量。",
+        "sourceUrl": "https://esawebb.org/about/general/fact-sheet/"
+      },
+      {
+        "parameter": "NIRCam 成像单位",
+        "value": "rate 为 DN/s；cal 与 i2d 的 SCI 通常为 MJy/sr。以实际 BUNIT 为准，PHOTMJSR 用于计数率到表面亮度转换，PIXAR_SR 为平均像元立体角。",
+        "sourceUrl": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints"
+      },
+      {
+        "parameter": "可追踪的校准版本",
+        "value": "保存主头 CAL_VER、CRDS_CTX。2026-05 说明记录成像/日冕仪标定于 2026-03 交付 jwst_1490.pmap；这是文档中的一版记录，不能替代下载文件的实际头信息。",
+        "sourceUrl": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints"
       }
     ],
     "inference": [
@@ -4096,17 +4111,30 @@
         "uncertainty": "不同参数组合可给出相同稳态。应保留多组可行解，用未参与拟合的降温阶段检验；几何遮蔽图不能直接转换为精确的多层热交换网络。"
       },
       {
-        "parameter": "从MAST产品复现一次测量",
-        "method": "选公开项目ID和一个仪器模式，记录曝光ID、滤光片、数据级别、CAL_VER与CRDS_CTX等版本。对比单曝光和组合产品，并以背景区/误差阵列估计通量不确定性，保留质量标志掩膜。",
-        "assumptions": "只对已公开数据操作；同一天空区域的不同波段不能未经单位与PSF匹配直接相减。",
-        "uncertainty": "公开宣传合成图不能替代校准FITS；重跑处理管线可能因参考文件变化而得到不同结果。"
+        "parameter": "从公开 NIRCam 图像做一次有单位的流量检查",
+        "method": "在 MAST 按公开 program / observation、NIRCam、滤光片及探测器筛选，成对保留 cal、i2d 和 association JSON。先检查 SCI 的 BUNIT 与 PIXAR_SR。对均匀输出像素网格，扣背景后的孔径和若为 100 MJy/sr、PIXAR_SR=2.29×10⁻¹⁴ sr/pixel，则 Fν=10⁶×ΣSCI×PIXAR_SR=2.29 μJy，mAB=−2.5 log10(Fν/3631 Jy)=23.0005。该输入是量纲演示，不是本网站测得的恒星流量。",
+        "assumptions": "孔径权重、背景区和包围能量修正须另行记录；负净流量不能取对数星等。未重采样 cal 图上的点源测光须处理位置相关像元面积，不能机械复制 i2d 上的固定面积求和。",
+        "uncertainty": "实际零点随滤光片、探测器、子阵列和 CRDS 版本变化。公开教学的 PIXAR_SR 不可覆盖某份文件的值；不同波段直接相减还涉及 PSF 与单位一致性。"
+      },
+      {
+        "parameter": "用产品结构识别误差和无效像素",
+        "method": "对 cal 检查 SCI、ERR、DQ；DQ 是位掩码，例如 DO_NOT_USE 为最低位，不能只用 DQ==1 排除它。i2d 的重采样成像通常使用 WHT、CON 而非原始 DQ：检查无覆盖区域，并通过 association 找到参与曝光。报告孔径、有效像素、误差估计方法和空白孔径散布，不只输出一个星等。",
+        "assumptions": "ERR 给逐像素不确定性；假定独立时的平方和开根号只是起点。重采样造成的协方差未显式保存在普通误差阵列，组合多个像素不保证按 √N 改善。",
+        "uncertainty": "资料中的产品结构依模式变化；NIRSpec 一维光谱或时间序列不能套用此 NIRCam 成像流程。已有质量标志也不涵盖所有残余条纹、散射光和背景误差。"
+      },
+      {
+        "parameter": "先确定发射质量口径，再建展开构型",
+        "method": "建立独立条目记录“6200 kg：含燃料与发射适配器”，并在分离事件中单列适配器去除，在轨推进剂消耗另计。展开只改变部件位置与惯量分布，不应在无释放事件时改变总质量。可用质量守恒检查动画与参数表的一致性。",
+        "assumptions": "当前事实表只有汇总口径；本轮未得到适配器实测质量、展开各部件质量账本或完整惯量矩阵，故不给分离后精确质量。",
+        "uncertainty": "主镜、遮阳膜和支架的展示网格不是材料体积模型，不能凭金色面积或视觉厚度生成“实测”质量、柔性模态或张力。"
       }
     ],
     "limitations": [
       "示意模型用于识别结构和研究边界，不是制造图纸或厂家 CAD；公开图像不能确定全部内部尺寸。",
       "本页年份表示所述型号的重要首次飞行或发射年份；不同任务批次的配置、质量、软件和工作状态可能不同。",
       "展示中的主镜与遮阳板不是科学像素数据；MAST产品具有观测模式、处理级别、校准版本及可能的专有访问期。",
-      "L2附近轨道不是静止悬停在一个点；系统也不是所有仪器均以同一温度被动冷却。"
+      "L2附近轨道不是静止悬停在一个点；系统也不是所有仪器均以同一温度被动冷却。",
+      "本轮核对产品文档并完成量纲演示，未下载特定 JWST 科学曝光、重跑校准管线或拟合飞行波前。"
     ],
     "sources": [
       {
@@ -4160,9 +4188,25 @@
       {
         "title": "NASA · Webb 冷热端及主动制冷",
         "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-stay-cold/"
+      },
+      {
+        "title": "STScI · NIRCam 绝对流量标定与零点，2026-05 更新",
+        "url": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints"
+      },
+      {
+        "title": "STScI · JWST Science Data Overview，产品、质量数组和误差",
+        "url": "https://jwst-docs.stsci.edu/accessing-jwst-data/jwst-science-data-overview"
+      },
+      {
+        "title": "ESA/Webb · Fact Sheet，发射质量口径",
+        "url": "https://esawebb.org/about/general/fact-sheet/"
+      },
+      {
+        "title": "DOLPHOT JWST · 图像预处理与像元面积图",
+        "url": "https://dolphot-jwst.readthedocs.io/en/latest/pre-processing/masking.html"
       }
     ],
-    "verifiedOn": "2026-10-28",
+    "verifiedOn": "2026-11-04",
     "year": 2021,
     "country": "美国 / 欧洲 / 加拿大",
     "family": "卫星与空间站",
@@ -4333,20 +4377,36 @@
       }
     },
     "studyQuestions": [
-      "固定6.5m口径时，从2µm变为10µm，理想衍射角尺度怎样变化？",
-      "为什么MIRI与近红外仪器不能合并成一个被动冷却温度节点？",
-      "同一曝光的不同校准版本会怎样影响可复现的测光结果？"
+      "100 MJy/sr 的扣背景像素和，在 PIXAR_SR=2.29×10⁻¹⁴ sr/pixel 时对应多少 μJy 和 AB 星等？",
+      "为什么 cal 与 i2d 不能无条件共用像元面积和质量掩膜操作？",
+      "若 DQ=3，为什么 DQ==1 会漏掉含 DO_NOT_USE 位的像素？",
+      "6200 kg 包含适配器时，如何记录分离事件而不凭空生成精确在轨质量？"
     ],
     "dataProducts": [
       {
-        "name": "MAST · JWST数据入口",
-        "url": "https://archive.stsci.edu/missions-and-data/jwst",
-        "description": "按项目、目标、仪器和处理级别检索公开FITS；访问权限和校准版本需要逐产品确认。"
+        "name": "MAST 访问与版本检查",
+        "url": "https://jwst-docs.stsci.edu/accessing-jwst-data",
+        "description": "公开数据可匿名获取。按项目/观测/仪器/探测器选择，下载时记录文件名、产品级别及 CAL_VER；通过 association 保留组合曝光的成员关系。"
       },
       {
-        "name": "STScI · Accessing JWST Data",
-        "url": "https://jwst-docs.stsci.edu/accessing-jwst-data",
-        "description": "数据发现、下载与产品使用说明；适合作为首次复现的入口，优先保存曝光ID及管线/参考文件版本。"
+        "name": "JWST 产品、FITS 扩展与坐标元数据",
+        "url": "https://jwst-docs.stsci.edu/accessing-jwst-data/jwst-science-data-overview",
+        "description": "核对 SCI/ERR/DQ 与 i2d 的 WHT/CON 区别；保存 CAL_VER、CRDS_CTX、MJD-BEG/MID/END 和姿态头字段。不要把重采样组合产品当成单曝光。"
+      },
+      {
+        "name": "NIRCam 测光单位、面积与校准零点",
+        "url": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints",
+        "description": "给出 BUNIT、PHOTMJSR、PIXAR_SR 和 AB 换算关系；附带 CRDS 校准交付记录。实际计算使用下载产品的版本和像元面积。"
+      },
+      {
+        "name": "未重采样图像的像元面积处理",
+        "url": "https://dolphot-jwst.readthedocs.io/en/latest/pre-processing/masking.html",
+        "description": "DOLPHOT JWST 文档解释 cal/非 drizzled 图上的像元面积修正；其软件掩膜策略和曝光时间选项属于该工具，不能当成所有软件统一默认行为。"
+      },
+      {
+        "name": "ESA/Webb 发射质量定义",
+        "url": "https://esawebb.org/about/general/fact-sheet/",
+        "description": "6200 kg 包括燃料和运载火箭适配器。该事实表不是分离后质量、部件质量账本或完整惯量来源。"
       }
     ]
   },
@@ -4968,7 +5028,7 @@
     "organization": "NASA · JPL",
     "type": "木星轨道器与大气进入探测器",
     "status": "历史任务档案 · 以所引资料版本为准",
-    "summary": "伽利略号把木星轨道探测和大气进入探测结合，也因高增益天线未能完全展开而成为通信降级运行的经典案例。模型必须明确天线的设计形态与真实故障状态差别，不能把漂亮的完全展开示意误当成任务最终配置。",
+    "summary": "伽利略号档案以轨道器与木星大气探测器的不同数据链为主线。读者可直接打开 ASI 压力表，辨认传感器温度、真实大气温度及拟合剖面，再建立有明确定义的下降段比较。质量模型分开记录发射、探测器释放和进入阶段；双自旋平台及失效天线的外观不提供完整惯量。",
     "dimensions": [
       {
         "label": "高增益天线设计直径",
@@ -5001,25 +5061,52 @@
         "parameter": "通信限制",
         "value": "高增益天线展开异常，转用低增益链路",
         "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+      },
+      {
+        "parameter": "轨道器发射质量与推进剂",
+        "value": "轨道器约 2223 kg，其中可用推进剂约 925 kg；公报明确不含上面级适配器，不能当成 1995 年木星抵达时质量。",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      },
+      {
+        "parameter": "大气进入探测器质量",
+        "value": "1995 抵达公报为 339 kg；早期 PDS 构型说明约 331 kg，另列适配器 6.8 kg 和轨道器上的中继接收硬件 23.2 kg。两版本不可拼接为一张实测质量表。",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      },
+      {
+        "parameter": "ASI 压力最小样本",
+        "value": "D04P1.TAB：8 行、3 列，采样时间 s、压力 mbar、压力传感器温度 °C；1 mbar = 100 Pa。",
+        "sourceUrl": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.lbl"
+      },
+      {
+        "parameter": "独立大气温度产品",
+        "value": "D05T1.TAB：821 行、2 列，采样时间 s 与主温度传感器测得的大气温度 K。标签起止绝对时刻为 UNK，不能凭此文件自行补 UTC。",
+        "sourceUrl": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.lbl"
       }
     ],
     "inference": [
       {
-        "parameter": "通信降级与观测排程 · 简化动力学",
-        "method": "对相同观测请求分别设定标称和降级数据率，传播固态或磁带存储占用及下行窗口。把天线展开失败作为离散配置变化，研究哪些科学目标仍满足资源约束。",
-        "assumptions": "先固定本条目的任务阶段和构型，以公开几何及事件作为边界；未公开的质量分配、惯量和控制参数设为待估区间，不作为厂家实测值。",
-        "uncertainty": "外形与任务结果不能唯一识别内部参数。模型须记录初值、单位、坐标系与数据版本，并用未参与拟合的资料检验。"
+        "parameter": "读取八行压力表并核对量纲",
+        "method": "从 ASI 目录同时取 D04P1.TAB 与 D04P1.LBL。按标签核对 8 行及三列；首行 (4.23 s, 354.4 mbar, 1.3 °C)，末行 (32.23 s, 473.7 mbar, 0.3 °C)。压差为 119.3 mbar = 11930 Pa，跨 28 s 的端点平均变化率为 426.0714 Pa/s。该量可检验解析、单位和时间差，不是由模型给出的预测值。",
+        "assumptions": "第三列是压力传感器自身温度，不能代入大气状态方程；大气温度应取独立 D05T1/D05T2。固定宽度格式以 LBL 的 START_BYTE/BYTES 为准；本表纯数值也可按空白分列。",
+        "uncertainty": "本算术只对原始归档的八个记录操作，未施加冲压效应修正。时间说明有“Descent mode 起点”与“minor frame 0”两种文字，跨仪器对齐须先核对时序文档，不能把该秒数当 UTC 或入界秒数。"
       },
       {
-        "parameter": "部件质量与姿态耦合 · 工程示意",
-        "method": "依据本页结构分解为轨道器平台、伞状高增益天线、放射性同位素电源、大气进入探测器等子系统，给出各自质量和安装位置的区间。通过质量加权位置与平行轴定理构造重心、惯量；分别改变部件质量和展开状态，对姿态响应与任务约束做敏感性分析。",
-        "assumptions": "采用刚体与集总部件近似；只有来源明确的部件功能标作公开结构，内部布置和材料厚度按工程示意处理。",
-        "uncertainty": "结果属于可复算的研究先验；缺少质量账本、柔性模态或热参数时，不能声称还原真实飞行器。"
+        "parameter": "把传感器修正与大气模型拟合分开",
+        "method": "先对 D04P1、D04P2、D04P3 的重叠时段绘制压力随采样时间曲线。P2/P3 各有五列：时间、稳态定标压力、温变修正、最终压力、传感器温度；比较时使用声明过的压力列，并另列由下降速度决定的冲压修正。再与 descent.dat 的压力—温度剖面对照，保持“测量、修正后测量、模型曲线”三条身份。",
+        "assumptions": "ASI 说明明确 descent.dat 由贴合数据的干绝热线推导，并非逐点实测列表；P3 在约 2600 s 后的压力尖峰属于仪器异常。",
+        "uncertainty": "不能用同一干绝热线既生成“观测”又验证拟合优度；静力平衡推算高度还依赖重力与组分。以保留的传感器时段检验残差，并报告修正模型和剔除规则。"
+      },
+      {
+        "parameter": "用同一版本建立质量边界",
+        "method": "按 1995 公报，轨道器发射基准 2223 kg 中含 925 kg 可用推进剂，差值 1298 kg 只是该口径下扣除可用推进剂后的余量，不直接称为厂家干质量。探测器 339 kg 单独列项；进入时还需区分减速模块与伞下降模块。初始质量、消耗、释放和烧蚀应分别记账。",
+        "assumptions": "公报给的是发射质量及进入探测器汇总值，没有完整各事件剩余推进剂表或惯量张量。早期 PDS 引用的约 331 kg 不与 1995 的 339 kg 取平均。",
+        "uncertainty": "双自旋机构不能用一个刚体惯量和统一角速度覆盖全部工况。未知部件位置、相对转速、惯性积保留为未知量；网页结构示意不用于反推这些实飞参数。"
       }
     ],
     "limitations": [
       "示意模型用于识别结构和研究边界，不是制造图纸或厂家 CAD；公开图像不能确定全部内部尺寸。",
-      "本页年份表示所述型号的重要首次飞行或发射年份；不同任务批次的配置、质量、软件和工作状态可能不同。"
+      "本页年份表示所述型号的重要首次飞行或发射年份；不同任务批次的配置、质量、软件和工作状态可能不同。",
+      "本轮实际读取八行 D04P1 及配套标签并做算术复核；没有完成 ASI 全传感器标定、绝对时钟重建或木星进入动力学复现。"
     ],
     "sources": [
       {
@@ -5029,9 +5116,33 @@
       {
         "title": "官方历史 / 结构补充 · Galileo · 伽利略号",
         "url": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      },
+      {
+        "title": "NASA PDS · ASI 文件说明与测量/拟合剖面的区别",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/asiinfo.txt"
+      },
+      {
+        "title": "NASA PDS · D04P1 压力表标签",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.lbl"
+      },
+      {
+        "title": "NASA PDS · D04P1 原始归档表，8 行",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.tab"
+      },
+      {
+        "title": "NASA PDS · D05T1 大气温度表标签",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.lbl"
+      },
+      {
+        "title": "NASA PDS · Galileo Probe 构型资料，引用 1992 年说明",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/catalog/GPHOST.CAT"
+      },
+      {
+        "title": "NASA PDS · Galileo ASI 数据文件目录",
+        "url": "https://pds-atmospheres.nmsu.edu/cgi-bin/getdir.pl?dir=data/asi&volume=gp_0001"
       }
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "year": 1989,
     "country": "美国",
     "family": "深空探测器",
@@ -5044,39 +5155,39 @@
     "systems": [
       {
         "name": "轨道器平台",
-        "function": "支撑木星长期观测。",
+        "function": "主平台采用双自旋结构：自旋部分承载场与粒子仪器、天线、推进及主要服务设备；消旋部分为遥感仪器提供稳定指向。公报给常规自旋约 3 rpm，大机动可提高至 10 rpm。模型只表达两部分位置，未模拟轴承、相对转动和控制耦合。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
       },
       {
         "name": "伞状高增益天线",
-        "function": "设计展开形态示意；真实任务未完全展开。",
+        "function": "本模型表现高增益天线未完全展开的故障构型；4.8 m 和 18 根伞骨描述的是原设计，不代表实际形成了完整抛物面。木星阶段主要通过顶部低增益天线下行，并配合压缩、存储及地面接收改进；示意伞骨角度不是逐杆遥测重建。",
         "evidence": "工程示意",
-        "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
       },
       {
         "name": "放射性同位素电源",
-        "function": "支持远离太阳的供电。",
+        "function": "两台 RTG 把放射性衰变热转换为电力，安装于自旋部分的侧向支架。1995 公报列发射时总电功率约 570 W；输出随时间变化，不能把该数值用于整个任务。电源同时是热源，研究热环境时应分别记录发电功率和排散热量。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
       },
       {
         "name": "大气进入探测器",
-        "function": "进入木星大气进行现场测量。",
+        "function": "进入探测器由减速模块与下降模块组成：前者含气动外壳和后盖，后者携带仪器、电池、降落伞及双路 L 波段中继发射机。释放后独立进入木星大气，通过轨道器接收、记录并转发数据。本图仍显示释放前挂载状态，未表现伞展开和热盾分离。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
       },
       {
         "name": "遥感与环境载荷",
-        "function": "调查木星及卫星系统。",
+        "function": "消旋扫描平台安装 SSI 相机、NIMS 近红外成像光谱仪、UVS 紫外光谱仪和 PPR 光偏振辐射计；自旋部分的场与粒子载荷直接测量周围环境，磁强计借长臂降低平台干扰。两类载荷的指向、采样与数据产品不同，模型内仪器盒不是等效同轴相机。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
       },
       {
         "name": "机动与姿控系统",
-        "function": "支持轨道和姿态变化。",
+        "function": "推进模块含一台 400 N 主发动机和十二台 10 N 推力器，并连接燃料、氧化剂、增压与阀管组件；承担轨道机动及姿态调整。推进模块随主平台自旋，消旋载荷的稳定指向还依赖相对运动控制；图中喷口和储罐位置为功能示意，不能据此生成实飞力矩分配矩阵。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
       }
     ],
     "model": {
@@ -5092,44 +5203,44 @@
         {
           "id": "body",
           "name": "轨道器平台",
-          "description": "支撑木星长期观测。",
+          "description": "主平台采用双自旋结构：自旋部分承载场与粒子仪器、天线、推进及主要服务设备；消旋部分为遥感仪器提供稳定指向。公报给常规自旋约 3 rpm，大机动可提高至 10 rpm。模型只表达两部分位置，未模拟轴承、相对转动和控制耦合。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+          "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
         },
         {
           "id": "antenna",
           "name": "伞状高增益天线",
-          "description": "设计展开形态示意；真实任务未完全展开。",
+          "description": "本模型表现高增益天线未完全展开的故障构型；4.8 m 和 18 根伞骨描述的是原设计，不代表实际形成了完整抛物面。木星阶段主要通过顶部低增益天线下行，并配合压缩、存储及地面接收改进；示意伞骨角度不是逐杆遥测重建。",
           "evidence": "工程示意",
-          "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+          "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
         },
         {
           "id": "service",
           "name": "放射性同位素电源",
-          "description": "支持远离太阳的供电。",
+          "description": "两台 RTG 把放射性衰变热转换为电力，安装于自旋部分的侧向支架。1995 公报列发射时总电功率约 570 W；输出随时间变化，不能把该数值用于整个任务。电源同时是热源，研究热环境时应分别记录发电功率和排散热量。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+          "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
         },
         {
           "id": "payload",
           "name": "大气进入探测器",
-          "description": "进入木星大气进行现场测量。",
+          "description": "进入探测器由减速模块与下降模块组成：前者含气动外壳和后盖，后者携带仪器、电池、降落伞及双路 L 波段中继发射机。释放后独立进入木星大气，通过轨道器接收、记录并转发数据。本图仍显示释放前挂载状态，未表现伞展开和热盾分离。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+          "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
         },
         {
           "id": "instruments",
           "name": "遥感与环境载荷",
-          "description": "调查木星及卫星系统。",
+          "description": "消旋扫描平台安装 SSI 相机、NIMS 近红外成像光谱仪、UVS 紫外光谱仪和 PPR 光偏振辐射计；自旋部分的场与粒子载荷直接测量周围环境，磁强计借长臂降低平台干扰。两类载荷的指向、采样与数据产品不同，模型内仪器盒不是等效同轴相机。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+          "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
         },
         {
           "id": "propulsion",
           "name": "机动与姿控系统",
-          "description": "支持轨道和姿态变化。",
+          "description": "推进模块含一台 400 N 主发动机和十二台 10 N 推力器，并连接燃料、氧化剂、增压与阀管组件；承担轨道机动及姿态调整。推进模块随主平台自旋，消旋载荷的稳定指向还依赖相对运动控制；图中喷口和储罐位置为功能示意，不能据此生成实飞力矩分配矩阵。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+          "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
         }
       ],
       "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
@@ -5172,7 +5283,40 @@
           }
         ]
       }
-    }
+    },
+    "dataProducts": [
+      {
+        "name": "ASI 压力数据 · 8 行可直接核对",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.tab",
+        "description": "与同名 .lbl 配套读取；三列分别是秒、mbar、传感器摄氏温度。首末压力的单位换算和差商已在研究方法中列出。"
+      },
+      {
+        "name": "D04P1 表结构与时间说明",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.lbl",
+        "description": "标签给出固定记录长度、起止时刻、列名及字节位置；表内相对时刻与标签覆盖时刻须分别保存。"
+      },
+      {
+        "name": "ASI 完整目录 · 压力、温度和加速度",
+        "url": "https://pds-atmospheres.nmsu.edu/cgi-bin/getdir.pl?dir=data/asi&volume=gp_0001",
+        "description": "按文件名取 .tab 与 .lbl。D05T1 是大气温度 K；D04P2/P3 包含温变修正列；不要从压力表的传感器温度推断木星热结构。"
+      },
+      {
+        "name": "ASI 处理说明 · 测量与拟合剖面",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/asiinfo.txt",
+        "description": "先读传感器量程、冲压修正与 P3 异常说明。descent.dat 是干绝热线派生剖面，必须与测量点区别标注。"
+      },
+      {
+        "name": "Galileo 1995 构型和质量表",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf",
+        "description": "PDF 第 8 页列轨道器/探测器质量，第 34 页说明双自旋与进入模块，第 36 页界定轨道器发射质量及推进剂口径。"
+      }
+    ],
+    "studyQuestions": [
+      "D04P1 首行的 1.3 °C 为什么不能当木星大气温度？应改取哪一份文件？",
+      "354.4 到 473.7 mbar 跨 28 s 的平均变化率是多少 Pa/s？这个差商与模型拟合残差有何区别？",
+      "为什么用 descent.dat 拟合干绝热参数再与同一文件对照，会形成循环验证？",
+      "2223−925 kg 为什么还不足以宣称已得到某个任务时刻的精确干质量和惯量？"
+    ]
   },
   {
     "id": "new-horizons",
@@ -5180,7 +5324,7 @@
     "organization": "NASA · Johns Hopkins APL",
     "type": "冥王星与柯伊伯带飞掠探测器",
     "status": "历史任务档案 · 以所引资料版本为准",
-    "summary": "新视野号以高速飞掠而非进入冥王星轨道完成探测，把短时间近距离观测与长时间数据下行分开安排。它适合研究自主序列、目标跟踪、有限存储和深空通信的协同；放射性同位素电源使其不依赖远日点处微弱的太阳能。",
+    "summary": "新视野号的高速飞掠观测可以从 LORRI 原始归档开始研究：先确认曝光时间、像素质量与辐射单位，再分析图像分辨率和指向。PDS4 将冥王星阶段产品明确列为“部分处理”，它们还需结合目标光谱转为物理辐亮度；这比仅按图片外观推测相机性能更有约束力。",
     "dimensions": [
       {
         "label": "主结构包络",
@@ -5213,25 +5357,52 @@
         "parameter": "任务方式",
         "value": "高速飞掠；未进入冥王星轨道",
         "sourceUrl": "https://science.nasa.gov/mission/new-horizons/"
+      },
+      {
+        "parameter": "发射质量口径",
+        "value": "2005 发射资料：478 kg，含 77 kg 肼推进剂及 30 kg 科学载荷；这是发射状态，不是冥王星飞掠或当前剩余质量。",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+      },
+      {
+        "parameter": "LORRI 采样与视场",
+        "value": "光学有效区 1024×1024，约 5 μrad/像素、0.29° 方形视场；4×4 硬件合并时为 256×256。",
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/overview.pdf"
+      },
+      {
+        "parameter": "冥王星阶段产品身份",
+        "value": "urn:nasa:pds:nh_lorri:pluto_cal::1.0；由 PDS3 NH-P-LORRI-3-PLUTO-V3.0 迁移，像素产品未因迁移自动重新标定。",
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/overview.pdf"
+      },
+      {
+        "parameter": "影像时间与几何",
+        "value": "曝光起止读 START_TIME / STOP_TIME；几何标签采用曝光中点及 EMEJ2000。文件名 MET 表示转入航天器存储器的时间，不保证是曝光时刻。",
+        "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=NH-A-LORRI-3-KEM2-V1.0"
       }
     ],
     "inference": [
       {
-        "parameter": "高速飞掠观测排程 · 简化动力学",
-        "method": "用相对轨迹计算目标视角、角速度和空间分辨率，再加入转向耗时、曝光与存储上限。比较错过观测窗口与通信受限两类损失，不把离线播放速度当作实际飞行时间。",
-        "assumptions": "先固定本条目的任务阶段和构型，以公开几何及事件作为边界；未公开的质量分配、惯量和控制参数设为待估区间，不作为厂家实测值。",
-        "uncertainty": "外形与任务结果不能唯一识别内部参数。模型须记录初值、单位、坐标系与数据版本，并用未参与拟合的资料检验。"
+        "parameter": "从 LORRI 文件确认可以测量的量",
+        "method": "下载某一产品的 FITS 与对应标签，先保存产品 ID/版本、START_TIME、STOP_TIME、合并方式、压缩方式和 PROCESSING_HISTORY_TEXT。读取科学阵列、误差阵列与 QUALITY_MAP；按所选版本的位标志排除饱和和缺测像素，再检查残留背景。产品内的校正 DN 仍需用与目标光谱匹配的响应系数转为物理单位。",
+        "assumptions": "不能把文件名含 SCI、归档名含 calibrated，或 PDS3 到 PDS4 迁移当成已完成所有辐射标定。PDS4 Pluto 文档称其 Partially Processed。",
+        "uncertainty": "本页提供读取与检查步骤，未下载新的 LORRI FITS 或运行其校准管线。宽波段响应依赖目标光谱；套用太阳型响应处理红色小天体会引入颜色误差。"
       },
       {
-        "parameter": "部件质量与姿态耦合 · 工程示意",
-        "method": "依据本页结构分解为紧凑航天器平台、高增益通信天线、RTG 电源、成像与光谱载荷等子系统，给出各自质量和安装位置的区间。通过质量加权位置与平行轴定理构造重心、惯量；分别改变部件质量和展开状态，对姿态响应与任务约束做敏感性分析。",
-        "assumptions": "采用刚体与集总部件近似；只有来源明确的部件功能标作公开结构，内部布置和材料厚度按工程示意处理。",
-        "uncertainty": "结果属于可复算的研究先验；缺少质量账本、柔性模态或热参数时，不能声称还原真实飞行器。"
+        "parameter": "用曝光时刻和角采样估计分辨率",
+        "method": "先从标签获取曝光起止并在中点读取相对距离和姿态。解析示例取 R=10000 km、像素角 p=5 μrad，则垂直于视线的近轴投影尺度 Rp≈50 m/像素；4×4 合并约 200 m/像素。若画面角速度 ω=50 μrad/s、曝光 0.1 s，则移动量 ωt/p≈1 个原始像素。以上 R、ω、t 为演示输入，不是某张飞掠图的实测条件。",
+        "assumptions": "Rp 是近轴投影尺度，不含地形坡度、相位角、光学点扩散、指向抖动或像素合并之外的后处理。几何变换必须保留 J2000/机体/相机坐标边界。",
+        "uncertainty": "KEM2 说明中的 SCANRATE=-999 是占位值，不能当负角速度；扫描观测应查 scan_rates.tab 或合适的姿态历史。文件名里的 MET 可能晚于曝光，直接使用会错配轨迹。"
+      },
+      {
+        "parameter": "把已知质量与未知惯量分开",
+        "method": "以发射公报的 478 kg 为总额，77 kg 推进剂占 16.1088%，扣除该项得 401 kg；这仍包括科学载荷等硬件。若建简化模型，先用总额约束部件质量之和，再把实际消耗、单台 RTG、推进剂储罐位置作为独立输入；不要按画面体积均分成各部件的“真实质量”。",
+        "assumptions": "30 kg 载荷已经包含在 478 kg 内，不能再加一次。401 kg 是按公报相减的质量口径，不自动等于所有残余液体和消耗品均为零的制造干质量。",
+        "uncertainty": "公报没有足够的分部件坐标、惯性积和飞掠时残余推进剂信息。无法由总质量和一张外观图唯一恢复重心与惯量；这些量不得作为拟合成功后的已知真值回填。"
       }
     ],
     "limitations": [
       "示意模型用于识别结构和研究边界，不是制造图纸或厂家 CAD；公开图像不能确定全部内部尺寸。",
-      "本页年份表示所述型号的重要首次飞行或发射年份；不同任务批次的配置、质量、软件和工作状态可能不同。"
+      "本页年份表示所述型号的重要首次飞行或发射年份；不同任务批次的配置、质量、软件和工作状态可能不同。",
+      "本页新增的是归档读取规范与解析量级例，未声称重新标定某张影像、恢复实际飞掠姿态或识别完整惯量。"
     ],
     "sources": [
       {
@@ -5241,9 +5412,21 @@
       {
         "title": "NASA / APL · New Horizons发射新闻资料（2005）",
         "url": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+      },
+      {
+        "title": "NASA PDS SBN · LORRI Pluto Partially Processed Data，PDS4 v1.0",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/overview.pdf"
+      },
+      {
+        "title": "NASA PDS · NH-A-LORRI-3-KEM2-V1.0 产品说明",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=NH-A-LORRI-3-KEM2-V1.0"
+      },
+      {
+        "title": "NASA PDS RMS · New Horizons LORRI / MVIC 数据检索",
+        "url": "https://pds-rings.seti.org/newhorizons/"
       }
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "year": 2006,
     "country": "美国",
     "family": "深空探测器",
@@ -5384,7 +5567,35 @@
           }
         ]
       }
-    }
+    },
+    "dataProducts": [
+      {
+        "name": "LORRI Pluto · PDS4 产品定义",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/overview.pdf",
+        "description": "13 页说明：LID/版本、PDS3 迁移关系、采样模式、部分处理状态和质量位。先读定义再选择 FITS，不能只看目录中的 cal 字样。"
+      },
+      {
+        "name": "LORRI KEM2 · 时间、标志与已替代文件",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=NH-A-LORRI-3-KEM2-V1.0",
+        "description": "核对 START_TIME/STOP_TIME、J2000 几何、QUALITY_MAP、SCANRATE 占位值及四份替代 KEM1 文件。KEM2 的版本说明不应无条件套用早期冥王星交付版本。"
+      },
+      {
+        "name": "PDS RMS · LORRI / MVIC 检索与卷版本",
+        "url": "https://pds-rings.seti.org/newhorizons/",
+        "description": "该节点保有 LORRI/MVIC 副本并提供检索。记录 release/volume 版本及对应标签；同名卷的多次交付可能含后补下传数据。"
+      },
+      {
+        "name": "NASA 发射资料 · 质量与硬件",
+        "url": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf",
+        "description": "PDF 第 5 页记录 478 kg、77 kg 推进剂、30 kg 载荷，以及主结构和天线尺寸；文件自身日期为 2005-12-15，计划事件不可当飞行后结果。"
+      }
+    ],
+    "studyQuestions": [
+      "为什么 LORRI 的 calibrated DN 仍不能直接称为 W·m⁻²·sr⁻¹？",
+      "10000 km 距离与 5 μrad/像素对应何种投影分辨率，为什么不等于实际可分辨地貌尺度？",
+      "把文件名 MET 当曝光时刻、把 SCANRATE=-999 当实测值，各会怎样破坏图像与轨迹配准？",
+      "发射质量 478 kg 中的 77 kg 推进剂和 30 kg 载荷，哪些已包含在总额内？"
+    ]
   },
   {
     "id": "parker-solar-probe",

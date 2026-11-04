@@ -2136,5 +2136,54 @@
     "matchPrefixes": [
       "/turbmodels/"
     ]
+  },
+  {
+    "id": "celestrak",
+    "name": "CelesTrak · GP 数据、格式与服务政策",
+    "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+    "type": "软件与数据",
+    "region": [
+      "美国",
+      "国际"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "SGP4",
+      "轨道根数",
+      "OMM",
+      "接口变更"
+    ],
+    "evidenceRole": "release",
+    "description": "跟踪 GP 数据的查询接口、OMM/CSV/JSON 字段、目录编号扩展与服务政策；公开根数是模型拟合产品，不是未经处理的观测或精密轨道真值。",
+    "whatToLookFor": [
+      "默认输出格式、目录编号和字段变更",
+      "GP 与 SupGP 的数据来源、更新频率和使用边界",
+      "服务错误、迁移公告与旧地址停用"
+    ],
+    "queryExamples": [
+      "site:celestrak.org/NORAD/documentation gp FORMAT OMM",
+      "site:celestrak.org usage-policy GP update"
+    ],
+    "checks": [
+      "分别保存页面发布/更新日、服务变更日和本次核查日，网站实时页脚不是文章发布日期",
+      "显式固定 FORMAT 并保留完整响应与 EPOCH；六位目录号不得截断为 TLE 五位",
+      "按政策缓存每次数据更新，非 200 响应停止自动请求；禁止无间隔重试",
+      "区分 GP 平均根数、SGP4 传播状态和真实观测；不得凭轨迹图计算未有协方差支持的碰撞概率"
+    ],
+    "cadence": "开始数据研究或升级接入程序前核查；维护时查文档和政策。GP 数据按需且每个更新周期至多获取一次。",
+    "reviewedOn": "2026-11-04",
+    "accessNote": "已读取 GP 格式说明、使用政策与平均根数解释；本轮未请求 GP 轨道快照。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "官方说明记录默认 CSV、生效日期及六位编号公告；核查日期与历史文章发布日期分别保留。"
+    },
+    "matchPrefixes": [
+      "/NORAD/",
+      "/usage-policy.php",
+      "/columns/"
+    ]
   }
 ]

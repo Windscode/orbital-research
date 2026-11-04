@@ -652,7 +652,7 @@
     "title": "CelesTrak GP / OMM",
     "category": "数据与环境",
     "kind": "公开数据",
-    "summary": "卫星目录与通用摄动轨道数据入口；新项目优先采用 OMM、JSON 或 CSV。",
+    "summary": "获取与 SGP4 配套的地球卫星平均轨道根数；支持 OMM、JSON 与 CSV，需保存历元、模型和坐标约定。",
     "details": "CelesTrak 提供卫星 GP 数据及格式说明，可按目录号、国际编号或卫星分组查询。输入检索条件与格式，输出供 SGP4 使用的平均轨道根数，而非直接测得的位置或通用的瞬时开普勒根数。官方文档说明 GP 查询默认格式已转为 CSV；新目录号也已超出传统五位 TLE 范围。开发时应显式指定格式、保存历元与获取时间，并处理缺失字段和数据老化。适合过境可视化与算法学习，不能仅凭公开 GP 轨道就推断可靠碰撞概率；使用前需阅读当前访问政策。",
     "tags": [
       "OMM",
@@ -664,15 +664,15 @@
     "url": "https://celestrak.org/",
     "docsUrl": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
     "sourceTitle": "CelesTrak · A New Way to Obtain GP Data",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "workflow": [
       "数据归档与环境",
       "轨道传播",
       "空间交通"
     ],
-    "inputs": "目录号、分组、历元需求和显式返回格式。",
-    "outputs": "GP 平均根数、对象目录和格式元数据。",
-    "limitations": "GP 要用匹配的 SGP4 语义；非精密导航星历，不能直接提供可信碰撞概率。",
+    "inputs": "显式 CATNR、GROUP 或 NAME 查询和 FORMAT；JSON/CSV 中的 OMM 字段、UTC 历元以及用于传播的 SGP4 实现版本。",
+    "outputs": "平均根数及 BSTAR 等 GP 参数。经匹配的 SGP4 传播得到 TEME 状态；服务本身不是高精度轨道真值或碰撞概率产品。",
+    "limitations": "TLE 无法表示六位目录号；GP 平均根数不能直接当作二体瞬时轨道根数。未附协方差时不能用轨迹图推出碰撞概率。",
     "alternatives": [
       "space-track",
       "spice"
@@ -685,7 +685,33 @@
         "evidenceType": "项目文档（非采用证明）"
       }
     ],
-    "accessedAt": "2026-10-25 04:43:24 UTC"
+    "accessedAt": "2026-10-25 04:43:24 UTC",
+    "starterWorkflowStatus": "2026-11-04 已读官方格式说明和使用政策；以下为数据接入流程，本轮未下载或传播新的卫星状态。",
+    "starterWorkflow": [
+      "按对象限定查询，例如 https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON 。参数名大写并显式写 FORMAT，避免依赖服务默认值。官方页面记载默认格式于 2026-05-09 改为 CSV；2026-07-11 起出现的新六位目录号也无法装入旧 TLE。",
+      "保存完整响应、请求地址和获取时间，逐条读取 NORAD_CAT_ID 与 EPOCH，允许 OBJECT_NAME 或 OBJECT_ID 缺失。不要把记录在数组中的次序当作卫星身份，或把字符串截成五位。每条根数的历元与下载时间分别存储。",
+      "JSON/CSV 省略的固定语义由官方文档补齐：中心 EARTH、参考系 TEME、时间 UTC、理论 SGP4。读取 MEAN_MOTION、ECCENTRICITY、INCLINATION、RA_OF_ASC_NODE、ARG_OF_PERICENTER、MEAN_ANOMALY 和 BSTAR；把整条 OMM 记录交给支持此接口的 SGP4 实现，保留该实现的单位、重力常数和错误码。",
+      "将传播时刻、距根数历元的时间、TEME 位置速度和传播错误码一并输出。绘制地面轨迹前使用明确的 TEME→地固转换及地球定向数据；不能只改轴名为 J2000。比较相邻两组根数在相同时刻的状态可检查一致性，但这不是与真实位置的误差验证。",
+      "按官方政策只在使用时获取所需数据并缓存，同一 GP 更新周期最多获取一次（页面给出约每 2 小时更新）。遇到非 HTTP 200 停止自动请求并检查原因；不要在每次拖动时间滑块时重新请求，也不要无限重试服务器错误。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "CelesTrak · GP 查询、OMM 字段与格式变更",
+        "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+      },
+      {
+        "title": "CelesTrak · 使用政策与更新周期",
+        "url": "https://celestrak.org/usage-policy.php"
+      },
+      {
+        "title": "CelesTrak · 平均根数、传播模型与一致性检查",
+        "url": "https://celestrak.org/columns/v04n05/index.php"
+      }
+    ],
+    "selectionQuestions": [
+      "是否需要六位以上目录号、历史根数或协方差？",
+      "使用的软件是否真的支持 OMM/JSON 的 SGP4 初始化，而非只接受 TLE 文本？"
+    ]
   },
   {
     "id": "space-track",
@@ -1522,8 +1548,8 @@
       "热与环境",
       "验证与不确定性"
     ],
-    "inputs": "节点单元、材料、接触、约束及载荷。",
-    "outputs": "位移应力、温度、模态与求解记录。",
+    "inputs": "一致单位制的 .inp 输入：节点、单元连接、集合、材料与截面、边界条件、分析步、载荷和输出请求。",
+    "outputs": ".dat 可按集合输出节点位移及积分点应力；.frd 供可视化，通常包含外推并在节点平均后的应力；.sta/.cvg 用于检查增量和收敛。",
     "limitations": "兼容输入并不表示完整兼容物理功能；复杂模型需基准与实验对照。",
     "alternatives": [
       "ansys-mechanical",
@@ -1531,7 +1557,7 @@
       "abaqus"
     ],
     "sourceTitle": "CalculiX Developers · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "accessedAt": "2026-10-25 04:43:24 UTC",
     "usageEvidence": [
       {
@@ -1540,6 +1566,28 @@
         "sourceUrl": "https://www.calculix.de/",
         "evidenceType": "项目文档（非采用证明）"
       }
+    ],
+    "starterWorkflowStatus": "按作者发布的 CalculiX 2.23 手册第 3–5 章整理。手册已下载读取，本轮未运行 ccx。",
+    "starterWorkflow": [
+      "先用官方测试包中的 beam.inp 学习输入结构。模型区依次含 *NODE、*ELEMENT、*MATERIAL/*ELASTIC 与 *SOLID SECTION；分析区在 *STEP 与 *END STEP 之间。教程采用 C3D20R 二十节点减缩积分实体单元，不能把连接顺序直接套用到八节点单元。",
+      "记录单位制。官方梁长 8 m、截面 1×1 m²，采用 m 与 MN，弹性模量输入 210000，表示 210000 MN/m²（210 GPa）。若改用 N 和 mm，密度也需配套：钢的 7800 kg/m³ 对应 7.8×10⁻⁹ N·s²/mm⁴，不能继续填 7800。",
+      "确认固定端节点集 FIX，并通过 *BOUNDARY 固定自由度 1–3。在 *STATIC 步中给 LOAD 节点集施加 *CLOAD；官方 LOAD,2,1. 对集合内每个节点施加 1 MN，九个节点合计 9 MN。集合载荷不是自动平均后的总载荷。",
+      "保留输出请求后以 ccx -i beam 执行。先查看终端诊断与 .sta/.cvg，再读位移 U 和应力 S。*EL PRINT 对应积分点值，*EL FILE 的图形结果经过节点外推和平均；比较网格或其他求解器时使用相同应力位置与平均规则。",
+      "作为独立量级检查，Euler–Bernoulli 梁公式 δ=FL³/(3EI)，本例 I=1/12 m⁴，得到端部弯曲挠度约 0.08777 m；该解析估计忽略剪切和三维固定端效应，不能当作 ccx 精确答案。用细化网格检查位移与远离固定端的应力，避免以夹持边缘奇异峰值判断收敛。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "CalculiX 作者 · 2.23 手册，单位与悬臂梁例题",
+        "url": "https://www.dhondt.de/ccx_2.23.pdf"
+      },
+      {
+        "title": "CalculiX 作者 · 求解器、官方测试包及安装说明",
+        "url": "https://www.dhondt.de/"
+      }
+    ],
+    "selectionQuestions": [
+      "输出应比较积分点应力、节点平均应力还是截面合力？",
+      "是否确实需要接触、塑性或大变形；线性模型是否已排除刚体自由度？"
     ]
   },
   {
@@ -1877,8 +1925,8 @@
       "推进与供给",
       "流体与气动"
     ],
-    "inputs": "反应机理、热力学输运数据、状态及初边值。",
-    "outputs": "温度组分、反应速率、点火或一维反应流结果。",
+    "inputs": "反应机理 YAML、热力学状态 T/P/组分、反应器边界（定容或定压、热交换、进出流）、积分容差与输出时刻。",
+    "outputs": "随时间变化的温度、压力、组分及能量；由明确阈值或导数定义的着火延迟，而非默认给出火箭推力或比冲。",
     "limitations": "机理超适用域外推风险高；低维反应器不等于整机燃烧室模型。",
     "alternatives": [
       "nasa-cea",
@@ -1886,7 +1934,7 @@
       "espss"
     ],
     "sourceTitle": "Cantera Developers · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "accessedAt": "2026-10-25 04:45:41 UTC",
     "usageEvidence": [
       {
@@ -1895,6 +1943,28 @@
         "sourceUrl": "https://www.cantera.org/",
         "evidenceType": "项目文档（非采用证明）"
       }
+    ],
+    "starterWorkflowStatus": "流程固定到 Cantera 3.1 的官方 reactor1.py 和 ReactorNet 接口，避免混用开发版 API；未在本站运行 Cantera。",
+    "starterWorkflow": [
+      "从所引 3.1 示例页下载 reactor1.py，记录 Cantera 与 h2o2.yaml 机理版本。示例初态是 1001 K、1 atm、H2:O2:N2=2:1:4 的摩尔比；X 表示摩尔组成，Y 才是质量组成。氢氧机理不能直接代替甲烷、煤油或含铝推进剂机理。",
+      "用 ct.Solution 加载机理并设置 TPX，建立 IdealGasConstPressureReactor，再加入 ReactorNet。此例是均匀、绝热、定压反应器；与定容 IdealGasReactor 的能量方程和压力响应不同，不能仅改类名后混用着火延迟基准。",
+      "运行 python reactor1.py --plot。示例以 10⁻⁵ s 为目标输出间隔，并把每次 advance 的温升限制为 20 K。advance 内部使用自适应步长；触及温升限值时可能提前返回，必须记录 sim.time 而非假定每行时间恰好等间隔。",
+      "输出温度、压力以及 OH、H、H2 组分曲线；示例存储到 SolutionArray 的时间乘以 1000，图中单位为 ms，终端打印仍是 s。要计算着火延迟，先声明采用最大 dT/dt、OH 峰值还是温升阈值，再细化输出采样并收紧积分容差比较。",
+      "对绝热封闭定压例核对质量与元素守恒、组分和以及比焓变化；温度升高不表示总比焓增加，化学能与显热发生转换。转向燃烧室还需驻留时间、混合、壁面损失和压力适用范围；零维着火结果不能提供空间火焰形态或发动机性能验收结论。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "Cantera 3.1 · 定压绝热动力学示例与可下载脚本",
+        "url": "https://cantera.org/3.1/examples/python/reactors/reactor1.html"
+      },
+      {
+        "title": "Cantera 3.1 · ReactorNet、advance 与推进限值",
+        "url": "https://cantera.org/3.1/python/zerodim.html"
+      }
+    ],
+    "selectionQuestions": [
+      "研究目标是平衡组分、有限速率着火，还是空间分辨的流动燃烧？",
+      "机理验证的压力、温度和燃料范围是否覆盖目标工况？"
     ]
   },
   {
@@ -2001,15 +2071,15 @@
       "飞行动力学",
       "系统仿真"
     ],
-    "inputs": "航天器多体结构、惯量、环境、轨道姿态初值和控制逻辑。",
-    "outputs": "姿轨状态、执行器传感器响应及可视化数据。",
+    "inputs": "Inp_Sim.txt 场景入口、Orb_*.txt 参考轨道、SC_*.txt 航天器、多体与执行机构配置、命令脚本及模型资产；文件格式与代码版本必须一致。",
+    "outputs": "time.42、qbn.42、wbn.42、Hvn.42、KE.42 等时间序列；命名和列定义应按同一提交的 42report.c 核对。",
     "limitations": "多体和柔性参数必须有依据；外部接口不保证自动同步或实时性。",
     "alternatives": [
       "basilisk",
       "matlab-aerospace-blockset"
     ],
     "sourceTitle": "42 Project / Eric Stoneking · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "accessedAt": "2026-10-25 04:45:41 UTC",
     "usageEvidence": [
       {
@@ -2018,6 +2088,32 @@
         "sourceUrl": "https://github.com/ericstoneking/42",
         "evidenceType": "项目文档（非采用证明）"
       }
+    ],
+    "starterWorkflowStatus": "基于 2026-11-04 读取的官方主线 README、输入样例与输出源码编写；本站未编译或运行 42。",
+    "starterWorkflow": [
+      "固定源码提交，按 README 与 Docs/Install-msys.txt（Windows）配置编译环境；先保留原始 InOut 目录，在其副本运行。可执行文件接受输入输出目录参数，例如 42 Demo；图形开关由 Makefile 的 GUIFLAG 与场景设置共同控制。",
+      "从副本的 Inp_Sim.txt 读入轨道和航天器文件名，再改持续时间、积分步长和文件输出间隔。当前官方样例为 10000 s、0.1 s 和 10 s，它们是三个不同参数；输出稀疏不等于积分步长大。保留随机种子以复查带噪声情形。",
+      "先确认 UTC 日期、闰秒设置、参考轨道、SC_Simple.txt 及扰动力矩开关。当前 InOut 样例关闭了气动、重力梯度、太阳压和若干扰动；不能仅因程序具有这些模型就声称某次结果已经包含它们。逐项开启时保存配置差异。",
+      "同一输出时刻联合读取 time.42、qbn.42、wbn.42，并按 Docs/Nomenclature.pdf 核对四元数顺序、旋转方向和角速度单位。输出源码的 qbn/wbn 专门写 SC[0].B[0]；多星场景不能把它们误认为每颗星的结果。完整状态文件 x/u 才按航天器编号分别写出。",
+      "建议建立一个关闭外力矩和控制的刚体检查例，观察角动量与动能漂移，再减半积分步长；带执行机构时额外检查其动量和功。此为本站建议的验算顺序，不是已执行测试。输入为按行解析的纯文本，随意插删行或使用智能引号会错位读取。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "42 · 官方 README 与平台安装说明",
+        "url": "https://github.com/ericstoneking/42"
+      },
+      {
+        "title": "42 · 场景输入样例 Inp_Sim.txt",
+        "url": "https://github.com/ericstoneking/42/blob/master/InOut/Inp_Sim.txt"
+      },
+      {
+        "title": "42 · 输出文件与列的实现 42report.c",
+        "url": "https://github.com/ericstoneking/42/blob/master/Source/42report.c"
+      }
+    ],
+    "selectionQuestions": [
+      "需要刚体、多体还是柔性体；质量和连接参数是否有来源？",
+      "验证对象是动力学积分、控制律，还是与真实传感器/执行机构的接口？"
     ]
   },
   {
@@ -2241,8 +2337,8 @@
       "多物理场耦合",
       "仿真集成"
     ],
-    "inputs": "Modelica 方程组件、连接、参数、初值和实验设置。",
-    "outputs": "编译模型、状态历史、求解诊断及支持的交换接口。",
+    "inputs": "Modelica 模型与库版本、热容 C（J/K）、热导 G（W/K）、初始温度（K）、边界热流、初始化条件和积分设置。",
+    "outputs": "结果文件、模型变量时间史及编译/初始化/积分消息；热网络输出可与解析解和能量守恒对照。",
     "limitations": "模型库兼容性与授权不由语言标准保证；初始化和代数环需要处理。",
     "alternatives": [
       "ecosimpro",
@@ -2250,7 +2346,7 @@
       "fmi"
     ],
     "sourceTitle": "Open Source Modelica Consortium · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "accessedAt": "2026-10-25 04:48:17 UTC",
     "usageEvidence": [
       {
@@ -2259,6 +2355,32 @@
         "sourceUrl": "https://openmodelica.org/",
         "evidenceType": "项目文档（非采用证明）"
       }
+    ],
+    "starterWorkflowStatus": "采用 Modelica Standard Library 4.0.0 的 TwoMasses 示例语义和 OpenModelica 官方脚本接口；未运行 OMC。",
+    "starterWorkflow": [
+      "在 OMEdit 打开 Modelica.Thermal.HeatTransfer.Examples.TwoMasses，核对所装 MSL 版本与示例参数。它由两个 HeatCapacitor、一个 ThermalConductor 和温度传感器组成，描述两个均温物体间的导热；不是自动划分网格的三维热传导模型。",
+      "先检查热端口的符号与单位：T 是 K，Q_flow 正值表示流入该组件，热容为 J/K 而不是 J/(kg·K)。若手头只有质量 m 与比热 cp，先计算 C=m·cp。G 是接触两端的总热导；由材料参数估算时 G=kA/L，不能把导热系数 k 直接填进 G。",
+      "在脚本会话显式加载库，例如 loadModel(Modelica,{\"4.0.0\"})，确认返回 true；调用 simulate(Modelica.Thermal.HeatTransfer.Examples.TwoMasses,stopTime=5,outputFormat=\"csv\")。检查返回的 messages、resultFile 与 getErrorString()，不能把成功载入模型当作成功积分。",
+      "对照 mass1.T、mass2.T 与 T_final_K。该示例初温为 100°C 与 0°C、两者热容相同，绝热最终温度应为 323.15 K（50°C）。用原始 K 值计算能量，用 Celsius 传感器显示摄氏值，避免把图例的摄氏单位套到状态变量。",
+      "可另建独立验算：C1=C2=100 J/K、G=10 W/K 时，温差时间常数 τ=1/[G(1/C1+1/C2)]=5 s。初温 373.15/273.15 K 时，5 s 后解析温度约为 341.544/304.756 K；这是本站指定参数的解析值，不是库默认参数或 OMC 运行结果。检查 C1T1+C2T2 守恒后，再添加辐射或外热流。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "Modelica Association · MSL 4.0.0 TwoMasses",
+        "url": "https://doc.modelica.org/Modelica%204.0.0/Resources/helpWSM/Modelica/Modelica.Thermal.HeatTransfer.Examples.TwoMasses.html"
+      },
+      {
+        "title": "Modelica Association · HeatTransfer 端口符号与单位",
+        "url": "https://doc.modelica.org/Modelica%204.0.0/Resources/helpWSM/Modelica/Modelica.Thermal.HeatTransfer.UsersGuide.html"
+      },
+      {
+        "title": "OpenModelica · simulate 与脚本接口",
+        "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/scripting_api.html#simulate"
+      }
+    ],
+    "selectionQuestions": [
+      "每个节点能否近似为均温体，热容/热导来自试验还是几何估计？",
+      "初始化约束是否一致，是否把显示温度单位误当成内部状态单位？"
     ]
   },
   {
@@ -2331,15 +2453,15 @@
       "仿真集成",
       "验证与不确定性"
     ],
-    "inputs": "组件和端口、拓扑、逻辑、设备驱动与平台配置。",
-    "outputs": "嵌入式程序、命令遥测、事件与测试证据。",
+    "inputs": "FPP 接口定义、C++ 组件实现、组件实例及拓扑、构建配置和地面字典；框架与工具版本需一致。",
+    "outputs": "部署可执行程序、命令/事件/遥测字典、事件记录与遥测通道；还需单元和集成测试结果支持行为验证。",
     "limitations": "框架不验证新增应用或硬件；任务经验不能直接视为所有组件合格。",
     "alternatives": [
       "cfs",
       "ros2"
     ],
     "sourceTitle": "NASA JPL · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-04",
     "accessedAt": "2026-10-25 04:48:17 UTC",
     "usageEvidence": [
       {
@@ -2348,6 +2470,28 @@
         "sourceUrl": "https://fprime.jpl.nasa.gov/overview/",
         "evidenceType": "官方任务资料"
       }
+    ],
+    "starterWorkflowStatus": "根据 2026-11-04 官方 Hello World 与数据构造说明整理；这是桌面入门路径，未在本站构建或连接真实航天器。",
+    "starterWorkflow": [
+      "按官方安装要求准备环境，以 fprime-bootstrap project 创建工程并保留选定框架版本、子模块提交和 Python 依赖。进入项目虚拟环境后先运行 fprime-util generate 与 fprime-util build，确认基础工具和本机编译链可用。",
+      "按教程创建 HiComponent，在 FPP 定义 SAY_HI 命令、SayHiEvent 事件和 U32 类型 GreetingCount 通道。fprime-util impl 生成待实现的接口骨架；仍需补充处理函数，使每次命令记录事件、增加计数、写遥测并发送命令响应。生成代码不代表业务逻辑已经实现。",
+      "创建 FirstDeployment，在 Top/instances.fpp 实例化组件并在 topology.fpp 接入。两处实例名保持一致，base id 不能与其他组件重叠；保留标准命令、事件和遥测端口连接，然后重新构建整个部署。仅编译组件库不会产生完整可运行系统。",
+      "从部署目录运行 fprime-gds，先查看连接和日志，再向教程实例发送 SAY_HI。检查三个结果：命令完成响应、携带输入文本的 SayHiEvent、GreetingCount 增量。重复发送两次应产生两次处理结果；网页已发送仅表示上行阶段，不证明处理函数成功。",
+      "保存同一构建对应的字典与日志；命令按组件实例区分，不能用旧字典解码新固件。下一步测试应覆盖命令参数边界、队列负载和错误响应，再连接仿真环境。桌面示例通过不能证明实时期限、目标硬件驱动或飞行任务软件已经合格。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "NASA/JPL F Prime · Hello World 完整工程流程",
+        "url": "https://fprime.jpl.nasa.gov/latest/tutorials-hello-world/docs/hello-world/"
+      },
+      {
+        "title": "F Prime · 命令、事件、通道与参数语义",
+        "url": "https://fprime.jpl.nasa.gov/latest/docs/user-manual/overview/04-cmd-evt-chn-prm/"
+      }
+    ],
+    "selectionQuestions": [
+      "需要的是飞行软件组件与地面通信框架，还是轨道/姿态动力学求解器？",
+      "组件处理逻辑、运行拓扑、目标平台和地面字典是否属于同一版本？"
     ]
   },
   {

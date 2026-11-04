@@ -1,0 +1,73 @@
+{
+  "version": "14.0.0",
+  "date": "2026-11-04",
+  "scope": "工具操作性、数据语义与知识计算链审查；新增两节点热瞬态实验及移动图表。",
+  "reviewed": {
+    "inventory": {
+      "lessons": 59,
+      "resources": 89,
+      "vehicles": 56,
+      "briefings": 31,
+      "sources": 54
+    },
+    "deepLessons": [
+      "sensors-navigation",
+      "probability-processes",
+      "power-systems"
+    ],
+    "deepResources": [
+      "celestrak",
+      "nasa-42",
+      "calculix",
+      "cantera",
+      "openmodelica",
+      "fprime"
+    ],
+    "deepVehicles": [
+      "galileo",
+      "new-horizons",
+      "jwst"
+    ],
+    "newExperiment": "两节点热容、导热与四次方辐射；分段日照输入，6圈RK4时序，独立隐式梯形Python复算。",
+    "interface": [
+      "研究索引11项：摘要改写为计算对象与方法",
+      "新热瞬态页控制、曲线、时刻读数、热网络、能量和步长表联动",
+      "图表按容器宽度重排坐标轴，手机刻度保持可读",
+      "首页、全站搜索、热控和电源文章互链",
+      "电源图按正文90分钟三工况逐秒积分重绘，同步可重复生成程序与图注"
+    ]
+  },
+  "findings": [
+    "CelesTrak 默认CSV及六位目录号改变了旧TLE获取流程，新增情报与维护来源。",
+    "Galileo 压力表传感器温度不能充当大气温度；拟合剖面不能当作独立测量。",
+    "New Horizons 校准DN仍不是物理辐亮度；JWST SCI/DQ/WHT/CON用途不同。",
+    "六圈末态并不必然达到周期稳态；默认工况相邻圈末态温差仍为1.8761K。"
+  ],
+  "validation": {
+    "numerical": [
+      "热输入能量精确积分与内交换抵消",
+      "固定热源孤立节点线性解、恒定环境稳态极限",
+      "照明切换点截断步长、非法输入拒绝",
+      "4档时间步与1秒解对照；独立梯形辐射能量核算",
+      "3工况与独立隐式梯形Python对照；另抽查32组极端参数组合",
+      "实际浏览器下载JSON与Python后复算：默认末态最大差约1.0e-7K"
+    ],
+    "browser": [
+      "390px手机、768px平板、默认桌面视图无页面横向溢出",
+      "参数滑块、时间游标、步长选择、6圈与末圈视图、JSON和脚本下载",
+      "Galileo数据产品与电源预算文章的正文、章节和链接展示"
+    ],
+    "automation": "完整 npm test 通过；最终媒体、内容、来源、模型检查与生产构建、包体积检查通过，初始JS 417070 bytes / gzip 136150 bytes。"
+  },
+  "knownGaps": {
+    "resourcesWithoutStarterWorkflow": 33,
+    "vehiclesWithoutDataProducts": 33,
+    "limits": [
+      "本轮不运行UE工程、商业求解器或实际任务标定管线。",
+      "两节点热实验是教学假设，未加入反照、真实姿态与视因子计算、温度相关材料或热真空验证。",
+      "热场数值一致性不代表任何实际飞行器满足温度指标。",
+      "本轮未改变三维几何，更新的GLB元数据只同步公开来源与部件文字。",
+      "未重新核查的条目保留原日期；全站仍存在仅有目录或概述的内容。"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-04",
+  "scope": "深化 Galileo、New Horizons 与 JWST 的数据产品和质量边界；不改模型几何，不把文档研究描述成实际任务管线复现。",
+  "entries": [
+    {
+      "id": "galileo",
+      "gaps": [
+        "没有直接可用数据入口",
+        "通用部件质量套话",
+        "传感器温度和拟合剖面身份未说明"
+      ],
+      "changes": [
+        "新增五个产品/文档入口",
+        "8 行压力表的字段、单位和端点差商",
+        "区分压力温变修正与冲压修正",
+        "注明 331 kg / 339 kg 版本差异、轨道器发射质量口径"
+      ],
+      "numericChecks": {
+        "pressureChangePa": 11930.000000000002,
+        "elapsedSeconds": 27.999999999999996,
+        "endpointRatePaPerSecond": 426.07142857142867,
+        "orbiterLessUsablePropellantKg": 1298
+      }
+    },
+    {
+      "id": "new-horizons",
+      "gaps": [
+        "无归档产品入口",
+        "无曝光时刻、像素质量和辐射单位说明",
+        "通用质量先验"
+      ],
+      "changes": [
+        "新增四个产品/文档入口",
+        "区分 PDS3 calibrated 与 PDS4 partially processed 命名",
+        "曝光时间、J2000、质量位与 SCANRATE 占位值",
+        "分辨率/拖影教学例及质量账目"
+      ],
+      "numericChecks": {
+        "hypotheticalRangeKm": 10000,
+        "pixelAngleMicroradian": 5,
+        "projectedScaleM": 50,
+        "binnedScaleM": 200,
+        "hypotheticalSmearPixels": 1,
+        "propellantFractionPercent": 16.10878661087866,
+        "launchMassLessListedPropellantKg": 401
+      }
+    },
+    {
+      "id": "jwst",
+      "gaps": [
+        "MAST 入口缺产品级操作细节",
+        "缺单位复算与掩膜区别",
+        "质量包含项未说明"
+      ],
+      "changes": [
+        "产品入口从二个扩展为五个具体用途",
+        "NIRCam 通量量纲例",
+        "DQ 位掩码、i2d 的 WHT/CON 与协方差限制",
+        "6200 kg 含燃料和适配器"
+      ],
+      "numericChecks": {
+        "illustrativePixelSumMJyPerSr": 100,
+        "illustrativePixelAreaSr": 2.29e-14,
+        "fluxMicroJy": 2.29,
+        "abMagnitude": 23.00047691643251
+      }
+    }
+  ],
+  "sources": {
+    "galKit": {
+      "title": "NASA/JPL · Galileo Jupiter Arrival Press Kit，1995-12，PDF 第 8、34、36 页",
+      "url": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "galInfo": {
+      "title": "NASA PDS · ASI 文件说明与测量/拟合剖面的区别",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/asiinfo.txt",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "galP": {
+      "title": "NASA PDS · D04P1 压力表标签",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.lbl",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "galTab": {
+      "title": "NASA PDS · D04P1 原始归档表，8 行",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.tab",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "galT": {
+      "title": "NASA PDS · D05T1 大气温度表标签",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.lbl",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "galHost": {
+      "title": "NASA PDS · Galileo Probe 构型资料，引用 1992 年说明",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/catalog/GPHOST.CAT",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "galDir": {
+      "title": "NASA PDS · Galileo ASI 数据文件目录",
+      "url": "https://pds-atmospheres.nmsu.edu/cgi-bin/getdir.pl?dir=data/asi&volume=gp_0001",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "nhKit": {
+      "title": "NASA · New Horizons 发射资料，2005-12-15，PDF 第 5 页",
+      "url": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "nhOverview": {
+      "title": "NASA PDS SBN · LORRI Pluto Partially Processed Data，PDS4 v1.0",
+      "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/overview.pdf",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "nhKem": {
+      "title": "NASA PDS · NH-A-LORRI-3-KEM2-V1.0 产品说明",
+      "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=NH-A-LORRI-3-KEM2-V1.0",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "nhRing": {
+      "title": "NASA PDS RMS · New Horizons LORRI / MVIC 数据检索",
+      "url": "https://pds-rings.seti.org/newhorizons/",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "jwPhot": {
+      "title": "STScI · NIRCam 绝对流量标定与零点，2026-05 更新",
+      "url": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "jwData": {
+      "title": "STScI · JWST Science Data Overview，产品、质量数组和误差",
+      "url": "https://jwst-docs.stsci.edu/accessing-jwst-data/jwst-science-data-overview",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "jwAccess": {
+      "title": "STScI · Accessing JWST Data，MAST 与校准版本",
+      "url": "https://jwst-docs.stsci.edu/accessing-jwst-data",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "jwMass": {
+      "title": "ESA/Webb · Fact Sheet，发射质量口径",
+      "url": "https://esawebb.org/about/general/fact-sheet/",
+      "access": "正文已读取；核查日期 2026-11-04"
+    },
+    "jwPAM": {
+      "title": "DOLPHOT JWST · 图像预处理与像元面积图",
+      "url": "https://dolphot-jwst.readthedocs.io/en/latest/pre-processing/masking.html",
+      "access": "正文已读取；核查日期 2026-11-04"
+    }
+  },
+  "validation": {
+    "performed": [
+      "网页读取 NASA/PDS/STScI/ESA 原始资料",
+      "实际读取 D04P1.TAB 的八行和 .LBL 字段",
+      "Node 算术复核压力差商、NIRCam 流量/星等和质量相减"
+    ],
+    "notPerformed": [
+      "未运行 JWST、LORRI 或 Galileo 完整标定管线",
+      "未运行 SPICE 或恢复飞行姿态",
+      "未改变三维几何或导出 GLB"
+    ],
+    "accessNotes": [
+      "STScI NIRCam 测光页网页抓取后续超时，已通过直接 HTTPS 请求读取正文并核对 2026-05 更新段。",
+      "New Horizons SBN 任务索引访问 403；采用可读取的 PDS 官方产品说明、Pluto PDF 与 RMS 数据入口。",
+      "SOC Instrument ICD 候选 PDF 本次工具访问失败，未据其搜索摘要填入响应系数或声称全文核查。"
+    ],
+    "partialReview": "仅更新上述字段和新增证据；原有全部外观、历史、PSF 和热模型资料未逐项重新复核。"
+  }
+}

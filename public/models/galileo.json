@@ -46,44 +46,44 @@
     {
       "id": "body",
       "name": "轨道器平台",
-      "description": "支撑木星长期观测。",
+      "description": "主平台采用双自旋结构：自旋部分承载场与粒子仪器、天线、推进及主要服务设备；消旋部分为遥感仪器提供稳定指向。公报给常规自旋约 3 rpm，大机动可提高至 10 rpm。模型只表达两部分位置，未模拟轴承、相对转动和控制耦合。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     },
     {
       "id": "antenna",
       "name": "伞状高增益天线",
-      "description": "设计展开形态示意；真实任务未完全展开。",
+      "description": "本模型表现高增益天线未完全展开的故障构型；4.8 m 和 18 根伞骨描述的是原设计，不代表实际形成了完整抛物面。木星阶段主要通过顶部低增益天线下行，并配合压缩、存储及地面接收改进；示意伞骨角度不是逐杆遥测重建。",
       "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     },
     {
       "id": "service",
       "name": "放射性同位素电源",
-      "description": "支持远离太阳的供电。",
+      "description": "两台 RTG 把放射性衰变热转换为电力，安装于自旋部分的侧向支架。1995 公报列发射时总电功率约 570 W；输出随时间变化，不能把该数值用于整个任务。电源同时是热源，研究热环境时应分别记录发电功率和排散热量。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     },
     {
       "id": "payload",
       "name": "大气进入探测器",
-      "description": "进入木星大气进行现场测量。",
+      "description": "进入探测器由减速模块与下降模块组成：前者含气动外壳和后盖，后者携带仪器、电池、降落伞及双路 L 波段中继发射机。释放后独立进入木星大气，通过轨道器接收、记录并转发数据。本图仍显示释放前挂载状态，未表现伞展开和热盾分离。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     },
     {
       "id": "instruments",
       "name": "遥感与环境载荷",
-      "description": "调查木星及卫星系统。",
+      "description": "消旋扫描平台安装 SSI 相机、NIMS 近红外成像光谱仪、UVS 紫外光谱仪和 PPR 光偏振辐射计；自旋部分的场与粒子载荷直接测量周围环境，磁强计借长臂降低平台干扰。两类载荷的指向、采样与数据产品不同，模型内仪器盒不是等效同轴相机。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     },
     {
       "id": "propulsion",
       "name": "机动与姿控系统",
-      "description": "支持轨道和姿态变化。",
+      "description": "推进模块含一台 400 N 主发动机和十二台 10 N 推力器，并连接燃料、氧化剂、增压与阀管组件；承担轨道机动及姿态调整。推进模块随主平台自旋，消旋载荷的稳定指向还依赖相对运动控制；图中喷口和储罐位置为功能示意，不能据此生成实飞力矩分配矩阵。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/galileo/"
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     }
   ]
 }

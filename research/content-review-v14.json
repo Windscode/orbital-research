@@ -1,0 +1,242 @@
+{
+  "version": "14.0.0",
+  "researchedOn": "2026-11-04",
+  "scope": "深化三篇原来偏概念性的知识条目。保留 lesson id、分类、前置与关联关系；没有运行外部工程软件或真实传感器实验。",
+  "selectionReason": "热控、参考系、定轨、滤波与可观测性已有明确数值例，因此选择尚缺完整输入输出的导航传感器、随机过程、电源预算。",
+  "lessonEdits": [
+    {
+      "id": "sensors-navigation",
+      "bodyHeadings": [
+        "加速度计测什么",
+        "测点离开质心之后",
+        "算出一个完整的传感器输出",
+        "时间标签造成的几何误差",
+        "把噪声放在正确的位置",
+        "光学与无线电观测的边界",
+        "从理想量到可交付观测"
+      ],
+      "primarySources": [
+        {
+          "title": "MathWorks Aerospace Blockset · Three-axis Accelerometer：Algorithms 与安装站位定义（页面 R2026b）",
+          "url": "https://www.mathworks.com/help/aeroblks/threeaxisaccelerometer.html"
+        },
+        {
+          "title": "ETH Zürich ASL · Kalibr IMU Noise Model：采样、白噪声与偏置随机游走",
+          "url": "https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model"
+        },
+        {
+          "title": "NASA/JPL · Basics of Space Flight: Navigation",
+          "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter13-1/"
+        }
+      ],
+      "teachingParameters": true
+    },
+    {
+      "id": "probability-processes",
+      "bodyHeadings": [
+        "从协方差生成相关误差",
+        "连续噪声与样本标准差",
+        "角度随机游走与偏置随机游走",
+        "有相关时间的偏置",
+        "两种步长应给出同一协方差",
+        "共享误差与重复信息",
+        "抽样检验的限度"
+      ],
+      "primarySources": [
+        {
+          "title": "ETH Zürich ASL · Kalibr IMU Noise Model：δ 相关定义、离散缩放、白噪声与偏置随机游走",
+          "url": "https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model"
+        },
+        {
+          "title": "MIT 16.322 · Lecture 13：连续白噪声、整形滤波与联合高斯",
+          "url": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/5f2bd43a1b7e20c0135a1974c8ece85d_lecture13.pdf"
+        },
+        {
+          "title": "MIT 16.322 · Lecture 23：协方差传播与平稳整形滤波器初值",
+          "url": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/48d542a8047bccf2243cf32a393f8143_lecture23.pdf"
+        }
+      ],
+      "teachingParameters": true
+    },
+    {
+      "id": "power-systems",
+      "bodyHeadings": [
+        "把功率写在同一个参考面",
+        "一份可以逐段计算的任务表",
+        "平均能量富余仍会失败",
+        "把通信搬到日照段",
+        "发电退化之后要看多圈",
+        "容量边界与缺供账本",
+        "接入轨道及外部工具"
+      ],
+      "primarySources": [
+        {
+          "title": "NASA · Small Spacecraft Power Subsystems：太阳阵退化、电池功率与寿命因素",
+          "url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/"
+        },
+        {
+          "title": "AVS Lab Basilisk · scenarioPowerDemo 源码（本次读取页面 2.12.1）",
+          "url": "https://avslab.github.io/basilisk/_modules/scenarioPowerDemo.html"
+        }
+      ],
+      "teachingParameters": true
+    }
+  ],
+  "numericalChecks": {
+    "execution": "Node.js 标准库确定性代数复算；未进行仪器标定或外部软件运行。",
+    "sensor": {
+      "leverArm_m": [
+        2,
+        0,
+        0
+      ],
+      "omega_rad_s": [
+        0,
+        0,
+        0.2
+      ],
+      "alpha_rad_s2": [
+        0,
+        0,
+        0.01
+      ],
+      "centerSpecificForce_m_s2": [
+        0.03,
+        0,
+        0
+      ],
+      "euler_m_s2": [
+        0,
+        0.02,
+        0
+      ],
+      "centripetal_m_s2": [
+        -0.08,
+        0,
+        0
+      ],
+      "sensorBody_m_s2": [
+        -0.05,
+        0.02,
+        0
+      ],
+      "sensorPlatform_m_s2": [
+        0.02,
+        0.05,
+        0
+      ],
+      "measured_m_s2": [
+        0.02022,
+        0.04965,
+        0
+      ],
+      "timeError_s": 0.02,
+      "alongTrackError_m": 150,
+      "angleError_deg": 0.11459155902616464
+    },
+    "noise": {
+      "correlatedCovariance_m2": [
+        [
+          4,
+          1.2
+        ],
+        [
+          1.2,
+          1
+        ]
+      ],
+      "factor_m": [
+        [
+          2,
+          0
+        ],
+        [
+          0.6,
+          0.8
+        ]
+      ],
+      "angleSigma60s_rad": 0.01549193338482967,
+      "angleSigma60s_deg": 0.8876223994485598,
+      "biasSigma60s_rad_s": 0.0007745966692414834,
+      "gaussMarkov": [
+        {
+          "dt_s": 1,
+          "phi": 0.9900498337491681,
+          "Q_rad2_s2": 0.0000019801326693244747,
+          "incrementSigma_rad_s": 0.0014071718691490657
+        },
+        {
+          "dt_s": 10,
+          "phi": 0.9048374180359595,
+          "Q_rad2_s2": 0.00001812692469220182,
+          "incrementSigma_rad_s": 0.0042575726291164805
+        }
+      ],
+      "sharedBiasMeanVariance_m2": 4.5,
+      "wrongIndependentMeanVariance_m2": 2.5
+    },
+    "power": {
+      "initialEnergy_Wh": 60,
+      "energyBounds_Wh": [
+        16,
+        80
+      ],
+      "maxChargeBus_W": 50,
+      "maxDischargeBus_W": 60,
+      "generated_Wh": 80,
+      "demand_Wh": 61.666666666666664,
+      "invalidShadowSchedule": {
+        "requestedPeak_W": 90,
+        "energyAfterShadowIgnoringPowerLimit_Wh": 31.92982456140351,
+        "finalEnergyIgnoringPowerLimit_Wh": 72.4298245614035
+      },
+      "sunlightSchedule": {
+        "minimum_Wh": 41.578947368421055,
+        "final_Wh": 73.57456140350877
+      },
+      "degraded56W": {
+        "final_Wh": 51.3640350877193,
+        "cycleLoss_Wh": 8.635964912280704
+      }
+    }
+  },
+  "sourceReadNotes": [
+    {
+      "url": "https://www.mathworks.com/help/aeroblks/threeaxisaccelerometer.html",
+      "read": "R2026b Algorithms、安装站位与误差矩阵；不引用页面 Noise power 的可疑未平方单位。",
+      "use": "杆臂、重力扣除和安装坐标必须明确转换，本文重写为列向量约定。"
+    },
+    {
+      "url": "https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model",
+      "read": "2023-03-28 修订页面：δ 相关、离散缩放、偏置随机游走、参数单位与滤波假设。",
+      "use": "用自设参数计算具体数值；显式区分单边谱转换与软件定义。"
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/48d542a8047bccf2243cf32a393f8143_lecture23.pdf",
+      "read": "PDF 文字层第 1–3 页：协方差传播、整形滤波器平稳初值。",
+      "use": "Gauss–Markov 为协方差积分的本站标量特例，不从文档复制具体仪器参数。"
+    },
+    {
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+      "read": "太阳能限制和电池老化段落。",
+      "use": "公开综述支持建模边界，所有 90 min 算例输入均是本站教学假设。"
+    },
+    {
+      "url": "https://avslab.github.io/basilisk/_modules/scenarioPowerDemo.html",
+      "read": "2.12.1 页面源代码：消息连接、storageCapacity、storedCharge_Init、W-h/J 换算。",
+      "use": "仅说明现有工具怎样连接电源消息，不声称已运行或示例内置本课所有约束。"
+    }
+  ],
+  "limitations": [
+    "3 篇知识的改写不等于全部目录通过科学复核。",
+    "噪声数值例为理想随机过程的代数结果，不是真实器件性能。",
+    "电源例没有电压、温度、倍率与电池化学状态，不能用于设备选型或寿命认证。",
+    "传感器杆臂例使用刚性固定点与局部重力一致假设。"
+  ],
+  "validation": {
+    "lessonSchema": "三篇正文非空、标题数量匹配、关联与前置ID有效、来源HTTPS检查通过。",
+    "deterministic": "叉积/安装/比例偏置逐步校验；一秒十步与十秒一步 Gauss–Markov 协方差差值约 6e-20；电源分段闭式与一秒逐步积分误差小于 1e-10 Wh。",
+    "powerEvents": "原始阴影通信在600个一秒步中请求90W，超过60W放电上限；改期与退化场景无瞬时功率超限。",
+    "repositoryContentCheck": "子任务时全目录检查因全站快照仍为2026-10-29而阻止2026-11-04的新资源日期，已通知主任务统一更新后重跑。"
+  }
+}

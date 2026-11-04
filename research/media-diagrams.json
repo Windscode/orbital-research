@@ -178,10 +178,10 @@
   },
   {
     "id": "diagram-mission-energy",
-    "title": "日照与食影中的任务能量时序",
+    "title": "90 分钟轨道的通信排程与储能对比",
     "src": "/images/diagrams/mission-energy.svg",
-    "alt": "96 分钟教学周期的发电、任务负载和电池储能曲线；60 分钟日照后进入 36 分钟食影，电池能量从 100 瓦时变为 106.7 瓦时。",
-    "caption": "合成任务序列：日照发电 180 W，基础负载 100 W，20–40 min 增加 40 W；理想效率下净充入 66.7 Wh、食影放出 60 Wh，整周期增加 6.7 Wh。",
+    "alt": "教学轨道初始60Wh，前30分钟阴影、后60分钟日照。日照通信方案最低41.579Wh、终值73.575Wh；阴影通信超过60W放电上限，红色虚线为忽略约束的无效对照；56W退化发电方案终值51.364Wh。",
+    "caption": "与电源预算正文使用相同输入：日照80W、常开35W、通信增加55W×10min。阴影通信请求90W，超过60W放电上限；改到日照后单圈可行。发电降至56W时每圈损失8.636Wh。曲线由分段功率积分生成，所有参数均为教学假设。",
     "sourceUrl": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
     "lessonIds": [
       "mission-architecture",
@@ -191,8 +191,8 @@
     "credit": "轨研 ORBITAL · 原创技术图解",
     "assetUrl": "/images/diagrams/mission-energy.svg",
     "kind": "原理图解",
-    "licenseNote": "本站原创矢量图；示意不按比例",
-    "verifiedOn": "2026-10-25"
+    "licenseNote": "本站原创矢量图；曲线按所列教学模型计算，不代表真实设备性能",
+    "verifiedOn": "2026-11-04"
   },
   {
     "id": "diagram-stochastic-noise",

@@ -894,5 +894,57 @@
     "verifiedOn": "2026-10-25",
     "accessedAt": "2026-10-25 04:53:32 UTC",
     "sourceIds": []
+  },
+  {
+    "id": "celestrak-gp-format-and-cache-2026",
+    "title": "CelesTrak 数据接入：六位编号、显式格式与缓存策略",
+    "category": "数据与软件接口",
+    "date": "2026-05-15",
+    "publishedOn": "2026-05-15",
+    "eventDate": "2026-07-11",
+    "eventDateNote": "主来源使用政策发表于 2026-05-15，更新于 05-22；格式文档记录默认 CSV 于 05-09 生效。当前官方横幅记录 07-11 起出现六位目录号；横幅本身未列首次发布日。2026-11-04 是本次复核日，不是新闻发生日。",
+    "verifiedOn": "2026-11-04",
+    "summary": "官方现行说明要求新六位目录号使用 OMM、JSON 或 CSV；GP 查询默认格式已改为 CSV。接入程序还需要缓存数据，并在非 200 响应时停止自动请求。",
+    "analysis": "故障可能发生在数值传播之前：未指定 FORMAT 的旧程序可能把 CSV 当作 TLE；固定五位编号字段会截断对象身份。改成 JSON 只解决序列化问题，仍必须保留 SGP4 平均根数的模型语义、UTC 历元与 TEME 参考系。数据到达时间也不能替代根数历元。",
+    "implication": "将接口检验加入轨道研究入口：明确查询格式，按字段读取身份和历元，用匹配的 SGP4 初始化接口传播，保留错误码及缓存元数据。已有归档应继续保留原始文件和当时的约定，避免用重新下载的数据静默替换旧算例。",
+    "technicalNotes": [
+      {
+        "title": "迁移时检查什么",
+        "detail": "先用一个已知对象验证 CATNR 与 FORMAT 查询，再加入六位编号测试和字段缺失测试。JSON/CSV 可以省略文档规定的 EARTH、TEME、UTC、SGP4 固定字段；应用应记录这些语义而不是误认为字段缺失意味着 J2000 或二体模型。此处是接入检查方法，本轮没有执行在线传播。"
+      },
+      {
+        "title": "缓存与失败处理",
+        "detail": "现行政策要求只获取所需数据且每次更新至多下载一次，GP 更新约每 2 小时。缓存键应包含完整查询参数；保存获取时间、根数 EPOCH 和原始内容。非 HTTP 200 时停止自动请求并人工排查，不把错误页当作轨道数据，也不在每次界面刷新时批量重新下载。"
+      }
+    ],
+    "source": {
+      "title": "CelesTrak · Usage Policy（2026-05-15 发布，05-22 更新）",
+      "url": "https://celestrak.org/usage-policy.php"
+    },
+    "additionalSources": [
+      {
+        "title": "CelesTrak · GP 数据查询、格式与六位目录号公告",
+        "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+      },
+      {
+        "title": "CelesTrak · 平均根数与匹配传播模型的说明",
+        "url": "https://celestrak.org/columns/v04n05/index.php"
+      }
+    ],
+    "tags": [
+      "CelesTrak",
+      "SGP4",
+      "OMM",
+      "数据接口",
+      "缓存"
+    ],
+    "relatedResources": [
+      "celestrak",
+      "orekit",
+      "space-track"
+    ],
+    "sourceIds": [
+      "celestrak"
+    ]
   }
 ]

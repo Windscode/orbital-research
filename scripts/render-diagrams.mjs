@@ -27,7 +27,7 @@ for(const entry of media){
   for(const k of ['id','title','src','alt','caption','credit','sourceUrl','assetUrl','kind','licenseNote','verifiedOn']) assert.ok(typeof entry[k]==='string'&&entry[k].length>0,entry.id+': '+k);
   assert.equal(new URL(entry.sourceUrl).protocol,'https:');
   assert.equal(entry.assetUrl,entry.src);
-  assert.equal(entry.verifiedOn,'2026-10-25');
+  assert.match(entry.verifiedOn,/^\d{4}-\d{2}-\d{2}$/);
   assert.ok(entry.lessonIds.length>0);
   entry.lessonIds.forEach(id=>assert.ok(lessonIds.has(id),entry.id+': unknown lesson '+id));
   const filename=path.basename(entry.src);
