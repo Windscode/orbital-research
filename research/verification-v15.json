@@ -1,0 +1,80 @@
+{
+  "version": "15.0.0",
+  "date": "2026-11-04",
+  "scope": "跨模块内容可用性与导航审查；PDS 观测文件和 UE 已提交实现的增量深挖。不是全库每条来源重新联网核验。",
+  "findings": [
+    {
+      "problem": "研究索引搜索不包含输出和下载格式。",
+      "resolution": "从独立研究目录检索全部用户可见字段，支持 NFKC 与空格多词；Python、CSV、能量残差、步长求精均有结果。"
+    },
+    {
+      "problem": "情报详情从筛选结果回退，深链可能显示错误来源；默认 URL 不重置子页。",
+      "resolution": "按完整来源库匹配明确 ID，不匹配时显示未找到；当前选择不在筛选时显示说明。hashchange 总是解析默认状态。"
+    },
+    {
+      "problem": "工具页浏览器返回保留研究方案，按钮没有同步地址。",
+      "resolution": "目录和方案按钮同步 URL，缺少有效 plan 时恢复目录。"
+    },
+    {
+      "problem": "路线未接已有 MRO 与热瞬态研究，数据和构造模型标识混用。",
+      "resolution": "共用目录连接研究、知识、工具、任务与路线；标签区分 OBSERVATION / CFD / EPHEMERIS / MODEL，明确热网络未包括电池 SOC。"
+    },
+    {
+      "problem": "个人项目停在 10 月 28 日，最新完整装配与材料场没有实质说明。",
+      "resolution": "只读核对 7 个提交、源码、测试断言与状态记录，新增材料算例、部件初始化和存储改进专题；修正过时字段，不改历史结果日期。"
+    }
+  ],
+  "newData": {
+    "products": [
+      "d04p1.tab",
+      "d05t1.tab"
+    ],
+    "pressureRows": 8,
+    "temperatureRows": 821,
+    "originalFiles": 7,
+    "source": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Galileo/asi.html",
+    "treatment": "保留原始字节、相对时间和行序；仅单位转换、连续选区、端点差商和分段线性梯形时间均值。",
+    "limits": [
+      "P1 传感器温度不是大气温度；未做冲压修正。",
+      "T1 54 个 8 s 间隔未确认为丢包，初始快速变化未删除。",
+      "绝对时间和跨仪器对齐未重建；P2/P3 误差预算未转用。",
+      "descent.dat 是派生拟合剖面，不能当独立实测真值。"
+    ]
+  },
+  "project": {
+    "implementationCommit": "b30bcefeec99c773a2b78e8fbdfe42d0eefdafbe",
+    "historicalAssemblyEntities": 6848,
+    "componentTetrahedra": 84468,
+    "temperatureDofs": 33379,
+    "executedThisTurn": false,
+    "source": "https://industeel.arcelormittal.com/wp-content/uploads/2021/03/DS-INOX-UR304Letoilev2-1.pdf",
+    "limits": "自由伸长是网页独立参考计算；项目规模与运行时间来自已提交历史记录，未重跑 UE，不代表全车耦合或任务完成。"
+  },
+  "validation": {
+    "numerical": [
+      "7 个原文件哈希与字节数、829 行逐项对照",
+      "14 次独立 Python 原 TAB 复算，包含 8 s 区间和两种单位",
+      "严格递增时间、行数、有限数值与非法输入拒绝",
+      "不等间隔线性函数积分参考",
+      "材料六个端点、150°C 插值、四组手算、温区拒绝"
+    ],
+    "browser": [
+      "1440px 桌面、390px 手机布局与横向溢出检查",
+      "压力/温度切换、单位转换、游标、行号选区与实际下载",
+      "15→16 行的 8 s 区间，差商 0.18375°C/s，下载含原始行与来源哈希",
+      "材料 500°C / 2m → 17.280mm；20°C → 0，计算 JSON 下载",
+      "NASA 筛选后 CelesTrak 深链仍显示 CelesTrak 并提示筛选冲突",
+      "情报与工具页面浏览器返回，恢复默认子页",
+      "Python 搜索显示7项",
+      "轨道、热控研究路线可进入已有 MRO 和两节点实验；页面控制台无错误。"
+    ],
+    "automation": "完整 npm test、生产构建和初始包预算检查通过；初始 JS 422468 bytes / gzip 138306 bytes（预算 450000）。所有公开项目 JSON 与产物通过本地路径隐私检查。"
+  },
+  "knownGaps": [
+    "本轮未把所有知识条目和工具变为完整计算课程；其余仍须按真实问题逐项深化。",
+    "其余任务数据入口尚未都冻结为站内可执行研究；未宣称完成所有仪器校准。",
+    "56 型三维模型本轮只运行现有结构与投影回归，没有重建几何。",
+    "部分档案仍以建模准备为主；示意内构不能作为真实零部件设计或材料数据。",
+    "全局样式仍有历史累积，后续宜按页面逐步收敛，而非继续叠加装饰。"
+  ]
+}

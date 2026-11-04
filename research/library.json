@@ -2686,15 +2686,33 @@
       "earthdata"
     ],
     "sourceTitle": "NASA PDS · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
-    "accessedAt": "2026-10-25 04:48:17 UTC",
+    "verifiedOn": "2026-11-04",
     "usageEvidence": [
       {
         "organization": "NASA PDS",
         "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
         "sourceUrl": "https://pds.nasa.gov/",
         "evidenceType": "项目文档（非采用证明）"
+      },
+      {
+        "organization": "NASA PDS Atmospheres Node",
+        "context": "本轮逐文件核查 Galileo ASI 的 P1/T1 表、标签、说明、勘误及误差文档；冻结原字节并在站内读取。任务产品身份和字段解释由这些文件支持，不代表整套 ASI 校准已执行。",
+        "sourceUrl": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Galileo/asi.html",
+        "evidenceType": "任务数据与仪器文档"
       }
+    ],
+    "starterWorkflow": [
+      "从具体任务与仪器页确定数据集身份。本站实例如 Galileo ASI 的 GP-J-ASI-3-ENTRY-V1.0：同时取得 TAB、LBL 和仪器说明，原文件保存 SHA-256。",
+      "先按标签读行数、固定记录长度、列、单位与特殊值。D04P1 是 8×26 字节、三列；D05T1 是 821×15 字节、两列。PDS3 的 LBL 不能当作 PDS4 XML 交给 PDS4 专用解析器。",
+      "逐行保留原时间和原行号。P1 第三列是传感器自身温度；T1 有 54 个 8 s 间隔。未知时钟不补成 UTC，也不按行号把两个仪器拼接。",
+      "只先做可追溯的单产品处理：mbar×100→Pa，或 K−273.15→°C；区间端点差商须使用实际时间差。核对 errata 与 uncert 的适用文件，不能把 P2/P3 误差预算套给 P1/T1。",
+      "用本站观测页导出选区，再下载独立 Python 直接读取原 TAB 复算。记录来源摘要、单位、时间定义、选区和处理规则；需要环境静压或大气模型时另补冲压修正及仪器校准。"
+    ],
+    "starterWorkflowStatus": "Galileo ASI 原文件已保存；本站读取与单序列统计有独立复算。未运行完整仪器校准。",
+    "selectionQuestions": [
+      "这是 PDS3 标签还是 PDS4 标签，解析器是否匹配？",
+      "字段是原始仪器输出、标定量还是派生模型？绝对时钟、质量标志和误差预算是否真的适用于这张表？",
+      "科学产品能否约束当前模型，还是仅提供任务背景？"
     ]
   },
   {

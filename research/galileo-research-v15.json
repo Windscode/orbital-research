@@ -1,0 +1,206 @@
+{
+  "id": "galileo-asi-observation-review-v15",
+  "reviewedOn": "2026-11-04",
+  "scope": "Galileo ASI 观测表阅读、单位换算与单序列差分；不重建进入制导或飞行器动力学。",
+  "status": "原档案已下载，标签已核对，829 条记录逐行按字节列位置解析。",
+  "artifacts": {
+    "dataset": "public/data/galileo-asi/dataset.json",
+    "manifest": "public/data/galileo-asi/manifest.json",
+    "rawDirectory": "public/data/galileo-asi/"
+  },
+  "sources": [
+    {
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/asiinfo.txt",
+      "localFile": "public/data/galileo-asi/asiinfo.txt",
+      "readStatus": "retrieved and read",
+      "role": "instrument-data-description",
+      "sha256": "a295330514fa90c29ff2216392a698c64315bb2c7a85fdb81f905ad11ee4096c"
+    },
+    {
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.tab",
+      "localFile": "public/data/galileo-asi/d04p1.tab",
+      "readStatus": "retrieved and read",
+      "role": "pressure-table",
+      "sha256": "7f29597090c67e10199b29b1974339d0c20ea7c179437da0806223c298d1df4b"
+    },
+    {
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.lbl",
+      "localFile": "public/data/galileo-asi/d04p1.lbl",
+      "readStatus": "retrieved and read",
+      "role": "pressure-label",
+      "sha256": "917713cffd20a7604888ae1ac36bb4d685b36060b2b74bb5c03a94690a4acaa9"
+    },
+    {
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.tab",
+      "localFile": "public/data/galileo-asi/d05t1.tab",
+      "readStatus": "retrieved and read",
+      "role": "atmospheric-temperature-table",
+      "sha256": "e6e0d1b15076c83ab5b60fbb890044312b713c989e906b0e0e15c027946d3411"
+    },
+    {
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.lbl",
+      "localFile": "public/data/galileo-asi/d05t1.lbl",
+      "readStatus": "retrieved and read",
+      "role": "atmospheric-temperature-label",
+      "sha256": "e92ee91429a0cdd9dd9bf71050441e2b7ac80f452af6ced558369662fa302901"
+    },
+    {
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/errata.txt",
+      "localFile": "public/data/galileo-asi/errata.txt",
+      "readStatus": "retrieved and read",
+      "role": "archive-errata",
+      "sha256": "d3e965826deff1c278d270a5b8a5151afac81b74d6637928a308805b03717a4f"
+    },
+    {
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/uncert.txt",
+      "localFile": "public/data/galileo-asi/uncert.txt",
+      "readStatus": "retrieved and read",
+      "role": "P2-P3-uncertainty-budget",
+      "sha256": "508c4cdc042a7974a5059fd165bc77fecf1cf61c1f33135a542c9f3c0485dcc2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "p1-records",
+      "title": "压力表只有 8 次观测",
+      "evidence": [
+        "d04p1.tab",
+        "d04p1.lbl"
+      ],
+      "detail": "8 行、每行 26 字节，记录时间 4.23–32.23 s，间隔 4 s。压力 354.4–473.7 mbar，传感器自身温度由 1.3 降至 0.3 °C。",
+      "display": "显示全部原始记录及记录编号；单位切换后仍可回看原字段。"
+    },
+    {
+      "id": "t1-cadence",
+      "title": "温度表不是等间隔序列",
+      "evidence": [
+        "d05t1.tab",
+        "d05t1.lbl"
+      ],
+      "detail": "821 行、每行 15 字节，记录时间 4.2–3500.2 s。820 个相邻时间差中有 766 个 4 s、54 个 8 s。首个较长区间为第 15→16 行的 60.2→68.2 s；不能用行号乘以 4 代替原时间。",
+      "display": "横轴使用每行实际时间。8 s 区间称为较长采样间隔；未取得成因证据前不标为丢包。"
+    },
+    {
+      "id": "early-temperature",
+      "title": "保留起始温度快速变化",
+      "evidence": [
+        "d05t1.tab"
+      ],
+      "detail": "前四行温度依次为 283、181.86、169.47、129.62 K。最低值是第 4 行 16.2 s 的 129.62 K；最高值是末行 3500.2 s 的 425.12 K。这里记录的是文件中的数值现象，所读标签未给出这些点的有效性标记或变化成因。",
+      "display": "不要自动剔除前几个点，也不要把它们解释为已验证的平衡大气温度剖面。"
+    },
+    {
+      "id": "temperature-separation",
+      "title": "传感器温度与大气温度分开",
+      "evidence": [
+        "d04p1.lbl",
+        "d05t1.lbl",
+        "asiinfo.txt"
+      ],
+      "detail": "P1 第三列属于压力传感器自身温度；T1 第二列来自主大气温度传感器。两类温度不能在同一名称下混用。",
+      "display": "P1 表头写“压力传感器温度”；T1 写“大气温度传感器读数”。"
+    },
+    {
+      "id": "clock",
+      "title": "不补造绝对时钟",
+      "evidence": [
+        "d04p1.lbl",
+        "d05t1.lbl"
+      ],
+      "detail": "P1 标签总述使用下降模式计时，列说明又使用 minor frame 0；其绝对起止包络跨度 27.960 s，而表内跨度 28.000 s。T1 的绝对起止为 UNK，只有采样时间字段。读取的文件不足以无条件配准两个序列。",
+      "display": "两套序列各用原档案时间；P1 标签起止只作档案元数据，不给每行添加 UTC；不把首行相差 0.03 s 当成已知偏移。"
+    },
+    {
+      "id": "pressure-interpretation",
+      "title": "测得压力尚不能直接代入状态方程",
+      "evidence": [
+        "asiinfo.txt"
+      ],
+      "detail": "ASI 说明要求考虑冲压修正，修正依赖下降速度等假设；P1 不需要 P2/P3 使用的温度变化率修正，并不等于已经完成冲压修正。",
+      "display": "显示“档案测得压力”；不以未经确认的 P1–T1 配对推导密度。"
+    },
+    {
+      "id": "uncertainty",
+      "title": "不套用其他通道的误差预算",
+      "evidence": [
+        "uncert.txt",
+        "d04p1.lbl",
+        "d05t1.lbl"
+      ],
+      "detail": "uncert.txt 列出的是 P2/P3 的压力误差项；两个选定表都没有逐行质量标志或不确定度字段。输出小数位只表示表的格式，不能当作仪器精度。",
+      "display": "不默认添加 P1/T1 误差条；保留不确定度资料的适用通道。"
+    },
+    {
+      "id": "errata-scope",
+      "title": "勘误也需要看适用文件",
+      "evidence": [
+        "errata.txt"
+      ],
+      "detail": "勘误列出其他原始、标定、下降、进入和 housekeeping 文件，并未把 D04P1/T1 列为有误产品。",
+      "display": "保留勘误入口，但不把未指向选定产品的警告冒充逐点质量结论。"
+    },
+    {
+      "id": "profile-lineage",
+      "title": "拟合剖面不是另一组独立实测",
+      "evidence": [
+        "asiinfo.txt"
+      ],
+      "detail": "下降剖面源于干绝热线拟合；把它与温度观测比较时应标记其派生关系，不能当独立验证真值。",
+      "display": "本轮只加载两个观测产品，不混入拟合剖面。"
+    }
+  ],
+  "postprocessing": {
+    "unitConversions": [
+      "1 mbar = 100 Pa",
+      "温度摄氏值 = 开尔文值 − 273.15；温差的 K 与 °C 数值相等。"
+    ],
+    "endpointSecant": {
+      "definition": "(末值 − 首值)/(末时间 − 首时间)，必须在同一产品内选择两个不同时间。",
+      "pressureExample": {
+        "firstRow": 1,
+        "lastRow": 8,
+        "deltaPa": 11930,
+        "deltaSeconds": 28,
+        "secantPaPerSecond": 426.07142857142856
+      },
+      "interpretation": "区间平均变化率，不是瞬时导数，不代表飞行速度、加速度或可用控制指令。"
+    },
+    "interpolation": {
+      "optional": true,
+      "method": "只在同一产品内对实际相邻时间点做分段线性插值。",
+      "formula": "y(t) = y0 + (y1 − y0) × (t − t0)/(t1 − t0)",
+      "rules": [
+        "查询恰好落在观测点时返回该观测，不重新拟合。",
+        "拒绝超出产品时间范围的查询。",
+        "结果附相邻记录编号、区间长度及“插值”标记。",
+        "8 s 区间可供数学对照，但不暗示期间存在已验证观测。",
+        "不跨产品插值配准，不由图上连线宣称连续真实剖面。"
+      ]
+    },
+    "export": "CSV/JSON 导出需随附产品标识、列单位、记录号与所选区间；数据文件来源和时间边界不能在导出后消失。"
+  },
+  "validation": {
+    "status": "passed",
+    "recordByteCounts": true,
+    "labelRowCounts": true,
+    "finiteNumbers": true,
+    "timeStrictlyIncreasingWithinEachProduct": true,
+    "rawDataOrderPreserved": true,
+    "pressureEndpointCheck": {
+      "deltaMbar": 119.3,
+      "deltaPa": 11930,
+      "deltaSeconds": 28,
+      "secantPaPerSecond": 426.07142857142856
+    },
+    "temperatureEndpointCheck": {
+      "deltaK": 142.12,
+      "deltaSeconds": 3496,
+      "secantKPerSecond": 0.04065217391304348
+    }
+  },
+  "futureEvidenceNeeded": [
+    "确认跨仪器时钟对应关系的正式归档文件或仪器说明。",
+    "明确针对 P1/T1 的质量说明与不确定度模型，才能讨论逐点误差条。",
+    "若扩展到拟合剖面比较，需要记录拟合数据来源及算法依赖，避免循环验证。"
+  ]
+}

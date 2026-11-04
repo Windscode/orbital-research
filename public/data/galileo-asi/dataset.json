@@ -1,0 +1,3330 @@
+{
+  "pressure": [
+    {
+      "time": 4.23,
+      "pressureMbar": 354.4,
+      "sensorC": 1.3
+    },
+    {
+      "time": 8.23,
+      "pressureMbar": 398.3,
+      "sensorC": 1.2
+    },
+    {
+      "time": 12.23,
+      "pressureMbar": 414.9,
+      "sensorC": 1.1
+    },
+    {
+      "time": 16.23,
+      "pressureMbar": 435.4,
+      "sensorC": 0.9
+    },
+    {
+      "time": 20.23,
+      "pressureMbar": 444.7,
+      "sensorC": 0.8
+    },
+    {
+      "time": 24.23,
+      "pressureMbar": 454.0,
+      "sensorC": 0.6
+    },
+    {
+      "time": 28.23,
+      "pressureMbar": 463.8,
+      "sensorC": 0.5
+    },
+    {
+      "time": 32.23,
+      "pressureMbar": 473.7,
+      "sensorC": 0.3
+    }
+  ],
+  "temperature": [
+    {
+      "time": 4.2,
+      "temperatureK": 283.0
+    },
+    {
+      "time": 8.2,
+      "temperatureK": 181.86
+    },
+    {
+      "time": 12.2,
+      "temperatureK": 169.47
+    },
+    {
+      "time": 16.2,
+      "temperatureK": 129.62
+    },
+    {
+      "time": 20.2,
+      "temperatureK": 130.06
+    },
+    {
+      "time": 24.2,
+      "temperatureK": 130.73
+    },
+    {
+      "time": 28.2,
+      "temperatureK": 131.52
+    },
+    {
+      "time": 32.2,
+      "temperatureK": 132.41
+    },
+    {
+      "time": 36.2,
+      "temperatureK": 133.09
+    },
+    {
+      "time": 40.2,
+      "temperatureK": 133.76
+    },
+    {
+      "time": 44.2,
+      "temperatureK": 134.66
+    },
+    {
+      "time": 48.2,
+      "temperatureK": 135.44
+    },
+    {
+      "time": 52.2,
+      "temperatureK": 136.34
+    },
+    {
+      "time": 56.2,
+      "temperatureK": 137.13
+    },
+    {
+      "time": 60.2,
+      "temperatureK": 137.91
+    },
+    {
+      "time": 68.2,
+      "temperatureK": 139.38
+    },
+    {
+      "time": 72.2,
+      "temperatureK": 140.16
+    },
+    {
+      "time": 76.2,
+      "temperatureK": 140.95
+    },
+    {
+      "time": 80.2,
+      "temperatureK": 141.85
+    },
+    {
+      "time": 84.2,
+      "temperatureK": 142.53
+    },
+    {
+      "time": 88.2,
+      "temperatureK": 143.43
+    },
+    {
+      "time": 92.2,
+      "temperatureK": 144.11
+    },
+    {
+      "time": 96.2,
+      "temperatureK": 144.9
+    },
+    {
+      "time": 100.2,
+      "temperatureK": 145.69
+    },
+    {
+      "time": 104.2,
+      "temperatureK": 146.37
+    },
+    {
+      "time": 108.2,
+      "temperatureK": 147.16
+    },
+    {
+      "time": 112.2,
+      "temperatureK": 147.95
+    },
+    {
+      "time": 116.2,
+      "temperatureK": 148.63
+    },
+    {
+      "time": 120.2,
+      "temperatureK": 149.42
+    },
+    {
+      "time": 124.2,
+      "temperatureK": 150.1
+    },
+    {
+      "time": 132.2,
+      "temperatureK": 151.58
+    },
+    {
+      "time": 136.2,
+      "temperatureK": 152.26
+    },
+    {
+      "time": 140.2,
+      "temperatureK": 153.05
+    },
+    {
+      "time": 144.2,
+      "temperatureK": 153.73
+    },
+    {
+      "time": 148.2,
+      "temperatureK": 154.42
+    },
+    {
+      "time": 152.2,
+      "temperatureK": 155.1
+    },
+    {
+      "time": 156.2,
+      "temperatureK": 155.78
+    },
+    {
+      "time": 160.2,
+      "temperatureK": 156.35
+    },
+    {
+      "time": 164.2,
+      "temperatureK": 157.03
+    },
+    {
+      "time": 168.2,
+      "temperatureK": 157.6
+    },
+    {
+      "time": 172.2,
+      "temperatureK": 158.4
+    },
+    {
+      "time": 176.2,
+      "temperatureK": 159.08
+    },
+    {
+      "time": 180.2,
+      "temperatureK": 159.77
+    },
+    {
+      "time": 184.2,
+      "temperatureK": 160.45
+    },
+    {
+      "time": 188.2,
+      "temperatureK": 161.13
+    },
+    {
+      "time": 196.2,
+      "temperatureK": 162.5
+    },
+    {
+      "time": 200.2,
+      "temperatureK": 163.07
+    },
+    {
+      "time": 204.2,
+      "temperatureK": 163.76
+    },
+    {
+      "time": 208.2,
+      "temperatureK": 164.44
+    },
+    {
+      "time": 212.2,
+      "temperatureK": 165.13
+    },
+    {
+      "time": 216.2,
+      "temperatureK": 165.7
+    },
+    {
+      "time": 220.2,
+      "temperatureK": 166.39
+    },
+    {
+      "time": 224.2,
+      "temperatureK": 166.96
+    },
+    {
+      "time": 228.2,
+      "temperatureK": 167.65
+    },
+    {
+      "time": 232.2,
+      "temperatureK": 168.33
+    },
+    {
+      "time": 236.2,
+      "temperatureK": 168.91
+    },
+    {
+      "time": 240.2,
+      "temperatureK": 169.6
+    },
+    {
+      "time": 244.2,
+      "temperatureK": 170.17
+    },
+    {
+      "time": 248.2,
+      "temperatureK": 170.86
+    },
+    {
+      "time": 252.2,
+      "temperatureK": 171.55
+    },
+    {
+      "time": 260.2,
+      "temperatureK": 172.92
+    },
+    {
+      "time": 264.2,
+      "temperatureK": 173.5
+    },
+    {
+      "time": 268.2,
+      "temperatureK": 174.19
+    },
+    {
+      "time": 272.2,
+      "temperatureK": 174.76
+    },
+    {
+      "time": 276.2,
+      "temperatureK": 175.33
+    },
+    {
+      "time": 280.2,
+      "temperatureK": 175.91
+    },
+    {
+      "time": 284.2,
+      "temperatureK": 176.6
+    },
+    {
+      "time": 288.2,
+      "temperatureK": 177.18
+    },
+    {
+      "time": 292.2,
+      "temperatureK": 177.64
+    },
+    {
+      "time": 296.2,
+      "temperatureK": 178.33
+    },
+    {
+      "time": 300.2,
+      "temperatureK": 178.79
+    },
+    {
+      "time": 304.2,
+      "temperatureK": 179.36
+    },
+    {
+      "time": 308.2,
+      "temperatureK": 180.06
+    },
+    {
+      "time": 312.2,
+      "temperatureK": 180.63
+    },
+    {
+      "time": 316.2,
+      "temperatureK": 181.21
+    },
+    {
+      "time": 324.2,
+      "temperatureK": 182.36
+    },
+    {
+      "time": 328.2,
+      "temperatureK": 182.83
+    },
+    {
+      "time": 332.2,
+      "temperatureK": 183.52
+    },
+    {
+      "time": 336.2,
+      "temperatureK": 183.98
+    },
+    {
+      "time": 340.2,
+      "temperatureK": 184.56
+    },
+    {
+      "time": 344.2,
+      "temperatureK": 185.14
+    },
+    {
+      "time": 348.2,
+      "temperatureK": 185.72
+    },
+    {
+      "time": 352.2,
+      "temperatureK": 186.29
+    },
+    {
+      "time": 356.2,
+      "temperatureK": 186.76
+    },
+    {
+      "time": 360.2,
+      "temperatureK": 187.22
+    },
+    {
+      "time": 364.2,
+      "temperatureK": 187.8
+    },
+    {
+      "time": 368.2,
+      "temperatureK": 188.26
+    },
+    {
+      "time": 372.2,
+      "temperatureK": 188.84
+    },
+    {
+      "time": 376.2,
+      "temperatureK": 189.19
+    },
+    {
+      "time": 380.2,
+      "temperatureK": 189.77
+    },
+    {
+      "time": 388.2,
+      "temperatureK": 190.81
+    },
+    {
+      "time": 392.2,
+      "temperatureK": 191.28
+    },
+    {
+      "time": 396.2,
+      "temperatureK": 191.86
+    },
+    {
+      "time": 400.2,
+      "temperatureK": 192.32
+    },
+    {
+      "time": 404.2,
+      "temperatureK": 192.9
+    },
+    {
+      "time": 408.2,
+      "temperatureK": 193.37
+    },
+    {
+      "time": 412.2,
+      "temperatureK": 193.95
+    },
+    {
+      "time": 416.2,
+      "temperatureK": 194.41
+    },
+    {
+      "time": 420.2,
+      "temperatureK": 194.99
+    },
+    {
+      "time": 424.2,
+      "temperatureK": 195.69
+    },
+    {
+      "time": 428.2,
+      "temperatureK": 196.16
+    },
+    {
+      "time": 432.2,
+      "temperatureK": 196.62
+    },
+    {
+      "time": 436.2,
+      "temperatureK": 197.2
+    },
+    {
+      "time": 440.2,
+      "temperatureK": 197.78
+    },
+    {
+      "time": 444.2,
+      "temperatureK": 198.25
+    },
+    {
+      "time": 452.2,
+      "temperatureK": 199.3
+    },
+    {
+      "time": 456.2,
+      "temperatureK": 199.76
+    },
+    {
+      "time": 460.2,
+      "temperatureK": 200.34
+    },
+    {
+      "time": 464.2,
+      "temperatureK": 200.93
+    },
+    {
+      "time": 468.2,
+      "temperatureK": 201.39
+    },
+    {
+      "time": 472.2,
+      "temperatureK": 201.97
+    },
+    {
+      "time": 476.2,
+      "temperatureK": 202.44
+    },
+    {
+      "time": 480.2,
+      "temperatureK": 202.91
+    },
+    {
+      "time": 484.2,
+      "temperatureK": 203.49
+    },
+    {
+      "time": 488.2,
+      "temperatureK": 203.96
+    },
+    {
+      "time": 492.2,
+      "temperatureK": 204.54
+    },
+    {
+      "time": 496.2,
+      "temperatureK": 205.01
+    },
+    {
+      "time": 500.2,
+      "temperatureK": 205.59
+    },
+    {
+      "time": 504.2,
+      "temperatureK": 206.06
+    },
+    {
+      "time": 508.2,
+      "temperatureK": 206.52
+    },
+    {
+      "time": 516.2,
+      "temperatureK": 207.46
+    },
+    {
+      "time": 520.2,
+      "temperatureK": 208.04
+    },
+    {
+      "time": 524.2,
+      "temperatureK": 208.51
+    },
+    {
+      "time": 528.2,
+      "temperatureK": 208.98
+    },
+    {
+      "time": 532.2,
+      "temperatureK": 209.56
+    },
+    {
+      "time": 536.2,
+      "temperatureK": 210.03
+    },
+    {
+      "time": 540.2,
+      "temperatureK": 210.5
+    },
+    {
+      "time": 544.2,
+      "temperatureK": 210.96
+    },
+    {
+      "time": 548.2,
+      "temperatureK": 211.55
+    },
+    {
+      "time": 552.2,
+      "temperatureK": 211.9
+    },
+    {
+      "time": 556.2,
+      "temperatureK": 212.48
+    },
+    {
+      "time": 560.2,
+      "temperatureK": 212.95
+    },
+    {
+      "time": 564.2,
+      "temperatureK": 213.42
+    },
+    {
+      "time": 568.2,
+      "temperatureK": 213.89
+    },
+    {
+      "time": 572.2,
+      "temperatureK": 214.36
+    },
+    {
+      "time": 580.2,
+      "temperatureK": 215.3
+    },
+    {
+      "time": 584.2,
+      "temperatureK": 215.88
+    },
+    {
+      "time": 588.2,
+      "temperatureK": 216.23
+    },
+    {
+      "time": 592.2,
+      "temperatureK": 216.82
+    },
+    {
+      "time": 596.2,
+      "temperatureK": 217.29
+    },
+    {
+      "time": 600.2,
+      "temperatureK": 217.76
+    },
+    {
+      "time": 604.2,
+      "temperatureK": 218.23
+    },
+    {
+      "time": 608.2,
+      "temperatureK": 218.69
+    },
+    {
+      "time": 612.2,
+      "temperatureK": 219.16
+    },
+    {
+      "time": 616.2,
+      "temperatureK": 219.63
+    },
+    {
+      "time": 620.2,
+      "temperatureK": 219.99
+    },
+    {
+      "time": 624.2,
+      "temperatureK": 220.57
+    },
+    {
+      "time": 628.2,
+      "temperatureK": 221.04
+    },
+    {
+      "time": 632.2,
+      "temperatureK": 221.51
+    },
+    {
+      "time": 636.2,
+      "temperatureK": 221.98
+    },
+    {
+      "time": 644.2,
+      "temperatureK": 222.8
+    },
+    {
+      "time": 648.2,
+      "temperatureK": 223.39
+    },
+    {
+      "time": 652.2,
+      "temperatureK": 223.74
+    },
+    {
+      "time": 656.2,
+      "temperatureK": 224.33
+    },
+    {
+      "time": 660.2,
+      "temperatureK": 224.68
+    },
+    {
+      "time": 664.2,
+      "temperatureK": 225.15
+    },
+    {
+      "time": 668.2,
+      "temperatureK": 225.62
+    },
+    {
+      "time": 672.2,
+      "temperatureK": 226.09
+    },
+    {
+      "time": 676.2,
+      "temperatureK": 226.56
+    },
+    {
+      "time": 680.2,
+      "temperatureK": 227.03
+    },
+    {
+      "time": 684.2,
+      "temperatureK": 227.38
+    },
+    {
+      "time": 688.2,
+      "temperatureK": 227.97
+    },
+    {
+      "time": 692.2,
+      "temperatureK": 228.44
+    },
+    {
+      "time": 696.2,
+      "temperatureK": 228.79
+    },
+    {
+      "time": 700.2,
+      "temperatureK": 229.26
+    },
+    {
+      "time": 708.2,
+      "temperatureK": 230.09
+    },
+    {
+      "time": 712.2,
+      "temperatureK": 230.56
+    },
+    {
+      "time": 716.2,
+      "temperatureK": 231.03
+    },
+    {
+      "time": 720.2,
+      "temperatureK": 231.38
+    },
+    {
+      "time": 724.2,
+      "temperatureK": 231.97
+    },
+    {
+      "time": 728.2,
+      "temperatureK": 232.32
+    },
+    {
+      "time": 732.2,
+      "temperatureK": 232.68
+    },
+    {
+      "time": 736.2,
+      "temperatureK": 233.15
+    },
+    {
+      "time": 740.2,
+      "temperatureK": 233.62
+    },
+    {
+      "time": 744.2,
+      "temperatureK": 234.09
+    },
+    {
+      "time": 748.2,
+      "temperatureK": 234.44
+    },
+    {
+      "time": 752.2,
+      "temperatureK": 234.91
+    },
+    {
+      "time": 756.2,
+      "temperatureK": 235.26
+    },
+    {
+      "time": 760.2,
+      "temperatureK": 235.74
+    },
+    {
+      "time": 764.2,
+      "temperatureK": 236.21
+    },
+    {
+      "time": 772.2,
+      "temperatureK": 237.03
+    },
+    {
+      "time": 776.2,
+      "temperatureK": 237.5
+    },
+    {
+      "time": 780.2,
+      "temperatureK": 237.97
+    },
+    {
+      "time": 784.2,
+      "temperatureK": 238.33
+    },
+    {
+      "time": 788.2,
+      "temperatureK": 238.8
+    },
+    {
+      "time": 792.2,
+      "temperatureK": 239.03
+    },
+    {
+      "time": 796.2,
+      "temperatureK": 239.51
+    },
+    {
+      "time": 800.2,
+      "temperatureK": 239.98
+    },
+    {
+      "time": 804.2,
+      "temperatureK": 240.33
+    },
+    {
+      "time": 808.2,
+      "temperatureK": 240.8
+    },
+    {
+      "time": 812.2,
+      "temperatureK": 241.16
+    },
+    {
+      "time": 816.2,
+      "temperatureK": 241.63
+    },
+    {
+      "time": 820.2,
+      "temperatureK": 241.98
+    },
+    {
+      "time": 824.2,
+      "temperatureK": 242.45
+    },
+    {
+      "time": 828.2,
+      "temperatureK": 242.81
+    },
+    {
+      "time": 836.2,
+      "temperatureK": 243.75
+    },
+    {
+      "time": 840.2,
+      "temperatureK": 244.11
+    },
+    {
+      "time": 844.2,
+      "temperatureK": 244.34
+    },
+    {
+      "time": 848.2,
+      "temperatureK": 244.81
+    },
+    {
+      "time": 852.2,
+      "temperatureK": 245.29
+    },
+    {
+      "time": 856.2,
+      "temperatureK": 245.64
+    },
+    {
+      "time": 860.2,
+      "temperatureK": 245.99
+    },
+    {
+      "time": 864.2,
+      "temperatureK": 246.47
+    },
+    {
+      "time": 868.2,
+      "temperatureK": 246.82
+    },
+    {
+      "time": 872.2,
+      "temperatureK": 247.29
+    },
+    {
+      "time": 876.2,
+      "temperatureK": 247.65
+    },
+    {
+      "time": 880.2,
+      "temperatureK": 248.12
+    },
+    {
+      "time": 884.2,
+      "temperatureK": 248.36
+    },
+    {
+      "time": 888.2,
+      "temperatureK": 248.83
+    },
+    {
+      "time": 892.2,
+      "temperatureK": 249.18
+    },
+    {
+      "time": 900.2,
+      "temperatureK": 249.89
+    },
+    {
+      "time": 904.2,
+      "temperatureK": 250.37
+    },
+    {
+      "time": 908.2,
+      "temperatureK": 250.72
+    },
+    {
+      "time": 912.2,
+      "temperatureK": 251.19
+    },
+    {
+      "time": 916.2,
+      "temperatureK": 251.55
+    },
+    {
+      "time": 920.2,
+      "temperatureK": 251.9
+    },
+    {
+      "time": 924.2,
+      "temperatureK": 252.37
+    },
+    {
+      "time": 928.2,
+      "temperatureK": 252.73
+    },
+    {
+      "time": 932.2,
+      "temperatureK": 253.2
+    },
+    {
+      "time": 936.2,
+      "temperatureK": 253.56
+    },
+    {
+      "time": 940.2,
+      "temperatureK": 253.91
+    },
+    {
+      "time": 944.2,
+      "temperatureK": 254.27
+    },
+    {
+      "time": 948.2,
+      "temperatureK": 254.62
+    },
+    {
+      "time": 952.2,
+      "temperatureK": 255.09
+    },
+    {
+      "time": 956.2,
+      "temperatureK": 255.45
+    },
+    {
+      "time": 964.2,
+      "temperatureK": 256.16
+    },
+    {
+      "time": 968.2,
+      "temperatureK": 256.63
+    },
+    {
+      "time": 972.2,
+      "temperatureK": 256.99
+    },
+    {
+      "time": 976.2,
+      "temperatureK": 257.34
+    },
+    {
+      "time": 980.2,
+      "temperatureK": 257.7
+    },
+    {
+      "time": 984.2,
+      "temperatureK": 258.17
+    },
+    {
+      "time": 988.2,
+      "temperatureK": 258.53
+    },
+    {
+      "time": 992.2,
+      "temperatureK": 258.88
+    },
+    {
+      "time": 996.2,
+      "temperatureK": 259.24
+    },
+    {
+      "time": 1000.2,
+      "temperatureK": 259.59
+    },
+    {
+      "time": 1004.2,
+      "temperatureK": 260.07
+    },
+    {
+      "time": 1008.2,
+      "temperatureK": 260.42
+    },
+    {
+      "time": 1012.2,
+      "temperatureK": 260.66
+    },
+    {
+      "time": 1016.2,
+      "temperatureK": 261.14
+    },
+    {
+      "time": 1020.2,
+      "temperatureK": 261.49
+    },
+    {
+      "time": 1028.2,
+      "temperatureK": 262.32
+    },
+    {
+      "time": 1032.2,
+      "temperatureK": 262.56
+    },
+    {
+      "time": 1036.2,
+      "temperatureK": 263.03
+    },
+    {
+      "time": 1040.2,
+      "temperatureK": 263.27
+    },
+    {
+      "time": 1044.2,
+      "temperatureK": 263.74
+    },
+    {
+      "time": 1048.2,
+      "temperatureK": 264.1
+    },
+    {
+      "time": 1052.2,
+      "temperatureK": 264.46
+    },
+    {
+      "time": 1056.2,
+      "temperatureK": 264.93
+    },
+    {
+      "time": 1060.2,
+      "temperatureK": 265.17
+    },
+    {
+      "time": 1064.2,
+      "temperatureK": 265.64
+    },
+    {
+      "time": 1068.2,
+      "temperatureK": 266.0
+    },
+    {
+      "time": 1072.2,
+      "temperatureK": 266.35
+    },
+    {
+      "time": 1076.2,
+      "temperatureK": 266.71
+    },
+    {
+      "time": 1080.2,
+      "temperatureK": 267.07
+    },
+    {
+      "time": 1084.2,
+      "temperatureK": 267.42
+    },
+    {
+      "time": 1092.2,
+      "temperatureK": 268.13
+    },
+    {
+      "time": 1096.2,
+      "temperatureK": 268.49
+    },
+    {
+      "time": 1100.2,
+      "temperatureK": 268.85
+    },
+    {
+      "time": 1104.2,
+      "temperatureK": 269.2
+    },
+    {
+      "time": 1108.2,
+      "temperatureK": 269.56
+    },
+    {
+      "time": 1112.2,
+      "temperatureK": 269.92
+    },
+    {
+      "time": 1116.2,
+      "temperatureK": 270.27
+    },
+    {
+      "time": 1120.2,
+      "temperatureK": 270.63
+    },
+    {
+      "time": 1124.2,
+      "temperatureK": 270.99
+    },
+    {
+      "time": 1128.2,
+      "temperatureK": 271.34
+    },
+    {
+      "time": 1132.2,
+      "temperatureK": 271.7
+    },
+    {
+      "time": 1136.2,
+      "temperatureK": 272.06
+    },
+    {
+      "time": 1140.2,
+      "temperatureK": 272.53
+    },
+    {
+      "time": 1144.2,
+      "temperatureK": 272.89
+    },
+    {
+      "time": 1148.2,
+      "temperatureK": 273.24
+    },
+    {
+      "time": 1156.2,
+      "temperatureK": 273.84
+    },
+    {
+      "time": 1160.2,
+      "temperatureK": 274.19
+    },
+    {
+      "time": 1164.2,
+      "temperatureK": 274.55
+    },
+    {
+      "time": 1168.2,
+      "temperatureK": 274.91
+    },
+    {
+      "time": 1172.2,
+      "temperatureK": 275.26
+    },
+    {
+      "time": 1176.2,
+      "temperatureK": 275.62
+    },
+    {
+      "time": 1180.2,
+      "temperatureK": 275.98
+    },
+    {
+      "time": 1184.2,
+      "temperatureK": 276.33
+    },
+    {
+      "time": 1188.2,
+      "temperatureK": 276.69
+    },
+    {
+      "time": 1192.2,
+      "temperatureK": 276.93
+    },
+    {
+      "time": 1196.2,
+      "temperatureK": 277.28
+    },
+    {
+      "time": 1200.2,
+      "temperatureK": 277.64
+    },
+    {
+      "time": 1204.2,
+      "temperatureK": 278.0
+    },
+    {
+      "time": 1208.2,
+      "temperatureK": 278.35
+    },
+    {
+      "time": 1212.2,
+      "temperatureK": 278.71
+    },
+    {
+      "time": 1220.2,
+      "temperatureK": 279.42
+    },
+    {
+      "time": 1224.2,
+      "temperatureK": 279.66
+    },
+    {
+      "time": 1228.2,
+      "temperatureK": 280.13
+    },
+    {
+      "time": 1232.2,
+      "temperatureK": 280.37
+    },
+    {
+      "time": 1236.2,
+      "temperatureK": 280.73
+    },
+    {
+      "time": 1240.2,
+      "temperatureK": 281.08
+    },
+    {
+      "time": 1244.2,
+      "temperatureK": 281.44
+    },
+    {
+      "time": 1248.2,
+      "temperatureK": 281.8
+    },
+    {
+      "time": 1252.2,
+      "temperatureK": 282.15
+    },
+    {
+      "time": 1256.2,
+      "temperatureK": 282.39
+    },
+    {
+      "time": 1260.2,
+      "temperatureK": 282.75
+    },
+    {
+      "time": 1264.2,
+      "temperatureK": 283.11
+    },
+    {
+      "time": 1268.2,
+      "temperatureK": 283.46
+    },
+    {
+      "time": 1272.2,
+      "temperatureK": 283.82
+    },
+    {
+      "time": 1276.2,
+      "temperatureK": 284.18
+    },
+    {
+      "time": 1284.2,
+      "temperatureK": 284.77
+    },
+    {
+      "time": 1288.2,
+      "temperatureK": 285.13
+    },
+    {
+      "time": 1292.2,
+      "temperatureK": 285.48
+    },
+    {
+      "time": 1296.2,
+      "temperatureK": 285.84
+    },
+    {
+      "time": 1300.2,
+      "temperatureK": 286.08
+    },
+    {
+      "time": 1304.2,
+      "temperatureK": 286.44
+    },
+    {
+      "time": 1308.2,
+      "temperatureK": 286.79
+    },
+    {
+      "time": 1312.2,
+      "temperatureK": 287.15
+    },
+    {
+      "time": 1316.2,
+      "temperatureK": 287.39
+    },
+    {
+      "time": 1320.2,
+      "temperatureK": 287.74
+    },
+    {
+      "time": 1324.2,
+      "temperatureK": 288.1
+    },
+    {
+      "time": 1328.2,
+      "temperatureK": 288.34
+    },
+    {
+      "time": 1332.2,
+      "temperatureK": 288.7
+    },
+    {
+      "time": 1336.2,
+      "temperatureK": 289.17
+    },
+    {
+      "time": 1340.2,
+      "temperatureK": 289.41
+    },
+    {
+      "time": 1348.2,
+      "temperatureK": 290.13
+    },
+    {
+      "time": 1352.2,
+      "temperatureK": 290.36
+    },
+    {
+      "time": 1356.2,
+      "temperatureK": 290.72
+    },
+    {
+      "time": 1360.2,
+      "temperatureK": 291.08
+    },
+    {
+      "time": 1364.2,
+      "temperatureK": 291.32
+    },
+    {
+      "time": 1368.2,
+      "temperatureK": 291.67
+    },
+    {
+      "time": 1372.2,
+      "temperatureK": 292.03
+    },
+    {
+      "time": 1376.2,
+      "temperatureK": 292.39
+    },
+    {
+      "time": 1380.2,
+      "temperatureK": 292.75
+    },
+    {
+      "time": 1384.2,
+      "temperatureK": 292.99
+    },
+    {
+      "time": 1388.2,
+      "temperatureK": 293.34
+    },
+    {
+      "time": 1392.2,
+      "temperatureK": 293.7
+    },
+    {
+      "time": 1396.2,
+      "temperatureK": 293.94
+    },
+    {
+      "time": 1400.2,
+      "temperatureK": 294.3
+    },
+    {
+      "time": 1404.2,
+      "temperatureK": 294.65
+    },
+    {
+      "time": 1412.2,
+      "temperatureK": 295.25
+    },
+    {
+      "time": 1416.2,
+      "temperatureK": 295.61
+    },
+    {
+      "time": 1420.2,
+      "temperatureK": 295.84
+    },
+    {
+      "time": 1424.2,
+      "temperatureK": 296.2
+    },
+    {
+      "time": 1428.2,
+      "temperatureK": 296.56
+    },
+    {
+      "time": 1432.2,
+      "temperatureK": 296.8
+    },
+    {
+      "time": 1436.2,
+      "temperatureK": 297.15
+    },
+    {
+      "time": 1440.2,
+      "temperatureK": 297.39
+    },
+    {
+      "time": 1444.2,
+      "temperatureK": 297.75
+    },
+    {
+      "time": 1448.2,
+      "temperatureK": 297.99
+    },
+    {
+      "time": 1452.2,
+      "temperatureK": 298.47
+    },
+    {
+      "time": 1456.2,
+      "temperatureK": 298.7
+    },
+    {
+      "time": 1460.2,
+      "temperatureK": 298.94
+    },
+    {
+      "time": 1464.2,
+      "temperatureK": 299.3
+    },
+    {
+      "time": 1468.2,
+      "temperatureK": 299.66
+    },
+    {
+      "time": 1476.2,
+      "temperatureK": 300.25
+    },
+    {
+      "time": 1480.2,
+      "temperatureK": 300.61
+    },
+    {
+      "time": 1484.2,
+      "temperatureK": 300.85
+    },
+    {
+      "time": 1488.2,
+      "temperatureK": 301.21
+    },
+    {
+      "time": 1492.2,
+      "temperatureK": 301.44
+    },
+    {
+      "time": 1496.2,
+      "temperatureK": 301.8
+    },
+    {
+      "time": 1500.2,
+      "temperatureK": 302.04
+    },
+    {
+      "time": 1504.2,
+      "temperatureK": 302.4
+    },
+    {
+      "time": 1508.2,
+      "temperatureK": 302.76
+    },
+    {
+      "time": 1512.2,
+      "temperatureK": 303.0
+    },
+    {
+      "time": 1516.2,
+      "temperatureK": 303.35
+    },
+    {
+      "time": 1520.2,
+      "temperatureK": 303.59
+    },
+    {
+      "time": 1524.2,
+      "temperatureK": 303.95
+    },
+    {
+      "time": 1528.2,
+      "temperatureK": 304.19
+    },
+    {
+      "time": 1532.2,
+      "temperatureK": 304.55
+    },
+    {
+      "time": 1540.2,
+      "temperatureK": 305.14
+    },
+    {
+      "time": 1544.2,
+      "temperatureK": 305.5
+    },
+    {
+      "time": 1548.2,
+      "temperatureK": 305.74
+    },
+    {
+      "time": 1552.2,
+      "temperatureK": 306.1
+    },
+    {
+      "time": 1556.2,
+      "temperatureK": 306.34
+    },
+    {
+      "time": 1560.2,
+      "temperatureK": 306.58
+    },
+    {
+      "time": 1564.2,
+      "temperatureK": 306.93
+    },
+    {
+      "time": 1568.2,
+      "temperatureK": 307.29
+    },
+    {
+      "time": 1572.2,
+      "temperatureK": 307.53
+    },
+    {
+      "time": 1576.2,
+      "temperatureK": 307.77
+    },
+    {
+      "time": 1580.2,
+      "temperatureK": 308.13
+    },
+    {
+      "time": 1584.2,
+      "temperatureK": 308.37
+    },
+    {
+      "time": 1588.2,
+      "temperatureK": 308.72
+    },
+    {
+      "time": 1592.2,
+      "temperatureK": 309.08
+    },
+    {
+      "time": 1596.2,
+      "temperatureK": 309.32
+    },
+    {
+      "time": 1604.2,
+      "temperatureK": 310.04
+    },
+    {
+      "time": 1608.2,
+      "temperatureK": 310.28
+    },
+    {
+      "time": 1612.2,
+      "temperatureK": 310.51
+    },
+    {
+      "time": 1616.2,
+      "temperatureK": 310.87
+    },
+    {
+      "time": 1620.2,
+      "temperatureK": 311.11
+    },
+    {
+      "time": 1624.2,
+      "temperatureK": 311.47
+    },
+    {
+      "time": 1628.2,
+      "temperatureK": 311.71
+    },
+    {
+      "time": 1632.2,
+      "temperatureK": 312.07
+    },
+    {
+      "time": 1636.2,
+      "temperatureK": 312.31
+    },
+    {
+      "time": 1640.2,
+      "temperatureK": 312.54
+    },
+    {
+      "time": 1644.2,
+      "temperatureK": 312.9
+    },
+    {
+      "time": 1648.2,
+      "temperatureK": 313.14
+    },
+    {
+      "time": 1652.2,
+      "temperatureK": 313.5
+    },
+    {
+      "time": 1656.2,
+      "temperatureK": 313.86
+    },
+    {
+      "time": 1660.2,
+      "temperatureK": 314.1
+    },
+    {
+      "time": 1668.2,
+      "temperatureK": 314.69
+    },
+    {
+      "time": 1672.2,
+      "temperatureK": 314.93
+    },
+    {
+      "time": 1676.2,
+      "temperatureK": 315.29
+    },
+    {
+      "time": 1680.2,
+      "temperatureK": 315.53
+    },
+    {
+      "time": 1684.2,
+      "temperatureK": 315.89
+    },
+    {
+      "time": 1688.2,
+      "temperatureK": 316.13
+    },
+    {
+      "time": 1692.2,
+      "temperatureK": 316.37
+    },
+    {
+      "time": 1696.2,
+      "temperatureK": 316.72
+    },
+    {
+      "time": 1700.2,
+      "temperatureK": 316.96
+    },
+    {
+      "time": 1704.2,
+      "temperatureK": 317.32
+    },
+    {
+      "time": 1708.2,
+      "temperatureK": 317.56
+    },
+    {
+      "time": 1712.2,
+      "temperatureK": 317.92
+    },
+    {
+      "time": 1716.2,
+      "temperatureK": 318.16
+    },
+    {
+      "time": 1720.2,
+      "temperatureK": 318.4
+    },
+    {
+      "time": 1724.2,
+      "temperatureK": 318.76
+    },
+    {
+      "time": 1732.2,
+      "temperatureK": 319.36
+    },
+    {
+      "time": 1736.2,
+      "temperatureK": 319.6
+    },
+    {
+      "time": 1740.2,
+      "temperatureK": 319.96
+    },
+    {
+      "time": 1744.2,
+      "temperatureK": 320.2
+    },
+    {
+      "time": 1748.2,
+      "temperatureK": 320.43
+    },
+    {
+      "time": 1752.2,
+      "temperatureK": 320.67
+    },
+    {
+      "time": 1756.2,
+      "temperatureK": 321.03
+    },
+    {
+      "time": 1760.2,
+      "temperatureK": 321.27
+    },
+    {
+      "time": 1764.2,
+      "temperatureK": 321.63
+    },
+    {
+      "time": 1768.2,
+      "temperatureK": 321.87
+    },
+    {
+      "time": 1772.2,
+      "temperatureK": 322.23
+    },
+    {
+      "time": 1776.2,
+      "temperatureK": 322.47
+    },
+    {
+      "time": 1780.2,
+      "temperatureK": 322.83
+    },
+    {
+      "time": 1784.2,
+      "temperatureK": 323.07
+    },
+    {
+      "time": 1788.2,
+      "temperatureK": 323.31
+    },
+    {
+      "time": 1796.2,
+      "temperatureK": 323.91
+    },
+    {
+      "time": 1800.2,
+      "temperatureK": 324.27
+    },
+    {
+      "time": 1804.2,
+      "temperatureK": 324.39
+    },
+    {
+      "time": 1808.2,
+      "temperatureK": 324.63
+    },
+    {
+      "time": 1812.2,
+      "temperatureK": 324.99
+    },
+    {
+      "time": 1816.2,
+      "temperatureK": 325.23
+    },
+    {
+      "time": 1820.2,
+      "temperatureK": 325.47
+    },
+    {
+      "time": 1824.2,
+      "temperatureK": 325.83
+    },
+    {
+      "time": 1828.2,
+      "temperatureK": 326.07
+    },
+    {
+      "time": 1832.2,
+      "temperatureK": 326.43
+    },
+    {
+      "time": 1836.2,
+      "temperatureK": 326.67
+    },
+    {
+      "time": 1840.2,
+      "temperatureK": 327.03
+    },
+    {
+      "time": 1844.2,
+      "temperatureK": 327.27
+    },
+    {
+      "time": 1848.2,
+      "temperatureK": 327.51
+    },
+    {
+      "time": 1852.2,
+      "temperatureK": 327.75
+    },
+    {
+      "time": 1860.2,
+      "temperatureK": 328.35
+    },
+    {
+      "time": 1864.2,
+      "temperatureK": 328.59
+    },
+    {
+      "time": 1868.2,
+      "temperatureK": 328.95
+    },
+    {
+      "time": 1872.2,
+      "temperatureK": 329.19
+    },
+    {
+      "time": 1876.2,
+      "temperatureK": 329.43
+    },
+    {
+      "time": 1880.2,
+      "temperatureK": 329.79
+    },
+    {
+      "time": 1884.2,
+      "temperatureK": 330.03
+    },
+    {
+      "time": 1888.2,
+      "temperatureK": 330.27
+    },
+    {
+      "time": 1892.2,
+      "temperatureK": 330.5
+    },
+    {
+      "time": 1896.2,
+      "temperatureK": 330.87
+    },
+    {
+      "time": 1900.2,
+      "temperatureK": 331.11
+    },
+    {
+      "time": 1904.2,
+      "temperatureK": 331.35
+    },
+    {
+      "time": 1908.2,
+      "temperatureK": 331.59
+    },
+    {
+      "time": 1912.2,
+      "temperatureK": 331.83
+    },
+    {
+      "time": 1916.2,
+      "temperatureK": 332.19
+    },
+    {
+      "time": 1924.2,
+      "temperatureK": 332.67
+    },
+    {
+      "time": 1928.2,
+      "temperatureK": 333.03
+    },
+    {
+      "time": 1932.2,
+      "temperatureK": 333.27
+    },
+    {
+      "time": 1936.2,
+      "temperatureK": 333.51
+    },
+    {
+      "time": 1940.2,
+      "temperatureK": 333.75
+    },
+    {
+      "time": 1944.2,
+      "temperatureK": 334.11
+    },
+    {
+      "time": 1948.2,
+      "temperatureK": 334.35
+    },
+    {
+      "time": 1952.2,
+      "temperatureK": 334.59
+    },
+    {
+      "time": 1956.2,
+      "temperatureK": 334.83
+    },
+    {
+      "time": 1960.2,
+      "temperatureK": 335.19
+    },
+    {
+      "time": 1964.2,
+      "temperatureK": 335.43
+    },
+    {
+      "time": 1968.2,
+      "temperatureK": 335.79
+    },
+    {
+      "time": 1972.2,
+      "temperatureK": 336.03
+    },
+    {
+      "time": 1976.2,
+      "temperatureK": 336.27
+    },
+    {
+      "time": 1980.2,
+      "temperatureK": 336.51
+    },
+    {
+      "time": 1988.2,
+      "temperatureK": 337.12
+    },
+    {
+      "time": 1992.2,
+      "temperatureK": 337.36
+    },
+    {
+      "time": 1996.2,
+      "temperatureK": 337.6
+    },
+    {
+      "time": 2000.2,
+      "temperatureK": 337.84
+    },
+    {
+      "time": 2004.2,
+      "temperatureK": 338.2
+    },
+    {
+      "time": 2008.2,
+      "temperatureK": 338.32
+    },
+    {
+      "time": 2012.2,
+      "temperatureK": 338.68
+    },
+    {
+      "time": 2016.2,
+      "temperatureK": 338.92
+    },
+    {
+      "time": 2020.2,
+      "temperatureK": 339.28
+    },
+    {
+      "time": 2024.2,
+      "temperatureK": 339.52
+    },
+    {
+      "time": 2028.2,
+      "temperatureK": 339.76
+    },
+    {
+      "time": 2032.2,
+      "temperatureK": 340.0
+    },
+    {
+      "time": 2036.2,
+      "temperatureK": 340.24
+    },
+    {
+      "time": 2040.2,
+      "temperatureK": 340.49
+    },
+    {
+      "time": 2044.2,
+      "temperatureK": 340.73
+    },
+    {
+      "time": 2052.2,
+      "temperatureK": 341.33
+    },
+    {
+      "time": 2056.2,
+      "temperatureK": 341.57
+    },
+    {
+      "time": 2060.2,
+      "temperatureK": 341.93
+    },
+    {
+      "time": 2064.2,
+      "temperatureK": 342.17
+    },
+    {
+      "time": 2068.2,
+      "temperatureK": 342.41
+    },
+    {
+      "time": 2072.2,
+      "temperatureK": 342.66
+    },
+    {
+      "time": 2076.2,
+      "temperatureK": 342.9
+    },
+    {
+      "time": 2080.2,
+      "temperatureK": 343.14
+    },
+    {
+      "time": 2084.2,
+      "temperatureK": 343.38
+    },
+    {
+      "time": 2088.2,
+      "temperatureK": 343.62
+    },
+    {
+      "time": 2092.2,
+      "temperatureK": 343.98
+    },
+    {
+      "time": 2096.2,
+      "temperatureK": 344.22
+    },
+    {
+      "time": 2100.2,
+      "temperatureK": 344.46
+    },
+    {
+      "time": 2104.2,
+      "temperatureK": 344.71
+    },
+    {
+      "time": 2108.2,
+      "temperatureK": 344.95
+    },
+    {
+      "time": 2116.2,
+      "temperatureK": 345.55
+    },
+    {
+      "time": 2120.2,
+      "temperatureK": 345.67
+    },
+    {
+      "time": 2124.2,
+      "temperatureK": 346.03
+    },
+    {
+      "time": 2128.2,
+      "temperatureK": 346.27
+    },
+    {
+      "time": 2132.2,
+      "temperatureK": 346.51
+    },
+    {
+      "time": 2136.2,
+      "temperatureK": 346.75
+    },
+    {
+      "time": 2140.2,
+      "temperatureK": 347.0
+    },
+    {
+      "time": 2144.2,
+      "temperatureK": 347.24
+    },
+    {
+      "time": 2148.2,
+      "temperatureK": 347.48
+    },
+    {
+      "time": 2152.2,
+      "temperatureK": 347.84
+    },
+    {
+      "time": 2156.2,
+      "temperatureK": 347.96
+    },
+    {
+      "time": 2160.2,
+      "temperatureK": 348.32
+    },
+    {
+      "time": 2164.2,
+      "temperatureK": 348.56
+    },
+    {
+      "time": 2168.2,
+      "temperatureK": 348.8
+    },
+    {
+      "time": 2172.2,
+      "temperatureK": 349.17
+    },
+    {
+      "time": 2180.2,
+      "temperatureK": 349.65
+    },
+    {
+      "time": 2184.2,
+      "temperatureK": 349.89
+    },
+    {
+      "time": 2188.2,
+      "temperatureK": 350.13
+    },
+    {
+      "time": 2192.2,
+      "temperatureK": 350.38
+    },
+    {
+      "time": 2196.2,
+      "temperatureK": 350.62
+    },
+    {
+      "time": 2200.2,
+      "temperatureK": 350.86
+    },
+    {
+      "time": 2204.2,
+      "temperatureK": 351.1
+    },
+    {
+      "time": 2208.2,
+      "temperatureK": 351.46
+    },
+    {
+      "time": 2212.2,
+      "temperatureK": 351.71
+    },
+    {
+      "time": 2216.2,
+      "temperatureK": 351.95
+    },
+    {
+      "time": 2220.2,
+      "temperatureK": 352.19
+    },
+    {
+      "time": 2224.2,
+      "temperatureK": 352.43
+    },
+    {
+      "time": 2228.2,
+      "temperatureK": 352.67
+    },
+    {
+      "time": 2232.2,
+      "temperatureK": 352.92
+    },
+    {
+      "time": 2236.2,
+      "temperatureK": 353.16
+    },
+    {
+      "time": 2244.2,
+      "temperatureK": 353.76
+    },
+    {
+      "time": 2248.2,
+      "temperatureK": 354.01
+    },
+    {
+      "time": 2252.2,
+      "temperatureK": 354.25
+    },
+    {
+      "time": 2256.2,
+      "temperatureK": 354.49
+    },
+    {
+      "time": 2260.2,
+      "temperatureK": 354.73
+    },
+    {
+      "time": 2264.2,
+      "temperatureK": 354.97
+    },
+    {
+      "time": 2268.2,
+      "temperatureK": 355.34
+    },
+    {
+      "time": 2272.2,
+      "temperatureK": 355.46
+    },
+    {
+      "time": 2276.2,
+      "temperatureK": 355.82
+    },
+    {
+      "time": 2280.2,
+      "temperatureK": 355.94
+    },
+    {
+      "time": 2284.2,
+      "temperatureK": 356.31
+    },
+    {
+      "time": 2288.2,
+      "temperatureK": 356.55
+    },
+    {
+      "time": 2292.2,
+      "temperatureK": 356.79
+    },
+    {
+      "time": 2296.2,
+      "temperatureK": 357.03
+    },
+    {
+      "time": 2300.2,
+      "temperatureK": 357.28
+    },
+    {
+      "time": 2308.2,
+      "temperatureK": 357.76
+    },
+    {
+      "time": 2312.2,
+      "temperatureK": 358.0
+    },
+    {
+      "time": 2316.2,
+      "temperatureK": 358.25
+    },
+    {
+      "time": 2320.2,
+      "temperatureK": 358.49
+    },
+    {
+      "time": 2324.2,
+      "temperatureK": 358.85
+    },
+    {
+      "time": 2328.2,
+      "temperatureK": 359.09
+    },
+    {
+      "time": 2332.2,
+      "temperatureK": 359.34
+    },
+    {
+      "time": 2336.2,
+      "temperatureK": 359.46
+    },
+    {
+      "time": 2340.2,
+      "temperatureK": 359.82
+    },
+    {
+      "time": 2344.2,
+      "temperatureK": 359.94
+    },
+    {
+      "time": 2348.2,
+      "temperatureK": 360.31
+    },
+    {
+      "time": 2352.2,
+      "temperatureK": 360.55
+    },
+    {
+      "time": 2356.2,
+      "temperatureK": 360.79
+    },
+    {
+      "time": 2360.2,
+      "temperatureK": 361.03
+    },
+    {
+      "time": 2364.2,
+      "temperatureK": 361.28
+    },
+    {
+      "time": 2372.2,
+      "temperatureK": 361.76
+    },
+    {
+      "time": 2376.2,
+      "temperatureK": 362.01
+    },
+    {
+      "time": 2380.2,
+      "temperatureK": 362.37
+    },
+    {
+      "time": 2384.2,
+      "temperatureK": 362.61
+    },
+    {
+      "time": 2388.2,
+      "temperatureK": 362.86
+    },
+    {
+      "time": 2392.2,
+      "temperatureK": 362.98
+    },
+    {
+      "time": 2396.2,
+      "temperatureK": 363.22
+    },
+    {
+      "time": 2400.2,
+      "temperatureK": 363.58
+    },
+    {
+      "time": 2404.2,
+      "temperatureK": 363.83
+    },
+    {
+      "time": 2408.2,
+      "temperatureK": 364.07
+    },
+    {
+      "time": 2412.2,
+      "temperatureK": 364.31
+    },
+    {
+      "time": 2416.2,
+      "temperatureK": 364.56
+    },
+    {
+      "time": 2420.2,
+      "temperatureK": 364.8
+    },
+    {
+      "time": 2424.2,
+      "temperatureK": 364.92
+    },
+    {
+      "time": 2428.2,
+      "temperatureK": 365.28
+    },
+    {
+      "time": 2436.2,
+      "temperatureK": 365.89
+    },
+    {
+      "time": 2440.2,
+      "temperatureK": 366.01
+    },
+    {
+      "time": 2444.2,
+      "temperatureK": 366.38
+    },
+    {
+      "time": 2448.2,
+      "temperatureK": 366.62
+    },
+    {
+      "time": 2452.2,
+      "temperatureK": 366.87
+    },
+    {
+      "time": 2456.2,
+      "temperatureK": 367.11
+    },
+    {
+      "time": 2460.2,
+      "temperatureK": 367.35
+    },
+    {
+      "time": 2464.2,
+      "temperatureK": 367.47
+    },
+    {
+      "time": 2468.2,
+      "temperatureK": 367.72
+    },
+    {
+      "time": 2472.2,
+      "temperatureK": 368.08
+    },
+    {
+      "time": 2476.2,
+      "temperatureK": 368.45
+    },
+    {
+      "time": 2480.2,
+      "temperatureK": 368.57
+    },
+    {
+      "time": 2484.2,
+      "temperatureK": 368.81
+    },
+    {
+      "time": 2488.2,
+      "temperatureK": 369.05
+    },
+    {
+      "time": 2492.2,
+      "temperatureK": 369.3
+    },
+    {
+      "time": 2500.2,
+      "temperatureK": 369.79
+    },
+    {
+      "time": 2504.2,
+      "temperatureK": 370.15
+    },
+    {
+      "time": 2508.2,
+      "temperatureK": 370.27
+    },
+    {
+      "time": 2512.2,
+      "temperatureK": 370.52
+    },
+    {
+      "time": 2516.2,
+      "temperatureK": 370.76
+    },
+    {
+      "time": 2520.2,
+      "temperatureK": 371.0
+    },
+    {
+      "time": 2524.2,
+      "temperatureK": 371.37
+    },
+    {
+      "time": 2528.2,
+      "temperatureK": 371.61
+    },
+    {
+      "time": 2532.2,
+      "temperatureK": 371.86
+    },
+    {
+      "time": 2536.2,
+      "temperatureK": 372.1
+    },
+    {
+      "time": 2540.2,
+      "temperatureK": 372.22
+    },
+    {
+      "time": 2544.2,
+      "temperatureK": 372.47
+    },
+    {
+      "time": 2548.2,
+      "temperatureK": 372.71
+    },
+    {
+      "time": 2552.2,
+      "temperatureK": 372.95
+    },
+    {
+      "time": 2556.2,
+      "temperatureK": 373.2
+    },
+    {
+      "time": 2564.2,
+      "temperatureK": 373.69
+    },
+    {
+      "time": 2568.2,
+      "temperatureK": 373.93
+    },
+    {
+      "time": 2572.2,
+      "temperatureK": 374.17
+    },
+    {
+      "time": 2576.2,
+      "temperatureK": 374.42
+    },
+    {
+      "time": 2580.2,
+      "temperatureK": 374.66
+    },
+    {
+      "time": 2584.2,
+      "temperatureK": 374.9
+    },
+    {
+      "time": 2588.2,
+      "temperatureK": 375.15
+    },
+    {
+      "time": 2592.2,
+      "temperatureK": 375.51
+    },
+    {
+      "time": 2596.2,
+      "temperatureK": 375.64
+    },
+    {
+      "time": 2600.2,
+      "temperatureK": 375.88
+    },
+    {
+      "time": 2604.2,
+      "temperatureK": 376.12
+    },
+    {
+      "time": 2608.2,
+      "temperatureK": 376.37
+    },
+    {
+      "time": 2612.2,
+      "temperatureK": 376.61
+    },
+    {
+      "time": 2616.2,
+      "temperatureK": 376.86
+    },
+    {
+      "time": 2620.2,
+      "temperatureK": 377.1
+    },
+    {
+      "time": 2628.2,
+      "temperatureK": 377.59
+    },
+    {
+      "time": 2632.2,
+      "temperatureK": 377.83
+    },
+    {
+      "time": 2636.2,
+      "temperatureK": 378.08
+    },
+    {
+      "time": 2640.2,
+      "temperatureK": 378.32
+    },
+    {
+      "time": 2644.2,
+      "temperatureK": 378.44
+    },
+    {
+      "time": 2648.2,
+      "temperatureK": 378.69
+    },
+    {
+      "time": 2652.2,
+      "temperatureK": 378.93
+    },
+    {
+      "time": 2656.2,
+      "temperatureK": 379.17
+    },
+    {
+      "time": 2660.2,
+      "temperatureK": 379.42
+    },
+    {
+      "time": 2664.2,
+      "temperatureK": 379.79
+    },
+    {
+      "time": 2668.2,
+      "temperatureK": 379.91
+    },
+    {
+      "time": 2672.2,
+      "temperatureK": 380.15
+    },
+    {
+      "time": 2676.2,
+      "temperatureK": 380.4
+    },
+    {
+      "time": 2680.2,
+      "temperatureK": 380.64
+    },
+    {
+      "time": 2684.2,
+      "temperatureK": 380.88
+    },
+    {
+      "time": 2692.2,
+      "temperatureK": 381.37
+    },
+    {
+      "time": 2696.2,
+      "temperatureK": 381.62
+    },
+    {
+      "time": 2700.2,
+      "temperatureK": 381.74
+    },
+    {
+      "time": 2704.2,
+      "temperatureK": 381.99
+    },
+    {
+      "time": 2708.2,
+      "temperatureK": 382.23
+    },
+    {
+      "time": 2712.2,
+      "temperatureK": 382.47
+    },
+    {
+      "time": 2716.2,
+      "temperatureK": 382.72
+    },
+    {
+      "time": 2720.2,
+      "temperatureK": 382.96
+    },
+    {
+      "time": 2724.2,
+      "temperatureK": 383.21
+    },
+    {
+      "time": 2728.2,
+      "temperatureK": 383.45
+    },
+    {
+      "time": 2732.2,
+      "temperatureK": 383.7
+    },
+    {
+      "time": 2736.2,
+      "temperatureK": 383.82
+    },
+    {
+      "time": 2740.2,
+      "temperatureK": 384.07
+    },
+    {
+      "time": 2744.2,
+      "temperatureK": 384.31
+    },
+    {
+      "time": 2748.2,
+      "temperatureK": 384.56
+    },
+    {
+      "time": 2756.2,
+      "temperatureK": 385.05
+    },
+    {
+      "time": 2760.2,
+      "temperatureK": 385.17
+    },
+    {
+      "time": 2764.2,
+      "temperatureK": 385.41
+    },
+    {
+      "time": 2768.2,
+      "temperatureK": 385.66
+    },
+    {
+      "time": 2772.2,
+      "temperatureK": 385.9
+    },
+    {
+      "time": 2776.2,
+      "temperatureK": 386.15
+    },
+    {
+      "time": 2780.2,
+      "temperatureK": 386.39
+    },
+    {
+      "time": 2784.2,
+      "temperatureK": 386.51
+    },
+    {
+      "time": 2788.2,
+      "temperatureK": 386.88
+    },
+    {
+      "time": 2792.2,
+      "temperatureK": 387.13
+    },
+    {
+      "time": 2796.2,
+      "temperatureK": 387.25
+    },
+    {
+      "time": 2800.2,
+      "temperatureK": 387.49
+    },
+    {
+      "time": 2804.2,
+      "temperatureK": 387.62
+    },
+    {
+      "time": 2808.2,
+      "temperatureK": 387.99
+    },
+    {
+      "time": 2812.2,
+      "temperatureK": 388.23
+    },
+    {
+      "time": 2820.2,
+      "temperatureK": 388.48
+    },
+    {
+      "time": 2824.2,
+      "temperatureK": 388.84
+    },
+    {
+      "time": 2828.2,
+      "temperatureK": 389.09
+    },
+    {
+      "time": 2832.2,
+      "temperatureK": 389.21
+    },
+    {
+      "time": 2836.2,
+      "temperatureK": 389.46
+    },
+    {
+      "time": 2840.2,
+      "temperatureK": 389.7
+    },
+    {
+      "time": 2844.2,
+      "temperatureK": 389.95
+    },
+    {
+      "time": 2848.2,
+      "temperatureK": 390.19
+    },
+    {
+      "time": 2852.2,
+      "temperatureK": 390.44
+    },
+    {
+      "time": 2856.2,
+      "temperatureK": 390.56
+    },
+    {
+      "time": 2860.2,
+      "temperatureK": 390.93
+    },
+    {
+      "time": 2864.2,
+      "temperatureK": 391.18
+    },
+    {
+      "time": 2868.2,
+      "temperatureK": 391.3
+    },
+    {
+      "time": 2872.2,
+      "temperatureK": 391.54
+    },
+    {
+      "time": 2876.2,
+      "temperatureK": 391.67
+    },
+    {
+      "time": 2884.2,
+      "temperatureK": 392.28
+    },
+    {
+      "time": 2888.2,
+      "temperatureK": 392.53
+    },
+    {
+      "time": 2892.2,
+      "temperatureK": 392.65
+    },
+    {
+      "time": 2896.2,
+      "temperatureK": 392.9
+    },
+    {
+      "time": 2900.2,
+      "temperatureK": 393.14
+    },
+    {
+      "time": 2904.2,
+      "temperatureK": 393.27
+    },
+    {
+      "time": 2908.2,
+      "temperatureK": 393.51
+    },
+    {
+      "time": 2912.2,
+      "temperatureK": 393.88
+    },
+    {
+      "time": 2916.2,
+      "temperatureK": 394.01
+    },
+    {
+      "time": 2920.2,
+      "temperatureK": 394.25
+    },
+    {
+      "time": 2924.2,
+      "temperatureK": 394.37
+    },
+    {
+      "time": 2928.2,
+      "temperatureK": 394.62
+    },
+    {
+      "time": 2932.2,
+      "temperatureK": 394.99
+    },
+    {
+      "time": 2936.2,
+      "temperatureK": 395.11
+    },
+    {
+      "time": 2940.2,
+      "temperatureK": 395.36
+    },
+    {
+      "time": 2948.2,
+      "temperatureK": 395.85
+    },
+    {
+      "time": 2952.2,
+      "temperatureK": 395.98
+    },
+    {
+      "time": 2956.2,
+      "temperatureK": 396.22
+    },
+    {
+      "time": 2960.2,
+      "temperatureK": 396.47
+    },
+    {
+      "time": 2964.2,
+      "temperatureK": 396.72
+    },
+    {
+      "time": 2968.2,
+      "temperatureK": 396.84
+    },
+    {
+      "time": 2972.2,
+      "temperatureK": 397.09
+    },
+    {
+      "time": 2976.2,
+      "temperatureK": 397.33
+    },
+    {
+      "time": 2980.2,
+      "temperatureK": 397.46
+    },
+    {
+      "time": 2984.2,
+      "temperatureK": 397.83
+    },
+    {
+      "time": 2988.2,
+      "temperatureK": 397.95
+    },
+    {
+      "time": 2992.2,
+      "temperatureK": 398.2
+    },
+    {
+      "time": 2996.2,
+      "temperatureK": 398.44
+    },
+    {
+      "time": 3000.2,
+      "temperatureK": 398.69
+    },
+    {
+      "time": 3004.2,
+      "temperatureK": 398.82
+    },
+    {
+      "time": 3012.2,
+      "temperatureK": 399.31
+    },
+    {
+      "time": 3016.2,
+      "temperatureK": 399.56
+    },
+    {
+      "time": 3020.2,
+      "temperatureK": 399.8
+    },
+    {
+      "time": 3024.2,
+      "temperatureK": 400.05
+    },
+    {
+      "time": 3028.2,
+      "temperatureK": 400.18
+    },
+    {
+      "time": 3032.2,
+      "temperatureK": 400.42
+    },
+    {
+      "time": 3036.2,
+      "temperatureK": 400.55
+    },
+    {
+      "time": 3040.2,
+      "temperatureK": 400.79
+    },
+    {
+      "time": 3044.2,
+      "temperatureK": 401.04
+    },
+    {
+      "time": 3048.2,
+      "temperatureK": 401.29
+    },
+    {
+      "time": 3052.2,
+      "temperatureK": 401.54
+    },
+    {
+      "time": 3056.2,
+      "temperatureK": 401.66
+    },
+    {
+      "time": 3060.2,
+      "temperatureK": 402.03
+    },
+    {
+      "time": 3064.2,
+      "temperatureK": 402.16
+    },
+    {
+      "time": 3068.2,
+      "temperatureK": 402.28
+    },
+    {
+      "time": 3076.2,
+      "temperatureK": 402.9
+    },
+    {
+      "time": 3080.2,
+      "temperatureK": 403.03
+    },
+    {
+      "time": 3084.2,
+      "temperatureK": 403.15
+    },
+    {
+      "time": 3088.2,
+      "temperatureK": 403.4
+    },
+    {
+      "time": 3092.2,
+      "temperatureK": 403.52
+    },
+    {
+      "time": 3096.2,
+      "temperatureK": 403.77
+    },
+    {
+      "time": 3100.2,
+      "temperatureK": 404.02
+    },
+    {
+      "time": 3104.2,
+      "temperatureK": 404.39
+    },
+    {
+      "time": 3108.2,
+      "temperatureK": 404.51
+    },
+    {
+      "time": 3112.2,
+      "temperatureK": 404.76
+    },
+    {
+      "time": 3116.2,
+      "temperatureK": 405.01
+    },
+    {
+      "time": 3120.2,
+      "temperatureK": 405.14
+    },
+    {
+      "time": 3124.2,
+      "temperatureK": 405.26
+    },
+    {
+      "time": 3128.2,
+      "temperatureK": 405.63
+    },
+    {
+      "time": 3132.2,
+      "temperatureK": 405.88
+    },
+    {
+      "time": 3140.2,
+      "temperatureK": 406.26
+    },
+    {
+      "time": 3144.2,
+      "temperatureK": 406.38
+    },
+    {
+      "time": 3148.2,
+      "temperatureK": 406.63
+    },
+    {
+      "time": 3152.2,
+      "temperatureK": 407.0
+    },
+    {
+      "time": 3156.2,
+      "temperatureK": 407.13
+    },
+    {
+      "time": 3160.2,
+      "temperatureK": 407.25
+    },
+    {
+      "time": 3164.2,
+      "temperatureK": 407.5
+    },
+    {
+      "time": 3168.2,
+      "temperatureK": 407.75
+    },
+    {
+      "time": 3172.2,
+      "temperatureK": 407.88
+    },
+    {
+      "time": 3176.2,
+      "temperatureK": 408.13
+    },
+    {
+      "time": 3180.2,
+      "temperatureK": 408.37
+    },
+    {
+      "time": 3184.2,
+      "temperatureK": 408.5
+    },
+    {
+      "time": 3188.2,
+      "temperatureK": 408.75
+    },
+    {
+      "time": 3192.2,
+      "temperatureK": 409.0
+    },
+    {
+      "time": 3196.2,
+      "temperatureK": 409.37
+    },
+    {
+      "time": 3204.2,
+      "temperatureK": 409.63
+    },
+    {
+      "time": 3208.2,
+      "temperatureK": 409.88
+    },
+    {
+      "time": 3212.2,
+      "temperatureK": 410.13
+    },
+    {
+      "time": 3216.2,
+      "temperatureK": 410.25
+    },
+    {
+      "time": 3220.2,
+      "temperatureK": 410.5
+    },
+    {
+      "time": 3224.2,
+      "temperatureK": 410.75
+    },
+    {
+      "time": 3228.2,
+      "temperatureK": 411.0
+    },
+    {
+      "time": 3232.2,
+      "temperatureK": 411.13
+    },
+    {
+      "time": 3236.2,
+      "temperatureK": 411.38
+    },
+    {
+      "time": 3240.2,
+      "temperatureK": 411.51
+    },
+    {
+      "time": 3244.2,
+      "temperatureK": 411.76
+    },
+    {
+      "time": 3248.2,
+      "temperatureK": 412.01
+    },
+    {
+      "time": 3252.2,
+      "temperatureK": 412.26
+    },
+    {
+      "time": 3256.2,
+      "temperatureK": 412.39
+    },
+    {
+      "time": 3260.2,
+      "temperatureK": 412.64
+    },
+    {
+      "time": 3268.2,
+      "temperatureK": 413.02
+    },
+    {
+      "time": 3272.2,
+      "temperatureK": 413.15
+    },
+    {
+      "time": 3276.2,
+      "temperatureK": 413.4
+    },
+    {
+      "time": 3280.2,
+      "temperatureK": 413.65
+    },
+    {
+      "time": 3284.2,
+      "temperatureK": 413.9
+    },
+    {
+      "time": 3288.2,
+      "temperatureK": 414.15
+    },
+    {
+      "time": 3292.2,
+      "temperatureK": 414.28
+    },
+    {
+      "time": 3296.2,
+      "temperatureK": 414.53
+    },
+    {
+      "time": 3300.2,
+      "temperatureK": 414.66
+    },
+    {
+      "time": 3304.2,
+      "temperatureK": 414.91
+    },
+    {
+      "time": 3308.2,
+      "temperatureK": 415.16
+    },
+    {
+      "time": 3312.2,
+      "temperatureK": 415.29
+    },
+    {
+      "time": 3316.2,
+      "temperatureK": 415.42
+    },
+    {
+      "time": 3320.2,
+      "temperatureK": 415.67
+    },
+    {
+      "time": 3324.2,
+      "temperatureK": 415.92
+    },
+    {
+      "time": 3332.2,
+      "temperatureK": 416.43
+    },
+    {
+      "time": 3336.2,
+      "temperatureK": 416.55
+    },
+    {
+      "time": 3340.2,
+      "temperatureK": 416.81
+    },
+    {
+      "time": 3344.2,
+      "temperatureK": 417.06
+    },
+    {
+      "time": 3348.2,
+      "temperatureK": 417.19
+    },
+    {
+      "time": 3352.2,
+      "temperatureK": 417.56
+    },
+    {
+      "time": 3356.2,
+      "temperatureK": 417.69
+    },
+    {
+      "time": 3360.2,
+      "temperatureK": 417.94
+    },
+    {
+      "time": 3364.2,
+      "temperatureK": 418.07
+    },
+    {
+      "time": 3368.2,
+      "temperatureK": 418.33
+    },
+    {
+      "time": 3372.2,
+      "temperatureK": 418.46
+    },
+    {
+      "time": 3376.2,
+      "temperatureK": 418.71
+    },
+    {
+      "time": 3380.2,
+      "temperatureK": 418.96
+    },
+    {
+      "time": 3384.2,
+      "temperatureK": 419.09
+    },
+    {
+      "time": 3388.2,
+      "temperatureK": 419.22
+    },
+    {
+      "time": 3396.2,
+      "temperatureK": 419.73
+    },
+    {
+      "time": 3400.2,
+      "temperatureK": 419.86
+    },
+    {
+      "time": 3404.2,
+      "temperatureK": 420.11
+    },
+    {
+      "time": 3408.2,
+      "temperatureK": 420.24
+    },
+    {
+      "time": 3412.2,
+      "temperatureK": 420.49
+    },
+    {
+      "time": 3416.2,
+      "temperatureK": 420.62
+    },
+    {
+      "time": 3420.2,
+      "temperatureK": 420.88
+    },
+    {
+      "time": 3424.2,
+      "temperatureK": 421.01
+    },
+    {
+      "time": 3428.2,
+      "temperatureK": 421.26
+    },
+    {
+      "time": 3432.2,
+      "temperatureK": 421.39
+    },
+    {
+      "time": 3436.2,
+      "temperatureK": 421.65
+    },
+    {
+      "time": 3440.2,
+      "temperatureK": 422.03
+    },
+    {
+      "time": 3444.2,
+      "temperatureK": 422.16
+    },
+    {
+      "time": 3448.2,
+      "temperatureK": 422.29
+    },
+    {
+      "time": 3452.2,
+      "temperatureK": 422.42
+    },
+    {
+      "time": 3460.2,
+      "temperatureK": 422.93
+    },
+    {
+      "time": 3464.2,
+      "temperatureK": 423.19
+    },
+    {
+      "time": 3468.2,
+      "temperatureK": 423.32
+    },
+    {
+      "time": 3472.2,
+      "temperatureK": 423.45
+    },
+    {
+      "time": 3476.2,
+      "temperatureK": 423.7
+    },
+    {
+      "time": 3480.2,
+      "temperatureK": 423.96
+    },
+    {
+      "time": 3484.2,
+      "temperatureK": 424.09
+    },
+    {
+      "time": 3488.2,
+      "temperatureK": 424.35
+    },
+    {
+      "time": 3492.2,
+      "temperatureK": 424.48
+    },
+    {
+      "time": 3496.2,
+      "temperatureK": 424.74
+    },
+    {
+      "time": 3500.2,
+      "temperatureK": 425.12
+    }
+  ]
+}

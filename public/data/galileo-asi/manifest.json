@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "dataSetId": "GP-J-ASI-3-ENTRY-V1.0",
+  "instrument": "Galileo Probe Atmospheric Structure Instrument (ASI)",
+  "archive": {
+    "organization": "NASA Planetary Data System / Atmospheres Node",
+    "directory": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/",
+    "retrievedOn": "2026-11-04",
+    "retrieval": "Direct HTTPS; response bytes saved unchanged."
+  },
+  "rawFiles": [
+    {
+      "name": "asiinfo.txt",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/asiinfo.txt",
+      "retrievedOn": "2026-11-04",
+      "httpStatus": 200,
+      "bytes": 11522,
+      "sha256": "a295330514fa90c29ff2216392a698c64315bb2c7a85fdb81f905ad11ee4096c",
+      "role": "instrument-data-description",
+      "preservedOriginalBytes": true
+    },
+    {
+      "name": "d04p1.tab",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.tab",
+      "retrievedOn": "2026-11-04",
+      "httpStatus": 200,
+      "bytes": 208,
+      "sha256": "7f29597090c67e10199b29b1974339d0c20ea7c179437da0806223c298d1df4b",
+      "role": "pressure-table",
+      "preservedOriginalBytes": true
+    },
+    {
+      "name": "d04p1.lbl",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d04p1.lbl",
+      "retrievedOn": "2026-11-04",
+      "httpStatus": 200,
+      "bytes": 5120,
+      "sha256": "917713cffd20a7604888ae1ac36bb4d685b36060b2b74bb5c03a94690a4acaa9",
+      "role": "pressure-label",
+      "preservedOriginalBytes": true
+    },
+    {
+      "name": "d05t1.tab",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.tab",
+      "retrievedOn": "2026-11-04",
+      "httpStatus": 200,
+      "bytes": 12315,
+      "sha256": "e6e0d1b15076c83ab5b60fbb890044312b713c989e906b0e0e15c027946d3411",
+      "role": "atmospheric-temperature-table",
+      "preservedOriginalBytes": true
+    },
+    {
+      "name": "d05t1.lbl",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/d05t1.lbl",
+      "retrievedOn": "2026-11-04",
+      "httpStatus": 200,
+      "bytes": 4800,
+      "sha256": "e92ee91429a0cdd9dd9bf71050441e2b7ac80f452af6ced558369662fa302901",
+      "role": "atmospheric-temperature-label",
+      "preservedOriginalBytes": true
+    },
+    {
+      "name": "errata.txt",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/errata.txt",
+      "retrievedOn": "2026-11-04",
+      "httpStatus": 200,
+      "bytes": 3520,
+      "sha256": "d3e965826deff1c278d270a5b8a5151afac81b74d6637928a308805b03717a4f",
+      "role": "archive-errata",
+      "preservedOriginalBytes": true
+    },
+    {
+      "name": "uncert.txt",
+      "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/data/asi/uncert.txt",
+      "retrievedOn": "2026-11-04",
+      "httpStatus": 200,
+      "bytes": 4880,
+      "sha256": "508c4cdc042a7974a5059fd165bc77fecf1cf61c1f33135a542c9f3c0485dcc2",
+      "role": "P2-P3-uncertainty-budget",
+      "preservedOriginalBytes": true
+    }
+  ],
+  "derivedFile": {
+    "name": "dataset.json",
+    "sha256": "38d47c801edfe5ffc2faa8ab0a0cfadb64b056540c170c9abcecb7e1190f924c",
+    "encoding": "UTF-8",
+    "format": "JSON",
+    "derivation": "Fixed-width byte slices from the two TAB files, using each PDS3 label. No filtering, interpolation, smoothing, time alignment, pressure correction, or invented samples.",
+    "schema": {
+      "pressure": {
+        "time": "s, archived P1 time coordinate",
+        "pressureMbar": "mbar, archived measured pressure",
+        "sensorC": "degrees C, pressure-sensor temperature"
+      },
+      "temperature": {
+        "time": "s, archived T1 sample-time coordinate",
+        "temperatureK": "K, primary atmospheric-temperature sensor measurement"
+      }
+    }
+  },
+  "products": {
+    "pressure": {
+      "productId": "D04P1.TAB",
+      "label": "d04p1.lbl",
+      "rowCount": 8,
+      "recordBytes": 26,
+      "rowTerminator": "CRLF",
+      "columns": [
+        {
+          "key": "time",
+          "startByte": 1,
+          "bytes": 5,
+          "format": "F5.2",
+          "unit": "s"
+        },
+        {
+          "key": "pressureMbar",
+          "startByte": 9,
+          "bytes": 6,
+          "format": "F6.1",
+          "unit": "mbar"
+        },
+        {
+          "key": "sensorC",
+          "startByte": 17,
+          "bytes": 5,
+          "format": "F5.1",
+          "unit": "degrees C"
+        }
+      ],
+      "firstRow": {
+        "time": 4.23,
+        "pressureMbar": 354.4,
+        "sensorC": 1.3
+      },
+      "lastRow": {
+        "time": 32.23,
+        "pressureMbar": 473.7,
+        "sensorC": 0.3
+      },
+      "ranges": {
+        "time": [
+          4.23,
+          32.23
+        ],
+        "pressureMbar": [
+          354.4,
+          473.7
+        ],
+        "sensorC": [
+          0.3,
+          1.3
+        ]
+      },
+      "timeStepCounts": [
+        {
+          "seconds": 4,
+          "count": 7
+        }
+      ],
+      "strictlyIncreasingTime": true,
+      "labelStartTime": "1995-12-07T22:08:36.419",
+      "labelStopTime": "1995-12-07T22:09:04.379",
+      "labelEnvelopeSeconds": 27.96,
+      "recordTimeSpanSeconds": 28,
+      "epochStatus": "Ambiguous wording: product note describes descent-mode elapsed time, column description refers to minor frame 0. No UTC reconstruction performed."
+    },
+    "temperature": {
+      "productId": "D05T1.TAB",
+      "label": "d05t1.lbl",
+      "rowCount": 821,
+      "recordBytes": 15,
+      "rowTerminator": "CRLF",
+      "columns": [
+        {
+          "key": "time",
+          "startByte": 1,
+          "bytes": 6,
+          "format": "F6.1",
+          "unit": "s"
+        },
+        {
+          "key": "temperatureK",
+          "startByte": 8,
+          "bytes": 6,
+          "format": "F6.2",
+          "unit": "K"
+        }
+      ],
+      "firstRow": {
+        "time": 4.2,
+        "temperatureK": 283.0
+      },
+      "lastRow": {
+        "time": 3500.2,
+        "temperatureK": 425.12
+      },
+      "ranges": {
+        "time": [
+          4.2,
+          3500.2
+        ],
+        "temperatureK": [
+          129.62,
+          425.12
+        ]
+      },
+      "timeStepCounts": [
+        {
+          "seconds": 4,
+          "count": 766
+        },
+        {
+          "seconds": 8,
+          "count": 54
+        }
+      ],
+      "strictlyIncreasingTime": true,
+      "labelStartTime": "UNK",
+      "labelStopTime": "UNK",
+      "recordTimeSpanSeconds": 3496,
+      "minimum": {
+        "row": 4,
+        "time": 16.2,
+        "temperatureK": 129.62
+      },
+      "maximum": {
+        "row": 821,
+        "time": 3500.2,
+        "temperatureK": 425.12
+      },
+      "longerIntervals": [
+        {
+          "fromRow": 15,
+          "toRow": 16,
+          "fromTime": 60.2,
+          "toTime": 68.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 30,
+          "toRow": 31,
+          "fromTime": 124.2,
+          "toTime": 132.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 45,
+          "toRow": 46,
+          "fromTime": 188.2,
+          "toTime": 196.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 60,
+          "toRow": 61,
+          "fromTime": 252.2,
+          "toTime": 260.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 75,
+          "toRow": 76,
+          "fromTime": 316.2,
+          "toTime": 324.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 90,
+          "toRow": 91,
+          "fromTime": 380.2,
+          "toTime": 388.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 105,
+          "toRow": 106,
+          "fromTime": 444.2,
+          "toTime": 452.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 120,
+          "toRow": 121,
+          "fromTime": 508.2,
+          "toTime": 516.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 135,
+          "toRow": 136,
+          "fromTime": 572.2,
+          "toTime": 580.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 150,
+          "toRow": 151,
+          "fromTime": 636.2,
+          "toTime": 644.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 165,
+          "toRow": 166,
+          "fromTime": 700.2,
+          "toTime": 708.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 180,
+          "toRow": 181,
+          "fromTime": 764.2,
+          "toTime": 772.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 195,
+          "toRow": 196,
+          "fromTime": 828.2,
+          "toTime": 836.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 210,
+          "toRow": 211,
+          "fromTime": 892.2,
+          "toTime": 900.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 225,
+          "toRow": 226,
+          "fromTime": 956.2,
+          "toTime": 964.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 240,
+          "toRow": 241,
+          "fromTime": 1020.2,
+          "toTime": 1028.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 255,
+          "toRow": 256,
+          "fromTime": 1084.2,
+          "toTime": 1092.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 270,
+          "toRow": 271,
+          "fromTime": 1148.2,
+          "toTime": 1156.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 285,
+          "toRow": 286,
+          "fromTime": 1212.2,
+          "toTime": 1220.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 300,
+          "toRow": 301,
+          "fromTime": 1276.2,
+          "toTime": 1284.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 315,
+          "toRow": 316,
+          "fromTime": 1340.2,
+          "toTime": 1348.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 330,
+          "toRow": 331,
+          "fromTime": 1404.2,
+          "toTime": 1412.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 345,
+          "toRow": 346,
+          "fromTime": 1468.2,
+          "toTime": 1476.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 360,
+          "toRow": 361,
+          "fromTime": 1532.2,
+          "toTime": 1540.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 375,
+          "toRow": 376,
+          "fromTime": 1596.2,
+          "toTime": 1604.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 390,
+          "toRow": 391,
+          "fromTime": 1660.2,
+          "toTime": 1668.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 405,
+          "toRow": 406,
+          "fromTime": 1724.2,
+          "toTime": 1732.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 420,
+          "toRow": 421,
+          "fromTime": 1788.2,
+          "toTime": 1796.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 435,
+          "toRow": 436,
+          "fromTime": 1852.2,
+          "toTime": 1860.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 450,
+          "toRow": 451,
+          "fromTime": 1916.2,
+          "toTime": 1924.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 465,
+          "toRow": 466,
+          "fromTime": 1980.2,
+          "toTime": 1988.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 480,
+          "toRow": 481,
+          "fromTime": 2044.2,
+          "toTime": 2052.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 495,
+          "toRow": 496,
+          "fromTime": 2108.2,
+          "toTime": 2116.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 510,
+          "toRow": 511,
+          "fromTime": 2172.2,
+          "toTime": 2180.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 525,
+          "toRow": 526,
+          "fromTime": 2236.2,
+          "toTime": 2244.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 540,
+          "toRow": 541,
+          "fromTime": 2300.2,
+          "toTime": 2308.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 555,
+          "toRow": 556,
+          "fromTime": 2364.2,
+          "toTime": 2372.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 570,
+          "toRow": 571,
+          "fromTime": 2428.2,
+          "toTime": 2436.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 585,
+          "toRow": 586,
+          "fromTime": 2492.2,
+          "toTime": 2500.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 600,
+          "toRow": 601,
+          "fromTime": 2556.2,
+          "toTime": 2564.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 615,
+          "toRow": 616,
+          "fromTime": 2620.2,
+          "toTime": 2628.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 630,
+          "toRow": 631,
+          "fromTime": 2684.2,
+          "toTime": 2692.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 645,
+          "toRow": 646,
+          "fromTime": 2748.2,
+          "toTime": 2756.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 660,
+          "toRow": 661,
+          "fromTime": 2812.2,
+          "toTime": 2820.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 675,
+          "toRow": 676,
+          "fromTime": 2876.2,
+          "toTime": 2884.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 690,
+          "toRow": 691,
+          "fromTime": 2940.2,
+          "toTime": 2948.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 705,
+          "toRow": 706,
+          "fromTime": 3004.2,
+          "toTime": 3012.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 720,
+          "toRow": 721,
+          "fromTime": 3068.2,
+          "toTime": 3076.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 735,
+          "toRow": 736,
+          "fromTime": 3132.2,
+          "toTime": 3140.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 750,
+          "toRow": 751,
+          "fromTime": 3196.2,
+          "toTime": 3204.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 765,
+          "toRow": 766,
+          "fromTime": 3260.2,
+          "toTime": 3268.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 780,
+          "toRow": 781,
+          "fromTime": 3324.2,
+          "toTime": 3332.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 795,
+          "toRow": 796,
+          "fromTime": 3388.2,
+          "toTime": 3396.2,
+          "durationSeconds": 8.0
+        },
+        {
+          "fromRow": 810,
+          "toRow": 811,
+          "fromTime": 3452.2,
+          "toTime": 3460.2,
+          "durationSeconds": 8.0
+        }
+      ],
+      "epochStatus": "Label provides sample time but no defined absolute clock or epoch."
+    }
+  },
+  "interpretation": {
+    "pressure": "P1 measured pressure is not automatically ambient static pressure: ASI documentation requires a ram correction for that interpretation. The archive states P1 does not require the temperature-rate correction used by P2/P3.",
+    "sensorTemperature": "P1 sensorC is the pressure sensor temperature, not atmospheric temperature. T1 is the primary atmospheric-temperature sensor series.",
+    "quality": "Neither selected table supplies a per-record quality flag or uncertainty column. Preserve the initial T1 temperature changes and 8 s intervals; they do not by themselves establish an invalid observation or a lost packet.",
+    "uncertainty": "uncert.txt describes P2/P3 pressure uncertainty terms, not a ready-to-apply P1 or T1 error bar. Numeric output precision is not measurement accuracy.",
+    "errata": "errata.txt lists other calibration, descent, entry and housekeeping files; it does not specifically invalidate D04P1 or D05T1.",
+    "derivedProfile": "asiinfo.txt describes the descent profile as derived from a fitted dry adiabat. It is not an independent set of directly measured pressure-temperature points.",
+    "time": "Keep both products on their own archive time axes. The 0.03 s difference between initial numeric time values is not evidence of a known clock offset. Do not pair P1 and T1 by index or round times to manufacture correspondence."
+  },
+  "allowedPostprocessing": [
+    "Exact unit conversions: Pa = 100 × mbar; degrees C = K − 273.15.",
+    "Row selection, actual-time plots, descriptive ranges and within-product endpoint differences.",
+    "Within-product endpoint secant: (y_end − y_start)/(t_end − t_start), only for distinct sample times; not an instantaneous derivative or a vehicle-dynamics estimate.",
+    "Optional within-product piecewise linear interpolation between actual bracketing samples: preserve exact node values, display the bracket width and mark the result as interpolated, prohibit extrapolation."
+  ],
+  "validation": {
+    "status": "passed",
+    "recordByteCounts": true,
+    "labelRowCounts": true,
+    "finiteNumbers": true,
+    "timeStrictlyIncreasingWithinEachProduct": true,
+    "rawDataOrderPreserved": true,
+    "pressureEndpointCheck": {
+      "deltaMbar": 119.3,
+      "deltaPa": 11930,
+      "deltaSeconds": 28,
+      "secantPaPerSecond": 426.07142857142856
+    },
+    "temperatureEndpointCheck": {
+      "deltaK": 142.12,
+      "deltaSeconds": 3496,
+      "secantKPerSecond": 0.04065217391304348
+    }
+  }
+}
