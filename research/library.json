@@ -422,7 +422,7 @@
     "url": "https://github.com/nasa/trick",
     "docsUrl": "https://nasa.github.io/trick/",
     "sourceTitle": "NASA JSC · Trick Simulation Environment",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-11",
     "workflow": [
       "仿真集成",
       "系统仿真",
@@ -444,7 +444,30 @@
         "evidenceType": "项目文档（非采用证明）"
       }
     ],
-    "accessedAt": "2026-10-25 04:43:24 UTC"
+    "accessedAt": "2026-10-25 04:43:24 UTC",
+    "starterWorkflowStatus": "NASA 官方积分教程与 S_define 文档阅读；下述是实施步骤，未在本站构建 Trick。",
+    "starterWorkflow": [
+      "从官方弹道积分教程开始，保留它的常重力、无气动假设和解析解。先用位置、速度的数值—解析差检查调度与积分接线；不要直接把该例称为飞行器六自由度模型。",
+      "把状态导数计算放进 derivative 作业；integration 作业负责 load_state、load_deriv、integrate 和 unload_state，返回本轮积分阶段。积分循环按算法阶段反复调用两类作业；例如 RK4 需要四次导数求值。",
+      "加入位置或速度相关的阻力后，每个积分阶段必须由该阶段的状态重算导数。若只在整帧起点计算一次加速度，即使选了 RK4，也不再是对该非线性方程的标准四阶推进。",
+      "在 S_define 中登记模型、作业类别、周期与积分循环。相同作业类别的 phase 决定先后；引入并行线程后须显式处理共享数据依赖。区分控制采样周期、积分步长和数据显示刷新率。",
+      "输出模型状态、仿真时间与解析误差，并对时间步求精。实时是否跟得上属于执行调度检查；它与物理模型误差和积分收敛分别验证。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "NASA Trick · Numerical Integration Tutorial",
+        "url": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html"
+      },
+      {
+        "title": "NASA Trick · Simulation Definition File",
+        "url": "https://nasa.github.io/trick/documentation/building_a_simulation/Simulation-Definition-File.html"
+      }
+    ],
+    "selectionQuestions": [
+      "需要的是多模型调度框架，还是现成的轨道/气动求解器？",
+      "导数是否在每个积分阶段按当前状态重算？",
+      "多速率与共享状态的读写顺序是否有明确约定？"
+    ]
   },
   {
     "id": "openmdao",
@@ -769,7 +792,7 @@
     "url": "https://ansys.synopsys.com/products/missions/ansys-stk",
     "docsUrl": "https://help.agi.com/",
     "sourceTitle": "Ansys · STK Product Overview / Official Help / License Viewer",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-11",
     "workflow": [
       "任务设计",
       "任务几何",
@@ -781,6 +804,7 @@
     "alternatives": [
       "gmat",
       "freeflyer",
+      "ansys-odtk",
       "orekit"
     ],
     "usageEvidence": [
@@ -800,7 +824,25 @@
         "evidenceType": "项目文档（非采用证明）"
       }
     ],
-    "accessedAt": "2026-10-25 05:39:21 UTC"
+    "accessedAt": "2026-10-25 05:39:21 UTC",
+    "starterWorkflowStatus": "官方 STK 13 / ODTK 联合教学工作流阅读；本站未运行授权软件或案例。",
+    "starterWorkflow": [
+      "以官方 STK_ODTK 教学案例为起点，核对 STK 13 及配套 ODTK 和空间分析授权。先固定预期 LEO 状态与 GEO 机动目标，把计划轨道和发射偏差后的实际估计分开。",
+      "由地面跟踪提供测距、Doppler 和角度观测，交给 ODTK 估计状态。STK 场景里的漂亮轨迹或覆盖结果不包含这一步统计推断。",
+      "把估计结果形成的飞行动力学记录传入 Astrogator，再重新计算后续 GEO 转移机动；传播器、历元和力模型需明确对应。该教程的动力学组件包括大气、引力、太阳光压和第三体项。",
+      "将机动加速度历史反馈给 ODTK，继续处理观测。交接时保存坐标系、时间系统、机动起止和输出间隔；检查的是任务设计—定轨之间的数据传递，不是自动完成真实任务认证。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "Ansys · STK and ODTK 联合任务案例（STK 13）",
+        "url": "https://help.agi.com/stk/Content/training/STK_ODTK.htm"
+      }
+    ],
+    "selectionQuestions": [
+      "问题属于几何与覆盖、机动设计，还是跟踪观测定轨？",
+      "当前授权是否覆盖 Astrogator 和需要的 ODTK 功能？",
+      "外部星历的协方差、历元与坐标系能否随数据一起交接？"
+    ]
   },
   {
     "id": "matlab-aerospace-blockset",
@@ -2121,7 +2163,7 @@
     "title": "FreeFlyer",
     "category": "轨道与任务",
     "kind": "工程软件",
-    "summary": "以任务脚本组织轨道设计和运营分析，连接传播、事件与结果展示。",
+    "summary": "任务脚本中的轨道传播与定轨：区分状态、协方差传播、观测处理和滤波诊断。",
     "details": "FreeFlyer 是 a.i. solutions 的商业航天任务设计与分析软件，官方产品入口强调任务设计、分析和运行场景。研究者可围绕航天器、轨道与事件建立可重复任务流程，输入初始状态、环境、机动和约束，输出状态历史、事件及分析报告。与纯库相比，它提供面向任务的工作环境，但各版本及许可层级实际包含的估计、优化或接口能力应单独核查。个人研究可用于与开放传播器进行一致配置的对照，差异应先排查时间尺度、力模型和事件定义。商业软件的历史任务经验不自动证明新建模型可靠，也不能由产品宣传反推出未公开任务参数。",
     "tags": [
       "任务分析",
@@ -2141,12 +2183,13 @@
     "outputs": "状态历史、任务事件、轨迹分析与报告。",
     "limitations": "专业能力依版本与授权；交叉验证须对齐初值、时间尺度及力模型。",
     "alternatives": [
+      "ansys-odtk",
       "gmat",
       "orekit",
       "tudat"
     ],
     "sourceTitle": "a.i. solutions · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-11",
     "accessedAt": "2026-10-25 04:45:41 UTC",
     "usageEvidence": [
       {
@@ -2155,6 +2198,24 @@
         "sourceUrl": "https://ai-solutions.com/",
         "evidenceType": "项目文档（非采用证明）"
       }
+    ],
+    "starterWorkflowStatus": "官方 Mission 版纳秒精度接口阅读；本站未运行商业软件。",
+    "starterWorkflow": [
+      "先确认 Mission 版授权并使用纳秒精度 KalmanFilterOD 接口。指定初始滤波历元，登记需要估计、作为 consider 参数或忽略的对象；记录状态顺序与协方差单位。",
+      "用 RegisterTrackingDataFile 登记观测文件，逐条 ProcessNextObservation。每条保存时间、观测类型及 GetProcessingStatus 的接受/拒绝/未处理状态；不能把拒绝观测从数据账本中删掉。",
+      "分别读取更新前与更新后残差统计。更新后拟合变小不是独立精度证据；检查初始协方差、ProcessNoiseModel 和对象对应的噪声参数。官方区分每步固定噪声与随传播时长增长的噪声，不可直接把其属性数值当作本站连续谱密度 q。",
+      "改变 StepSize 时同时核对过程噪声语义。LastKalmanGain 的列对应各观测的独立顺序处理，不应直接按一次联合批量更新解释。保存脚本、软件版本、观测筛选与残差输出，才能对比两次运行。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "a.i. solutions · KalmanFilterOD（纳秒精度接口、Mission 版）",
+        "url": "https://ai-solutions.com/_help_Files/kalmanfilterod_nanosecond.htm"
+      }
+    ],
+    "selectionQuestions": [
+      "是否需要估计轨道与参数，还是只需要已知初态的传播？",
+      "观测数据类型、时标与噪声定义是否已固定？",
+      "比较的是更新前创新、更新后残差，还是独立真值误差？"
     ]
   },
   {
@@ -4611,6 +4672,144 @@
         "context": "公开案例展示多套 CFD 程序的 SA 结果，并提供 CFL3D 表面数据与典型配置；属于基准资料，不是本站求解器运行记录。",
         "sourceUrl": "https://tmbwg.github.io/turbmodels/naca0012_val_sa.html",
         "evidenceType": "公开基准与代码对照"
+      }
+    ]
+  },
+  {
+    "id": "ansys-odtk",
+    "title": "Ansys ODTK",
+    "category": "轨道与任务",
+    "kind": "工程软件",
+    "accessModel": "commercial",
+    "summary": "用跟踪观测估计轨道与参数，输出状态、协方差和残差；与 STK 任务几何及机动设计分工。",
+    "details": "ODTK 处理跟踪测量的滤波和后处理平滑。输入除了航天器初态，还包括跟踪站、观测类型、测量误差、动力学与待估参数；输出应同时保留状态、协方差、处理状态和诊断记录。官方帮助支持滤波后的星历及协方差导出，也提供状态、转移矩阵、过程噪声和增益等调试矩阵。平滑使用未来观测改进已过去时刻的估计，不能用作当时实时可用信息的证明。与 STK/Astrogator 联合时，应区分观测定轨、任务设计和机动后的再次估计。",
+    "tags": [
+      "轨道确定",
+      "滤波与平滑",
+      "协方差",
+      "跟踪数据"
+    ],
+    "language": "GUI · 自动化接口",
+    "license": "商业专有许可；具体能力与部署依授权",
+    "url": "https://help.agi.com/odtk/",
+    "docsUrl": "https://help.agi.com/odtk/content/od/ODObjectsFilterOutputControls.htm",
+    "sourceTitle": "Ansys ODTK 13.1 · Filter Output / Smoother / STK 联合教程",
+    "verifiedOn": "2026-11-11",
+    "workflow": [
+      "轨道确定",
+      "任务设计",
+      "验证与不确定性"
+    ],
+    "inputs": "跟踪观测及误差、初态/协方差、动力学、测站和待估参数。",
+    "outputs": "滤波/平滑状态、协方差、残差与处理状态，STK 星历或 CCSDS OEM 等输出。",
+    "limitations": "商业授权；没有真值时仅靠残差不能确认绝对精度。平滑结果包含未来信息，不等同于实时导航结果。",
+    "alternatives": [
+      "freeflyer",
+      "orekit",
+      "gmat",
+      "tudat"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "Ansys",
+        "context": "官方产品教程与帮助文档证明接口及工作流；此处没有据此声称某个具体任务采用该软件。",
+        "sourceUrl": "https://help.agi.com/stk/Content/training/STK_ODTK.htm",
+        "evidenceType": "项目文档（非采用证明）"
+      }
+    ],
+    "starterWorkflowStatus": "ODTK 13.1 官方帮助阅读；未运行商业软件。",
+    "starterWorkflow": [
+      "先把观测弧段、初始状态/协方差、噪声与待估参数固定。运行滤波后保留更新前/后状态与残差，避免只导出一条看起来平滑的轨迹。",
+      "需要后处理平滑时，在 Filter 输出中开启 SmootherData.Generate，保存 .rough。该文件才是平滑器输入；记录时间跨度，不把普通星历文件当作其替代品。",
+      "平滑器从弧段末端向回处理，利用后续观测。如果末段已经没有新观测，其结果不因“平滑”名称而凭空多出信息；对比时要注明实时滤波与事后平滑的可用数据不同。",
+      "配置 STKEphemeris 输出 .e 或 OEM（.oem），另明确是否包括位置或位置—速度协方差。需要排错时打开 Debug.Matrices，按状态名和单位检查 Φ、过程噪声、测量偏导及 K；矩阵日志可能很大，只保留所需窗口。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "ODTK · Filter Output Controls",
+        "url": "https://help.agi.com/odtk/content/od/ODObjectsFilterOutputControls.htm"
+      },
+      {
+        "title": "ODTK · Smoother",
+        "url": "https://help.agi.com/odtk/content/od/ODObjectsSmoother.htm"
+      }
+    ],
+    "selectionQuestions": [
+      "是否确有可用跟踪观测，而不只是轨道初值？",
+      "需要实时滤波还是可使用未来观测的平滑？",
+      "输出协方差的状态顺序、坐标系与单位是否可被下游正确使用？"
+    ]
+  },
+  {
+    "id": "heasarc-swift",
+    "title": "HEASARC · Swift 科学档案",
+    "category": "数据与环境",
+    "kind": "科学数据档案",
+    "summary": "检索 Swift 观测、事件、姿态和处理产品，配合 HEASoft 与 CALDB 重新处理 XRT 数据。",
+    "details": "SWIFTMASTR 按观测记录组织数据，11 位 ObsID 对应一组仪器和辅助文件。应检查仪器曝光、读出模式及实际文件清单。科学档案可以支持观测重处理，不包含重建完整姿控闭环所需的全部工程状态。",
+    "tags": [
+      "Swift",
+      "HEASARC",
+      "XRT",
+      "FITS",
+      "CALDB"
+    ],
+    "language": "英文 / FITS",
+    "license": "公开科学数据；引用任务、数据与实际软件/定标版本",
+    "accessModel": "data",
+    "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html",
+    "docsUrl": "https://swift.gsfc.nasa.gov/archive/archive_start.html",
+    "sourceTitle": "NASA HEASARC / Swift 官方档案指南",
+    "verifiedOn": "2026-11-11",
+    "workflow": [
+      "数据检索",
+      "数据处理",
+      "科学分析"
+    ],
+    "inputs": "目标坐标、日期、仪器和模式；重处理另需 CALDB 与 HEASoft。",
+    "outputs": "原始/清理事件、姿态与辅助文件、日志以及可用高层产品。",
+    "limitations": "本轮核查官方说明，未下载观测 FITS 或运行 HEASoft；产品可用性须逐个 ObsID 核对。",
+    "starterWorkflow": [
+      "通过 SWIFTMASTR 查天区与日期，保存 ObsID 并检查 XRT_Exposure。",
+      "先查看 pob.cat 清单，按需求取得 xrt/event、xrt/hk、auxil 和 log；保留目录结构。",
+      "区分 PC / WT 模式及未筛选、清理后事件；起止日期不直接等于净曝光。",
+      "配置实际软件与 CALDB 版本，使用 xrtpipeline 定标、筛选 GTI、生成产品。",
+      "保存坐标、区域、有效曝光、定标文件名与日志，按这些条件比较重处理结果。"
+    ],
+    "starterWorkflowStatus": "官方文档整理；未执行下载或处理",
+    "starterWorkflowSources": [
+      {
+        "title": "HEASARC · SWIFTMASTR — Swift Master Catalog",
+        "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html"
+      },
+      {
+        "title": "Swift Archive: Getting Started",
+        "url": "https://swift.gsfc.nasa.gov/archive/archive_start.html"
+      },
+      {
+        "title": "Swift Archive Guide · Data files",
+        "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node5.html"
+      },
+      {
+        "title": "HEASoft · xrtpipeline help",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/xrtpipeline.html"
+      },
+      {
+        "title": "Swift XRT Calibration Files: Release Notes History",
+        "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html"
+      }
+    ],
+    "selectionQuestions": [
+      "需要公开科学产品，还是不存在于该包中的完整工程遥测？",
+      "所选模式、曝光、辅助文件与定标是否支持当前分析？"
+    ],
+    "alternatives": [],
+    "usageEvidence": [
+      {
+        "organization": "NASA HEASARC / Swift",
+        "context": "官方科学档案与分析指南；本站根据文件字典整理查询和重处理流程。",
+        "sourceUrl": "https://swift.gsfc.nasa.gov/archive/archive_start.html",
+        "evidenceType": "官方功能文档"
       }
     ]
   }

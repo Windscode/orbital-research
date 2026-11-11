@@ -3,7 +3,7 @@ export type MediaKind = '实拍影像' | '官方示意' | '原理图解' | '生�
 export interface ResearchMedia {
   id:string; title:string; src:string; alt:string; caption:string; credit:string;
   sourceUrl:string; assetUrl:string; kind:MediaKind; licenseNote:string;
-  verifiedOn:string; vehicleIds?:string[]; lessonIds?:string[];
+  verifiedOn:string; vehicleIds?:string[]; lessonIds?:string[]; missionIds?:string[];
   focus?:string; fit?:'cover'|'contain'; rightsUrl?:string;
 }
 const documents=import.meta.glob('../research/media-*.json',{eager:true,import:'default'});

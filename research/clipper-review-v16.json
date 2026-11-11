@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "id": "europa-clipper-mission-study",
+  "title": "Europa Clipper：从冰壳表面追问地下海洋",
+  "reviewedOn": "2026-11-11",
+  "scope": "面向网站任务专题的资料包；基于本轮已打开的 NASA、JPL、ESA、PDS 和 NAIF 页面。不是任务实测结果、飞行操作程序或工程 CAD。",
+  "status": "行星际巡航；已完成火星飞掠，地球借力与木星科学探测仍为计划",
+  "summary": "Europa Clipper 将研究木卫二是否具备适居条件：液态水在哪里，表面与内部能够交换哪些物质，又有哪些可利用的能量。九种仪器与无线电科学研究分别提供结构、成分和环境证据。",
+  "factPolicy": {
+    "fact": "官方页面直接记载的设计、已发生事件或资料可用性。",
+    "planned": "官方公布但截至核查日尚未发生的目标、观测能力与任务节点。",
+    "interpretation": "本站依据已引来源组织的阅读解释、观测组合或工程含义；不冒充 NASA 的定量结论。",
+    "rule": "仪器能力不写成已取得发现；海洋、喷流、物质循环和生命的证据层级分别说明。不同版本的具体日期或尺寸发生冲突时保留来源口径。"
+  },
+  "repositoryAudit": {
+    "result": "当前 56 个飞行器档案中不存在 Europa Clipper，未找到对应模型或 modelVisualNotes 绑定；不可把此专题包装为已有 3D 档案升级。",
+    "checkedFiles": [
+      "research/vehicles.json",
+      "src/types.ts",
+      "src/ResearchDetails.tsx",
+      "src/VehicleModelRecord.tsx",
+      "src/VehicleExplorer.tsx"
+    ],
+    "currentDetailStructure": "VehicleExtras 依次显示影像、构型依据、三维入口、历史和系统说明；VehicleResearch 显示数据产品及研究问题。实际模型资料字段是 model.review.features/uncertainties，不是 modelVisualNotes。",
+    "concreteGap": "目前的通用档案结构可以列部件，却没有把科学问题、多个仪器的证据关系和一次飞掠的工作过程组织成读者可理解的完整任务。",
+    "recommendedIntegration": "先做独立任务专题，与 Galileo 的历史观测和 Juice 的比较研究相连；使用官方装配照片、仪器构型图及清楚标记的原理图。不宣称新增精确内部模型。",
+    "relatedVehicleIds": [
+      "galileo",
+      "juice"
+    ]
+  },
+  "context": [
+    {
+      "id": "ocean-world",
+      "title": "海洋世界与地球有什么相同，又有什么不同",
+      "text": "地球为我们提供了水、合适化学物质与能量共同支持生命的已知例子。木卫二的候选生境位于冰层之下；其可能的化学能与水岩作用、潮汐加热，以及表面物质向下输送有关。这里的研究重点是这些条件能否同时存在并连通，而不是把地球海洋的生态直接搬过去。",
+      "evidence": "interpretation",
+      "sourceIds": [
+        "science-goals"
+      ]
+    },
+    {
+      "id": "evidence-before-clipper",
+      "title": "海洋证据来自哪里",
+      "text": "Galileo 测得木卫二附近的磁场变化，与导电流体层产生的感应响应相符；结合表面水冰，咸水海洋是重要解释。冰壳裂隙、条带与混沌地形提供地质线索，但并非地下海洋的直接照片。Clipper 将用新的磁场、雷达、重力、成分和地貌观测共同检验内部结构。",
+      "evidence": "interpretation",
+      "sourceIds": [
+        "science-goals",
+        "ecm",
+        "reason",
+        "gravity"
+      ]
+    },
+    {
+      "id": "flyby-architecture",
+      "title": "为什么环绕木星，却一次次飞过木卫二",
+      "text": "木卫二位于木星强辐射环境中。任务采用绕木星的大尺度轨道，只在飞掠窗口进入危险区域，降低长期驻留造成的电子学损伤；防护舱进一步保护敏感电子设备。当前任务基线包含 49 次科学飞掠，可逐步覆盖不同区域。这里没有木卫二着陆器，也不会持续低轨环绕木卫二。",
+      "evidence": "fact-and-planned",
+      "sourceIds": [
+        "tour",
+        "spacecraft",
+        "mission-current"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ice-ocean",
+      "title": "冰壳有多厚，里面是否有水层？",
+      "instrumentIds": [
+        "reason",
+        "ecm",
+        "pims"
+      ],
+      "supportingInvestigationIds": [
+        "gravity-radio"
+      ],
+      "sequence": [
+        "REASON 沿飞掠路径记录雷达回波，寻找冰内反射层与可能的液态水界面。",
+        "ECM 测磁场；PIMS 描述当地等离子体，帮助分离环境扰动与木卫二的感应响应。",
+        "无线电科学根据飞行轨迹受到的引力影响研究潮汐响应，为内部结构提供另一组约束。"
+      ],
+      "whyTogether": "雷达提供沿测线的结构信息，电磁与重力研究约束内部响应；几类证据对材料和几何的敏感性不同，可以检验单一解释是否自洽。",
+      "caveat": "不能把雷达最深设计探测范围当作实际冰厚，也不能由一次磁场异常直接读出唯一的盐度或海深。",
+      "evidence": "interpretation",
+      "sourceIds": [
+        "reason",
+        "ecm",
+        "pims",
+        "gravity"
+      ]
+    },
+    {
+      "id": "exchange",
+      "title": "表面的物质能否告诉我们海洋的化学组成？",
+      "instrumentIds": [
+        "mise",
+        "suda",
+        "maspex",
+        "eis"
+      ],
+      "supportingInvestigationIds": [],
+      "sequence": [
+        "MISE 在地表绘制不同冰、盐与其他物质的光谱分布；EIS 提供这些成分所处的地质背景。",
+        "SUDA 记录飞入探测器的尘粒成分、速度和方向，帮助追溯物质来源。",
+        "MASPEX 分析稀薄气体的分子与同位素信息，再与表面与尘埃资料对照。"
+      ],
+      "whyTogether": "同一物质若同时具有成分、来源位置和地质环境线索，比孤立的一条光谱更能帮助研究物质交换。",
+      "caveat": "表面会被辐射改变，也可能混入其他木星卫星的物质；检测到盐或有机物不等于直接取到了海水，更不等于发现生命。",
+      "evidence": "interpretation",
+      "sourceIds": [
+        "mise",
+        "suda",
+        "maspex",
+        "eis",
+        "science-goals"
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "哪些区域仍在变化，喷流会不会出现？",
+      "instrumentIds": [
+        "eis",
+        "ethemis",
+        "uvs",
+        "maspex",
+        "suda"
+      ],
+      "supportingInvestigationIds": [],
+      "sequence": [
+        "EIS 查找地貌与表面变化，E-THEMIS 测温度分布及冷却行为。",
+        "Europa-UVS 观察大气和可能的喷流，也可利用背景恒星被遮挡时的光谱变化。",
+        "若飞行轨迹遇到相应气体或颗粒，MASPEX 与 SUDA 可补充当地成分测量。"
+      ],
+      "whyTogether": "热异常、地貌、远程气体观测和当地样品需要在地点与时间上相互对应；并不是把几张图叠在一起就证明正在喷发。",
+      "caveat": "较暖区域也需要表面纹理和热惯量解释；喷流属于待搜索目标，不保证在任一次飞掠出现，也不能保证飞行器穿过喷流。",
+      "evidence": "interpretation",
+      "sourceIds": [
+        "eis",
+        "ethemis",
+        "uvs",
+        "maspex",
+        "suda"
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "id": "eis",
+      "name": "EIS · Europa Imaging System",
+      "label": "可见光成像",
+      "measurement": "宽角与窄角相机记录彩色和立体影像；窄角相机可转动指向。",
+      "output": "地貌图像、立体高程与不同观测时期的变化线索。",
+      "role": "把成分、温度与雷达测线放回具体地质位置，研究条带、裂隙和混沌地形的关系。",
+      "caveat": "计划的约 90% 表面、100 m/像素覆盖与局部最高分辨率是不同指标；不能把局部细节能力写成全球覆盖。",
+      "sourceIds": [
+        "eis"
+      ],
+      "evidence": "planned"
+    },
+    {
+      "id": "ethemis",
+      "name": "E-THEMIS · Europa Thermal Emission Imaging System",
+      "label": "热红外成像",
+      "measurement": "用三个红外波段扫描表面热辐射，并研究进入黑夜后的冷却行为。",
+      "output": "温度分布、相对温暖区域与表面热性质线索。",
+      "role": "为可能的新近活动区域提供筛选线索，并帮助解释颗粒或块状表面的差异。",
+      "caveat": "温度异常需要结合日照和表面性质解释，不单独等于地下热源或液态水。",
+      "sourceIds": [
+        "ethemis"
+      ],
+      "evidence": "planned-with-interpretation"
+    },
+    {
+      "id": "uvs",
+      "name": "Europa-UVS · Europa Ultraviolet Spectrograph",
+      "label": "紫外光谱",
+      "measurement": "分析紫外辐射与吸收，可通过恒星掩星搜索气体。",
+      "output": "稀薄大气、表面物质和可能喷流的光谱线索。",
+      "role": "把远程的大气与喷流搜索同当地气体分析连接起来。",
+      "caveat": "遥感搜索与飞行器实际穿过气体是不同观测条件；未看到喷流不等于所有时刻都不存在。",
+      "sourceIds": [
+        "uvs"
+      ],
+      "evidence": "planned-with-interpretation"
+    },
+    {
+      "id": "mise",
+      "name": "MISE · Mapping Imaging Spectrometer for Europa",
+      "label": "红外成分制图",
+      "measurement": "逐行推扫反射红外光，记录同一位置不同波长的强弱。",
+      "output": "地表冰、盐及有机化合物等目标的光谱分布。",
+      "role": "与地貌和颗粒来源对照，研究不同地质单元中的物质及交换过程。",
+      "caveat": "研究的是能被观测到的表层；由表面成分推断地下组成必须考虑辐射改造与外来物质。",
+      "sourceIds": [
+        "mise",
+        "suda"
+      ],
+      "evidence": "planned-with-interpretation"
+    },
+    {
+      "id": "ecm",
+      "name": "ECM · Europa Clipper Magnetometer",
+      "label": "磁场测量",
+      "measurement": "约 8.5 m 伸杆上的三个磁通门传感器测量磁场方向和强度。",
+      "output": "随位置与时间变化的磁场记录。",
+      "role": "与环境模型及 PIMS 协同，提取与内部导电层有关的感应响应。",
+      "caveat": "探测器自身与等离子体都影响磁场；海洋参数来自反演，不是磁力计直接显示的读数。",
+      "sourceIds": [
+        "ecm",
+        "pims"
+      ],
+      "evidence": "planned-with-interpretation"
+    },
+    {
+      "id": "pims",
+      "name": "PIMS · Plasma Instrument for Magnetic Sounding",
+      "label": "等离子体环境",
+      "measurement": "四个法拉第杯测带电粒子形成的电流，约束等离子体密度、温度和流动。",
+      "output": "飞行器附近等离子体的状态与来向信息。",
+      "role": "为 ECM 的磁场解释提供环境修正，避免把等离子体影响全部归入海洋响应。",
+      "caveat": "PIMS 测量当地带电粒子环境，不直接测海水盐度。",
+      "sourceIds": [
+        "pims"
+      ],
+      "evidence": "planned"
+    },
+    {
+      "id": "reason",
+      "name": "REASON · Radar for Europa Assessment and Sounding: Ocean to Near-surface",
+      "label": "冰穿透雷达",
+      "measurement": "以高频和甚高频无线电波探测冰层，测量回波延迟与强度。",
+      "output": "沿飞掠测线的冰内反射结构及表面高程、粗糙度线索。",
+      "role": "寻找冰内结构与可能的水体，补充电磁及引力对内部结构的整体约束。",
+      "caveat": "探测能力依材料和回波传播条件而变；宣传资料中的最深范围是能力描述，不保证处处穿透冰壳抵达海洋。",
+      "sourceIds": [
+        "reason"
+      ],
+      "evidence": "planned-with-interpretation"
+    },
+    {
+      "id": "maspex",
+      "name": "MASPEX · MAss Spectrometer for Planetary EXploration/Europa",
+      "label": "中性气体质谱",
+      "measurement": "收集气体并电离，让离子多次经过漂移路径，以到达时间区分质量。",
+      "output": "当地气体的分子与同位素组成信息。",
+      "role": "研究辐射作用、表面释放与可能的内部物质来源；与 UVS 的远程观测互补。",
+      "caveat": "测到的气体可能由表面辐射过程产生；不能默认全部来自海洋喷流。",
+      "sourceIds": [
+        "maspex"
+      ],
+      "evidence": "planned"
+    },
+    {
+      "id": "suda",
+      "name": "SUDA · SUrface Dust Analyzer",
+      "label": "尘埃成分",
+      "measurement": "测尘粒速度和轨迹，再通过撞击靶产生离子并分析质荷比。",
+      "output": "单颗粒成分、速度和来源方向线索。",
+      "role": "连接地表物质与飞散颗粒，区分木卫二本地与外来物质。",
+      "caveat": "一般撞击溅射也能产生颗粒；尘粒成分不能自动等同于地下海水，更不是生命检验结果。",
+      "sourceIds": [
+        "suda"
+      ],
+      "evidence": "planned-with-interpretation"
+    }
+  ],
+  "supportingInvestigations": [
+    {
+      "id": "gravity-radio",
+      "name": "重力与无线电科学",
+      "measurement": "地面发送无线电信号，飞行器相干转发；地面精密分析多普勒变化。",
+      "output": "飞行器运动与木卫二引力、潮汐形变相关的约束。",
+      "role": "研究内部结构，补充雷达和感应磁场分析。",
+      "caveat": "这项观测使用飞行器通信系统完成，与九种专用科学仪器共同组成探测方案。",
+      "evidence": "planned",
+      "sourceIds": [
+        "gravity"
+      ]
+    }
+  ],
+  "engineeringTradeoffs": [
+    {
+      "id": "vault",
+      "title": "辐射防护舱：保护敏感电子学，还要限制暴露",
+      "constraint": "木卫二附近的高能粒子环境会损伤电子设备。",
+      "design": "铝锌合金防护舱板最厚约 9.2 mm，内部容纳仪器、制导控制和热泵等敏感电子设备；飞掠轨道同时限制强辐射区停留。",
+      "consequence": "防护设计与轨道设计共同承担风险控制；监测累计暴露和设备表现仍是任务工作的一部分。",
+      "caveat": "防护舱集中保护敏感电子设备。各设备的实际屏蔽路径和辐射寿命，还取决于位置、材料和周围结构。",
+      "sourceIds": [
+        "spacecraft",
+        "tour"
+      ],
+      "evidence": "fact-with-interpretation"
+    },
+    {
+      "id": "arrays",
+      "title": "太阳翼：木星距离与辐射退化决定展开尺度",
+      "constraint": "木星远离太阳，太阳翼还会随辐射暴露退化。",
+      "design": "两侧各五块面板，总发电面积约 102 m²；翼尖跨度约 30.5 m。官方设计目标是整个主任务至少提供 700 W。",
+      "consequence": "同一副太阳翼在不同日照距离、展开状态和任务阶段具有不同的可用输出。木星阶段的电源预算需要采用当地光照与辐射退化条件。",
+      "caveat": "700 W 是主任务设计目标；当前公开资料没有提供本专题核查日的实测电源遥测。",
+      "sourceIds": [
+        "spacecraft"
+      ],
+      "evidence": "fact-with-interpretation"
+    },
+    {
+      "id": "radar-antennas",
+      "title": "雷达天线：附着在太阳翼上的另一套观测系统",
+      "constraint": "冰层探测需要向木卫二发射并接收雷达信号。",
+      "design": "REASON 天线从太阳翼两侧伸出，构成明显有别于通信碟形天线的细长结构；使用两个频段。",
+      "consequence": "太阳翼同时承载电源与雷达结构；图中向外伸展的磁强计杆则为另一套测量服务。相似的外形特征可以承担不同系统职责。",
+      "caveat": "冰温、成分与粗糙度都会影响回波传播和穿透深度。公开构型图展示外部布置，内部馈线仍需工程图才能重建。",
+      "sourceIds": [
+        "spacecraft",
+        "reason",
+        "instrument-diagram"
+      ],
+      "evidence": "fact-with-interpretation"
+    },
+    {
+      "id": "hga",
+      "title": "高增益天线：对地通信、太阳遮挡和飞掠指向",
+      "constraint": "对地通信、近太阳段热环境与面向木卫二的科学观测需要不同姿态。",
+      "design": "3 m 高增益碟形天线用于对地通信；另有七副较小天线提供通信冗余和无线电科学能力。近太阳巡航可用高增益天线遮阳；飞掠时它可能不朝向地球。",
+      "consequence": "巡航遮阳、科学飞掠与对地回传需要协调姿态和工作时段。天线指向地球、仪器面向地表和太阳翼获得日照，并不总能由同一姿态同时满足。",
+      "caveat": "七副较小天线承担不同用途。公开构型说明未给出本次核查所需的完整链路速率、存储容量和逐时姿态计划。",
+      "sourceIds": [
+        "spacecraft"
+      ],
+      "evidence": "fact-with-interpretation"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "launch",
+      "date": "2024-10-14",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "发射，离开地球",
+      "detail": "Falcon Heavy 从肯尼迪航天中心发射 Europa Clipper。",
+      "sourceIds": [
+        "mission-current"
+      ]
+    },
+    {
+      "id": "mars",
+      "date": "2025-03-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "火星引力助推",
+      "detail": "飞越火星，官方事后记录的最近高度约 884 km。这次相遇降低了其日心速度并调整轨迹，指向下一次地球借力；不能把所有引力助推都描述成加速。",
+      "sourceIds": [
+        "mars-completed"
+      ]
+    },
+    {
+      "id": "earth",
+      "date": "2026-12",
+      "datePrecision": "month",
+      "status": "planned",
+      "title": "返回地球附近借力",
+      "detail": "截至核查日尚未发生。NASA 当前任务页写 2026-12-03；另一官方活动清单仍列 12-01，故专题时间轴保留月份并把具体日期作为待临近复核项。",
+      "sourceIds": [
+        "mission-current",
+        "schedule-conflict"
+      ]
+    },
+    {
+      "id": "jupiter",
+      "date": "2030-04",
+      "datePrecision": "month",
+      "status": "planned",
+      "title": "抵达木星系统",
+      "detail": "计划在 2030 年 4 月进入木星轨道，为后续冰卫星飞掠与木卫二科学探测建立巡游轨道。",
+      "sourceIds": [
+        "mission-current"
+      ]
+    },
+    {
+      "id": "tour",
+      "date": "2030–2034",
+      "datePrecision": "planned-range",
+      "status": "planned",
+      "title": "木星系统科学巡游",
+      "detail": "发射前任务基线为 49 次专门科学飞掠木卫二，并利用其他卫星飞掠塑造轨道；实际序列需随正式任务更新复核。",
+      "sourceIds": [
+        "tour"
+      ]
+    },
+    {
+      "id": "disposal",
+      "date": "主任务结束后",
+      "datePrecision": "phase",
+      "status": "planned-baseline",
+      "title": "避免意外污染木卫二",
+      "detail": "公开任务基线采用受控撞击木卫三结束飞行器任务，以降低污染木卫二的风险；这是预案，不是已经执行的事件。",
+      "sourceIds": [
+        "tour"
+      ]
+    }
+  ],
+  "relatedMissions": [
+    {
+      "vehicleId": "galileo",
+      "title": "Galileo：已经取得的磁场和地貌证据",
+      "detail": "从历史磁场和地貌观测出发，理解导电层与表面地质如何形成新的任务问题；还可继续查阅本站的 Galileo 大气观测资料。",
+      "sourceIds": [
+        "science-goals"
+      ]
+    },
+    {
+      "vehicleId": "juice",
+      "title": "Juice：同一系统中的另一种观察路线",
+      "detail": "Clipper 以木卫二为中心；Juice 着重木卫三并研究木星及其冰卫星系统。不同位置和倾角有机会提供互补环境观测，但具体联合观测仍需实际轨迹与操作计划支持。",
+      "sourceIds": [
+        "esa-complement"
+      ]
+    }
+  ],
+  "dataProducts": [
+    {
+      "id": "suda-ground-cal",
+      "title": "SUDA 地面定标档案",
+      "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn:nasa:pds:clipper.sud_ground_cal&version=1.0",
+      "accessUrl": "https://sbn.psi.edu/pds/resource/clipper/suda_ground_cal.html",
+      "available": "已核查到公开 PDS bundle，DOI 10.26033/xaky-md22；包含定标、部分处理、已定标、housekeeping 和文档集合。",
+      "usefulFor": "先读仪器文档和产品标签，理解颗粒撞击信号、定标过程及产品层级，再选择一个文件练习读取。",
+      "boundary": "档案所列采集时间为 2022-07 至 2022-08 的地面定标；2026 是该归档的出版年份。它不是 2026 年在木卫二取得的尘埃或生命数据。",
+      "sourceIds": [
+        "pds-suda",
+        "suda-node"
+      ]
+    },
+    {
+      "id": "spice",
+      "title": "NAIF 的 Europa Clipper SPICE 几何资料",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/EUROPACLIPPER/kernels/",
+      "available": "任务 kernels 目录已公开；本轮核查目录入口，未下载和验证具体核文件覆盖区间。",
+      "usefulFor": "阅读选定核文件注释，区分星历、姿态、仪器参考系、时钟与闰秒；保存文件名、版本、覆盖期后研究观测几何。",
+      "boundary": "目录存在并不表示每个时刻都有重建姿态；预测轨迹不能当作实测轨迹。几何核也不是图像、光谱或海洋探测结果。",
+      "sourceIds": [
+        "naif",
+        "naif-kernels"
+      ]
+    },
+    {
+      "id": "public-documents",
+      "title": "任务与仪器官方文档",
+      "url": "https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/",
+      "available": "公开任务说明、仪器原理、航天器尺寸与构型图。",
+      "usefulFor": "据此组织系统功能和公开尺寸口径，追踪具体仪器团队与后续 PDS 发布。",
+      "boundary": "发射前 press kit 是设计与计划快照；不包含完整结构 CAD、内部线缆、板级电子学、精确惯量或实时健康遥测。新闻照片不能据此变成制造尺寸图。",
+      "sourceIds": [
+        "tour",
+        "spacecraft",
+        "instrument-diagram"
+      ]
+    }
+  ],
+  "visualizations": [
+    {
+      "id": "instrument-map",
+      "title": "从官方两侧构型图选择仪器",
+      "behavior": "点击仪器名称时显示直接测量、产物、协同角色与限制；允许按三个科学问题高亮多台仪器。",
+      "evidenceBoundary": "使用官方构型概念图，不把图上的透视像素当工程尺寸；未制作的三维模型不要提供空入口。",
+      "sourceIds": [
+        "instrument-diagram"
+      ]
+    },
+    {
+      "id": "flyby-vs-orbit",
+      "title": "短时进入辐射区的飞掠示意",
+      "behavior": "以木星、木卫二轨道和一条示意巡游路径说明进入/离开强辐射区，连到 vault 与科学窗口说明。",
+      "evidenceBoundary": "这是定性示意；辐射色带不能标成测得剂量，示意轨迹不能标成实际星历。",
+      "sourceIds": [
+        "tour"
+      ]
+    },
+    {
+      "id": "evidence-stack",
+      "title": "同一个区域的地貌、成分与温度",
+      "behavior": "用三层概念示意解释 EIS、MISE、E-THEMIS 各自提供什么；图例始终保留原始图像任务身份。",
+      "evidenceBoundary": "可使用 Galileo/Juno 旧图作背景，但新增叠加层必须写明教学示意，不伪造 Clipper 观测成果。",
+      "sourceIds": [
+        "eis",
+        "mise",
+        "ethemis"
+      ]
+    },
+    {
+      "id": "operations-poses",
+      "title": "巡航、飞掠、回传三种指向",
+      "behavior": "同一航天器轮廓在三种工作情形间切换，突出科学朝向、太阳方向和地球方向。",
+      "evidenceBoundary": "可视化采用概念姿态；无实际 CK 核与操作计划时不显示伪精确角度或时间。",
+      "sourceIds": [
+        "spacecraft"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "clipper-pia26439",
+      "title": "Europa Clipper 两侧仪器构型",
+      "kind": "官方概念图",
+      "sourceUrl": "https://science.nasa.gov/photojournal/europa-clipper-equipped-for-discovery-artists-concept/",
+      "imageUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26439/PIA26439.jpg",
+      "credit": "NASA/JPL-Caltech",
+      "publishedOn": "2024-09-10",
+      "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "use": "适合专题中的仪器全景；保持完整两侧构型及标注。本站下载前仍需核对文件，当前仅提供源地址。"
+    },
+    {
+      "id": "clipper-hga-pia25958",
+      "title": "已安装高增益天线的 Europa Clipper",
+      "kind": "装配实拍",
+      "sourceUrl": "https://science.nasa.gov/mission/europa-clipper/",
+      "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2024/05/europa-clipper-with-high-gain-antenna-pia25958.jpg?w=1024&h=683&fit=clip",
+      "credit": "NASA/JPL-Caltech",
+      "eventDate": "2023-08-14",
+      "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "use": "适合高增益天线与本体尺度介绍；照片没有展开后的太阳翼，不能作为最终展开构型。图注日期指页面记载的安装事件。"
+    },
+    {
+      "id": "clipper-array-install",
+      "title": "五面板太阳翼地面检查",
+      "kind": "装配实拍",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-20240306-PH-JBS01_0058",
+      "imageUrl": null,
+      "credit": "NASA/Ben Smegelsky",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "use": "原 JPL 航天器页面链接的实拍入口；本轮未解析该图集的原图地址，不构造图片 URL。"
+    }
+  ],
+  "maintenance": {
+    "nextChecks": [
+      "2026 年地球借力前后，先查 NASA 当前任务页和有日期的完成公告，再更新 planned/completed；保留计划日期变更。",
+      "数据入口按 instrument、collection、processing level 和 acquisition time 检查，避免把归档出版年当观测年。",
+      "科学新闻保留原始论文、数据产品与仪器名称；区分检测、解释、候选信号和任务目标。",
+      "SPICE 展示使用明确选定的核文件及覆盖期，不依赖目录文件数量或最新文件名自动判断科学真实性。"
+    ],
+    "searches": [
+      {
+        "purpose": "任务进展",
+        "query": "site:science.nasa.gov \"Europa Clipper\" \"Earth\" \"2026\""
+      },
+      {
+        "purpose": "仪器与科学资料",
+        "query": "site:science.nasa.gov/mission/europa-clipper/ \"spacecraft-instruments\""
+      },
+      {
+        "purpose": "公开归档",
+        "query": "site:pds.nasa.gov \"Europa Clipper\" bundle"
+      },
+      {
+        "purpose": "几何数据",
+        "query": "site:naif.jpl.nasa.gov/pub/naif/EUROPACLIPPER/ kernels"
+      },
+      {
+        "purpose": "Juice 互补研究",
+        "query": "site:esa.int \"Juice\" \"Europa Clipper\""
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "mission-current",
+      "title": "NASA · Europa Clipper 当前任务页",
+      "url": "https://science.nasa.gov/mission/europa-clipper/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "发射已完成、任务目的、当前计划与地球借力日期；动态页面需持续复核。"
+    },
+    {
+      "id": "tour",
+      "title": "JPL · Mission Overview",
+      "url": "https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "发射前任务基线、辐射与飞掠巡游、任务结束处置；不是最新事件日志。"
+    },
+    {
+      "id": "spacecraft",
+      "title": "JPL · Spacecraft",
+      "url": "https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/spacecraft/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "太阳翼、防护舱、雷达天线位置、通信和热控；按原文设计口径使用。"
+    },
+    {
+      "id": "science-goals",
+      "title": "JPL · Science",
+      "url": "https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/science/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "水、化学、能量及 Galileo 证据；目标与已知事实分开。"
+    },
+    {
+      "id": "eis",
+      "title": "NASA · EIS",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-eis/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "相机组成、覆盖与分辨率口径。"
+    },
+    {
+      "id": "ethemis",
+      "title": "NASA · E-THEMIS",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-e-themis/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "三波段热红外、温度与热惯量解释。"
+    },
+    {
+      "id": "uvs",
+      "title": "NASA · Europa-UVS",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-europa-uvs/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "紫外光谱、大气与喷流搜索、恒星掩星。"
+    },
+    {
+      "id": "mise",
+      "title": "NASA · MISE",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-mise/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "反射红外、推扫与地表成分。"
+    },
+    {
+      "id": "ecm",
+      "title": "NASA · ECM",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-ecm/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "磁通门、伸杆与磁场分离。"
+    },
+    {
+      "id": "pims",
+      "title": "NASA · PIMS",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-pims/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "法拉第杯、等离子体状态与磁感应解释。"
+    },
+    {
+      "id": "reason",
+      "title": "NASA · REASON",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-reason/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "双频冰穿透雷达与回波解释。"
+    },
+    {
+      "id": "maspex",
+      "title": "NASA · MASPEX",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-maspex/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "多反射飞行时间气体质谱。"
+    },
+    {
+      "id": "suda",
+      "title": "NASA · SUDA",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-suda/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "尘粒轨迹、撞击电离与来源判读。"
+    },
+    {
+      "id": "gravity",
+      "title": "NASA · Gravity / Radio Science",
+      "url": "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-gravity-radio-science/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "相干无线电与内部结构研究；该页旧的 45 次数字未用于当前总飞掠数。"
+    },
+    {
+      "id": "mars-completed",
+      "title": "NASA · Visiting Mars on the Way to the Outer Solar System",
+      "url": "https://science.nasa.gov/blog/visiting-mars-on-the-way-to-the-outer-solar-system/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "事后记录 2025-03-01 火星飞掠，说明此次日心速度降低。"
+    },
+    {
+      "id": "schedule-conflict",
+      "title": "NASA NSSDC · Upcoming Events",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/upcoming.html",
+      "accessedOn": "2026-11-11",
+      "verification": "search-result-conflict-only",
+      "supports": "搜索结果显示地球飞掠 2026-12-01，与当前任务页 12-03 不一致；仅作日期冲突记录。"
+    },
+    {
+      "id": "esa-complement",
+      "title": "ESA · Juice and Europa Clipper: Dream team to Jupiter",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/juice/juice-and-europa-clipper-dream-team-to-jupiter",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "两任务目标、轨道与联合观察机会；机会不当作已执行活动。"
+    },
+    {
+      "id": "pds-suda",
+      "title": "PDS · Europa Clipper SUDA Ground Calibration Bundle",
+      "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn:nasa:pds:clipper.sud_ground_cal&version=1.0",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "bundle 身份、DOI、采集时间、出版年与产品层级。"
+    },
+    {
+      "id": "suda-node",
+      "title": "PDS SBN · SUDA Ground Calibration",
+      "url": "https://sbn.psi.edu/pds/resource/clipper/suda_ground_cal.html",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "数据节点入口；未下载产品。"
+    },
+    {
+      "id": "naif",
+      "title": "NAIF · Outer Planet Mission Data",
+      "url": "https://naif.jpl.nasa.gov/naif/data_outer.html",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "Europa Clipper 公开任务目录入口。"
+    },
+    {
+      "id": "naif-kernels",
+      "title": "NAIF · Europa Clipper Kernels",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/EUROPACLIPPER/kernels/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "已打开目录；具体核文件内容与覆盖区间未检验。"
+    },
+    {
+      "id": "instrument-diagram",
+      "title": "NASA Photojournal · PIA26439",
+      "url": "https://science.nasa.gov/photojournal/europa-clipper-equipped-for-discovery-artists-concept/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "官方两侧构型概念图、署名与图片地址。"
+    },
+    {
+      "id": "jpl-rights",
+      "title": "JPL Image Use Policy",
+      "url": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "按图注保留署名，不暗示 NASA/JPL 为网站背书；留意第三方素材例外。"
+    },
+    {
+      "id": "nasa-rights",
+      "title": "NASA Images and Media Guidelines",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "accessedOn": "2026-11-11",
+      "verification": "page-read",
+      "supports": "NASA 媒体使用规则入口。"
+    }
+  ]
+}

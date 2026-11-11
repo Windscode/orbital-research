@@ -17,10 +17,16 @@ export default function ReadingWorkspace({children,id,record,onUpdate,onCopyLink
   },[record?.note]);
   useEffect(()=>{
     const article=content.current,dialog=article?.closest('dialog');if(!article||!dialog)return;
-    const elements=[...article.querySelectorAll<HTMLElement>('h1,h2,.reader-objectives>.eyebrow,.research-callout>span,.sources>h4,.reader-related>span')];
-    const items=elements.map((node,i)=>{node.dataset.readingSection=String(i);return {node,label:i===0?'摘要与导读':(node.textContent||'').replace('PRIMARY SOURCES','').trim()};});setSections(items);
+    let items:{node:HTMLElement;label:string}[]=[];
     const update=()=>{const top=dialog.getBoundingClientRect().top+85;let current=0;for(let i=0;i<items.length;i++)if(items[i].node.getBoundingClientRect().top<=top)current=i;setActive(current);const range=dialog.scrollHeight-dialog.clientHeight;setProgress(range>0?Math.min(100,Math.round(dialog.scrollTop/range*100)):100);};
-    update();dialog.addEventListener('scroll',update,{passive:true});const resize=new ResizeObserver(update);resize.observe(article);return()=>{dialog.removeEventListener('scroll',update);resize.disconnect();};
+    const collect=()=>{
+      const next=[...article.querySelectorAll<HTMLElement>('h1,h2,.reader-objectives>.eyebrow,.research-callout>span,.sources>h4,.reader-related>span')].map((node,i)=>({node,label:i===0?'摘要与导读':(node.textContent||'').replace('PRIMARY SOURCES','').trim()}));
+      if(next.length!==items.length||next.some((v,i)=>v.node!==items[i].node||v.label!==items[i].label)){items=next;items.forEach((v,i)=>{v.node.dataset.readingSection=String(i);});setSections(items);}
+      update();
+    };
+    collect();dialog.addEventListener('scroll',update,{passive:true});const resize=new ResizeObserver(update);resize.observe(article);
+    const mutations=new MutationObserver(collect);mutations.observe(article,{childList:true,subtree:true,characterData:true});
+    return()=>{dialog.removeEventListener('scroll',update);resize.disconnect();mutations.disconnect();};
   },[id]);
   function jump(index:number){
     flushSync(()=>setMenu(false));

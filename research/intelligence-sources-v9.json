@@ -2185,5 +2185,176 @@
       "/usage-policy.php",
       "/columns/"
     ]
+  },
+  {
+    "id": "freeflyer-help",
+    "name": "FreeFlyer · 定轨接口帮助",
+    "url": "https://ai-solutions.com/_help_Files/kalmanfilterod_nanosecond.htm",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "定轨",
+      "过程噪声",
+      "滤波诊断"
+    ],
+    "evidenceRole": "release",
+    "description": "Mission 版纳秒接口、过程噪声语义、观测处理状态和前后残差。",
+    "whatToLookFor": [
+      "接口、默认选项与版本变更",
+      "可复现实例、输入输出与限制"
+    ],
+    "queryExamples": [
+      "site:ai-solutions.com/_help_Files/ \"KalmanFilterOD\" \"ProcessNoiseModel\"",
+      "site:ai-solutions.com/_help_Files/ \"Release Notes\""
+    ],
+    "checks": [
+      "核对版本与许可层级；接口存在不等于本站已运行，也不等于任务采用证明。",
+      "记录实际阅读日期，不用文档新日期替代任务事件日期。"
+    ],
+    "cadence": "每月及相关内容更新前复核",
+    "reviewedOn": "2026-11-11",
+    "accessNote": "帮助文档可公开阅读；不包含商业软件使用许可。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "2026-11-11 已打开正文并阅读相关接口/数值教程；网站工具条目已链接具体章节。"
+    },
+    "matchPrefixes": [
+      "/_help_Files/"
+    ]
+  },
+  {
+    "id": "odtk-help",
+    "name": "ODTK · 定轨与平滑帮助",
+    "url": "https://help.agi.com/odtk/content/od/ODObjectsFilterOutputControls.htm",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "定轨",
+      "协方差",
+      "任务软件"
+    ],
+    "evidenceRole": "release",
+    "description": "滤波输出、平滑器输入、协方差及星历交接；与 STK 任务设计分开维护。",
+    "whatToLookFor": [
+      "接口、默认选项与版本变更",
+      "可复现实例、输入输出与限制"
+    ],
+    "queryExamples": [
+      "site:help.agi.com/odtk/ \"SmootherData\"",
+      "site:help.agi.com/odtk/ \"release notes\""
+    ],
+    "checks": [
+      "区分实时滤波与事后平滑；检查输出单位、时标、状态顺序及所用观测弧段。",
+      "记录实际阅读日期，不用文档新日期替代任务事件日期。"
+    ],
+    "cadence": "每月及相关内容更新前复核",
+    "reviewedOn": "2026-11-11",
+    "accessNote": "帮助文档可公开阅读；不包含商业软件使用许可。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "2026-11-11 已打开正文并阅读相关接口/数值教程；网站工具条目已链接具体章节。"
+    },
+    "matchPrefixes": [
+      "/odtk/"
+    ]
+  },
+  {
+    "id": "trick-docs",
+    "name": "NASA Trick · 仿真框架文档",
+    "url": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "积分",
+      "调度",
+      "仿真框架"
+    ],
+    "evidenceRole": "release",
+    "description": "积分循环、模型作业与调度配置；从官方解析例检查模型接线。",
+    "whatToLookFor": [
+      "接口、默认选项与版本变更",
+      "可复现实例、输入输出与限制"
+    ],
+    "queryExamples": [
+      "site:nasa.github.io/trick/ \"derivative\" \"integration\"",
+      "site:github.com/nasa/trick/releases"
+    ],
+    "checks": [
+      "教程中的常重力无阻力模型不能转述为已校准飞行器；逐积分阶段导数与整帧作业要区分。",
+      "记录实际阅读日期，不用文档新日期替代任务事件日期。"
+    ],
+    "cadence": "每月及相关内容更新前复核",
+    "reviewedOn": "2026-11-11",
+    "accessNote": "NASA 官方公开文档；软件依项目许可证使用。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "2026-11-11 已打开正文并阅读相关接口/数值教程；网站工具条目已链接具体章节。"
+    },
+    "matchPrefixes": [
+      "/trick/"
+    ]
+  },
+  {
+    "id": "heasarc-swift",
+    "name": "HEASARC · Swift 档案与定标",
+    "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "科学档案",
+      "定标",
+      "Swift"
+    ],
+    "evidenceRole": "index",
+    "description": "跟踪 Swift 观测档案、分析工具说明及 XRT/MIS 定标发布历史；版本标识与发布日期分列。",
+    "whatToLookFor": [
+      "观测产品与文件组织更正",
+      "CALDB 具体文件、版本和处理错误说明"
+    ],
+    "queryExamples": [
+      "site:heasarc.gsfc.nasa.gov/docs/heasarc/caldb/swift/ \"XRT\"",
+      "site:heasarc.gsfc.nasa.gov/docs/swift/analysis/ \"xrtpipeline\""
+    ],
+    "checks": [
+      "以详细发布历史核对总览，不仅依赖 latest 标记。",
+      "保存 ObsID、模式、GTI、实际使用的定标文件与软件版本。"
+    ],
+    "cadence": "每月及重处理旧观测前",
+    "reviewedOn": "2026-11-11",
+    "accessNote": "官方文档已读；观测目录示例未成功打开，未核实具体 FITS 下载。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已阅读档案结构、文件字典、xrtpipeline、XRT 与 MIS 定标发布历史。"
+    },
+    "matchPrefixes": [
+      "/docs/swift/",
+      "/docs/heasarc/caldb/swift/",
+      "/W3Browse/swift/",
+      "/docs/software/lheasoft/"
+    ]
   }
 ]

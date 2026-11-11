@@ -1,0 +1,74 @@
+[
+  {
+    "id": "clipper-array-deployed",
+    "title": "太阳翼单翼展开试验",
+    "src": "/images/clipper-array-deployed.webp",
+    "alt": "肯尼迪航天中心洁净室内展开的 Europa Clipper 太阳翼，地面吊挂装置位于上方",
+    "caption": "2024 年 8 月 21 日，在肯尼迪航天中心进行的单翼展开试验。图中上方是地面试验支承设施，不属于飞行构型。",
+    "credit": "NASA/Frank Michaux",
+    "kind": "实拍影像",
+    "sourceUrl": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-gets-set-of-super-size-solar-arrays/",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2024/08/1-pia26066-ksc-solar-array-deployed.jpg",
+    "licenseNote": "用于个人研究与科普介绍，保留原署名；不表示 NASA 或 JPL 对本站的认可。本站仅等比例缩放并压缩网页图像，保留完整画面。",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-11-11",
+    "fit": "contain",
+    "missionIds": [
+      "europa-clipper"
+    ]
+  },
+  {
+    "id": "clipper-arrays-stowed",
+    "title": "太阳翼收拢后的 Clipper",
+    "src": "/images/clipper-arrays-stowed.webp",
+    "alt": "Europa Clipper 在洁净室内的收拢太阳翼及覆盖隔热材料的航天器本体",
+    "caption": "两侧太阳翼折叠于本体附近的装配照片；可与展开试验比较收拢包络和工作形态。照片中的地面设施不属于航天器。",
+    "credit": "NASA/Frank Michaux",
+    "kind": "实拍影像",
+    "sourceUrl": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-gets-set-of-super-size-solar-arrays/",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2024/08/e2-pia26067-ksc-solar-arrays-stowed.jpg",
+    "licenseNote": "用于个人研究与科普介绍，保留原署名；不表示 NASA 或 JPL 对本站的认可。本站仅等比例缩放并压缩网页图像，保留完整画面。",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-11-11",
+    "fit": "contain",
+    "missionIds": [
+      "europa-clipper"
+    ]
+  },
+  {
+    "id": "clipper-jupiter-concept",
+    "title": "Europa Clipper 与木星",
+    "src": "/images/clipper-jupiter-concept.webp",
+    "alt": "太阳翼展开的 Europa Clipper 与木星背景的官方艺术构想",
+    "caption": "NASA/JPL-Caltech 发布的艺术构想，用来介绍木星系统探测任务。不是飞行实拍，也不代表某次已发生的飞掠。",
+    "credit": "NASA/JPL-Caltech",
+    "kind": "官方示意",
+    "sourceUrl": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-gets-set-of-super-size-solar-arrays/",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2024/08/e3-pia26068-europa-clipper-spacecraft-stylized-illustration.jpg",
+    "licenseNote": "用于个人研究与科普介绍，保留原署名；不表示 NASA 或 JPL 对本站的认可。本站仅等比例缩放并压缩网页图像，保留完整画面。",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "verifiedOn": "2026-11-11",
+    "fit": "contain",
+    "missionIds": [
+      "europa-clipper"
+    ]
+  },
+  {
+    "id": "clipper-instruments",
+    "title": "Clipper 仪器位置图",
+    "src": "/images/clipper-instruments.webp",
+    "alt": "从飞行器两面标示九种仪器与重力无线电科学观测位置的官方构型图",
+    "caption": "PIA26439：从两个方向标出仪器位置。上图可见磁强计伸杆和雷达天线，下图标出光学、红外、紫外及采样仪器；属于官方示意，非内部制造图。",
+    "credit": "NASA/JPL-Caltech",
+    "kind": "官方示意",
+    "sourceUrl": "https://science.nasa.gov/photojournal/europa-clipper-equipped-for-discovery-artists-concept/",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26439/PIA26439.jpg",
+    "licenseNote": "用于个人研究与科普介绍，保留原署名；不表示 NASA 或 JPL 对本站的认可。本站仅等比例缩放并压缩网页图像，保留完整画面。",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "verifiedOn": "2026-11-11",
+    "fit": "contain",
+    "missionIds": [
+      "europa-clipper"
+    ]
+  }
+]

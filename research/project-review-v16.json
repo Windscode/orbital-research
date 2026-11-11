@@ -1,0 +1,684 @@
+{
+  "version": "16.0.0",
+  "reviewedOn": "2026-11-11",
+  "baselineCommit": "b30bcefeec99c773a2b78e8fbdfe42d0eefdafbe",
+  "baselineDate": "2026-11-04",
+  "implementationCommit": "0b8332b16d506ca2a2d54972a7f53abd7eec9e9b",
+  "implementationDate": "2026-11-11",
+  "commitsInComparedRange": 29,
+  "scope": "只读比较上述两个已提交版本，并阅读相关实现、测试断言和历史验证记录；未修改、构建或运行 UE 工程。当前未提交工作树不属于已审查实现。",
+  "evidencePolicy": {
+    "implementation": "实现说明以末端提交的源码为准。编译入口和数值算子的存在不等于全部整机消费者已接通。",
+    "testCode": "本轮阅读独立解析极限、非均匀端面、误差求精、状态所有权和失败拒绝断言；未执行这些测试。",
+    "historicalRun": "数值结果来自已提交 STATUS 指定小节。20 导体结果另逐行核对既有运行日志中的 Test Completed Success、各件热量及汇总，不把阅读日志称为本轮运行。",
+    "executionIdentity": "导体历史验证使用 04612f59 加当时增量和保留工作树改动；单芯与冷态整包记录也明确包含当时保留改动。因此这些记录不能宣称为干净 HEAD 的独立重验，更不授予其他未执行改动资格。",
+    "privacy": "公开文稿仅保留提交、日期、模块职责、方程、公开可解释的参考设计和去路径的历史数值；不暴露本机位置、私有源文件定位或执行参数。"
+  },
+  "summary": {
+    "title": "电芯端面、互连导体与温度反馈",
+    "lead": "项目已把 7 串 96 并参考电池组的 672 个电芯材料实例和 20 件互连导体接入原装配。新增导体计算保留完整三维电势和局部焦耳热，将同一材料上的发热送入温度场，再用温度更新电阻率。20 件导体已有 0.1 s 给定端面电势、绝热外表面的历史条件结果；实际电芯接触、转换器和负载尚未与它们共同求解。",
+    "recommendedPrimaryTopic": "20 件互连导体的电流与温升",
+    "recommendedSecondaryTopic": "移动液面为什么暴露重力做功误差",
+    "substantiveIntroduction": "AerospaceSimUE 是围绕实体装配和多物理场耦合展开的个人研究工程。近期的电源工作把“导线连接”具体化为有尺寸、材料和端面的三维导体：每个原四面体上的电势决定电流密度，电阻率随同一温度场变化，体内焦耳热与端面输入电功逐步核对。当前记录覆盖 672 芯材料安装、一个实际安装电芯的空间端面，以及 20 件互连导体的短时电热条件响应。这些接点尚未组成完整电池组工作状态；接触电阻、热接触、转换器、设备负载和安装散热需要在同一候选中继续接通。",
+    "retainedBoundaries": "地面已有完整锚固材料和初始承载界面，但共同预紧、地基和驱动历史未完成；液氧已有整舱两相初始化及局部输运验证，但实际六口、壁面和载体库存共同接受尚未完成。V1/V2 仍 Partial，V3 有界，V4 未准入。"
+  },
+  "siteCorrections": [
+    {
+      "id": "current-date-and-lead",
+      "location": "项目总览的 reviewedAt、baseline、description",
+      "oldFragments": [
+        "2026-11-04 增量复核；已提交代码 b30bcefeec99，覆盖完整冷态载入与支承板热场初始化。历史专题保留原记录日期。",
+        "近期研究把具体实体的材料来源接入完整温度场，修复 6,848 实体冷态装配的载入问题"
+      ],
+      "replacement": "2026-11-11 源码复核，覆盖 b30bcefeec99 至 0b8332b16d50 的已提交进展；本次未运行 UE。当前专题为电芯空间端面、20 件实际互连导体电热反馈，以及液氧移动界面能量离散；11 月 4 日材料与冷态载入专题保留原日期，移入历史研究。",
+      "rationale": "旧专题仍有价值，但不能继续充当当前进度的唯一概括。",
+      "evidence": [
+        "537c36d2",
+        "0b8332b1",
+        "STATUS §1.359",
+        "STATUS §1.360"
+      ]
+    },
+    {
+      "id": "multiple-spatial-cells",
+      "location": "电热专题 summary、工程边界、Support 证据及限制说明",
+      "oldFragments": [
+        "重点是多域状态一致接受，当前限定的一源一板路径已有实际代码。",
+        "目前一源一板双温场的限定路径。",
+        "Support 的空间电路入口检查一电芯、一板、两个温场及电路/MCU 的同一时刻和来源。",
+        "一源一板完整双温场已有显式逐点条件换热，并进入原共同候选。"
+      ],
+      "replacement": "多个完整空间电芯已通过同一电路、板温场及设备窗口的原共同候选；装配和 Support 保留每个来源各自的状态、温场、续算与整体回滚。已有短窗口属于条件几何消费者，尚未把实际 672 芯、真实接头、转换/F1 供回电和安装温场共同求解。",
+      "rationale": "多源容器及短窗口的进展应说明，同时不能把它与后来 672 芯冷态安装或 20 导体条件求解合并成完整电池组动态。",
+      "evidence": [
+        "b7446927",
+        "380c8219",
+        "bc7d2669",
+        "STATUS §§1.339–1.343",
+        "STATUS §1.356"
+      ]
+    },
+    {
+      "id": "ground-installation",
+      "location": "总览地面材料数、机械专题与限制说明中重复的地面介绍",
+      "oldFragments": [
+        "地面机构现有 89 件完整冷态材料：原 32 件夹持组件、1 件混凝土平台，加上 56 件后连杆零件。",
+        "真实锚固、共同预紧、驱动与完整受载历史仍需完成。",
+        "以真实负载路径和接触状态推进共同候选，分别审查力平衡、能量、间隙与释放事件。此一步仍是计划。"
+      ],
+      "replacement": "11 月 5 日记录的完整地面参考装配包含 281 个冷态实体：原 88 个非基础部件、切出真实安装孔的基础，以及 64 根锚杆、64 个螺母和 64 个垫圈。64 个锚孔及 128 处初始承压接口已进入原消费者；这提供完整几何和安装对应，不提供共同预紧、地基本构、摩擦接触或驱动/释放的完整历史。",
+      "rationale": "实际锚固材料与初始接口已实现，不能再笼统写为全部计划；受载/运行边界仍须保留。89 件只适合作为较早历史。",
+      "evidence": [
+        "0e05419e",
+        "4c599189",
+        "STATUS §1.336",
+        "STATUS §1.338"
+      ]
+    },
+    {
+      "id": "battery-capability-granularity",
+      "location": "个人项目新增当前专题；避免只以冷态实体数表达进度",
+      "oldFragments": [
+        "电热、流体与接触专题保留方程、历史结果和实现边界。",
+        "真实安装面的对应关系、接触导热本构、环境通量、28 V 转换/F1 供回电和设备反馈仍未齐"
+      ],
+      "replacement": "分别列出三项证据：672 芯金属/壳体和 20 互连件的冷态接入；4 个实际安装电芯的完整场初始化；1 个安装电芯的 0.1 s 空间端面条件结果，以及 20 导体的 0.1 s 电热反馈记录。接触面几何已经存在，但 1,356 个外部接触界面的电/热本构没有参加导体条件求解；不能将这几项写为整包放电通过。",
+      "rationale": "“仍未齐”过于笼统，应指出缺的是界面本构与共同工作电流，而不是所有几何或所有电热计算。",
+      "evidence": [
+        "d4613692",
+        "e1183499",
+        "537c36d2",
+        "STATUS §§1.353, 1.356, 1.359"
+      ]
+    },
+    {
+      "id": "historical-versus-current-results",
+      "location": "v15 材料专题标题、旧曲线和运行结果的时态",
+      "oldFragments": [
+        "MATERIAL NOTE / 源码审查 2026-11-04",
+        "11 月 4 日历史记录：同一完整归档通过原 UE 文件入口，2468.229 s；不等于整车热求解或任务完成。"
+      ],
+      "replacement": "保留 v15 的原始数字与日期，把栏目标为“历史研究 · 2026-11-04 · 材料与支承板初始化”。新结果明确写“项目既有记录，本轮只读核对”。流体旧空间求精和 11 月 11 日新重力能量离散分别注明版本，不能合成同一验证图。",
+      "rationale": "旧 v15 数据无需重写；要防止新顶部日期给旧结果造成重新运行或当前方案全域验证的印象。",
+      "evidence": [
+        "b30bcefe",
+        "04612f59",
+        "0b8332b1",
+        "STATUS §1.360"
+      ]
+    }
+  ],
+  "reviewedModules": [
+    {
+      "module": "原实体稳态导电求解",
+      "evidenceClass": "implementation-read",
+      "verified": "完整 P1 顶点电势，原电阻率表与温区检查，所有体积分点的 E/J/局部焦耳热，完整端面节点的弱外向电流反力；消除共同电位零点后核对端面电功与体内损耗。",
+      "limitation": "固定未变形单材料、保持端面驱动的直流近似；不包含感应、电磁波或实际接触规律。"
+    },
+    {
+      "module": "导体—原温度场耦合",
+      "evidenceClass": "implementation-read",
+      "verified": "直接绑定原温度域所有积分点、单元及重心坐标；每次电热迭代都从同一旧温场建立后向 Euler 候选；热源只写入原电耗散通道；以逐点温差和局部热差积分判断收敛。",
+      "limitation": "失败不发布半个状态；新的温度值不等于真实安装散热或整包热安全结论。"
+    },
+    {
+      "module": "导体解析基准与拒绝断言",
+      "evidenceClass": "test-code-read",
+      "verified": "线性电势、非均匀谐波端面、温度梯度、64 V 共同电位平移、2/4/8 网格求精、非线性电热独立根、5/10/20 步时间求精、迭代不足保持旧状态、错误来源与温区拒绝。",
+      "limitation": "本次只读断言；历史通过来自独立的日期化记录。"
+    },
+    {
+      "module": "实际互连件原入口测试",
+      "evidenceClass": "test-code-read",
+      "verified": "每件实际材料独立编译电势与温度，核对 14 并联汇流体和 6 级间体；299/299.5 K 两个均温状态的电阻率比例对照；0.1 s 候选内电耗散与热储量一致、旧温场保持 299 K。",
+      "limitation": "输入明确为只含 20 导体的条件检查，没有实际电芯和接触方程。日志没有逐时刻电流或最高温度。"
+    },
+    {
+      "module": "液氧移动界面的重力能量源",
+      "evidenceClass": "implementation-read",
+      "verified": "逐相读取原运输质量通量，以有限体积乘积关系计算重力功；内部面为相邻体积分别计入，外边界使用原边界相质量通量。固定网格、固定重力和单位检查明确，非有限通量拒绝。",
+      "limitation": "外部 GPL 后端中的串行、非周期、固定网格实现；没有因此放行 UE 的旧单相 guard 或实际整舱共同步。"
+    }
+  ],
+  "conductorTopic": {
+    "title": "20 件互连导体的电流与温升",
+    "intro": "参考电池组采用 7 串 96 并布置。把连接关系落到有尺寸的材料体后，电流不会在端面上自动均分，端面电势也不能用一个理想节点代替。这里记录原材料体的电势求解、局部发热和同域温度反馈，以及这些结果尚未覆盖的接头。",
+    "topology": {
+      "seriesGroups": 7,
+      "cellsPerParallelGroup": 96,
+      "installedCellInstances": 672,
+      "groupLayout": "每组 24 × 4 个电芯位置；7 组串联。",
+      "parallelRails": 14,
+      "seriesBridges": 6,
+      "explanation": "每个并联组有正、负两个汇流体，共 14 件；相邻 7 组之间有 6 件级间连接体。每芯两处外部端面共 1,344 个电芯—汇流体接口，6 个级间体各两端另有 12 个接口，合计 1,356 个外部接触接口。",
+      "referenceDesign": "这是项目显式声明的 NMC/graphite-SiOx 参考设计与安装资产，不是某商用电池组的实测或复原认证。不得从 7S、96P 推算尚未获资格的容量、额定电流或 28 V 输出。",
+      "currentQualification": [
+        "672 个电芯的冷态金属/壳体及有限互连材料进入原安装与质量消费者。",
+        "4 个声明位置的电芯分别完成完整电化学域、库存、原温场和多孔质量入口核对。",
+        "1 个实际安装电芯完成空间端面条件步和同源质量/热载荷读回。",
+        "20 件导体分别完成给定端面电势与绝热条件下的电热候选。"
+      ],
+      "missingJointSolve": "1,356 个接触界面的真实电阻/导热关系，672 芯与导体的共同工作电流，外部转换器/F1/负载及实际安装热边界尚未进入同一个完整运行候选。"
+    },
+    "inputs": [
+      {
+        "name": "几何与材料",
+        "detail": "原四面体材料体、实际安装位置、原材料电阻率随温度的曲线；每件原积分点保持完整。"
+      },
+      {
+        "name": "端面边界",
+        "detail": "每个端面原顶点的电势 φ [V]，而非每个端口一个理想节点；非端面外表面显式绝缘。"
+      },
+      {
+        "name": "温度起点",
+        "detail": "同一原温度状态的所有自由度与物性点；实际条件记录从均匀 299 K 开始。"
+      },
+      {
+        "name": "时间与热边界",
+        "detail": "0.1 s、后向 Euler、未变形固定几何；外表面绝热，没有安装接触散热。"
+      }
+    ],
+    "unknowns": [
+      {
+        "name": "电势",
+        "symbol": "φ",
+        "unit": "V",
+        "detail": "除给定端面外的原四面体顶点未知量；电流、场梯度与焦耳热由它计算。"
+      },
+      {
+        "name": "温度",
+        "symbol": "T",
+        "unit": "K",
+        "detail": "同一实体温场的全部自由度；T 改变局部电阻率，再反馈到电流和发热。"
+      },
+      {
+        "name": "电流密度",
+        "symbol": "J",
+        "unit": "A/m²",
+        "detail": "体积分点矢量输出。端面弱节点反力的单位是 A，两者不能混用。"
+      }
+    ],
+    "equations": [
+      {
+        "label": "电势与电流",
+        "formula": "E = −∇φ；J = σ(T)E；∇·J = 0",
+        "meaning": "σ 为电导率 [S/m]，由材料电阻率 ρe [Ω·m] 的倒数取得；当前是稳态导电模型。"
+      },
+      {
+        "label": "局部焦耳热",
+        "formula": "qJ = J·E = σ(T)|∇φ|²",
+        "meaning": "qJ 的单位为 W/m³；对原体积积分得到 P_J [W]。"
+      },
+      {
+        "label": "端面功率核对",
+        "formula": "P_in = −Σ_i (φ_i − φ_ref) I_i,out；rP = P_in − ∫Ω qJ dV",
+        "meaning": "电流外向为正；先消除共同电位零点。rP 是数值核对量，不能重新加作热源。"
+      },
+      {
+        "label": "同域温度",
+        "formula": "ρm cp ∂T/∂t = ∇·(k∇T) + qJ",
+        "meaning": "当前固定几何、绝热条件下，单步热储量变化与电耗散积分核对。ρm 是质量密度，须与电阻率 ρe 区分。"
+      }
+    ],
+    "couplingSequence": [
+      "从同一个旧温场读取材料电阻率，求完整电势与端面电流。",
+      "在原热域每个积分点以 qJ × Δt 输入一次电耗散，建立温场候选。",
+      "从候选温度重算电阻率、电流和发热，检查逐点温差与局部热差积分。",
+      "收敛后返回电场、温场和能量记录给原调用者；不收敛则保留旧状态。"
+    ],
+    "evidence": {
+      "commit": "537c36d2b333b7a4d3eb75ba66295be1f2e4d581",
+      "recordDate": "2026-11-11",
+      "recordSection": "STATUS §1.359",
+      "classification": "历史运行记录；本轮只读核对实现、断言与原始日志",
+      "testResult": "BatteryInterconnectMaterial / Test Completed Success",
+      "actualRunSeconds": 33.221826300010434,
+      "fixedGeometry": true,
+      "initialTemperatureK": 299,
+      "propertyScalingCheckTemperatureK": 299.5,
+      "intervalSeconds": 0.1,
+      "drive": "给定、保持的非均匀空间端面电势：基值 0 或 0.002 V，加上 10⁻⁵(x + 0.7y + 0.3z) 的参考空间变化；坐标使用原部件坐标、以米计。该边界不是电池组实际输出电压。",
+      "thermalBoundary": "所有外表面绝热；原外部接触方程未参加。",
+      "tetrahedra": 25296,
+      "quadraturePoints": 354144,
+      "terminalNodes": 5480,
+      "totalHeatJ": 1.047431632653758,
+      "maximumPowerResidualW": 1.8274270985330077e-13,
+      "maximumCouplingIterations": 3,
+      "whatWasObserved": "各件输出热量和耦合次数；断言核对温升引起电阻率与工作电流反馈、体内热量等于热储量变化、原初温保持。",
+      "unavailableFromRecord": [
+        "各件电流峰值或完整时间曲线",
+        "每件最高温度或温度云图",
+        "真实接触温差或热点",
+        "整包端电压/容量/输出功率"
+      ],
+      "visualizationRule": "适合绘制 20 件单个 0.1 s 区间的发热量条形图和端口示意图；不插值成实测时间曲线，不用装饰热云图暗示已输出实际温度场。",
+      "rows": [
+        {
+          "label": "第 1 并联组 · 负极汇流体",
+          "kind": "parallel",
+          "group": 1,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.08089590001991659,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 1 并联组 · 正极汇流体",
+          "kind": "parallel",
+          "group": 1,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.051277144086304786,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 2 并联组 · 负极汇流体",
+          "kind": "parallel",
+          "group": 2,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.08089590001991663,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 2 并联组 · 正极汇流体",
+          "kind": "parallel",
+          "group": 2,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.05127714408630498,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 3 并联组 · 负极汇流体",
+          "kind": "parallel",
+          "group": 3,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.080895900019917,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 3 并联组 · 正极汇流体",
+          "kind": "parallel",
+          "group": 3,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.05127714408630499,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 4 并联组 · 负极汇流体",
+          "kind": "parallel",
+          "group": 4,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.08089590001991699,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 4 并联组 · 正极汇流体",
+          "kind": "parallel",
+          "group": 4,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.0512771440863049,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 5 并联组 · 负极汇流体",
+          "kind": "parallel",
+          "group": 5,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.080895900019917,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 5 并联组 · 正极汇流体",
+          "kind": "parallel",
+          "group": 5,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.05127714408630496,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 6 并联组 · 负极汇流体",
+          "kind": "parallel",
+          "group": 6,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.08089590001991699,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 6 并联组 · 正极汇流体",
+          "kind": "parallel",
+          "group": 6,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.05127714408630475,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 7 并联组 · 负极汇流体",
+          "kind": "parallel",
+          "group": 7,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.08089590001991663,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 7 并联组 · 正极汇流体",
+          "kind": "parallel",
+          "group": 7,
+          "tetrahedra": 1794,
+          "quadraturePoints": 25116,
+          "terminalNodes": 388,
+          "heatJ": 0.05127714408630475,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 1—2 组级间连接体",
+          "kind": "series",
+          "group": 1,
+          "tetrahedra": 30,
+          "quadraturePoints": 420,
+          "terminalNodes": 8,
+          "heatJ": 0.02037005398503431,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 2—3 组级间连接体",
+          "kind": "series",
+          "group": 2,
+          "tetrahedra": 30,
+          "quadraturePoints": 420,
+          "terminalNodes": 8,
+          "heatJ": 0.020370053985034334,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 3—4 组级间连接体",
+          "kind": "series",
+          "group": 3,
+          "tetrahedra": 30,
+          "quadraturePoints": 420,
+          "terminalNodes": 8,
+          "heatJ": 0.020370053985034338,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 4—5 组级间连接体",
+          "kind": "series",
+          "group": 4,
+          "tetrahedra": 30,
+          "quadraturePoints": 420,
+          "terminalNodes": 8,
+          "heatJ": 0.02037005398503434,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 5—6 组级间连接体",
+          "kind": "series",
+          "group": 5,
+          "tetrahedra": 30,
+          "quadraturePoints": 420,
+          "terminalNodes": 8,
+          "heatJ": 0.02037005398503433,
+          "couplingIterations": 3
+        },
+        {
+          "label": "第 6—7 组级间连接体",
+          "kind": "series",
+          "group": 6,
+          "tetrahedra": 30,
+          "quadraturePoints": 420,
+          "terminalNodes": 8,
+          "heatJ": 0.02037005398503431,
+          "couplingIterations": 3
+        }
+      ]
+    },
+    "analyticBenchmark": {
+      "title": "一个能手算的导体基准",
+      "evidenceClass": "test-code-read plus independent arithmetic",
+      "sourceCommit": "537c36d2b333b7a4d3eb75ba66295be1f2e4d581",
+      "source": "原导体验证中声明的解析立方体与假想材料；参数已逐项阅读。本轮只按方程复算，未运行求解器。",
+      "warning": "这组特意简化的测试材料不代表铜、铝或实际电池组，不能把算例温升标为实际互连体结果。",
+      "parameters": [
+        {
+          "name": "边长 / 电流方向长度",
+          "symbol": "L",
+          "value": 0.02,
+          "unit": "m"
+        },
+        {
+          "name": "横截面积",
+          "symbol": "A=L²",
+          "value": 0.0004,
+          "unit": "m²"
+        },
+        {
+          "name": "端电压差",
+          "symbol": "ΔV",
+          "value": 0.02,
+          "unit": "V"
+        },
+        {
+          "name": "初始温度",
+          "symbol": "T₀",
+          "value": 300,
+          "unit": "K"
+        },
+        {
+          "name": "300 K 电阻率",
+          "symbol": "ρe,0",
+          "value": 0.1,
+          "unit": "Ω·m"
+        },
+        {
+          "name": "电阻率温度系数",
+          "symbol": "β",
+          "value": 0.01,
+          "unit": "K⁻¹"
+        },
+        {
+          "name": "质量密度",
+          "symbol": "ρm",
+          "value": 2,
+          "unit": "kg/m³"
+        },
+        {
+          "name": "比热容",
+          "symbol": "cp",
+          "value": 3,
+          "unit": "J/(kg·K)"
+        },
+        {
+          "name": "热导率",
+          "symbol": "k",
+          "value": 4,
+          "unit": "W/(m·K)"
+        }
+      ],
+      "initialCalculation": [
+        {
+          "formula": "R₀ = ρe,0 L/A",
+          "value": 5,
+          "unit": "Ω"
+        },
+        {
+          "formula": "I₀ = ΔV/R₀",
+          "value": 0.004,
+          "unit": "A"
+        },
+        {
+          "formula": "P₀ = I₀²R₀ = ΔV²/R₀",
+          "value": 0.00008,
+          "unit": "W"
+        },
+        {
+          "formula": "C = ρm cp L³",
+          "value": 0.000048,
+          "unit": "J/K"
+        }
+      ],
+      "coupledLimit": {
+        "resistivityLaw": "ρe(T) = 0.1 [1 + 0.01(T − 300)] Ω·m",
+        "assumptions": "均匀温度、对置端面均匀电势、侧面电绝缘、全部表面热绝缘、恒定质量密度和比热；保留相同三维方程的解析均匀极限。",
+        "derivation": "令 θ = T − 300。恒压下 P = P₀/(1 + 0.01θ)，所以 C dθ/dt = P。积分得到 θ + 0.005θ² = (10/6)t。",
+        "endTimeSeconds": 1,
+        "exactTemperatureRiseK": 1.6530045465127083,
+        "interpretation": "若把初始功率错误地保持 1 s，会得到 1.666667 K；正确解析极限考虑升温后电阻增大，恒压电流与发热减小。",
+        "plottingRule": "若绘图，应明确标为解析测试算例或浏览器计算，不得称为 UE 历史运行曲线。"
+      },
+      "historicalTimeRefinement": {
+        "recordSection": "STATUS §1.359",
+        "durationSeconds": 1,
+        "measurement": "与解析连续解比较的末温绝对误差",
+        "rows": [
+          {
+            "steps": 5,
+            "stepSeconds": 0.2,
+            "temperatureErrorK": 0.00267938
+          },
+          {
+            "steps": 10,
+            "stepSeconds": 0.1,
+            "temperatureErrorK": 0.00134185
+          },
+          {
+            "steps": 20,
+            "stepSeconds": 0.05,
+            "temperatureErrorK": 0.000671469
+          }
+        ],
+        "scope": "原完整三维测试场的时间求精记录；是数值验证，不是实测材料温升。"
+      }
+    },
+    "selectedCellRecord": {
+      "commit": "e1183499f4f4bb9c6194e9b31b8824c664ac405c",
+      "recordDate": "2026-11-06",
+      "recordSection": "STATUS §1.356",
+      "cell": "第 7 串联组的第 96 个安装电芯",
+      "fieldRegions": 259,
+      "tetrahedra": 26094,
+      "volumePoints": 104376,
+      "radialIntervalsPerActivePoint": 8,
+      "terminalNodes": 1016,
+      "intervalSeconds": 0.1,
+      "temperatureK": 299,
+      "positiveTerminalOutwardCurrentA": 1.55301668898,
+      "terminalPowerDeliveredW": 6.51024319096,
+      "powerResidualW": -3.98703e-12,
+      "netGeneratedHeatJ": -0.00454743926,
+      "boundary": "给定参考空间端面，不包含实际汇流体/接触和共同温度反馈。",
+      "interpretation": "净生成热包含可逆和混合项；负值不能叫负焦耳损耗，也不能与 20 导体的独立条件记录相加成整组结果。"
+    }
+  },
+  "otherProgress": [
+    {
+      "title": "完整冷态电池组安装",
+      "commit": "d461369246caa17fd68ec1f5704ae8dced6fefe3",
+      "date": "2026-11-06",
+      "evidenceClass": "committed-status historical-run",
+      "recordSection": "STATUS §1.353",
+      "facts": [
+        "7S × 96P，672 个独立电芯安装位置",
+        "46,388 个冷态材料 owner、1,972,752 个冷态四面体、45,036 个完整面接口",
+        "材料质量 639.477118142295 kg，与独立体积积分比较",
+        "4 个安装电芯分别编译完整 259 区域电化学域，未将首芯结果乘以 672"
+      ],
+      "boundary": "冷态材料与 4 个完整场入口核对，非 672 芯共同动态；原宿主质量和 250 kWh 分配尚未据此退休。"
+    },
+    {
+      "title": "地面锚固与初始安装界面",
+      "commit": "4c599189a5948cabadadb17762b8ae446273b43d",
+      "date": "2026-11-05",
+      "evidenceClass": "committed-status historical-run",
+      "recordSection": "STATUS §§1.336, 1.338",
+      "facts": [
+        "281 个冷态实体，64 个实际锚孔，128 处平面承压接口",
+        "全部孔口、螺纹、垫圈与切孔基础保持原几何；地面质量不计入飞行器质量",
+        "初始界面允许同一完整面上的多个互不重叠安装区域，正面积重复覆盖仍拒绝"
+      ],
+      "boundary": "提供初始完整几何对应，不拥有运行接触状态；共同预紧、摩擦/粘结、地基、驱动与释放仍未完成。"
+    },
+    {
+      "title": "液氧整舱两相初始化",
+      "commit": "7ba9cfe85e85f0324391e846ea134d098db1bf71",
+      "date": "2026-11-05",
+      "evidenceClass": "committed-status historical-run",
+      "recordSection": "STATUS §§1.347, 1.350",
+      "facts": [
+        "10,594,108 个完整有限体积单元、2,750 个原 CAD 面、2,744 个壁面与 6 个开口",
+        "8 m 参考液面、140 kPa 绝对界面压力、纯氧饱和温度 93.3980723467774 K",
+        "完整液相初始质量 1,485,952.7954613175 kg，气相 353.52121325300834 kg",
+        "每个实际占据相从同一个 HEOS 状态产生密度、能量、压力和温度，再积分质量/质心/惯量"
+      ],
+      "boundary": "项目选择的初态，不是历史硬件运行工况复原；完整几何与初始化通过，不等于整舱流动或载体库存已接受。相体积重心处压力也不能直接当作原生共同压力场。"
+    },
+    {
+      "title": "移动液面的重力做功",
+      "commit": "0b8332b16d506ca2a2d54972a7f53abd7eec9e9b",
+      "date": "2026-11-11",
+      "evidenceClass": "implementation-read and committed-status historical-run",
+      "recordSection": "STATUS §1.360",
+      "problem": "旧体力功以单元速度计算，跨密度跳跃时与实际相质量通量的势能交换不一致。100/50/25 µs 步长下总能量相对误差仍为 4.336% / 4.310% / 4.275%，缩步没有消除空间不一致。",
+      "change": "逐相使用原运输面通量 F，在固定重力势 Φ=−g·x 下取 Q_i=−Σ_faces F_out(Φ_face−Φ_i)/V_i；替换旧体力功而非额外相加，不从能量残差拟合热源。",
+      "case": "288 单元、22.4 m 非正交柱，跨过 8 m 液面的三维扰动；总时长 200 µs。",
+      "historyRows": [
+        {
+          "timeStepMicroseconds": 100,
+          "energyErrorJ": 0.00425047,
+          "relativeToPotentialExchangePercent": 0.326
+        },
+        {
+          "timeStepMicroseconds": 50,
+          "energyErrorJ": 0.00206422,
+          "relativeToPotentialExchangePercent": 0.158
+        },
+        {
+          "timeStepMicroseconds": 25,
+          "energyErrorJ": 0.000843561,
+          "relativeToPotentialExchangePercent": 0.0645
+        }
+      ],
+      "boundary": "这是局部移动界面和时间求精记录，非整舱、长时或空间收敛资格；此前 §1.358 的空间求精保留旧能量离散版本，不能合并授予新方案资格。实际六口、材料壁面和载体共同候选仍未闭合。"
+    }
+  ],
+  "presentationRecommendations": [
+    "首屏采用一个具体问题与一张拓扑图：7 个并联组、14 个汇流体、6 个串联件；明确把尚未接入的接触界面标为待完成，不用“完整整包仿真”标题。",
+    "结果面板同时显示初态、时间区间、端面与热边界，以及 20 件热量表。先给一组代表件，再允许展开全部原日志行；相近结果不是由一个值乘得。",
+    "方程旁写单位、输入和未知量，特别解释体电流密度 A/m² 与弱端面节点电流 A 的区别。",
+    "把手算基准单独做可复算小节，固定显示假想测试材料身份；历史实际导体表不随手算控件变化。",
+    "旧支承板、完整冷态载入与更早电热曲线放入日期化历史研究；当前进度与历史结果使用不同的数据身份。"
+  ],
+  "notClaimed": [
+    "本轮没有执行 UE、原生测试、CFD 或构建。",
+    "没有把未提交代码纳入已审查提交，也没有把当时含保留改动的运行记录写成纯 HEAD 验收。",
+    "没有完成 672 芯的整包动态、实际接触求解、28 V 转换器/F1/真实负载和安装热反馈。",
+    "没有从有限导体条件记录推算额定电流、容量、寿命、热失控或实际部件最高温度。",
+    "没有把参考材料与参考几何称作商业部件实测或真实飞行器认证。",
+    "没有完成整舱两相流动、六口/壁面共同推进或载体库存接管。",
+    "没有完成地面预紧、地基、驱动/释放历史或连续地月任务。",
+    "没有用当前复核日期覆盖历史记录日期。"
+  ]
+}

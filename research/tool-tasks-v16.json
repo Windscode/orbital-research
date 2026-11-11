@@ -1,0 +1,107 @@
+[
+  {
+    "id": "mission",
+    "title": "任务几何与轨道设计",
+    "question": "已知初态，研究轨迹、可见性与机动方案",
+    "input": "任务历元、初始轨道、地面站、载荷视场和运行约束",
+    "output": "轨迹、访问时段、覆盖结果与机动计划",
+    "tools": [
+      "ansys-stk",
+      "gmat",
+      "orekit",
+      "tudat",
+      "freeflyer"
+    ],
+    "handoff": "把轨迹连同坐标系、时标、采样间隔一起交给覆盖、通信或后续分析。",
+    "choice": "STK 侧重场景与任务几何；GMAT、FreeFlyer 提供任务设计环境；Orekit、Tudat 适合在代码中组合动力学流程。是否包含所需力模型和机动求解功能，应逐项核对。",
+    "missing": "只有几何和轨迹，无法推导飞行器内部温度、结构强度或控制性能。"
+  },
+  {
+    "id": "od",
+    "title": "跟踪观测与定轨",
+    "question": "已有测距、测速或角度记录，反求状态与参数",
+    "input": "观测及其时标、测站信息、噪声、初始协方差与动力学假设",
+    "output": "估计状态、协方差、观测处理状态及残差",
+    "tools": [
+      "ansys-odtk",
+      "freeflyer",
+      "orekit",
+      "gmat"
+    ],
+    "handoff": "同时输出状态与不确定度，并标明实时滤波或事后平滑使用了哪些观测。",
+    "choice": "ODTK 的滤波与平滑、FreeFlyer Mission 定轨接口、Orekit 的估计库承担不同集成工作。先确认观测格式，再选工作环境；不要仅按三维显示效果选定轨工具。",
+    "missing": "只有公开轨道参数或 TLE 时，不能假装拥有原始跟踪观测；传播和定轨是两项工作。"
+  },
+  {
+    "id": "aero",
+    "title": "外形、网格与气动",
+    "question": "比较外形变化或构造气动力数据库",
+    "input": "带单位的几何、来流工况、表面边界、网格及湍流/转捩假设",
+    "output": "表面压力、摩擦、力与力矩，以及网格和工况依赖",
+    "tools": [
+      "openvsp",
+      "gmsh",
+      "su2",
+      "openfoam",
+      "ansys-fluent",
+      "nasa-tmr"
+    ],
+    "handoff": "几何 → 网格 → 求解 → 载荷/数据库；各阶段保留坐标原点、参考面积和力矩参考点。",
+    "choice": "OpenVSP 管理参数化外形，Gmsh 管理网格，SU2/OpenFOAM/Fluent 进行相应流动分析，NASA TMR 提供方法与参考工况。一个完整流程通常由多个工具组成。",
+    "missing": "软件支持可压缩流，不等于默认模型适合高焓、烧蚀或全部火箭工况。"
+  },
+  {
+    "id": "thermal",
+    "title": "热控与结构分析",
+    "question": "研究温度、热变形、载荷和连接处响应",
+    "input": "材料、接触、环境、热源、装配边界与相应试验条件",
+    "output": "温度场、位移、应力或模态；结果随所选物理问题而异",
+    "tools": [
+      "thermal-desktop",
+      "esatan",
+      "ansys-mechanical",
+      "msc-nastran",
+      "abaqus",
+      "comsol-multiphysics"
+    ],
+    "handoff": "传递温度或载荷时保留网格映射、时间点、单位和原始边界条件。",
+    "choice": "航天热分析工具与通用结构有限元工具解决的侧重点不同。先列出轨道辐射、接触导热、热弹性或结构动力学等需求，再核对具体模块与接口。",
+    "missing": "公开外形和材料牌号不能补齐接触热阻、预紧、加工状态及实际边界。"
+  },
+  {
+    "id": "software",
+    "title": "控制与仿真集成",
+    "question": "接入传感器、执行器、控制器与运行逻辑",
+    "input": "状态接口、模型、采样周期、执行顺序及异常场景",
+    "output": "状态时序、控制指令、事件日志与失败恢复记录",
+    "tools": [
+      "basilisk",
+      "trick",
+      "matlab-aerospace-blockset",
+      "jsbsim",
+      "fmi"
+    ],
+    "handoff": "把控制采样、积分推进、接口交换和显示刷新分开定义；异常后从哪个状态恢复也应明确。",
+    "choice": "Basilisk 提供航天器仿真模块，JSBSim 面向飞行动力学，Trick 管理模型作业，Aerospace Blockset 服务于模型化工作流，FMI 是交换接口标准。它们不属于同一层。",
+    "missing": "接口可以运行，只能说明接线成立；传感器误差、执行器限制和物理模型仍需单独验证。"
+  },
+  {
+    "id": "data",
+    "title": "公开任务资料与数据",
+    "question": "先取得可解释的数据，再决定分析方法",
+    "input": "任务、仪器、时间区间、产品等级与参考系要求",
+    "output": "原文件、标签/字典、版本身份、校准与几何依赖",
+    "tools": [
+      "nasa-pds",
+      "spice",
+      "jpl-horizons",
+      "celestrak",
+      "earthdata",
+      "nasa-ntrs",
+      "heasarc-swift"
+    ],
+    "handoff": "保留原下载文件、产品标识和配套说明；图片、观测、导航星历、报告分别使用。",
+    "choice": "PDS 查行星任务产品，SPICE 处理任务几何，Horizons 提供星历，CelesTrak 提供轨道元素数据，Earthdata 面向地球科学，NTRS 查技术报告，HEASARC 查高能天体物理观测。它们不是同一种“数据源”。",
+    "missing": "一张新闻图没有原始测量与校准语义；某个目录存在，也不代表目标时间段已经发布。"
+  }
+]

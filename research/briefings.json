@@ -1,24 +1,28 @@
 [
   {
     "id": "neo-surveyor-sunshade-power-2026",
-    "title": "NEO Surveyor 遮阳罩完成太阳电池集成与功能测试",
+    "title": "NEO Surveyor：遮阳罩为什么还承担供电",
     "category": "热控与能源",
     "date": "2026-10-26",
     "publishedOn": "2026-10-26",
     "eventDate": null,
     "eventDateNote": "文章回顾 1 月电池集成、3 月环境测试和 5 月交付等阶段；10 月 26 日是发布日期，不是所有试验的执行日。",
-    "verifiedOn": "2026-10-28",
-    "summary": "NASA 公布遮阳罩与电源组件进展：约 6 m 高、底宽 2.4 m，两平板夹角 23.5°，864 片太阳电池，最大功率约 2 kW。",
-    "analysis": "遮阳和供电共用几何，仿真需要同时检查遮挡、入射余弦、光学表面属性与电池温度。公开尺寸只是外形信息，不能将高乘底宽直接视为有效光伏面积；2 kW 也不等于望远镜的内部热耗散。最大功率的照度、温度和寿命口径没有在此文完整给出。",
-    "implication": "本站可用单面辐射算例检查量纲和能量平衡，再扩展为分面模型。应分别记录每片面元的面积、法向、吸收率、发射率、导热连接和电负载；缺失的材料参数只能作为研究假设，并给出敏感性范围，不能据此发布任务热裕量。",
+    "verifiedOn": "2026-11-11",
+    "summary": "面向近地小行星的红外巡天，对杂散光、温度和太阳指向有共同要求。已完成的遮阳罩与太阳电池组合体现了这些系统约束。",
+    "analysis": "NEO Surveyor 要在接近太阳的观测方向寻找难以由地面光学巡天发现的小行星。红外测量有助于约束温度和尺寸，但望远镜也必须避免太阳光进入并控制自身热辐射。因此任务把遮光与供电安排在同一组件上：一面接收太阳光发电，另一面为红外望远镜提供保护。两种功能共享几何和安装界面，不能分开理解。",
+    "implication": "阅读这项进展时，可以先沿着科学目标追到观测波段和指向约束，再检查设计如何同时满足遮光、温度和电力需求。公开报道提供了构型及试验阶段，尚不足以复现详细热模型或推断全部余量。",
     "technicalNotes": [
       {
-        "title": "模型输入清单",
-        "detail": "几何：面元与望远镜孔径的相对位置；环境：太阳方向、照度与运行姿态；热学：两面光学属性、连接热导与热容；电学：有效面积、转换效率和温度依赖、储能与负载。公开新闻不足以填满这些输入。"
+        "title": "组件布局与工作条件",
+        "detail": "公开构型为约 6 m 高、底部约 2.4 m，两片平面呈 23.5° 夹角，864 片太阳电池的最大功率约 2 kW。该数值不能直接当成所有任务工况下的可用电功率，还需考虑入射角、温度和系统损耗。"
       },
       {
-        "title": "可检查的输出",
-        "detail": "逐姿态输出受光比例、入射功率、电功率、辐射和传导热流；对每个时间步核对能量平衡。将发电转出的功率从吸收能量中分离，不能把相同太阳功率同时计为电输出和全部入热。热真空试验相关性还需要试验边界、温度通道和不确定度，本文未提供这些原始记录。"
+        "title": "从装配完成到系统集成",
+        "detail": "报道按太阳电池装配、热真空环境试验、交付及传感器和性能检查说明工程进程。温度传感器与粗太阳敏感器使这件结构同时进入热状态监测和指向判断；“组件完成”仍不等于整星已完成发射前验证。"
+      },
+      {
+        "title": "接下来应追踪什么",
+        "detail": "继续追踪整星集成、观测载荷状态和环境试验结果。若需要做研究模型，应另外取得材料光学性质、隔热连接、允许温度和工作姿态资料；当前新闻稿未公开这些完整输入或原始试验曲线。"
       }
     ],
     "source": {
@@ -73,34 +77,172 @@
   },
   {
     "id": "swift-science-mission-end-2026",
-    "title": "Swift 完成最后一次科学观测，档案继续开放",
-    "category": "任务运行",
+    "title": "Swift 结束观测后：查找数据、读取观测包与重新定标",
+    "category": "任务档案与数据处理",
     "date": "2026-10-23",
     "publishedOn": "2026-10-23",
     "eventDate": "2026-10-20",
-    "eventDateNote": "最后一次观测发生于 10 月 20 日；10 月 23 日发布任务结束报道。再入在报道时仍为预期事件。",
-    "verifiedOn": "2026-10-26",
-    "summary": "NASA 报道 Swift 于 10 月 20 日完成最后一次观测。较低轨道上的大气阻力已影响稳定指向；任务结束后，多波段观测档案仍可用于研究。",
-    "analysis": "这项进展展示了轨道衰减与观测姿态之间的耦合：轨道仍然存在，并不意味着平台还能满足指向稳定要求。对低轨任务进行寿命仿真时，可把阻力摄动、姿态扰动力矩、执行器裕量与观测质量分开记录，再明确失效判据。原文没有公开完整控制时序，因此不能由结束日期反推出姿态控制器参数。",
-    "implication": "可自建一组明确标注为教学情景的大气密度与迎风面积变化，研究何时失去观测裕量。使用 Swift 的真实科学档案时，应保留观测标识、曝光区间、数据质量和定标版本；这些科学产品不等同于完整工程遥测。",
+    "eventDateNote": "原条目的事件仍为 10 月 20 日最后一次观测；10 月 23 日为任务结束报道。另列 11 月 4 日再入更新，不把不同日期合并。",
+    "verifiedOn": "2026-11-11",
+    "summary": "Swift 已于 11 月 4 日再入；近 22 年科学档案仍可查询。本文说明如何选取一次 XRT 观测，识别事件、姿态和 housekeeping 文件，并按具体 CALDB 版本重处理。",
+    "analysis": "Swift 于 2026 年 10 月 20 日完成最后一次观测，NASA 在 10 月 23 日发布科学任务结束报道。11 月 2 日发布的另一篇博客于 11 月 4 日更新：NASA 引述美国太空军确认，Swift 在当天 07:39 EST（12:39 UTC）再入。因此本条不再沿用“预计未来几周再入”。科学档案仍公开，10 月报道给出的规模约为 12 TB，包含近 22 年的亮度测量、光谱和超过 150 万幅 UVOT 图像；此次变化是观测任务结束，并非档案首次开放。",
+    "implication": "近 22 年的事件与影像档案仍可用于研究。下面按目录检索、文件识别、处理依赖与定标版本介绍如何开始；科学数据包不等于完整飞行器工程遥测。",
     "source": {
-      "title": "NASA Science · Swift Mission Ends, Leaves Behind Scientific Bonanza，2026-10-23",
+      "title": "NASA’s Swift Mission Ends, Leaves Behind Scientific Bonanza",
       "url": "https://science.nasa.gov/missions/swift/nasas-swift-mission-ends/"
     },
     "tags": [
       "Swift",
-      "任务结束",
-      "轨道衰减",
-      "姿态稳定",
+      "HEASARC",
+      "XRT",
+      "CALDB",
+      "FITS",
       "科学档案"
     ],
     "relatedResources": [
-      "orekit",
-      "tudat",
-      "nasa-ntrs"
+      "heasarc-swift"
     ],
     "sourceIds": [
-      "nasa-science"
+      "nasa-science",
+      "heasarc-swift"
+    ],
+    "additionalSources": [
+      {
+        "title": "NASA’s Swift Observatory Re-Entered Atmosphere",
+        "url": "https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/"
+      },
+      {
+        "title": "HEASARC · SWIFTMASTR — Swift Master Catalog",
+        "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html"
+      },
+      {
+        "title": "Swift Archive: Getting Started",
+        "url": "https://swift.gsfc.nasa.gov/archive/archive_start.html"
+      },
+      {
+        "title": "Swift Archive Guide · Archive structure",
+        "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html"
+      },
+      {
+        "title": "Swift Archive Guide · Data files",
+        "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node5.html"
+      },
+      {
+        "title": "HEASoft · xrtpipeline help",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/xrtpipeline.html"
+      },
+      {
+        "title": "Swift Data Analysis",
+        "url": "https://swift.gsfc.nasa.gov/analysis/"
+      },
+      {
+        "title": "Swift Calibration Files",
+        "url": "https://swift.gsfc.nasa.gov/caldb/"
+      },
+      {
+        "title": "Swift XRT Calibration Files: Release Notes History",
+        "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html"
+      },
+      {
+        "title": "Swift MIS Calibration Files: Release History",
+        "url": "https://swift.gsfc.nasa.gov/caldb/docs/misc/mis_release_history.html"
+      }
+    ],
+    "technicalNotes": [
+      {
+        "title": "先选一次观测，再决定下载什么",
+        "detail": "从 HEASARC 的 SWIFTMASTR 主目录按天区和日期查找，保留更正后的 11 位 ObsID，并检查 XRT_Exposure 是否大于零；目录中的 RA/Dec 是指向坐标，可能不同于目标坐标。一条 observation 可以包含多个被中断的 snapshot，起止日期也包含转向过程，不能直接相减当作净曝光。档案按 obs/YYYY_MM/ObsID 组织，进入结果页可选择仪器文件；没有转向的 BAT 触发可能没有 XRT 或 UVOT 数据，缺少相应目录不自动表示下载失败。",
+        "sources": [
+          {
+            "title": "HEASARC · SWIFTMASTR — Swift Master Catalog",
+            "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html"
+          },
+          {
+            "title": "Swift Archive: Getting Started",
+            "url": "https://swift.gsfc.nasa.gov/archive/archive_start.html"
+          },
+          {
+            "title": "Swift Archive Guide · Archive structure",
+            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html"
+          }
+        ]
+      },
+      {
+        "title": "一个 XRT 观测包里各文件负责什么",
+        "detail": "xrt/event 存放事件数据，_uf.evt 表示未筛选，_cl.evt 表示清理后的事件；PC 与 WT 是不同读出模式，应分别识别。重处理还要保留 xrt/hk 的 housekeeping 和 auxil 的姿态、轨道及筛选辅助信息，而不是只取一张图。可以先检查 sw{ObsID}pob.cat 文件清单、sw{ObsID}sat.fits 姿态文件和 log 中的处理报告，再按任务说明核对所需输入；部分观测还提供经过跳变修正的 pat 姿态文件。产品目录中的光变曲线、光谱与图像是科学分析的起点，各产品是否存在以所选观测清单为准。",
+        "sources": [
+          {
+            "title": "Swift Archive Guide · Data files",
+            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node5.html"
+          },
+          {
+            "title": "Swift Archive Guide · Archive structure",
+            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html"
+          },
+          {
+            "title": "HEASoft · xrtpipeline help",
+            "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/xrtpipeline.html"
+          }
+        ]
+      },
+      {
+        "title": "从事件文件生成可比较的科学产品",
+        "detail": "官方 HEASoft/Swift 工具 xrtpipeline 将处理分为定标、筛选、产品生成三段：先处理坐标、坏像素、事件等级与能量通道，再利用仪器状态、姿态和轨道条件生成有效时间区间 GTI，最后输出清理后的事件、图像、光变曲线、光谱及响应辅助文件。实际使用应保存 ObsID、目标坐标、PC/WT 模式、GTI、源与背景提取区域、软件版本及处理日志。这样才能判断两次光变曲线的差异来自天体变化、有效曝光还是处理选择，而不是把观测空档连接成一条连续曲线。",
+        "sources": [
+          {
+            "title": "HEASoft · xrtpipeline help",
+            "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/xrtpipeline.html"
+          },
+          {
+            "title": "Swift Data Analysis",
+            "url": "https://swift.gsfc.nasa.gov/analysis/"
+          }
+        ]
+      },
+      {
+        "title": "定标文件也是研究输入",
+        "detail": "截至 2026 年 11 月 11 日读取的 XRT 发布历史，版本标识为 20260327，实际发布于 4 月 6 日，更新了 PC 与 WT 的增益文件：swxpcgains6_20010101v026.fits 和 swxwtgains6_20010101v028.fits。这让旧观测可以使用更新的能量定标重新处理；不能仅凭版本号就宣称某次科学结论改善。下载入口同时提供 CALDB 索引、单文件和安装包。保存最终实际选用的定标文件名与版本，尤其不要把总览页顶部的“latest”当成唯一依据：该页 MIS 汇总仍显示 20260702，而详细表及 MIS 历史已列出 20260901。",
+        "sources": [
+          {
+            "title": "Swift Calibration Files",
+            "url": "https://swift.gsfc.nasa.gov/caldb/"
+          },
+          {
+            "title": "Swift XRT Calibration Files: Release Notes History",
+            "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html"
+          },
+          {
+            "title": "Swift MIS Calibration Files: Release History",
+            "url": "https://swift.gsfc.nasa.gov/caldb/docs/misc/mis_release_history.html"
+          }
+        ]
+      },
+      {
+        "title": "这些档案能支持什么，后面跟进什么",
+        "detail": "事件、姿态和 housekeeping 可以支持科学数据重处理、观测时序与质量筛选研究。上述结束公告和档案说明没有给出足以重建最后阶段完整姿控闭环的控制指令、执行器状态及验证模型，不能把科学产品包称为完整工程遥测，也不能从再入日期反推出控制器。本站后续应跟踪 HEASARC 的观测目录、XRT 定标发布历史、软件错误说明和任务更正；若目录或版本变化，保留旧文件清单及获取日期，再注明本次更新影响的产品。本轮已阅读这些官方说明，未下载观测 FITS、安装 HEASoft 或运行重处理。",
+        "sources": [
+          {
+            "title": "NASA’s Swift Mission Ends, Leaves Behind Scientific Bonanza",
+            "url": "https://science.nasa.gov/missions/swift/nasas-swift-mission-ends/"
+          },
+          {
+            "title": "NASA’s Swift Observatory Re-Entered Atmosphere",
+            "url": "https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/"
+          },
+          {
+            "title": "Swift Archive Guide · Archive structure",
+            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html"
+          },
+          {
+            "title": "Swift Data Analysis",
+            "url": "https://swift.gsfc.nasa.gov/analysis/"
+          },
+          {
+            "title": "Swift XRT Calibration Files: Release Notes History",
+            "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html"
+          }
+        ]
+      }
     ]
   },
   {

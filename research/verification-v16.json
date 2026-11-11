@@ -1,0 +1,99 @@
+{
+  "version": "16.0.0",
+  "reviewedOn": "2026-11-11",
+  "baselineCommit": "3b25351eb829dc023c84435b0c7e52c9291738d8",
+  "direction": "任务背景、系统设计、真实资料使用与个人工程实践并重；计算实验作为其中一类内容。",
+  "audit": [
+    {
+      "module": "首页与信息层次",
+      "finding": "公开数据、计算算例、滤波实验重复占据大版面；数量比读者要解决的问题更突出。",
+      "implemented": "重编首页为任务专题、工程记录、Swift 数据阅读、研究索引、构型与真实硬件影像；去掉重复算例区块。",
+      "remaining": "其他旧页面仍存在跨版本样式积累，后续应按完整阅读路径统一整理。"
+    },
+    {
+      "module": "任务档案与系统解读",
+      "finding": "目录能提供型号参数和示意模型，但缺少从科学问题贯穿仪器与系统设计的长篇专题。",
+      "implemented": "Europa Clipper 专题：三组问题与仪器联动、九种仪器和无线电科学、四项设计取舍、计划/完成时间轴、PDS 和 NAIF 资料入口；与 Galileo/Juice 档案互链。",
+      "remaining": "此轮没有逐一重查 56 型全部参数，也没有新增或修改 Clipper 三维模型。其他任务仍需逐型深化系统、资料与构型依据。"
+    },
+    {
+      "module": "情报与来源",
+      "finding": "若干技术解读过快转向仿真练习，缺少任务原因、工程过程与可使用的档案说明；Swift 原状态过时。",
+      "implemented": "重写 Swift 与 NEO Surveyor；Swift 补事件日期、再入更新、目录字段、文件约定、重处理依赖、CALDB 文件身份和逐段来源。来源库增加 FreeFlyer、ODTK、Trick、HEASARC。",
+      "remaining": "资料仍为人工维护快照，无自动实时抓取承诺；Swift 文档示例目录访问未成功，未下载 FITS 或运行 HEASoft。"
+    },
+    {
+      "module": "工具目录",
+      "finding": "不同层次工具混排；工程阶段下拉从 workflow 标签直接构造，混入近百个用途和操作步骤。",
+      "implemented": "新增六类工作任务，明确输入、输出、交接与工具分工；任务选择联动真实目录。去掉混杂下拉，保留分类、许可、内容深度和搜索。深化 FreeFlyer/STK/Trick，增加 ODTK 与 HEASARC。",
+      "remaining": "功能文档不等于商业采购或任务采用证据；没有运行这些商业工具。仍有部分资源只提供索引。"
+    },
+    {
+      "module": "个人工程",
+      "finding": "首页和介绍滞后于 11 月 11 日已提交进展；历史与当前状态需要分开，不能只用实体数量说明成熟度。",
+      "implemented": "只读审查 29 个提交范围，新增实际 20 导体日志、7S96P 拓扑、端面和温度反馈；更新地面锚固和液氧进展，历史材料专题保留日期，公开文件排除本地路径。",
+      "remaining": "未运行 UE；条件导体计算不构成 672 芯、接触、转换器、负载与安装热边界的整包联算。"
+    },
+    {
+      "module": "知识与计算",
+      "finding": "状态估计与不确定性可深化，但不能把所有研究内容都转化为公式算例。",
+      "implemented": "深化两篇笔记；增加独立的合成 KF 实验，200 次试验、五种工况、完整观测导出与 Python 对照。首页不再以算例数量作为内容主线。",
+      "remaining": "该实验是位置—速度教学模型，不是真实飞行定轨；知识库其他条目仍需按具体应用补充案例、文件和工程取舍。"
+    },
+    {
+      "module": "影像",
+      "finding": "图片的介绍作用需要进入正文，而非仅作为封面装饰。",
+      "implemented": "四幅官方图像用于任务、仪器位置、展开试验与收拢装配，保留署名、类型、完整画面和放大入口；加入影像图鉴及任务关联。",
+      "remaining": "官方艺术构想和实拍分别标记，不推断未知内部结构。"
+    },
+    {
+      "module": "交互与阅读",
+      "finding": "缺失实验参数时轨道页可能残留上次模式；收藏陈旧快照有覆盖/复活风险；动态内容未进入章节目录；手机研究导航过高。",
+      "implemented": "修复模式恢复、当前存储重读及 Web Locks 串行写入；阅读目录监听动态内容；手机研究导航压缩；全文搜索加入情报技术小节与任务图像关联。",
+      "remaining": "没有 Web Locks 的浏览器仅使用当前存储重读，不宣称严格跨标签页原子性。"
+    },
+    {
+      "module": "性能与部署",
+      "finding": "完整目录和 Three.js 体量较大，需要保持按需加载；大量历史样式仍保留。",
+      "implemented": "新专题、文件阅读器和计算实验按需加载；四张新影像使用 WebP；首屏脚本保持在既有 450000 字节预算内。",
+      "remaining": "旧样式去重、目录按领域分片仍有后续空间；此轮未进行全面样式删除。"
+    }
+  ],
+  "catalogSnapshot": {
+    "lessons": 59,
+    "resources": 91,
+    "briefings": 31,
+    "sources": 58,
+    "vehicles": 56,
+    "media": 42,
+    "studies": 14
+  },
+  "evidenceRecords": [
+    "clipper-review-v16.json",
+    "intelligence-depth-v16.json",
+    "media-missions-v16.json",
+    "tool-tasks-v16.json",
+    "project-review-v16.json",
+    "estimation-review-v16.json"
+  ],
+  "verification": {
+    "automated": [
+      "npm test：内容、图谱、模型几何、媒体、导航、资料关系、轨道和数据计算、独立 Python 对照、收藏存储与新专题来源关系通过。",
+      "npm run build：类型检查与生产构建通过。",
+      "npm run check:bundle：首屏依赖预算与公开项目路径检查通过。"
+    ],
+    "browser": [
+      "桌面 1280×900：主导航、研究索引筛选、Clipper 问题/仪器/工程主题切换、照片放大。",
+      "手机 390×844：首页、专题、研究导航、工具任务过滤；所查页面无横向溢出。",
+      "Swift 观测文件选择、动态章节目录以及定标文件名的全文搜索。",
+      "个人项目选择组 4 时同时展示 3—4 与 4—5 级间连接体。",
+      "轨道 observe/numerical 返回路径；合成实验工况、导出及导出文件的独立复算。"
+    ],
+    "sourceLimits": "Clipper 共 24 项来源，其中 23 项原页已读，1 项检索摘要只用于日期冲突提示；未将摘要升级为正文核查。各资料记录保留实际核查级别。",
+    "executionLimits": "未启动/修改 UE，未运行商业工程软件，未下载或重处理 Swift 观测 FITS，未验证 Clipper 具体 SPICE 内核覆盖。"
+  },
+  "publication": {
+    "target": "https://windscode.github.io/orbital-research/",
+    "method": "Existing GitHub Pages workflow; production outcome verified after push."
+  }
+}

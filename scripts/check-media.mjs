@@ -5,6 +5,7 @@
  * Source/rights statements still require the documented human/source review.
  */
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import {readFile, readdir, realpath, stat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -48,7 +49,7 @@ const validDate=(value,label)=>{
  assert.ok(value<=today,label+' cannot be in the future');
 };
 const safeAsset=async src=>{
- assert.match(src,/^\/images\/[a-zA-Z0-9_./-]+\.(svg|png|jpe?g)$/,'Unexpected public image path');
+ assert.match(src,/^\/images\/[a-zA-Z0-9_./-]+\.(svg|png|jpe?g|webp)$/,'Unexpected public image path');
  assert.ok(src.split('/').every(part=>part!=='.'&&part!=='..'),'Dot path segments forbidden');
  const file=path.resolve(publicRoot,src.slice(1));
  const relative=path.relative(publicRoot,file);
@@ -164,7 +165,8 @@ for(const filename of mediaFiles){
    }
    const archive=['实拍影像','官方示意'].includes(row.kind);
    if(archive){
-    assert.ok(row.vehicleIds?.length>0,'Archive image requires a vehicle association');
+    assert.ok(row.vehicleIds?.length>0||row.missionIds?.length>0,'Archive image requires a vehicle or mission association');
+    if(row.missionIds) for(const id of row.missionIds) assert.equal(id,'europa-clipper','Unknown mission association');
     https(row.sourceUrl,'sourceUrl');https(row.assetUrl,'assetUrl');https(row.rightsUrl,'rightsUrl');
     assert.equal(row.fit,'contain','Reviewed archive images preserve the full frame');
    } else if(row.kind==='原理图解'){
@@ -189,7 +191,12 @@ for(const filename of mediaFiles){
    const bytes=await readFile(file);
    assert.ok(bytes.length>128,'Image is suspiciously small');
    const extension=path.extname(file).toLowerCase();
-   const dimensions=extension==='.svg'?inspectSvg(bytes):extension==='.png'?inspectPng(bytes):inspectJpeg(bytes);
+   let dimensions;
+   if(extension==='.webp'){
+    assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    const metadata=await sharp(bytes,{failOn:'warning'}).metadata();await sharp(bytes,{failOn:'warning'}).raw().toBuffer();
+    dimensions={format:'webp',width:metadata.width,height:metadata.height};
+   }else dimensions=extension==='.svg'?inspectSvg(bytes):extension==='.png'?inspectPng(bytes):inspectJpeg(bytes);
    assert.ok(dimensions.width>=400&&dimensions.height>=250,'Research image resolution too small');
    stats.items++;stats.bytes+=bytes.length;
    stats.kinds[row.kind]=(stats.kinds[row.kind]??0)+1;

@@ -1,0 +1,343 @@
+{
+  "version": "v16",
+  "reviewedAt": "2026-11-11",
+  "scope": "一维位置—速度 Kalman 时序实验的随机过程、协方差与独立试验统计依据；两篇学习文章补充。",
+  "changedLearningIds": [
+    "state-estimation",
+    "uncertainty-quantification"
+  ],
+  "evidenceBoundary": {
+    "dataOrigin": "教学合成模型；不是飞行遥测、任务重建数据或真实航天器性能指标。",
+    "performed": [
+      "联网打开并阅读下列 primary sources 的指定章节",
+      "用 Python 标准库独立计算 χ² 分位数及解析数值例",
+      "校验 learning.json 仅两条目标记录变化且段落标题数量匹配"
+    ],
+    "notPerformed": [
+      "未运行外部导航软件、NASA 软件或文献配套实验",
+      "本文件不声称已完成网页交互或浏览器运行验证",
+      "未读取或公开个人项目本地路径"
+    ]
+  },
+  "sources": [
+    {
+      "id": "sarkka-solin-2019",
+      "title": "Applied Stochastic Differential Equations",
+      "authors": [
+        "Simo Särkkä",
+        "Arno Solin"
+      ],
+      "year": 2019,
+      "url": "https://users.aalto.fi/~asolin/sde-book/sde-book.pdf",
+      "publisherOrHost": "作者 Aalto University 页面 / Cambridge University Press",
+      "readSections": [
+        "§6.2，印刷页 80–82（PDF 87–89，零基）",
+        "例 6.3，公式 6.31–6.34；连续白加速度与精确离散协方差",
+        "§6.3 例 6.5，公式 6.43–6.46 的独立矩阵指数结果"
+      ],
+      "supports": [
+        "连续白加速度谱密度模型",
+        "线性 SDE 离散协方差积分",
+        "精确 Q_d 的 Δt³/3、Δt²/2、Δt 项"
+      ],
+      "limits": "仅链接作者文件并用自行组织的数学说明；不在网站分发原书、截图或长篇摘录。"
+    },
+    {
+      "id": "jpl-chin-2023",
+      "title": "Square-Root Formulas for Kalman Filter, Information Filter, and RTS Smoother: Links via Boomerang Prediction Residual",
+      "authors": [
+        "Toshio Michael Chin"
+      ],
+      "publishedAt": "2023-05-15",
+      "url": "https://ipnpr.jpl.nasa.gov/progress_report/42-233/42-233A-orig.pdf",
+      "readSections": [
+        "§II，状态/测量、先验与后验记号",
+        "§III.A，印刷页 4（PDF 3，零基），公式 14 与独立性推导"
+      ],
+      "supports": [
+        "Joseph 更新",
+        "协方差直接相减的舍入风险",
+        "先验误差与本次观测噪声不相关的前提"
+      ],
+      "limits": "网页实验只使用 Joseph 协方差形式，不声称实现该论文的平方根滤波或 RTS 平滑器。"
+    },
+    {
+      "id": "chen-et-al-2018",
+      "title": "Weak in the NEES?: Auto-tuning Kalman Filters with Bayesian Optimization",
+      "authors": [
+        "Zhaozhong Chen",
+        "Christoffer Heckman",
+        "Simon Julier",
+        "Nisar Ahmed"
+      ],
+      "publishedAt": "2018-07-23",
+      "url": "https://arxiv.org/pdf/1807.08855",
+      "readSections": [
+        "§II.A，公式 11–15，一致性与创新条件",
+        "§II.B，公式 18–21，NEES/NIS 与同一时刻跨独立试验汇总",
+        "PDF 1–2（零基）的初始化、自由度与上下尾解释"
+      ],
+      "supports": [
+        "NIS/NEES 的定义与卡方前提",
+        "初始真值按声明先验独立抽样",
+        "相同时刻跨独立轨迹而非不加条件混合时间样本"
+      ],
+      "limits": "引用其作者原始研究中的统计定义；不声称运行其 Bayesian optimization 调参。正文数学写法已核对，不照抄 PDF 中公式 7 的先验/后验记号疑似笔误。"
+    },
+    {
+      "id": "nasa-apollo-2022",
+      "title": "Reconstruction of the Apollo 11 Moon Landing Final Descent Trajectory",
+      "authors": [
+        "Luke J. Miller",
+        "Jared A. Grauer",
+        "Jing Pei",
+        "Stewart L. Nelson"
+      ],
+      "publishedAt": "2022-08",
+      "url": "https://ntrs.nasa.gov/api/citations/20220007267/downloads/NASA-TM-20220007267.pdf",
+      "readSections": [
+        "摘要、§4 与 §6–7：公开图像数字化、人工调参和重建边界",
+        "§4，印刷页 8–9：误差界不是统计准确的置信区间",
+        "附录 A，印刷页 13–14，公式 13–23：零阶保持输入、创新和 Joseph 式"
+      ],
+      "supports": [
+        "拟合效果不能独自证明协方差校准",
+        "公开图像数字化结果和原始遥测需区别",
+        "输入噪声离散化模型应明确"
+      ],
+      "correctedAttribution": "原来源标题“连续模型与噪声离散化”已改为实际论文名称；不再将其零阶保持 ΓQΓᵀ 当作连续白加速度 Q_d 的直接依据。"
+    },
+    {
+      "id": "nist-chi-square",
+      "title": "NIST/SEMATECH e-Handbook 1.3.6.6.6. Chi-Square Distribution",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3666.htm",
+      "readSections": [
+        "独立标准正态平方和定义",
+        "Gamma / incomplete Gamma 累计分布",
+        "分位数需数值计算、均值与方差"
+      ],
+      "supports": [
+        "卡方累计分布与数值分位数",
+        "二维高斯联合误差椭圆阈值"
+      ]
+    },
+    {
+      "id": "nist-binomial",
+      "title": "NIST/SEMATECH e-Handbook 7.2.4.1. Confidence intervals",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "readSections": [
+        "单侧区间说明",
+        "Exact Intervals for Small Numbers of Failures and/or Small Sample Sizes",
+        "二项尾概率方程与上下限解释"
+      ],
+      "supports": [
+        "零失效不能等于零风险",
+        "单侧和双侧区间的尾概率不同"
+      ],
+      "derivationNote": "网站的零失效单侧上限由 P(K=0)=(1−p)^N=α 自行化简；不冒充原文给出的现成数值例。"
+    }
+  ],
+  "retainedEarlierSources": {
+    "note": "原 learning.json 中有效 MIT、NASA 姿态误差、NASA UQ/CFD 与 NASA-STD-7009B 参考资料保留；本次未逐篇重新阅读，不记为本次全文核验。"
+  },
+  "unavailableAttempts": [
+    {
+      "url": "https://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf",
+      "result": "HTTP 404，未作为已阅读来源"
+    },
+    {
+      "url": "https://users.aalto.fi/~ssarkka/pub/cup_book_online_20131111.pdf",
+      "result": "获取超时，未作为已阅读来源"
+    },
+    {
+      "url": "https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf",
+      "result": "检索工具报告文件超过大小限制，未作为已阅读来源"
+    },
+    {
+      "url": "https://users.aalto.fi/~ssarkka/pub/sde_book.pdf",
+      "result": "初次打开成功但指定段落获取超时；改用合著作者 Aalto 原址并成功阅读目标章节"
+    }
+  ],
+  "model": {
+    "state": [
+      "position_m",
+      "velocity_m_s"
+    ],
+    "transition": "Phi=[[1,dt],[0,1]]",
+    "continuous": "dp=v dt; dv=sqrt(q) dW; E[dW²]=dt",
+    "qUnit": "m²/s³",
+    "Qd": "q[[dt³/3,dt²/2],[dt²/2,dt]]",
+    "measurement": "z=H x+b+epsilon; H=[1,0]; epsilon~N(0,R_true)",
+    "baseline": {
+      "dt_s": 1,
+      "duration_s": 120,
+      "independentTrials": 200,
+      "qTrue_m2_s3": 0.1,
+      "measurementSigmaTrue_m": 10,
+      "P0": [
+        [
+          400,
+          0
+        ],
+        [
+          0,
+          25
+        ]
+      ]
+    },
+    "assumptions": [
+      "各试验初始真值按声明先验独立抽取",
+      "过程增量跨时间独立且跨试验独立，单次位置与速度增量具有 Q_d 的相关性",
+      "测量噪声与初始误差、过程噪声独立",
+      "匹配场景使用正确动力学与零偏置，滤波器噪声参数等于真值参数",
+      "每个统计量的状态、协方差与观测属于同一时刻",
+      "NEES 使用后验误差和后验协方差；NIS 使用更新前创新和预测创新协方差"
+    ],
+    "joseph": "Pplus=(I−K H)Pminus(I−K H)^T+K R K^T",
+    "missingObservation": "仅预测，后验等于先验；NIS 为 null/无观测，不是零。"
+  },
+  "numericalChecks": {
+    "method": "独立 Python 标准库复核；偶数自由度 df=2a 使用 F(x)=1−exp(−x/2)Σ[j=0..a−1](x/2)^j/j!；有限和用 log-sum-exp，200 次二分反解。未调用站点卡方实现或 SciPy。",
+    "cdfMaxAbsoluteResidual": 1.4e-14,
+    "chiSquareDf2ClosedForm": {
+      "formula": "q(p)=−2 ln(1−p)",
+      "p": [
+        0.025,
+        0.975
+      ],
+      "quantiles": [
+        0.05063561596857975,
+        7.377758908227866
+      ]
+    },
+    "ANEES": {
+      "trials": 200,
+      "stateDimension": 2,
+      "sumDegreesOfFreedom": 400,
+      "alpha": 0.05,
+      "sumQuantiles": [
+        346.48176536291226,
+        457.30548196606526
+      ],
+      "meanAcceptanceInterval": [
+        1.7324088268145612,
+        2.286527409830326
+      ],
+      "expectedMean": 2
+    },
+    "ANIS": {
+      "trialsWithMeasurement": 200,
+      "measurementDimension": 1,
+      "sumDegreesOfFreedom": 200,
+      "alpha": 0.05,
+      "sumQuantiles": [
+        162.72798250184445,
+        241.0578955063109
+      ],
+      "meanAcceptanceInterval": [
+        0.8136399125092223,
+        1.2052894775315546
+      ],
+      "expectedMean": 1
+    },
+    "processIncrement": {
+      "q": 0.1,
+      "dt": 1,
+      "Qd": [
+        [
+          0.03333333333333333,
+          0.05
+        ],
+        [
+          0.05,
+          0.1
+        ]
+      ],
+      "cholesky": [
+        [
+          0.18257418583505536,
+          0
+        ],
+        [
+          0.27386127875258304,
+          0.15811388300841897
+        ]
+      ],
+      "correlation": 0.8660254037844386
+    },
+    "missingMeasurementAnalytic": {
+      "P_start": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "q": 0.1,
+      "T_s": 10,
+      "P_end": [
+        [
+          137.33333333333334,
+          15
+        ],
+        [
+          15,
+          2
+        ]
+      ],
+      "sigmaPosition_m": 11.718930554164631,
+      "identity": "Phi(T)P_startPhi(T)^T+Qd(T) 等于 T=10 次 dt=1 的纯预测。"
+    },
+    "biasedScalarError": {
+      "distribution": "e~N(10,25) m",
+      "reportedVariance_m2": 25,
+      "expectedNormalizedSquaredError": 5,
+      "derivation": "E[e²/P]=Var(e)/P+E[e]²/P=1+4；该偏置统计量是非中心卡方，不能继续套中心 χ²_1 解释。"
+    },
+    "jointCoverage": {
+      "independentMarginalCoverage": 0.95,
+      "independent2dRectangleCoverage": 0.9025,
+      "chiSquare2_95": 5.991464547107982,
+      "whitenedRadius": 2.4477468306808166
+    },
+    "correlatedSum": {
+      "sigma1_m": 10,
+      "sigma2_m": 10,
+      "rho": [
+        0,
+        0.8,
+        -0.8
+      ],
+      "sigmaSum_m": [
+        14.142135623730951,
+        18.973665961010276,
+        6.324555320336759
+      ]
+    },
+    "zeroFailureOneSided95": {
+      "trials": [
+        100,
+        1000
+      ],
+      "upperProbability": [
+        0.029513049607039932,
+        0.0029912495450953314
+      ],
+      "formula": "1−0.05^(1/N)",
+      "assumptions": "独立同分布伯努利试验；失效判据和输入概率模型已固定。"
+    }
+  },
+  "interpretationChecks": [
+    "逐时刻 95% 接受区间不构成整条轨迹的 95% 同时置信带。",
+    "相邻后验误差通常相关，不把 200×120 个 NEES 当独立样本。",
+    "统计量落在理论区间不是证明模型真实；特别是 NIS 不单独证明状态无偏或可观测。",
+    "常值位置偏置可吸收到位置估计；扩展 [p,v,b] 后 H=[1,0,1] 的常速度系统仍缺少一个可观测方向。",
+    "Q/R 过小可能低估不确定性，过大可能使统计量过低；两类问题都须结合误差和创新均值分析，不能只追求更小统计量。",
+    "若每轨迹缺测模式不同，逐时刻 ANIS 的 N 必须使用当时有效独立试验数。",
+    "每个分量的 95% 包络与二维联合覆盖不同；图上两条 ±1.96σ 不能被标为联合 95%。",
+    "固定种子用于复现；保留种子用于调参后检查；运行相同种子多次不增加独立样本量。"
+  ]
+}

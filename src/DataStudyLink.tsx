@@ -2,6 +2,8 @@ import {ArrowUpRight} from 'lucide-react';
 import {studies} from './studyCatalog';
 type Kind='lessonIds'|'resourceIds'|'vehicleIds'|'dossierIds';
 const links:{study:string;context?:string;lessonIds:string[];resourceIds:string[];vehicleIds:string[];dossierIds:string[]}[]=[
+ {study:'clipper',lessonIds:['power-systems','thermal-control','data-provenance'],resourceIds:['nasa-pds','spice'],vehicleIds:['galileo','juice'],dossierIds:[],context:'按科学目标阅读仪器协作和工程设计；包含现有公开资料入口。'},
+ {study:'estimation',lessonIds:['state-estimation','uncertainty-quantification','probability-processes','observability','sensors-navigation'],resourceIds:['freeflyer','ansys-odtk'],vehicleIds:[],dossierIds:['orbit-navigation-replay','lunar-descent-navigation'],context:'这是线性位置—速度基础实验，未实现真实轨道定轨或月面导航。'},
  {study:'mro',lessonIds:['orbit-propagation','frames-and-time','data-provenance','orbit-determination','numerical-integration'],resourceIds:['jpl-horizons','spice','orekit','tudat','gmat'],vehicleIds:['mro'],dossierIds:['orbit-navigation-replay']},
  {study:'naca',lessonIds:['aero-database','cfd-verification'],resourceIds:['nasa-tmr','su2','fun3d','openfoam','ansys-fluent'],vehicleIds:[],dossierIds:[]},
  {study:'thermal-cycle',lessonIds:['thermal-control','power-systems'],resourceIds:[],vehicleIds:[],dossierIds:['thermal-power-coupling'],context:'当前覆盖两节点热网络；电池 SOC 和反馈控制仍属于后续研究。'},

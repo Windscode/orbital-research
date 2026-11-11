@@ -1,0 +1,332 @@
+{
+  "version": "v16",
+  "reviewedOn": "2026-11-11",
+  "replaceBriefingId": "swift-science-mission-end-2026",
+  "selectionReason": "现条目在“档案仍公开”后转向假设性的阻力教学场景，没有给读者观测查询、产品级别、定标文件和重处理入口。Swift 的官方 archive guide、目录字段、任务帮助与 CALDB 版本记录可直接把新闻落到能使用的资料。",
+  "catalogAudit": {
+    "reviewedFiles": [
+      "research/briefings.json",
+      "research/intelligence-sources-v9.json"
+    ],
+    "existingRelevantSourceIds": [
+      "nasa-science",
+      "nasa-news"
+    ],
+    "gap": "当前来源库有新闻、PDS、NTRS 等通用入口，缺少 Swift/HEASARC 科学档案、仪器分析与 CALDB 发布历史的配套维护入口。应给现有新闻附产品与文档链接，避免仅增加一条泛泛机构简介。"
+  },
+  "replacement": {
+    "id": "swift-science-mission-end-2026",
+    "title": "Swift 结束观测后：查找数据、读取观测包与重新定标",
+    "category": "任务档案与数据处理",
+    "date": "2026-10-23",
+    "publishedOn": "2026-10-23",
+    "eventDate": "2026-10-20",
+    "verifiedOn": "2026-11-11",
+    "eventDateNote": "原条目的事件仍为 10 月 20 日最后一次观测；10 月 23 日为任务结束报道。另列 11 月 4 日再入更新，不把不同日期合并。",
+    "summary": "Swift 已于 11 月 4 日再入；近 22 年科学档案仍可查询。本文说明如何选取一次 XRT 观测，识别事件、姿态和 housekeeping 文件，并按具体 CALDB 版本重处理。",
+    "body": [
+      {
+        "heading": "最后观测、任务公告与再入是三个日期",
+        "text": "Swift 于 2026 年 10 月 20 日完成最后一次观测，NASA 在 10 月 23 日发布科学任务结束报道。11 月 2 日发布的另一篇博客于 11 月 4 日更新：NASA 引述美国太空军确认，Swift 在当天 07:39 EST（12:39 UTC）再入。因此本条不再沿用“预计未来几周再入”。科学档案仍公开，10 月报道给出的规模约为 12 TB，包含近 22 年的亮度测量、光谱和超过 150 万幅 UVOT 图像；此次变化是观测任务结束，并非档案首次开放。",
+        "sources": [
+          "swift-end",
+          "swift-reentry"
+        ]
+      },
+      {
+        "heading": "先选一次观测，再决定下载什么",
+        "text": "从 HEASARC 的 SWIFTMASTR 主目录按天区和日期查找，保留更正后的 11 位 ObsID，并检查 XRT_Exposure 是否大于零；目录中的 RA/Dec 是指向坐标，可能不同于目标坐标。一条 observation 可以包含多个被中断的 snapshot，起止日期也包含转向过程，不能直接相减当作净曝光。档案按 obs/YYYY_MM/ObsID 组织，进入结果页可选择仪器文件；没有转向的 BAT 触发可能没有 XRT 或 UVOT 数据，缺少相应目录不自动表示下载失败。",
+        "sources": [
+          "swift-master",
+          "archive-start",
+          "archive-structure"
+        ]
+      },
+      {
+        "heading": "一个 XRT 观测包里各文件负责什么",
+        "text": "xrt/event 存放事件数据，_uf.evt 表示未筛选，_cl.evt 表示清理后的事件；PC 与 WT 是不同读出模式，应分别识别。重处理还要保留 xrt/hk 的 housekeeping 和 auxil 的姿态、轨道及筛选辅助信息，而不是只取一张图。可以先检查 sw{ObsID}pob.cat 文件清单、sw{ObsID}sat.fits 姿态文件和 log 中的处理报告，再按任务说明核对所需输入；部分观测还提供经过跳变修正的 pat 姿态文件。产品目录中的光变曲线、光谱与图像是科学分析的起点，各产品是否存在以所选观测清单为准。",
+        "sources": [
+          "archive-files",
+          "archive-structure",
+          "xrtpipeline"
+        ]
+      },
+      {
+        "heading": "从事件文件生成可比较的科学产品",
+        "text": "官方 HEASoft/Swift 工具 xrtpipeline 将处理分为定标、筛选、产品生成三段：先处理坐标、坏像素、事件等级与能量通道，再利用仪器状态、姿态和轨道条件生成有效时间区间 GTI，最后输出清理后的事件、图像、光变曲线、光谱及响应辅助文件。实际使用应保存 ObsID、目标坐标、PC/WT 模式、GTI、源与背景提取区域、软件版本及处理日志。这样才能判断两次光变曲线的差异来自天体变化、有效曝光还是处理选择，而不是把观测空档连接成一条连续曲线。",
+        "sources": [
+          "xrtpipeline",
+          "analysis-index"
+        ]
+      },
+      {
+        "heading": "定标文件也是研究输入",
+        "text": "截至 2026 年 11 月 11 日读取的 XRT 发布历史，版本标识为 20260327，实际发布于 4 月 6 日，更新了 PC 与 WT 的增益文件：swxpcgains6_20010101v026.fits 和 swxwtgains6_20010101v028.fits。这让旧观测可以使用更新的能量定标重新处理；不能仅凭版本号就宣称某次科学结论改善。下载入口同时提供 CALDB 索引、单文件和安装包。保存最终实际选用的定标文件名与版本，尤其不要把总览页顶部的“latest”当成唯一依据：该页 MIS 汇总仍显示 20260702，而详细表及 MIS 历史已列出 20260901。",
+        "sources": [
+          "caldb-index",
+          "xrt-caldb-history",
+          "mis-caldb-history"
+        ]
+      },
+      {
+        "heading": "这些档案能支持什么，后面跟进什么",
+        "text": "事件、姿态和 housekeeping 可以支持科学数据重处理、观测时序与质量筛选研究。上述结束公告和档案说明没有给出足以重建最后阶段完整姿控闭环的控制指令、执行器状态及验证模型，不能把科学产品包称为完整工程遥测，也不能从再入日期反推出控制器。本站后续应跟踪 HEASARC 的观测目录、XRT 定标发布历史、软件错误说明和任务更正；若目录或版本变化，保留旧文件清单及获取日期，再注明本次更新影响的产品。本轮已阅读这些官方说明，未下载观测 FITS、安装 HEASoft 或运行重处理。",
+        "sources": [
+          "swift-end",
+          "swift-reentry",
+          "archive-structure",
+          "analysis-index",
+          "xrt-caldb-history"
+        ]
+      }
+    ],
+    "tags": [
+      "Swift",
+      "HEASARC",
+      "XRT",
+      "CALDB",
+      "FITS",
+      "科学档案"
+    ],
+    "sourceIds": [
+      "nasa-science",
+      "heasarc-swift"
+    ],
+    "updates": [
+      {
+        "publishedOn": "2026-11-02",
+        "sourceUpdatedOn": "2026-11-04",
+        "eventDate": "2026-11-04",
+        "eventTimeUtc": "2026-11-04T12:39:00Z",
+        "sourceTime": "2026-11-04 07:39 EST",
+        "title": "NASA 更新为 Swift 已确认再入",
+        "sourceId": "swift-reentry"
+      }
+    ],
+    "primarySource": {
+      "id": "swift-end",
+      "title": "NASA’s Swift Mission Ends, Leaves Behind Scientific Bonanza",
+      "url": "https://science.nasa.gov/missions/swift/nasas-swift-mission-ends/",
+      "publishedOn": "2026-10-23",
+      "sourceUpdatedOn": "2026-10-26",
+      "read": "正文最后观测日期、轨道阻力对观测影响、公开档案规模及图像数量。"
+    },
+    "additionalSourceIds": [
+      "swift-reentry",
+      "swift-master",
+      "archive-start",
+      "archive-structure",
+      "archive-files",
+      "xrtpipeline",
+      "analysis-index",
+      "caldb-index",
+      "xrt-caldb-history",
+      "mis-caldb-history"
+    ]
+  },
+  "accessAndWorkflow": {
+    "catalog": {
+      "table": "SWIFTMASTR",
+      "entry": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html",
+      "queryPlan": [
+        "按目标/坐标、半径与观测日期查询",
+        "检查 corrected ObsID、XRT_Exposure、Start_Time/Stop_Time 与仪器数据存在情况",
+        "沿结果记录进入文件列表，先保存清单，再选择需要的仪器及 auxil/log"
+      ],
+      "executionStatus": "已读字段文档；本轮未执行目录查询，未选出新的科学观测样本。"
+    },
+    "documentedExample": {
+      "observationId": "07014160001",
+      "monthDirectory": "2017_08",
+      "url": "https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2017_08/07014160001/",
+      "provenance": "Swift Archive: Getting Started 的 download_wget 示例",
+      "status": "官方文档示例；网页抓取工具无法访问该数据目录，未核实本次具体二进制文件可下载性，也不声称它适合特定科学课题。"
+    },
+    "files": [
+      {
+        "path": "xrt/event/*_uf.evt / *_cl.evt",
+        "purpose": "未筛选与清理后事件；先分辨 PC/WT 等读出模式。"
+      },
+      {
+        "path": "xrt/hk/",
+        "purpose": "仪器 housekeeping，xrtpipeline 输入包括 header packets；按实际目录记录文件名。"
+      },
+      {
+        "path": "auxil/sw{ObsID}sat.fits",
+        "purpose": "姿态；部分观测另有 pat 或 uat，不能假设全部存在。"
+      },
+      {
+        "path": "auxil/sw{ObsID}pob.cat",
+        "purpose": "该观测的文件清单，用来核查缺项。"
+      },
+      {
+        "path": "log/",
+        "purpose": "处理日志与观测曝光报告。"
+      },
+      {
+        "path": "xrt/products/",
+        "purpose": "若该观测提供，则含高层科学产品；不保证每个观测、每种模式都齐全。"
+      }
+    ],
+    "processingTemplate": {
+      "tool": "HEASoft Swift xrtpipeline",
+      "inputs": [
+        "完整所需观测目录",
+        "仪器模式与目标 RA/Dec",
+        "对应 CALDB 及辅助参考文件"
+      ],
+      "parameters": {
+        "indir": "下载并保留结构的 ObsID 目录",
+        "outdir": "新的输出目录",
+        "steminputs": "sw + 11 位 ObsID",
+        "srcra": "目标赤经，或确认 RA_OBJ 正确后使用 OBJECT",
+        "srcdec": "目标赤纬，或确认 DEC_OBJ 正确后使用 OBJECT"
+      },
+      "outputs": [
+        "清理后的事件文件",
+        "GTI",
+        "图像与光变曲线",
+        "光谱及 ARF 等响应辅助文件",
+        "处理记录"
+      ],
+      "executionStatus": "根据官方帮助整理的工作流，未安装或运行工具。"
+    },
+    "versionEvidence": {
+      "xrtVersionIdentifier": "20260327",
+      "xrtReleasedOn": "2026-04-06",
+      "gainFiles": [
+        "xrt/bcf/gain/swxpcgains6_20010101v026.fits",
+        "xrt/bcf/gain/swxwtgains6_20010101v028.fits"
+      ],
+      "misListedInHistory": "20260901",
+      "indexHeaderStillDisplays": "20260702",
+      "note": "版本标识、实际发布日期和下载包日期应分列；此处未把变化外推为任何科学性能改善。"
+    }
+  },
+  "maintenance": {
+    "cadence": "每月核查档案/定标/软件入口；具体数据使用前再检查；有任务更正时更新事件时间线。",
+    "queries": [
+      "site:science.nasa.gov/blogs/swift \"updated\" \"Swift\"",
+      "site:heasarc.gsfc.nasa.gov \"SWIFTMASTR\"",
+      "site:swift.gsfc.nasa.gov/caldb/docs/xrt \"CURRENT CALDB XRT release\"",
+      "site:swift.gsfc.nasa.gov/caldb/docs/misc \"Release History\"",
+      "site:heasarc.gsfc.nasa.gov \"Swift\" \"known issues\" \"XRT\""
+    ],
+    "watchUrls": [
+      "https://science.nasa.gov/blogs/swift/",
+      "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html",
+      "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html",
+      "https://swift.gsfc.nasa.gov/caldb/docs/misc/mis_release_history.html",
+      "https://swift.gsfc.nasa.gov/analysis/"
+    ],
+    "retain": [
+      "公告原发布日期与修改日",
+      "观测 ObsID、起止时刻、读出模式和 GTI",
+      "文件清单与实际获取时间",
+      "HEASoft/Swift 版本及实际解析使用的 CALDB 文件",
+      "重处理输出与旧结果差异，且保留处理参数和日志"
+    ],
+    "updateTriggers": [
+      "再入报道由预期变为确认，此项已于本轮写入建议",
+      "档案批次或查询入口变更",
+      "定标版本、适用观测时段或软件已知错误变更",
+      "选定观测的重新处理版本变更"
+    ],
+    "doNotInfer": [
+      "不要把任务结束写成档案下线",
+      "不要把新闻的 12 TB 当成每次任务需要全量下载",
+      "不要把科学产品附带的部分工程辅助量称为完整平台遥测",
+      "不要把未下载的例子写成已经复现的科学结果"
+    ]
+  },
+  "sources": [
+    {
+      "id": "swift-end",
+      "title": "NASA’s Swift Mission Ends, Leaves Behind Scientific Bonanza",
+      "url": "https://science.nasa.gov/missions/swift/nasas-swift-mission-ends/",
+      "publishedOn": "2026-10-23",
+      "sourceUpdatedOn": "2026-10-26",
+      "read": "正文最后观测日期、轨道阻力对观测影响、公开档案规模及图像数量。"
+    },
+    {
+      "id": "swift-reentry",
+      "title": "NASA’s Swift Observatory Re-Entered Atmosphere",
+      "url": "https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/",
+      "publishedOn": "2026-11-02",
+      "sourceUpdatedOn": "2026-11-04",
+      "read": "正文编辑注释、再入确认及 07:39 EST 时间；保留旧 URL 不推断事件发生于 URL 日期。"
+    },
+    {
+      "id": "swift-master",
+      "title": "HEASARC · SWIFTMASTR — Swift Master Catalog",
+      "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html",
+      "read": "Overview 与 ObsID / Orig_ObsID / RA / Dec / Start_Time / XRT_Exposure 字段定义；页面提供 Xamin/Browse 查询入口。"
+    },
+    {
+      "id": "archive-start",
+      "title": "Swift Archive: Getting Started",
+      "url": "https://swift.gsfc.nasa.gov/archive/archive_start.html",
+      "read": "General、观测与 snapshot 定义、11 位编号、Archive access 及官方目录示例。"
+    },
+    {
+      "id": "archive-structure",
+      "title": "Swift Archive Guide · Archive structure",
+      "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html",
+      "read": "obs、tdrss、trend 与仪器子目录含义；目录存在条件；products 产品类型。"
+    },
+    {
+      "id": "archive-files",
+      "title": "Swift Archive Guide · Data files",
+      "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node5.html",
+      "read": "文件命名、auxil 文件清单、XRT 读出模式与 _uf / _cl 后缀、housekeeping；该旧 HTML 的 XRT 事件文件例子存在 u/x 前缀不一致，正文不直接复制完整错误通配样式。"
+    },
+    {
+      "id": "xrtpipeline",
+      "title": "HEASoft · xrtpipeline help",
+      "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/xrtpipeline.html",
+      "read": "DESCRIPTION 的三阶段、输入输出清单、indir/outdir/steminputs、源坐标与 CALDB 参数、GTI、观测模式、EXAMPLES；页面 last modified 为 March 2019，未当作本轮软件新发布。"
+    },
+    {
+      "id": "analysis-index",
+      "title": "Swift Data Analysis",
+      "url": "https://swift.gsfc.nasa.gov/analysis/",
+      "read": "分析手册、各仪器操作说明、软件下载、版本历史、错误状态与 CALDB 入口。"
+    },
+    {
+      "id": "caldb-index",
+      "title": "Swift Calibration Files",
+      "url": "https://swift.gsfc.nasa.gov/caldb/",
+      "read": "下载形式、XRT 20260327 表、MIS 顶部汇总与详细表日期不一致；仅如实记录页面当前显示。"
+    },
+    {
+      "id": "xrt-caldb-history",
+      "title": "Swift XRT Calibration Files: Release Notes History",
+      "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html",
+      "read": "CURRENT CALDB XRT release：20260327，released 2026-04-06；两项 gain 文件及此前版本对照。"
+    },
+    {
+      "id": "mis-caldb-history",
+      "title": "Swift MIS Calibration Files: Release History",
+      "url": "https://swift.gsfc.nasa.gov/caldb/docs/misc/mis_release_history.html",
+      "read": "顶部独立列出 20260901 与 20260702；未声称已阅读 20260901 的二进制定标文件。"
+    }
+  ],
+  "accessLimitations": [
+    {
+      "url": "https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2017_08/07014160001/",
+      "status": "网页抓取工具无法访问；保留为官方文档例子，未声明本轮下载验证。"
+    },
+    {
+      "url": "https://swift.gsfc.nasa.gov/caldb/docs/swift_caldbhistory.html",
+      "status": "超时；改读 XRT 与 MIS 独立发布历史并成功取得正文。"
+    }
+  ],
+  "verification": {
+    "primarySourceDocumentsRead": 11,
+    "bodyParagraphCount": 6,
+    "downloadedObservationFiles": false,
+    "executedHEASoft": false,
+    "changedMainCatalogs": false,
+    "notes": "本轮仅写本审查文件；正文供 root 审核并替换现有条目，不添加新的伪事件。"
+  }
+}
