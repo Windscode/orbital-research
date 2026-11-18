@@ -213,3 +213,24 @@ React、Vite、TypeScript、Three.js、Lucide 等依赖保留各自包中的许�
 ## v9 轨道实验室地球底图
 
 `public/images/lab/earth-blue-marble-2004-07.webp`：NASA Earth Observatory / Reto Stöckli，Blue Marble Next Generation，2004 年 7 月全球无云合成底图。来源：[NASA Base Map](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/)；使用规则：[NASA Images and Media](https://www.nasa.gov/nasa-brand-center/images-and-media/)。从官方 5400×2700 JPG 等比例转换为 4096×2048 WebP（quality 87），未裁剪、旋转或修改地貌。用于三维球面及等经纬度地图背景，不是实时观测影像，也不暗示 NASA 为本站模型背书。逐项下载地址、坐标映射与处理说明见 `research/orbit-imagery-v9.json`。
+
+## v17 任务影像与观测数据
+
+哈勃维修专题使用六幅原机构发布图。本站保留全幅，并将其中四幅等比例转换成 WebP。
+
+| 图像 | 发布署名 | 原始资料 |
+| --- | --- | --- |
+| M100 星系核 · 两代相机的观测 | NASA, STScI | [机构图像页](https://science.nasa.gov/asset/hubble/pictures-of-galaxy-m100-with-hubbles-old-and-new-optics/) |
+| FOC · COSTAR 安装前后的同一颗星 | NASA, ESA, and the COSTAR Team | [机构图像页](https://science.nasa.gov/asset/hubble/comparative-view-of-a-star-before-and-after-the-installation-of-the-corrective-optics-space-telescope-axial-replacement-costar/) |
+| STS-125 · 径向相机舱的开口 | NASA | [机构图像页](https://www.nasa.gov/history/15-years-ago-sts-125-the-final-hubble-servicing-mission/) |
+| STS-125 · 取出 COSTAR | NASA | [机构图像页](https://www.nasa.gov/history/15-years-ago-sts-125-the-final-hubble-servicing-mission/) |
+| WFC3 · 蝴蝶星云的六个窄带 | NASA, ESA and the Hubble SM4 ERO Team | [机构图像页](https://esahubble.org/images/heic0910h/) |
+| COS · 类星体 PKS 0405−123 的紫外吸收谱 | NASA, ESA and the Hubble SM4 ERO Team and DSS | [机构图像页](https://esahubble.org/images/heic0910l/) |
+
+逐图的原图地址、署名和使用条款收录于 [哈勃图像清单](research/media-hubble-v17.json)。
+
+珠江三角洲数据来自 U.S. Geological Survey 的 Landsat Collection 2 Level-2 产品，通过 Microsoft Planetary Computer 镜像取得。本站裁取原投影网格并合成预览。USGS 制作的数据在美国属公有领域。[USGS 署名说明](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
+
+GRB 050315 的事件表和光变文件由 NASA/GSFC 高能天体物理科学档案研究中心 HEASARC 提供。网页的事件天图、分箱图和节选表由本站从这些文件生成。[HEASARC 数据使用条款](https://heasarc.gsfc.nasa.gov/docs/heasarc/data_policy.html)
+
+GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随软件清单提供。[geotiff.js 许可](https://github.com/geotiffjs/geotiff.js/blob/master/LICENSE)

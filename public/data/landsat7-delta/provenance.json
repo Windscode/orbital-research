@@ -1,0 +1,100 @@
+{
+  "product": "LE07_L2SP_122044_20061220_20200913_02_T1",
+  "item": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LE07_L2SP_122044_20061220_02_T1",
+  "scene": "LE71220442006354EDC00",
+  "date": "2006-12-20",
+  "time": "02:42:18.4015789Z",
+  "sceneCloudCover": 0.0,
+  "crs": "EPSG:32649",
+  "width": 7751,
+  "height": 7021,
+  "transform": [
+    30.0,
+    0.0,
+    641985.0,
+    0.0,
+    -30.0,
+    2663715.0
+  ],
+  "bands": [
+    "SR_B3",
+    "SR_B2",
+    "SR_B1",
+    "QA_PIXEL",
+    "QA_RADSAT"
+  ],
+  "sourceFiles": [
+    {
+      "key": "red",
+      "file": "LE07_L2SP_122044_20061220_20200913_02_T1_SR_B3.TIF",
+      "bytes": 58082588,
+      "sha256": "9200b9edc5eca14bc6f524118c6cf6397936ad7ce5ef3b1bb5093927d95809d5"
+    },
+    {
+      "key": "green",
+      "file": "LE07_L2SP_122044_20061220_20200913_02_T1_SR_B2.TIF",
+      "bytes": 54966537,
+      "sha256": "4c5cdcc3a5addc644f602b0a6ba32c0442c3bcea54e20ad4bd16c9c2b2ddd434"
+    },
+    {
+      "key": "blue",
+      "file": "LE07_L2SP_122044_20061220_20200913_02_T1_SR_B1.TIF",
+      "bytes": 54511685,
+      "sha256": "69ce43c242e4106889d04dad61624861e4722d92fe37651d5bccf343423db8c7"
+    },
+    {
+      "key": "qa_pixel",
+      "file": "LE07_L2SP_122044_20061220_20200913_02_T1_QA_PIXEL.TIF",
+      "bytes": 2728895,
+      "sha256": "ed7faaea905bd40369b3437795df1fae8ff3fa9143816cd32f4be7f0233a4842"
+    },
+    {
+      "key": "qa_radsat",
+      "file": "LE07_L2SP_122044_20061220_20200913_02_T1_QA_RADSAT.TIF",
+      "bytes": 211373,
+      "sha256": "6d86e98ea0ef6bb65981be76cbf3784e196ee3e776e2f236e65855026f4c89ee"
+    },
+    {
+      "key": "mtl.json",
+      "file": "LE07_L2SP_122044_20061220_20200913_02_T1_MTL.json",
+      "bytes": 14742,
+      "sha256": "055b38320e26e27598778fd67834ffde342972e2c1c1c1a308e77486acdf30d2"
+    }
+  ],
+  "windows": [
+    {
+      "id": "east",
+      "col": 6250,
+      "row": 4600,
+      "width": 384,
+      "height": 384,
+      "lon": 114.26413252533042,
+      "lat": 22.753735904011286,
+      "pixels": 147456,
+      "fill": 58716,
+      "water": 2078,
+      "cloud": 22,
+      "dropped": 0,
+      "file": "east.tif",
+      "bytes": 491189,
+      "sha256": "072950ce13b7907102ad9caae10dde524185974f36d94df1555c8ab3fa298fd9"
+    },
+    {
+      "id": "center",
+      "col": 3400,
+      "row": 4600,
+      "width": 384,
+      "height": 384,
+      "lon": 113.43233293439899,
+      "lat": 22.76858508343714,
+      "pixels": 147456,
+      "fill": 40,
+      "water": 25243,
+      "cloud": 400,
+      "dropped": 0,
+      "file": "center.tif",
+      "bytes": 627355,
+      "sha256": "c6adfaa5294143952641319b1bf84471246b37191f4fe63597a3523ec253000f"
+    }
+  ]
+}

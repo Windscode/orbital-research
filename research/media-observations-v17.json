@@ -1,0 +1,37 @@
+[
+  {
+    "kind": "观测数据图",
+    "verifiedOn": "2026-11-18",
+    "fit": "contain",
+    "id": "landsat7-pearl-delta-scene",
+    "title": "珠江三角洲 · 一景 ETM+ 扫描影像",
+    "src": "/data/landsat7-delta/scene.webp",
+    "alt": "珠江口和周边地表的三波段影像，斜向的缺测条带在轨迹中线两侧变宽",
+    "caption": "2006 年 12 月 20 日，WRS-2 路径 122、行 044。本站将 USGS 的红、绿、蓝三个地表反射率波段等网格缩小，以 QA_PIXEL 的填充位标出无观测处。缩略全景用于定位，阅片台提供保留 30 m 像元的两个窗口。",
+    "credit": "U.S. Geological Survey / Landsat 7 ETM+ · 本站合成",
+    "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance",
+    "assetUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LE07_L2SP_122044_20061220_02_T1",
+    "rightsUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "licenseNote": "USGS 发布的 Landsat 数据在美国属公有领域。再次使用请注明 USGS，颜色拉伸与缩略处理由本站完成。",
+    "lessonIds": [
+      "earth-observation-quality"
+    ],
+    "studyHref": "#/research?view=data&case=landsat7"
+  },
+  {
+    "kind": "观测数据图",
+    "verifiedOn": "2026-11-18",
+    "fit": "contain",
+    "id": "swift-grb050315-sky",
+    "title": "GRB 050315 · XRT 事件天图",
+    "src": "/data/swift-grb050315/sky-counts.png",
+    "alt": "X 射线计数集中在视场中部偏左的亮斑，周围分布着稀疏事件",
+    "caption": "2005 年 3 月 15 日，Swift XRT 以光子计数模式取得这组事件。本站按原表的天图 X、Y 列计数。亮度表示落入格内的事件数，源区随时间的计数率需要另读时间和曝光列。",
+    "credit": "NASA/GSFC HEASARC · Swift XRT 数据 · 本站绘图",
+    "sourceUrl": "https://swift.gsfc.nasa.gov/archive/grb_table.html/fullview/050315/",
+    "assetUrl": "https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2005_03/00111063000/xrt/event/sw00111063000xpcw4po_cl.evt.gz",
+    "rightsUrl": "https://heasarc.gsfc.nasa.gov/docs/heasarc/data_policy.html",
+    "licenseNote": "按 HEASARC 数据使用说明保留档案和任务署名。图像来自公开事件表，色阶和网格由本站选取。",
+    "studyHref": "#/intelligence?read=briefing%2Fswift-science-mission-end-2026"
+  }
+]

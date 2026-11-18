@@ -16,9 +16,10 @@ assert.equal(mission.timeline.find(e=>e.id==='jupiter').status,'planned');
 for(const m of media){assert.deepEqual(m.missionIds,['europa-clipper']);assert.equal(m.fit,'contain');assert.ok(m.sourceUrl.startsWith('https://'));assert.ok(!m.vehicleIds?.includes('europa-clipper'),'No unbuilt model association');}
 assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
 for(const t of tasks){assert.ok(t.tools.length>0);for(const id of t.tools)assert.ok(resourceIds.has(id),'Unknown task resource: '+id);}
-const swift=briefings.find(b=>b.id===intelligence.replaceBriefingId),known=new Set(intelligence.sources.map(s=>s.url));
-assert.equal(swift.eventDate,'2026-10-20');assert.equal(swift.publishedOn,'2026-10-23');assert.equal(swift.verifiedOn,'2026-11-11');
+const observation=await read('swift-observation-v17');
+const swift=briefings.find(b=>b.id===intelligence.replaceBriefingId),known=new Set([...intelligence.sources.map(s=>s.url),...Object.values(observation.sources).map(s=>s.url),observation.archive]);
+assert.equal(swift.eventDate,'2026-10-20');assert.equal(swift.publishedOn,'2026-10-23');assert.equal(swift.verifiedOn,observation.reviewedOn);
 assert.ok(swift.analysis.includes('12:39 UTC'));assert.equal(intelligence.replacement.updates[0].eventDate,'2026-11-04');
 for(const section of swift.technicalNotes){assert.ok(section.sources.length);for(const s of section.sources)assert.ok(known.has(s.url),'Unreviewed Swift citation');}
 for(const id of swift.relatedResources)assert.ok(resourceIds.has(id));
-console.log('PASS editorial studies: instrument/source relationships, mission time status, media provenance, six tool workflows and dated Swift archive citations.');
+console.log('PASS editorial studies: instrument/source relationships, mission time status, media provenance, tool workflow links and dated Swift archive citations.');

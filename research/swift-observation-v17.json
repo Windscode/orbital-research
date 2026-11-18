@@ -1,0 +1,56 @@
+{
+  "reviewedOn": "2026-11-18",
+  "observationId": "00111063000",
+  "archive": "https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2005_03/00111063000/",
+  "mirror": "https://nasa-heasarc.s3.amazonaws.com/swift/data/obs/2005_03/00111063000/",
+  "catalogRecord": {
+    "query": "SELECT name,obsid,ra,dec,start_time,stop_time,xrt_exposure FROM swiftmastr WHERE obsid='00111063000'",
+    "url": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+name%2Cobsid%2Cra%2Cdec%2Cstart_time%2Cstop_time%2Cxrt_exposure+FROM+swiftmastr+WHERE+obsid%3D%2700111063000%27",
+    "snapshot": "swiftmastr.xml",
+    "sha256": "904606c6ee3ec6cbdb9b3c7d490437375aaaf3ff1654e07622d9f961153d08f4",
+    "xrtExposureSeconds": 15994.197
+  },
+  "files": [
+    {
+      "name": "sw00111063000xpcw4po_cl.evt.gz",
+      "path": "xrt/event/sw00111063000xpcw4po_cl.evt.gz",
+      "label": "清理事件表",
+      "compressedBytes": 143254,
+      "fitsBytes": 354240,
+      "sha256": "3e960225241471610c395dc3e81e91c649809df48f4165788152f2e4adf7f146",
+      "fitsSha256": "4496071efaa85f1e8dd799b3d6b5d475c3d27921d81daf9abe3ccafca7513d6c",
+      "hdus": ["PRIMARY", "EVENTS", "GTI", "BADPIX", "BIASDIFF"]
+    },
+    {
+      "name": "sw00111063000xpcsr.lc.gz",
+      "path": "xrt/products/sw00111063000xpcsr.lc.gz",
+      "label": "源区光变曲线",
+      "compressedBytes": 62544,
+      "fitsBytes": 478080,
+      "sha256": "539b17099f873326eee074c8c3dbe232e97865dd34e1999ca402d26816d5f995",
+      "fitsSha256": "b1183dcd8e7a83b0ac129f266fb13319567e72bc5a3df95e3b94f76a05ca6ce4",
+      "hdus": ["PRIMARY", "RATE", "RATEBIN", "STDGTI"]
+    }
+  ],
+  "verification": "从 NASA HEASARC 及其公开云镜像分别下载两份 .gz，逐份核对 SHA-256。使用 Astropy 8.0.3 读取数据和表头，9 个 HDU 的 CHECKSUM 与 DATASUM 均通过。网页读取两份既有产品的数字列。",
+  "credit": "数据由 NASA 戈达德太空飞行中心高能天体物理科学档案研究中心（HEASARC）提供。",
+  "sources": {
+    "grb": {"title":"NASA Swift · GRB 050315 事件记录","url":"https://swift.gsfc.nasa.gov/archive/grb_table.html/fullview/050315/"},
+    "paper": {"title":"Vaughan 等（2006）· 该次暴的观测分析","url":"https://swift.gsfc.nasa.gov/results/publist/Vaughan_ApJ_638_920_2006.pdf"},
+    "pipeline": {"title":"HEASoft · xrtgrblc 的修正与分箱","url":"https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/xrtgrblc.html"},
+    "instrument": {"title":"Swift XRT 软件指南 · 第 3、4 章","url":"https://swift.gsfc.nasa.gov/analysis/xrt_swguide_v1_2.pdf"},
+    "gain": {"title":"Swift XRT 增益定标说明 · 4.1 节","url":"https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_gain_CALDB-04_v17.pdf"},
+    "selection": {"title":"UKSSDC · XSELECT 事件和区域提取","url":"https://www.swift.ac.uk/analysis/xrt/xselect.php"},
+    "pileup": {"title":"UKSSDC · 检查光子堆积","url":"https://www.swift.ac.uk/analysis/xrt/pileup.php"},
+    "cloud": {"title":"HEASARC 云镜像说明","url":"https://heasarc.gsfc.nasa.gov/docs/archive/cloud.html"},
+    "policy": {"title":"HEASARC 数据使用说明","url":"https://heasarc.gsfc.nasa.gov/docs/heasarc/data_policy.html"}
+  },
+  "companions": [
+    {"label":"事件", "path":"xrt/event/sw00111063000xpcw4po_uf.evt.gz", "use":"相同读出窗口的未筛选事件。重新生成本文事件产品时，还要使用仪器状态、姿态与相应定标文件。"},
+    {"label":"仪器状态", "path":"xrt/hk/sw00111063000xhd.hk.gz", "use":"XRT header packets。结合筛选文件和姿态，处理软件才能判断哪些时间可接纳事件。"},
+    {"label":"姿态", "path":"auxil/sw00111063000sat.fits.gz", "use":"卫星姿态随时间的记录。处理软件用它把探测器坐标映射到天空；本观测还列有 pat 和 uat 两份姿态文件。"},
+    {"label":"清单", "path":"auxil/sw00111063000pob.cat.gz", "use":"本次观测的文件索引。可据此查明有哪些仪器、读出窗口、姿态文件以及已生成的产品。"},
+    {"label":"处理日志", "path":"log/sw00111063000pjl.html.gz", "use":"该次归档处理的作业日志。将处理日期与产品头的 PROCVER、所用定标版本放在一起核对。"},
+    {"label":"曝光图", "path":"xrt/products/sw00111063000xpc_ex.img.gz", "use":"PC 模式的曝光图。X/Y 位置上的事件计数还受有效曝光、坏像素和源区形状影响。"}
+  ]
+}

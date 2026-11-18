@@ -403,6 +403,12 @@
       "label": "故障树与共因失效",
       "domain": "systems",
       "level": 3
+    },
+    {
+      "id": "earth-observation-quality",
+      "label": "遥感质量位与覆盖",
+      "domain": "methods",
+      "level": 2
     }
   ],
   "edges": [
@@ -1725,6 +1731,18 @@
       "to": "fault-tree-reliability",
       "type": "validation",
       "reason": "基础事件参数区间与抽样误差必须传播到顶事件概率。"
+    },
+    {
+      "from": "data-provenance",
+      "to": "earth-observation-quality",
+      "type": "prerequisite",
+      "reason": "产品等级、比例因子、投影与版本决定质量波段的读法。"
+    },
+    {
+      "from": "fdir",
+      "to": "earth-observation-quality",
+      "type": "validation",
+      "reason": "用缺测掩膜检查载荷降级后真正失去的覆盖区域。"
     }
   ],
   "paths": [
@@ -1983,6 +2001,16 @@
         "mission-architecture",
         "fault-tree-reliability",
         "uncertainty-quantification"
+      ]
+    },
+    {
+      "id": "earth-image-coverage",
+      "title": "从载荷故障到影像覆盖",
+      "description": "先读产品身份与故障记录，再在实际观测中识别缺口。",
+      "nodeIds": [
+        "data-provenance",
+        "fdir",
+        "earth-observation-quality"
       ]
     }
   ]

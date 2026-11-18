@@ -20,7 +20,7 @@ const mediaFiles=researchFiles.filter(name=>/^media-[a-z0-9-]+\.json$/.test(name
 assert.ok(mediaFiles.length>0,'No media manifests found');
 const vehicleIds=new Set((await readJson('vehicles.json')).map(x=>x.id));
 const lessonIds=new Set((await readJson('learning.json')).map(x=>x.id));
-const kinds=new Set(['实拍影像','官方示意','原理图解','生成概念']);
+const kinds=new Set(['实拍影像','官方示意','观测数据图','原理图解','生成概念']);
 const allIds=new Set(), allSources=new Set(), media=[];
 const promptRecords=[];
 for(const name of researchFiles.filter(name=>/^visual-assets(?:-[a-z0-9-]+)?\.json$/.test(name))){
@@ -48,8 +48,9 @@ const validDate=(value,label)=>{
  assert.equal(date.toISOString().slice(0,10),value,label+' invalid calendar date');
  assert.ok(value<=today,label+' cannot be in the future');
 };
-const safeAsset=async src=>{
- assert.match(src,/^\/images\/[a-zA-Z0-9_./-]+\.(svg|png|jpe?g|webp)$/,'Unexpected public image path');
+const safeAsset=async (src,observation=false)=>{
+ if(observation) assert.match(src,/^\/data\/[a-z0-9-]+\/[a-z0-9-]+\.(png|webp)$/);
+ else assert.match(src,/^\/images\/[a-zA-Z0-9_./-]+\.(svg|png|jpe?g|webp)$/,'Unexpected public image path');
  assert.ok(src.split('/').every(part=>part!=='.'&&part!=='..'),'Dot path segments forbidden');
  const file=path.resolve(publicRoot,src.slice(1));
  const relative=path.relative(publicRoot,file);
@@ -169,6 +170,10 @@ for(const filename of mediaFiles){
     if(row.missionIds) for(const id of row.missionIds) assert.equal(id,'europa-clipper','Unknown mission association');
     https(row.sourceUrl,'sourceUrl');https(row.assetUrl,'assetUrl');https(row.rightsUrl,'rightsUrl');
     assert.equal(row.fit,'contain','Reviewed archive images preserve the full frame');
+   } else if(row.kind==='观测数据图'){
+    https(row.sourceUrl,'sourceUrl');https(row.rightsUrl,'rightsUrl');https(row.assetUrl,'assetUrl');
+    assert.equal(row.fit,'contain');
+    assert.match(row.studyHref,/^#\/(research|intelligence)\?/,'Observation must link to its study');
    } else if(row.kind==='原理图解'){
     assert.ok(row.lessonIds?.length>0,'Diagram requires a lesson association');
     https(row.sourceUrl,'sourceUrl');
@@ -187,7 +192,7 @@ for(const filename of mediaFiles){
     assert.ok(records[0].date<=row.verifiedOn,'Generation cannot postdate verification');
     stats.generatedPrompts++;
    }
-   const file=await safeAsset(row.src);
+   const file=await safeAsset(row.src,row.kind==='观测数据图');
    const bytes=await readFile(file);
    assert.ok(bytes.length>128,'Image is suspiciously small');
    const extension=path.extname(file).toLowerCase();

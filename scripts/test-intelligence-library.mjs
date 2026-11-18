@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {loadTypeScript} from './load-typescript.mjs';
-const {intelligenceSources:sources,matchIntelligenceSource:match,parseSourceWatchlist,sourceMaintenancePacket,sourceBriefings}=loadTypeScript('src/intelligenceLibrary.ts');
+const {intelligenceSources:sources,matchIntelligenceSource:match,matchesSource,parseSourceWatchlist,sourceMaintenancePacket,sourceBriefings}=loadTypeScript('src/intelligenceLibrary.ts');
 const maintenance=JSON.parse(readFileSync('research/intelligence-maintenance-v9.json','utf8')),briefings=JSON.parse(readFileSync('research/briefings.json','utf8'));
 const ids=new Set(),urls=new Set(),verification={};
 for(const s of sources){
@@ -11,10 +11,11 @@ for(const s of sources){
  for(const key of ['region','language','topics','whatToLookFor','queryExamples','checks'])assert.ok(Array.isArray(s[key])&&s[key].length>0&&s[key].every(x=>typeof x==='string'&&x.trim()),`${s.id}.${key}`);
  assert.ok(['official','research','release','reporting','index'].includes(s.evidenceRole));assert.ok(['active','archive','review'].includes(s.status));
  assert.ok(['page-read','search-result','access-limited'].includes(s.verification.method));assert.ok(s.verification.note.length>10);verification[s.verification.method]=(verification[s.verification.method]||0)+1;
- assert.match(s.reviewedOn,/^\d{4}-\d{2}-\d{2}$/);assert.ok(s.reviewedOn<='2026-11-11');
+ assert.match(s.reviewedOn,/^\d{4}-\d{2}-\d{2}$/);assert.ok(s.reviewedOn<='2026-11-18');
  for(const key of ['feedUrl','searchUrl'])if(s[key])assert.equal(new URL(s[key]).protocol,'https:');
 }
 assert.equal(new Set(sources.map(s=>s.type)).size,5);assert.ok(sources.length>=47);
+assert.ok(sources.filter(source=>matchesSource(source,'Euclid ＤＲ１')).some(s=>s.id==='euclid-release-manual'));
 assert.equal(match('https://www.nasa.gov/missions/artemis/example/')?.id,'nasa-news');
 assert.equal(match('https://www.nasa.gov/nesc/knowledge-products/nesc-technical-bulletins/')?.id,'nasa-nesc');
 assert.equal(match('https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/')?.id,'nasa-smallsat-soa');

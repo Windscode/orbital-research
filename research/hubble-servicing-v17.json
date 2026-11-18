@@ -1,0 +1,115 @@
+{
+  "reviewedOn": "2026-11-18",
+  "title": "哈勃的两条光学校正路径",
+  "intro": "主镜留在轨道上。1993 年维修时，工程师把补偿光学装进新相机，又为三台原有仪器增加了一条校正光路。十六年后，宇航员再次打开这两处舱位。",
+  "sources": {
+    "board": { "label": "NASA 光学故障调查报告 · 1990", "url": "https://ntrs.nasa.gov/citations/19910003124" },
+    "optics": { "label": "NASA · 哈勃的主镜与次镜", "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/" },
+    "sm1": { "label": "NASA · STS-61 维修记录", "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/" },
+    "milestones": { "label": "NASA · 仪器更换清单", "url": "https://science.nasa.gov/missions/hubble/historical-milestones-of-the-hubble-project/" },
+    "sm4": { "label": "NASA · STS-125 维修记录", "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/" },
+    "shroud": { "label": "SM4 技术手册 · 图 1-2、5-7", "url": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf" },
+    "wfc3": { "label": "STScI · WFC3 光路与通道", "url": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview" },
+    "cos": { "label": "STScI · COS 孔径与光路", "url": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos" },
+    "m100": { "label": "1994 年 M100 原始发布说明", "url": "https://science.nasa.gov/asset/hubble/pictures-of-galaxy-m100-with-hubbles-old-and-new-optics/" },
+    "star": { "label": "1994 年 FOC 恒星原始发布说明", "url": "https://science.nasa.gov/asset/hubble/comparative-view-of-a-star-before-and-after-the-installation-of-the-corrective-optics-space-telescope-axial-replacement-costar/" },
+    "walks": { "label": "NASA · 五次出舱的影像记录", "url": "https://www.nasa.gov/history/15-years-ago-sts-125-the-final-hubble-servicing-mission/" },
+    "ngc": { "label": "NASA · NGC 6302 滤镜与观测记录", "url": "https://science.nasa.gov/asset/hubble/butterfly-emerges-from-stellar-demise-in-planetary-nebula-ngc-6302/" },
+    "pks": { "label": "NASA · PKS 0405−123 光谱与观测记录", "url": "https://science.nasa.gov/asset/hubble/fingerprinting-the-distant-universe-using-the-light-from-quasar-pks-0405-123/" },
+    "program11504": { "label": "MAST · 计划 11504 的观测", "url": "https://archive.stsci.edu/proposal_search.php?id=11504&mission=hst" },
+    "program11508": { "label": "MAST · 计划 11508 的观测", "url": "https://archive.stsci.edu/proposal_search.php?id=11508&mission=hst" },
+    "nebulaPaper": { "label": "Szyszka 等 · 中心星的测光", "url": "https://arxiv.org/abs/0909.5143" },
+    "absorberPaper": { "label": "Narayanan 等 · 表 1 的观测清单", "url": "https://arxiv.org/abs/1008.3192" },
+    "cosProduct": { "label": "MAST · 下载 lacb51010 光谱 FITS", "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/lacb51010_x1dsum.fits" }
+  },
+  "investigation": {
+    "title": "同一套量具为何会放过主镜误差",
+    "detail": "调查组复测了磨制主镜时使用的反射式零位补偿器，发现装置内透镜与反射镜的间距偏了 1.3 毫米。加工和最终检验共用这套基准，符合量具要求的镜面因而偏离了设计。曾有两项检查发现异常：一套装置模拟理想主镜的回光，另一套测量成镜的顶点曲率半径。当时这两项结果均被归因于辅助装置自身。",
+    "sourceIds": ["board"]
+  },
+  "bays": [
+    {
+      "id": "radial",
+      "label": "径向相机舱",
+      "stages": [
+        { "year": "1990 发射", "unit": "WFPC1", "detail": "初代宽场与行星相机接收入射星光，主镜不同区域反射的光未能会聚到同一焦点。" },
+        { "year": "1993 · SM1", "unit": "WFPC2", "detail": "换入带补偿光学的新相机。它在自己的光路中校正球差，原有主镜继续集光。" },
+        { "year": "2009 · SM4", "unit": "WFC3", "detail": "返地的 WFPC1 提供了可翻修的外壳和散热器。WFC3 换上新光学台，45° 折转镜把中心视场引入相机，每次曝光可选 UVIS 或 IR 通道。" }
+      ],
+      "sourceIds": ["sm1", "wfc3", "shroud"],
+      "views": {
+        "observation": {
+          "image": "hubble-m100-wfpc-1993",
+          "title": "M100 的旋臂怎样从光晕中显现",
+          "meta": "1993.11.27 与 1993.12.31 · M100 星系核",
+          "reading": "左图是 WFPC1 的广角模式，星系核周围的亮区连成一片。右图是 WFPC2 的高分辨率通道，核外的暗纹重新分开，旋臂上能辨出一簇簇亮点。NASA 说明两幅图均未使用当时专门修复球差影像的计算机重建。",
+          "condition": "两次观测使用的相机、通道和采样不同。要比较分辨率的数值，还需在匹配波段和像元尺度后测量恒星的点扩散函数。",
+          "sourceIds": ["m100", "sm1"]
+        },
+        "service": {
+          "image": "hubble-sm4-radial-bay",
+          "title": "抽出相机后留下的侧面开口",
+          "meta": "2009 年 5 月 · STS-125 第一次出舱",
+          "reading": "John Grunsfeld 右侧的深色横向开口是取出 WFPC2 后的空舱。WFC3 随后从这个位置换入。维修人员从侧面接近的方向与主光轴不同，仪器内部的折转镜负责把主光路接进来。",
+          "condition": "手册图 5-7 标出径向门和轴向门。照片能辨认相机入口和宇航员的位置，舱内光学元件的角度则取自仪器手册。",
+          "sourceIds": ["walks", "wfc3", "shroud"]
+        },
+        "science": {
+          "image": "hubble-sm4-ngc6302",
+          "title": "WFC3 用六个滤镜拍下蝴蝶星云",
+          "meta": "2009.07.27 · NGC 6302 · 观测计划 11504",
+          "reading": "从中央的尘带向外看，两翼气体的边缘呈现不同颜色。原发布图把六个窄带的单色曝光分配给显示颜色，其中 F502N 的双电离氧映为青色，F658N 的单电离氮映为橙色，F673N 的单电离硫映为白色。",
+          "condition": "页面给出的总曝光为 6.5 小时。研究某条发射线的亮度时，应在计划 11504 内按滤镜取校准曝光，合成图的 RGB 值已经经过配色。",
+          "sourceIds": ["ngc", "program11504"],
+          "followUp": {
+            "title": "怎样在明亮的星云里测到中心星",
+            "text": "Szyszka 等人回到同批单滤镜数据。在尘带附近，F469N 与 F673N 的恒星相对局部星云背景更突出，能分别进行测光。在假设恒星连续谱接近高温黑体时，两个波段的颜色给出约 6.6 星等的 V 波段消光。它是带有谱形假设的结果。",
+            "sourceIds": ["nebulaPaper", "wfc3"]
+          }
+        }
+      }
+    },
+    {
+      "id": "axial",
+      "label": "轴向仪器舱",
+      "stages": [
+        { "year": "1990 发射", "unit": "HSP", "detail": "高速光度计占用这个轴向舱位，以高时间分辨率记录亮度变化。" },
+        { "year": "1993 · SM1", "unit": "COSTAR", "detail": "高速光度计让出舱位，换入装有五对小反射镜的校正装置。展开的镜臂分别把校正光束送往 FOC、FOS 和 GHRS。" },
+        { "year": "2009 · SM4", "unit": "COS", "detail": "2002 年换下 FOC 后，最后一台依赖 COSTAR 的旧仪器离开了哈勃。2009 年取出 COSTAR，空出的舱位用于测量紫外光谱。" }
+      ],
+      "sourceIds": ["milestones", "sm1", "sm4"],
+      "views": {
+        "observation": {
+          "image": "hubble-foc-costar-star",
+          "title": "在同一台暗天体相机上检查星点",
+          "meta": "1994.01.13 发布 · FOC 单星对比",
+          "reading": "两侧都使用 FOC。左图的星点带有直径约 1 角秒的光晕。COSTAR 展开并对准后，右图中大部分星光集中在直径约 0.1 角秒的圆内。这里改变的是进入 FOC 的光束。",
+          "condition": "原图说的一个数是光晕宽度，另一个是能量集中的范围。要计算半高全宽或包围能量曲线，需要原始计数、背景与像元尺度。",
+          "sourceIds": ["star", "sm1"]
+        },
+        "service": {
+          "image": "hubble-sm4-costar-removal",
+          "title": "从后部仪器舱取回 COSTAR",
+          "meta": "2009 年 5 月 · STS-125 第三次出舱",
+          "reading": "后部舱门已经打开，Andrew Feustel 和 John Grunsfeld 正在移出 COSTAR。同次出舱换入 COS。两件设备共享安装位置，承担的任务却变了：前者为别的仪器校正光路，后者接收目标星光并测量紫外光谱。",
+          "condition": "舱门开口能识别维修区域。模型中的轴向拆分用于显示舱位与仪器的关系，真实搬运还受到机械臂位置、扶手和工具的约束。",
+          "sourceIds": ["walks", "sm4", "shroud"]
+        },
+        "science": {
+          "image": "hubble-sm4-quasar-spectrum",
+          "title": "从类星体光谱读出前景气体",
+          "meta": "2009 年 8 月 · PKS 0405−123 · 观测计划 11508",
+          "reading": "先看底图红圈中的目标，那是地面 DSS 巡天拍到的类星体。叠在上面的红线才是 COS 在同一视线测到的远紫外光谱。横轴单位是埃（Å），红线的下凹显示背景光在某些波长被吸收。图中青色和品红色引线分别标记氧与氢的吸收。",
+          "condition": "发布页给出的 COS 总曝光为 2.7 小时。测量吸收线时，从科学表读取每个像元的 WAVELENGTH、FLUX、ERROR 和 DQ，并保留探测器段的身份。",
+          "sourceIds": ["pks", "program11508"],
+          "followUp": {
+            "title": "核对这条视线的观测日期",
+            "text": "NASA 的图像页写 8 月 3 日。同一目标、同一计划的一份 MAST 光谱 lacb51010_x1dsum.fits，SCI 扩展记为 8 月 31 日 01:38:38 UTC。论文表 1 同样将 LACB51 系列列在 8 月 31 日。这个文件中的两行分别属于 FUVA 和 FUVB 探测器段，各有 16,384 个采样点。发布图的完整输入清单尚未给出。",
+            "excerpt": "/data/hubble-cos/lacb51010-header.txt",
+            "sourceIds": ["cosProduct", "absorberPaper", "cos"]
+          }
+        }
+      }
+    }
+  ]
+}

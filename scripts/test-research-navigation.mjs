@@ -7,7 +7,7 @@ import ts from 'typescript';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),require=createRequire(import.meta.url);
 async function moduleFrom(file){const source=await readFile(path.join(root,file),'utf8');let js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;js=js.replace(/from ['"]react['"]/g,`from ${JSON.stringify(pathToFileURL(require.resolve('react')).href)}`);return import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);}
 const {parseResearchHash,researchHash,findResearchDetail,validateStudyEntries,createStudyRecordStore,STUDY_KEY}=await moduleFrom('src/reading.ts');
-const {rankResearchSearch}=await moduleFrom('src/researchSearch.ts');
+const {rankResearchSearch,searchExcerpt}=await moduleFrom('src/researchSearch.ts');
 const read=async name=>JSON.parse(await readFile(path.join(root,'research',name+'.json'),'utf8'));
 const data={lessons:await read('learning'),resources:await read('library'),vehicles:await read('vehicles'),briefings:await read('briefings')};
 let count=0;
@@ -21,6 +21,7 @@ assert.equal(researchHash('vehicles',null,'#/research?topic=thermal-power-coupli
 const good={completed:true,note:'坐标系与时间尺度需要独立核查。',updatedAt:'2026-10-25T00:00:00.000Z'};
 assert.deepEqual(validateStudyEntries({'frames-and-time':good,broken:{...good,note:[]},oversized:{...good,note:'x'.repeat(5001)}}),{'frames-and-time':good});assert.deepEqual(validateStudyEntries(null),{});assert.deepEqual(validateStudyEntries([]),{});assert.deepEqual(validateStudyEntries(JSON.parse('{"__proto__":{"completed":true,"note":"x","updatedAt":"x"}}')),{});
 const items=[{id:'body',title:'任务设计',summary:'通用任务',searchText:'NAIF SPICE 教程',label:'知识库'},{id:'title',title:'NAIF SPICE',summary:'坐标与时间',searchText:'轨道',label:'工具与数据'},{id:'image',title:'Apollo LM',summary:'月面影像',searchText:'NASA',label:'影像图鉴'}];
+assert.equal(searchExcerpt(items[0],'ＳＰＩＣＥ'),'NAIF SPICE 教程');assert.equal(searchExcerpt(items[1],'spice'),items[1].summary);
 assert.deepEqual(rankResearchSearch(items,'ＳＰＩＣＥ').map(x=>x.id),['title','body']);assert.deepEqual(rankResearchSearch(items,'apollo NASA').map(x=>x.id),['image']);assert.deepEqual(rankResearchSearch(items,'Apollo missing'),[]);assert.deepEqual(rankResearchSearch(items,'  '),items);
 assert.equal(rankResearchSearch([...items,{id:'long',title:'Artemis II 月球科学归档发布：影像已开放，SPICE 内核仍待确认',summary:'SPICE 数据归档',searchText:'',label:'研究情报'}],'SPICE')[0].id,'title');
 assert.equal(findResearchDetail('#/knowledge?read=lesson%2Forbit-propagation%2Fextra',data),null);

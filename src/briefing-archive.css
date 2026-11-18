@@ -1,2 +1,123 @@
-.briefing-archive-guide{margin:35px 0;border:1px solid #d4ddce;background:#f6f7f0;padding:25px;color:#294b3b}.briefing-archive-guide header>span{font:10px monospace;letter-spacing:1px;color:#88714c}.briefing-archive-guide h2{margin-top:12px}.briefing-archive-guide p{font-size:12px;line-height:1.9;color:#687664}.briefing-file-browser{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border:1px solid #ccd8c3}.briefing-file-browser>div{display:grid;gap:1px;background:#dae1d2}.briefing-file-browser button{display:flex;align-items:center;gap:9px;padding:12px;border:0;background:#eff3e8;color:#42613b;text-align:left}.briefing-file-browser button[aria-pressed=true]{background:#315743;color:white}.briefing-file-browser code{font-size:10px;overflow-wrap:anywhere;white-space:normal}.briefing-file-browser>section{padding:22px;min-width:0}.briefing-file-browser h3{font:13px/1.7 monospace;overflow-wrap:anywhere}.briefing-file-browser small{font-size:10px;line-height:1.8;color:#8a795b;display:block;margin-top:25px}.briefing-archive-steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 0 0;margin:0}.briefing-archive-steps b{font-size:11px}.briefing-archive-steps p{margin:6px 0}.briefing-archive-guide footer{border-top:1px solid #d4ddce;margin-top:20px;padding-top:18px}.briefing-archive-guide footer a{display:flex;align-items:center;gap:8px;font-size:12px}.briefing-archive-guide footer p{font-size:10px;margin-bottom:0}.briefing-note-sources{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}.briefing-note-sources a{font-size:10px;line-height:1.7;color:#4a7856;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.briefing-archive-guide{padding:18px}.briefing-file-browser{grid-template-columns:1fr}.briefing-file-browser>div{grid-template-columns:1fr 1fr}.briefing-file-browser button{padding:10px;align-items:flex-start}.briefing-file-browser>section{min-height:155px}.briefing-file-browser small{margin-top:12px}}
+.swift-observation,.briefing-archive-guide {
+  --swift-ink:#1d3b34; --swift-mute:#526a61; --swift-rule:#cbd4c6; --swift-rust:#964e25;
+  margin:32px 0; border:1px solid var(--swift-rule); background:#f7f7ef; color:var(--swift-ink);
+  container-type:inline-size;
+}
+.swift-study-intro,.swift-view,.swift-downloads,.briefing-archive-guide { padding:clamp(16px,3vw,27px); }
+.swift-study-intro { background:#203e36; color:#f4f2df; }
+.swift-study-intro>span { color:#c3d2b6; font:11px/1.6 var(--mono),monospace; letter-spacing:.045em; }
+.reader-content .swift-observation .swift-study-intro h2 { color:inherit; margin:9px 0; font-size:clamp(20px,2.4vw,28px); line-height:1.45; }
+.swift-study-intro p,.swift-explain,.briefing-archive-guide p { margin:.55em 0; line-height:1.9; font-size:14px; }
+.swift-study-intro p { color:#e2e9db; }
+.swift-study-intro small { display:block; margin-top:13px; color:#c1cfb8; font:11px/1.6 var(--mono),monospace; }
+.swift-view-switch { display:flex; border-bottom:1px solid var(--swift-rule); background:#e9ede2; }
+.swift-observation button,.briefing-archive-guide button { cursor:pointer; }
+.swift-view-switch button { flex:1; padding:13px 5px; font-size:13px; color:#52675c; border:0; border-bottom:3px solid transparent; }
+.swift-view-switch button[aria-pressed=true] { color:var(--swift-ink); border-color:#2f6048; background:#f7f7ef; font-weight:650; }
+.swift-observation :is(button,select,input,a,summary):focus-visible,.briefing-archive-guide :is(button,a):focus-visible {
+  outline:3px solid #b5642a; outline-offset:2px;
+}
+.swift-view :is(h3,h4),.briefing-archive-guide h3 { margin:0; color:var(--swift-ink); }
+.reader-content .swift-view h3 { margin:0 0 4px; font-size:17px; line-height:1.55; }
+.swift-plot-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.swift-plot-head>div>span,.swift-view figcaption,.swift-band-axis { color:var(--swift-mute); font-size:12px; line-height:1.7; }
+.swift-toggle,.swift-presets { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.swift-toggle button,.swift-presets button,.swift-row-picker button,.swift-load button {
+  background:transparent; border:1px solid #bcc9b9; color:var(--swift-ink); padding:6px 10px; border-radius:3px; font-size:12px;
+}
+.swift-toggle button[aria-pressed=true],.swift-presets button[aria-pressed=true] { background:#315540; color:#fff; border-color:#315540; }
+.swift-curve,.swift-map { padding:0; margin:0; }
+.swift-curve svg { display:block; width:100%; margin:12px 0 0; cursor:crosshair; }
+.swift-curve svg text { fill:#476152; font:11px var(--mono),monospace; }
+.swift-grid { stroke:#c7d4c4; stroke-width:.7; stroke-dasharray:2 3; }
+.swift-point { stroke:#3f6f64; fill:#426e60; stroke-width:1; }
+.swift-point path { opacity:.72; fill:none; }
+.swift-point.selected { stroke:#a14e1d; fill:#c4662b; stroke-width:1.7; }
+.swift-row-picker { margin-top:18px; display:flex; align-items:center; gap:16px; }
+.swift-row-picker label { white-space:nowrap; font-size:12px; color:var(--swift-mute); }
+.swift-row-picker b { color:var(--swift-ink); margin-left:5px; font-family:var(--mono),monospace; }
+.swift-row-picker>div { display:flex; flex:1; gap:7px; align-items:center; }
+.swift-row-picker button { display:grid; place-content:center; width:32px; height:32px; padding:0; flex-shrink:0; }
+.swift-row-picker button:disabled { opacity:.4; cursor:default; }
+.swift-row-picker input { min-width:45px; width:100%; accent-color:#3c6a50; cursor:pointer; }
+.swift-presets { margin-top:10px; }
+.swift-bin-reading { margin:18px 0; background:#edf1e6; border-left:3px solid #709579; padding:15px; }
+.swift-bin-reading header { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:12px; }
+.swift-bin-reading header span,.swift-bin-reading small { font-size:11px; color:#536b5b; }
+.swift-bin-reading header strong { font-size:16px; font-weight:600; }
+.swift-bin-reading dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 17px; margin:0; }
+.swift-bin-reading dl>div { border-top:1px solid #c6d1c2; padding-top:7px; }
+.swift-bin-reading dt,.swift-map-reading dt { font-size:12px; color:#3b5549; }
+.swift-bin-reading small { display:inline-block; margin-left:6px; font:10px var(--mono),monospace; }
+.swift-bin-reading dd,.swift-map-reading dd { color:#254a37; margin:5px 0 0; font:600 14px/1.4 var(--mono),monospace; }
+.swift-explain,.briefing-archive-guide p { color:#41574b; }
+.swift-links,.briefing-archive-guide footer { display:flex; flex-wrap:wrap; gap:6px 17px; margin-top:10px; }
+.swift-links a,.briefing-archive-guide a,.swift-downloads>a { display:inline-flex; align-items:center; gap:5px; color:#325b44; text-decoration:underline; text-underline-offset:3px; font-size:12px; padding:3px 0; overflow-wrap:anywhere; }
+.swift-links svg,.briefing-archive-guide a svg { flex-shrink:0; }
+.swift-load { padding:22px; font-size:14px; }
+.swift-load button { margin-left:.5em; }
+.swift-downloads { border-top:1px solid var(--swift-rule); padding-top:13px; padding-bottom:13px; }
+.swift-downloads details { margin-top:6px; }
+.swift-downloads summary { font-size:13px; padding:8px 0; cursor:pointer; color:var(--swift-ink); }
+.swift-file-records { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin:13px 0; }
+.swift-file-records article { border-top:2px solid #92a794; min-width:0; padding:12px 0; }
+.swift-file-records h4 { margin:0 0 7px; font-size:14px; }
+.swift-file-records code,.briefing-file-browser h3 { overflow-wrap:anywhere; font:12px/1.6 var(--mono),monospace; color:#355c46; }
+.swift-file-records p,.swift-credit { font-size:11px; color:#52675b; line-height:1.7; }
+.swift-file-records dt { font-size:10px; color:#5b7160; margin-top:7px; }
+.swift-file-records dd { font:11px/1.5 var(--mono),monospace; overflow-wrap:anywhere; margin:2px 0; color:#3d5947; }
+.swift-downloads pre { display:block; white-space:pre-wrap; overflow-wrap:anywhere; padding:10px; font:12px/1.7 var(--mono),monospace; color:#294a37; background:#e8ede1; }
+.swift-credit a { text-decoration:underline; color:#325b44; }
+.swift-coverage-chart { display:flex; height:45px; margin-top:18px; background:#e3eadf; border-bottom:1px solid #98a998; }
+.swift-coverage-chart>span { flex-basis:0; position:relative; }
+.swift-coverage-chart>span i { position:absolute; inset:auto 1px 0; display:block; background:#648979; }
+.swift-coverage-chart>span.selected { box-shadow:inset 0 0 0 1px #a06036; }
+.swift-coverage-chart>span.selected i { background:#aa663e; }
+.swift-band-axis,.swift-filter { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.swift-band-axis { font-size:11px; }
+.swift-filter { justify-content:flex-start; margin:16px 0; gap:10px; }
+.swift-filter label { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--swift-mute); }
+.swift-filter select { max-width:100%; border:1px solid #a8b9aa; border-radius:3px; background:#fffef6; color:var(--swift-ink); padding:7px 8px; font-size:13px; }
+.swift-field-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:start; gap:17px; }
+.swift-map>div:first-child { position:relative; line-height:0; background:#0c1c21; }
+.swift-map canvas { display:block; width:100%; height:auto; aspect-ratio:1; image-rendering:pixelated; }
+.swift-target { position:absolute; width:19px; height:19px; border:1px solid #f0c97a; border-radius:50%; transform:translate(-50%,50%); pointer-events:none; }
+.swift-map>div:first-child strong { position:absolute; top:50%; left:0; width:100%; text-align:center; color:#c8d9d0; font:13px/1.6 sans-serif; }
+.swift-map figcaption { font-size:11px; margin-top:5px; }
+.swift-map-scale { display:flex; flex-wrap:wrap; gap:3px 7px; font:10px/1.5 var(--mono),monospace; color:var(--swift-mute); }
+.swift-map-scale i { display:inline-block; width:9px; height:9px; border:1px solid #0002; margin-right:2px; }
+.swift-map-reading h4 { margin:0 0 9px; font-size:15px; }
+.swift-map-reading dl { margin:0; }
+.swift-map-reading dl>div { display:flex; align-items:baseline; justify-content:space-between; gap:5px; border-top:1px solid var(--swift-rule); padding:6px 0; }
+.swift-map-reading dd { margin:0; font-size:13px; }
+.swift-event-table { margin:16px 0 0; }
+.swift-event-table summary { color:var(--swift-ink); font-size:13px; cursor:pointer; padding:6px 0; }
+.swift-event-table p { color:var(--swift-mute); font-size:12px; line-height:1.8; }
+.swift-event-table>div { overflow-x:auto; max-width:100%; }
+.swift-event-table table { border-collapse:collapse; width:100%; font:11px/1.55 var(--mono),monospace; }
+.swift-event-table caption { text-align:left; color:var(--swift-mute); margin-bottom:4px; }
+.swift-event-table :is(th,td) { text-align:left; padding:6px 4px; border-bottom:1px solid var(--swift-rule); white-space:nowrap; }
+.swift-event-table button { display:flex; align-items:center; gap:6px; margin:8px 0; color:#315743; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+.briefing-archive-guide { background:#f2f4eb; }
+.reader-content .briefing-archive-guide h2 { margin:0; font-size:20px; color:var(--swift-ink); }
+.briefing-file-browser { display:grid; grid-template-columns:92px 1fr; border:1px solid var(--swift-rule); margin:15px 0; }
+.briefing-file-browser>div { display:grid; gap:1px; background:var(--swift-rule); }
+.briefing-file-browser button { padding:9px 6px; display:flex; align-items:center; gap:5px; border:0; background:#e8ede1; color:#3f5d48; font-size:12px; text-align:left; }
+.briefing-file-browser button[aria-pressed=true] { background:#315743; color:white; }
+.briefing-file-browser>section { padding:13px; min-width:0; }
+.briefing-file-browser h3 { margin:7px 0; font-weight:600; }
+.briefing-archive-guide footer { border-top:1px solid var(--swift-rule); padding-top:10px; }
+.briefing-note-sources { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; }
+.briefing-note-sources a { font-size:11px; line-height:1.7; color:#40634b; text-decoration:underline; text-underline-offset:3px; }
+@container (max-width:450px) {
+  .swift-row-picker { display:block; }
+  .swift-row-picker>div { margin-top:6px; }
+  .swift-file-records,.swift-field-grid { grid-template-columns:minmax(0,1fr); }
+  .swift-map { max-width:320px; }
+  .swift-bin-reading small { display:block; margin:3px 0; }
+  .swift-bin-reading dd { font-size:12px; }
+  .swift-filter { align-items:end; }
+  .swift-filter label { display:grid; }
+  .briefing-file-browser { grid-template-columns:1fr; }
+  .briefing-file-browser>div { grid-template-columns:repeat(3,1fr); }
+}

@@ -1,51 +1,158 @@
-import ProjectConductorStudy from './ProjectConductorStudy';
-import currentReview from '../research/project-review-v16.json';
-import ProjectMaterialStudy from './ProjectMaterialStudy';
-import recentReview from '../research/project-review-v15.json';
-import {useState} from 'react';
-import {ArrowDownToLine,ArrowRight,ArrowUpRight,Check,ChevronDown,Code2,FileCode2,Layers3,Search} from 'lucide-react';
-import report from '../research/project-deep-dive.json';
-import technical from '../research/project-technical-v11.json';
-import ProjectTechnical,{ProjectSystemFigure} from './ProjectTechnical';
+import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
+import {ArchiveIdentityCase,RunTimeline,ThermalMemoryCase} from './ProjectEngineeringCases';
+import review from '../research/project-review-v17.json';
+import './project-casebook.css';
 
-const statusNames:Record<string,string>={implemented:'源码已实现','test-code':'已读测试代码',recorded:'历史验证记录',planned:'后续研究','not-found':'尚未确认'};
-const statusNote:Record<string,string>={implemented:'实现情况来自本次源码审查。','test-code':'测试断言已读取，本次未执行。',recorded:'来自既有日志或台账，本次未重跑。',planned:'尚未完成的实验与接入工作。','not-found':'当前读取范围内未找到相应证据。'};
-const sections=[['conductors','电热互连'],['material','历史材料研究'],['technical','技术专题'],['architecture','软件架构'],['pipeline','运行流程'],['topics','模型参考'],['validation','历史验证'],['evidence','实现说明']] as const;
-function scrollTo(id:string){document.getElementById(`project-${id}`)?.scrollIntoView({behavior:'smooth',block:'start'});}
-function Status({value}:{value:string}){return <span className={`proj-status ${value}`} title={statusNote[value]}>{statusNames[value]||value}</span>;}
-function Heading({number,title,description}:{number:string;title:string;description:string}){return <div className="proj-heading"><span>{number}</span><div><h2>{title}</h2><p>{description}</p></div></div>;}
-type ChartData={xLabel:string;yLabel:string;reference?:number;series:{label:string;points:{x:number;y:number}[]}[]};
-function RecordChart({chart}:{chart:ChartData}){
- const points=chart.series.flatMap(s=>s.points),xs=points.map(p=>p.x),ys=[...points.map(p=>p.y),...(chart.reference===undefined?[]:[chart.reference])];
- const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),dy=(y1-y0)||1;
- const x=(n:number)=>76+(n-x0)/(x1-x0||1)*440,y=(n:number)=>192-(n-y0)/dy*140;
- const fmt=(n:number)=>Math.abs(n)<.01&&n!==0?n.toExponential(3):n.toFixed(6);
- return <figure className="proj-record-chart"><figcaption>历史记录可视化 <span>{chart.yLabel}</span></figcaption><svg viewBox="0 0 560 245" role="img" aria-label={`${chart.xLabel}与${chart.yLabel}的历史数值，详细数据见下方表格`}>
- {[0,.5,1].map(t=><g key={t}><path d={`M76 ${y(y0+t*dy)}H516`} stroke="#ccd8e7" strokeDasharray="3 4"/><text x="66" y={y(y0+t*dy)+4} textAnchor="end" fill="#647990" fontSize="10">{fmt(y0+t*dy)}</text></g>)}
- {chart.reference!==undefined&&<path d={`M76 ${y(chart.reference)}H516`} stroke="#d67640" strokeDasharray="6 4"/>}
- {chart.series.map(s=><g key={s.label}><polyline points={s.points.map(p=>`${x(p.x)},${y(p.y)}`).join(' ')} stroke="#2456d8" strokeWidth="2" fill="none"/>{s.points.map(p=><g key={p.x}><circle cx={x(p.x)} cy={y(p.y)} r="4" fill="#2456d8"/><text x={x(p.x)} y="214" textAnchor="middle" fill="#526b87" fontSize="11">{p.x}</text></g>)}</g>)}<text x="296" y="237" textAnchor="middle" fill="#647990" fontSize="10">{chart.xLabel}</text></svg>
- <details><summary>数值记录 <ChevronDown size={13}/></summary><table><thead><tr><th>{chart.xLabel}</th><th>{chart.yLabel}</th></tr></thead><tbody>{points.map((p,i)=><tr key={i}><td>{p.x}</td><td>{p.y}</td></tr>)}</tbody></table>{chart.reference!==undefined&&<p>独立积分参考：{chart.reference}。虚线标出参考值；连线只用于阅读离散记录。</p>}</details></figure>;
+const ConductorStudy = lazy(()=>import('./ProjectConductorStudy'));
+const HistoricalMaterials = lazy(()=>import('./ProjectMaterialStudy'));
+const HistoricalPhysics = lazy(()=>import('./ProjectTechnical'));
+const HistoricalFigure = lazy(()=>import('./ProjectTechnical').then(module=>({default:module.ProjectSystemFigure})));
+const ReferenceSections = lazy(()=>import('./ProjectReferenceSections'));
+
+const groups = [
+  {label:'项目概况',icon:NotebookPen,sections:[{id:'overview',label:'项目概况'}]},
+  {label:'工程记录',icon:BookOpen,sections:[
+    {id:'thermal-memory',label:'温度场与内存'}, {id:'file-identity',label:'文件摘要与装配'},
+    {id:'conductors',label:'电芯互连'}, {id:'material',label:'材料与初温'}, {id:'technical',label:'电热、流体与接触'},
+  ]},
+  {label:'软件架构',icon:Layers3,sections:[
+    {id:'architecture',label:'模块与接口'}, {id:'pipeline',label:'仿真流程'}, {id:'topics',label:'模型参考'}, {id:'scenarios',label:'研究场景'},
+  ]},
+  {label:'验证与依据',icon:ScanLine,sections:[
+    {id:'validation',label:'运行和测试'}, {id:'evidence',label:'实现说明'}, {id:'limitations',label:'范围与后续实验'},
+  ]},
+];
+
+function projectHref(section:string) {
+  return section==='overview' ? '#/project' : '#/project?section='+encodeURIComponent(section);
 }
 
-export default function ProjectShowcase(){
- const [architecture,setArchitecture]=useState(0),[stage,setStage]=useState(0),[scenario,setScenario]=useState(0),[query,setQuery]=useState(''),[validationFilter,setValidationFilter]=useState('all'),[notice,setNotice]=useState('');
- const layer=report.architecture[architecture],step=report.pipeline[stage],scene=report.scenarios[scenario];
- const evidence=report.evidence.filter(e=>[e.title,e.detail,e.id].join(' ').toLowerCase().includes(query.toLowerCase()));
- function showEvidence(id:string){setQuery('');requestAnimationFrame(()=>{const target=document.getElementById(`evidence-${id}`) as HTMLDetailsElement|null;if(target){target.open=true;target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true});}});}
- function refs(ids:string[]){return <div className="proj-refs"><FileCode2 size={13}/>{ids.map(id=><button key={id} onClick={()=>showEvidence(id)}>{report.evidence.find(e=>e.id===id)?.title||id}<ArrowUpRight size={12}/></button>)}</div>;}
- function download(){const url=URL.createObjectURL(new Blob([JSON.stringify({format:'orbital-project-notes',version:1,reviewedAt:report.reviewedAt,currentReview,recentReview,overview:report.overview,architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,validation:report.validation,limitations:report.limitations,stories:technical.stories,evidence:report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`AerospaceSimUE-notes-${report.reviewedAt}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice('项目说明已导出，包含模型、历史结果和适用范围。');}
- return <div className="project-showcase">
- <header className="proj-hero"><div className="proj-hero-copy"><span className="v7-kicker"><i/> PERSONAL RESEARCH / ENGINEERING NOTES</span><h1>Aerospace<br/><span>SimUE</span><sup>UE 5.8</sup></h1><h2>{report.overview.lead}</h2><p>{report.overview.description}</p><div className="proj-hero-actions"><button className="button primary" onClick={()=>scrollTo('conductors')}>阅读技术专题<ArrowRight size={16}/></button><button className="text-link" onClick={download}><ArrowDownToLine size={15}/>项目说明</button></div></div><div className="proj-hero-research"><ProjectSystemFigure/><div><Code2 size={16}/><span>C++20 / SIMCORE / UNREAL ENGINE</span></div></div></header>
- <div className="proj-meta"><span>代码与记录审查</span><strong>{report.reviewedAt}</strong><p>{report.overview.baseline}</p></div>
- <nav className="proj-section-nav" aria-label="项目章节">{sections.map(([id,title],i)=><button key={id} onClick={()=>scrollTo(id)}><small>0{i+1}</small>{title}</button>)}</nav>
- <ProjectConductorStudy/><ProjectMaterialStudy/><ProjectTechnical/>
- <section id="project-architecture"><Heading number="01" title="软件架构" description="输入定义、物理解算与 Unreal 展示分别承担不同职责；选择一层查看接口和实现范围。"/><div className="proj-architecture"><div className="proj-layer-tabs" role="group" aria-label="架构层选择">{report.architecture.map((a,i)=><button className={i===architecture?'active':''} key={a.id} onClick={()=>setArchitecture(i)} aria-pressed={i===architecture}><span>0{i+1}</span><div><strong>{a.title}</strong><small>{a.subtitle}</small></div><ArrowRight size={17}/></button>)}</div><article className="proj-layer-detail" aria-live="polite"><Status value={layer.status}/><h3>{layer.title}</h3><p>{layer.role}</p><div className="proj-io"><div><span>输入</span>{layer.inputs.map(s=><p key={s}>{s}</p>)}</div><ArrowRight size={22}/><div><span>输出</span>{layer.outputs.map(s=><p key={s}>{s}</p>)}</div></div><ul>{layer.details.map(s=><li key={s}>{s}</li>)}</ul>{refs(layer.evidenceIds)}</article></div></section>
- <section id="project-pipeline"><Heading number="02" title="从任务输入到遥测回放" description="以下展示代码中的数据传递关系，可逐步查看；页面没有运行 UE 求解器。"/><div className="proj-pipeline"><div className="proj-pipeline-track" role="group" aria-label="仿真流程步骤">{report.pipeline.map((s,i)=><button className={stage===i?'active':''} onClick={()=>setStage(i)} key={s.id} aria-pressed={stage===i}><span>{String(s.order).padStart(2,'0')}</span><strong>{s.title}</strong><ArrowRight size={14}/></button>)}</div><div className="proj-pipeline-detail" aria-live="polite"><div><span>阶段 {String(step.order).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.operation}</p></div><dl><dt>输入</dt><dd>{step.input}</dd><dt>输出</dt><dd>{step.output}</dd><dt>检查内容</dt><dd>{step.inspect}</dd></dl></div>{refs(step.evidenceIds)}</div></section>
- <section id="project-topics"><Heading number="04" title="物理模型与数值求解" description="各专题记录状态量、方程、耦合方式与实现限制。"/><div className="proj-topics">{report.deepTopics.map((t,i)=><details key={t.id} open={i===0}><summary><span className="proj-topic-number">{String(i+1).padStart(2,'0')}</span><div><h3>{t.title}</h3><p>{t.summary}</p></div><Status value={t.status}/><ChevronDown size={18}/></summary><div className="proj-topic-body">{t.equation&&<pre>{t.equation}</pre>}<div className="proj-topic-points">{t.points.map(p=><article key={p.title}><h4>{p.title}</h4><p>{p.detail}</p></article>)}</div><div className="proj-scope"><strong>适用范围</strong><ul>{t.limits.map(s=><li key={s}>{s}</li>)}</ul></div>{refs(t.evidenceIds)}</div></details>)}</div></section>
- <section id="project-scenarios"><Heading number="05" title="研究场景" description="沿实际代码路径阅读输入、操作和可观察结果；这些流程不是新运行报告。"/><div className="proj-scenario-picker" role="group" aria-label="研究场景选择">{report.scenarios.map((s,i)=><button key={s.id} className={scenario===i?'active':''} aria-pressed={scenario===i} onClick={()=>setScenario(i)}><span>0{i+1}</span>{s.title}</button>)}</div><article className="proj-scenario" aria-live="polite"><div className="proj-scenario-intro"><Status value={scene.status}/><h3>{scene.title}</h3><p>{scene.question}</p><h4>可观察量</h4><div className="proj-observables">{scene.observables.map(s=><span key={s}>{s}</span>)}</div></div><ol>{scene.steps.map((s,i)=><li key={s.title}><span>{String(i+1).padStart(2,'0')}</span><div><h4>{s.title}</h4><p>{s.detail}</p></div></li>)}</ol><div className="proj-scope"><strong>场景限制</strong>{scene.limits.map(s=><p key={s}>{s}</p>)}</div>{refs(scene.evidenceIds)}</article></section>
- <section id="project-validation"><Heading number="06" title="历史验证与对照数据" description="保留记录的时间、输入身份、断言和限制；本次审查没有构建 UE 工程，也没有运行新仿真。"/><div className="proj-validation-filter" role="group" aria-label="验证证据类型">{[['all','全部'],['recorded','历史记录'],['test-code','测试代码']].map(([id,label])=><button key={id} onClick={()=>setValidationFilter(id)} aria-pressed={validationFilter===id} className={validationFilter===id?'active':''}>{label}</button>)}</div><div className="proj-validations">{report.validation.filter(v=>validationFilter==='all'||v.status===validationFilter).map(v=><article key={v.id}><Status value={v.status}/><h3>{v.title}</h3><p>{v.method}</p>{v.chart&&<RecordChart chart={v.chart}/>}<ul>{v.assertions.map(s=><li key={s}>{s}</li>)}</ul><div className="proj-record-result"><strong>记录结论</strong><p>{v.result}</p></div><p className="proj-record-scope">{v.scope}</p><small>{v.sourceIdentity}</small>{refs(v.evidenceIds)}</article>)}</div></section>
- <section id="project-evidence"><Heading number="07" title="模块与验证说明" description="按模块查阅实现范围、测试方法和历史观察。"/><label className="proj-evidence-search"><Search size={17}/><input aria-label="筛选项目实现说明" placeholder="搜索热场、积分器或接触…" value={query} onChange={e=>setQuery(e.target.value)}/><span>{evidence.length} / {report.evidence.length}</span></label><div className="proj-evidence-list">{evidence.map(e=><details id={`evidence-${e.id}`} key={e.id} tabIndex={-1}><summary><FileCode2 size={18}/><h3>{e.title}</h3><Status value={e.status}/><ChevronDown size={16}/></summary><div><p>{e.detail}</p></div></details>)}{evidence.length===0&&<p className="proj-empty">没有匹配的说明，试试“热场”或“接触”。</p>}</div></section>
- <section className="proj-future"><div><Heading number="08" title="当前限制" description="正式连续地月任务、默认载体以及部分真实场消费者仍有缺项。"/>{report.limitations.map(l=><details key={l.id}><summary>{l.title}<ChevronDown size={14}/></summary><p>{l.detail}</p>{refs(l.evidenceIds)}</details>)}</div><div><Heading number="09" title="后续实验" description="以下列出建议的问题、方法与验收条件，不表示已经开始或完成。"/>{report.nextExperiments.map(n=><details key={n.id}><summary>{n.title}<ChevronDown size={14}/></summary><p>{n.question}</p><dl><dt>方法</dt><dd>{n.method}</dd><dt>验收</dt><dd>{n.acceptance}</dd><dt>前置条件</dt><dd>{n.prerequisites.join('；')}</dd></dl>{refs(n.evidenceIds)}</details>)}</div></section>
- <footer className="proj-audit-note"><Layers3 size={22}/><div><h3>说明范围</h3><p>{report.overview.scope}</p><p>{report.overview.statusNote}</p></div><button className="button secondary" onClick={download}>下载项目说明<ArrowDownToLine size={15}/></button></footer>{notice&&<p role="status" className="proj-download-notice"><Check size={14}/>{notice}</p>}
- </div>;
+function subscribe(notify:()=>void) {
+  window.addEventListener('hashchange',notify);
+  window.addEventListener('popstate',notify);
+  return ()=>{
+    window.removeEventListener('hashchange',notify);
+    window.removeEventListener('popstate',notify);
+  };
+}
+
+const getProjectHash=()=>location.hash;
+const otherCases=[
+  {id:'file-identity',date:'2026-11-17',title:'一次读了 44 分钟才发现的文件错配',
+    text:'沿三份运行记录找到 ZIP 和 JSON 的引用错误，下载同内容的小样本，用浏览器核对两个摘要。'},
+  {id:'conductors',date:'2026-11-11',title:'电池组的二十件互连导体各自发了多少热',
+    text:'从七个并联组的连接图选择一组，按件查看 0.1 s 条件计算的焦耳热与端面电功校验。'},
+  {id:'material',date:'2026-11-04',title:'材料数据怎样落到支承板的每一个温度节点',
+    text:'从材料比热的温度插值，到 33,379 个自由度的非均匀初温与整份装配的读入记录。'},
+];
+
+function ProjectOverview() {
+  return <>
+    <section className="pc-masthead">
+      <div><p className="pc-dateline">个人研究项目 · C++20 / Unreal Engine 5</p><h1>Aerospace<wbr/>SimUE</h1>
+        <h2>从实体装配到多物理场仿真</h2>
+        <p>一块支承板进入仿真，需要带上自己的网格、材料、安装位置和边界条件。AerospaceSimUE 把这些输入交给 C++ 物理内核，让热、电和力学模块在同一份装配上计算，再把运行结果交给 Unreal 展示与回放。</p>
+        <div className="pc-leading-links"><a href={projectHref('thermal-memory')}>阅读温度场调试记录<ArrowRight size={16}/></a>
+          <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
+      </div><RunTimeline/>
+    </section>
+    <section className="pc-overview-body">
+      <div><h2>工程手记</h2><div className="pc-case-rows">{otherCases.map(item=><a key={item.id} href={projectHref(item.id)}>
+        <time dateTime={item.date}>{item.date.replaceAll('-','.')}</time>
+        <div><h3>{item.title}</h3><p>{item.text}</p></div><ArrowUpRight size={17}/>
+      </a>)}</div></div>
+      <aside className="pc-overview-aside"><h2>怎样读这个项目</h2>
+        <p>代码里有一条调用路径、一个小模型通过了对照、完整装配成功读入，分别回答不同的问题。沿以下两个入口，可以核查某一项结果究竟覆盖到了哪一步。</p>
+        <a href={projectHref('pipeline')}>跟一次仿真步，看状态如何提交<ArrowRight size={15}/></a>
+        <a href={projectHref('validation')}>查运行输入、断言与原始数值<ArrowRight size={15}/></a>
+        <p className="pc-aside-scope">目前有装配读入、局部多物理场计算和有限工况的验证记录。完整任务的连续运行仍在研究中。</p>
+      </aside>
+    </section>
+  </>;
+}
+
+export default function ProjectShowcase() {
+  const hash=useSyncExternalStore(subscribe,getProjectHash);
+  const parameters=new URLSearchParams(hash.split('?')[1]);
+  const requested=parameters.get('section') || 'overview';
+  const group=groups.find(item=>item.sections.some(section=>section.id===requested)) || groups[0];
+  const selected=group.sections.find(item=>item.id===requested) || group.sections[0];
+  const section=selected.id;
+  const entry=parameters.get('entry') || '';
+  const current=useRef(section);
+  const main=useRef<HTMLDivElement>(null);
+  const [exporting,setExporting]=useState(false);
+  const [notice,setNotice]=useState('');
+
+  useEffect(()=>{
+    const changed=current.current!==section;
+    current.current=section;
+    if (changed && !(section==='evidence' && entry)) {
+      window.scrollTo({top:0,behavior:'instant'});
+      main.current?.focus({preventScroll:true});
+    }
+  },[section,entry]);
+
+  async function download() {
+    if (exporting) return;
+    setExporting(true);setNotice('');
+    try {
+      const [{default:report},{default:conductors},{default:materials},{default:technical}]=await Promise.all([
+        import('../research/project-deep-dive.json'),import('../research/project-review-v16.json'),
+        import('../research/project-review-v15.json'),import('../research/project-technical-v11.json'),
+      ]);
+      const {siteCorrections:conductorEdits,presentationRecommendations:editorialNotes,...conductorRecord}=conductors;
+      const {siteCorrections:materialEdits,...materialRecord}=materials;
+      const record={
+        format:'orbital-project-notes',version:2,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
+        currentReview:review,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
+        overview:{title:report.title,scope:review.scope,archive:report.overview},
+        architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,scenarios:report.scenarios,
+        validation:report.validation,limitations:report.limitations,nextExperiments:report.nextExperiments,
+        stories:technical.stories,evidence:[...review.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
+      };
+      const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+      const link=document.createElement('a');
+      link.href=url;link.download='AerospaceSimUE-notes-'+review.reviewedOn+'.json';
+      document.body.append(link);link.click();link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+      setNotice('已导出本期案例和历次工程记录。');
+    } catch {
+      setNotice('资料未能全部读取，请稍后重新导出。');
+    } finally {
+      setExporting(false);
+    }
+  }
+
+  function panel() {
+    switch(section) {
+      case 'overview':return <ProjectOverview/>;
+      case 'thermal-memory':return <ThermalMemoryCase/>;
+      case 'file-identity':return <ArchiveIdentityCase/>;
+      case 'conductors':return <ConductorStudy/>;
+      case 'material':return <HistoricalMaterials/>;
+      case 'technical':return <><HistoricalPhysics/><HistoricalFigure/></>;
+      default:return <ReferenceSections section={section} entry={entry}/>;
+    }
+  }
+
+  return <div className="project-showcase project-casebook">
+    <nav className="pc-band" aria-label="个人项目栏目">
+      <div>{groups.map(item=><a key={item.label} href={projectHref(item.sections[0].id)} aria-current={item===group?'true':undefined}>
+        <item.icon size={16}/>{item.label}
+      </a>)}</div>
+      <button onClick={download} disabled={exporting}><ArrowDownToLine size={15}/>{exporting?'正在导出…':'导出项目说明'}</button>
+    </nav>
+    {notice && <p role="status" className="pc-export-status">{notice}</p>}
+    {section!=='overview' && <header className="pc-subhead">
+      <a href={projectHref('overview')}>AerospaceSimUE</a><h1>{group.label}</h1>
+      <nav aria-label={group.label+'子栏目'}>{group.sections.map(item=><a key={item.id} href={projectHref(item.id)} aria-current={section===item.id?'page':undefined}>{item.label}</a>)}</nav>
+    </header>}
+    <div className="pc-panel" ref={main} tabIndex={-1}>
+      <Suspense fallback={<p className="pc-loading" role="status">正在打开工程记录…</p>}>{panel()}</Suspense>
+    </div>
+    <footer className="pc-footer"><span>工程版本 <code>{review.implementationCommit.slice(0,12)}</code> · {review.implementationDate}</span>
+      <span>本次核对 {review.reviewedOn} · 原运行日期见各记录</span></footer>
+  </div>;
 }

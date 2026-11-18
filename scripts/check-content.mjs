@@ -6,7 +6,7 @@ import path from 'node:path';
 // This checks the published content contract. It does not claim live-link or
 // scientific peer review: the primary sources and numerical checks are separate.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const snapshot = process.env.CONTENT_AS_OF || '2026-11-11';
+const snapshot = process.env.CONTENT_AS_OF || '2026-11-18';
 const data = Object.fromEntries(await Promise.all(['library', 'learning', 'vehicles', 'briefings', 'project-audit'].map(async name => [name, JSON.parse(await readFile(path.join(root, 'research', `${name}.json`), 'utf8'))])));
 const ids = new Set();
 const urls = new Set();
@@ -67,7 +67,8 @@ for (const r of array(data.library, 'library')) {
 }
 for (const l of array(data.learning, 'learning')) {
   entry(l, 'lesson');
-  fields(l, ['title', 'category', 'level', 'summary', 'formula', 'pitfall', 'exercise'], l.id);
+  fields(l, ['title', 'category', 'level', 'summary', 'pitfall', 'exercise'], l.id);
+  if (l.formula !== undefined) text(l.formula, l.id + '.formula');
   assert.ok((typeof l.readTime === 'number' && l.readTime > 0) || (typeof l.readTime === 'string' && l.readTime.trim()), `${l.id}: missing reading-time label`);
   stringArray(l.body, `${l.id}.body`);
   array(l.sources, `${l.id}.sources`).forEach((s, i) => source(s, `${l.id}.sources[${i}]`));

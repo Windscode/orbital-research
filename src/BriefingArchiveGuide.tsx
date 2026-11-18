@@ -1,8 +1,28 @@
 import {useState} from 'react';
-import {ArrowUpRight,FolderOpen,FileText} from 'lucide-react';
-import data from '../research/intelligence-depth-v16.json';
+import {ArrowUpRight, FileText, FolderOpen} from 'lucide-react';
+import review from '../research/swift-observation-v17.json';
+import AssetDownload from './AssetDownload';
+import {assetUrl} from './assetUrl';
+import SwiftObservationStudy from './SwiftObservationStudy';
 import './briefing-archive.css';
-export default function BriefingArchiveGuide(){
- const [selected,setSelected]=useState(0),files=data.accessAndWorkflow.files;
- return <section className="briefing-archive-guide"><header><span>SWIFT / XRT ARCHIVE</span><h2>阅读一个观测包</h2><p>从 11 位 ObsID 到事件、姿态与处理记录。点击目录查看用途；这里展示官方文件命名约定，没有把目录示例当成已分析的观测。</p></header><div className="briefing-file-browser"><div role="group" aria-label="选择观测文件类型">{files.map((f,n)=><button key={f.path} aria-pressed={n===selected} onClick={()=>setSelected(n)}><FolderOpen size={15}/><code>{f.path}</code></button>)}</div><section aria-live="polite"><FileText size={26}/><h3>{files[selected].path}</h3><p>{files[selected].purpose}</p><small>保留原目录、文件清单与获取日期；不要仅保存最终曲线或图片。</small></section></div><ol className="briefing-archive-steps"><li><b>01 · 目录选取</b><p>天区、日期、ObsID、读出模式、实际曝光</p></li><li><b>02 · 保留依赖</b><p>事件、housekeeping、姿态、CALDB 与日志</p></li><li><b>03 · 重处理</b><p>定标 → GTI 筛选 → 科学产品</p></li><li><b>04 · 解释差异</b><p>对照曝光、区域、背景及处理版本</p></li></ol><footer><a href={data.accessAndWorkflow.catalog.entry} target="_blank" rel="noreferrer">进入 SWIFTMASTR 目录说明<ArrowUpRight size={14}/></a><p>本轮核查官方文档，未下载 FITS 或运行 HEASoft。具体文件是否存在，以所选观测的实际清单为准。</p></footer></section>;
+
+export default function BriefingArchiveGuide() {
+  const [selected, setSelected] = useState(0);
+  const file = review.companions[selected];
+  return <>
+    <SwiftObservationStudy/>
+    <section className="briefing-archive-guide"><header><h2>阅读一个观测包</h2>
+      <p>查询 {review.observationId} 时，SWIFTMASTR 返回的 XRT_Exposure 为 {review.catalogRecord.xrtExposureSeconds.toLocaleString('zh-CN')} 秒，汇总该次观测的各个 XRT 模式。上面的 w4 窗口指向文件只占其中 14,132.829 秒。目录里也保留了筛选和定位所用的仪器记录。</p></header>
+      <div className="briefing-file-browser">
+        <div role="group" aria-label="选择配套文件">{review.companions.map((f, i) =>
+          <button key={f.path} aria-pressed={selected === i} onClick={() => setSelected(i)}><FolderOpen size={16} aria-hidden="true"/>{f.label}</button>)}</div>
+        <section aria-live="polite"><FileText size={23} aria-hidden="true"/><h3>{file.path}</h3><p>{file.use}</p>
+          <a href={review.archive+file.path} target="_blank" rel="noreferrer">打开归档文件<ArrowUpRight size={14}/></a></section>
+      </div>
+      <footer><a href={review.archive} target="_blank" rel="noreferrer">查看该观测的完整目录<ArrowUpRight size={14}/></a>
+        <a href={review.catalogRecord.url} target="_blank" rel="noreferrer">重查此条目录记录<ArrowUpRight size={14}/></a>
+        <AssetDownload href={assetUrl('/data/swift-grb050315/'+review.catalogRecord.snapshot)} name="00111063000-swiftmastr.xml">目录行快照（VOTable）</AssetDownload>
+        <a href="https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html" target="_blank" rel="noreferrer">SWIFTMASTR 目录字段<ArrowUpRight size={14}/></a></footer>
+    </section>
+  </>;
 }

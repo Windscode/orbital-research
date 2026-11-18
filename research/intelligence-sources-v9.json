@@ -2343,8 +2343,8 @@
       "保存 ObsID、模式、GTI、实际使用的定标文件与软件版本。"
     ],
     "cadence": "每月及重处理旧观测前",
-    "reviewedOn": "2026-11-11",
-    "accessNote": "官方文档已读；观测目录示例未成功打开，未核实具体 FITS 下载。",
+    "reviewedOn": "2026-11-18",
+    "accessNote": "已取得 GRB 050315 观测的事件文件与光变产品，原始文件和时间区间可在 Swift 档案专题核对。",
     "status": "active",
     "verification": {
       "method": "page-read",
@@ -2355,6 +2355,89 @@
       "/docs/heasarc/caldb/swift/",
       "/W3Browse/swift/",
       "/docs/software/lheasoft/"
+    ]
+  },
+  {
+    "id": "usgs-landsat-products",
+    "name": "USGS EROS · Landsat 产品与质量",
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+    "type": "软件与数据",
+    "region": [
+      "国际"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "地球观测",
+      "产品版本",
+      "ETM+"
+    ],
+    "evidenceRole": "official",
+    "description": "查找 Collection 2、载荷异常、质量位和尺度说明。",
+    "whatToLookFor": [
+      "校正与归档策略、比例因子",
+      "QA 位、缺测与产品重处理"
+    ],
+    "queryExamples": [
+      "site:usgs.gov/landsat-missions \"Quality Assessment\""
+    ],
+    "checks": [
+      "核对卫星代次、传感器、Level 和 Collection。",
+      "同一“云量”可能是目录百分比，也可能是像元标志。"
+    ],
+    "cadence": "数据发布或处理版本变更时",
+    "reviewedOn": "2026-11-18",
+    "accessNote": "已读质量位表、地表反射率说明及包含补缝图例的故障资料。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已读质量位表、地表反射率说明及包含补缝图例的故障资料。"
+    },
+    "matchPrefixes": [
+      "/landsat-missions",
+      "/faqs/what-are-landsat-7-slc-gap-mask-files"
+    ]
+  },
+  {
+    "id": "euclid-release-manual",
+    "name": "ESA / Euclid Consortium · 数据发布手册",
+    "url": "https://euclid.esac.esa.int/dr/dr1/expsup/master.html",
+    "type": "软件与数据",
+    "region": [
+      "国际"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "天文巡天",
+      "仪器校准",
+      "数据发布"
+    ],
+    "evidenceRole": "release",
+    "description": "关注各发布批次的处理方法、目录字段与已知限制。",
+    "whatToLookFor": [
+      "图像和目录处理版本",
+      "已知问题与后续补充产品"
+    ],
+    "queryExamples": [
+      "site:euclid.esac.esa.int/dr/ \"Known issues\""
+    ],
+    "checks": [
+      "记录发布批次及手册版本。",
+      "对照科学发布与数据档案实际产品。"
+    ],
+    "cadence": "数据发布或处理版本变更时",
+    "reviewedOn": "2026-11-18",
+    "accessNote": "已阅读 DR1-Foundation 的范围、MER 与低表面亮度处理限制。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已阅读 DR1-Foundation 的范围、MER 与低表面亮度处理限制。"
+    },
+    "matchPrefixes": [
+      "/dr/"
     ]
   }
 ]

@@ -1,0 +1,7 @@
+{
+  "example": "file identity",
+  "quantity": "temperature",
+  "value": 293.15,
+  "unit": "K",
+  "source": "teaching fixture"
+}

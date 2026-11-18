@@ -2,7 +2,7 @@ import {useEffect,useRef,useState,type RefObject} from 'react';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {buildVehicleModel} from './modelGeometry';
-import {directionalCameraFrame,orthographicFrame,partVisible,updateSectionPlane,viewDirections,type ModelViewState,type ViewPreset} from './modelView';
+import {directionalCameraFrame,orthographicFrame,partDisplacement,partVisible,updateSectionPlane,viewDirections,type ModelViewState,type ViewPreset} from './modelView';
 import type {Vehicle} from './types';
 
 export function useVehicleScene(host:RefObject<HTMLDivElement|null>,vehicle:Vehicle,view:ModelViewState,onSelect:(id:string)=>void){
@@ -37,8 +37,8 @@ export function useVehicleScene(host:RefObject<HTMLDivElement|null>,vehicle:Vehi
       const line=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({color:'#a5bbd3',transparent:true,opacity:.2,depthWrite:false}));
       line.userData.decorative=true;mesh.add(line);edgePairs.push({line,mesh});
     }
-    let aspect=1,lastExplode=-1,lastStyle='',lastHidden='',lastIsolated=false,alive=true,frame=0;
-    const applyPositions=()=>{for(const part of built.parts){part.group.position.copy(part.base).addScaledVector(part.direction,state.current.explode);part.group.visible=partVisible(part.id,state.current);}built.root.updateMatrixWorld(true);};
+    let aspect=1,lastExplode='',lastStyle='',lastHidden='',lastIsolated=false,alive=true,frame=0;
+    const applyPositions=()=>{for(const part of built.parts){part.group.position.copy(part.base).addScaledVector(part.direction,partDisplacement(part.id,state.current));part.group.visible=partVisible(part.id,state.current);}built.root.updateMatrixWorld(true);};
     const visibleBounds=()=>{applyPositions();const bounds=new THREE.Box3();for(const part of built.parts)if(part.group.visible)bounds.union(new THREE.Box3().setFromObject(part.group));return bounds.isEmpty()?baseBounds:bounds;};
     const fit=(direction=camera.position.clone().sub(controls.target),target?:string)=>{
       if(direction.lengthSq()<.001)direction.set(...viewDirections.iso);
@@ -76,7 +76,8 @@ export function useVehicleScene(host:RefObject<HTMLDivElement|null>,vehicle:Vehi
       const s=state.current;controls.autoRotate=s.rotate;
       if(dirty.current){
         applyPositions();const bounds=visibleBounds();updateSectionPlane(plane,bounds,s.axis,s.section,s.flipped);
-        if(lastExplode!==s.explode){fit(undefined,currentTarget());lastExplode=s.explode;}
+        const explosion = `${s.explode}/${s.explodeOnly||''}`;
+        if(lastExplode!==explosion){fit(undefined,currentTarget());lastExplode=explosion;}
         const hiddenKey=`${s.isolated}/${s.selected}/${s.hidden.join(',')}`;
         if(hiddenKey!==lastHidden&&(s.isolated||lastIsolated)){fit(undefined,currentTarget());}lastHidden=hiddenKey;lastIsolated=s.isolated;
         const style=`${s.mode}/${s.edges}/${s.selected}`;

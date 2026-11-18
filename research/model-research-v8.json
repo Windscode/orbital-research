@@ -779,51 +779,79 @@
   },
   {
     "id": "hubble",
-    "configuration": "2009 SM4 后的外部硬件示意；第三代刚性太阳翼，非 1990 发射构型。",
-    "reviewedOn": "2026-10-29",
+    "configuration": "2009 年 5 月 SM4 后：第三代刚性太阳翼、径向 WFC3、轴向 COS 与三台精细导星传感器。",
+    "reviewedOn": "2026-11-18",
     "changes": [
-      "改为开放的光学筒口与铰接孔径门",
-      "增加主次镜、仪器后舱、支撑杆与双天线",
-      "按第三代刚性太阳翼修订为每翼四块、两翼共八块，外轮廓长宽比约 7.1:2.6；仍不声明真实框架厚度。"
+      "在主镜上开放中央通光孔并补入中空遮光筒，按公开直径统一主镜、次镜、后部舱体和太阳翼的相对尺度。",
+      "径向相机、轴向光谱仪与后罩可以单独查看。WFC3 取光镜处于光轴上，图中用独立的拆分方向区分两台仪器的舱位。",
+      "后罩内的三个径向占位表示 FGS，替代了原先未指明设备身份的示意盒。"
     ],
     "features": [
       {
-        "title": "Cassegrain 光路",
-        "detail": "主镜接收光并反射至次镜，再经主镜中心区域进入后方科学仪器。",
+        "title": "经主镜中央孔到达仪器的光束",
+        "detail": "2.4 m 主镜把光反射到 0.305 m 次镜，返回的光束穿过主镜中心。两镜保留公开直径之比，中央孔与镜面曲率为显示示意。",
         "partId": "instruments",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/"
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
       },
       {
-        "title": "可维护的仪器平台",
-        "detail": "光学筒与较宽的后部设备区域分开表达，内部框架可以独立显示。",
-        "partId": "body",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/"
+        "title": "WFC3 的取光镜和径向舱位",
+        "detail": "相机位于后罩靠前的一圈。取光镜把望远镜中心视场折转约 90° 送入相机。在“径向抽出 WFC3”中可用滑块只移动这台相机。",
+        "partId": "wfc3",
+        "sourceUrl": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
       },
       {
-        "title": "隔热外罩与框架",
-        "detail": "外部铝壳与隔热包覆负责环境隔离；内部支架不由外罩直接代替。",
-        "partId": "frame",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/"
+        "title": "COS 接替 COSTAR 的轴向舱位",
+        "detail": "2009 年第三次出舱取出 COSTAR 并装入 COS。选择“轴向抽出 COS”可保持后罩和径向仪器留在原位，沿光轴方向查看光谱仪的舱位。",
+        "partId": "cos",
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+      },
+      {
+        "title": "可接近的后部仪器舱",
+        "detail": "SM4 手册图 5-7 区分径向与轴向进入的舱门，给出后罩外形约长 3.5 m、直径 4.3 m。图中用可单独隐藏的外罩表示这一区域。",
+        "partId": "aft-shroud",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      },
+      {
+        "title": "三台精细导星传感器",
+        "detail": "三台传感器与 WFC3 同处径向层。此处保留三个占位及相互分隔，未绘制各传感器内部的干涉光学。",
+        "partId": "avionics",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       },
       {
         "title": "第三代刚性太阳翼",
-        "detail": "按第三代刚性太阳翼修订为每翼四块、两翼共八块，外轮廓长宽比约 7.1:2.6；仍不声明真实框架厚度。",
+        "detail": "SM3B 于 2002 年换装两翼共八个刚性面板。每翼公开外形约 7.1 × 2.6 m，图中的框架、铰接间隙和电池片网格为辨识而简化。",
         "partId": "solar",
         "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
       }
     ],
     "uncertainties": [
-      "太阳阵采用服务任务后常见的刚性面板外观，不复原早期卷式太阳阵。",
-      "镜片曲率、真实光学焦距和光机变形不由该网格表达。",
-      "本次只修订公开构型和相对比例；没有恢复精确安装平移、质量分布或时间变化的任务姿态。"
+      "本图用于分辨镜面、舱位与取光方向。镜面光学处方、中央孔直径、仪器绝对方位和间隙均无尺寸标定。",
+      "仪器层选取 WFC3、COS 和三处导星传感器占位。SM4 后同处后罩的 ACS、STIS、NICMOS 可见于手册构型图，本模型未逐台复原。",
+      "拆分是沿显示轴的平移，实际维修使用舱门、安装锁与机械臂。各部件的工作状态需另查观测日期的遥测和仪器记录。"
     ],
     "sources": [
       {
-        "title": "NASA · Hubble 光学与机械设计",
-        "url": "https://science.nasa.gov/mission/hubble/observatory/design/"
+        "title": "NASA · 哈勃的主镜与次镜",
+        "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
       },
       {
-        "title": "NASA · Hubble Electrical Power，Solar Arrays / Batteries",
+        "title": "SM4 技术手册 · 图 1-2、5-7",
+        "url": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      },
+      {
+        "title": "STScI · WFC3 光路与通道",
+        "url": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
+      },
+      {
+        "title": "STScI · COS 孔径与光路",
+        "url": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
+      },
+      {
+        "title": "NASA · STS-125 维修记录",
+        "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+      },
+      {
+        "title": "NASA · 第三代太阳翼",
         "url": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
       }
     ]

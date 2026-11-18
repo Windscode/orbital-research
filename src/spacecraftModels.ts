@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type {ModelBuilderContext, Point3} from './modelTypes';
+import {buildHubblePayload, hubbleDisplayScale} from './hubblePayload';
 
 /** Model-specific visual reconstructions. Exterior configurations are cited in
  * model-research-spacecraft-v8.json; interior shapes remain teaching geometry. */
@@ -122,11 +123,21 @@ export function buildSpacecraftModel(c:ModelBuilderContext):boolean {
     const tanks=part('tank');for(const x of [-.35,.35])bottle(tanks,[x,-1.58,0],.27,.65);
     const av=part('avionics');bay(av,[0,-1.05,.35],[.45,.2,.25]);
   } else if(id==='hubble'){
-    const b=part('body');mesh(b,new THREE.CylinderGeometry(.69,.69,3.65,48,1,true),SILVER,[0,.4,0],true);cyl(b,.9,1.2,[0,-1.95,0],SILVER);for(const y of [-1.4,-.7,.3,1.3,2.22])ringAt(b,.7,[0,y,0]);const lid=cyl(b,.7,.045,[0,2.5,-.78],SILVER);lid.rotation.x=-.65;rod(b,[-.3,2.22,-.6],[-.3,2.6,-1],.025);rod(b,[.3,2.22,-.6],[.3,2.6,-1],.025);
-    const ins=part('instruments');cyl(ins,.62,.07,[0,-1.14,0],GLASS);cyl(ins,.14,.08,[0,1.7,0],SILVER);for(let i=0;i<4;i++){const a=i*Math.PI/2;rod(ins,[Math.cos(a)*.64,1.72,Math.sin(a)*.64],[0,1.72,0],.012);}for(const x of [-.35,.35])bay(ins,[x,-1.9,0],[.5,.7,.55]);
-    const sol=part('solar');for(const s of [-1,1])wing(sol,s,-.8,4,.8875,1.3,1.05);
+    const b = part('body'), shellRadius = 0.69;
+    const aft = c.group('aft-shroud',new THREE.Vector3(0,-0.5,-1.1));
+    const aftRadius = 4.3*hubbleDisplayScale/2, aftLength = 3.5*hubbleDisplayScale;
+    mesh(b,new THREE.CylinderGeometry(shellRadius,shellRadius,3.5,48,1,true),SILVER,[0,.47,0],true);
+    mesh(aft,new THREE.CylinderGeometry(aftRadius,aftRadius,aftLength,48,1,true),SILVER,[0,-1.98,0],true).name='aft-instrument-shroud';
+    const shoulder = mesh(aft,new THREE.RingGeometry(shellRadius,aftRadius,48),SILVER,[0,-1.28,0],true);
+    shoulder.rotation.x = -Math.PI/2;
+    cyl(aft,aftRadius,.035,[0,-2.68,0],SILVER);
+    for(const y of [-1.27,-.7,.3,1.3,2.22])ringAt(b,.7,[0,y,0]);
+    ringAt(aft,aftRadius,[0,-1.28,0]);ringAt(aft,aftRadius,[0,-2.67,0]);
+    const lid=cyl(b,.7,.045,[0,2.5,-.78],SILVER);lid.rotation.x=-.65;
+    rod(b,[-.3,2.22,-.6],[-.3,2.6,-1],.025);rod(b,[.3,2.22,-.6],[.3,2.6,-1],.025);
+    buildHubblePayload(c);
+    const sol=part('solar');for(const s of [-1,1])wing(sol,s,-.8,4,7.1*hubbleDisplayScale/4,2.6*hubbleDisplayScale,1.05);
     const ant=part('antenna');for(const s of [-1,1]){rod(ant,[0,-1.4,s*.8],[0,-.8,s*1.25],.035);dish(ant,[0,-.7,s*1.3],.32,[0,.2,s],WHITE);}
-    const av=part('avionics');for(let i=0;i<4;i++){const a=i*Math.PI/2;bay(av,[Math.cos(a)*.55,-2.25,Math.sin(a)*.55],[.35,.3,.3]);}
     const f=part('frame');for(let i=0;i<4;i++){const a=i*Math.PI/2;rod(f,[Math.cos(a)*.6,-1.2,Math.sin(a)*.6],[Math.cos(a)*.6,1.8,Math.sin(a)*.6],.024,DARK,false);}
   } else if(id==='voyager-1'){
     drum(part('body'),.72,.42,[0,0,0],10,GOLD);dish(part('antenna'),[0,.3,0],1.4,[0,1,0],WHITE);

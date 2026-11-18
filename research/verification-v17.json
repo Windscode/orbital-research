@@ -1,0 +1,35 @@
+{
+  "version": "17.0.0",
+  "reviewedOn": "2026-11-18",
+  "baselineCommit": "8693c842c379241fe77cf1d569fbed4602fae443",
+  "audit": [
+    {"area":"首页与研究索引","finding":"首页首屏携带了读者尚未打开的详细目录，专题索引把读取观测也标成计算。","change":"以珠江三角洲的一整景和两个真实窗口作首页入口，选择位置后打开对应 GeoTIFF。首屏只预载三条情报标题，研究索引按实际资料、阅读与计算结果标注。"},
+    {"area":"知识与图谱","finding":"笔记入口默认打开整张图，文章正文缺少回到对应概念的路径。","change":"按领域或多词检索笔记，提供从问题到原始材料的三条入口。新遥感笔记关联数据来源、载荷故障和实际窗口；搜索结果为空时图谱同步清空详情。"},
+    {"area":"对地观测","finding":"网站原有星历、压力和温度样本，缺少一份可以按像元检验传感器覆盖的地理栅格。","change":"从 2006-12-20 的 Landsat 7 Collection 2 L2SP 原产品裁出两个不重采样的五波段窗口。逐像元定位、读 QA、比例因子与投影；提供整景位置图、元数据、裁窗脚本及摘要。","record":"public/data/landsat7-delta/provenance.json"},
+    {"area":"任务情报与来源库","finding":"Swift 的旧说明介绍档案文件类型，没有可以在页面核对的一次观测。来源搜索将空格分隔的多个词当成一个短语。","change":"加入 GRB 050315 两份归档 FITS，分别处理全视场事件与源区光变，以 GTI 检查空档。更新 BepiColombo 排练进展，新增 Euclid DR1-Foundation 及其数据限制。USGS 和 Euclid 手册可从来源库、全站多词检索直接打开。","record":"research/swift-observation-v17.json"},
+    {"area":"飞行器与三维构型","finding":"原哈勃主镜为实心，径向和轴向仪器共用粗略部件；维修与观测结果缺乏对应。","change":"重建中心通孔和两座舱位。六幅图贯穿 WFPC2、COSTAR 到 WFC3、COS，两个新仪器可独立抽出。逐项对照公开发布图与一份实际 MAST 光谱的表头。","record":"research/hubble-servicing-v17.json"},
+    {"area":"个人项目","finding":"旧页将多个时期的材料连续展开，难以区分当前实现、不同运行和研究范围。","change":"分为概况、工程记录、软件架构、验证依据。六份同网格历史记录可对比停止阶段和内存。归档错配实例提供可独立解压的教学 ZIP 与 JSON，浏览器计算真实文件摘要。","record":"research/project-review-v17.json"},
+    {"area":"工具与数据","finding":"缺少从有地理坐标的原始栅格到可查验窗口的具体工具链，也没有 Euclid 的产品选择入口。","change":"GDAL、Rasterio 和 IRSA Euclid 条目写明可用的产品、字段、处理步骤与限制。地球观测任务按输入、输出和交接文件筛选真实资源。"},
+    {"area":"实验室与影像","finding":"理想轨迹与真实任务资料分散；从观测文件绘制的图无法单独筛选。","change":"轨道观察工作区连接到星下点和成像覆盖的差别，数值实验连接到 MRO 实际星历。图鉴加入观测数据图，署名、生成方式与原件可从图注回查。"},
+    {"area":"跨栏检索与阅读","finding":"仅正文命中时，旧结果仍显示通用简介。一次显示全部匹配项，来源库的具体条目也无法直接检索。","change":"展示关键词周围的正文，分批显示结果，情报来源纳入全站索引。手机和桌面分别复核样本选点、资料跳转、项目摘要切换和导出。"}
+  ],
+  "measurements": {
+    "landsat":{"scene":"LE07_L2SP_122044_20061220_20200913_02_T1","samplesPerWindow":147456,"eastFill":58716,"centreFill":40,"bands":5,"rawInputFiles":6},
+    "swift":{"observation":"00111063000","events":7330,"goodTimeIntervals":514,"rateBins":105,"fitsHDUsChecked":9},
+    "hubble":{"model":"2009 SM4","sources":18,"archiveImagesAdded":6,"originalHeaderExcerpt":"public/data/hubble-cos/lacb51010-header.txt"},
+    "project":{"commitsReviewed":28,"implementationThrough":"2026-11-17","thermalRuns":6,"tetrahedra":18032260,"temperatureDofs":5847327},
+    "catalog":{"lessons":60,"graphEdges":222,"learningPaths":17,"resources":94,"briefings":32,"intelligenceSources":60,"vehicleModels":56,"imageEntries":50}
+  },
+  "verification": [
+    "Rasterio 逐像元回读两份输出，Node 端通过独立 GeoTIFF 读取器比对摘要、投影、样本值、填充、云和水体计数。",
+    "独立从两份 Swift 压缩原件核查事件、曝光区间、光变、零覆盖时段与 CSV 行。两份工程教学文件另行比较解压后的字节。",
+    "模型检查覆盖 56 个既有型号的网格、投影与隔离，哈勃另验中央开孔、两仪器位置及抽出方向。逐幅检查 50 份图像与图注引用。",
+    "桌面 1366×880 与手机 390×844 检查首页、阅片台和详情交互。打开项目导出、正文到图谱、Swift 空曝光、哈勃抽出模式、图鉴过滤、研究工具与来源多词检索。"
+  ],
+  "limits": [
+    "两份 Landsat 窗口覆盖同一天同一景的两个位置。QA 填充比例不代表传感器在所有地区的缺测率。",
+    "Swift 读取已归档的清理事件与光变产品。哈勃读到的单份光谱只能说明该文件的曝光时间；公开发布图的完整合成输入尚未确定。",
+    "AerospaceSimUE 为已提交实现与历史台账的只读审查，本轮未重跑 UE。哈勃为本轮专项重建，其余 55 型通过通用回归，未逐个重新考证内部几何。",
+    "来源库中 45 个入口标注为已阅读、5 个标注索引核对、10 个标注访问受限。新增和实际重查的来源各自保留日期。"
+  ]
+}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as THREE from 'three';
 import {loadTypeScript} from './load-typescript.mjs';
-const {initialModelView,partVisible,updateSectionPlane,orthographicFrame,directionalCameraFrame,viewDirections}=loadTypeScript('src/modelView.ts');
+const {initialModelView,partVisible,partDisplacement,updateSectionPlane,orthographicFrame,directionalCameraFrame,viewDirections}=loadTypeScript('src/modelView.ts');
 const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts');
 const vehicles=JSON.parse(await readFile('research/vehicles.json','utf8'));
 const profiles=JSON.parse(await readFile('research/model-research-v8.json','utf8'));
@@ -20,6 +20,30 @@ for(const name of ['iss-nac-aperture','iss-wac-aperture']){
 }
 const hubbleReview=buildVehicleModel(vehicles.find(v=>v.id==='hubble'),new THREE.Plane(new THREE.Vector3(-1,0,0),0));
 assert.equal(hubbleReview.meshes.filter(m=>m.name==='photovoltaic-panel').length,8,'Hubble SA3 requires eight panel schematics');
+hubbleReview.root.updateMatrixWorld(true);
+const primary=hubbleReview.meshes.find(m=>m.name==='ota-primary-with-central-bore');
+assert.ok(primary,'Hubble primary mirror missing');
+const reflectedAxis=new THREE.Vector3(0,-1,0);
+function primaryHits(radius){
+ const origin=primary.localToWorld(new THREE.Vector3(radius,0.2,0));
+ return new THREE.Raycaster(origin,reflectedAxis).intersectObject(primary,false).length;
+}
+assert.equal(primaryHits(0),0,'The Hubble return beam must be able to pass through the primary mirror');
+assert.ok(primaryHits(.3)>0,'The ray outside the central bore must still meet the mirror');
+const pickoff=hubbleReview.meshes.find(m=>m.name==='wfc3-pickoff-mirror');
+assert.ok(pickoff,'WFC3 needs a radial pickoff mirror');
+const normal=new THREE.Vector3(0,0,1).applyQuaternion(pickoff.quaternion);
+assert.ok(reflectedAxis.clone().reflect(normal).distanceTo(new THREE.Vector3(1,0,0))<1e-10,'Pickoff must send the returning axial beam into the radial module');
+const radial=hubbleReview.parts.find(p=>p.id==='wfc3'),axial=hubbleReview.parts.find(p=>p.id==='cos');
+assert.ok(radial&&axial);
+assert.equal(radial.direction.dot(reflectedAxis),0);
+assert.ok(axial.direction.clone().normalize().distanceTo(reflectedAxis)<1e-12);
+assert.equal(hubbleReview.meshes.filter(m=>m.name==='fine-guidance-sensor-bay').length,3);
+for(const id of ['wfc3','cos']){
+ const state={...initialModelView,explode:1.25,explodeOnly:id};
+ for(const part of hubbleReview.parts)assert.equal(partDisplacement(part.id,state),part.id===id?1.25:0);
+}
+for(const part of hubbleReview.parts)assert.equal(partDisplacement(part.id,{...initialModelView,explode:1.25}),1.25);
 for(const built of [cassiniReview,hubbleReview]){built.meshes.forEach(m=>m.geometry.dispose());built.materials.forEach(m=>m.dispose());}
 assert.equal(profiles.length,vehicles.length);assert.equal(new Set(profiles.map(x=>x.id)).size,vehicles.length);
 let projections=0,features=0;

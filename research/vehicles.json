@@ -3740,8 +3740,8 @@
     "name": "Hubble · 哈勃空间望远镜",
     "organization": "NASA · ESA",
     "type": "近地轨道可维护空间天文台",
-    "status": "历史任务档案 · 以所引资料版本为准",
-    "summary": "哈勃的研究资料不仅有天文图像，还包括可与曝光对应的指向日志。这里以 2009 年 SM4 后的硬件布置为结构基准，用 JIT/JIF 说明如何判断一次观测的抖动、失锁和遥测质量，再把这些量与像面模糊、热变形及电源工况联系起来。",
+    "status": "取样构型 · 2009 年 5 月 STS-125 维修后",
+    "summary": "1993 年的维修采用两条光学校正路径。三代宽场相机先后占用径向舱，高速光度计、COSTAR 和 COS 则在同一个轴向舱位交替。档案保留两组校正前后的观测、舱外更换照片和 2009 年新仪器的科学结果。三维模型采用最后一次维修后的构型。",
     "dimensions": [
       {
         "label": "总长",
@@ -3786,9 +3786,19 @@
         "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/pointing-control/"
       },
       {
-        "parameter": "本页三维构型范围",
-        "value": "2009 年 SM4 后结构：WFC3 与 COS 已安装；展示不代表某一时刻全部仪器均工作。",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/"
+        "parameter": "次镜直径",
+        "value": "0.305 m",
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+      },
+      {
+        "parameter": "后部仪器舱外罩",
+        "value": "长约 3.5 m，直径约 4.3 m",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      },
+      {
+        "parameter": "SM4 后径向层",
+        "value": "一台 WFC3、三台 FGS。另一个轴向舱中的 COS 接替了 COSTAR。",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       }
     ],
     "inference": [
@@ -3812,8 +3822,8 @@
       }
     ],
     "limitations": [
-      "示意模型用于识别结构和研究边界，不是制造图纸或厂家 CAD；公开图像不能确定全部内部尺寸。",
-      "本页年份表示所述型号的重要首次飞行或发射年份；不同任务批次的配置、质量、软件和工作状态可能不同。"
+      "三维构型固定在 2009 年 5 月维修之后。1993 年的 COSTAR 与 WFPC2 通过维修照片和观测发布图说明；它们在 SM4 被取回。",
+      "镜面口径、第三代太阳翼和后罩尺寸有公开值，镜面处方、仪器内部间距、绝对安装角以及人员搬运路径超出本站模型的标定范围。"
     ],
     "sources": [
       {
@@ -3847,36 +3857,95 @@
       {
         "title": "NASA · Hubble Instruments",
         "url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/"
+      },
+      {
+        "title": "NASA 光学故障调查报告 · 1990",
+        "url": "https://ntrs.nasa.gov/citations/19910003124"
+      },
+      {
+        "title": "NASA · 哈勃的主镜与次镜",
+        "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+      },
+      {
+        "title": "NASA · STS-61 维修记录",
+        "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/"
+      },
+      {
+        "title": "NASA · 仪器更换清单",
+        "url": "https://science.nasa.gov/missions/hubble/historical-milestones-of-the-hubble-project/"
+      },
+      {
+        "title": "NASA · STS-125 维修记录",
+        "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+      },
+      {
+        "title": "SM4 技术手册 · 图 1-2、5-7",
+        "url": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      },
+      {
+        "title": "STScI · WFC3 光路与通道",
+        "url": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
+      },
+      {
+        "title": "STScI · COS 孔径与光路",
+        "url": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
+      },
+      {
+        "title": "1994 年 M100 原始发布说明",
+        "url": "https://science.nasa.gov/asset/hubble/pictures-of-galaxy-m100-with-hubbles-old-and-new-optics/"
+      },
+      {
+        "title": "1994 年 FOC 恒星原始发布说明",
+        "url": "https://science.nasa.gov/asset/hubble/comparative-view-of-a-star-before-and-after-the-installation-of-the-corrective-optics-space-telescope-axial-replacement-costar/"
+      },
+      {
+        "title": "NASA · NGC 6302 滤镜与观测记录",
+        "url": "https://science.nasa.gov/asset/hubble/butterfly-emerges-from-stellar-demise-in-planetary-nebula-ngc-6302/"
+      },
+      {
+        "title": "NASA · PKS 0405−123 光谱与观测记录",
+        "url": "https://science.nasa.gov/asset/hubble/fingerprinting-the-distant-universe-using-the-light-from-quasar-pks-0405-123/"
       }
     ],
-    "verifiedOn": "2026-10-29",
+    "verifiedOn": "2026-11-18",
     "year": 1990,
     "country": "美国 / 欧洲",
     "family": "卫星与空间站",
     "mission": "在大气层外开展紫外、可见光与近红外天文观测",
     "history": [
-      "哈勃于 1990 年进入近地轨道，为避免地球大气影响的天文观测提供长期平台。它还通过在轨维修与仪器更换持续改进科学能力，因而型号名称并不足以确定具体探测器和电源配置，研究时需要注明维护前后的时间范围。",
-      "主镜与次镜将光线送到科学仪器，结构与热控帮助维持光学形状，反作用轮和传感器负责稳定指向。望远镜的精度来自多系统配合；用理想光轴和零噪声姿态动画展示目标锁定，无法代表真实曝光时的角抖动与热稳定性。",
-      "可把曝光内视轴偏移作为输出指标，对轨道昼夜转换、轮系扰动和传感器噪声进行敏感性分析。若只有公开几何与总体指标，应使用简化传递函数并明确不确定性，不从最终图像锐度反推出唯一的实际控制参数。"
+      "哈勃在 1990 年 4 月 24 日随发现号发射，次日部署。望远镜主体、导星系统和科学仪器可分别维护，仪器名称足以改变对同一目标影像的解释。公开档案中，按相机、观测日期和滤镜查找，才能选出可以比较的一组曝光。",
+      "早期 M100 发布图呈现的是光学校正后的形态变化。要研究另一种可能让星点展宽的效应——曝光中望远镜自身的指向漂移——可以从 MAST 为合适时期的科学曝光配对 JIT 与 JIF 日志，逐次比对曝光窗口、导星状态和角度单位。下文列出了这些字段及时间平均的限制。"
     ],
     "systems": [
       {
-        "name": "光学筒与仪器舱",
-        "function": "支撑光学元件和科学设备。",
+        "name": "主镜、次镜与中央通光孔",
+        "function": "入射光先抵达 2.4 m 主镜，再由前方直径 0.305 m 的次镜反射，经主镜中央开孔进入仪器区域。镜面、中央遮光筒和次镜支架可一同观察。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
       },
       {
-        "name": "主次镜与科学仪器",
-        "function": "将入射光转换为图像与光谱。",
+        "name": "后部仪器舱外罩",
+        "function": "轴向科学仪器装在后舱内。靠前与设备段交界处，WFC3 与三台 FGS 分占径向舱位。手册给出后罩长约 3.5 m、直径约 4.3 m。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      },
+      {
+        "name": "WFC3 径向相机",
+        "function": "侧向安装的 WFC3 由 45° 取光镜接收望远镜中心视场。可选 UVIS 或 IR 通道一次进行一种曝光。图中舱体用于辨认取光方向和相机位置。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
+      },
+      {
+        "name": "COS 轴向光谱仪",
+        "function": "COS 接替 COSTAR 所占的轴向舱。其主科学孔径为 2.5 角秒视直径，供大部分观测使用。模型仅显示仪器外包络与后端面板。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
       },
       {
         "name": "双太阳翼",
-        "function": "提供在轨供电。",
+        "function": "2002 安装的第三代刚性太阳翼，两翼共八块；每翼公开尺寸约 7.1 × 2.6 m，展示保留外形比例，框架厚度为示意。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
       },
       {
         "name": "通信天线",
@@ -3885,16 +3954,10 @@
         "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
       },
       {
-        "name": "指向传感与控制",
-        "function": "协同传感器、反作用轮和磁力矩器稳定视轴。",
+        "name": "精细导星与姿态控制",
+        "function": "FGS 通过导星信号测量微小视线偏移。姿态控制结合多类传感器并通过反作用轮调整指向，磁力矩棒参与动量管理。模型表示三台 FGS 的径向舱位。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
-      },
-      {
-        "name": "光学支撑结构",
-        "function": "限制温度变化导致的相对变形。",
-        "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/pointing-control/"
       }
     ],
     "model": {
@@ -3909,17 +3972,45 @@
       "parts": [
         {
           "id": "body",
-          "name": "光学筒与仪器舱",
-          "description": "支撑光学元件和科学设备。",
+          "name": "前筒与孔径门",
+          "description": "前端开口让光线进入望远镜。打开的孔径门与前筒共组，后部仪器舱壳体可单独隐藏。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+        },
+        {
+          "id": "aft-shroud",
+          "name": "后部仪器舱外罩",
+          "description": "轴向科学仪器装在后舱内。靠前与设备段交界处，WFC3 与三台 FGS 分占径向舱位。手册给出后罩长约 3.5 m、直径约 4.3 m。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
         },
         {
           "id": "instruments",
-          "name": "主次镜与科学仪器",
-          "description": "将入射光转换为图像与光谱。",
+          "name": "主镜、次镜与中央通光孔",
+          "description": "入射光先抵达 2.4 m 主镜，再由前方直径 0.305 m 的次镜反射，经主镜中央开孔进入仪器区域。镜面、中央遮光筒和次镜支架可一同观察。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+          "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+        },
+        {
+          "id": "wfc3",
+          "name": "WFC3 径向相机",
+          "description": "侧向安装的 WFC3 由 45° 取光镜接收望远镜中心视场。可选 UVIS 或 IR 通道一次进行一种曝光。图中舱体用于辨认取光方向和相机位置。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
+        },
+        {
+          "id": "cos",
+          "name": "COS 轴向光谱仪",
+          "description": "COS 接替 COSTAR 所占的轴向舱。其主科学孔径为 2.5 角秒视直径，供大部分观测使用。模型仅显示仪器外包络与后端面板。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
+        },
+        {
+          "id": "avionics",
+          "name": "三处精细导星传感器舱",
+          "description": "SM4 后，三台 FGS 与 WFC3 位于后罩和设备段相接的径向层。灰色块表示三个传感器的占位。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
         },
         {
           "id": "solar",
@@ -3936,68 +4027,89 @@
           "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
         },
         {
-          "id": "avionics",
-          "name": "指向传感与控制",
-          "description": "协同传感器、反作用轮和磁力矩器稳定视轴。",
-          "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
-        },
-        {
           "id": "frame",
-          "name": "光学支撑结构",
-          "description": "限制温度变化导致的相对变形。",
-          "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+          "name": "光学组件的支撑框架",
+          "description": "内部支撑把主镜与前方的次镜保持在相对位置。杆件仅标记这一连接关系，截面和实际节点坐标未在模型中标定。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
         }
       ],
       "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
       "review": {
         "id": "hubble",
-        "configuration": "2009 SM4 后的外部硬件示意；第三代刚性太阳翼，非 1990 发射构型。",
-        "reviewedOn": "2026-10-29",
+        "configuration": "2009 年 5 月 SM4 后：第三代刚性太阳翼、径向 WFC3、轴向 COS 与三台精细导星传感器。",
+        "reviewedOn": "2026-11-18",
         "changes": [
-          "改为开放的光学筒口与铰接孔径门",
-          "增加主次镜、仪器后舱、支撑杆与双天线",
-          "按第三代刚性太阳翼修订为每翼四块、两翼共八块，外轮廓长宽比约 7.1:2.6；仍不声明真实框架厚度。"
+          "在主镜上开放中央通光孔并补入中空遮光筒，按公开直径统一主镜、次镜、后部舱体和太阳翼的相对尺度。",
+          "径向相机、轴向光谱仪与后罩可以单独查看。WFC3 取光镜处于光轴上，图中用独立的拆分方向区分两台仪器的舱位。",
+          "后罩内的三个径向占位表示 FGS，替代了原先未指明设备身份的示意盒。"
         ],
         "features": [
           {
-            "title": "Cassegrain 光路",
-            "detail": "主镜接收光并反射至次镜，再经主镜中心区域进入后方科学仪器。",
+            "title": "经主镜中央孔到达仪器的光束",
+            "detail": "2.4 m 主镜把光反射到 0.305 m 次镜，返回的光束穿过主镜中心。两镜保留公开直径之比，中央孔与镜面曲率为显示示意。",
             "partId": "instruments",
-            "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/"
+            "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
           },
           {
-            "title": "可维护的仪器平台",
-            "detail": "光学筒与较宽的后部设备区域分开表达，内部框架可以独立显示。",
-            "partId": "body",
-            "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/"
+            "title": "WFC3 的取光镜和径向舱位",
+            "detail": "相机位于后罩靠前的一圈。取光镜把望远镜中心视场折转约 90° 送入相机。在“径向抽出 WFC3”中可用滑块只移动这台相机。",
+            "partId": "wfc3",
+            "sourceUrl": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
           },
           {
-            "title": "隔热外罩与框架",
-            "detail": "外部铝壳与隔热包覆负责环境隔离；内部支架不由外罩直接代替。",
-            "partId": "frame",
-            "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/"
+            "title": "COS 接替 COSTAR 的轴向舱位",
+            "detail": "2009 年第三次出舱取出 COSTAR 并装入 COS。选择“轴向抽出 COS”可保持后罩和径向仪器留在原位，沿光轴方向查看光谱仪的舱位。",
+            "partId": "cos",
+            "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+          },
+          {
+            "title": "可接近的后部仪器舱",
+            "detail": "SM4 手册图 5-7 区分径向与轴向进入的舱门，给出后罩外形约长 3.5 m、直径 4.3 m。图中用可单独隐藏的外罩表示这一区域。",
+            "partId": "aft-shroud",
+            "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+          },
+          {
+            "title": "三台精细导星传感器",
+            "detail": "三台传感器与 WFC3 同处径向层。此处保留三个占位及相互分隔，未绘制各传感器内部的干涉光学。",
+            "partId": "avionics",
+            "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
           },
           {
             "title": "第三代刚性太阳翼",
-            "detail": "按第三代刚性太阳翼修订为每翼四块、两翼共八块，外轮廓长宽比约 7.1:2.6；仍不声明真实框架厚度。",
+            "detail": "SM3B 于 2002 年换装两翼共八个刚性面板。每翼公开外形约 7.1 × 2.6 m，图中的框架、铰接间隙和电池片网格为辨识而简化。",
             "partId": "solar",
             "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
           }
         ],
         "uncertainties": [
-          "太阳阵采用服务任务后常见的刚性面板外观，不复原早期卷式太阳阵。",
-          "镜片曲率、真实光学焦距和光机变形不由该网格表达。",
-          "本次只修订公开构型和相对比例；没有恢复精确安装平移、质量分布或时间变化的任务姿态。"
+          "本图用于分辨镜面、舱位与取光方向。镜面光学处方、中央孔直径、仪器绝对方位和间隙均无尺寸标定。",
+          "仪器层选取 WFC3、COS 和三处导星传感器占位。SM4 后同处后罩的 ACS、STIS、NICMOS 可见于手册构型图，本模型未逐台复原。",
+          "拆分是沿显示轴的平移，实际维修使用舱门、安装锁与机械臂。各部件的工作状态需另查观测日期的遥测和仪器记录。"
         ],
         "sources": [
           {
-            "title": "NASA · Hubble 光学与机械设计",
-            "url": "https://science.nasa.gov/mission/hubble/observatory/design/"
+            "title": "NASA · 哈勃的主镜与次镜",
+            "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
           },
           {
-            "title": "NASA · Hubble Electrical Power，Solar Arrays / Batteries",
+            "title": "SM4 技术手册 · 图 1-2、5-7",
+            "url": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+          },
+          {
+            "title": "STScI · WFC3 光路与通道",
+            "url": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
+          },
+          {
+            "title": "STScI · COS 孔径与光路",
+            "url": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
+          },
+          {
+            "title": "NASA · STS-125 维修记录",
+            "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+          },
+          {
+            "title": "NASA · 第三代太阳翼",
             "url": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
           }
         ]
@@ -4007,7 +4119,7 @@
       {
         "name": "MAST · HST 观测检索",
         "url": "https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html",
-        "description": "按目标、仪器、时间和数据权属选择可下载曝光，保留 rootname、proposal、instrument、EXPSTART/EXPEND 和检索条件。科学图像与工程 JIT/JIF 一起获取；本次资料核对未下载新的观测文件。"
+        "description": "按目标、仪器、时间和数据权属选择可下载曝光，保留 rootname、proposal、instrument、EXPSTART/EXPEND 和检索条件。分析指向抖动需配对科学曝光和工程 JIT/JIF。此处的抖动读数取自手册示例，维修专题另有实际读取的 COS 光谱文件头。"
       },
       {
         "name": "STScI · JIT/JIF 获取与结构",
@@ -4026,9 +4138,9 @@
       }
     ],
     "studyQuestions": [
-      "JIF 的 2.6/2.5 mas 汇总与 JIT 的 arcsec 表列如何统一单位，为什么不能直接把二维合成 RMS 用作每方向 σ？",
-      "一段 3 秒平均的抖动曲线能否排除 1 Hz 的轮系振动？缺测和重捕获事件怎样影响统计？",
-      "要比较 1990 与 2009 构型的热致抖动，太阳翼刚度、展开尺寸与仪器质量哪些必须变更？"
+      "M100 的两幅照片使用了哪些通道？FOC 单星对照固定了哪个条件？各自能检验什么？",
+      "2009 年的 WFC3 与 COS 分别从哪里更换？如果希望分析光谱吸收线，应在观测计划 11504 与 11508 中选哪一个？",
+      "JIF 用毫角秒报告的两个轴向 RMS，怎样与 JIT 的角秒序列比较？三秒平均会遗漏哪类高频信息？"
     ]
   },
   {

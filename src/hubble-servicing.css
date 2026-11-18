@@ -1,0 +1,68 @@
+.hubble-study {
+  --hst-ink: #213e34;
+  --hst-muted: #52675b;
+  --hst-line: #cbd6c9;
+  container: hubble / inline-size;
+  margin-block: 32px;
+  color: var(--hst-ink);
+}
+.reader-content .hubble-study h2 {margin: 0 0 8px; font-size: clamp(22px,3.3vw,32px); line-height: 1.3; color: var(--hst-ink)}
+.reader-content .hubble-study h3 {margin: 0; color: var(--hst-ink); line-height: 1.4}
+.hubble-study p {margin: 8px 0 12px; color: var(--hst-muted); font-size: 14px; line-height: 1.8}
+.hubble-study header>p {max-width: 49em}
+.hubble-bays {display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--hst-line); margin-top: 18px}
+.hubble-bays button {display: grid; align-content: center; justify-items: start; gap: 5px; padding: 11px 16px; background: #e8ede4; color: var(--hst-ink); text-align: left}
+.hubble-bays button+button {border-left: 1px solid var(--hst-line)}
+.hubble-bays button[aria-pressed=true] {color: #fff; background: #294c3c}
+.hubble-bays strong {font-size: 16px; font-weight: 650}
+.hubble-bays span {font: 11px/1.4 ui-monospace,Consolas,monospace}
+.hubble-study .hubble-lineage {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; margin: 0; padding: 16px 0; gap: 15px}
+.hubble-lineage li {margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--hst-line)}
+.hubble-lineage li::before {content: none}
+.hubble-lineage small {font-size: 11px; color: #656c52; font-weight: 650}
+.hubble-lineage h3 {font-size: 20px}
+.hubble-lineage p {margin: 6px 0 0; font-size: 13px; line-height: 1.7}
+.hubble-references {display: flex; align-items: center; flex-wrap: wrap; gap: 5px 15px}
+.hubble-references a, .hubble-plate figcaption a {display: inline-flex; align-items: baseline; gap: 3px; overflow-wrap: anywhere; text-underline-offset: 3px}
+.hubble-references a {color: #355b48; font-size: 12px; text-decoration: underline; text-decoration-color: #a9b8a9}
+.hubble-evidence {min-width: 0; margin: 19px 0; border: 1px solid var(--hst-line); background: #fcfcf6}
+.hubble-evidence-tabs {display: flex; gap: 3px; padding: 6px; border-bottom: 1px solid var(--hst-line); background: #eef1e8}
+.hubble-evidence-tabs button {flex: 1; min-height: 39px; color: #435b4e; padding: 4px 7px; font-size: 13px; line-height: 1.35}
+.hubble-evidence-tabs button[aria-pressed=true] {background: #fff; color: #234634; box-shadow: inset 0 -2px #51745f}
+.hubble-plate {min-width: 0; margin: 0; align-self: start; background: #142222}
+.hubble-photo {position: relative; display: block; width: 100%; background: #111b1d; padding: 0; overflow: hidden}
+.hubble-photo img {display: block; width: 100%; aspect-ratio: 4/3; max-height: 385px; object-fit: contain}
+.hubble-photo span {position: absolute; right: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid #6f8483; border-radius: 2px; padding: 4px 7px; background: #0d1d21e6; color: #fff; font-size: 11px}
+.hubble-plate figcaption {display: grid; gap: 3px; margin: 0; padding: 8px 12px; color: #e7eee8; font-size: 11px; line-height: 1.5}
+.hubble-plate figcaption a {color: #c7d9ca; width: fit-content}
+.hubble-reading {padding: 16px 18px; align-self: center}
+.hubble-reading h3,.hubble-investigation h3 {font-size: 19px}
+.hubble-reading p {font-size: 14px}
+.hubble-followup {margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--hst-line)}
+.hubble-followup summary {cursor: pointer; color: #345a43; font-size: 13px; font-weight: 650}
+.hubble-investigation {padding: 4px 0 16px}
+.hubble-actions {display: flex; flex-wrap: wrap; gap: 8px}
+.hubble-actions button {display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border: 1px solid var(--hst-line); color: #2c493a; font-size: 13px; line-height: 1.45}
+.hubble-actions button:first-child {background: #294c3c; color: #fff; border-color: #294c3c}
+.hubble-study button:focus-visible,.hubble-study a:focus-visible {outline: 2px solid #ac672f; outline-offset: 3px}
+@container hubble (min-width: 660px) {
+  .hubble-evidence {display: grid; grid-template-columns: minmax(0,1.27fr) minmax(0,1fr); align-items: start}
+  .hubble-evidence-tabs {grid-column: 1 / -1}
+}
+@container hubble (max-width: 480px) {
+  .hubble-bays button {padding: 10px}
+  .hubble-bays strong {font-size: 15px}
+  .hubble-bays span {font-size: 10px}
+  .hubble-study .hubble-lineage {grid-template-columns: 1fr; gap: 12px}
+  .hubble-lineage li {display: grid; grid-template-columns: 82px minmax(0,1fr); gap: 0 9px}
+  .hubble-lineage small {grid-column: 1}
+  .hubble-lineage h3 {grid-column: 1; align-self: start; font-size: 17px}
+  .hubble-lineage p {grid-column: 2; grid-row: 1/3; margin: 0; font-size: 13px}
+  .hubble-evidence-tabs button {font-size: 12px}
+  .hubble-reading {padding: 13px}
+}
+.hubble-model-presets {display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 9px 13px; background: #e4eadf; color: #264334}
+.hubble-model-presets strong {margin-right: 5px; font-size: 12px}
+.hubble-model-presets button {padding: 6px 9px; border: 1px solid #acbcae; color: #294638; background: #f9faf5; font-size: 12px; line-height: 1.4}
+.hubble-model-presets button[aria-pressed=true] {background: #294c3c; color: white}
+.hubble-model-presets button:focus-visible {outline: 2px solid #ac672f; outline-offset: 2px}

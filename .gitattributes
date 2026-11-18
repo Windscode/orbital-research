@@ -9,3 +9,6 @@
 /public/data/mro-2024/* -text -whitespace
 /public/data/naca0012/* -text -whitespace
 /public/data/galileo-asi/* -text -whitespace
+/public/data/landsat7-delta/* -text -whitespace
+/public/data/swift-grb050315/* -text -whitespace
+/public/data/project-format/* -text -whitespace

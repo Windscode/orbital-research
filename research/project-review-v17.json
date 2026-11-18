@@ -1,0 +1,106 @@
+{
+  "version": "17.0.0",
+  "reviewedOn": "2026-11-18",
+  "baselineCommit": "0b8332b16d506ca2a2d54972a7f53abd7eec9e9b",
+  "implementationCommit": "9583cc96cf000608aaa35df7c7fefbe89f34a51c",
+  "implementationDate": "2026-11-17",
+  "commitsInComparedRange": 28,
+  "scope": "对照两个已提交版本，细读温度场编译、等价性断言、装配文件入库的实现和相应历史记录。所有 UE 结果均来自原研究工程的既有运行。本次网站更新没有运行 UE，也未将本地未提交修改计入实现。",
+  "executionIdentity": "11 月 12 日与 17 日原运行使用了各自当时的工作树。提交号标识公开说明所依据的实现及状态台账，不能据此把当时的构建认作今天对干净提交的重跑。",
+  "thermal": {
+    "title": "七件材料的温度场为什么装不进内存",
+    "recordedOn": "2026-11-12",
+    "reference": "STATUS §1.376",
+    "intermediateCommit": "348c2713c7440afb860c0432f6b94cacce064269",
+    "implementationCommit": "125d7efac60a7b63429f224e505333d25915e37f",
+    "input": {
+      "bodies": 7,
+      "tetrahedra": 18032260,
+      "temperatureDofs": 5847327,
+      "sourceExteriorFaces": 11621558,
+      "referenceTemperatureK": 293.15,
+      "inputBytes": 334494219,
+      "inputSha256": "f0cda473510bda3473b360369c05d81289b4274ab5e5b5a3fba4f2bf4048f081",
+      "processCommitLimitBytes": 12884901888,
+      "systemFreeFloorBytes": 4294967296
+    },
+    "times": { "assemblyReadSeconds": 357.154, "compileAndInitializeSeconds": 252.991 },
+    "runs": [
+      {
+        "id": "system-reserve", "label": "系统余量触底", "result": "停止", "exit": 1,
+        "seconds": 474.695, "peakPrivateBytes": 12608577536, "peakResidentBytes": 11243933696, "minimumSystemFreeBytes": 4039778304, "failedRequestBytes": null,
+        "observation": "监控采到的系统可用物理内存低于预设的 4 GiB。文件入口第二次核验元数据时，再次建立了温度与面索引的整棵对象树。",
+        "decision": "逐个读取文件中的值，与第一次解析的对象比较。比较保留了数组顺序、字符串、重复字段和带符号的零，完全匹配才复用对象。"
+      },
+      {
+        "id": "boundary-index", "label": "分配边界索引失败", "result": "停止", "exit": 3,
+        "seconds": 488.745, "peakPrivateBytes": 12884901888, "peakResidentBytes": 11982442496, "minimumSystemFreeBytes": 5769908224, "failedRequestBytes": 464862359,
+        "observation": "装配已读入。建立网格与原材料外表面的对应时，新的数组要与后端仍在内存中的拓扑缓存共存。",
+        "decision": "先释放线性单元不再使用的后端邻接数据，再为原材料建立映射。仍保留单元、面编号以及每个边界面相邻的实体单元。"
+      },
+      {
+        "id": "backend-topology", "label": "移走缓存仍超限", "result": "停止", "exit": 3,
+        "seconds": 500.786, "peakPrivateBytes": 12884901888, "peakResidentBytes": 11993276416, "minimumSystemFreeBytes": 6772731904, "failedRequestBytes": 288516160,
+        "observation": "释放后端缓存的时机依然太迟。常用的有限元空间构造过程已经建立了一份完整的单元自由度表和面朝向表。",
+        "decision": "只对直边、一次标量四面体采用按需的单元自由度查询，并压紧顶点和原面查找索引。曲面及高阶输入继续使用既有入口。"
+      },
+      {
+        "id": "compact-map", "label": "原面映射仍耗尽预算", "result": "停止", "exit": 3,
+        "seconds": 491.182, "peakPrivateBytes": 12884901888, "peakResidentBytes": 11988553728, "minimumSystemFreeBytes": 6169407488, "failedRequestBytes": 47834667,
+        "observation": "原装配读取花了 355.664 s。故障栈定位到原材料边界索引的一次数组增长。缩小查找表后，原材料网格与另一整套后端拓扑仍然同时占用内存。",
+        "decision": "改为遍历原四面体。对每个单元设置坐标变换，仍调用同一套 MFEM 基函数及积分过程。"
+      },
+      {
+        "id": "output-storage", "label": "遍历成功，结果写不下", "result": "停止", "exit": 3,
+        "seconds": 428.424, "peakPrivateBytes": 12820205568, "peakResidentBytes": 8280158208, "minimumSystemFreeBytes": 10021404672, "failedRequestBytes": 278917431,
+        "observation": "这次分配失败的位置到了输出端。构造结果时又复制了单元身份排列、边界顶点列表和积分点范围。",
+        "decision": "每个区域记录原单元起点，边界只读引用已有顶点列表，按积分规则还原范围。输入的不可变对象与返回的场保持同一生命周期。"
+      },
+      {
+        "id": "complete", "label": "七个初始温度场读入", "result": "完成", "exit": 0,
+        "seconds": 644.261, "peakPrivateBytes": 11764154368, "peakResidentBytes": 11732705280, "minimumSystemFreeBytes": 7262113792, "failedRequestBytes": null,
+        "observation": "原 UE 文件入口返回成功，核对七件材料、所有原单元与温度自由度，并保留两份原有的独立库存。两项内存保护仍按原值执行。",
+        "decision": "运行止于显式参考初场。要计算下一时刻温度，还需要在相应外表面提供热输入。"
+      }
+    ],
+    "comparisons": [
+      {"label":"单元内部","quantity":"168 个体积分点","detail":"在两个独立材料组成的小模型上，把新遍历与另行建立的完整 MFEM 网格逐点对照。坐标、积分权重、非均匀温度和非线性材料响应均参加检查。"},
+      {"label":"材料边界","quantity":"144 个面积分点","detail":"按材料件、原面编号和重心坐标找回每个点，比较表面温度及回写到所有原节点的热载荷。只比总热量会漏过把载荷写错节点的错误。"},
+      {"label":"独立温度","quantity":"16 个温度自由度","detail":"两件材料有位置重合的顶点，但本例没有声明接触。两套温度系数分别保存。若仅按空间位置合并节点，就会凭空增加传热关系。"}
+    ],
+    "recordBasis": "逐份核对六次监控摘要中的用时、退出码、私有提交、驻留峰值和系统余量。成功日志的阶段时间戳、材料件数、单元数、温度自由度及独立小模型结果另与提交台账交叉核对。早期失败的内存请求大小和改动原因来自同节台账与实现差异。",
+    "implementationBoundary": "逐原单元编译适用于未声明共享界面、有限接触或点读数的独立、直边、一次标量四面体材料。外表面、单元积分和节点状态仍逐一保存。小模型检查的是两种存储路径的数值等价，整幅大模型的历史运行只验证了装配读取及参考初场。"
+  },
+  "archive": {
+    "title": "同一份数据，ZIP 和 JSON 的摘要为什么不同",
+    "recordedOn": "2026-11-17",
+    "reference": "STATUS §1.381",
+    "implementationCommit": "9583cc96cf000608aaa35df7c7fefbe89f34a51c",
+    "archivedBytes": 12592334,
+    "memberBytes": 323093945,
+    "memberSha256": "dd4540914e2409e2ec909090e3b9b048d2580d25c224434628d320b3ec5c8453",
+    "sequence": [
+      {"title":"冷态装配已读完才报错","seconds":2656.633,"detail":"运行先用 2625.774 s 读取 10,496 个冷态实体，再进入挂载包检查。清单指向 ZIP，登记的却是包内 JSON 的 SHA-256。读取入口对收到的实际字节计算摘要，正确拒绝了这个引用。"},
+      {"title":"同一份错误引用提前返回","seconds":16.940,"detail":"历史负例专门检查该错配能否在大装配读入前被找出。退出码为零表示测试看到了预期的拒绝。它的计时用途是定位拒绝阶段。"},
+      {"title":"字节正确后暴露安装问题","seconds":2675.462,"detail":"改为指向原生 JSON 后，文件核验通过。后续材料检查发现，几何安装位置已经改变，所引用的旧端子位置仍留在原坐标中。字节完整性与装配坐标对应分别需要检查。"}
+    ],
+    "finalBehavior": "最终实现把挂载包的正式读取、材料检查放到大型冷态装配之前，复用同一个入口。源文件的大小和摘要必须匹配，随后仍逐项检查安装与材料归属。台账另记完整挂载阶段曾完成，整套共同装配资格仍待验证。",
+    "recordBasis": "三条用时与对应进程摘要核对；原始错配和第二次位置故障另对照各自 UE 日志。最终顺序对照末端提交的装配入口。案例使用当时的成对输入，其后修订过的包另有大小与摘要。",
+    "fixture": {
+      "description": "两个本站教学文件保存同一段示例温度记录，ZIP 内的 JSON 与单独提供的 JSON 逐字节相同。",
+      "member":{"file":"sample-state.json","bytes":128,"sha256":"216c40886683975afe153ee070fb3da08b9844207512955888ae1b0228b640e9"},
+      "container":{"file":"sample-state.zip","bytes":234,"sha256":"4ef36677addbb71a7009bb7b97ee075a89ed93a5f92e28fafc320c605699d0c1"}
+    }
+  },
+  "evidence": [
+    {"id":"complete-field-storage","title":"七件材料的完整温度场初始化","status":"recorded","detail":"2026-11-12 的原 UE 记录确认 7 件材料、18,032,260 个四面体和 5,847,327 个独立温度系数进入同一次参考初场。案例收录六次运行摘要、独立的小网格对照和输入归档身份。","section":"thermal-memory"},
+    {"id":"native-file-identity","title":"设备包的 ZIP 与原生 JSON 摘要错配","status":"recorded","detail":"2026-11-17 原记录先出现文件摘要不符，正确引用原生 JSON 后又暴露安装位置不符。两次报错分别对应文件字节与装配几何，读入顺序也随之调整。","section":"file-identity"}
+  ],
+  "sources": [
+    {"id":"mfem-integration","title":"MFEM · 单元变换、积分规则与基函数","url":"https://mfem.org/integration/","use":"解释从参考单元到物理单元的积分，及形函数在积分点的求值。","readOn":"2026-11-18"},
+    {"id":"mfem-space","title":"MFEM 4.10 · FiniteElementSpace","url":"https://docs.mfem.org/4.10/classmfem_1_1FiniteElementSpace.html","use":"核对单元自由度、边界自由度及单元与全局编号的关系。","readOn":"2026-11-18"},
+    {"id":"windows-memory","title":"Microsoft · 进程内存统计字段","url":"https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex","use":"核对私有提交量、工作集的单位与含义。","readOn":"2026-11-18"},
+    {"id":"nist-sha","title":"NIST FIPS 180-4 · Secure Hash Standard","url":"https://csrc.nist.gov/pubs/fips/180-4/upd1/final","use":"核对 SHA-256 对指定消息字节计算摘要的定义。","readOn":"2026-11-18"},
+    {"id":"python-zip","title":"Python 标准库 · ZIP 成员读取","url":"https://docs.python.org/3/library/zipfile.html#zipfile.ZipFile.read","use":"用 ZipFile.read 读取解压后的成员字节，可独立检查教学样本。","readOn":"2026-11-18"}
+  ]
+}

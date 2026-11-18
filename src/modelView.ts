@@ -6,6 +6,10 @@ export type SectionAxis='x'|'y'|'z';
 export interface ModelViewState {
   mode:ModelMode; explode:number; section:number; axis:SectionAxis; flipped:boolean;
   selected:string; isolated:boolean; hidden:string[]; rotate:boolean; edges:boolean; grid:boolean;
+  explodeOnly?:string;
+}
+export function partDisplacement(id:string,state:ModelViewState){
+  return state.explodeOnly && id!==state.explodeOnly ? 0 : state.explode;
 }
 export const initialModelView:ModelViewState={mode:'solid',explode:0,section:0,axis:'x',flipped:false,selected:'',isolated:false,hidden:[],rotate:false,edges:true,grid:true};
 export const viewDirections:Record<ViewPreset,[number,number,number]>={iso:[.95,.48,2],front:[0,0,1],right:[1,0,0],top:[0,1,0],rear:[0,0,-1]};

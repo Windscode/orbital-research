@@ -4812,5 +4812,170 @@
         "evidenceType": "官方功能文档"
       }
     ]
+  },
+  {
+    "id": "gdal",
+    "title": "GDAL · 地理栅格检查与裁窗",
+    "category": "数据与环境",
+    "kind": "开源工具",
+    "summary": "核对 GeoTIFF 的投影、像元步长、数据类型与 NoData，按原行列裁取研究区。",
+    "details": "gdalinfo 输出尺寸、投影、仿射变换和各波段类型。记录像素窗口时，先列偏移、再行偏移，宽和高以像元计。gdal_translate 的 -srcwin 保留原位置对应的地理参考。在没有 -outsize 或重投影的情况下，可以对单通道直接按原网格取样。QA 整数是标志容器；显示图层的颜色拉伸不应写回 QA。",
+    "tags": [
+      "遥感",
+      "GeoTIFF",
+      "地理参考",
+      "Landsat"
+    ],
+    "language": "C/C++ · Python · 命令行",
+    "license": "开放源码；GDAL 核心采用 MIT 风格许可，驱动依赖分别授权。",
+    "accessModel": "open",
+    "url": "https://gdal.org/",
+    "docsUrl": "https://gdal.org/en/stable/programs/gdal_translate.html",
+    "sourceTitle": "GDAL 官方文档",
+    "verifiedOn": "2026-11-18",
+    "workflow": [
+      "遥感产品质量",
+      "原栅格裁窗"
+    ],
+    "inputs": "地理栅格文件、像素窗口或给定坐标系的地理范围。",
+    "outputs": "带投影的栅格子集、原始波段值、文件元信息。",
+    "limitations": "驱动支持读取格式，载荷质量位与辐射尺度仍由产品手册定义。采用不同投影、重采样或比例换算后要另记处理过程。",
+    "alternatives": [
+      "rasterio"
+    ],
+    "starterWorkflow": [
+      "gdalinfo -json east.tif：在本站下载的东侧窗口中检查 384×384、UInt16、5 个波段与 EPSG:32649。若下载名为 Landsat7-east.tif，使用该文件名。",
+      "从整景 QA_PIXEL 提取相同窗口：gdal_translate -srcwin 6250 4600 384 384 原景_QA_PIXEL.TIF east-qa.tif。将原景文件名换成下载文件的实际名称。",
+      "核对 east-qa.tif 与站内五波段窗口的第 4 波段。按 bit 0 统计填充值，预期 58,716 个。"
+    ],
+    "starterWorkflowStatus": "命令按 GDAL 官方手册编写。本站样本由使用 GDAL 的 Rasterio 实际裁取并逐像元回读。",
+    "starterWorkflowSources": [
+      {
+        "title": "GDAL · gdalinfo",
+        "url": "https://gdal.org/en/stable/programs/gdalinfo.html"
+      },
+      {
+        "title": "GDAL · gdal_translate 的窗口选项",
+        "url": "https://gdal.org/en/stable/programs/gdal_translate.html"
+      }
+    ],
+    "usageEvidence": [
+      {
+        "organization": "GDAL 项目",
+        "context": "官方 gdal_translate 文档给出 -srcwin 的列、行、宽、高顺序。",
+        "sourceUrl": "https://gdal.org/en/stable/programs/gdal_translate.html",
+        "evidenceType": "官方工具文档"
+      }
+    ]
+  },
+  {
+    "id": "rasterio",
+    "title": "Rasterio · 在 Python 中读取地理影像",
+    "category": "数据与环境",
+    "kind": "开源库",
+    "summary": "把栅格窗口读作有坐标身份的 NumPy 数组，直接检查各像元的整数值和质量位。",
+    "details": "Rasterio 的 Window 使用列偏移、行偏移、宽、高；读取后的二维数组则按行、列索引。window_transform 为裁窗重新计算左上角地理坐标。下载本站样本，在同一位置读取五个波段，可以把屏幕上的十字线对应回原景。大幅影像按内部块组织，读取一个像元也可能读取一整个存储块。",
+    "tags": [
+      "Python",
+      "栅格",
+      "质量位",
+      "Landsat"
+    ],
+    "language": "Python / NumPy · GDAL",
+    "license": "BSD 3-Clause；依赖另行授权。",
+    "accessModel": "open",
+    "url": "https://rasterio.readthedocs.io/",
+    "docsUrl": "https://rasterio.readthedocs.io/en/stable/topics/windowed-rw.html",
+    "sourceTitle": "Rasterio 官方文档",
+    "verifiedOn": "2026-11-18",
+    "workflow": [
+      "像元读数",
+      "公开观测复核"
+    ],
+    "inputs": "栅格、窗口坐标、原产品波段约定。",
+    "outputs": "原样数组、局部地理变换、有效像元计数。",
+    "limitations": "组合多个波段前需核对栅格尺寸、投影和仿射变换。masked=True 无法替代任务自有 QA 位判读。",
+    "alternatives": [
+      "gdal"
+    ],
+    "starterWorkflow": [
+      "将专题中的东侧和近中线 GeoTIFF 保存到本地，直接用 rasterio.open 打开文件。",
+      "读取 ds.read(4) 的 QA 数组，对 ((qa & 1) != 0).sum() 计数。东侧与中线分别有 58,716 和 40 个填充值。",
+      "用 ds.xy(row,col) 得到选中像元中心的投影坐标。使用下载的脚本读取整景，再以完全相同的窗口重建两个样本。"
+    ],
+    "starterWorkflowStatus": "本例已用 Rasterio 对原景裁取、写出并重新打开，逐像元比较全部五个波段。",
+    "starterWorkflowSources": [
+      {
+        "title": "Rasterio · Window 与地理变换",
+        "url": "https://rasterio.readthedocs.io/en/stable/topics/windowed-rw.html"
+      },
+      {
+        "title": "USGS · 原始质量标记",
+        "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands"
+      }
+    ],
+    "usageEvidence": [
+      {
+        "organization": "Rasterio 项目",
+        "context": "官方示例展示按窗口读取与派生局部仿射变换。",
+        "sourceUrl": "https://rasterio.readthedocs.io/en/stable/topics/windowed-rw.html",
+        "evidenceType": "官方库文档"
+      }
+    ]
+  },
+  {
+    "id": "irsa-euclid",
+    "title": "IRSA · Euclid Data Explorer",
+    "category": "数据与环境",
+    "kind": "公开数据",
+    "summary": "按天球坐标、瓦片号或目标编号找 VIS / NISP 图像、源表与光谱，核对每件产品的处理阶段。",
+    "details": "IRSA 的 Euclid 阅读器按发布批次和产品组织查询。DR1-Foundation 含巡天与深场资料；Q2 银心数据则从 Data Collection Explorer 进入。研究天体附近的弱弥漫光时，应先检查 VIS/NIR 单帧和 MER 合成流程的背景处理。",
+    "tags": [
+      "Euclid",
+      "巡天",
+      "光谱",
+      "测光"
+    ],
+    "language": "网页 · 天文图像与表格",
+    "license": "公开科研档案，按 IPAC 的产品引用要求保留发布版与致谢。",
+    "accessModel": "data",
+    "url": "https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_dr1.html",
+    "docsUrl": "https://irsa.ipac.caltech.edu/onlinehelp/euclid/euclid/overview.html",
+    "sourceTitle": "NASA/IPAC IRSA · 欧几里得档案",
+    "verifiedOn": "2026-11-18",
+    "workflow": [
+      "天文档案检索",
+      "影像与目录对照"
+    ],
+    "inputs": "发布批次、位置/Tile ID/Object ID、VIS 或 NISP 等产品选择。",
+    "outputs": "指定视场的图像、源表、光谱及其处理身份。",
+    "limitations": "DR1-Foundation 遮罩、观测深度和筛选函数各有适用范围。由成像推出的测光红移与光谱拟合结果需分别引用。",
+    "alternatives": [
+      "heasarc-swift"
+    ],
+    "starterWorkflow": [
+      "在 DR1 Images 按天区选择瓦片，记录发布版、Tile ID、波段和掩膜。",
+      "通过 Inspect DR1 Objects 或已知 Object ID 检查对应目标，区分 PHZ 测光和 SPE 光谱红移。",
+      "对弥漫弱源回查发布说明 §15.2.2，记录 MER 合成可能滤除的结构，再选定用于统计的产品。"
+    ],
+    "starterWorkflowStatus": "按数据中心用户指南核对入口和发布范围；本条目未对巡天样本作科学拟合。",
+    "starterWorkflowSources": [
+      {
+        "title": "IRSA · 界面与产品类型",
+        "url": "https://irsa.ipac.caltech.edu/onlinehelp/euclid/euclid/overview.html"
+      },
+      {
+        "title": "ESA · 低表面亮度结构的处理限制",
+        "url": "https://euclid.esac.esa.int/dr/dr1/expsup/Ch15.S2.SS2.html"
+      }
+    ],
+    "usageEvidence": [
+      {
+        "organization": "NASA/IPAC IRSA",
+        "context": "IPAC 发布 Euclid DR1 SPE 深场红移质量表数据集，并给出数据 DOI。",
+        "sourceUrl": "https://www.ipac.caltech.edu/doi/10.26131/IRSA698",
+        "evidenceType": "官方数据产品"
+      }
+    ]
   }
 ]

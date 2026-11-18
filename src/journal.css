@@ -1,0 +1,44 @@
+.journal17 {padding-top:26px}
+.journal17-cover {display:grid;grid-template-columns:.8fr 1.2fr;gap:4.5%;margin-bottom:26px;border-top:1px solid #a1ad9e;padding-top:23px}
+.journal17-intro {display:flex;flex-direction:column;align-items:flex-start;padding:15px 0 10px}
+.journal17-label,.journal17-new small,.journal17-spreads article>small,.journal17-hubble a>div>small {font-size:11px;color:#637762;letter-spacing:.075em;font-weight:550}
+.journal17-intro h1 {font-family:Georgia,'Songti SC','Noto Serif SC',serif;font-size:clamp(50px,5.8vw,84px);font-weight:530;line-height:1.16;letter-spacing:-.052em;margin:32px 0 20px}
+.journal17-intro h1 em {font-style:normal;color:#5a725d}.journal17-intro>p {color:#516653;font-size:15px;line-height:1.95;max-width:27em;margin:0}
+.journal17-main-links {display:flex;align-items:center;gap:20px;margin:23px 0 28px}.journal17-main-links a,.journal17-new a,.journal17-story-link,.journal17-text-link,.journal17-desk header button,.journal17-lower header a,.journal17-hubble b {display:inline-flex;align-items:center;gap:9px;font-size:13px}
+.journal17-main-links a:first-child {background:#274a37;color:white;padding:11px 17px;border-radius:3px}.journal17-new {margin-top:auto;width:100%;padding-top:16px;border-top:1px solid var(--h-line)}
+.journal17-new small {display:block;color:#8a5e3d;margin-bottom:7px}.journal17-new a {font-size:14px;line-height:1.7;font-weight:550}
+.journal17-feature {background:#20392e;color:#f5f2df;min-width:0;padding:16px 18px 12px;display:flex;flex-direction:column;border-radius:3px}
+.journal17-feature header,.journal17-feature footer {display:flex;align-items:center;justify-content:space-between;gap:10px;color:#cbdbc0;font-size:10px}.journal17-feature header {font:10px/1.6 var(--font-mono,monospace);letter-spacing:.1em}
+.journal17-plates {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin:12px 0}
+.journal17-plates figure {margin:0;min-width:0}.journal17-plates figure>div {position:relative;background:#020704;aspect-ratio:1.25/1}
+.journal17-plates img {width:100%;height:100%;object-fit:cover;display:block}.journal17-locator>div {aspect-ratio:775/702!important}.journal17-locator i {position:absolute;width:4.954%;height:5.469%;border:2px solid #ffd4a2;box-shadow:0 0 0 1px #19170f}
+.journal17-detail>div>span {position:absolute;bottom:8px;left:8px;background:#172d25eb;color:white;padding:4px 8px;border-left:2px solid #e7a576;font-variant-numeric:tabular-nums;font-size:11px}
+.journal17-plates figcaption {font:10px/1.7 var(--font-mono,monospace);color:#c1d2b9;margin-top:5px}
+.journal17-story {position:relative;padding:8px 0 12px}.journal17-switch {display:flex;gap:6px}
+.journal17-switch button {background:transparent;border:1px solid #819783;color:#dfe9d6;font-size:11px;border-radius:2px;padding:4px 9px}.journal17-switch button[aria-pressed=true] {background:#d9e4c9;color:#244231;font-weight:600}
+.journal17-story h2 {font:550 clamp(23px,2.35vw,34px)/1.45 Georgia,'Songti SC','Noto Serif SC',serif;letter-spacing:-.035em;margin:14px 0 6px}.journal17-story p {font-size:12px;line-height:1.8;color:#ccdbc6;margin:0 0 10px}
+.journal17-story-link {font-weight:600;border-bottom:1px solid #b8c7a8;padding-bottom:3px}.journal17-feature footer {margin-top:auto;padding-top:10px;border-top:1px solid #536d58;font-size:9px}
+.journal17 .home16-paths {margin:0;padding:21px 0}.journal17-desk {padding-top:37px}
+.journal17-desk header,.journal17-lower header {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.journal17-desk header h2,.journal17-lower h2,.journal17 .home16-section-heading h2 {font:550 clamp(23px,2.5vw,34px)/1.4 Georgia,'Songti SC','Noto Serif SC',serif;letter-spacing:-.035em;margin:0}
+.journal17-desk header button {border:0;color:#46624d;background:none;font-size:12px}
+.journal17-spreads {display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px;align-items:stretch}
+.journal17-spreads article {border-top:2px solid #6e856e;border-bottom:1px solid var(--h-line);padding:15px 0 18px}
+.journal17-spreads h3 {font:550 clamp(17px,1.6vw,24px)/1.6 Georgia,'Songti SC','Noto Serif SC',serif;margin:14px 0 9px;letter-spacing:-.02em}
+.journal17-spreads p {font-size:13px;line-height:1.85;color:#566955;margin:0 0 13px}
+.journal17-hubble>a {display:flex;flex-direction:column}.journal17-hubble-image {position:relative;background:#e2e7db;height:133px;margin:-15px 0 11px;text-align:center}
+.journal17-hubble-image img {height:100%;width:100%;object-fit:contain}.journal17-hubble-image small {position:absolute;bottom:6px;left:10px;font-size:9px;color:#485f4e}
+.journal17-text-link,.journal17-hubble b {color:#315c40;font-weight:550;font-size:12px}
+.journal17-lower {display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:35px 0 12px}.journal17-lower h2 {font-size:24px}.journal17-lower header a {font-size:11px}.journal17-row {display:grid;grid-template-columns:85px 1fr 16px;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--h-line);padding:9px 0}
+.journal17-row span,.journal17-row time {font:11px/1.6 var(--font-mono,monospace);color:#647464}.journal17-row strong {font-size:13px;line-height:1.7;font-weight:550}
+.journal17 button:focus-visible,.journal17 a:focus-visible {outline:2px solid #af7246;outline-offset:3px}.journal17-feature button:focus-visible,.journal17-feature a:focus-visible {outline-color:#ffcb9c}
+@media(max-width:950px){.journal17-cover{grid-template-columns:.82fr 1.18fr;gap:23px}.journal17-intro h1{font-size:56px}.journal17-feature{padding:14px}.journal17-plates{gap:9px}.journal17-spreads{gap:16px;grid-template-columns:1.13fr 1fr 1fr}.journal17-row{grid-template-columns:70px 1fr 14px;gap:6px}}
+@media(max-width:700px){.journal17{padding-top:14px}.journal17-cover{grid-template-columns:1fr;gap:15px;padding-top:12px;margin-bottom:18px}.journal17-intro{padding:5px 0}.journal17-intro h1{font-size:clamp(36px,7vw,48px);margin:12px 0 9px}.journal17-intro h1 br{display:none}.journal17-intro>p{font-size:13px;max-width:100%}.journal17-main-links{margin:13px 0 0}.journal17-main-links a{font-size:12px}.journal17-main-links a:first-child{padding:8px 14px}.journal17-new{display:none}.journal17-feature{padding:12px 14px}.journal17-plates{margin:9px 0 5px;max-width:520px}.journal17-story h2{font-size:23px;margin:9px 0 5px}.journal17-story p{margin-bottom:7px}.journal17-spreads,.journal17-lower{grid-template-columns:1fr}.journal17-spreads{gap:12px}.journal17-hubble>a{display:grid;grid-template-columns:.82fr 1.18fr;gap:14px}.journal17-hubble-image{margin:0;height:100%;min-height:120px}.journal17-spreads h3{font-size:19px;margin:7px 0}.journal17-spreads article{padding:13px 0}.journal17-lower{gap:23px;margin-top:25px}.journal17-lower h2{font-size:22px}.journal17-desk{padding-top:22px}.journal17 .home16-paths{padding:14px 0}.journal17-row{grid-template-columns:77px 1fr 15px}.journal17-plates figcaption{font-size:9px}.journal17-detail>div>span{font-size:10px;left:5px;bottom:5px}}
+
+.journal17-plates .journal17-detail>div{aspect-ratio:1}
+.journal17-hubble-image{background:#11191a}.journal17-hubble-image small{color:#fff;background:#18201de0;padding:2px 5px}
+.reader-graph-jump,.search-next-batch{display:inline-flex;align-items:center;gap:.4em;padding:8px 11px;border:1px solid #9fb5ac;border-radius:4px;background:#eff5ef;color:#25513e;font-size:13px}.search-next-batch{display:block;margin:10px auto;cursor:pointer}
+
+.lab-observation-note{margin:22px auto 0;padding:20px 24px;background:#ecf2ee;border-left:3px solid #698570;color:#203b32;display:flex;align-items:center;gap:24px}.lab-observation-note div{flex:1}.lab-observation-note h2{margin:5px 0;font-size:20px}.lab-observation-note p{max-width:72em;margin:0;line-height:1.75;font-size:14px}.lab-observation-note a{display:inline-flex;align-items:center;gap:5px;color:#214d3a;font-weight:650;font-size:13px}.lab-observation-note small{color:#526e5f}@media(max-width:690px){.lab-observation-note{align-items:flex-start;flex-direction:column;gap:10px;padding:16px}}
+
+.journal17-new p{max-width:29em;margin:6px 0 0;color:#5f7164;font-size:12px;line-height:1.8}.study-index-header{display:block}

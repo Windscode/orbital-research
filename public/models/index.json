@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-11-04",
+  "generatedOn": "2026-11-18",
   "count": 56,
   "models": [
     {
@@ -575,13 +575,16 @@
       "file": "/models/hubble.glb",
       "preview": "/models/hubble.webp",
       "record": "/models/hubble.json",
-      "bytes": 1110968,
+      "bytes": 1135028,
       "groups": [
         "body",
+        "aft-shroud",
         "instruments",
+        "wfc3",
+        "cos",
+        "avionics",
         "solar",
         "antenna",
-        "avionics",
         "frame"
       ],
       "sources": [
@@ -616,6 +619,54 @@
         {
           "title": "NASA · Hubble Instruments",
           "url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/"
+        },
+        {
+          "title": "NASA 光学故障调查报告 · 1990",
+          "url": "https://ntrs.nasa.gov/citations/19910003124"
+        },
+        {
+          "title": "NASA · 哈勃的主镜与次镜",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+        },
+        {
+          "title": "NASA · STS-61 维修记录",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/"
+        },
+        {
+          "title": "NASA · 仪器更换清单",
+          "url": "https://science.nasa.gov/missions/hubble/historical-milestones-of-the-hubble-project/"
+        },
+        {
+          "title": "NASA · STS-125 维修记录",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+        },
+        {
+          "title": "SM4 技术手册 · 图 1-2、5-7",
+          "url": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+        },
+        {
+          "title": "STScI · WFC3 光路与通道",
+          "url": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
+        },
+        {
+          "title": "STScI · COS 孔径与光路",
+          "url": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
+        },
+        {
+          "title": "1994 年 M100 原始发布说明",
+          "url": "https://science.nasa.gov/asset/hubble/pictures-of-galaxy-m100-with-hubbles-old-and-new-optics/"
+        },
+        {
+          "title": "1994 年 FOC 恒星原始发布说明",
+          "url": "https://science.nasa.gov/asset/hubble/comparative-view-of-a-star-before-and-after-the-installation-of-the-corrective-optics-space-telescope-axial-replacement-costar/"
+        },
+        {
+          "title": "NASA · NGC 6302 滤镜与观测记录",
+          "url": "https://science.nasa.gov/asset/hubble/butterfly-emerges-from-stellar-demise-in-planetary-nebula-ngc-6302/"
+        },
+        {
+          "title": "NASA · PKS 0405−123 光谱与观测记录",
+          "url": "https://science.nasa.gov/asset/hubble/fingerprinting-the-distant-universe-using-the-light-from-quasar-pks-0405-123/"
         }
       ],
       "classification": "研究示意模型，非制造CAD"

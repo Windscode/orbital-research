@@ -98,10 +98,26 @@
       "celestrak",
       "earthdata",
       "nasa-ntrs",
-      "heasarc-swift"
+      "heasarc-swift",
+      "irsa-euclid"
     ],
     "handoff": "保留原下载文件、产品标识和配套说明；图片、观测、导航星历、报告分别使用。",
     "choice": "PDS 查行星任务产品，SPICE 处理任务几何，Horizons 提供星历，CelesTrak 提供轨道元素数据，Earthdata 面向地球科学，NTRS 查技术报告，HEASARC 查高能天体物理观测。它们不是同一种“数据源”。",
     "missing": "一张新闻图没有原始测量与校准语义；某个目录存在，也不代表目标时间段已经发布。"
+  },
+  {
+    "id": "earth",
+    "title": "地球观测与质量掩膜",
+    "question": "检查遥感产品中哪些像元可以参与比较",
+    "input": "带投影的原始波段、独立 QA 位层、元数据和研究区",
+    "output": "原网格窗口、有效覆盖、物理量与成像日期",
+    "tools": [
+      "gdal",
+      "rasterio",
+      "earthdata"
+    ],
+    "handoff": "交付数值栅格时一并保存掩膜、波段次序、坐标变换和原景标识。",
+    "choice": "GDAL 可在命令行检查和裁取已有栅格。Rasterio 适合逐像元计算并复用原坐标。Earthdata 是数据发现入口，具体 Landsat 产品、波段和质量定义由 USGS EROS 文档给出。",
+    "missing": "比例系数适用于反射率，质量位保留整数；两个日期能否直接比较还取决于配准、实际覆盖和观测条件。"
   }
 ]

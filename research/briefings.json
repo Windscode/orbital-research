@@ -1,5 +1,85 @@
 [
   {
+    "id": "euclid-dr1-foundation",
+    "title": "Euclid 发布 DR1‑Foundation：从巡天图像选到具体产品",
+    "category": "公开数据",
+    "date": "2026-11-12",
+    "publishedOn": "2026-11-12",
+    "eventDate": "2026-11-12",
+    "verifiedOn": "2026-11-18",
+    "summary": "新档案开放可见光、近红外图像、光谱与目录。选择低表面亮度目标时，校准单帧和 MER 合成影像会给出不同的可见结构。",
+    "analysis": "这是 DR1 的首批公开产品。广域巡天覆盖约 1,900 平方度，另有深场和定标观测。获取时段跨 2024 年 2 月 14 日至 2025 年 5 月 21 日，广域批次排除了项目列出的 2024 年 3 月至 6 月冰污染时段。不同区域的观测次数和深度不同。",
+    "implication": "在 IRSA 用位置、Tile ID 或 Object ID 打开数据，记录所选批次、波段、处理类型和质量资料。例如研究弥漫光时先对照校准帧与合成影像。引用某张质量表可以精确到其产品 DOI。",
+    "dateNote": "日期为数据实际公开日。后续 DR1 高层产品以正式发布为准。",
+    "source": {
+      "title": "ESA / Euclid Consortium · DR1-Foundation 说明手册",
+      "url": "https://euclid.esac.esa.int/dr/dr1/expsup/master.html"
+    },
+    "additionalSources": [
+      {
+        "title": "Caltech/IPAC · 发布范围及时间段",
+        "url": "https://euclid.caltech.edu/page/euclid-dr1-foundation"
+      },
+      {
+        "title": "IRSA · 数据阅读器与标识",
+        "url": "https://irsa.ipac.caltech.edu/onlinehelp/euclid/euclid/overview.html"
+      },
+      {
+        "title": "Euclid Collaboration · 数据发布论文",
+        "url": "https://arxiv.org/abs/2611.16510"
+      }
+    ],
+    "tags": [
+      "Euclid",
+      "VIS",
+      "NISP",
+      "MER",
+      "公开数据"
+    ],
+    "sourceIds": [
+      "euclid-release-manual"
+    ],
+    "relatedResources": [
+      "irsa-euclid"
+    ],
+    "technicalNotes": [
+      {
+        "title": "曝光、合成图和红移表各自怎样产生",
+        "detail": "VIS 与 NIR 的二级校准影像来自仪器原始图像。SIR 处理 NISP 光谱并提取一维谱，SPE 从光谱求红移；PHZ 结合多波段测光估计红移。MER 提供合成影像与目标目录。比较两个红移值时，应先查处理类型、目标匹配和相应的质量字段。",
+        "sources": [
+          {
+            "title": "IRSA · Processing Functions",
+            "url": "https://irsa.ipac.caltech.edu/onlinehelp/euclid/euclid/overview.html"
+          }
+        ]
+      },
+      {
+        "title": "星系外围变淡，先检查背景处理",
+        "detail": "发布说明 §15.2.2 指出，MER 叠加阶段会滤去许多大尺度低表面亮度结构。想研究星系团弥漫光、近邻星系外围或银河卷云，可从 VIS 或 NIR 校准帧保留相同天区，再比较叠加和背景估计。仅凭合成图中没有信号，无法给这些结构设定可靠的物理上限。",
+        "sources": [
+          {
+            "title": "ESA · §15.2.2 Low Surface Brightness features",
+            "url": "https://euclid.esac.esa.int/dr/dr1/expsup/Ch15.S2.SS2.html"
+          }
+        ]
+      },
+      {
+        "title": "本次发布与后续宇宙学产品",
+        "detail": "DR1-Foundation 已提供测光和光谱红移等产品。弱透镜形状测量、选择函数及支持宇宙学分析的高层产品属于后续发布。IPAC 对深场 SPE 红移质量表单独登记 DOI 10.26131/IRSA698，引用这张表时可保留其完整产品名称。",
+        "sources": [
+          {
+            "title": "ESA · 发布内容",
+            "url": "https://euclid.esac.esa.int/dr/dr1/expsup/master.html"
+          },
+          {
+            "title": "IPAC · SPE 深场红移质量表",
+            "url": "https://www.ipac.caltech.edu/doi/10.26131/IRSA698"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "neo-surveyor-sunshade-power-2026",
     "title": "NEO Surveyor：遮阳罩为什么还承担供电",
     "category": "热控与能源",
@@ -77,27 +157,28 @@
   },
   {
     "id": "swift-science-mission-end-2026",
-    "title": "Swift 结束观测后：查找数据、读取观测包与重新定标",
+    "title": "Swift 任务结束后，重读 GRB 050315 的 X 射线余辉",
     "category": "任务档案与数据处理",
     "date": "2026-10-23",
     "publishedOn": "2026-10-23",
     "eventDate": "2026-10-20",
-    "eventDateNote": "原条目的事件仍为 10 月 20 日最后一次观测；10 月 23 日为任务结束报道。另列 11 月 4 日再入更新，不把不同日期合并。",
-    "verifiedOn": "2026-11-11",
-    "summary": "Swift 已于 11 月 4 日再入；近 22 年科学档案仍可查询。本文说明如何选取一次 XRT 观测，识别事件、姿态和 housekeeping 文件，并按具体 CALDB 版本重处理。",
-    "analysis": "Swift 于 2026 年 10 月 20 日完成最后一次观测，NASA 在 10 月 23 日发布科学任务结束报道。11 月 2 日发布的另一篇博客于 11 月 4 日更新：NASA 引述美国太空军确认，Swift 在当天 07:39 EST（12:39 UTC）再入。因此本条不再沿用“预计未来几周再入”。科学档案仍公开，10 月报道给出的规模约为 12 TB，包含近 22 年的亮度测量、光谱和超过 150 万幅 UVOT 图像；此次变化是观测任务结束，并非档案首次开放。",
-    "implication": "近 22 年的事件与影像档案仍可用于研究。下面按目录检索、文件识别、处理依赖与定标版本介绍如何开始；科学数据包不等于完整飞行器工程遥测。",
+    "eventDateNote": "10 月 20 日为最后一次观测，10 月 23 日发布科学任务结束报道。11 月 4 日的再入通报及 2005 年观测案例分别列在正文。",
+    "verifiedOn": "2026-11-18",
+    "summary": "2005 年 3 月 15 日，Swift 转向一次伽马射线暴，记录了正在变暗的 X 射线余辉。用两份公开 FITS 可以读出它的计数率，找出观测空档，并核对每个时间箱实际收集了多久的数据。",
+    "analysis": "Swift 于 2026 年 10 月 20 日完成最后一次观测。NASA 在 10 月 23 日报道科学任务结束，11 月 4 日引述美国太空军通报，确认卫星于当天 07:39 EST（12:39 UTC）再入。NASA 估计科学档案约 12 TB，跨越近 22 年，保留了光谱、亮度观测和超过 150 万幅紫外光学望远镜图像。HEASARC 按观测编号保存这些数据，下面两份产品来自编号 00111063000。",
+    "implication": "同一观测可以问两个问题。要看余辉怎样变暗，读源区光变曲线里的净计数率、仪器修正和误差。要查一个空白时段有没有观测，读事件文件里的有效时间区间。两种读法都可以用下方原件复核。",
     "source": {
       "title": "NASA’s Swift Mission Ends, Leaves Behind Scientific Bonanza",
       "url": "https://science.nasa.gov/missions/swift/nasas-swift-mission-ends/"
     },
     "tags": [
       "Swift",
+      "GRB 050315",
+      "00111063000",
       "HEASARC",
       "XRT",
       "CALDB",
-      "FITS",
-      "科学档案"
+      "FITS"
     ],
     "relatedResources": [
       "heasarc-swift"
@@ -150,34 +231,30 @@
     ],
     "technicalNotes": [
       {
-        "title": "先选一次观测，再决定下载什么",
-        "detail": "从 HEASARC 的 SWIFTMASTR 主目录按天区和日期查找，保留更正后的 11 位 ObsID，并检查 XRT_Exposure 是否大于零；目录中的 RA/Dec 是指向坐标，可能不同于目标坐标。一条 observation 可以包含多个被中断的 snapshot，起止日期也包含转向过程，不能直接相减当作净曝光。档案按 obs/YYYY_MM/ObsID 组织，进入结果页可选择仪器文件；没有转向的 BAT 触发可能没有 XRT 或 UVOT 数据，缺少相应目录不自动表示下载失败。",
+        "title": "查目录时的指向坐标，与暴源相差多少",
+        "detail": "SWIFTMASTR 按天区和日期提供观测编号，其中的指向坐标描述望远镜朝向。这个事件文件的 RA_PNT、DEC_PNT 为 306.43532°、−42.60879°。NASA 发布的 XRT 暴源位置为 J2000 赤经 20h25m54.14s、赤纬 −42°36′01.5″，两处相隔约 111 角秒，相当于该天图上约 47 个像素。若把指向中心套进一个很小的源区，便可能漏掉亮斑。天图上的圆圈按 FITS 的切平面投影标出公布位置。",
         "sources": [
           {
             "title": "HEASARC · SWIFTMASTR — Swift Master Catalog",
             "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html"
           },
           {
-            "title": "Swift Archive: Getting Started",
-            "url": "https://swift.gsfc.nasa.gov/archive/archive_start.html"
+            "title": "NASA Swift · GRB 050315 事件记录",
+            "url": "https://swift.gsfc.nasa.gov/archive/grb_table.html/fullview/050315/"
           },
           {
-            "title": "Swift Archive Guide · Archive structure",
-            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html"
+            "title": "UKSSDC · XSELECT 事件和区域提取",
+            "url": "https://www.swift.ac.uk/analysis/xrt/xselect.php"
           }
         ]
       },
       {
-        "title": "一个 XRT 观测包里各文件负责什么",
-        "detail": "xrt/event 存放事件数据，_uf.evt 表示未筛选，_cl.evt 表示清理后的事件；PC 与 WT 是不同读出模式，应分别识别。重处理还要保留 xrt/hk 的 housekeeping 和 auxil 的姿态、轨道及筛选辅助信息，而不是只取一张图。可以先检查 sw{ObsID}pob.cat 文件清单、sw{ObsID}sat.fits 姿态文件和 log 中的处理报告，再按任务说明核对所需输入；部分观测还提供经过跳变修正的 pat 姿态文件。产品目录中的光变曲线、光谱与图像是科学分析的起点，各产品是否存在以所选观测清单为准。",
+        "title": "选择文件时要读到窗口和指向状态",
+        "detail": "sw00111063000xpcw4po_cl.evt.gz 的 pc 表示光子计数模式，w4 是 CCD 窗口设置，po 是稳定指向，cl 表示已清理。同一编号里还列有 w3 窗口、转向或稳定过程以及其他读出模式。这里的 7,330 条事件只来自这一份 w4 指向文件。归档源区曲线按 PC 模式发布，它自己的 STDGTI 有 511 行，w4 事件表的 GTI 有 514 行。二者覆盖的筛选条件与目录层级需要分别核对。",
         "sources": [
           {
-            "title": "Swift Archive Guide · Data files",
-            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node5.html"
-          },
-          {
-            "title": "Swift Archive Guide · Archive structure",
-            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html"
+            "title": "Swift XRT 软件指南 · 第 3、4 章",
+            "url": "https://swift.gsfc.nasa.gov/analysis/xrt_swguide_v1_2.pdf"
           },
           {
             "title": "HEASoft · xrtpipeline help",
@@ -186,60 +263,34 @@
         ]
       },
       {
-        "title": "从事件文件生成可比较的科学产品",
-        "detail": "官方 HEASoft/Swift 工具 xrtpipeline 将处理分为定标、筛选、产品生成三段：先处理坐标、坏像素、事件等级与能量通道，再利用仪器状态、姿态和轨道条件生成有效时间区间 GTI，最后输出清理后的事件、图像、光变曲线、光谱及响应辅助文件。实际使用应保存 ObsID、目标坐标、PC/WT 模式、GTI、源与背景提取区域、软件版本及处理日志。这样才能判断两次光变曲线的差异来自天体变化、有效曝光还是处理选择，而不是把观测空档连接成一条连续曲线。",
+        "title": "2005 年观测实际用了哪份增益文件",
+        "detail": "打开 EVENTS 的 HISTORY，xrtcalcpi_0.4.3 于 2014 年 10 月处理了这份记录，增益文件是 swxpcgains0_20010101v011.fits。头字段 XRTVSUB=0，对应 CCD 基底电压 0 V。2007 年 8 月仪器将基底电压永久调整为 6 V，CALDB 用 s0、s6 区分两种工况。2026 年 4 月 6 日发布的 XRT 更新 20260327 包含 swxpcgains6_20010101v026.fits 和 swxwtgains6_20010101v028.fits，两者均针对 6 V。重处理这次 2005 年观测应按 PC、0 V 及观测日期查询相应定标。",
+        "sources": [
+          {
+            "title": "Swift XRT 增益定标说明 · 4.1 节",
+            "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_gain_CALDB-04_v17.pdf"
+          },
+          {
+            "title": "Swift XRT Calibration Files: Release Notes History",
+            "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html"
+          }
+        ]
+      },
+      {
+        "title": "为什么论文中最亮时的源中心出现了暗洞",
+        "detail": "Vaughan 等人在论文图 2 中并排展示了最初十圈指向曝光累积的图像，以及仅取最初 60 秒曝光的图像，能段为 0.2–5 keV。后者中心出现暗洞。多个光子落在同一 CCD 读出帧的相邻像素后，电荷云合并，部分事件会被分到其他等级或被筛除。作者在亮段剔除受堆积影响的核心，用点扩散函数的外翼估计损失，图 3 给出了不同时段的径向剖面。本站的 0.3–10 keV 光变图读取 2014 年归档产品，具体计数率、选段和误差见 RATEBIN 原行。",
         "sources": [
           {
             "title": "HEASoft · xrtpipeline help",
             "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/xrtpipeline.html"
           },
           {
-            "title": "Swift Data Analysis",
-            "url": "https://swift.gsfc.nasa.gov/analysis/"
-          }
-        ]
-      },
-      {
-        "title": "定标文件也是研究输入",
-        "detail": "截至 2026 年 11 月 11 日读取的 XRT 发布历史，版本标识为 20260327，实际发布于 4 月 6 日，更新了 PC 与 WT 的增益文件：swxpcgains6_20010101v026.fits 和 swxwtgains6_20010101v028.fits。这让旧观测可以使用更新的能量定标重新处理；不能仅凭版本号就宣称某次科学结论改善。下载入口同时提供 CALDB 索引、单文件和安装包。保存最终实际选用的定标文件名与版本，尤其不要把总览页顶部的“latest”当成唯一依据：该页 MIS 汇总仍显示 20260702，而详细表及 MIS 历史已列出 20260901。",
-        "sources": [
-          {
-            "title": "Swift Calibration Files",
-            "url": "https://swift.gsfc.nasa.gov/caldb/"
+            "title": "UKSSDC · 检查光子堆积",
+            "url": "https://www.swift.ac.uk/analysis/xrt/pileup.php"
           },
           {
-            "title": "Swift XRT Calibration Files: Release Notes History",
-            "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html"
-          },
-          {
-            "title": "Swift MIS Calibration Files: Release History",
-            "url": "https://swift.gsfc.nasa.gov/caldb/docs/misc/mis_release_history.html"
-          }
-        ]
-      },
-      {
-        "title": "这些档案能支持什么，后面跟进什么",
-        "detail": "事件、姿态和 housekeeping 可以支持科学数据重处理、观测时序与质量筛选研究。上述结束公告和档案说明没有给出足以重建最后阶段完整姿控闭环的控制指令、执行器状态及验证模型，不能把科学产品包称为完整工程遥测，也不能从再入日期反推出控制器。本站后续应跟踪 HEASARC 的观测目录、XRT 定标发布历史、软件错误说明和任务更正；若目录或版本变化，保留旧文件清单及获取日期，再注明本次更新影响的产品。本轮已阅读这些官方说明，未下载观测 FITS、安装 HEASoft 或运行重处理。",
-        "sources": [
-          {
-            "title": "NASA’s Swift Mission Ends, Leaves Behind Scientific Bonanza",
-            "url": "https://science.nasa.gov/missions/swift/nasas-swift-mission-ends/"
-          },
-          {
-            "title": "NASA’s Swift Observatory Re-Entered Atmosphere",
-            "url": "https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/"
-          },
-          {
-            "title": "Swift Archive Guide · Archive structure",
-            "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node4.html"
-          },
-          {
-            "title": "Swift Data Analysis",
-            "url": "https://swift.gsfc.nasa.gov/analysis/"
-          },
-          {
-            "title": "Swift XRT Calibration Files: Release Notes History",
-            "url": "https://swift.gsfc.nasa.gov/caldb/docs/xrt/xrt_release_history.html"
+            "title": "Vaughan 等（2006）· 该次暴的观测分析",
+            "url": "https://swift.gsfc.nasa.gov/results/publist/Vaughan_ApJ_638_920_2006.pdf"
           }
         ]
       }
@@ -708,7 +759,7 @@
     "date": "2026-07-10",
     "summary": "ESA / JAXA 团队在继续执行巡航任务的同时，开展水星到达阶段的操作仿真与跨团队演练。",
     "analysis": "报道中的仿真包含分离流程、时序协调、准备状态判定和异常处理；其中一次异常情景迫使团队中止并重新安排分离。它说明系统级仿真的验收目标不应只是一条平滑轨迹，还包括事件顺序、故障可见性和恢复操作。文中列出的后续到达计划是当时计划，本站不将其自动标记为已完成事件。",
-    "implication": "本站研究建议：为 AerospaceSimUE 增加可回放的事件日志与失败场景，例如传感器失效、事件超时、动作被禁止及恢复分支；每个场景同时检查物理状态和状态机一致性。",
+    "implication": "地面演练要覆盖决策权限和故障通报路径。举例来说，模拟控制组可以注入异常，值班团队则需在给定时间内判断继续还是中止，并让另一机构确认下一步。这份记录适合研究事件日志、交接与恢复步骤。",
     "source": {
       "title": "ESA · Training while flying: Inside BepiColombo's arrival simulations",
       "url": "https://www.esa.int/Enabling_Support/Operations/Training_while_flying_Inside_BepiColombo_s_arrival_simulations"
@@ -718,11 +769,32 @@
       "故障注入",
       "任务状态机"
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-18",
     "accessedAt": "2026-10-25 04:55:02 UTC",
     "dateNote": "采用官方报道发布日期；涉及任务计划时保留报道当时语境。",
     "sourceIds": [
       "esa-news"
+    ],
+    "publishedOn": "2026-07-10",
+    "eventDate": "2026-10-29",
+    "eventDateNote": "7 月 10 日为原报道发布日期，10 月 29 日为最后一次模拟。11 月 21 日为当时计划的入轨日期。",
+    "additionalSources": [
+      {
+        "title": "ESA · 水星抵达运行日志（10 月 29 日条目）",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+      }
+    ],
+    "technicalNotes": [
+      {
+        "title": "从飞行中构型变化到最后一次演练",
+        "detail": "9 月 3 日转移模块实际分离。9 月 15 日，MPO 在新构型下首次同时开启所有科学仪器。10 月 29 日进行的最后一次模拟聚焦遮阳与接口结构 MOSIF 的分离；实际分离安排在 12 月。读运行日志时，训练完成、飞行器已执行和仍在计划中的动作应分别记日期。",
+        "sources": [
+          {
+            "title": "ESA · 水星抵达运行日志（10 月 29 日条目）",
+            "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+          }
+        ]
+      }
     ]
   },
   {

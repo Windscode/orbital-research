@@ -1,0 +1,55 @@
+HST / COS observation — selected FITS metadata and SCI table fields
+Retrieved 2026-11-18 from Mikulski Archive for Space Telescopes (MAST).
+Source: https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/lacb51010_x1dsum.fits
+Complete source file: 1944000 bytes
+Complete file SHA-256: f24b15e69e9aa483c24e993f4e2e3219fb66e54d7c0a50f57a7a4c2318a3a72c
+Values below are transcribed from that version. FITS string padding and cards' explanatory comments are omitted.
+
+[HDU 0 / primary]
+FILENAME = lacb51010_x1dsum.fits
+ROOTNAME = lacb51a5q
+DATE     = 2026-07-16
+PROPOSID = 11508
+TARGNAME = PKS0405-123
+INSTRUME = COS
+OPT_ELEM = G130M
+CENWAVE  = 1291
+ASN_ID   = LACB51010
+CAL_VER  = 3.6.2
+
+[HDU 1 / SCI]
+XTENSION = BINTABLE
+EXTNAME  = SCI
+DATE-OBS = 2009-08-31
+TIME-OBS = 01:38:38
+EXPSTART = 5.507406849932E+04
+EXPEND   = 5.507409146229E+04
+EXPTIME  = 1984.192
+EXPFLAG  = NORMAL
+NAXIS1   = 950288
+NAXIS2   = 2
+TFIELDS  = 17
+SEGMENT                 TFORM=4A       unit=—
+EXPTIME                 TFORM=1D       unit=s
+NELEM                   TFORM=1J       unit=—
+WAVELENGTH              TFORM=16384D   unit=angstrom
+FLUX                    TFORM=16384E   unit=erg /s /cm**2 /angstrom
+ERROR                   TFORM=16384E   unit=erg /s /cm**2 /angstrom
+ERROR_LOWER             TFORM=16384E   unit=erg /s /cm**2 /angstrom
+VARIANCE_FLAT           TFORM=16384E   unit=—
+VARIANCE_COUNTS         TFORM=16384E   unit=—
+VARIANCE_BKG            TFORM=16384E   unit=—
+GROSS                   TFORM=16384E   unit=count /s
+GCOUNTS                 TFORM=16384E   unit=count
+NET                     TFORM=16384E   unit=count /s
+BACKGROUND              TFORM=16384E   unit=count /s
+DQ                      TFORM=16384I   unit=—
+DQ_WGT                  TFORM=16384E   unit=—
+BACKGROUND_PER_PIXEL    TFORM=16384E   unit=count /s /pixel
+
+[SCI rows from the same product: detector segment / exposure seconds / vector length / first wavelength / last wavelength]
+FUVA / 1984.192 s / 16384 / 1278.189555 Å / 1441.460156 Å
+FUVB / 1984.192 s / 16384 / 1124.904397 Å / 1288.139041 Å
+
+The wavelength endpoints describe vector coverage. Use the quality flags and pipeline documentation before selecting science pixels.
+Acquisition and file creation times correspond to different events. This excerpt is from one named archived spectrum. The full list of input files used to make the 2009 public graphic is not supplied by its caption.

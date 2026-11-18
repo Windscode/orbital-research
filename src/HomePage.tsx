@@ -1,20 +1,58 @@
-import {ArrowRight,ArrowUpRight,BookOpen,Box,Layers3,Orbit,FileText,Expand} from 'lucide-react';
-import type {Briefing,Resource} from './types';
+import {useState} from 'react';
+import {ArrowRight,ArrowUpRight,BookOpen,Box,Database,Expand,Layers3,Search} from 'lucide-react';
 import {assetUrl} from './assetUrl';
 import {mediaItems} from './media';
 import {useMediaViewer} from './VisualMedia';
-import Blueprint from './Blueprint';
 
-export default function HomePage({briefings,onGo,onBriefing}:{briefings:Briefing[];resources:Resource[];onGo:(page:string)=>void;onBriefing:(b:Briefing)=>void;onResource:(r:Resource)=>void}){
- const openMedia=useMediaViewer(),cover=mediaItems.find(m=>m.id==='clipper-jupiter-concept')!;
- const gallery=['clipper-array-deployed','euclid-modules-2022','viking-lander-components'].map(id=>mediaItems.find(m=>m.id===id)).filter(m=>!!m);
- return <div className="home-v16">
-  <section className="home16-cover"><div className="home16-intro"><span className="home16-overline"><i/> ORBITAL / 独立研究站</span><h1>航天工程<br/><em>与仿真研究</em></h1><p className="home16-lead">任务资料、系统设计与工程实践。<br/>一个持续整理的个人研究档案。</p><p>理解飞行器怎样工作，追踪资料从哪里来，记录自己实现过什么。</p><a className="home16-primary" href="#/project">AerospaceSimUE 项目<ArrowUpRight size={17}/></a><a className="home16-secondary" href="#/research">浏览研究专题<ArrowRight size={16}/></a><div className="home16-edition"><span>FIELD NOTES · 2026.11</span><span>任务 / 方法 / 实现</span></div></div><div className="home16-mission"><img src={cover.src} alt={cover.alt} fetchPriority="high"/><div className="home16-mission-label">本期专题 <span>01 / MISSION STUDY</span></div><div className="home16-mission-title"><span>EUROPA CLIPPER</span><h2>冰壳之下，<br/>海洋的线索</h2><p>九种仪器如何协作，科学目标又怎样塑造航天器。</p><a href="#/research?view=mission">阅读任务与系统专题<ArrowUpRight size={18}/></a></div><button className="home16-credit" onClick={()=>openMedia(cover)}>NASA/JPL-Caltech · 官方艺术构想<Expand size={12}/></button></div></section>
-  <nav className="home16-paths" aria-label="选择研究入口">{[{id:'knowledge',icon:BookOpen,title:'知识与方法',text:'概念关系、笔记与前置知识'},{id:'resources',icon:Layers3,title:'工程工具',text:'按任务查看输入、输出与工具分工'},{id:'vehicles',icon:Box,title:'飞行器档案',text:'构型、系统与公开参数'},{id:'intelligence?view=sources',icon:FileText,title:'资料来源',text:'机构、论文、企业与数据档案'}].map(p=><a key={p.id} href={'#/'+p.id}><p.icon size={22} strokeWidth={1.3}/><div><strong>{p.title}</strong><span>{p.text}</span></div><ArrowUpRight size={15}/></a>)}</nav>
-  <section className="home16-reading"><header className="home16-section-heading"><div><span className="home16-overline">RESEARCH JOURNAL</span><h2>工程记录与资料追踪</h2></div><p>任务进展之外，也记录实现过程和可继续使用的资料。</p></header><div className="home16-journal-grid"><article className="home16-project"><div className="home16-project-top"><span>个人项目 / 实现记录</span><span>2026.11.11</span></div><h3>AerospaceSim<span>UE</span></h3><p>C++20 物理内核 · Unreal Engine</p><div className="home16-blueprint"><Blueprint/></div><div><h4>装配、状态与多物理场</h4><p>从实体和接口组织，到积分调度与工程场景。最新记录检查电芯组的实际互连导体、发热量日志与边界条件。</p><a href="#/project">阅读架构与工程记录<ArrowUpRight size={18}/></a></div></article><div className="home16-editorial"><a className="home16-archive-story" href="#/intelligence?read=briefing%2Fswift-science-mission-end-2026"><span>数据专题 / SWIFT ARCHIVE</span><h3>任务结束后，<br/>科学档案怎样继续使用</h3><p>从一次 XRT 观测开始，识别事件、姿态与辅助文件，理解有效曝光、处理流程和定标版本。</p><b>查找数据与阅读观测包<ArrowRight size={16}/></b><small>2026.11.11 更新 · 官方再入确认与档案文档</small></a><div className="home16-news"><header><h3>近期情报</h3><button onClick={()=>onGo('intelligence')}>查看全部<ArrowUpRight size={14}/></button></header>{briefings.slice(0,2).map(b=><button key={b.id} onClick={()=>onBriefing(b)}><time>{b.date.replaceAll('-','.')}</time><span>{b.title}</span><ArrowUpRight size={15}/></button>)}</div></div></div></section>
-  <section className="home16-research"><div><span className="home16-overline">RESEARCH DESK</span><h2>公开数据<br/>与计算实验</h2><p>档案阅读、模型检验和独立复算各有入口。选择和当前问题有关的材料。</p><a href="#/research">完整研究索引<ArrowRight size={17}/></a><a href="#/research?view=routes">跨学科研究路线<ArrowRight size={17}/></a></div><div className="home16-study-list">{[{title:'Galileo · 木星大气记录',text:'原始文件、仪器字段与实际采样时间',tag:'仪器观测',href:'#/research?view=data&case=galileo-asi'},{title:'MRO · 导航星历',text:'参考系、时标与简化动力学的差异',tag:'任务几何',href:'#/research?view=data'},{title:'NACA 0012 · 表面压力',text:'从公开文件读取气动力，而后讨论模型',tag:'气动数据',href:'#/research?view=data&case=naca0012'},{title:'观测中断 · 滤波一致性',text:'误差、协方差和噪声设定的对照实验',tag:'合成实验',href:'#/research?view=estimation'}].map(s=><a key={s.title} href={s.href}><span>{s.tag}</span><div><h3>{s.title}</h3><p>{s.text}</p></div><ArrowUpRight size={19}/></a>)}</div></section>
-  <section className="home16-models"><header className="home16-section-heading"><div><span className="home16-overline">SPACECRAFT CONFIGURATIONS</span><h2>从外形到系统组成</h2></div><a href="#/vehicles">浏览飞行器档案<Box size={16}/></a></header><div className="home16-model-grid">{[{id:'voyager-1',name:'Voyager 1',text:'深空通信与科学平台'},{id:'apollo-lm',name:'Apollo LM',text:'下降级、上升级与月面任务'},{id:'iss',name:'ISS',text:'2011 主构型与舱段关系'},{id:'zhurong',name:'祝融号',text:'巡视底盘与探测载荷'}].map(v=><a key={v.id} href={`#/vehicles?read=vehicle%2F${v.id}`}><img src={assetUrl(`/models/${v.id}.webp`)} alt={`${v.name}的本站构型示意`} loading="lazy"/><h3>{v.name}<ArrowUpRight size={16}/></h3><p>{v.text}</p></a>)}</div><footer><p>可交互模型支持正交观察、剖切、部件隐藏和拆分。档案说明所选构型与建模假设；内部示意不代替实际装配图。</p><a href="#/lab"><Orbit size={18}/>进入三维轨道实验室<ArrowUpRight size={15}/></a></footer></section>
-  <section className="home16-images"><header className="home16-section-heading"><div><span className="home16-overline">ASSEMBLY & HARDWARE</span><h2>在真实硬件上阅读设计</h2></div><a href="#/images">影像图鉴<ArrowUpRight size={16}/></a></header><div>{gallery.map(m=><button key={m.id} onClick={()=>openMedia(m,gallery)}><div><img src={m.src} alt={m.alt} loading="lazy"/></div><h3>{m.title}<Expand size={15}/></h3><p>{m.credit} · {m.kind}</p></button>)}</div></section>
-  <footer className="home16-method"><Orbit size={26} strokeWidth={1}/><div><h3>关于这些研究记录</h3><p>资料按来源整理；历史结果注明实际执行范围，示意和推断与公开事实分别说明。网站持续维护，内容更新日期见各专题。</p></div><a href="#/home?read=about">关于本站<ArrowUpRight size={16}/></a></footer>
- </div>;
+const scene=assetUrl('/data/landsat7-delta/'), landsat='#/research?view=data&case=landsat7';
+const exhibits=[
+  {id:'east',name:'东侧条带',missing:'39.82%',position:'114.264° E · 22.754° N'},
+  {id:'center',name:'近中线',missing:'0.03%',position:'113.432° E · 22.769° N'}
+];
+const paths=[
+  {title:'知识与方法',description:'按问题找笔记，或沿知识图谱阅读',href:'#/knowledge',Icon:BookOpen},
+  {title:'工程工具',description:'查询输入、输出和使用实例',href:'#/resources',Icon:Layers3},
+  {title:'飞行器档案',description:'查构型，拆解三维部件',href:'#/vehicles',Icon:Box},
+  {title:'情报来源',description:'任务机构、研究论文与数据发布',href:'#/intelligence?view=sources',Icon:Database}
+];
+
+function FeaturedScene(){
+  const [selected,setSelected]=useState(0),sample=exhibits[selected];
+  return <section className="journal17-cover">
+    <div className="journal17-intro"><span className="journal17-label">轨研 ORBITAL · 个人研究站</span>
+      <h1>航天工程<br/><em>与仿真研究</em></h1>
+      <p>记录 AerospaceSimUE 的开发，研究飞行器的设计，也动手读任务留下的观测文件。</p>
+      <div className="journal17-main-links"><a href="#/project">个人项目 <ArrowUpRight size={17}/></a><a href="#/research">研究专题 <ArrowRight size={16}/></a></div>
+      <div className="journal17-new"><small>最新工程记录</small><a href="#/project?section=thermal-memory">七件材料的温度场，内存用在了哪里？<ArrowUpRight size={16}/></a><p>同一份网格，六次运行。从分配失败到写出 584 万个温度自由度的初值。</p></div>
+    </div>
+    <div className="journal17-feature"><header><span>本期观察</span><span>LANDSAT 7 / ETM+</span></header>
+      <div className="journal17-plates">
+        <figure className="journal17-locator"><div><img src={scene+'scene.webp'} alt="珠江三角洲的 Landsat 全景与当前窗口的位置" width="775" height="702"/><i style={{left:((sample.id==='east'?6250:3400)/7751*100)+'%',top:(4600/7021*100)+'%'}}/></div><figcaption>整景定位 · WRS 122 / 044</figcaption></figure>
+        <figure className="journal17-detail"><div><img src={scene+sample.id+'.webp'} alt={sample.name+'的真实三波段合成；黑带处缺少扫描数据'} width="384" height="384" fetchPriority="high"/><span>缺测 {sample.missing}</span></div><figcaption>{sample.position}</figcaption></figure>
+      </div>
+      <div className="journal17-story"><div className="journal17-switch" role="group" aria-label="对比珠江三角洲的两个窗口">{exhibits.map((v,i)=><button key={v.id} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{v.name}</button>)}</div>
+        <h2><a href={landsat+'&window='+sample.id}>这幅卫星影像，为什么有黑带？</a></h2><p>同一天拍摄，相同的取样面积。切换两个窗口，再到原文件中检查每个像元。</p>
+        <a className="journal17-story-link" href={landsat+'&window='+sample.id}>打开影像阅片台 <ArrowUpRight size={17}/></a></div>
+      <footer><span>USGS / Landsat · 2006.12.20</span><span>地表反射率合成</span></footer>
+    </div>
+  </section>;
+}
+
+export default function HomePage({briefings,onSearch}:{briefings:{id:string;date:string;title:string}[];onSearch:()=>void}){
+  const openMedia=useMediaViewer();
+  const gallery=['clipper-array-deployed','euclid-modules-2022','viking-lander-components'].map(id=>mediaItems.find(m=>m.id===id)).filter(m=>!!m);
+  return <div className="home-v16 journal17"><FeaturedScene/>
+    <nav className="home16-paths" aria-label="选择研究入口">{paths.map(({title,description,href,Icon})=><a href={href} key={href}><Icon size={22} strokeWidth={1.4}/><div><strong>{title}</strong><span>{description}</span></div><ArrowUpRight size={15}/></a>)}</nav>
+    <section className="journal17-desk"><header><h2>工程手记与观测档案</h2><button onClick={onSearch}><Search size={16}/>站内检索</button></header>
+      <div className="journal17-spreads">
+        <article className="journal17-hubble"><a href="#/vehicles?read=vehicle%2Fhubble"><div className="journal17-hubble-image"><img src={assetUrl('/images/archive/hubble-m100-wfpc-1993.jpg')} alt="两次观测同一片 M100 星系核，维修后的图像可分辨星团与尘埃带" loading="lazy"/><small>M100 · NASA / STScI</small></div><div><small>型号档案 · Hubble</small><h3>维修怎样改变了哈勃的光路</h3><p>从相机舱和轴向仪器舱的两条更换记录，回到同一天体维修前后的观测图像。</p><b>阅读档案与维修对照 <ArrowUpRight size={14}/></b></div></a></article>
+        <article><small>数据档案 · Swift XRT</small><h3><a href="#/intelligence?read=briefing%2Fswift-science-mission-end-2026">近 16 小时的余辉观测，实际曝光多久？</a></h3><p>用 GRB 050315 的两份 FITS 比较整视场事件与源区光变，查看曝光空档和修正后的计数率。</p><a className="journal17-text-link" href="#/intelligence?read=briefing%2Fswift-science-mission-end-2026">查看真实观测包 <ArrowUpRight size={15}/></a></article>
+        <article><small>系统设计 · Europa Clipper</small><h3><a href="#/research?view=mission">探测木卫二，为什么要绕木星飞？</a></h3><p>按科学问题选择仪器，在装配照片上看太阳翼的展开与收拢，核对辐射环境对任务设计的影响。</p><a className="journal17-text-link" href="#/research?view=mission">阅读任务专题 <ArrowUpRight size={15}/></a></article>
+      </div></section>
+    <div className="journal17-lower"><section><header><h2>研究情报</h2><a href="#/intelligence">全部情报 <ArrowRight size={14}/></a></header>
+      {briefings.map(b=><a className="journal17-row" key={b.id} href={'#/intelligence?read=briefing%2F'+b.id}><time>{b.date.replaceAll('-','.')}</time><strong>{b.title}</strong><ArrowUpRight size={15}/></a>)}</section>
+      <section><header><h2>数据与实验</h2><a href="#/research">研究索引 <ArrowRight size={14}/></a></header>
+        {[['原始观测','Galileo 木星大气的压力与温度','#/research?view=data&case=galileo-asi'],['轨道实验','比较轨道与地面轨迹','#/lab'],['模型检验','检查数值积分的位置误差','#/lab?experiment=numerical']].map(([tag,title,href])=><a className="journal17-row" key={href} href={href}><span>{tag}</span><strong>{title}</strong><ArrowUpRight size={15}/></a>)}</section></div>
+    <section className="home16-images"><header className="home16-section-heading"><div><h2>装配现场与仪器图</h2></div><a href="#/images">影像图鉴<ArrowUpRight size={16}/></a></header><div>{gallery.map(m=><button key={m.id} onClick={()=>openMedia(m,gallery)}><div><img src={m.src} alt={m.alt} loading="lazy"/></div><h3>{m.title}<Expand size={15}/></h3><p>{m.credit} · {m.kind}</p></button>)}</div></section>
+  </div>;
 }

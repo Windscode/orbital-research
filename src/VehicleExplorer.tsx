@@ -5,6 +5,7 @@ import {assetUrl} from './assetUrl';
 import {initialModelView,type ModelMode,type ModelViewState,type SectionAxis,type ViewPreset} from './modelView';
 import {useVehicleScene} from './useVehicleScene';
 import type {Vehicle} from './types';
+import './hubble-servicing.css';
 
 const modes:{id:ModelMode;label:string;icon:typeof Box}[]=[{id:'solid',label:'外观',icon:Box},{id:'cutaway',label:'剖切',icon:Scissors},{id:'xray',label:'透明外壳',icon:Eye},{id:'internal',label:'移除外壳',icon:Layers3},{id:'wire',label:'线框',icon:SlidersHorizontal}];
 const views:{id:ViewPreset;label:string}[]=[{id:'iso',label:'轴测方向'},{id:'front',label:'前视 +Z'},{id:'right',label:'侧视 +X'},{id:'top',label:'顶视 +Y'},{id:'rear',label:'后视 −Z'}];
@@ -20,9 +21,24 @@ export default function VehicleExplorer({vehicle,onRead}:{vehicle:Vehicle;onRead
   const parts=model.parts.filter(part=>scene.parts.includes(part.id)&&`${part.name} ${part.description}`.toLowerCase().includes(query.toLowerCase()));
   const hide=(id:string)=>patch({hidden:view.hidden.includes(id)?view.hidden.filter(item=>item!==id):[...view.hidden,id]});
   const reset=()=>{setView({...initialModelView});setOrtho(false);scene.api.current.projection(false);scene.api.current.preset('iso');};
+  function inspectHubble(part:'instruments'|'wfc3'|'cos') {
+    const optical = part==='instruments';
+    const visible = optical ? ['instruments','wfc3'] : ['aft-shroud','wfc3','cos','avionics'];
+    patch({
+      mode:optical?'internal':'xray', selected:part, hidden:model.parts.map(p=>p.id).filter(id=>!visible.includes(id)),
+      isolated:false, rotate:false, explode:optical?0:0.95, explodeOnly:part, grid:false,
+    });
+    setQuery(''); setTab('parts');
+    requestAnimationFrame(()=>scene.api.current.preset('iso'));
+  }
   return <div className="model-explorer model-explorer-v8">
     <div className="model-main">
       <div className="model-meta"><span><i className="status-dot"/> 构型研究 / 3D</span><span>{vehicle.year} · {scene.parts.length} 部件组</span></div>
+      {vehicle.id==='hubble'&&<div className="hubble-model-presets" role="group" aria-label="哈勃光学与维修舱位">
+        <strong>2009 年仪器舱</strong>
+        {([['instruments','主镜与取光镜'],['wfc3','径向抽出 WFC3'],['cos','轴向抽出 COS']] as const).map(([part,label])=><button key={part} type="button" disabled={!scene.ready} aria-pressed={view.explodeOnly===part} onClick={()=>inspectHubble(part)}>{label}</button>)}
+        <button type="button" disabled={!scene.ready} onClick={reset}>还原整机</button>
+      </div>}
       <div className="model-viewport">
         <div className="model-canvas" ref={host}/>{(!scene.ready||scene.error)&&<div className="model-placeholder"><Box size={36}/><p>{scene.error||'正在构建三维部件…'}</p></div>}
         <div className="model-nameplate"><span>{vehicle.organization}</span><h2>{vehicle.name}</h2><p>{review?.configuration||'公开构型的简化研究模型'}</p></div>
@@ -32,7 +48,7 @@ export default function VehicleExplorer({vehicle,onRead}:{vehicle:Vehicle;onRead
       </div>
       <div className="model-toolbar"><div>{modes.map(item=><button key={item.id} className={view.mode===item.id?'active':''} onClick={()=>patch({mode:item.id})} aria-pressed={view.mode===item.id}><item.icon size={15}/>{item.label}</button>)}</div><div><button onClick={()=>patch({rotate:!view.rotate})} className={view.rotate?'active':''} aria-pressed={view.rotate}><RotateCw size={15}/>自转</button><button onClick={()=>scene.api.current.fit()} aria-label="适配三维视图"><Maximize2 size={16}/></button><button onClick={reset} aria-label="重置三维模型"><RotateCcw size={16}/></button></div></div>
       <div className="model-controls-v8">
-        <label className="model-explode-control"><span>部件分解 <b>{Math.round(view.explode/2.5*100)}%</b></span><input aria-label="模型拆分程度" type="range" min="0" max="2.5" step=".01" value={view.explode} onChange={event=>patch({explode:Number(event.target.value)})}/><small>装配状态<span>爆炸分解</span></small></label>
+        <label className="model-explode-control"><span>{view.explodeOnly?`${model.parts.find(p=>p.id===view.explodeOnly)?.name||''} · 分解`:'部件分解'} <b>{Math.round(view.explode/2.5*100)}%</b></span><input aria-label="模型拆分程度" type="range" min="0" max="2.5" step=".01" value={view.explode} onChange={event=>patch({explode:Number(event.target.value)})}/><small>装配状态<span>爆炸分解</span></small></label>
         <div className="model-display-options"><label><input type="checkbox" checked={ortho} onChange={event=>{setOrtho(event.target.checked);scene.api.current.projection(event.target.checked);}}/>正交投影</label><label><input type="checkbox" checked={view.edges} onChange={event=>patch({edges:event.target.checked})}/>结构轮廓</label><label><input type="checkbox" checked={view.grid} onChange={event=>patch({grid:event.target.checked})}/>参考网格</label><button onClick={()=>scene.api.current.snapshot()} disabled={!scene.ready}><Camera size={14}/>保存视图</button></div>
         {view.mode==='cutaway'&&<div className="model-section-control"><div><span>剖切方向</span>{(['x','y','z'] as SectionAxis[]).map(axis=><button className={view.axis===axis?'active':''} aria-pressed={view.axis===axis} key={axis} onClick={()=>patch({axis})}>{axis.toUpperCase()}</button>)}<button aria-pressed={view.flipped} onClick={()=>patch({flipped:!view.flipped})}>反向 {view.flipped?'−':'+'}</button></div><label><span>截面位置 <b>{Math.round((view.section+1)*50)}%</b></span><input aria-label="剖切平面位置" type="range" min="-1" max="1" step=".01" value={view.section} onChange={event=>patch({section:Number(event.target.value)})}/></label><small>截面按当前装配包络移动；开口未填充封盖。坐标轴仅为模型显示坐标。</small></div>}
       </div>

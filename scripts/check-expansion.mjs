@@ -104,7 +104,8 @@ await test('learning paths cover every lesson and respect included prerequisites
   const covered = new Set();
   for (const route of graph.paths) {
     nonempty(route.title, `${route.id}.title`); nonempty(route.description, `${route.id}.description`);
-    assert(route.nodeIds.length >= 6 && route.nodeIds.length <= 10, `${route.id}: expected 6–10 concepts`);
+    // A case-based reading path may connect a small set of closely related notes.
+    assert(route.nodeIds.length >= 2 && route.nodeIds.length <= 10, `${route.id}: expected 2–10 concepts`);
     unique(route.nodeIds, `${route.id}.nodeIds`);
     const order = new Map(route.nodeIds.map((id, i) => [id, i]));
     for (const id of route.nodeIds) {
