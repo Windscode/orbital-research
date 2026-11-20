@@ -1,0 +1,20 @@
+Board layout source: SpaceDot, AcubeSAT OBC PCB
+https://gitlab.com/acubesat/obc/obc-pcb
+Revision: 4bf4822e7011d3749c77bccfa8234e9658ec4999
+Upstream file: obc-adcs-board.kicad_pcb
+SHA-256: b8aa1702e335da2414b512b800fa8443d88fb2923f34c6adfae343cb5eabbf1b
+Licence: CERN Open Hardware Licence Version 2 – Permissive (CERN-OHL-P-2.0).
+Copy enclosed in CERN-OHL-P-2.0.txt. The design is provided as is.
+
+ORBITAL modification, 2026-11-20: drew the crop bounded by KiCad board
+coordinates x=121–139 mm and y=57–70 mm from the original front tracks,
+through vias, front pads and F.Fab line segments. Inner layers, filled zones,
+silkscreen and other geometry are omitted. Colours are for reading this plot.
+The KiCad Y axis runs down the page; AerospaceSimUE's model Y axis is reversed.
+
+The recorded probe temperatures and signed joint heat are outputs of the
+AerospaceSimUE simulated ground-board case. The source board design and the
+AcubeSAT hardware team's qualification tests do not supply those temperatures.
+The JSON and CSV files reproduce selected model readings at their original
+precision. No component source code, circuit netlist or entire project run is
+included. The three distinct thermal domain identifiers are retained.

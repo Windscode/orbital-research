@@ -1,12 +1,13 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,ArrowUpRight,ChevronDown,FileCode2,Search} from 'lucide-react';
 import report from '../research/project-deep-dive.json';
-import latest from '../research/project-review-v17.json';
+import fieldReview from '../research/project-review-v17.json';
+import latest from '../research/project-review-v18.json';
 
 const statusLabels: Record<string,string> = {
   implemented:'源码已实现','test-code':'测试代码',recorded:'运行记录',planned:'拟做实验','not-found':'待确认',
 };
-const newEvidence = latest.evidence;
+const newEvidence = [...latest.evidence,...fieldReview.evidence];
 const evidence = [...newEvidence,...report.evidence.map(record=>({...record,section:''}))];
 
 function Status({value}:{value:string}) {
@@ -136,7 +137,7 @@ function Validation() {
     <div className="proj-validation-filter" role="group" aria-label="验证证据类型">
       {[['all','全部'],['recorded','运行记录'],['test-code','测试代码']].map(([id,label])=><button key={id} onClick={()=>setFilter(id)} aria-pressed={filter===id} className={filter===id?'active':''}>{label}</button>)}
     </div>
-    {filter!=='test-code' && <div className="pc-latest-validations">{[...newEvidence].reverse().map(e=><a key={e.id} href={'#/project?section='+e.section}>
+    {filter!=='test-code' && <div className="pc-latest-validations">{newEvidence.map(e=><a key={e.id} href={'#/project?section='+e.section}>
       <strong>{e.title}</strong><span>{e.detail}</span><ArrowUpRight size={16}/></a>)}</div>}
     <div className="proj-validations">{report.validation.filter(v=>filter==='all'||v.status===filter).map(v=>
       <article key={v.id}><Status value={v.status}/><h3>{v.title}</h3><p>{v.method}</p>
@@ -174,7 +175,7 @@ function Evidence({entry}:{entry:string}) {
 
 function Limits() {
   return <section id="project-limitations" className="proj-future"><div>
-    <Heading title="工程范围" description="旧版档案中的限制保留当时的工程背景。最新文件与温度场案例注明了 11 月新增的已验证范围。"/>
+    <Heading title="工程范围" description="旧版档案保留各项限制所处的工程背景。11 月的器件测点、接合换热和整个温度场的运行范围可在工程手记中核查。"/>
     {report.limitations.map(item=><details key={item.id}><summary>{item.title}<ChevronDown size={14}/></summary>
       <p>{item.detail}</p><EvidenceLinks ids={item.evidenceIds}/></details>)}</div><div>
     <Heading title="拟做实验" description="这些研究安排保留问题、方法和需要准备的条件。"/>

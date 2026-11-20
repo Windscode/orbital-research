@@ -1,0 +1,63 @@
+.lunar-study{margin:0;background:#fcfbf5;color:#213e38;padding:clamp(20px,3.4vw,48px);border-top:1px solid #c7d3c6}
+.lunar-study .lunar-intro{max-width:780px;margin-bottom:24px}
+.lunar-study .lunar-intro h3{font-family:Georgia,"Songti SC","SimSun",serif;font-size:clamp(27px,4vw,44px);font-weight:500;line-height:1.24;letter-spacing:-.02em;margin:8px 0 15px}
+.lunar-study p,.lunar-loading{font-size:15px;line-height:1.85;color:#425b53;margin:0}
+.lunar-study .lunar-byline,.lunar-study .lunar-readout-label{font-size:13px;letter-spacing:.04em;color:#6b5838}
+.lunar-station-picker,.lunar-controls,.lunar-points,.lunar-sources,.lunar-downloads{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lunar-station-picker{margin-bottom:16px}
+.lunar-station-picker label{font-size:14px;font-weight:600}
+.lunar-station-picker select,.lunar-controls button,.lunar-points button,.lunar-loading button{border:1px solid #aebfb2;background:#fffef9;padding:8px 12px;min-height:40px;color:#27483c;font-size:14px;border-radius:3px}
+.lunar-controls{margin-left:auto;gap:0}
+.lunar-controls button+button{margin-left:-1px}
+.lunar-controls button[aria-pressed=true]{background:#24493d;color:white;border-color:#24493d}
+.lunar-layout{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(235px,.94fr);border:1px solid #c7d3c6;background:#fffefa}
+.lunar-map{margin:0;align-self:start;min-width:0}
+.lunar-grid{position:relative;line-height:0;width:100%;aspect-ratio:1;isolation:isolate;background:#182c37}
+.lunar-grid>img,.lunar-connector{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated}
+.lunar-connector{pointer-events:none}
+.lunar-grid .lunar-pixel-reader{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:crosshair}
+.lunar-grid .lunar-pixel-reader:focus-visible{outline-offset:-4px}
+.lunar-crosshair{position:absolute;pointer-events:none;width:15px;height:15px;border:2px solid white;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #153c37}
+.lunar-connector line{stroke:white;stroke-width:1.7px;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px #0a1b18)}
+.lunar-grid button.lunar-mark{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-width:0;min-height:0;display:grid;place-items:center;border:0;background:transparent;padding:0}
+.lunar-mark i,.lunar-points i{display:block;width:13px;height:13px;background:#fff6c9;border:2px solid #173a31;box-shadow:0 0 0 1px white;flex-shrink:0}
+.lunar-mark.projected i,.lunar-points i.projected{border-radius:50%}
+.lunar-mark.unrotated i,.lunar-points i.unrotated{transform:rotate(45deg);background:#ec936e}
+.lunar-mark[aria-pressed=true] i{outline:2px solid white;outline-offset:3px}
+.lunar-north{position:absolute;right:9px;top:10px;padding:8px 7px;background:#142c2ae3;color:#fff;font:12px/1.2 sans-serif;letter-spacing:.04em;pointer-events:none}
+.lunar-map figcaption{padding:12px 16px 16px;background:#203b36;color:#f3f2dd;min-height:90px}
+.lunar-map figcaption p{color:#d3e0d6;font-size:12px;line-height:1.7;margin:7px 0 0}
+.lunar-gradient{display:block;height:6px;background:linear-gradient(90deg,#13323b,#2c5656,#63846f,#baab7b,#f3e0b5)}
+.lunar-scale,.lunar-count-key{display:flex;justify-content:space-between;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
+.lunar-count-key span{display:inline-flex;align-items:center;gap:5px}
+.lunar-count-key i{width:12px;height:12px;display:inline-block;border:1px solid #a4b5a9}
+.lunar-count-key .count-0{background:#182c37}.lunar-count-key .count-1{background:#60bba1}.lunar-count-key .count-2{background:#f1cc75}.lunar-count-key .count-3{background:#fff9cd}
+.lunar-readout{padding:clamp(16px,2.5vw,34px);min-width:0;border-left:1px solid #c7d3c6}
+.lunar-readout .lunar-distance{font:500 clamp(36px,5vw,67px)/1.14 Georgia,serif;display:block;color:#204c40;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.lunar-distance small{font-size:.45em}
+.lunar-readout>p{font-size:14px}
+.lunar-points{margin:18px 0 10px}
+.lunar-points button{display:inline-flex;align-items:center;gap:8px}
+.lunar-points button[aria-pressed=true]{background:#e4eee3;border-color:#467355;box-shadow:inset 0 -2px #467355}
+.lunar-points span,.lunar-reading-note button{font-size:13px;color:#315c48}
+.lunar-reading-note button{text-decoration:underline;text-underline-offset:2px}
+.lunar-readout dl{margin:0;font-size:14px}
+.lunar-readout dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #dce2d7;padding:8px 0}
+.lunar-readout dd{text-align:right;margin:0;font-variant-numeric:tabular-nums;color:#193b30}
+.lunar-readout dt,.lunar-readout small:not(.lunar-distance small){color:#546b5d}
+.lunar-readout dd small{display:block;font-size:12px}
+.lunar-readout .lunar-reading-note{margin:14px 0 0;font-size:13px;line-height:1.7;color:#455c50}
+.lunar-note{border-bottom:1px solid #c7d3c6;padding:0}
+.lunar-note summary{cursor:pointer;font-size:16px;font-weight:600;line-height:1.6;min-height:49px;padding:14px 0}
+.lunar-note p{max-width:86ch;margin:2px 0 12px}
+.lunar-note pre,.lunar-table-wrap{overflow:auto;background:#edf2e9;margin:8px 0 14px;padding:10px;max-width:100%;font-size:13px}
+.lunar-note table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.lunar-note th,.lunar-note td{text-align:right;white-space:nowrap;padding:7px 6px;border-bottom:1px solid #c7d3c6}
+.lunar-note th:first-child{text-align:left}
+.lunar-sources{margin:8px 0 16px;gap:5px 18px}
+.lunar-study a{color:#235b49;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.lunar-downloads{padding-top:20px;gap:8px 20px}
+.lunar-downloads a:first-child{background:#254d3d;color:#fff;padding:10px 14px;border-radius:3px;text-decoration:none}
+.lunar-loading{padding:24px}
+@media(max-width:465px){.lunar-study .lunar-intro h3{font-size:clamp(23px,6.15vw,27px);text-wrap:balance}}
+@media(max-width:700px){.lunar-layout{grid-template-columns:1fr}.lunar-readout{border:0;border-top:1px solid #c7d3c6}.lunar-station-picker{gap:9px}.lunar-controls{margin-left:0}.lunar-note summary{font-size:15px}.lunar-study{padding:18px}.lunar-readout dl>div{padding:7px 0}.lunar-count-key{flex-wrap:wrap}.lunar-scale{font-size:11px}}

@@ -234,3 +234,13 @@ React、Vite、TypeScript、Three.js、Lucide 等依赖保留各自包中的许�
 GRB 050315 的事件表和光变文件由 NASA/GSFC 高能天体物理科学档案研究中心 HEASARC 提供。网页的事件天图、分箱图和节选表由本站从这些文件生成。[HEASARC 数据使用条款](https://heasarc.gsfc.nasa.gov/docs/heasarc/data_policy.html)
 
 GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随软件清单提供。[geotiff.js 许可](https://github.com/geotiffjs/geotiff.js/blob/master/LICENSE)
+
+## 2026 年 11 月的飞行、月面与工程档案
+
+- 阿波罗 11 号图像 GPN-2000-001210（鹰号）及 S69-39601（通信席）署名 NASA。图库副本保留全幅，首页和专题封面会裁切显示。[鹰号照片](https://science.nasa.gov/resource/the-eagle-prepares-to-land/) · [通信席照片](https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/) · [NASA 媒体说明](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- 下降记录使用 NASA 公开的任务报告与原始技术通话稿。摘录分别保留印刷页 5-13 和 311–316。着陆后约 15 秒的音频来自 NASA Historical Sounds。MIT 仪器实验室备忘录按原链接引用。[NASA 任务报告](https://ntrs.nasa.gov/citations/19700008096) · [原始通话目录和使用说明](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11trans.html) · [NASA 音频](https://www.nasa.gov/historical-sounds/) · [MIT 工程备忘录](https://www.ibiblio.org/apollo/Documents/CherryApollo11Exegesis.pdf)
+- 罗塞塔三幅 NAVCAM 图像署名 ESA/Rosetta/NAVCAM。首页作局部裁切，档案保留完整登记画面与各图的处理说明，衍生图依同一许可分享。[CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) · [逐幅图像记录](research/media-rosetta-v18.json)
+- OSIRIS 图像、全幅预览与局部数据署名 ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA。全幅预览和局部使用所注裁窗、翻转及亮度映射，衍生图依原许可分享。网页保留窗内原始浮点值。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [PDS 公开产品](https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=RO-C-OSINAC-3-EXT3-67PCHURYUMOV-M34-V3.0) · [搜寻团队论文](https://elib.dlr.de/128369/1/Philae_search_2019.pdf)
+- 地心矢量与观测者表来自 NASA/JPL Horizons。冻结的原始响应保留任务轨迹解、单位及来源信息。[Horizons 手册](https://ssd.jpl.nasa.gov/horizons/manual.html) · [两次查询和来源标识](research/voyager-light-time-v18.json)
+- 月面反射器坐标摘自 Park 等人的 DE440/DE441 论文，坐标与地形比较采用 NAIF/JPL Solar System Dynamics 参考系内核以及 NASA GSFC LOLA Science Team / PDS 的公开网格和覆盖计数。本站制作局部栅格和预览。[Park 等人](https://doi.org/10.3847/1538-3881/abd414) · [LOLA 归档数据](https://doi.org/10.17189/1520642) · [NAIF 月球参考系](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf)
+- 电路板布局取自 SpaceDot 的 AcubeSAT OBC PCB。本站据指定版本重绘局部表层走线、焊盘和过孔以定位模拟测点，保存来源、变更说明与 CERN-OHL-P-2.0 全文。[SpaceDot 原设计](https://gitlab.com/acubesat/obc/obc-pcb) · [本地归属与变更](public/data/project-board-thermal/NOTICE.txt) · [许可文本](public/data/project-board-thermal/CERN-OHL-P-2.0.txt)

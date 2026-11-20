@@ -11,7 +11,7 @@ for(const s of sources){
  for(const key of ['region','language','topics','whatToLookFor','queryExamples','checks'])assert.ok(Array.isArray(s[key])&&s[key].length>0&&s[key].every(x=>typeof x==='string'&&x.trim()),`${s.id}.${key}`);
  assert.ok(['official','research','release','reporting','index'].includes(s.evidenceRole));assert.ok(['active','archive','review'].includes(s.status));
  assert.ok(['page-read','search-result','access-limited'].includes(s.verification.method));assert.ok(s.verification.note.length>10);verification[s.verification.method]=(verification[s.verification.method]||0)+1;
- assert.match(s.reviewedOn,/^\d{4}-\d{2}-\d{2}$/);assert.ok(s.reviewedOn<='2026-11-18');
+ assert.match(s.reviewedOn,/^\d{4}-\d{2}-\d{2}$/);assert.ok(s.reviewedOn<='2026-11-20');
  for(const key of ['feedUrl','searchUrl'])if(s[key])assert.equal(new URL(s[key]).protocol,'https:');
 }
 assert.equal(new Set(sources.map(s=>s.type)).size,5);assert.ok(sources.length>=47);
@@ -21,6 +21,8 @@ assert.equal(match('https://www.nasa.gov/nesc/knowledge-products/nesc-technical-
 assert.equal(match('https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/')?.id,'nasa-smallsat-soa');
 assert.equal(match('https://www.nasa.gov/nesc-example/')?.id,'nasa-news');
 assert.equal(match('https://science.nasa.gov/missions/swift/example/')?.id,'nasa-science');
+assert.equal(match('https://science.nasa.gov/blogs/voyager/2026/11/18/sample/')?.id,'voyager-mission-log');
+assert.equal(match('https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11trans.html')?.id,'apollo11-transcripts');
 assert.equal(match('https://www.jpl.nasa.gov/news/example/')?.id,'jpl-news');
 assert.equal(match('https://nasa.gov.example.org/news/'),undefined);assert.equal(match('not a URL'),undefined);
 const nested=[{...sources[0],id:'general',url:'https://sample.org/'},{...sources[0],id:'news',url:'https://sample.org/news/'}];

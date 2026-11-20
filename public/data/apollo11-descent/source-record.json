@@ -1,0 +1,53 @@
+{
+  "reviewedOn": "2026-11-20",
+  "sources": {
+    "report": {
+      "title": "NASA · Apollo 11 Mission Report，表 5-I 与 §16.2.5",
+      "url": "https://ntrs.nasa.gov/citations/19700008096",
+      "pdf": "https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf",
+      "sha256": "3314d99654ebb2ac3e3ef0ab70a84be9519a5f071cf1362118b2b20a6f161dea"
+    },
+    "voice": {
+      "title": "NASA · Technical Air-to-Ground Voice Transmission，印刷页 311–316",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as11-tec.pdf",
+      "sha256": "d519ee18dfa0c318f39d36a6b6c492f1de286134988e23b594d63f3a18703870"
+    },
+    "memo": {
+      "title": "MIT 仪器实验室 · AG#370-69，1969 年 8 月 4 日，第 1–3 页",
+      "url": "https://www.ibiblio.org/apollo/Documents/CherryApollo11Exegesis.pdf",
+      "sha256": "00201e43829c927e34aa31de321af982f87db324a507f694b38c72a10a5ac105"
+    },
+    "audio": {
+      "title": "NASA Historical Sounds · Eagle Has Landed（着陆后的通话）",
+      "url": "https://www.nasa.gov/historical-sounds/",
+      "file": "https://www.nasa.gov/wp-content/uploads/2015/01/590333main_ringtone_eagleHasLanded_extended.mp3"
+    }
+  },
+  "excerpts": [
+    {
+      "file": "report-table.pdf",
+      "method": "NASA Mission Report, printed 5-13, PDF page 62 (1-based). A complete unmodified page extracted from the NTRS scan.",
+      "sha256": "e3a6b0878d03770c65b04f7a4ecbb739938507e421d04a6b4a0bc438ebb8e473"
+    },
+    {
+      "file": "air-ground.pdf",
+      "method": "NASA Technical Air-to-Ground Voice Transmission, printed pages 311 through 316, PDF pages 313 through 318 (1-based).",
+      "sha256": "e23598f61f5e10b8f9ca8528257524ea5227838d9a38925a2f40a9f00215f395"
+    },
+    {
+      "file": "alarm-table.webp",
+      "method": "Cropped from the NTRS scan (printed 5-13), preserving the five alarm lines. Selection highlight is a separate browser overlay.",
+      "sha256": "0dd22b6d5e696f7b537afdda57832334dede3e891fe7451b30e157be45052900"
+    },
+    {
+      "file": "landed.mp3",
+      "method": "Unedited NASA Historical Sounds file. Post-landing call, not descent alarm audio.",
+      "sha256": "e1c47957a46fced583e9d8b61a0c377f8ad46300137b0bfb59f9f3a95c836c51"
+    },
+    {
+      "file": "event-times.csv",
+      "method": "Reading of the five alarm rows in NASA Table 5-I and approximate PDI offsets in the MIT memorandum opening paragraph. GET in hours:minutes:seconds.",
+      "sha256": "8aeab02aadc5fe8b1a485cea3d9c9160db109aa433b52f22b42adfb792833c86"
+    }
+  ]
+}

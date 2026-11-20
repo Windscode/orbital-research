@@ -1,0 +1,14 @@
+.rosetta-model-config {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 12px; align-items:center; padding: 9px 13px; background: #eaf0e9; border-block: 1px solid #b8c6bf; color:#243b3b}
+.rosetta-model-config [role=group] {display: flex; align-items: center; flex-wrap: wrap; gap: 4px}
+.rosetta-model-config strong {font: 600 11px/1.4 ui-monospace, Consolas, monospace; margin-right: 4px}
+.rosetta-model-config button {min-height: 34px; padding: 5px 9px; background: #fafbf6; border: 1px solid #acbcb4; color: #29423d; font-size: 12px; line-height:1.45}
+.rosetta-model-config button[aria-pressed=true] {border-color: #263d3a; background: #263d3a; color: #fff}
+.rosetta-model-config p {grid-column: 1; margin: 3px 0 0; color: #4b6359; font-size:12px; line-height:1.6}
+.rosetta-model-config .rosetta-release-photo {grid-column:2; grid-row:1/span 2; display:flex; gap:5px; align-items:center; padding:3px 6px 3px 3px; max-width:155px; text-align:left; font-size:11px}
+.rosetta-release-photo img {width:37px; height:37px; object-fit:cover; background:#080b0a}
+.rosetta-model-config button:focus-visible {outline:2px solid #b37942;outline-offset:2px}
+@media(max-width:750px){
+  .rosetta-model-config {grid-template-columns:minmax(0,1fr); gap:5px; padding:8px 10px}
+  .rosetta-model-config .rosetta-release-photo {grid-column:1;grid-row:auto;max-width:none;justify-self:start}
+  .rosetta-release-photo img {width:26px;height:26px}
+}

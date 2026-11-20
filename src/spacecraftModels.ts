@@ -173,12 +173,33 @@ export function buildSpacecraftModel(c:ModelBuilderContext):boolean {
     const ant=part('antenna');dish(ant,[0,-.9,0],.34,[0,-1,0],WHITE);nozzle(ant,[.35,-.7,0],[.7,-1,0],.07);
     const av=part('avionics');bay(av,[0,0,0],[.55,.45,.55]);
   } else if(id==='rosetta'){
-    const b=part('body');box(b,[1.2,1.55,1.1],[0,0,0],GOLD,true);box(b,[1.22,.22,1.12],[0,.66,0],DARK,true);
-    const sol=part('solar');for(const s of [-1,1])wing(sol,s,0,5,.85,1.55,.95);
+    const b=part('body');box(b,[1.2,1.55,1.1],[0,0,0],GOLD,true).name='rosetta-bus';box(b,[1.22,.22,1.12],[0,.66,0],DARK,true);
+    const sol=part('solar');for(const s of [-1,1])wing(sol,s,0,5,1.60,1.25,.95);
     const ant=part('antenna');dish(ant,[0,.1,1.05],.62,[0,.15,1],WHITE);rod(ant,[0,-.2,.5],[0,.1,1.05],.045);
-    const payload=part('payload');box(payload,[.55,.6,.5],[0,-.1,-.87],BLACK,true);for(let i=0;i<3;i++){const a=i*Math.PI*2/3;rod(payload,[0,-.38,-.87],[Math.sin(a)*.38,-.5,-.87+Math.cos(a)*.32],.02);}
-    const prop=part('propulsion');thrusters(prop,.65,-.66,4);for(const x of [-.25,.25])bottle(prop,[x,-.1,0],.2,.65);
-    const ins=part('instruments');for(const x of [-.3,.3]){box(ins,[.3,.23,.3],[x,.9,0],SILVER,true);cyl(ins,.09,.14,[x,1.07,0],BLACK);}rod(ins,[.4,.5,-.45],[.9,.75,-1.8],.015);joint(ins,[.9,.75,-1.8],.07);
+    // Only the orbiter-side mounting surface is represented. The detailed joint and fastener layout is unknown.
+    const mount=part('payload');
+    box(mount,[.66,.67,.065],[0,-.08,-.58],SILVER,true).name='rosetta-retained-interface';
+    box(mount,[.56,.53,.022],[0,-.08,-.622],DARK,true).name='rosetta-mount-surface';
+    const lander=c.group('philae',new THREE.Vector3(0,0,-1.7));
+    const footprint:[number,number][]=[[-.29,-.64],[.29,-.64],[.29,-.97],[.17,-1.15],[-.17,-1.15],[-.29,-.97]];
+    const outline=(y:number):Point3[]=>footprint.map(([x,z])=>[x,y,z]);
+    c.loft(lander,[outline(-.30),outline(.14)],'#455765',true).name='philae-hood';
+    c.loft(lander,[outline(-.34),outline(-.30)],SILVER,true).name='philae-baseplate';
+    box(lander,[.32,.34,.012],[0,-.074,-1.157],BLUE,true).name='philae-solar-face';
+    for(const x of [-.08,0,.08])box(lander,[.006,.34,.014],[x,-.074,-1.161],SILVER,true);
+    box(lander,[.26,.012,.25],[0,.149,-.87],BLUE,true).name='philae-top-solar-face';
+    const feet:Point3[]=[[-.26,-.31,-.91],[.26,-.31,-.91],[0,-.31,-1.14]];
+    for(const foot of feet){
+      rod(lander,[0,-.37,-.88],foot,.018,SILVER).name='philae-stowed-leg';
+      cyl(lander,.048,.018,foot,DARK).name='philae-stowed-foot';
+    }
+    const prop=part('propulsion');thrusters(prop,.65,-.66,4);
+    for(const y of [-.33,.31])bottle(prop,[0,y,0],.22,.22);
+    const ins=part('instruments');
+    box(ins,[.31,.22,.25],[-.26,.87,-.04],SILVER,true).name='osiris-nac-housing';
+    cyl(ins,.10,.16,[-.26,1.06,-.04],DARK).name='osiris-nac-baffle';
+    box(ins,[.24,.18,.22],[.24,.85,.06],SILVER,true).name='osiris-wac-housing';
+    cyl(ins,.082,.08,[.24,.98,.06],DARK).name='osiris-wac-baffle';
   } else if(id==='bepicolombo'){
     const svc=part('service');box(svc,[1.5,1.3,1.4],[0,-1.35,0],WHITE,true);for(const x of [-.3,.3])for(const z of [-.3,.3]){const t=cyl(svc,.15,.06,[x,-2.03,z],DARK);t.name='ion-thruster';}
     const b=part('body');box(b,[1.48,1.4,1.34],[0,.1,0],WHITE,true);box(b,[1.52,1.28,.055],[0,.1,-.7],SILVER,true);for(let i=0;i<12;i++)box(b,[1.45,.02,.08],[0,-.5+i*.105,-.75],WHITE,true);

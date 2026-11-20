@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {loadTypeScript} from './load-typescript.mjs';
+const root=new URL('../',import.meta.url);
+const bytes=name=>readFile(new URL(name,root));
+const json=async name=>JSON.parse(await bytes(name));
+const digest=async name=>createHash('sha256').update(await bytes(name)).digest('hex');
+const apollo=await json('research/apollo-descent-v18.json');
+const dir='public/data/apollo11-descent/';
+const clock=value=>value.split(':').map(Number).reduce((seconds,field)=>60*seconds+field,0);
+const csv=(await bytes(dir+'event-times.csv')).toString().trim().split(/\r?\n/).slice(1);
+assert.equal(apollo.events.length,5);
+assert.deepEqual(apollo.events.map(r=>r.code),[1202,1202,1201,1202,1202]);
+assert.deepEqual(apollo.events.map(r=>r.memoSeconds),[316,356,552,578,594]);
+assert.deepEqual(apollo.events.map(e=>e.get),['102:38:22','102:39:02','102:42:18','102:42:43','102:42:58']);
+assert.deepEqual(apollo.events.map((e,i)=>[i+1,e.program,e.code,e.get,clock(e.get)-clock(apollo.ignitionGET),e.memoSeconds].join(',')),csv);
+assert.equal(clock(apollo.landingGET)-clock(apollo.events[0].get),438);
+assert.equal(apollo.events[3].voice.at(-1)[0],apollo.events[4].voice[0][0]);
+for(const file of (await json(dir+'source-record.json')).excerpts)assert.equal(await digest(dir+file.file),file.sha256,file.file);
+const data=await json('research/voyager-light-time-v18.json');
+const jd='public/data/voyager-light-day/';
+async function original(kind){
+ const entry=data.sources[kind]; assert.equal(await digest(jd+entry.file),entry.sha256);
+ const response=(await json(jd+entry.file)).result;assert.ok(response.includes('Voyager_1_ST+refit2022_m'));
+ return response.split('$$SOE')[1].split('$$EOE')[0].trim().split(/\r?\n/).map(l=>l.split(',').map(s=>s.trim()));
+}
+const vectors=await original('vectors'),observer=await original('observer');
+assert.equal(vectors.length,13);assert.equal(observer.length,13);assert.equal(data.samples.length,13);
+for(const [i,s] of data.samples.entries()){
+ const v=vectors[i],o=observer[i];const t=s.utc.replace('-11-','-Nov-');
+ assert.equal(o[0],t);assert.equal(v[1],'A.D. '+t+':00.0000');
+ const range=Math.hypot(...v.slice(2,5).map(Number));
+ assert.ok(Math.abs(s.rangeKm-range)<.0001);assert.equal(Number(v[9]),s.rangeKm);
+ assert.ok(Math.abs(s.geometricSeconds-range/299792.458)<1e-8);
+ assert.equal(Number(v[8]),s.geometricSeconds);assert.equal(Number(o[5]),s.downlinkMinutes);
+}
+assert.equal((data.samples[4].geometricSeconds-data.samples[4].downlinkMinutes*60).toFixed(3),'4.862');
+const cutout=await bytes('public/images/archive/rosetta-philae-window.f32');
+assert.equal(cutout.length,96*96*4);
+assert.equal(createHash('sha256').update(cutout).digest('hex'),'e837917dfbda515af917324ebf73d746bb9636a3a42b64fe9cdf16852b1ce18b');
+const ros=await json('research/rosetta-philae-v18.json');
+assert.equal(ros.archive.exposureUTC,'2016-09-02T19:59:24.016Z');
+assert.equal(ros.archive.durationSeconds,2.45);
+assert.ok(Math.abs(cutout.readFloatLE(4*(45*96+52))*1e6-2.8892712)<0.000001);
+assert.ok(Math.abs(cutout.readFloatLE(4*(20*96+68))*1e6-4.5469087)<0.000001);
+const {filterStudies}=loadTypeScript(fileURLToPath(new URL('src/studyCatalog.ts',root)));
+for(const [query,id] of [['ＡＰＯＬＬＯ 1201','apollo-descent'],['OSIRIS Philae','rosetta-philae'],['一光日 VECTORS','voyager-light-time'],['测点 KiCad','project-board-probes']])assert.ok(filterStudies('全部',query).some(s=>s.id===id),query);
+console.log('PASS: Apollo 11 report/memo times and excerpts, independent 13-epoch JPL vector norms and receive-time rows, Rosetta radiance crop.');

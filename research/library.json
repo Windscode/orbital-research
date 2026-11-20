@@ -191,7 +191,7 @@
     "category": "数据与环境",
     "kind": "工程软件",
     "summary": "星历、姿态、时间和参考系的任务几何工具包及带版本的内核数据。",
-    "details": "SPICE以版本化内核提供任务几何。一个可核验的起点是CSPICE spkezr_c官方例题：使用de421.bsp，target=MOON、observer=EARTH、ref=J2000、abcorr=NONE，在et=0（2000-01-01 12:00:00 TDB）查询月球相对地球状态；位置以km、速度以km/s输出。NONE得到同一历元的几何状态，适合与相同约定的传播结果比较；LT、CN和含恒星光行差的选项回答不同的观测几何问题，不能仅因数值不同判断某个结果错误。任务内核还须核对目标、覆盖、参考系和加载优先级；姿态或仪器几何可能另需CK、SCLK、FK、IK等，并非加载一个SPK就完整。",
+    "details": "SPICE以版本化内核提供任务几何。一个可核验的起点是CSPICE spkezr_c官方例题：使用de421.bsp，target=MOON、observer=EARTH、ref=J2000、abcorr=NONE，在et=0（2000-01-01 12:00:00 TDB）查询月球相对地球状态；位置以km、速度以km/s输出。NONE得到同一历元的几何状态，适合与相同约定的传播结果比较；LT、CN和含恒星光行差的选项回答不同的观测几何问题，不能仅因数值不同判断某个结果错误。任务内核还须核对目标、覆盖、参考系和加载优先级；姿态或仪器几何可能另需CK、SCLK、FK、IK等，并非加载一个SPK就完整。\n同为“月固系”，动力学常用的主惯性轴与月面制图常用的平均地球/极轴仍有方向差。NAIF 的 2025 年参考系核列出具体帧名与数值 ID。本站将 Apollo 11 的 PA 坐标旋进制图系，再与论文同一位置的第二组数值交叉检查。选择目录中的“月面坐标与制图”可读五台反射器的结果和程序。",
     "tags": [
       "星历",
       "参考系",
@@ -202,7 +202,7 @@
     "url": "https://naif.jpl.nasa.gov/naif/",
     "docsUrl": "https://naif.jpl.nasa.gov/naif/documentation.html",
     "sourceTitle": "NASA JPL NAIF · SPICE Concept / Toolkit Documentation",
-    "verifiedOn": "2026-10-28",
+    "verifiedOn": "2026-11-20",
     "workflow": [
       "数据归档与环境",
       "坐标与时间",
@@ -218,10 +218,10 @@
     ],
     "usageEvidence": [
       {
-        "organization": "NASA JPL NAIF",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://naif.jpl.nasa.gov/naif/",
-        "evidenceType": "项目文档（非采用证明）"
+        "organization": "JPL NAIF / Solar System Dynamics",
+        "context": "DE440 的月固系定义文件逐项列出 MOON_PA_DE440（31008）与 MOON_ME_DE440_ME421（31009）及两者的父子关系。通用名称 MOON_ME 会随加载的内核指向相应实现，重做旧研究时应记录具体内核与帧名。",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
+        "evidenceType": "项目文档"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -230,7 +230,8 @@
       "官方例题该时刻的位置约为(−291608.385310,−266716.832947,−76102.487147) km，速度约为(0.6435313868,−0.6660876862,−0.3013257043) km/s。逐分量比较前先确认内核版本、查询参数和单位，记录平台与数值差异。",
       "再查询et=3600、7200、10800秒并与官方表格比较，检查时间步长及目标相对观察者的方向约定。不要只比较距离范数，否则轴顺序或符号错误可能被掩盖。",
       "只改变abcorr为LT，记录与NONE的差值并解释发射/接收时刻意义；动力学状态验证保留NONE，观测图像配准则按实际光路选择修正。",
-      "接入任务归档时保存meta-kernel、加载顺序、覆盖窗口与文件校验值。加入姿态和仪器前先验证相关参考系连接及CK/SCLK覆盖，覆盖不足应报告失败而非插入任意默认姿态。"
+      "接入任务归档时保存meta-kernel、加载顺序、覆盖窗口与文件校验值。加入姿态和仪器前先验证相关参考系连接及CK/SCLK覆盖，覆盖不足应报告失败而非插入任意默认姿态。",
+      "若输入为月面地标，直接从文献取以米计的 DE440 PA 坐标。加载 moon_de440_250416.tf，取 tkfram(31009) 的固定矩阵，确认父系 31008，将矩阵转置后左乘输入。Apollo 11 的东经应为 23.473071°。通用 pxform 路径另加载该 FK 指定的二进制姿态 PCK，并以 ET=0 复核同一旋转。"
     ],
     "selectionQuestions": [
       "需要的是已有任务几何查询，还是尚未飞行任务的动力学预测？",
@@ -241,9 +242,21 @@
       {
         "title": "NAIF CSPICE · spkezr_c, geometric Moon/Earth example",
         "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/spkezr_c.html"
+      },
+      {
+        "title": "Park 等 · 表 1 的月面反射器双坐标",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440_and_de441.pdf#page=4"
+      },
+      {
+        "title": "NAIF · 固定参考系矩阵的方向",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/tkfram_c.html"
+      },
+      {
+        "title": "NAIF · DE440 月固系文件",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf"
       }
     ],
-    "starterWorkflowStatus": "已核对NAIF官方例题参数及公布的六维状态；本站尚未运行本地CSPICE，不把文档参考值描述为本次计算输出。"
+    "starterWorkflowStatus": "地月六维状态例保留 NAIF 的文档参考值。独立的月面制图案例已运行 CSPICE N0067，分别用 tkfram 和 pxform 核对固定旋转，再对照 Park 等人表 1 的五组坐标。"
   },
   {
     "id": "jsbsim",
@@ -373,7 +386,7 @@
     "url": "https://github.com/CS-SI/Orekit",
     "docsUrl": "https://test.orekit.org/site-orekit-12.0.1/apidocs/org/orekit/estimation/measurements/AbstractMeasurement.html",
     "sourceTitle": "CS GROUP · Orekit Official Repository / Overview",
-    "verifiedOn": "2026-10-28",
+    "verifiedOn": "2026-11-20",
     "workflow": [
       "坐标与时间",
       "轨道传播",
@@ -389,10 +402,10 @@
     ],
     "usageEvidence": [
       {
-        "organization": "Orekit / CS GROUP",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://github.com/CS-SI/Orekit",
-        "evidenceType": "项目文档（非采用证明）"
+        "organization": "Neuraspace / EISCAT / ESA ESOC",
+        "context": "2025 年欧洲空间碎片大会论文第 3.1 节写明，Neuraspace 的多源数据关联项目选用 Orekit 作为飞行动力学基础库。项目接收光学、雷达和激光观测，入库前统一单位和参考系。资料支持这个项目的实现，未给出所有商业服务的版本或配置。",
+        "sourceUrl": "https://conference.sdo.esoc.esa.int/proceedings/sdc9/paper/250/SDC9-paper250.pdf",
+        "evidenceType": "机构公开应用记录"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -882,7 +895,7 @@
         "sourceUrl": "https://www.mathworks.com/videos/how-nasa-modeled-artemis-i-in-matlab-and-simulink--1671048095326.html",
         "publisher": "MathWorks（供应商案例）",
         "evidenceDate": "2022-12-14",
-        "evidenceType": "官方案例",
+        "evidenceType": "相关软件平台案例",
         "accessedAt": "2026-10-25 05:39:21 UTC"
       },
       {
@@ -891,7 +904,7 @@
         "sourceUrl": "https://www.mathworks.com/company/user_stories/lockheed-martin-space-systems-uses-a-real-time-simulator-to-automate-mars-reconnaissance-orbiter-development.html",
         "publisher": "MathWorks（供应商具名客户案例）",
         "evidencePeriod": "MRO 开发与早期运营历史；网页未标明确发布日期",
-        "evidenceType": "官方案例",
+        "evidenceType": "相关软件平台案例",
         "accessedAt": "2026-10-25 04:58:00 UTC"
       },
       {
@@ -2522,9 +2535,15 @@
       "ros2"
     ],
     "sourceTitle": "NASA JPL · 官方产品与项目资料",
-    "verifiedOn": "2026-11-04",
+    "verifiedOn": "2026-11-20",
     "accessedAt": "2026-10-25 04:48:17 UTC",
     "usageEvidence": [
+      {
+        "organization": "NASA JPL · Ingenuity",
+        "context": "JPL 的项目文档用机智号列出两个独立部署，直升机和基站各有拓扑与可执行文件，可以在同一工程共享组件。它具体说明了这套框架如何用于一项真实任务。",
+        "sourceUrl": "https://fprime.jpl.nasa.gov/latest/docs/user-manual/overview/proj-dep/",
+        "evidenceType": "官方任务资料"
+      },
       {
         "organization": "NASA JPL",
         "context": "JPL 官方概览列出 Ingenuity、Lunar Flashlight 等 F Prime 项目；采用证明限定于所列项目，不外推至任意任务或新增模块。",
@@ -2747,13 +2766,13 @@
       "earthdata"
     ],
     "sourceTitle": "NASA PDS · 官方产品与项目资料",
-    "verifiedOn": "2026-11-04",
+    "verifiedOn": "2026-11-20",
     "usageEvidence": [
       {
-        "organization": "NASA PDS",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://pds.nasa.gov/",
-        "evidenceType": "项目文档（非采用证明）"
+        "organization": "NASA GSFC LOLA Science Team / PDS Geosciences",
+        "context": "LRO LOLA 的圆柱图幅提供分离的高程（LDEM）与计数（LDEC）产品。对应的标签可核查网格、观测时段、参考球和采样位宽。本站按原文件的字节范围裁取五组相同地理窗口，并逐格回读两个产品。",
+        "sourceUrl": "https://doi.org/10.17189/1520642",
+        "evidenceType": "任务数据与仪器文档"
       },
       {
         "organization": "NASA PDS Atmospheres Node",
@@ -2767,13 +2786,28 @@
       "先按标签读行数、固定记录长度、列、单位与特殊值。D04P1 是 8×26 字节、三列；D05T1 是 821×15 字节、两列。PDS3 的 LBL 不能当作 PDS4 XML 交给 PDS4 专用解析器。",
       "逐行保留原时间和原行号。P1 第三列是传感器自身温度；T1 有 54 个 8 s 间隔。未知时钟不补成 UTC，也不按行号把两个仪器拼接。",
       "只先做可追溯的单产品处理：mbar×100→Pa，或 K−273.15→°C；区间端点差商须使用实际时间差。核对 errata 与 uncert 的适用文件，不能把 P2/P3 误差预算套给 P1/T1。",
-      "用本站观测页导出选区，再下载独立 Python 直接读取原 TAB 复算。记录来源摘要、单位、时间定义、选区和处理规则；需要环境静压或大气模型时另补冲压修正及仪器校准。"
+      "用本站观测页导出选区，再下载独立 Python 直接读取原 TAB 复算。记录来源摘要、单位、时间定义、选区和处理规则；需要环境静压或大气模型时另补冲压修正及仪器校准。",
+      "月球制图使用另一组 PDS3 产品。先下载成对的 LDEM/LDEC 标签，核对经度方向、极轴基准和网格范围。1024 像元/度的计数图是 8 位。核实实际 IMG 长度 471,859,200 字节后，按每行 30,720 字节寻址，保留两份标签和两个波段各自的意义。"
     ],
-    "starterWorkflowStatus": "Galileo ASI 原文件已保存；本站读取与单序列统计有独立复算。未运行完整仪器校准。",
+    "starterWorkflowStatus": "Galileo ASI 原始序列已独立复算。LRO LOLA 的五处月面窗口已从任务 IMG 产品读出，和导出的双波段 GeoTIFF 逐格核对。",
     "selectionQuestions": [
       "这是 PDS3 标签还是 PDS4 标签，解析器是否匹配？",
       "字段是原始仪器输出、标定量还是派生模型？绝对时钟、质量标志和误差预算是否真的适用于这张表？",
       "科学产品能否约束当前模型，还是仅提供任务背景？"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "NASA PDS · Galileo ASI 文件与说明",
+        "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Galileo/asi.html"
+      },
+      {
+        "title": "PDS · 阿波罗 11 附近的 LOLA 高程标签",
+        "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_1024_00n_15n_000_030.lbl"
+      },
+      {
+        "title": "PDS · 对应的 LOLA 测点计数标签",
+        "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldec_1024_00n_15n_000_030.lbl"
+      }
     ]
   },
   {
@@ -3332,6 +3366,12 @@
     "limitations": "主要定位为可视化框架，不能替代完整遥控后端、可靠归档、任务认证或飞控软件；数据有效性与缺测展示需自行设计。",
     "usageEvidence": [
       {
+        "organization": "NASA Ames · VIPER 地面运行中心",
+        "context": "NASA 的 VIPER 运行说明把 Open MCT 放在地面任务运行中心，供团队查看月球车数据。用户手册里的 VIPER_SIMULATOR 示例来自仿真遥测。此处记录的是地面系统设计及示例数据的身份。",
+        "sourceUrl": "https://science.nasa.gov/mission/viper/lunar-operations/",
+        "evidenceType": "官方任务资料"
+      },
+      {
         "organization": "NASA JPL / Ames",
         "context": "官方主页说明基于 Open MCT 的软件用于 JPL 多任务数据可视化和 Ames 月球车任务概念开发；未据此声称特定在轨系统版本。",
         "sourceUrl": "https://nasa.github.io/openmct/",
@@ -3357,8 +3397,14 @@
       "需要数据展示框架，还是完整遥控系统？",
       "历史数据和实时数据的字段与时间域是否一致？"
     ],
-    "verifiedOn": "2026-10-26",
-    "starterWorkflowStatus": "本站研究建议；未在本站执行外部工具"
+    "verifiedOn": "2026-11-20",
+    "starterWorkflowStatus": "本站研究建议；未在本站执行外部工具",
+    "starterWorkflowSources": [
+      {
+        "title": "NASA · Open MCT 用户手册及 VIPER_SIMULATOR 示例",
+        "url": "https://nasa.github.io/openmct/static/files/Open_MCT_Users_Guide.pdf"
+      }
+    ]
   },
   {
     "id": "openc3-cosmos",
@@ -3927,7 +3973,7 @@
     "url": "https://github.com/DOI-USGS/ISIS3",
     "docsUrl": "https://isis.astrogeology.usgs.gov/",
     "sourceTitle": "USGS · ISIS 官方文档、README 与 LICENSE.md",
-    "verifiedOn": "2026-10-26",
+    "verifiedOn": "2026-11-20",
     "workflow": [
       "任务影像导入",
       "辐射与几何校准",
@@ -3943,6 +3989,12 @@
     ],
     "usageEvidence": [
       {
+        "organization": "LRO · 窄角相机地形产品组",
+        "context": "LROC 团队给出 Isis 和 Osiris 火山穹丘的 5 米地形产品，列出原始图像 M183339507、M183353803。流程中由 ISIS 导入、辐射校正并输出图像与几何参数，随后由 SOCET SET 做摄影测量平差与立体地形提取。两种软件分担的工作可从该产品页追溯。",
+        "sourceUrl": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_ISISOSIRIS",
+        "evidenceType": "机构公开应用记录"
+      },
+      {
         "organization": "USGS Astrogeology Science Center",
         "context": "USGS 官方文档介绍面向 NASA 与国际行星任务影像的开源处理能力，包含多种历史和现役任务仪器。该证据说明地面数据处理用途。",
         "sourceUrl": "https://isis.astrogeology.usgs.gov/",
@@ -3950,17 +4002,31 @@
       }
     ],
     "starterWorkflow": [
-      "在受支持环境安装固定版本，设置 ISIS 数据区，仅下载实验所需任务辅助数据。",
-      "选择一个官方教程支持的仪器产品，保存原始标签、产品 ID 和获取日期。",
-      "按该仪器流程完成导入、相应校准、相机几何及投影，记录每条命令和核文件。",
-      "检查单位、NoData、地图投影和控制点误差，保留原始与处理后产品的对照。"
+      "对照 LROC 产品页，记录两条 NAC 图像 ID M183339507 与 M183353803。它们用于制作 5 米地形产品，还可分别查左右相机及图像采集时刻。",
+      "先判别所取的 PDS 产品等级。USGS 的 lronac2isis 接收未校准的 EDR 图像。若已是 CDR 或 RDR，按该程序文档改用 pds2isis 摄取。误把已校准产品再做一遍辐射校正会改变数值含义。",
+      "对于 EDR，按 USGS 的 NAC 流程保存每步使用的校准资料、相机与轨道内核。LROC 团队在辐射校正后把图像和几何关键词交给 SOCET SET，后者通过重叠区同名点、地面控制点和相机几何约束立体模型。",
+      "产品页列有地形格网、正射影像与置信图。复核时记录地形采样间隔、使用的 LOLA 剖面与覆盖范围。单张阴影地形图只能展示地貌，独立高程检查仍需参考剖面和误差说明。"
     ],
     "selectionQuestions": [
       "目标任务和仪器是否被所安装版本支持？",
       "需要辐射校准、相机模型或地图投影中的哪些环节？",
       "能否保存辅助数据和完整命令记录，使地图产品可重新生成？"
     ],
-    "starterWorkflowStatus": "基于官方文档设计的研究步骤；本站未安装或实测该工具。"
+    "starterWorkflowStatus": "已按任务组实际发布的地形产品及 USGS 程序手册核对处理顺序。5 米是归档产品的像元尺度；本站没有重跑这两景影像的立体解算。",
+    "starterWorkflowSources": [
+      {
+        "title": "LROC · Isis / Osiris 穹丘地形产品与输入影像",
+        "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_ISISOSIRIS"
+      },
+      {
+        "title": "USGS · NAC 原始影像导入参数与产品等级",
+        "url": "https://isis.astrogeology.usgs.gov/dev/Application/presentation/Tabbed/lronac2isis/lronac2isis.html"
+      },
+      {
+        "title": "Henriksen 等 · LROC 立体地形制作与误差分析",
+        "url": "https://doi.org/10.1016/j.icarus.2016.05.012"
+      }
+    ]
   },
   {
     "id": "geant4",
@@ -4819,7 +4885,7 @@
     "category": "数据与环境",
     "kind": "开源工具",
     "summary": "核对 GeoTIFF 的投影、像元步长、数据类型与 NoData，按原行列裁取研究区。",
-    "details": "gdalinfo 输出尺寸、投影、仿射变换和各波段类型。记录像素窗口时，先列偏移、再行偏移，宽和高以像元计。gdal_translate 的 -srcwin 保留原位置对应的地理参考。在没有 -outsize 或重投影的情况下，可以对单通道直接按原网格取样。QA 整数是标志容器；显示图层的颜色拉伸不应写回 QA。",
+    "details": "gdalinfo 输出尺寸、投影、仿射变换和各波段类型。记录像素窗口时，先列偏移、再行偏移，宽和高以像元计。gdal_translate 的 -srcwin 保留原位置对应的地理参考。在没有 -outsize 或重投影的情况下，可以对单通道直接按原网格取样。QA 整数是标志容器；显示图层的颜色拉伸不应写回 QA。\n打开月球派生产品时，先读坐标参考系的球体半径、中央经线、仿射变换与 FRAME 元数据。浏览器给出的五幅月球窗口采用独立的月球等距圆柱定义，未经重采样。GeoTIFF 内两个波段的整数值分别是原高程 DN 和每格测点数。",
     "tags": [
       "遥感",
       "GeoTIFF",
@@ -4832,7 +4898,7 @@
     "url": "https://gdal.org/",
     "docsUrl": "https://gdal.org/en/stable/programs/gdal_translate.html",
     "sourceTitle": "GDAL 官方文档",
-    "verifiedOn": "2026-11-18",
+    "verifiedOn": "2026-11-20",
     "workflow": [
       "遥感产品质量",
       "原栅格裁窗"
@@ -4846,9 +4912,10 @@
     "starterWorkflow": [
       "gdalinfo -json east.tif：在本站下载的东侧窗口中检查 384×384、UInt16、5 个波段与 EPSG:32649。若下载名为 Landsat7-east.tif，使用该文件名。",
       "从整景 QA_PIXEL 提取相同窗口：gdal_translate -srcwin 6250 4600 384 384 原景_QA_PIXEL.TIF east-qa.tif。将原景文件名换成下载文件的实际名称。",
-      "核对 east-qa.tif 与站内五波段窗口的第 4 波段。按 bit 0 统计填充值，预期 58,716 个。"
+      "核对 east-qa.tif 与站内五波段窗口的第 4 波段。按 bit 0 统计填充值，预期 58,716 个。",
+      "在月面制图复算包中运行 gdalinfo apollo11.tif。尺寸为 96 × 96，两个 Int16 波段。原图高程乘 0.5 得到米数，第二波段保存 LDEC 计数，0 次有具体物理含义。月面参考球是 1,737,400 米，在 GIS 中误指定为地球坐标会改变图上位置和距离。"
     ],
-    "starterWorkflowStatus": "命令按 GDAL 官方手册编写。本站样本由使用 GDAL 的 Rasterio 实际裁取并逐像元回读。",
+    "starterWorkflowStatus": "命令按 GDAL 官方手册编写。本站样本由使用 GDAL 的 Rasterio 实际裁取并逐像元回读。 月图案例通过 Rasterio 调用 GDAL 3.12.2 实际写入和回读 GeoTIFF，命令行读图步骤供读者交叉检查。",
     "starterWorkflowSources": [
       {
         "title": "GDAL · gdalinfo",
@@ -4857,6 +4924,10 @@
       {
         "title": "GDAL · gdal_translate 的窗口选项",
         "url": "https://gdal.org/en/stable/programs/gdal_translate.html"
+      },
+      {
+        "title": "GDAL · PDS3 原始栅格与分离标签",
+        "url": "https://gdal.org/en/stable/drivers/raster/pds.html"
       }
     ],
     "usageEvidence": [
@@ -4887,7 +4958,7 @@
     "url": "https://rasterio.readthedocs.io/",
     "docsUrl": "https://rasterio.readthedocs.io/en/stable/topics/windowed-rw.html",
     "sourceTitle": "Rasterio 官方文档",
-    "verifiedOn": "2026-11-18",
+    "verifiedOn": "2026-11-20",
     "workflow": [
       "像元读数",
       "公开观测复核"
@@ -4901,9 +4972,10 @@
     "starterWorkflow": [
       "将专题中的东侧和近中线 GeoTIFF 保存到本地，直接用 rasterio.open 打开文件。",
       "读取 ds.read(4) 的 QA 数组，对 ((qa & 1) != 0).sum() 计数。东侧与中线分别有 58,716 和 40 个填充值。",
-      "用 ds.xy(row,col) 得到选中像元中心的投影坐标。使用下载的脚本读取整景，再以完全相同的窗口重建两个样本。"
+      "用 ds.xy(row,col) 得到选中像元中心的投影坐标。使用下载的脚本读取整景，再以完全相同的窗口重建两个样本。",
+      "重开 apollo11.tif，读取 FRAME、transform 和两个 band 的 description。把制图系经纬度交给同一月球投影，然后 ds.index(x,y) 先给行、后给列。转换后的反射器所在格为局部 (58,58)，两个波段为 −3855 和 0；高程是 −1927.5 米，计数说明该格可以来自插值。"
     ],
-    "starterWorkflowStatus": "本例已用 Rasterio 对原景裁取、写出并重新打开，逐像元比较全部五个波段。",
+    "starterWorkflowStatus": "本例已用 Rasterio 对原景裁取、写出并重新打开，逐像元比较全部五个波段。 在月面制图案例中，Rasterio 1.5.2 写出两波段 GeoTIFF，再与 10 份 PDS 原始数据窗口逐格比对。",
     "starterWorkflowSources": [
       {
         "title": "Rasterio · Window 与地理变换",
@@ -4912,6 +4984,10 @@
       {
         "title": "USGS · 原始质量标记",
         "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands"
+      },
+      {
+        "title": "Rasterio · 行列与地理坐标的转换",
+        "url": "https://rasterio.readthedocs.io/en/stable/topics/transforms.html"
       }
     ],
     "usageEvidence": [
@@ -4976,6 +5052,74 @@
         "sourceUrl": "https://www.ipac.caltech.edu/doi/10.26131/IRSA698",
         "evidenceType": "官方数据产品"
       }
+    ]
+  },
+  {
+    "id": "proj",
+    "title": "PROJ / pyproj",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "accessModel": "open",
+    "language": "C / C++ · Python · 命令行",
+    "license": "PROJ 为 X/MIT 许可，pyproj 为 MIT 许可。",
+    "url": "https://proj.org/",
+    "docsUrl": "https://proj.org/en/stable/operations/projections/eqc.html",
+    "sourceTitle": "PROJ 项目 · 等距圆柱投影与软件说明",
+    "verifiedOn": "2026-11-20",
+    "tags": [
+      "月球制图",
+      "投影",
+      "参考球",
+      "坐标转换"
+    ],
+    "workflow": [
+      "行星制图",
+      "坐标交接",
+      "栅格查值"
+    ],
+    "summary": "将带天体、坐标基准和单位的经纬度转换到 GIS 地图坐标。本站用其把五台月面反射器定位到 LOLA 的原始网格。",
+    "details": "PROJ 提供制图投影与坐标变换，pyproj 是其 Python 接口。本案例以 SPICE 输出的月心经纬度为起点。先在参考系层面完成主惯性轴到制图轴的旋转，再由 PROJ 把经纬度投影到以米为单位的月球平面，最后由 Rasterio 查询所属像元。\n对本例而言，标注经度为东、中央经线为 180°、参考球半径为 1,737,400 米，都直接决定投影坐标的意义。导入地球 EPSG 坐标系会引入另一个天体的尺度。等距圆柱投影中相邻像元的平面间距相同，而当地东西地表间距随纬度变化。",
+    "inputs": "月面制图轴下的东经和月心纬度（度）、月球参考球半径（米）、经度范围、标准纬线与中央经线。",
+    "outputs": "投影平面 x/y（米）与投影定义。像元行列由该图幅的仿射变换给出。",
+    "limitations": "pyproj.Proj 只在指定投影与对应的地理坐标间转换。主惯性轴到平均地球方向的旋转、仪器姿态、时间和影像质量层需要各自的资料。",
+    "usageEvidence": [
+      {
+        "organization": "PROJ 项目",
+        "context": "eqc 文档给出标准纬线、中央经线、球体和单位参数。定义当地月球投影时可在同一参考球上正、逆变换，结果可交给能读 GeoTIFF 的 GIS。",
+        "sourceUrl": "https://proj.org/en/stable/operations/projections/eqc.html",
+        "evidenceType": "官方功能文档"
+      }
+    ],
+    "alternatives": [
+      "spice",
+      "gdal",
+      "rasterio"
+    ],
+    "starterWorkflowStatus": "本例已运行 PROJ 9.8.1 / pyproj 3.8.0。五台反射器的正向投影、栅格行列与按 PDS 标签另算的索引一致。",
+    "starterWorkflow": [
+      "在月面制图复算包中保留原图签。从中取得投影 SIMPLE CYLINDRICAL、1024 像元/度、东经和半径 1737.4 千米。",
+      "构造 pyproj.Proj('+proj=eqc +lat_ts=0 +lat_0=0 +lon_0=180 +R=1737400 +units=m')；调用时先传东经，再传纬度，以度为单位。",
+      "把 Apollo 11 还原为制图轴下的东经 23.473071°、北纬 0.673449°，计算投影 x/y 后传给已打开窗口的 ds.index(x,y)。局部行、列应为 (58,58)，整幅图原始列、行为 (24036,14670)。",
+      "用保留的未旋转坐标重复查询。此时整幅图原始列、行变为 (24017,14649)，可从两组结果区分上游角坐标错误与下游行列交换。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "PROJ · eqc 参数与正逆变换",
+        "url": "https://proj.org/en/stable/operations/projections/eqc.html"
+      },
+      {
+        "title": "pyproj · Proj 调用与角度单位",
+        "url": "https://pyproj4.github.io/pyproj/stable/api/proj.html"
+      },
+      {
+        "title": "PROJ · 官方授权说明",
+        "url": "https://proj.org/en/stable/about.html"
+      }
+    ],
+    "selectionQuestions": [
+      "接到的角坐标使用哪个天体和哪套制图轴？",
+      "输出是投影米、像元序号还是像元中心坐标？",
+      "是否需要把上下游的参考球、投影定义与坐标轴方向一并交付？"
     ]
   }
 ]

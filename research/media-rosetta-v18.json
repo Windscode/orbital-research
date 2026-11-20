@@ -1,0 +1,143 @@
+[
+  {
+    "id": "rosetta-agilkia-navcam",
+    "title": "67P 双叶彗核与 Agilkia 着陆区",
+    "vehicleIds": [
+      "rosetta"
+    ],
+    "src": "/images/archive/rosetta-agilkia-navcam.webp",
+    "alt": "黑暗太空中两块相连的彗核，一侧的凹地和亮岩脊投下长影，较小叶顶部为预定着陆区。",
+    "caption": "2014 年 11 月 6 日，罗塞塔从距彗核中心 30.5 千米处拍摄四帧 NAVCAM 影像。拼图约 3.7 × 3.2 千米、每像元 2.6 米。Agilkia 位于较小叶凹地上缘。",
+    "credit": "ESA/Rosetta/NAVCAM",
+    "kind": "实拍影像",
+    "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/10/cometwatch-6-november-target-locked/",
+    "assetUrl": "https://blogs.esa.int/rosetta/files/2014/11/ESA_Rosetta_NAVCAM_141106_Mosaic.jpg",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "licenseNote": "ESA 已拼接、旋转并裁边。本站保留发布方构图，转为 WebP，沿用 CC BY-SA 3.0 IGO。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain"
+  },
+  {
+    "id": "rosetta-agilkia-before",
+    "title": "Agilkia 首次接地前 · 15:30:32 UTC",
+    "vehicleIds": [
+      "rosetta"
+    ],
+    "src": "/images/archive/rosetta-agilkia-before.png",
+    "alt": "黑白彗表照片中圆圈标出首次接地区，圈右上有可供比较的小石块。用圆圈右上方的石块作地标，记住圈中心的地貌纹理。",
+    "caption": "2014 年 11 月 12 日 15:30:32 UTC，NAVCAM 距表面约 15 千米，每像元约 1.3 米。用圆圈右上方的石块作地标，记住圈中心的地貌纹理。",
+    "credit": "ESA/Rosetta/NAVCAM",
+    "kind": "实拍影像",
+    "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/14/philaes-first-touchdown-seen-by-rosetta/",
+    "assetUrl": "https://blogs.esa.int/rosetta/files/2014/11/CAMA20141112153032snip_paint.png",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "licenseNote": "CC BY-SA 3.0 IGO。保留 ESA 飞行动力学团队发布的原始 PNG 和圈注。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain",
+    "lessonIds": [
+      "event-time-reconstruction"
+    ]
+  },
+  {
+    "id": "rosetta-agilkia-after",
+    "title": "Agilkia 首次接地后 · 15:35:32 UTC",
+    "vehicleIds": [
+      "rosetta"
+    ],
+    "src": "/images/archive/rosetta-agilkia-after.png",
+    "alt": "黑白彗表照片中圆圈标出首次接地区，圈右上有可供比较的小石块。同一地带出现暗斑，团队将它解释为首次接地的痕迹，可能有尘埃被扬起。",
+    "caption": "2014 年 11 月 12 日 15:35:32 UTC，NAVCAM 距表面约 15 千米，每像元约 1.3 米。同一地带出现暗斑，团队将它解释为首次接地的痕迹，可能有尘埃被扬起。",
+    "credit": "ESA/Rosetta/NAVCAM",
+    "kind": "实拍影像",
+    "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/14/philaes-first-touchdown-seen-by-rosetta/",
+    "assetUrl": "https://blogs.esa.int/rosetta/files/2014/11/CAMA20141112153532snip_paint.png",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "licenseNote": "CC BY-SA 3.0 IGO。保留 ESA 飞行动力学团队发布的原始 PNG 和圈注。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain",
+    "lessonIds": [
+      "event-time-reconstruction"
+    ]
+  },
+  {
+    "id": "rosetta-philae-leg",
+    "title": "Abydos · 岩缘露出的一根支腿",
+    "vehicleIds": [
+      "rosetta"
+    ],
+    "src": "/images/archive/rosetta-philae-leg.webp",
+    "alt": "左侧明亮巨石与后方阴影交界有一根上宽下窄的支腿，右侧圆形插图放大同一位置。",
+    "caption": "2016 年 8 月 30 日，OSIRIS 窄角相机距菲莱的脚约 2.5 千米，每像元约 4.6 厘米。巨石挡住机身，任务团队拉伸阴影亮度并在插图中放大露出的支腿。",
+    "credit": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA",
+    "kind": "实拍影像",
+    "sourceUrl": "https://www.mps.mpg.de/Rosetta-image-archive-complete",
+    "assetUrl": "https://www.mps.mpg.de/5382552/original-1529582549.jpg",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseNote": "MPS 发布的图已做暗部拉伸并带指示圈。本站转换为 WebP，完整保留图形和署名，沿用 CC BY-SA 4.0。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain",
+    "lessonIds": [
+      "observability"
+    ]
+  },
+  {
+    "id": "rosetta-abydos-full",
+    "title": "OSIRIS 全幅 · 菲莱所在的岩壁",
+    "vehicleIds": [
+      "rosetta"
+    ],
+    "src": "/images/archive/rosetta-abydos-full.jpg",
+    "alt": "相机视场内遍布粗糙的岩面和碎块，菲莱在最右侧、略高于画面水平中线的阴影内。",
+    "caption": "2016 年 9 月 2 日 19:59:24 UTC，OSIRIS 窄角相机橙色滤光片曝光 2.45 秒。此图是同一 2048 × 2048 产品的 PDS 全幅浏览图，适合定位岩壁和选取暗区。",
+    "credit": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA",
+    "kind": "实拍影像",
+    "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=RO-C-OSINAC-3-EXT3-67PCHURYUMOV-M34-V3.0",
+    "assetUrl": "https://pdssbn.astro.umd.edu/holdings/ro-c-osinac-3-ext3-67pchuryumov-m34-v3.0/browse/n20160902t195755254id30f22.jpg",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseNote": "PDS 档案浏览 JPEG 与本站文件字节相同。OSIRIS 团队影像使用 CC BY-SA 4.0。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain",
+    "lessonIds": [
+      "data-provenance"
+    ]
+  },
+  {
+    "id": "rosetta-philae-window",
+    "title": "Philae · 从定标影像读出的着陆器",
+    "vehicleIds": [
+      "rosetta"
+    ],
+    "src": "/images/archive/rosetta-philae-window.webp",
+    "alt": "灰度方形像元构成横卧的方形机身，右侧向上的细长支腿和下方脚盘可见，岩面在左下角最亮。",
+    "caption": "站内直接从同次曝光的 FITS 辐亮度图裁取 96 × 96 像元，统一对数显示暗部。方形机身与伸出的两根支腿可辨，像元约 5 厘米。显示图按最近邻放大，保留采样边界。",
+    "credit": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA",
+    "kind": "实拍影像",
+    "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=RO-C-OSINAC-3-EXT3-67PCHURYUMOV-M34-V3.0",
+    "assetUrl": "https://pdssbn.astro.umd.edu/holdings/ro-c-osinac-3-ext3-67pchuryumov-m34-v3.0/data/fit/n20160902t195755254id30f22.fit",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseNote": "本站从 32 位浮点定标数据截取暗区、翻转纵轴、设置黑白点并放大为 WebP。衍生图与所附浮点窗口均沿用 CC BY-SA 4.0。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain",
+    "lessonIds": [
+      "data-provenance"
+    ]
+  },
+  {
+    "id": "rosetta-philae-descent",
+    "title": "离开母船的菲莱 · 三根支腿已经展开",
+    "vehicleIds": [
+      "rosetta"
+    ],
+    "src": "/images/archive/rosetta-philae-descent.webp",
+    "alt": "黑色太空中独立飞行的菲莱机身受阳光照亮，三条细长的着陆支腿和天线伸向外侧。",
+    "caption": "2014 年 11 月 12 日 10:23 UTC，母船 OSIRIS 窄角相机在分离约 1 小时 48 分钟后记录独立下降的菲莱，三根展开的着陆支腿和天线可见。",
+    "credit": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA",
+    "kind": "实拍影像",
+    "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/",
+    "assetUrl": "https://blogs.esa.int/rosetta/files/2014/11/ESA_Rosetta_OSIRIS_NAC_Farewell_Philae_2.png",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseNote": "站内保留 ESA/Rosetta/MPS OSIRIS 发布构图，转为 WebP 并在图注中署名，沿用 OSIRIS 影像档案 CC BY-SA 4.0。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain"
+  }
+]

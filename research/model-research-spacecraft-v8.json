@@ -607,40 +607,67 @@
   },
   {
     "id": "rosetta",
-    "configuration": "Philae 分离前；两条五片太阳翼展开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "罗塞塔携带菲莱与释放后的两种母船构型",
+    "reviewedOn": "2026-11-20",
     "changes": [
-      "以方箱平台和十片长太阳阵替换通用短双翼",
-      "高增益天线与 Philae 放在相对两面"
+      "将母船侧安装面与可分离的菲莱划为两个独立部件。分离前使用收拢支腿的外形。",
+      "依据平台翼展、每翼面积和天线直径调整三者比例。窄角与广角相机均保留在母船。"
     ],
     "features": [
       {
-        "title": "相对面的天线与 Philae",
-        "detail": "ESA 明确天线在平台一侧、着陆器在相反侧；模型按这一关系组织。",
+        "title": "留在母船的支承安装面",
+        "detail": "MSS 在巡航时固定菲莱，并在 2014 年 11 月 12 日释放它。团队分别列出留在母船的支承设备和着陆器的质量。本模型以一块安装面表示母船侧，其位置在高增益天线的相反一侧。",
         "partId": "payload",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-006-9138-2"
       },
       {
-        "title": "五片一翼",
-        "detail": "每翼五片、两翼总跨度约 32 m，强调深空太阳能平台的巨大翼展。",
+        "title": "随菲莱离开的机身与三条支腿",
+        "detail": "08:35 UTC 菲莱与母船分离。这里显示携带状态下收拢的三条腿。10:23 UTC 罗塞塔的独立照片已拍到三条腿展开，下降形态可以用实拍核对。",
+        "partId": "philae",
+        "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/"
+      },
+      {
+        "title": "OSIRIS 的两台相机都随母船飞行",
+        "detail": "窄角相机 NAC 的视场约 2.2°，广角相机 WAC 的视场约 12°。两者都在轨道器上。2016 年 9 月辨认岩壁下菲莱的正是 NAC。",
+        "partId": "instruments",
+        "sourceUrl": "https://www.mps.mpg.de/en/rosetta/osiris"
+      },
+      {
+        "title": "母船两翼各有五块太阳板",
+        "detail": "两翼端到端约 32 米，每翼面积约 32 平方米。高增益天线直径 2.2 米，可在整机图中与翼展比较。相机持续指向目标时，太阳翼与天线可分别调整朝向。",
         "partId": "solar",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
-      },
-      {
-        "title": "载荷与平台分层",
-        "detail": "科学仪器位于平台上方，服务设备位于下部，避免一个无分区的圆柱替代。",
-        "partId": "body",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
       }
     ],
     "uncertainties": [
-      "显示 Philae 尚未分离的外观，不代表彗星表面状态。",
-      "翼片尺寸、展开铰链和着陆器折叠腿均经简化。"
+      "模型对照 2014 年 11 月 12 日释放前后的部件归属。安装面、折叠支腿与相机外壳采用功能外形，未测量连接孔、铰链及相机安装角。",
+      "太阳翼和高增益天线的转角仅用于观察。独立下降和 Abydos 横卧时的实际姿态请查相应阶段的实拍。",
+      "下载的 GLB 是分离前整机。隐藏名为 philae 的节点可得到分离后的母船，payload 节点表示保留的支承安装面。"
     ],
     "sources": [
       {
-        "title": "ESA · Rosetta 平台、太阳翼和 Philae 布局",
+        "title": "ESA · 平台尺度、天线与太阳翼",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      },
+      {
+        "title": "Bibring 等 · 着陆器与留在轨道器的支持设备",
+        "url": "https://link.springer.com/article/10.1007/s11214-006-9138-2"
+      },
+      {
+        "title": "Ulamec 等 · 菲莱设计与 MSS 功能",
+        "url": "https://elib.dlr.de/122213/1/JIMIS_Philae_Ulamec_final.pdf"
+      },
+      {
+        "title": "着陆团队 · 分离时刻与支腿展开遥测",
+        "url": "https://elib.dlr.de/101083/1/IAC-15A342x28653_Philae.pdf"
+      },
+      {
+        "title": "ESA · 10:23 UTC 下降实拍",
+        "url": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/"
+      },
+      {
+        "title": "MPS · OSIRIS 两台相机",
+        "url": "https://www.mps.mpg.de/en/rosetta/osiris"
       }
     ]
   },

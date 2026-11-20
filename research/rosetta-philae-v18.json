@@ -1,0 +1,74 @@
+{
+  "title": "菲莱停在了哪块岩石下面？",
+  "intro": "2014 年 11 月 12 日，菲莱在 Agilkia 首次触地，反弹后飞了约两小时，停在彗核另一处岩壁下。近两年后，团队才从轨道器照片中辨出机身。把三次观测排在一起，可以看清每一次究竟拍到了什么。",
+  "frames": [
+    {
+      "id": "touchdown", "date": "2014.11.12", "label": "首次触地",
+      "instrument": "NAVCAM · 导航相机", "scale": "约 1.3 米 / 像元",
+      "title": "五分钟之内，Agilkia 多了一块暗斑",
+      "reading": "在两帧之间来回切换。先对准标圈右上侧的小石块，再看圈内地面的变化。后帧多出一块暗斑。轨道器距离表面约 15 千米，一米级机身在这组图里还占不到一个完整像元。",
+      "conclusion": "暗斑为发生接触提供了证据。扬尘是团队提出的解释。两帧都有成对的像元瑕疵，不能把它们连成飞行轨迹。菲莱随后离开这里，最终停在 Abydos。",
+      "sources": ["touch", "descent"]
+    },
+    {
+      "id": "leg", "date": "2016.08.30", "label": "岩缘的支腿",
+      "instrument": "OSIRIS · 窄角相机", "scale": "约 4.6 厘米 / 像元",
+      "title": "岩石把一米宽的机身挡住了",
+      "reading": "沿亮岩块左边缘向上看。圈内的细线顶端略宽，右侧圆形插图放大了这个特征。相机距脚端只有约 2.5 千米，仪器团队已提亮阴影，岩缘后方仍只露出一根支腿。",
+      "conclusion": "7 月的一处候选亮点曾被近照辨明为岩上的冰。仅凭亮点或单条细线很难做同样的判定。搜寻团队又安排了两次飞越，希望从巨石边缘的缺口看进岩壁下方。",
+      "sources": ["leg", "search"]
+    },
+    {
+      "id": "identified", "date": "2016.09.02", "label": "辨出机身",
+      "instrument": "OSIRIS · 窄角相机", "scale": "约 5 厘米 / 像元",
+      "title": "岩缘后面的机身和两根支腿",
+      "reading": "全幅最右侧的小框覆盖 96 × 96 个原始像元。切到暗部局部，先找中间的方形面板，再沿右侧的长亮线看到脚端，另一只脚在下方。调节白点可以看清阴影，也可以看到左下方亮岩先失去纹理。",
+      "conclusion": "这一次，每像元代表的地面尺度比 8 月 30 日还略大。角度改变后，多件符合菲莱外形的部件出现在同一处。影像于 9 月 4 日下传，团队次日公布辨认结果。",
+      "sources": ["search", "labelled", "record"]
+    }
+  ],
+  "observations": [
+    {
+      "label": "地面视角", "instrument": "CIVA 与 ROLIS",
+      "text": "CIVA 在最终停稳后从机身侧面拍照。最先公布的两帧拼图中，自己的脚和紧邻的岩壁同框。ROLIS 则朝下拍摄下降景象。团队把下降图中的巨石与轨道图对应起来，重建的是首次接地的方位。最终地点还得从终点周边另找匹配。",
+      "sources": ["civa", "descent"]
+    },
+    {
+      "label": "雷达测距", "instrument": "CONSERT",
+      "text": "轨道器和着陆器都带有 CONSERT。无线电传播时间、轨道器位置和彗核形状共同限定了一个可行区域。马赛天体物理实验室与法国航天局曾给出相差 14 米的候选点。搜寻论文把这项差异归因于双方使用了不同的形状模型与定位分辨率。到看清机身时，团队才把雷达圈定的区域对应到了具体岩壁。",
+      "sources": ["paper", "search"]
+    },
+    {
+      "label": "着陆器遥测", "instrument": "电源与中继链路",
+      "text": "2014 年末，彗星约 12.4 小时自转一周，Abydos 每次只有约 1.3 小时日照。机内温度超过 −45 °C 且可用功率超过 5.5 W，计算机才具备启动条件。功率达到 9 W 后按预设每半小时监听五分钟，发射还要再留出约 10 W。电池本身要升到 0 °C 才能充电。",
+      "sources": ["ess", "sunlight"]
+    }
+  ],
+  "radio": "即便菲莱已经醒来，罗塞塔也得在收听时段越过当地岩壁形成的地平线，并进入着陆器天线的可见方向。2015 年 6 月 13 日收到的 343 个状态数据包证明电源和无线电曾同时工作。7 月 9 日曾建立 22 分钟双向链路，该彗星日共收回 246 个状态包。没有收到回信的时段，仅凭地面记录无法区分遮挡、收听时序和可用功率。",
+  "archive": {
+    "product": "N20160902T195755254ID30F22.FIT",
+    "exposureUTC": "2016-09-02T19:59:24.016Z", "durationSeconds": 2.45,
+    "exposureFilter": "FFP-Vis_Orange", "width": 2048, "height": 2048,
+    "data": "/images/archive/rosetta-philae-window.f32", "window": 96,
+    "displayLeft": 1952, "displayTop": 842,
+    "unit": "W m⁻² sr⁻¹ nm⁻¹",
+    "rawSHA256": "3b519dd0933a1b9a830dee695bd35d6d2004b1e20eef4981af8f23136398c44b",
+    "cutoutSHA256": "e837917dfbda515af917324ebf73d746bb9636a3a42b64fe9cdf16852b1ce18b",
+    "points": [{"name":"机身面板","x":52,"y":45},{"name":"长支腿脚端","x":68,"y":20},{"name":"邻近阴影","x":38,"y":34}]
+  },
+  "sources": {
+    "touch": {"label":"ESA 飞行动力学组 · 首次触地的两帧", "url":"https://blogs.esa.int/rosetta/2014/11/14/philaes-first-touchdown-seen-by-rosetta/"},
+    "descent": {"label":"任务团队 · 飞行与接地重建", "url":"https://blogs.esa.int/rosetta/2015/11/12/reconstructing-philaes-flight-across-the-comet/"},
+    "leg": {"label":"MPS · 8 月 30 日的支腿", "url":"https://www.mps.mpg.de/Rosetta-image-archive-complete"},
+    "search": {"label":"ESA 搜寻负责人 · 飞越视角与候选位置", "url":"https://blogs.esa.int/rosetta/2016/09/28/the-story-behind-finding-philae/"},
+    "paper": {"label":"搜寻团队论文 · 位置与姿态的交叉核对", "url":"https://elib.dlr.de/128369/1/Philae_search_2019.pdf"},
+    "labelled": {"label":"ESA · 最终照片的部件标注", "url":"https://www.esa.int/media/philae-close-up-labelled"},
+    "record": {"label":"NASA PDS · OSIRIS M34 定标档案", "url":"https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=RO-C-OSINAC-3-EXT3-67PCHURYUMOV-M34-V3.0"},
+    "fits": {"label":"完整 FITS · 16.0 MiB", "url":"https://pdssbn.astro.umd.edu/holdings/ro-c-osinac-3-ext3-67pchuryumov-m34-v3.0/data/fit/n20160902t195755254id30f22.fit"},
+    "pdsLabel": {"label":"同帧 PDS 标签 · 字段与单位", "url":"https://pdssbn.astro.umd.edu/holdings/ro-c-osinac-3-ext3-67pchuryumov-m34-v3.0/data/fit/n20160902t195755254id30f22.lbl"},
+    "iac": {"label":"IAC 搜寻报告 · 第 4 页的产品标识", "url":"https://elib.dlr.de/107216/1/IAC-2016-%20Manuscript_final.pdf"},
+    "civa": {"label":"CIVA 团队 · 着陆点的前两帧", "url":"https://blogs.esa.int/rosetta/2014/11/13/welcome-to-a-comet/"},
+    "sunlight": {"label":"任务现场 · 各太阳能板的日照时长", "url":"https://blogs.esa.int/rosetta/2014/11/14/how-and-where-is-philae/"},
+    "ess": {"label":"中继系统团队 · Acta Astronautica §8.5", "url":"https://elib.dlr.de/102524/1/1-s2.0-S0094576515004609-main.pdf"}
+  }
+}

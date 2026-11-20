@@ -409,6 +409,12 @@
       "label": "遥感质量位与覆盖",
       "domain": "methods",
       "level": 2
+    },
+    {
+      "id": "event-time-reconstruction",
+      "label": "事件与接收时刻",
+      "domain": "methods",
+      "level": 2
     }
   ],
   "edges": [
@@ -1743,6 +1749,24 @@
       "to": "earth-observation-quality",
       "type": "validation",
       "reason": "用缺测掩膜检查载荷降级后真正失去的覆盖区域。"
+    },
+    {
+      "from": "data-provenance",
+      "to": "event-time-reconstruction",
+      "type": "prerequisite",
+      "reason": "先区分任务报告、工程备忘录与原始转写的来源。"
+    },
+    {
+      "from": "frames-and-time",
+      "to": "event-time-reconstruction",
+      "type": "prerequisite",
+      "reason": "先识别任务时钟、历元和接收时刻。"
+    },
+    {
+      "from": "fdir",
+      "to": "event-time-reconstruction",
+      "type": "validation",
+      "reason": "用独立通话记录与任务事件表复查告警处置过程。"
     }
   ],
   "paths": [
@@ -2011,6 +2035,16 @@
         "data-provenance",
         "fdir",
         "earth-observation-quality"
+      ]
+    },
+    {
+      "id": "mission-event-records",
+      "title": "从档案重建任务事件",
+      "description": "分辨资料来源、时间尺度与任务中实际发生或被记录的事件。",
+      "nodeIds": [
+        "data-provenance",
+        "frames-and-time",
+        "event-time-reconstruction"
       ]
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "europa-clipper": {
+    "title": "Europa Clipper 任务专题",
+    "href": "#/research?view=mission"
+  },
+  "apollo-11": {
+    "title": "阿波罗 11 号下降档案",
+    "href": "#/research?view=apollo11"
+  }
+}

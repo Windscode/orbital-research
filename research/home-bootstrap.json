@@ -1,6 +1,11 @@
 {
   "briefings": [
     {
+      "id": "voyager-one-light-day",
+      "title": "旅行者 1 号抵达一光日，地球收到了什么？",
+      "date": "2026-11-19"
+    },
+    {
       "id": "euclid-dr1-foundation",
       "title": "Euclid 发布 DR1‑Foundation：从巡天图像选到具体产品",
       "date": "2026-11-12"
@@ -9,11 +14,6 @@
       "id": "neo-surveyor-sunshade-power-2026",
       "title": "NEO Surveyor：遮阳罩为什么还承担供电",
       "date": "2026-10-26"
-    },
-    {
-      "id": "centaur-artemis-development-2026",
-      "title": "ULA 公布面向 Artemis 的 Centaur 上面级开发计划",
-      "date": "2026-10-23"
     }
   ]
 }

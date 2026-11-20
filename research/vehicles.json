@@ -5924,10 +5924,10 @@
   {
     "id": "rosetta",
     "name": "Rosetta · 罗塞塔号",
-    "organization": "ESA · Airbus",
+    "organization": "ESA · Astrium Germany 总承包",
     "type": "彗星伴飞轨道器",
-    "status": "历史任务档案 · 以所引资料版本为准",
-    "summary": "罗塞塔以大型太阳翼支撑远日距离工作，并在不规则、活动的彗星附近实施伴飞与着陆器释放。它的建模价值在于弱引力、非球形引力场、太阳辐射压和喷气扰动的竞争，不能把彗星附近飞行直接当作地球卫星圆轨道的缩小版本。",
+    "status": "任务已结束 · 2004–2016",
+    "summary": "罗塞塔一路跟随 67P 彗星接近太阳。它既是从上方拍摄岩壁的观测平台，也是菲莱与地球间的中继站。2014 年的接地暗斑、2015 年的无线电回信和 2016 年阴影中的两根支腿，记录了它在三个截然不同的位置和时刻得到的线索。",
     "dimensions": [
       {
         "label": "平台尺寸",
@@ -5943,7 +5943,7 @@
     "publicData": [
       {
         "parameter": "发射",
-        "value": "2004 年",
+        "value": "2004 年 3 月 2 日",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Frequently_asked_questions"
       },
       {
@@ -5960,25 +5960,40 @@
         "parameter": "推进器",
         "value": "24 台双组元 10 N 推进器",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      },
+      {
+        "parameter": "单翼面积与分段",
+        "value": "每翼约 32 m²，5 块板",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      },
+      {
+        "parameter": "太阳阵输出（ESA 平台表）",
+        "value": "3.4 AU 处 850 W，5.25 AU 处 395 W",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      },
+      {
+        "parameter": "着陆器质量（ESA 平台表）",
+        "value": "约 100 kg",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
       }
     ],
     "inference": [
       {
-        "parameter": "小天体近距离动力学 · 简化动力学",
-        "method": "以指定形状模型或低阶引力模型传播轨迹，同时加入太阳辐射压。改变质量面积比和喷气扰动假设，评估近距离轨迹的敏感性，并用独立的着陆器状态处理释放事件。",
-        "assumptions": "先固定本条目的任务阶段和构型，以公开几何及事件作为边界；未公开的质量分配、惯量和控制参数设为待估区间，不作为厂家实测值。",
-        "uncertainty": "外形与任务结果不能唯一识别内部参数。模型须记录初值、单位、坐标系与数据版本，并用未参与拟合的资料检验。"
+        "parameter": "地形遮挡与拍摄角度",
+        "method": "以轨道器的三个拍摄日期为比较条件，分别标记首次接地、岩缘局部可见和岩壁下机身可见。对一幅图先预测可见部件，再用另一拍摄角度检查。",
+        "assumptions": "近旁岩缘需要比菲莱机身更细的局地地形。搜索团队的形状模型把岩缘近似为平滑的边。",
+        "uncertainty": "2016 年 8 月 30 日，一只脚越过岩缘。9 月 2 日从边缘的缺口看进去才露出机身。把模型网格造成的遮挡当作实地遮挡，会误弃候选点。"
       },
       {
-        "parameter": "部件质量与姿态耦合 · 工程示意",
-        "method": "依据本页结构分解为箱形平台、大型双太阳翼、可转向高增益天线、Philae 着陆器接口等子系统，给出各自质量和安装位置的区间。通过质量加权位置与平行轴定理构造重心、惯量；分别改变部件质量和展开状态，对姿态响应与任务约束做敏感性分析。",
-        "assumptions": "采用刚体与集总部件近似；只有来源明确的部件功能标作公开结构，内部布置和材料厚度按工程示意处理。",
-        "uncertainty": "结果属于可复算的研究先验；缺少质量账本、柔性模态或热参数时，不能声称还原真实飞行器。"
+        "parameter": "光照、储能与中继窗口",
+        "method": "在着陆点的本地地平线上分别检查太阳、罗塞塔能否出现，另外按遥测文献的温度与功率条件区分启动、监听、发射。用真实收到数据包的时段核对两种窗口是否重合。",
+        "assumptions": "太阳能板和中继天线各有不同的朝向。2014 年末每个彗星日约 1.3 小时光照，只适用于当时的地方条件。",
+        "uncertainty": "沉默不能唯一指示停机。链路建立还取决于轨道器的收发设备和天线方向。两个有联络的时刻之间，设备状态必须保留为未知。"
       }
     ],
     "limitations": [
-      "示意模型用于识别结构和研究边界，不是制造图纸或厂家 CAD；公开图像不能确定全部内部尺寸。",
-      "本页年份表示所述型号的重要首次飞行或发射年份；不同任务批次的配置、质量、软件和工作状态可能不同。"
+      "站内三维提供菲莱释放前与释放后的母船构型。观察独立下降和 Abydos 的停姿时，有各自阶段的 OSIRIS 实拍可供对照。",
+      "相机标尺反映特定视线附近的近似地面采样。岩壁有高度差和倾角，直接用图上距离乘每像元 5 厘米只能估计投影长度。"
     ],
     "sources": [
       {
@@ -5990,52 +6005,58 @@
         "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Frequently_asked_questions"
       }
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-11-20",
     "year": 2004,
     "country": "欧洲",
     "family": "深空探测器",
     "mission": "伴飞彗星 67P 并部署 Philae 着陆器",
     "history": [
-      "罗塞塔在 2004 年发射，经过长途航行后与彗星 67P 会合，开展持续观测并释放 Philae 着陆器。与一次高速飞掠相比，伴飞提供了观察彗星活动随日距变化的机会，同时也要求持续处理目标附近复杂的动力学环境。",
-      "平台两侧的大型太阳翼为较远太阳距离下的工作提供能源，可转向天线支持对地通信，另一侧安装着陆器。科学仪器通常面向彗星，而太阳翼和天线有独立方向需求，这使结构布局与姿态规划必须联合考虑，不能只固定一个观察视角。",
-      "研究应从不规则小天体引力与太阳辐射压的相对量级开始，再加入简化喷气扰动与导航误差。着陆器释放可独立分析初始速度散布和地形约束；若缺少形状模型与局部环境资料，结果只能表示教学情景而非真实着陆重建。"
+      "2004 年 3 月 2 日从地球出发，罗塞塔曾进行约 31 个月的深空休眠。2014 年 1 月 20 日唤醒时，距目标还有约 900 万千米。8 月 6 日抵达距彗核约 100 千米处后，团队用六周制图，选定较小叶上的 J 点，后来命名为 Agilkia。",
+      "11 月 12 日，菲莱下降约七小时，先在 Agilkia 碰到地面，随后反弹。团队用下降影像定位巨石、用脚部接触信号判定落脚顺序、用磁场测量重建转动。在飞行轨迹上，这几种资料各自提供了不同的约束。",
+      "2016 年搜寻期间，有些视角里岩块的冰和着陆器支腿同样明亮。搜寻人员发现模型中平滑的岩缘实际上有缺口，才争取到 9 月 2 日的新视角。那天的轨道预报仍有约 50 米位置偏差，菲莱出现在全幅画面的右缘。"
     ],
     "systems": [
       {
         "name": "箱形平台",
-        "function": "上部承载科学仪器，下部提供平台服务。",
+        "function": "铝制箱体分为载荷支持模块和平台支持模块，科学仪器安装在上部，平台设备集中在基部。背阳的侧面与背面适合布置散热器和可调百叶窗。",
         "evidence": "公开结构",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
       },
       {
         "name": "大型双太阳翼",
-        "function": "支持远日距离供电并可调整指向。",
+        "function": "左右各五片，每翼约 32 平方米。两翼均能绕轴转动约 ±180°。太阳阵跟踪太阳时，安装在平台上的相机仍可指向彗面。",
         "evidence": "公开结构",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
       },
       {
         "name": "可转向高增益天线",
-        "function": "维持对地通信。",
+        "function": "直径 2.2 米的对地高增益天线位于轨道器侧面。菲莱到罗塞塔另有中继收发系统，两段链路的可见条件不同。",
         "evidence": "公开结构",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
       },
       {
-        "name": "Philae 着陆器接口",
-        "function": "在巡航与伴飞阶段携带子探测器。",
+        "name": "MSS 机械支持系统",
+        "function": "巡航期间保持两器相连。释放后母船侧的支承设备留在罗塞塔，菲莱独立下降。模型把安装面和着陆器本体分开，以便和分离前后的影像对应。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-006-9138-2"
+      },
+      {
+        "name": "Philae 着陆器",
+        "function": "2014 年 11 月 12 日 08:35 UTC 释放。OSIRIS 于 10:23 UTC 记录到独立飞行的机身及已展开的三条支腿。",
+        "evidence": "任务实拍",
+        "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/"
       },
       {
         "name": "推进器组",
-        "function": "支持轨迹与姿态控制。",
+        "function": "24 台 10 N 推进器承担轨迹和姿态调整。中央推力筒周围布置两只贮箱，上部为燃料、下部为氧化剂。",
         "evidence": "公开结构",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
       },
       {
-        "name": "彗星观测载荷",
-        "function": "测量表面、尘埃与气体环境。",
+        "name": "OSIRIS 窄角相机",
+        "function": "2016 年 9 月 2 日这一帧通过橙色滤光片采样，2048 × 2048，积分 2.45 秒。归档产品以光谱辐亮度表示每个样本，浏览 JPEG 为同次曝光的显示用图。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+        "sourceUrl": "https://pdssbn.astro.umd.edu/holdings/ro-c-osinac-3-ext3-67pchuryumov-m34-v3.0/data/fit/n20160902t195755254id30f22.lbl"
       }
     ],
     "model": {
@@ -6071,10 +6092,17 @@
         },
         {
           "id": "payload",
-          "name": "Philae 着陆器接口",
-          "description": "在巡航与伴飞阶段携带子探测器。",
+          "name": "母船侧安装座（MSS）",
+          "description": "标出巡航时着陆器与母船的机械接口。分离后母船侧的支承设备留在罗塞塔上，外形只表示安装区域。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-006-9138-2"
+        },
+        {
+          "id": "philae",
+          "name": "Philae 着陆器（收拢）",
+          "description": "含独立机身、太阳能外罩与三条收拢的支腿。它在 08:35 UTC 离开母船，随后展开支腿。分离后母船视图将整组移出。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+          "sourceUrl": "https://elib.dlr.de/122213/1/JIMIS_Philae_Ulamec_final.pdf"
         },
         {
           "id": "propulsion",
@@ -6085,53 +6113,106 @@
         },
         {
           "id": "instruments",
-          "name": "彗星观测载荷",
-          "description": "测量表面、尘埃与气体环境。",
+          "name": "OSIRIS 窄角与广角相机",
+          "description": "轨道器上的 NAC 和 WAC 两台相机分别观察彗核表面与周边环境。安装位置和外壳为功能示意。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+          "sourceUrl": "https://www.mps.mpg.de/en/rosetta/osiris"
         }
       ],
       "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
       "review": {
         "id": "rosetta",
-        "configuration": "Philae 分离前；两条五片太阳翼展开",
-        "reviewedOn": "2026-10-26",
+        "configuration": "罗塞塔携带菲莱与释放后的两种母船构型",
+        "reviewedOn": "2026-11-20",
         "changes": [
-          "以方箱平台和十片长太阳阵替换通用短双翼",
-          "高增益天线与 Philae 放在相对两面"
+          "将母船侧安装面与可分离的菲莱划为两个独立部件。分离前使用收拢支腿的外形。",
+          "依据平台翼展、每翼面积和天线直径调整三者比例。窄角与广角相机均保留在母船。"
         ],
         "features": [
           {
-            "title": "相对面的天线与 Philae",
-            "detail": "ESA 明确天线在平台一侧、着陆器在相反侧；模型按这一关系组织。",
+            "title": "留在母船的支承安装面",
+            "detail": "MSS 在巡航时固定菲莱，并在 2014 年 11 月 12 日释放它。团队分别列出留在母船的支承设备和着陆器的质量。本模型以一块安装面表示母船侧，其位置在高增益天线的相反一侧。",
             "partId": "payload",
-            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-006-9138-2"
           },
           {
-            "title": "五片一翼",
-            "detail": "每翼五片、两翼总跨度约 32 m，强调深空太阳能平台的巨大翼展。",
+            "title": "随菲莱离开的机身与三条支腿",
+            "detail": "08:35 UTC 菲莱与母船分离。这里显示携带状态下收拢的三条腿。10:23 UTC 罗塞塔的独立照片已拍到三条腿展开，下降形态可以用实拍核对。",
+            "partId": "philae",
+            "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/"
+          },
+          {
+            "title": "OSIRIS 的两台相机都随母船飞行",
+            "detail": "窄角相机 NAC 的视场约 2.2°，广角相机 WAC 的视场约 12°。两者都在轨道器上。2016 年 9 月辨认岩壁下菲莱的正是 NAC。",
+            "partId": "instruments",
+            "sourceUrl": "https://www.mps.mpg.de/en/rosetta/osiris"
+          },
+          {
+            "title": "母船两翼各有五块太阳板",
+            "detail": "两翼端到端约 32 米，每翼面积约 32 平方米。高增益天线直径 2.2 米，可在整机图中与翼展比较。相机持续指向目标时，太阳翼与天线可分别调整朝向。",
             "partId": "solar",
-            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
-          },
-          {
-            "title": "载荷与平台分层",
-            "detail": "科学仪器位于平台上方，服务设备位于下部，避免一个无分区的圆柱替代。",
-            "partId": "body",
             "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
           }
         ],
         "uncertainties": [
-          "显示 Philae 尚未分离的外观，不代表彗星表面状态。",
-          "翼片尺寸、展开铰链和着陆器折叠腿均经简化。"
+          "模型对照 2014 年 11 月 12 日释放前后的部件归属。安装面、折叠支腿与相机外壳采用功能外形，未测量连接孔、铰链及相机安装角。",
+          "太阳翼和高增益天线的转角仅用于观察。独立下降和 Abydos 横卧时的实际姿态请查相应阶段的实拍。",
+          "下载的 GLB 是分离前整机。隐藏名为 philae 的节点可得到分离后的母船，payload 节点表示保留的支承安装面。"
         ],
         "sources": [
           {
-            "title": "ESA · Rosetta 平台、太阳翼和 Philae 布局",
+            "title": "ESA · 平台尺度、天线与太阳翼",
             "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+          },
+          {
+            "title": "Bibring 等 · 着陆器与留在轨道器的支持设备",
+            "url": "https://link.springer.com/article/10.1007/s11214-006-9138-2"
+          },
+          {
+            "title": "Ulamec 等 · 菲莱设计与 MSS 功能",
+            "url": "https://elib.dlr.de/122213/1/JIMIS_Philae_Ulamec_final.pdf"
+          },
+          {
+            "title": "着陆团队 · 分离时刻与支腿展开遥测",
+            "url": "https://elib.dlr.de/101083/1/IAC-15A342x28653_Philae.pdf"
+          },
+          {
+            "title": "ESA · 10:23 UTC 下降实拍",
+            "url": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/"
+          },
+          {
+            "title": "MPS · OSIRIS 两台相机",
+            "url": "https://www.mps.mpg.de/en/rosetta/osiris"
           }
         ]
       }
-    }
+    },
+    "dataProducts": [
+      {
+        "name": "OSIRIS · 2016 年 9 月 2 日的定标 FITS",
+        "description": "含 2048 × 2048 个浮点样本。可读取 DATE-OBS、滤光片、曝光，以及阴影中菲莱所在的小块原始辐亮度。",
+        "url": "https://pdssbn.astro.umd.edu/holdings/ro-c-osinac-3-ext3-67pchuryumov-m34-v3.0/data/fit/n20160902t195755254id30f22.fit"
+      },
+      {
+        "name": "PDS 同帧标签 · 观测与几何字段",
+        "description": "START_TIME 和 STOP_TIME 给出曝光起止。TARGET_CENTER_DISTANCE 指向彗核中心，不能直接当作到照片中着陆器的距离。",
+        "url": "https://pdssbn.astro.umd.edu/holdings/ro-c-osinac-3-ext3-67pchuryumov-m34-v3.0/data/fit/n20160902t195755254id30f22.lbl"
+      },
+      {
+        "name": "NAVCAM · 接地前后原始发布图",
+        "description": "15:30:32 和 15:35:32 UTC 的两帧带对照标记，另有第三幅飞行动力学重建位置图。",
+        "url": "https://blogs.esa.int/rosetta/2014/11/14/philaes-first-touchdown-seen-by-rosetta/"
+      },
+      {
+        "name": "ESS 中继系统 · 重启条件与联络记录",
+        "description": "第 8.5 节区分唤醒、监听、发射和充电的门槛，并给出 2015 年实际建立链路后传回的数据包数量。",
+        "url": "https://elib.dlr.de/102524/1/1-s2.0-S0094576515004609-main.pdf"
+      }
+    ],
+    "studyQuestions": [
+      "保持实拍几何条件，比较 8 月 30 日的 4.6 厘米/像元和 9 月 2 日的约 5 厘米/像元，哪一次给出更多可辨部件？根据岩缘与可见脚端解释差别。",
+      "保持一个像元的位置固定，调高局部图的显示白点。对比屏幕灰度和定标辐亮度，记录哪个量发生改变，再说明为何不能把发布 JPEG 的灰度直接当成科学单位。"
+    ]
   },
   {
     "id": "bepicolombo",

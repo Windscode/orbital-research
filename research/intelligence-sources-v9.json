@@ -78,7 +78,12 @@
     "verification": {
       "method": "page-read",
       "note": "已打开并确认新版任务博客入口。"
-    }
+    },
+    "matchPrefixes": [
+      "/blogs/",
+      "/mission/",
+      "/missions/"
+    ]
   },
   {
     "id": "jpl-news",
@@ -2439,5 +2444,89 @@
     "matchPrefixes": [
       "/dr/"
     ]
+  },
+  {
+    "type": "机构与任务",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "evidenceRole": "official",
+    "reviewedOn": "2026-11-20",
+    "id": "voyager-mission-log",
+    "name": "NASA · Voyager 任务运行日志",
+    "url": "https://science.nasa.gov/blogs/voyager/",
+    "status": "active",
+    "topics": [
+      "深空通信",
+      "载波与遥测",
+      "工程运行"
+    ],
+    "description": "直接查旅行者两艘探测器的排障更新。每条分别记录团队发现的症状、当时的工作假说和后来确认的结果。",
+    "whatToLookFor": [
+      "哪座深空网天线收到了什么",
+      "信号到地球的日期与飞行事件的日期",
+      "后续更新是否给出了故障原因"
+    ],
+    "queryExamples": [
+      "site:science.nasa.gov/blogs/voyager/ \"carrier\""
+    ],
+    "checks": [
+      "用任务日志确认观测状态，再与新闻稿中的结果及日期对照。",
+      "分开记录 Voyager 1 与 Voyager 2。"
+    ],
+    "cadence": "任务团队发布运行更新时",
+    "accessNote": "已阅读 2026-11-18 的载波与数据问题记录，并核对 11-19 新闻稿。",
+    "matchPrefixes": [
+      "/blogs/voyager/"
+    ],
+    "verification": {
+      "method": "page-read",
+      "note": "已阅读 2026-11-18 的载波与数据问题记录，并核对 11-19 新闻稿。"
+    }
+  },
+  {
+    "type": "机构与任务",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "evidenceRole": "official",
+    "reviewedOn": "2026-11-20",
+    "id": "apollo11-transcripts",
+    "name": "NASA · Apollo 11 原始通话稿目录",
+    "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11trans.html",
+    "status": "archive",
+    "topics": [
+      "地空通话",
+      "任务时标",
+      "历史任务记录"
+    ],
+    "description": "收录技术地空通话、公共事务解说和指令舱机内录音的逐字稿。可用任务日、小时和通信席位定位到原始发言。",
+    "whatToLookFor": [
+      "哪一路录音有这句话",
+      "页码、任务时钟与说话人",
+      "任务报告里另行记录的设备事件"
+    ],
+    "queryExamples": [
+      "site:nasa.gov \"Apollo 11\" \"Technical Air-to-Ground\""
+    ],
+    "checks": [
+      "原始转录与后来的校订、访谈分开引用。",
+      "设备告警与读出代码的时刻要分别核对。"
+    ],
+    "cadence": "历史归档，资料迁移或引用时复核",
+    "accessNote": "已核对原稿目录，并对读 NASA 技术通话扫描件第 311–316 页。",
+    "matchPrefixes": [
+      "/wp-content/uploads/static/history/alsj/a11/"
+    ],
+    "verification": {
+      "method": "page-read",
+      "note": "已核对原稿目录，并对读 NASA 技术通话扫描件第 311–316 页。"
+    }
   }
 ]

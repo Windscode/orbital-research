@@ -1,5 +1,83 @@
 [
   {
+    "id": "voyager-one-light-day",
+    "title": "旅行者 1 号抵达一光日，地球收到了什么？",
+    "category": "深空探测",
+    "date": "2026-11-19",
+    "publishedOn": "2026-11-19",
+    "eventDate": "2026-11-18",
+    "verifiedOn": "2026-11-20",
+    "dateNote": "NASA 给出的跨越时刻为 11 月 18 日 02:16 PST，即 10:16 UTC。确认公告发布于次日。",
+    "summary": "堪培拉天线锁定了载波，工程和科学数据仍中断。任务团队用载波与轨迹计算确认旅行者 1 号跨过一光日。这个案例可以从公开星历复查到分钟，也能看出星历回答不了哪些设备状态。",
+    "analysis": "11 月 14 日，NASA 深空网在澳大利亚的天线收到旅行者 1 号的载波，但没有收到科学或工程数据。团队在 18 日披露这个现象，19 日确认探测器已到达距地球一光日处。载波持续给出了天线指向及发射链路仍在工作的证据。团队正在调查负责汇集和编排数据的机载计算机，11 月 19 日通报仍未确定根因。",
+    "implication": "本站取 JPL Horizons 的两套地心表。11 月 18 日 10:16 UTC 这行，同时刻几何距离为 25,902,068,193 km，除以光速得到 86,399.999 秒；观测表给当时接收的信号约 86,395.137 秒。复查时保留观测中心、历元、单位和光时修正设置。两项读数来自同一轨迹解，不能用来证实遥测是否成功解码。",
+    "source": {
+      "title": "NASA · 11 月 19 日确认一光日里程碑",
+      "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+    },
+    "additionalSources": [
+      {
+        "title": "NASA 任务团队 · 11 月 18 日的载波和遥测情况",
+        "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/"
+      },
+      {
+        "title": "JPL Horizons · 观测者时刻、矢量与单程光行时",
+        "url": "https://ssd.jpl.nasa.gov/horizons/manual.html"
+      }
+    ],
+    "sourceIds": [
+      "nasa-news",
+      "voyager-mission-log"
+    ],
+    "relatedResources": [
+      "jpl-horizons",
+      "spice"
+    ],
+    "tags": [
+      "Voyager 1",
+      "旅行者 1 号",
+      "DSN",
+      "单程光行时",
+      "遥测"
+    ],
+    "technicalNotes": [
+      {
+        "title": "11 月 14 日的台站记录适合回答什么",
+        "detail": "工程团队报告的是锁定载波而没有科学与工程数据。由此可推知探测器仍维持了足以对地广播的状态。具体哪条总线、存储器或软件模块出了问题，还需要后续工程证据。把“有载波”“有帧”“有可解释的测量值”作为接收状态分别记录。",
+        "sources": [
+          {
+            "title": "NASA 任务团队 · 11 月 18 日的载波和遥测情况",
+            "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/"
+          }
+        ]
+      },
+      {
+        "title": "两张星历表怎样给出不同秒数",
+        "detail": "向 Horizons 请求目标 −31、地心 500@399。VECTORS 选择 NONE，在同一历元取地球和航天器的位置。OBSERVER 选择第 21 项，给出以地球接收时刻为准的单程下行光时，原始单位为分钟。本站实验室保留 13 对原始行和查询地址。",
+        "sources": [
+          {
+            "title": "JPL Horizons · 观测者时刻、矢量与单程光行时",
+            "url": "https://ssd.jpl.nasa.gov/horizons/manual.html"
+          }
+        ]
+      },
+      {
+        "title": "从飞行快照到新闻稿",
+        "detail": "发布日是 11 月 19 日，所报道的空间几何事件在 18 日。信号穿过深空的时间，与团队检查和发布消息的时间有不同的起止点。公开资料足以核对跨越的一分钟以及接收状态，无法据此还原天线解码器逐秒运行日志。",
+        "sources": [
+          {
+            "title": "NASA · 11 月 19 日确认一光日里程碑",
+            "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+          },
+          {
+            "title": "NASA 任务团队 · 11 月 18 日的载波和遥测情况",
+            "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "euclid-dr1-foundation",
     "title": "Euclid 发布 DR1‑Foundation：从巡天图像选到具体产品",
     "category": "公开数据",
@@ -769,7 +847,7 @@
       "故障注入",
       "任务状态机"
     ],
-    "verifiedOn": "2026-11-18",
+    "verifiedOn": "2026-11-20",
     "accessedAt": "2026-10-25 04:55:02 UTC",
     "dateNote": "采用官方报道发布日期；涉及任务计划时保留报道当时语境。",
     "sourceIds": [
@@ -782,6 +860,10 @@
       {
         "title": "ESA · 水星抵达运行日志（10 月 29 日条目）",
         "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+      },
+      {
+        "title": "ESA · 11 月 18 日的到达阶段安排",
+        "url": "https://www.esa.int/media-advisories/media-invitation-briefing-on-bepicolombo-arrival-at-mercury-on-27-november"
       }
     ],
     "technicalNotes": [
@@ -792,6 +874,16 @@
           {
             "title": "ESA · 水星抵达运行日志（10 月 29 日条目）",
             "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+          }
+        ]
+      },
+      {
+        "title": "11 月 20 日复查时，哪些事件仍在计划中",
+        "detail": "ESA 的 11 月 18 日公告将 9 月 3 日转移模块分离列为已发生事件。两台科学轨道器组成的组合体预定于 11 月 21 日被水星捕获，MPO 与 Mio 计划于 12 月 9–10 日分开，科学阶段预计 2027 年 4 月开始。公告所说的 11 月 27 日是媒体简报会日期。重建任务时间线时给预定事件保留状态字段，等待飞行结果更新。",
+        "sources": [
+          {
+            "title": "ESA · 11 月 18 日的到达阶段安排",
+            "url": "https://www.esa.int/media-advisories/media-invitation-briefing-on-bepicolombo-arrival-at-mercury-on-27-november"
           }
         ]
       }

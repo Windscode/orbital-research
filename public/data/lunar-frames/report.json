@@ -1,0 +1,407 @@
+{
+  "reviewedOn": "2026-11-20",
+  "versions": {
+    "SpiceyPy": "8.4.0",
+    "CSPICE": "CSPICE_N0067",
+    "pyproj": "3.8.0",
+    "PROJ": "9.8.1",
+    "Rasterio": "1.5.2",
+    "GDAL": "3.12.2"
+  },
+  "rotation": [
+    [
+      0.9999998731138765,
+      -0.0003289586579141938,
+      0.00038152120821145725
+    ],
+    [
+      0.00032895919698748533,
+      0.9999999458920105,
+      -1.3502060036227025e-06
+    ],
+    [
+      -0.00038152074340615683,
+      1.4757107425872328e-06,
+      0.9999999272198697
+    ]
+  ],
+  "kernelSha256": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768",
+  "bpcSha256": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+  "coordinatesSha256": "ee2f133ff9748b8a9582b4430bccb4adad200d533cb911f1f4b429c60113b5c6",
+  "sources": {
+    "reflectors": "https://doi.org/10.3847/1538-3881/abd414",
+    "frameKernel": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
+    "orientationKernel": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/moon_pa_de440_200625.bpc",
+    "dataset": "https://doi.org/10.17189/1520642",
+    "pds": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/"
+  },
+  "projection": "+proj=eqc +lat_ts=0 +lat_0=0 +lon_0=180 +R=1737400 +units=m",
+  "units": {
+    "xyz": "m",
+    "chordM": "m",
+    "referenceErrorMm": "mm",
+    "lon": "degrees east [0,360)",
+    "lat": "planetocentric degrees north",
+    "dn": "height(m) above reference sphere = 0.5 * DN",
+    "count": "shots per original pixel",
+    "row": "zero based, north to south, in the original tile",
+    "col": "zero based, eastward, in the original tile"
+  },
+  "sites": [
+    {
+      "id": "apollo11",
+      "name": "Apollo 11",
+      "tile": "00n_15n_000_030",
+      "labels": [
+        "ldem_1024_00n_15n_000_030.lbl",
+        "ldec_1024_00n_15n_000_030.lbl"
+      ],
+      "sourceRanges": [
+        {
+          "file": "ldem_1024_00n_15n_000_030.img",
+          "bytes": 943718400,
+          "start": 897761280,
+          "end": 903659519,
+          "stripSha256": "2a97204db6d3d6cb1e990a0c96ffa736588f43006726192a30d61c5a34e2b563",
+          "sampleBits": 16,
+          "labelRecordBytes": 61440
+        },
+        {
+          "file": "ldec_1024_00n_15n_000_030.img",
+          "bytes": 471859200,
+          "start": 448880640,
+          "end": 451829759,
+          "stripSha256": "223cbc3532d41b7b24d6e7e5f1203cb2820db9ce4e82b8b72a449cc002713b02",
+          "sampleBits": 8,
+          "labelRecordBytes": 61440
+        }
+      ],
+      "paXYZ": [
+        1591967.049,
+        690698.573,
+        21004.461
+      ],
+      "meXYZ": [
+        1591747.6493732138,
+        691222.1994694091,
+        20398.11029058407
+      ],
+      "projected": {
+        "lon": 23.473071122659764,
+        "lat": 0.6734491858759157,
+        "x": 58.42482960359848,
+        "y": 58.38803366306274,
+        "col": 24036,
+        "row": 14670,
+        "dn": -3855,
+        "count": 0
+      },
+      "unrotated": {
+        "lon": 23.454327878160377,
+        "lat": 0.6934689837241871,
+        "x": 39.23174723622651,
+        "y": 37.88776066643186,
+        "col": 24017,
+        "row": 14649,
+        "dn": -3858,
+        "count": 0
+      },
+      "referenceErrorMm": 0.7108124355711231,
+      "chordM": 830.6515867131199,
+      "left": 23978,
+      "top": 14612,
+      "size": 96,
+      "minM": -1962.5,
+      "maxM": -1894.0,
+      "sampledCells": 1461,
+      "maxCount": 4,
+      "version": "V1.05",
+      "sha256": "87cf4296763522b01c1aeb59d1c7ddd02bc4348998f825b21e5439a129058cdb",
+      "pixelsSha256": "22b5da3960547a40f63796b72a165ff6014dd0c6d73eadfe8217f4fe0f80202f"
+    },
+    {
+      "id": "apollo14",
+      "name": "Apollo 14",
+      "tile": "15s_00s_330_360",
+      "labels": [
+        "ldem_1024_15s_00s_330_360.lbl",
+        "ldec_1024_15s_00s_330_360.lbl"
+      ],
+      "sourceRanges": [
+        {
+          "file": "ldem_1024_15s_00s_330_360.img",
+          "bytes": 943718400,
+          "start": 225607680,
+          "end": 231505919,
+          "stripSha256": "2f4baa8c0ff56291b53be13cb262f6c607677ece41104103a8dc40fbe06ce695",
+          "sampleBits": 16,
+          "labelRecordBytes": 61440
+        },
+        {
+          "file": "ldec_1024_15s_00s_330_360.img",
+          "bytes": 471859200,
+          "start": 112803840,
+          "end": 115752959,
+          "stripSha256": "17cca5ed643234e56f2b272435364d426b9fe93b5734ed9dd05e2bde4641a074",
+          "sampleBits": 8,
+          "labelRecordBytes": 61440
+        }
+      ],
+      "paXYZ": [
+        1652689.369,
+        -520998.431,
+        -109729.869
+      ],
+      "meXYZ": [
+        1652818.681969092,
+        -520454.58728419844,
+        -110361.16513350767
+      ],
+      "projected": {
+        "lon": 342.5213533876745,
+        "lat": -3.644164952093169,
+        "x": 57.865868978668004,
+        "y": 59.62491094340521,
+        "col": 12821,
+        "row": 3731,
+        "dn": -2126,
+        "count": 1
+      },
+      "unrotated": {
+        "lon": 342.502917685845,
+        "lat": -3.6232914162786587,
+        "x": 38.98771030525677,
+        "y": 38.2504102693465,
+        "col": 12802,
+        "row": 3710,
+        "dn": -2129,
+        "count": 2
+      },
+      "referenceErrorMm": 0.315512852656051,
+      "chordM": 843.221583792756,
+      "left": 12764,
+      "top": 3672,
+      "size": 96,
+      "minM": -1094.0,
+      "maxM": -1007.5,
+      "sampledCells": 1127,
+      "maxCount": 4,
+      "version": "V1.05",
+      "sha256": "9929fbf106db4a1ac5286a8a729aac6a76399521a2915b4df9fd758185f5c58e",
+      "pixelsSha256": "47ebcd47da588d2506087bd047e7fc9a63dd0aac624494113c944db57f1d5726"
+    },
+    {
+      "id": "apollo15",
+      "name": "Apollo 15",
+      "tile": "15n_30n_000_030",
+      "labels": [
+        "ldem_1024_15n_30n_000_030.lbl",
+        "ldec_1024_15n_30n_000_030.lbl"
+      ],
+      "sourceRanges": [
+        {
+          "file": "ldem_1024_15n_30n_000_030.img",
+          "bytes": 943718400,
+          "start": 239616000,
+          "end": 245514239,
+          "stripSha256": "a7cc356d37c3a514222665215f635118bfc59e44f8b2b80a82bd278239496abf",
+          "sampleBits": 16,
+          "labelRecordBytes": 61440
+        },
+        {
+          "file": "ldec_1024_15n_30n_000_030.img",
+          "bytes": 471859200,
+          "start": 119808000,
+          "end": 122757119,
+          "stripSha256": "f7e7bebecb7fa3cd6b93afd6813c289daff13f88bf28a27b8a55739240c8bcf9",
+          "sampleBits": 8,
+          "labelRecordBytes": 61440
+        }
+      ],
+      "paXYZ": [
+        1554678.104,
+        98094.498,
+        765005.863
+      ],
+      "meXYZ": [
+        1554937.503659652,
+        98604.88543746076,
+        764412.8101358827
+      ],
+      "projected": {
+        "lon": 3.628498850959322,
+        "lat": 26.133403757809948,
+        "x": 57.58282338234585,
+        "y": 59.394552002613636,
+        "col": 3715,
+        "row": 3959,
+        "dn": -3844,
+        "count": 1
+      },
+      "unrotated": {
+        "lon": 3.6103679152799057,
+        "lat": 26.15521458802598,
+        "x": 39.016745246623486,
+        "y": 37.0602618613957,
+        "col": 3697,
+        "row": 3937,
+        "dn": -3841,
+        "count": 0
+      },
+      "referenceErrorMm": 0.671380043193785,
+      "chordM": 824.3150000958951,
+      "left": 3658,
+      "top": 3900,
+      "size": 96,
+      "minM": -2063.0,
+      "maxM": -1892.0,
+      "sampledCells": 1681,
+      "maxCount": 4,
+      "version": "V1.05",
+      "sha256": "fd604cbb4498c32d36feee7c82681f1c54c650af842bc198efd3899a3d2f28ef",
+      "pixelsSha256": "f9fa88a6fca47b2ba9eeb0bc0073308caf48503446351c0134fae92bbf8380a2"
+    },
+    {
+      "id": "lunokhod2",
+      "name": "Lunokhod 2",
+      "tile": "15n_30n_030_060",
+      "labels": [
+        "ldem_1024_15n_30n_030_060.lbl",
+        "ldec_1024_15n_30n_030_060.lbl"
+      ],
+      "sourceRanges": [
+        {
+          "file": "ldem_1024_15n_30n_030_060.img",
+          "bytes": 943718400,
+          "start": 258662400,
+          "end": 264560639,
+          "stripSha256": "cc0c682378dce3207aa67f8afb704e1fb34d2975041b9a0c408c6794a42960d5",
+          "sampleBits": 16,
+          "labelRecordBytes": 61440
+        },
+        {
+          "file": "ldec_1024_15n_30n_030_060.img",
+          "bytes": 471859200,
+          "start": 129331200,
+          "end": 132280319,
+          "stripSha256": "ccdfe7cfe8c738045ac7ca1ab618f7b643c3f156fada2b87c14d52d3308cb530",
+          "sampleBits": 8,
+          "labelRecordBytes": 61440
+        }
+      ],
+      "paXYZ": [
+        1339363.598,
+        801870.995,
+        756359.26
+      ],
+      "meXYZ": [
+        1339388.2127457268,
+        802310.5263452311,
+        755849.393286116
+      ],
+      "projected": {
+        "lon": 30.92214347184641,
+        "lat": 25.83231515905707,
+        "x": 55.27491517072485,
+        "y": 57.70927712555931,
+        "col": 944,
+        "row": 4267,
+        "dn": -5517,
+        "count": 0
+      },
+      "unrotated": {
+        "lon": 30.908768429775137,
+        "lat": 25.85102744325933,
+        "x": 41.57887208973989,
+        "y": 38.5478981024462,
+        "col": 930,
+        "row": 4248,
+        "dn": -5609,
+        "count": 0
+      },
+      "referenceErrorMm": 0.7584454343268063,
+      "chordM": 673.6154355971867,
+      "left": 889,
+      "top": 4210,
+      "size": 96,
+      "minM": -2819.5,
+      "maxM": -2625.5,
+      "sampledCells": 833,
+      "maxCount": 2,
+      "version": "V1.05",
+      "sha256": "bef9ebc5786a518ca8502f5e8820fa06fd96663b7c1940a074ce37655f5628f3",
+      "pixelsSha256": "d37e62a8f36c0e55755aabbafaa27849314fd350d33b630d1c3205d3437a06d1"
+    },
+    {
+      "id": "lunokhod1",
+      "name": "Lunokhod 1",
+      "tile": "30n_45n_300_330",
+      "labels": [
+        "ldem_1024_30n_45n_300_330.lbl",
+        "ldec_1024_30n_45n_300_330.lbl"
+      ],
+      "sourceRanges": [
+        {
+          "file": "ldem_1024_30n_45n_300_330.img",
+          "bytes": 943718400,
+          "start": 417054720,
+          "end": 422952959,
+          "stripSha256": "c5f57aa0aa1ee8060f9d913e1b2cc9b9ad0023fc474778efe0dfe2233dcff5f4",
+          "sampleBits": 16,
+          "labelRecordBytes": 61440
+        },
+        {
+          "file": "ldec_1024_30n_45n_300_330.img",
+          "bytes": 471859200,
+          "start": 208527360,
+          "end": 211476479,
+          "stripSha256": "072e23f118ff3dce9dc265b5381f1232ed26deca5f0e3a797868a0d6a08c4ffc",
+          "sampleBits": 8,
+          "labelRecordBytes": 61440
+        }
+      ],
+      "paXYZ": [
+        1114291.452,
+        -781299.273,
+        1076059.049
+      ],
+      "meXYZ": [
+        1114958.8651206342,
+        -780934.1272055955,
+        1075632.6924094139
+      ],
+      "projected": {
+        "lon": 324.9920173249951,
+        "lat": 38.31516604014965,
+        "x": 62.825740795000456,
+        "y": 57.26997488675988,
+        "col": 25591,
+        "row": 6845,
+        "dn": -4951,
+        "count": 0
+      },
+      "unrotated": {
+        "lon": 324.96330566262895,
+        "lat": 38.333113900137484,
+        "x": 33.42499853204936,
+        "y": 38.89136625921674,
+        "col": 25562,
+        "row": 6826,
+        "dn": -4951,
+        "count": 0
+      },
+      "referenceErrorMm": 0.47375289984895824,
+      "chordM": 872.0961340943352,
+      "left": 25529,
+      "top": 6788,
+      "size": 96,
+      "minM": -2489.5,
+      "maxM": -2462.0,
+      "sampledCells": 456,
+      "maxCount": 3,
+      "version": "V1.05",
+      "sha256": "242c0397ff4e116c9232a5fbe0e8a6efff97c9a18e329bc57f0c0292d1f2e422",
+      "pixelsSha256": "34c74e514feb4a5223c1154ae3042c628b0d9ef6281815d38a8017a2e88e24d4"
+    }
+  ]
+}

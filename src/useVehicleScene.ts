@@ -9,7 +9,7 @@ export function useVehicleScene(host:RefObject<HTMLDivElement|null>,vehicle:Vehi
   const state=useRef(view),select=useRef(onSelect),dirty=useRef(true);
   state.current=view;select.current=onSelect;
   const [status,setStatus]=useState({ready:false,error:'',parts:[] as string[],triangles:0});
-  const api=useRef({fit:()=>{},preset:(_preset:ViewPreset)=>{},projection:(_ortho:boolean)=>{},snapshot:()=>{}});
+  const api=useRef({fit:()=>{},preset:(_preset:ViewPreset,_part?:string)=>{},projection:(_ortho:boolean)=>{},snapshot:()=>{}});
   useEffect(()=>{dirty.current=true;},[view]);
   useEffect(()=>{
     const el=host.current;if(!el||!vehicle.model)return;
@@ -52,7 +52,7 @@ export function useVehicleScene(host:RefObject<HTMLDivElement|null>,vehicle:Vehi
     const currentTarget=()=>state.current.isolated?state.current.selected:undefined;
     api.current={
       fit:()=>fit(undefined,currentTarget()),
-      preset:preset=>fit(new THREE.Vector3(...viewDirections[preset]),currentTarget()),
+      preset:(preset,part)=>fit(new THREE.Vector3(...viewDirections[preset]),part||currentTarget()),
       projection:ortho=>{const direction=camera.position.clone().sub(controls.target);camera=ortho?orthographic:perspective;controls.object=camera;fit(direction,currentTarget());},
       snapshot:()=>{renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(!blob||!alive)return;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`${vehicle.id}-research-view.png`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');},
     };

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "apollo11-eagle-descent",
+    "title": "鹰号分离后，着陆腿已展开",
+    "src": "/images/archive/apollo11-eagle-orbit.webp",
+    "alt": "黑色太空中鹰号登月舱展开四条着陆腿，下降级包覆金色隔热材料",
+    "caption": "1969 年 7 月 20 日，从绕月飞行的哥伦比亚号指令舱拍下准备下降的鹰号。上升舱、下降级和着陆架仍连在一起。",
+    "sourceUrl": "https://science.nasa.gov/resource/the-eagle-prepares-to-land/",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/psd/lunar-science/2023/08/269792main_GPN-2000-001210_full.jpg",
+    "vehicleIds": [
+      "apollo-lm"
+    ],
+    "kind": "实拍影像",
+    "licenseNote": "NASA 任务档案资料，用于研究与教育。保留原幅与署名，网页副本仅等比例缩小并转码。",
+    "credit": "NASA",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain",
+    "missionIds": [
+      "apollo-11"
+    ],
+    "lessonIds": [
+      "event-time-reconstruction"
+    ],
+    "studyHref": "#/research?view=apollo11"
+  },
+  {
+    "id": "apollo11-capcom-ground",
+    "title": "休斯敦任务控制中心的通信席",
+    "src": "/images/archive/apollo11-mission-control.webp",
+    "alt": "休斯敦任务控制室内三名宇航员戴着耳机坐在控制台前",
+    "caption": "S69-39601，任务期间的通信席。由左至右为 Charles Duke、James Lovell 和 Fred Haise。这张任务照片没有标注拍摄时的告警秒数。",
+    "sourceUrl": "https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/s69-39601.jpg",
+    "kind": "实拍影像",
+    "licenseNote": "NASA 任务档案资料，用于研究与教育。保留原幅与署名，网页副本仅等比例缩小并转码。",
+    "credit": "NASA",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain",
+    "missionIds": [
+      "apollo-11"
+    ],
+    "lessonIds": [
+      "event-time-reconstruction"
+    ],
+    "studyHref": "#/research?view=apollo11"
+  }
+]

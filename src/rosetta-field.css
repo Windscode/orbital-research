@@ -1,0 +1,83 @@
+.rosetta-study {
+  --ros-ink: #243638;
+  --ros-muted: #4b5b5c;
+  --ros-rule: #bfc7c3;
+  --ros-panel: #162428;
+  --ros-gold: #ffce83;
+  container: rosetta / inline-size;
+  color: var(--ros-ink);
+  margin: 26px 0 34px;
+}
+.reader-content .rosetta-study h2 {margin: 0 0 9px; color: var(--ros-ink); line-height: 1.32; font-size: clamp(23px,3vw,32px)}
+.reader-content .rosetta-study h3 {margin: 0; color: var(--ros-ink); font-size: 19px; line-height: 1.45}
+.reader-content .rosetta-study p {margin: 8px 0 12px; color: var(--ros-muted); font-size: 14px; line-height: 1.85}
+.rosetta-intro {display: grid; grid-template-columns:minmax(0,1fr) minmax(88px,122px); align-items: center; gap: 17px; margin-bottom: 15px}
+.rosetta-context {position: relative; background: #090e10; padding: 0; color: white; min-width: 0}
+.rosetta-context img {display: block; width:100%; aspect-ratio: 1.25; object-fit: contain}
+.rosetta-context span {display: flex; justify-content: space-between; align-items: center; padding: 4px 7px; background: #243638; color: #fff; font-size: 11px}
+.rosetta-stages {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; background: var(--ros-rule); border: 1px solid var(--ros-rule)}
+.rosetta-stages button {display: grid; align-content: center; gap: 3px; padding: 9px 12px; min-width: 0; min-height: 59px; background: #f5f5ed; color: var(--ros-ink); text-align: left}
+.rosetta-stages time {font: 11px/1.35 ui-monospace, Consolas, monospace; letter-spacing: .03em}
+.rosetta-stages b {font-size: 15px}
+.rosetta-stages button[aria-pressed=true] {background: var(--ros-panel); color: #fff; box-shadow: inset 0 -3px var(--ros-gold)}
+.rosetta-stages button[aria-pressed=true] time {color: var(--ros-gold)}
+.rosetta-instrument {border: 1px solid var(--ros-rule); border-top: 0; background: #f9faf4}
+.rosetta-plate {min-width: 0; align-self: start; margin: 0; background: var(--ros-panel); color: #fff}
+.rosetta-plate-header {display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; padding: 10px 12px; font-size: 12px; line-height: 1.4}
+.rosetta-plate-header strong {font-size: 11px; font-weight: 550; color: var(--ros-gold)}
+.rosetta-image,.rosetta-pixels {position: relative; display: block; width: 100%; aspect-ratio: 1; background: #0e1416}
+.rosetta-enlarge {position: relative; display: block; padding: 0; width: 100%; height: 100%}
+.rosetta-enlarge img,.rosetta-pixels img {display: block; width: 100%; height: 100%; object-fit: contain}
+.rosetta-enlarge span {position: absolute; right: 7px; bottom: 7px; padding: 4px 7px; display: inline-flex; align-items: center; gap: 4px; color: white; background: #19292ee8; border: 1px solid #82908b; font-size: 11px}
+.rosetta-locator {position: absolute; padding: 0; border: 2px solid #ffd58e; background: transparent; box-shadow: 0 0 0 1px #131b1a}
+.rosetta-pixels canvas {position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: crosshair}
+.rosetta-reticle {position: absolute; width: 14px; height: 14px; border: 1px solid var(--ros-gold); box-shadow: 0 0 0 1px #201a15; transform: translate(-50%,-50%); pointer-events: none}
+.rosetta-pixel-data {padding: 8px 12px 9px; color: #e8f1eb; border-bottom: 1px solid #4b5759}
+.rosetta-pixel-data output {display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; font: 11px/1.6 ui-monospace, Consolas, monospace}
+.rosetta-pixel-data output svg {align-self: center; color: var(--ros-gold)}
+.rosetta-pixel-data output b {font-size: 14px; color: var(--ros-gold)}
+.rosetta-sample-buttons {display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 9px}
+.rosetta-sample-buttons button {color: #e5eee9; background: transparent; border: 1px solid #6f817f; padding: 4px 7px; font-size: 11px; line-height: 1.45}
+.rosetta-sample-buttons button[aria-pressed=true] {border-color: var(--ros-gold); color: var(--ros-gold)}
+.rosetta-stretch {display: grid; grid-template-columns: 1fr; gap: 3px}
+.rosetta-stretch>span {display: flex; justify-content: space-between; align-items: baseline; gap: 5px; font-size: 11px}
+.rosetta-stretch b {font: 11px/1.4 ui-monospace, Consolas, monospace}
+.rosetta-stretch input {width: 100%; min-width: 0; height: 18px; margin: 0; accent-color: var(--ros-gold); cursor: pointer}
+.rosetta-sample-buttons :disabled,.rosetta-stretch :disabled {opacity: .55}
+.rosetta-plate figcaption {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 9px; margin: 0; padding: 7px 12px; font-size: 10px; line-height: 1.6; color: #c8d4ce; overflow-wrap: anywhere}
+.rosetta-plate figcaption a {color: #f4d59b}
+.rosetta-reading {padding: 17px; min-width: 0}
+.rosetta-switch {display: flex; gap: 2px; border: 1px solid var(--ros-rule); margin: 8px 12px; padding: 2px; width: fit-content; max-width: 100%; background: #e5e9e1}
+.rosetta-switch button {min-height: 33px; padding: 4px 8px; font-size: 12px; line-height: 1.45; color: #3d4b48}
+.rosetta-switch button[aria-pressed=true] {background: #fff; color: #182e30; box-shadow: inset 0 -2px #71624e}
+.reader-content .rosetta-study .rosetta-instruction {display: flex; align-items: flex-start; gap: 5px; border-left: 2px solid #a2885c; padding-left: 8px; font-size: 12px; line-height: 1.6}
+.rosetta-instruction svg {flex-shrink: 0}
+.rosetta-references {display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px}
+.rosetta-references a,.rosetta-file {display: inline-flex; align-items: baseline; gap: 3px; color: #345b5b; font-size: 12px; line-height: 1.55; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #92aaa1}
+.rosetta-archive {margin-top: 16px; border-top: 1px solid var(--ros-rule); padding: 10px 0 0}
+.rosetta-archive summary,.rosetta-other summary {cursor: pointer; font-size: 14px; color: var(--ros-ink)}
+.rosetta-archive code {display: block; margin-top: 12px; overflow-wrap: anywhere; background: transparent; border: 0; white-space: normal; font-size: 12px}
+.rosetta-file {margin-top: 8px}
+.rosetta-checksum {display: grid; gap: 2px; margin: 10px 0 0; color: var(--ros-muted); font-size: 11px}
+.rosetta-checksum dd {margin: 0 0 3px; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere}
+.rosetta-other {margin-top: 22px}
+.reader-content .rosetta-other h3 {margin-bottom: 9px}
+.rosetta-other details {border-top: 1px solid var(--ros-rule); padding: 8px 0}
+.rosetta-other summary span {margin-right: 9px; color: var(--ros-muted); font-size: 12px}
+.rosetta-other summary b {font-weight: 600}
+.reader-content .rosetta-study .rosetta-radio {border-top: 1px solid var(--ros-rule); padding-top: 12px; margin-bottom: 6px}
+.rosetta-study button:focus-visible,.rosetta-study a:focus-visible,.rosetta-study canvas:focus-visible,.rosetta-study input:focus-visible,.rosetta-study summary:focus-visible {outline: 2px solid #be7136; outline-offset: 2px}
+@container rosetta (min-width: 600px) {
+  .rosetta-instrument {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); grid-template-rows: max-content 1fr; align-items: start}
+  .rosetta-plate {grid-column: 1; grid-row: 1 / span 2}
+  .rosetta-switch {grid-column: 2; grid-row: 1; margin: 20px 21px 0}
+  .rosetta-reading {grid-column: 2; grid-row: 2; padding: 17px 21px 21px}
+}
+@container rosetta (max-width: 385px) {
+  .rosetta-intro {grid-template-columns: minmax(0,1fr) 76px; gap: 9px}
+  .rosetta-context span {font-size: 10px; gap: 2px; padding: 4px}
+  .rosetta-stages button {padding: 8px 6px}
+  .rosetta-stages b {font-size: 13px}
+  .rosetta-stages time {font-size: 10px}
+  .rosetta-reading {padding: 12px}
+}

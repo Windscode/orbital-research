@@ -1,0 +1,101 @@
+{
+  "target": "Voyager 1 (-31)",
+  "center": "Earth geocenter (500@399)",
+  "timeType": "UT",
+  "stepHours": 6,
+  "checkedOn": "2026-11-20",
+  "sources": {
+    "vectors": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-31%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-11-17+10%3A16%27&STOP_TIME=%272026-11-20+10%3A16%27&STEP_SIZE=%276+h%27&CSV_FORMAT=%27YES%27&VEC_TABLE=%273%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&TIME_TYPE=%27UT%27",
+      "file": "vectors.json",
+      "sha256": "b06d3ad22e8c6c4b0975b45e5244024a6a129cde60dbbd2302026e7decd67e63",
+      "source": "Voyager_1_ST+refit2022_m"
+    },
+    "observer": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-31%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%272026-11-17+10%3A16%27&STOP_TIME=%272026-11-20+10%3A16%27&STEP_SIZE=%276+h%27&CSV_FORMAT=%27YES%27&QUANTITIES=%2720%2C21%27&TIME_TYPE=%27UT%27",
+      "file": "observer.json",
+      "sha256": "0e1c306881915c03751812c65b0abe5cad95fc3e45aff773f5fdb82162ccb4c2",
+      "source": "Voyager_1_ST+refit2022_m"
+    }
+  },
+  "samples": [
+    {
+      "utc": "2026-11-17 10:16",
+      "rangeKm": 25899855812.80529,
+      "geometricSeconds": 86392.61969960996,
+      "downlinkMinutes": 1439.79596185
+    },
+    {
+      "utc": "2026-11-17 16:16",
+      "rangeKm": 25900412125.81985,
+      "geometricSeconds": 86394.47536008345,
+      "downlinkMinutes": 1439.82688767
+    },
+    {
+      "utc": "2026-11-17 22:16",
+      "rangeKm": 25900966295.85081,
+      "geometricSeconds": 86396.32387233309,
+      "downlinkMinutes": 1439.85769437
+    },
+    {
+      "utc": "2026-11-18 04:16",
+      "rangeKm": 25901518319.50913,
+      "geometricSeconds": 86398.16522505425,
+      "downlinkMinutes": 1439.88838175
+    },
+    {
+      "utc": "2026-11-18 10:16",
+      "rangeKm": 25902068193.4659,
+      "geometricSeconds": 86399.99940714287,
+      "downlinkMinutes": 1439.91894962
+    },
+    {
+      "utc": "2026-11-18 16:16",
+      "rangeKm": 25902615914.452,
+      "geometricSeconds": 86401.82640769433,
+      "downlinkMinutes": 1439.9493978
+    },
+    {
+      "utc": "2026-11-18 22:16",
+      "rangeKm": 25903161479.25776,
+      "geometricSeconds": 86403.64621600241,
+      "downlinkMinutes": 1439.97972613
+    },
+    {
+      "utc": "2026-11-19 04:16",
+      "rangeKm": 25903704884.73245,
+      "geometricSeconds": 86405.45882155733,
+      "downlinkMinutes": 1440.00993441
+    },
+    {
+      "utc": "2026-11-19 10:16",
+      "rangeKm": 25904246127.78357,
+      "geometricSeconds": 86407.26421404361,
+      "downlinkMinutes": 1440.04002248
+    },
+    {
+      "utc": "2026-11-19 16:16",
+      "rangeKm": 25904785205.37598,
+      "geometricSeconds": 86409.06238333715,
+      "downlinkMinutes": 1440.06999017
+    },
+    {
+      "utc": "2026-11-19 22:16",
+      "rangeKm": 25905322114.53085,
+      "geometricSeconds": 86410.8533195016,
+      "downlinkMinutes": 1440.09983732
+    },
+    {
+      "utc": "2026-11-20 04:16",
+      "rangeKm": 25905856852.32428,
+      "geometricSeconds": 86412.63701278399,
+      "downlinkMinutes": 1440.12956376
+    },
+    {
+      "utc": "2026-11-20 10:16",
+      "rangeKm": 25906389415.88586,
+      "geometricSeconds": 86414.4134536095,
+      "downlinkMinutes": 1440.15916933
+    }
+  ]
+}

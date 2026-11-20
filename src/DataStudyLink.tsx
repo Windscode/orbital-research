@@ -2,6 +2,11 @@ import {ArrowUpRight} from 'lucide-react';
 import {studies} from './studyCatalog';
 type Kind='lessonIds'|'resourceIds'|'vehicleIds'|'dossierIds';
 const links:{study:string;context?:string;lessonIds:string[];resourceIds:string[];vehicleIds:string[];dossierIds:string[]}[]=[
+ {study:'voyager-light-time',lessonIds:['event-time-reconstruction','frames-and-time'],resourceIds:['jpl-horizons'],vehicleIds:['voyager-1'],dossierIds:[]},
+ {study:'apollo-descent',lessonIds:['fdir','event-time-reconstruction'],resourceIds:[],vehicleIds:['apollo-lm','apollo-csm'],dossierIds:[]},
+ {study:'rosetta-philae',lessonIds:['event-time-reconstruction'],resourceIds:['esa-psa'],vehicleIds:[],dossierIds:[]},
+ {study:'lunar-frames',lessonIds:['frames-and-time'],resourceIds:['proj','gdal'],vehicleIds:[],dossierIds:[]},
+ {study:'project-board-probes',lessonIds:['thermal-control'],resourceIds:[],vehicleIds:[],dossierIds:[]},
  {study:'landsat7',lessonIds:['earth-observation-quality','data-provenance','fdir'],resourceIds:['gdal','rasterio','earthdata'],vehicleIds:[],dossierIds:[]},
  {study:'swift-xrt',lessonIds:['data-provenance'],resourceIds:['heasarc-swift'],vehicleIds:[],dossierIds:[]},
  {study:'hubble-service',lessonIds:['systems-engineering'],resourceIds:[],vehicleIds:[],dossierIds:[]},
@@ -13,5 +18,5 @@ const links:{study:string;context?:string;lessonIds:string[];resourceIds:string[
  {study:'galileo',lessonIds:['sensors-navigation','data-provenance'],resourceIds:['nasa-pds'],vehicleIds:['galileo'],dossierIds:[]}
 ];
 export default function DataStudyLink({kind,id}:{kind:Kind;id:string}){
- return <>{links.filter(link=>link[kind].includes(id)).map(link=>{const s=studies.find(s=>s.id===link.study)!;return <section className="data-reading-link" key={s.id}><span>已可使用 / {s.title}</span><p>{s.output}。{link.context}</p><a href={s.href}>打开研究<ArrowUpRight size={16}/></a></section>;})}</>;
+ return <>{links.filter(link=>link[kind].includes(id)).map(link=>{const s=studies.find(s=>s.id===link.study)!;return <section className="data-reading-link" key={s.id}><span>案例研读 · {s.title}</span><p>{s.output}。{link.context}</p><a href={s.href}>阅读完整记录<ArrowUpRight size={16}/></a></section>;})}</>;
 }

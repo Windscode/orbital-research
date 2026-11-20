@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-11-18",
+  "generatedOn": "2026-11-20",
   "count": 56,
   "models": [
     {
@@ -990,12 +990,13 @@
       "file": "/models/rosetta.glb",
       "preview": "/models/rosetta.webp",
       "record": "/models/rosetta.json",
-      "bytes": 1333264,
+      "bytes": 1330480,
       "groups": [
         "body",
         "solar",
         "antenna",
         "payload",
+        "philae",
         "propulsion",
         "instruments"
       ],

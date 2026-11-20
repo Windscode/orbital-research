@@ -1,18 +1,22 @@
 import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
-import {ArchiveIdentityCase,RunTimeline,ThermalMemoryCase} from './ProjectEngineeringCases';
-import review from '../research/project-review-v17.json';
+import review from '../research/project-review-v18.json';
+import {assetUrl} from './assetUrl';
 import './project-casebook.css';
 
+const ThermalMemoryCase = lazy(()=>import('./ProjectEngineeringCases').then(module=>({default:module.ThermalMemoryCase})));
+const ArchiveIdentityCase = lazy(()=>import('./ProjectEngineeringCases').then(module=>({default:module.ArchiveIdentityCase})));
 const ConductorStudy = lazy(()=>import('./ProjectConductorStudy'));
 const HistoricalMaterials = lazy(()=>import('./ProjectMaterialStudy'));
 const HistoricalPhysics = lazy(()=>import('./ProjectTechnical'));
 const HistoricalFigure = lazy(()=>import('./ProjectTechnical').then(module=>({default:module.ProjectSystemFigure})));
 const ReferenceSections = lazy(()=>import('./ProjectReferenceSections'));
+const BoardStudy = lazy(()=>import('./ProjectBoardStudy'));
 
 const groups = [
   {label:'项目概况',icon:NotebookPen,sections:[{id:'overview',label:'项目概况'}]},
   {label:'工程记录',icon:BookOpen,sections:[
+    {id:'board-probes',label:'电路板测点'}, {id:'board-contacts',label:'铜面与胶层'},
     {id:'thermal-memory',label:'温度场与内存'}, {id:'file-identity',label:'文件摘要与装配'},
     {id:'conductors',label:'电芯互连'}, {id:'material',label:'材料与初温'}, {id:'technical',label:'电热、流体与接触'},
   ]},
@@ -39,8 +43,12 @@ function subscribe(notify:()=>void) {
 
 const getProjectHash=()=>location.hash;
 const otherCases=[
+  {id:'board-contacts',date:'2026-11-19',title:'同一段 100 微秒，四处接合面的换热差了多少',
+    text:'切换 16 步与 32 步的逐窗记录，看到 H1 热量差怎样在相邻两个区间中相抵。'},
   {id:'file-identity',date:'2026-11-17',title:'一次读了 44 分钟才发现的文件错配',
     text:'沿三份运行记录找到 ZIP 和 JSON 的引用错误，下载同内容的小样本，用浏览器核对两个摘要。'},
+  {id:'thermal-memory',date:'2026-11-12',title:'温度场初始化时，内存花在了哪里',
+    text:'对照六次运行，查看内存峰值、退出位置和最终读入的材料与网格。'},
   {id:'conductors',date:'2026-11-11',title:'电池组的二十件互连导体各自发了多少热',
     text:'从七个并联组的连接图选择一组，按件查看 0.1 s 条件计算的焦耳热与端面电功校验。'},
   {id:'material',date:'2026-11-04',title:'材料数据怎样落到支承板的每一个温度节点',
@@ -52,10 +60,12 @@ function ProjectOverview() {
     <section className="pc-masthead">
       <div><p className="pc-dateline">个人研究项目 · C++20 / Unreal Engine 5</p><h1>Aerospace<wbr/>SimUE</h1>
         <h2>从实体装配到多物理场仿真</h2>
-        <p>一块支承板进入仿真，需要带上自己的网格、材料、安装位置和边界条件。AerospaceSimUE 把这些输入交给 C++ 物理内核，让热、电和力学模块在同一份装配上计算，再把运行结果交给 Unreal 展示与回放。</p>
-        <div className="pc-leading-links"><a href={projectHref('thermal-memory')}>阅读温度场调试记录<ArrowRight size={16}/></a>
+        <p>一块电路板进入仿真时，电阻、芯片和板上支承各有自己的网格、材料与安装位置。AerospaceSimUE 用 C++ 计算装配中的热、电和力学状态，再交给 Unreal 展示与回放。下方工程手记保留了输入、运行记录和读者可以自行核对的数据。</p>
+        <div className="pc-leading-links"><a href={projectHref('board-probes')}>查看电路板上的十一处测点<ArrowRight size={16}/></a>
           <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
-      </div><RunTimeline/>
+      </div><a className="pb-cover" href={projectHref('board-probes')}><figure><div className="pb-cover-plane">
+        <img src={assetUrl('/data/project-board-thermal/probe-layout.webp')} width="1008" height="728" alt="AcubeSAT 顶层板布局局部，可见铜线、过孔与器件焊盘。"/>
+        </div><figcaption><span>AcubeSAT 星载计算机板<small>SpaceDot 公开布局 · AerospaceSimUE 器件测点记录</small></span><ArrowUpRight size={18}/></figcaption></figure></a>
     </section>
     <section className="pc-overview-body">
       <div><h2>工程手记</h2><div className="pc-case-rows">{otherCases.map(item=><a key={item.id} href={projectHref(item.id)}>
@@ -98,19 +108,23 @@ export default function ProjectShowcase() {
     if (exporting) return;
     setExporting(true);setNotice('');
     try {
-      const [{default:report},{default:conductors},{default:materials},{default:technical}]=await Promise.all([
+      const [{default:report},{default:conductors},{default:materials},{default:technical},{default:fieldReview},boardObservations]=await Promise.all([
         import('../research/project-deep-dive.json'),import('../research/project-review-v16.json'),
         import('../research/project-review-v15.json'),import('../research/project-technical-v11.json'),
+        import('../research/project-review-v17.json'),fetch(assetUrl('/data/project-board-thermal/observations.json')).then(response=>{
+          if (!response.ok) throw new Error('Board observations unavailable');
+          return response.json();
+        }),
       ]);
       const {siteCorrections:conductorEdits,presentationRecommendations:editorialNotes,...conductorRecord}=conductors;
       const {siteCorrections:materialEdits,...materialRecord}=materials;
       const record={
-        format:'orbital-project-notes',version:2,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
-        currentReview:review,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
+        format:'orbital-project-notes',version:3,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
+        currentReview:review,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
         overview:{title:report.title,scope:review.scope,archive:report.overview},
         architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,scenarios:report.scenarios,
         validation:report.validation,limitations:report.limitations,nextExperiments:report.nextExperiments,
-        stories:technical.stories,evidence:[...review.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
+        stories:technical.stories,evidence:[...review.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
       };
       const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
       const link=document.createElement('a');
@@ -128,6 +142,8 @@ export default function ProjectShowcase() {
   function panel() {
     switch(section) {
       case 'overview':return <ProjectOverview/>;
+      case 'board-probes':return <BoardStudy view="probes"/>;
+      case 'board-contacts':return <BoardStudy view="contacts"/>;
       case 'thermal-memory':return <ThermalMemoryCase/>;
       case 'file-identity':return <ArchiveIdentityCase/>;
       case 'conductors':return <ConductorStudy/>;

@@ -23,3 +23,5 @@ docs/screenshots/*
 
 !docs/screenshots/v13-*.jpg
 !docs/screenshots/v17-*.jpg
+
+!docs/screenshots/v18-*.jpg

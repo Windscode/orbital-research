@@ -12,3 +12,8 @@
 /public/data/landsat7-delta/* -text -whitespace
 /public/data/swift-grb050315/* -text -whitespace
 /public/data/project-format/* -text -whitespace
+/public/data/apollo11-descent/* -text -whitespace
+/public/data/lunar-frames/* -text -whitespace
+/public/data/project-board-thermal/* -text -whitespace
+/public/data/voyager-light-day/* -text -whitespace
+/public/images/archive/rosetta-philae-window.f32 -text -whitespace

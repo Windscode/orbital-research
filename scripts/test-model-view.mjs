@@ -44,7 +44,24 @@ for(const id of ['wfc3','cos']){
  for(const part of hubbleReview.parts)assert.equal(partDisplacement(part.id,state),part.id===id?1.25:0);
 }
 for(const part of hubbleReview.parts)assert.equal(partDisplacement(part.id,{...initialModelView,explode:1.25}),1.25);
-for(const built of [cassiniReview,hubbleReview]){built.meshes.forEach(m=>m.geometry.dispose());built.materials.forEach(m=>m.dispose());}
+const rosetta=vehicles.find(v=>v.id==='rosetta');
+const rosettaReview=buildVehicleModel(rosetta,new THREE.Plane());
+const lander=rosettaReview.parts.find(p=>p.id==='philae');
+const mount=rosettaReview.parts.find(p=>p.id==='payload');
+assert(lander&&mount&&lander.group!==mount.group,'Philae and its retained orbiter-side mount need separate nodes');
+const rosettaGroup=(id,name)=>rosettaReview.meshes.filter(m=>m.userData.partId===id&&m.name===name);
+assert.equal(rosettaGroup('philae','philae-stowed-leg').length,3);
+assert.equal(rosettaGroup('philae','philae-stowed-foot').length,3);
+assert.equal(rosettaGroup('payload','rosetta-retained-interface').length,1);
+assert.equal(rosettaGroup('solar','photovoltaic-panel').length,10);
+for(const camera of ['osiris-nac-housing','osiris-wac-housing'])assert.equal(rosettaGroup('instruments',camera).length,1);
+const glb=await readFile('public/models/rosetta.glb');
+const gltf=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString('utf8'));
+const exportedGroupNames=id=>gltf.nodes.find(node=>node.name===id).children.map(i=>gltf.nodes[i].name);
+assert.equal(exportedGroupNames('philae').filter(name=>name==='philae-stowed-leg').length,3);
+assert(exportedGroupNames('payload').includes('rosetta-retained-interface'));
+assert(exportedGroupNames('instruments').includes('osiris-nac-baffle'));
+for(const built of [cassiniReview,hubbleReview,rosettaReview]){built.meshes.forEach(m=>m.geometry.dispose());built.materials.forEach(m=>m.dispose());}
 assert.equal(profiles.length,vehicles.length);assert.equal(new Set(profiles.map(x=>x.id)).size,vehicles.length);
 let projections=0,features=0;
 for(const vehicle of vehicles){

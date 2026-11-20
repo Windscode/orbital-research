@@ -1,0 +1,48 @@
+{
+  "version": "18.0.0",
+  "reviewedOn": "2026-11-20",
+  "baselineCommit": "9583cc96cf000608aaa35df7c7fefbe89f34a51c",
+  "implementationCommit": "7284b3e305390d475166df089316a248cb674776",
+  "implementationDate": "2026-11-19",
+  "commitsInComparedRange": 34,
+  "title": "地面电路板上的十一处温度测点",
+  "scope": "逐项核对模拟地面电路板的测点表、两个遥测帧、两份 100 µs 历史原生日志与短时段两侧取温报告。11 月 19 日的实现和台账按已提交版本阅读。网页复算使用已记录的数值，本次未运行 UE。",
+  "caseIdentity": [
+    {"label":"125 ns 测点回放","source":"11 月 19 日随工程保存的原生采样归档。3.3 V 条件电源、33 Ω 负载，两个名义 62.5 ns 采样窗，每帧 36 个点量或累积量。十一处坐标来自该次编译热域。","domain":"5829842eff61ae55ff64143e0445b2c520e4fb95de43f05f731e533de16a44b3","commit":"3c5821bd"},
+    {"label":"100 µs 步长对照","source":"2026 年 10 月 20 日的两份原生日志，分别用 16 与 32 窗覆盖同一段时间。全部 27 路摘录保留 11 路器件点温与 16 路支承热量。四处板端接合还可在图中逐窗阅读。","domain":"0b4ada8de6a2f24daa281c88b15bd09e4f7376e4654cf6f0c238b8b16f739740","commit":"7284b3e3"},
+    {"label":"12.5 µs 的两侧取温","source":"11 月 19 日新增的两次历史运行分别使用 2 与 4 步。每个时间步在两个积分阶段逐点读取铜面与胶层温度，用以定位头两个窗口的差值来自哪一侧。","domain":"dccc98419aa0ea00347aee991b657d98344a92c4d2ef22c189009fd1ec9e7b51","commit":"9301585a"}
+  ],
+  "checks": {
+    "pointComparisons":176,
+    "pointLimitK":0.005,
+    "firstEndpointMaxDifferenceK":6.154482434794772e-8,
+    "firstEndpointProbe":"Q2.die2",
+    "maxDifferenceK":0.004696120081177924,
+    "maxDifferenceTimeUs":56.25,
+    "maxDifferenceProbe":"Q2.die1",
+    "supportComparisons":256,
+    "supportFailures":4,
+    "finalFieldCoefficients":3925254,
+    "finalFieldMaxDifferenceK":0.00002740384610150587,
+    "historicalGmshVersion":"4.15.1",
+    "sideIntegrationSites":24186
+  },
+  "files": {
+    "observations.json":"675e83f4be17285341781eafae9bb95a78e604bdc21f382fe379bda52accf69d",
+    "probes.csv":"5b489a3e2c59216aa57efd6363e7124413984f8f91d188bdd94265b828eac6b2",
+    "contacts.csv":"de62eb27851310ae8dfe7938220fdc3f9b9694a21d4e06d3a0155ca0f64d3dac",
+    "common-endpoints.csv":"efe0a3b76a9a22afd9969d8e5f13c0fcd38f57e5686185c0a4d23d2d9c7efc2f",
+    "probe-layout.webp":"f7d5889582049cce44527444db623919ebc34441da7592214ef475eb2192e9ec"
+  },
+  "evidence": [
+    {"id":"board-native-probe-map","title":"地面电路板十一处温度测点的归属","status":"recorded","detail":"同一次原生采样保存十一处板坐标、材料与两帧温度。原工程用 Gmsh 在原网格顶面定位十一处，并检出互换 x、y 或改到底面的二十二项错配。本页对照随附字节，并按公开 KiCad 原图重绘器件局部布局。","section":"board-probes"},
+    {"id":"board-support-heat-windows","title":"点温步长检查与板端接合面的热量","status":"recorded","detail":"100 µs 两份原生日志有十六个共同端点。176 个器件点温差均在 0.005 K 内，256 个支承累计量比较中仍有四处在首窗超限。按原窗口核对四个板端接合，亦可读到第二窗的反向差值。","section":"board-contacts"}
+  ],
+  "sources": [
+    {"title":"SpaceDot · AcubeSAT OBC PCB","url":"https://gitlab.com/acubesat/obc/obc-pcb","detail":"团队公开的原理图与板布局。本站从固定版本取得原板文件，SHA-256 为 b8aa1702e335da2414b512b800fa8443d88fb2923f34c6adfae343cb5eabbf1b。"},
+    {"title":"SpaceDot · 原板固定版本记录","url":"https://gitlab.com/api/v4/projects/13238482/repository/commits/4bf4822e7011d3749c77bccfa8234e9658ec4999","detail":"4bf4822e 记录了该版本采用的 CERN-OHL-P-2.0 许可。本站局部底图保留顶层走线、过孔、焊盘和器件轮廓，热学测点由 AerospaceSimUE 添加。"},
+    {"title":"SpaceDot · 下载固定版本 KiCad 板布局","url":"https://gitlab.com/api/v4/projects/13238482/repository/files/obc-adcs-board.kicad_pcb/raw?ref=4bf4822e7011d3749c77bccfa8234e9658ec4999","detail":"将此板文件交给上方绘图脚本，可按同一物理比例重绘局部布局。脚本会先核对 8,342,010 字节原板的摘要，再绘制图层。"},
+    {"title":"Tsoupos 等 · AcubeSAT 星载计算机","url":"https://arxiv.org/abs/2503.18473","detail":"任务团队说明设计、飞行计算机与姿轨控子系统在同一板上的布置，并记录硬件的振动与热循环试验。本文选用其板布局作仿真公开输入。"},
+    {"title":"Gmsh · 按空间位置查找网格单元","url":"https://gmsh.info/doc/texinfo/gmsh.html#Namespace-gmsh_002fmodel_002fmesh","detail":"getElementByCoordinates 可返回所在单元和参考单元内的局部坐标，支持按维度限制查找。历史工程定位用 4.15.1。"}
+  ]
+}
