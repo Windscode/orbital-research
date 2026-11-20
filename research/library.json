@@ -92,9 +92,9 @@
     "usageEvidence": [
       {
         "organization": "AVS Lab / LASP",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
+        "context": "从模块示例查消息接口、调度周期与日志字段。比较两次算例时把模块执行频率一并记下。",
         "sourceUrl": "https://hanspeterschaub.info/basilisk/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -151,9 +151,9 @@
     "usageEvidence": [
       {
         "organization": "TU Delft",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://docs.tudat.space/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "按 environment setup、propagation setup、estimation 的顺序找接口。先确认 Python 绑定版本，再按示例创建环境和输出变量。",
+        "sourceUrl": "https://docs.tudat.space/en/latest/index.html",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -292,9 +292,9 @@
     "usageEvidence": [
       {
         "organization": "JSBSim Team",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://github.com/JSBSim-Team/jsbsim",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "查 aircraft、engine 和 systems 的 XML 定义以及属性表。读取飞行状态前先看属性名所带的单位。",
+        "sourceUrl": "https://jsbsim-team.github.io/jsbsim-reference-manual/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -344,9 +344,9 @@
     "usageEvidence": [
       {
         "organization": "RocketPy Team",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://github.com/RocketPy-Team/RocketPy",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "先查 Environment、Flight 等对象的输入与单位，然后把环境信息和计算结果随教学算例保存。",
+        "sourceUrl": "https://docs.rocketpy.org/en/latest/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -423,7 +423,7 @@
     "title": "NASA Trick",
     "category": "多物理场",
     "kind": "开源项目",
-    "summary": "仿真调度、积分、输入和数据记录框架，适用于自定义动力学及系统模型。",
+    "summary": "为动力学模型安排执行次序、积分和数据记录。航天飞机修复研究用它把轨道器、空间站与机械臂接成一套地面仿真。",
     "details": "Trick 是 NASA Johnson Space Center 的仿真开发框架，为模型提供作业调度、数值积分、输入处理、数据记录和运行时交互等公共能力。输入是用户编写的领域模型与仿真配置，输出是时间推进后的模型状态及日志。它适合长期演进的多系统仿真，以及飞行软件或硬件在环研究。需要特别区分仿真基础设施与物理模型：采用 Trick 不会自动获得已校准的飞行器或高可信气动数据库。个人工程可借鉴其模型与调度分离思想；本地使用前仍应核对当前平台和编译依赖支持。",
     "tags": [
       "仿真架构",
@@ -435,7 +435,7 @@
     "url": "https://github.com/nasa/trick",
     "docsUrl": "https://nasa.github.io/trick/",
     "sourceTitle": "NASA JSC · Trick Simulation Environment",
-    "verifiedOn": "2026-11-11",
+    "verifiedOn": "2026-11-20",
     "workflow": [
       "仿真集成",
       "系统仿真",
@@ -451,10 +451,16 @@
     ],
     "usageEvidence": [
       {
+        "organization": "NASA JSC · 航天飞机隔热瓦修复方案",
+        "context": "地面工程团队以 Trick 搭建轨道器、空间站和机械臂的耦合仿真。验证章节把问题分成五个测试，分别是基础轨道传播、两根机械臂各自的响应、轨道器修复构型与双臂耦合。简单轨道与独立轨道仿真比较。两根机械臂还能与设备提供方的模型或试验交叉核对。",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/08/integsimtps-aiaa-gnc-2005.pdf",
+        "evidenceType": "机构公开应用记录"
+      },
+      {
         "organization": "NASA JSC",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://github.com/nasa/trick",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "查仿真执行器、输入文件和数据记录器分别负责什么。调度频率和日志时间戳是复现跨模型事件次序的两个入口。",
+        "sourceUrl": "https://nasa.github.io/trick/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -515,9 +521,9 @@
     "usageEvidence": [
       {
         "organization": "OpenMDAO Team",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://github.com/OpenMDAO/OpenMDAO",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从变量连接、单位变换和导数检查入手。检查组件偏导后，再比较耦合模型的结果与收敛记录。",
+        "sourceUrl": "https://openmdao.org/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -568,9 +574,9 @@
     "usageEvidence": [
       {
         "organization": "Dymos / OpenMDAO Team",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://github.com/OpenMDAO/dymos",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从 Phase 的状态、控制量、时间和约束定义读起。用相同初值显式积分一次，可与优化结果的时间历程逐点对照。",
+        "sourceUrl": "https://openmdao.github.io/dymos/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -627,9 +633,9 @@
     "usageEvidence": [
       {
         "organization": "OpenVSP Team",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://openvsp.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "核对参数化几何的部件树、截面和表面网格导出。导出模型后另存所用长度单位与对称设置。",
+        "sourceUrl": "https://openvsp.org/learn.shtml",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC"
@@ -668,9 +674,9 @@
     "usageEvidence": [
       {
         "organization": "SU2 Foundation",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://github.com/su2code/SU2",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "快速入门把网格、配置文件和历史输出串在一起。可先比对配置中的求解器与边界名称和网格标记是否相符。",
+        "sourceUrl": "https://su2code.github.io/docs_v7/Quick-Start/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -716,9 +722,9 @@
     "usageEvidence": [
       {
         "organization": "CelesTrak",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://celestrak.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "GP 数据说明列出 OMM 字段和可选输出格式。读取 object ID、历元、平均运动前先保留原查询的 GROUP、FORMAT 与返回日期。",
+        "sourceUrl": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -781,9 +787,9 @@
     "usageEvidence": [
       {
         "organization": "Space-Track",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://www.space-track.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从数据类说明辨别编目对象、通用摄动要素和历史记录。保存查询条件与历元，核查源站的账户、访问和再分发条件。",
+        "sourceUrl": "https://www.space-track.org/documentation",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC"
@@ -832,9 +838,9 @@
       },
       {
         "organization": "Ansys",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://ansys.synopsys.com/products/missions/ansys-stk",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "查场景对象、Access 和报告接口。向其他工具交付访问窗口时保存场景时间范围、约束和坐标定义。",
+        "sourceUrl": "https://help.agi.com/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 05:39:21 UTC",
@@ -909,9 +915,9 @@
       },
       {
         "organization": "MathWorks",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://www.mathworks.com/products/aerospace-blockset.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "本条目专指 Simulink 的 Aerospace Blockset。核对所用模块的输入端口、参考系、重力模型和所需附加许可。",
+        "sourceUrl": "https://www.mathworks.com/support/requirements/aerospace-blockset.html",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 05:39:21 UTC"
@@ -950,9 +956,9 @@
     "usageEvidence": [
       {
         "organization": "Ansys",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
+        "context": "先确认所需求解类型与可用算力，再核对并行许可。厂商的产品资料和 HPC 许可说明回答的是不同问题。",
         "sourceUrl": "https://ansys.synopsys.com/products/fluids/ansys-fluent",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:43:24 UTC",
@@ -1018,9 +1024,9 @@
       },
       {
         "organization": "COMSOL",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定任务或机构采用证明。",
-        "sourceUrl": "https://www.comsol.com/comsol-multiphysics",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从物理接口与附加模块清单确认耦合项和使用条件。检查每套模型用到的接口，才能估算许可与求解需求。",
+        "sourceUrl": "https://www.comsol.com/documentation",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessedAt": "2026-10-25 04:58:00 UTC"
@@ -1098,9 +1104,9 @@
     "usageEvidence": [
       {
         "organization": "Dassault Systèmes",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "从 SysML 模型读需求、块、端口及其关联。交接模型时测试目标工具能否保留关系、配置和图中元素的标识。",
         "sourceUrl": "https://www.3ds.com/products/catia/no-magic/cameo-systems-modeler",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1139,9 +1145,9 @@
     "usageEvidence": [
       {
         "organization": "IBM",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "用需求的标识、属性、链接和基线检查追溯关系。向测试团队输出清单前先固定配置，避免编号相同却指向不同版本。",
         "sourceUrl": "https://www.ibm.com/products/requirements-management",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1179,9 +1185,9 @@
     "usageEvidence": [
       {
         "organization": "Siemens",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "查工作项、测试运行和配置间的追溯。选择导出格式时核对缺陷、验证结果和需求链接是否随基线一起交付。",
         "sourceUrl": "https://www.siemens.com/en-us/products/polarion/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1228,9 +1234,9 @@
       },
       {
         "organization": "Dassault Systèmes",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "产品资料按设计场景区分建模与装配能力。交接前确认接收方所需的是可编辑特征、装配结构，还是中性交换几何。",
         "sourceUrl": "https://www.3ds.com/products/catia",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1286,9 +1292,9 @@
       },
       {
         "organization": "Siemens",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "先区分设计、加工与仿真所需模块。选用中性交换格式时，应另查零件层级、单位和几何公差能否保留。",
         "sourceUrl": "https://www.siemens.com/en-us/products/cad-cam-software/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1326,9 +1332,9 @@
     "usageEvidence": [
       {
         "organization": "PTC",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "查参数化零件、装配与交换格式。先取一个涉及约束和尺寸的零件往返导入，记录哪些内容仍可编辑。",
         "sourceUrl": "https://www.ptc.com/en/products/creo",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1366,9 +1372,9 @@
     "usageEvidence": [
       {
         "organization": "FreeCAD Project",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://github.com/FreeCAD/FreeCAD",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "按 Part Design 和图纸、交换工作台分别查文档。原生文档保留参数树，交换文件需另核对单位及实体数量。",
+        "sourceUrl": "https://wiki.freecad.org/",
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1405,9 +1411,9 @@
     "usageEvidence": [
       {
         "organization": "Gmsh Project",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://gmsh.info/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "用手册的 elementary entities、physical groups 和 MSH 格式定义，检查几何拓扑编号与求解器边界分组的对应。",
+        "sourceUrl": "https://gmsh.info/doc/texinfo/gmsh.html",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflow": [
@@ -1446,16 +1452,16 @@
       "ansys-fluent",
       "star-ccm"
     ],
-    "docsUrl": "https://www.cadence.com/en_US/home/tools/system-analysis/computational-fluid-dynamics/fidelity.html",
-    "sourceTitle": "Cadence · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "docsUrl": "https://www.cadence.com/doc/user-manual/",
+    "sourceTitle": "Cadence · Fidelity Pointwise User Manual",
+    "verifiedOn": "2026-11-20",
     "accessedAt": "2026-10-25 04:43:24 UTC",
     "usageEvidence": [
       {
         "organization": "Cadence",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://www.cadence.com/en_US/home/tools/system-analysis/computational-fluid-dynamics/fidelity.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "手册 Grid Types 分别说明结构、非结构、混合和重叠网格。根据目标求解器支持的单元与边界命名核对网格，再交付质量统计和与几何的对应。",
+        "sourceUrl": "https://www.cadence.com/doc/user-manual/",
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1494,9 +1500,9 @@
     "usageEvidence": [
       {
         "organization": "MSC Nastran 官方产品资料",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "从有限元求解序列确认线性静力、模态等分析的输入和输出。比较频率前先约定自由边界或固定边界及质量分布。",
         "sourceUrl": "https://nexus.hexagon.com/home/product/msc-nastran/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1535,9 +1541,9 @@
     "usageEvidence": [
       {
         "organization": "Ansys",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "选工作流时区分接触处理、模态提取和结果后处理。交付应保留约束、载荷、材料和网格版本。",
         "sourceUrl": "https://ansys.synopsys.com/products/structures/ansys-mechanical",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1576,9 +1582,9 @@
     "usageEvidence": [
       {
         "organization": "Dassault Systèmes",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "选 Standard 或 Explicit 前先确认载荷时间尺度和接触工况。输出要区分历史量、场量和各自的请求频率。",
         "sourceUrl": "https://www.3ds.com/products/simulia/abaqus",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1617,9 +1623,9 @@
     "usageEvidence": [
       {
         "organization": "CalculiX Developers",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://www.calculix.de/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "按 ccx 求解器与 cgx 前后处理分别查资料。输入中的单元、材料和边界定义应与结果文件一起保存。",
+        "sourceUrl": "https://www.dhondt.de/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "按作者发布的 CalculiX 2.23 手册第 3–5 章整理。手册已下载读取，本轮未运行 ccx。",
@@ -1770,9 +1776,9 @@
     "usageEvidence": [
       {
         "organization": "OpenFOAM Foundation",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://openfoam.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从算例的 0、constant 和 system 三个目录查场、网格与求解控制，先固定发行分支再比较字典与结果。",
+        "sourceUrl": "https://doc.cfd.direct/openfoam/user-guide/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "以下后处理接口固定到 OpenFOAM Foundation v13，避免与其他发行版及版本混用；未在本站运行 OpenFOAM。",
@@ -1833,9 +1839,9 @@
     "usageEvidence": [
       {
         "organization": "Siemens",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "确认几何准备、网格、物理模型和监视量分别由哪些模块提供。对比工况时保留模型树与监视量的定义。",
         "sourceUrl": "https://www.siemens.com/en-us/products/simcenter/fluids-thermal-simulation/star-ccm/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -1844,7 +1850,7 @@
     "title": "NASA FUN3D",
     "category": "多物理场",
     "kind": "工程软件",
-    "summary": "面向非结构网格的流体分析与设计套件，提供 NASA 研究级 CFD 工作流。",
+    "summary": "NASA Langley 的非结构网格流体求解器。X-57 团队用它与其他求解器比较不同机体构型的升阻增量。",
     "details": "FUN3D 是 NASA Langley 的非结构网格流体分析与设计软件体系，官方手册及教程涵盖多种流动、网格运动和设计分析场景。输入体网格、物理与边界设置及数值参数，输出流场、气动力和求解诊断；相关能力须以所获取版本的手册为准。它可作为高保真气动方法研究的参考，尤其值得学习案例如何定义边界、收敛和结果比较。公开可阅读手册不等于任何用户都可自由下载或再分发程序，获取须遵循 NASA 的申请及发行条款。复杂外流和耦合问题仍要做网格、时间步与模型敏感性分析，避免把 NASA 名称视为特定输入模型的验证背书。",
     "tags": [
       "CFD",
@@ -1869,14 +1875,20 @@
       "ansys-fluent"
     ],
     "sourceTitle": "NASA Langley · 官方产品与项目资料",
-    "verifiedOn": "2026-10-29",
+    "verifiedOn": "2026-11-20",
     "accessedAt": "2026-10-25 04:45:41 UTC",
     "usageEvidence": [
       {
+        "organization": "NASA Langley · X-57 Maxwell",
+        "context": "X-57 团队采用 FUN3D、USM3D 与 Kestrel，逐步把翼、短舱和其他部件加入构型，比较巡航与起降工况下的计算升阻。研究产物是构型增量及流场预测，论文将结果按工况和求解方法列出。",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20180003196",
+        "evidenceType": "机构公开应用记录"
+      },
+      {
         "organization": "NASA Langley",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://fun3d.larc.nasa.gov/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "用户手册按网格、边界和运行设置组织。对比报告的升阻变化前应记录网格、基准面积和参考状态。",
+        "sourceUrl": "https://fun3d.larc.nasa.gov/chapter-1.html",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "依据 TMR 典型输入和 FUN3D 公开说明核对；没有在本站运行 FUN3D。典型输入不是任意版本的完整可执行案例。",
@@ -1936,9 +1948,9 @@
     "usageEvidence": [
       {
         "organization": "NASA",
-        "context": "NASA 官方现代 CEA 仓库与文档说明重新实现、多语言 API 及许可；这是能力依据，并非特定发动机采用证明。",
+        "context": "现代 CEA 文档说明化学平衡求解接口及输入、输出约定。复用数据时记录程序版本和使用的热力学库。",
         "sourceUrl": "https://nasa.github.io/cea/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflow": [
@@ -1994,9 +2006,9 @@
     "usageEvidence": [
       {
         "organization": "Cantera Developers",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://www.cantera.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "机制文件的物种、反应与热力学模型决定可计算的状态。先检查温度与压力的适用范围，再读取平衡组分或反应器时间历程。",
+        "sourceUrl": "https://cantera.org/stable/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "流程固定到 Cantera 3.1 的官方 reactor1.py 和 ReactorNet 接口，避免混用开发版 API；未在本站运行 Cantera。",
@@ -2057,9 +2069,9 @@
     "usageEvidence": [
       {
         "organization": "ESA / Empresarios Agrupados（产品资料）",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "先查 ESPSS 组件库与宿主 EcosimPro 的版本组合，再核对组件接口、状态变量和所需介质定义。",
         "sourceUrl": "https://ecosimpro.com/products/espss/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "accessModel": "restricted"
@@ -2099,9 +2111,9 @@
     "usageEvidence": [
       {
         "organization": "Empresarios Agrupados",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "先确认系统模型所依赖的库和组件，再查如何生成实验与输出变量表。库许可与平台许可需分别核对。",
         "sourceUrl": "https://ecosimpro.com/products/ecosimpro/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2139,9 +2151,9 @@
     "usageEvidence": [
       {
         "organization": "42 Project / Eric Stoneking",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://github.com/ericstoneking/42",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "仓库将输入和示例、运行文档分开。阅读一个案例时核对航天器、世界和初始轨道的文件引用，再查姿态等时间输出。",
+        "sourceUrl": "https://github.com/ericstoneking/42/tree/master/Docs",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "基于 2026-11-04 读取的官方主线 README、输入样例与输出源码编写；本站未编译或运行 42。",
@@ -2176,7 +2188,7 @@
     "title": "FreeFlyer",
     "category": "轨道与任务",
     "kind": "工程软件",
-    "summary": "任务脚本中的轨道传播与定轨：区分状态、协方差传播、观测处理和滤波诊断。",
+    "summary": "任务脚本环境，可传播轨道、设计机动并生成测站产品。JWST 地面团队用它规划及重建机动、计算可见时段与斜距。",
     "details": "FreeFlyer 是 a.i. solutions 的商业航天任务设计与分析软件，官方产品入口强调任务设计、分析和运行场景。研究者可围绕航天器、轨道与事件建立可重复任务流程，输入初始状态、环境、机动和约束，输出状态历史、事件及分析报告。与纯库相比，它提供面向任务的工作环境，但各版本及许可层级实际包含的估计、优化或接口能力应单独核查。个人研究可用于与开放传播器进行一致配置的对照，差异应先排查时间尺度、力模型和事件定义。商业软件的历史任务经验不自动证明新建模型可靠，也不能由产品宣传反推出未公开任务参数。",
     "tags": [
       "任务分析",
@@ -2202,14 +2214,20 @@
       "tudat"
     ],
     "sourceTitle": "a.i. solutions · 官方产品与项目资料",
-    "verifiedOn": "2026-11-11",
+    "verifiedOn": "2026-11-20",
     "accessedAt": "2026-10-25 04:45:41 UTC",
     "usageEvidence": [
       {
+        "organization": "NASA GSFC · JWST 飞行动力学团队",
+        "context": "同一地面系统将轨道机动规划、重建与校准、观测时段和斜距计算交给 FreeFlyer。报告PDF 第 4 页列出与 ODTK 的分工，后文将实际和规划轨迹并列。使用这一案例可判断轨迹设计与测站产品应在哪里交接。",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20220010259",
+        "evidenceType": "官方任务资料"
+      },
+      {
         "organization": "a.i. solutions",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://ai-solutions.com/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从 Mission Plan 中区分对象设置、传播与报告。若向测站团队交付可见时段，需约定站点、几何约束和输出时标。",
+        "sourceUrl": "https://ai-solutions.com/_help_Files/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "官方 Mission 版纳秒精度接口阅读；本站未运行商业软件。",
@@ -2265,9 +2283,9 @@
     "usageEvidence": [
       {
         "organization": "PETSc Developers",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "从 KSP 线性求解器和 PC 预条件器查设置。比较耗时时同时保留容差、收敛原因、迭代数和矩阵规模。",
         "sourceUrl": "https://petsc.org/release/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2286,7 +2304,7 @@
     "language": "C++",
     "license": "开源；具体版本与第三方依赖以项目许可证为准",
     "url": "https://mfem.org/",
-    "docsUrl": "https://mfem.org/documentation/",
+    "docsUrl": "https://mfem.org/examples/",
     "workflow": [
       "数值基础",
       "多物理场耦合"
@@ -2298,15 +2316,15 @@
       "dealii",
       "petsc"
     ],
-    "sourceTitle": "MFEM Project · 官方产品与项目资料",
-    "verifiedOn": "2026-10-25",
+    "sourceTitle": "MFEM · 有限元示例与 Doxygen 文档",
+    "verifiedOn": "2026-11-20",
     "accessedAt": "2026-10-25 04:48:17 UTC",
     "usageEvidence": [
       {
         "organization": "MFEM Project",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://mfem.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "开发团队的 Example 1 用三角形、四边形或体网格离散带齐次边界的 Poisson 问题。由网格的边界属性生成约束，再检查有限元阶次和边界处理如何影响自由度。",
+        "sourceUrl": "https://mfem.org/examples/",
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2343,9 +2361,9 @@
     "usageEvidence": [
       {
         "organization": "deal.II Project",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://dealii.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "按 step 系列教程选最接近的弱形式、网格细化和求解器。比较数值解前保留网格层级、元阶与误差范数。",
+        "sourceUrl": "https://www.dealii.org/current/doxygen/deal.II/Tutorial.html",
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2384,9 +2402,9 @@
     "usageEvidence": [
       {
         "organization": "Modelica Association",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://fmi-standard.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从规范分别查 Model Exchange、Co-Simulation 和 Scheduled Execution。交换 FMU 前核对接口版本、变量因果性和谁推进时间。",
+        "sourceUrl": "https://fmi-standard.org/docs/3.0.2/",
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2425,9 +2443,9 @@
     "usageEvidence": [
       {
         "organization": "Open Source Modelica Consortium",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://openmodelica.org/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从用户手册查平衡模型、初始化、仿真和 FMU 导出。记录编译器、模型库版本与求解容差才能复现算例。",
+        "sourceUrl": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "采用 Modelica Standard Library 4.0.0 的 TwoMasses 示例语义和 OpenModelica 官方脚本接口；未运行 OMC。",
@@ -2609,9 +2627,9 @@
     "usageEvidence": [
       {
         "organization": "ROS 2 Project",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
-        "sourceUrl": "https://github.com/ros2/ros2",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "按节点、主题、服务和 QoS 设计文档查接口。重放传感数据前核对时间源以及发布端和订阅端的 QoS 兼容性。",
+        "sourceUrl": "https://design.ros2.org/",
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2649,9 +2667,9 @@
     "usageEvidence": [
       {
         "organization": "ESA / BIRA-IASB",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "选辐射环境模型时核对轨道区间、太阳活动条件、输出粒子种类和单位，再判断是否足以作为部件环境输入。",
         "sourceUrl": "https://www.spenvis.oma.be/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2690,9 +2708,9 @@
     "usageEvidence": [
       {
         "organization": "ESA",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "从规范目录定位对应分册、版次和适用条款。核查设计资料时记录条款号、适用条件及项目裁剪。",
         "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Requirements_and_standards",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2730,9 +2748,9 @@
     "usageEvidence": [
       {
         "organization": "NASA STI",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "在 NTRS 条目中先区分会议论文、技术备忘录和演示资料，再取 Document ID、作者、发表时间及有全文的附件。",
         "sourceUrl": "https://sti.nasa.gov/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2768,6 +2786,12 @@
     "sourceTitle": "NASA PDS · 官方产品与项目资料",
     "verifiedOn": "2026-11-20",
     "usageEvidence": [
+      {
+        "organization": "NASA PDS Geosciences Node · InSight SEIS",
+        "context": "地球科学节点实际托管 SEIS 的 SEED、ASCII 与着陆器活动文件，并单列派生火震目录。读片工作中可用这些入口追到原任务产品，或向 EarthScope 请求同一台站的小时间窗口。",
+        "sourceUrl": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm",
+        "evidenceType": "官方任务资料"
+      },
       {
         "organization": "NASA GSFC LOLA Science Team / PDS Geosciences",
         "context": "LRO LOLA 的圆柱图幅提供分离的高程（LDEM）与计数（LDEC）产品。对应的标签可核查网格、观测时段、参考球和采样位宽。本站按原文件的字节范围裁取五组相同地理窗口，并逐格回读两个产品。",
@@ -2844,9 +2868,9 @@
     "usageEvidence": [
       {
         "organization": "NASA Earth Science",
-        "context": "官方产品或项目文档用于核实能力与适用边界；此项不构成特定航天机构采用证明。",
+        "context": "用 Earthdata 从 collection 定位 granule，再由具体数据中心检查变量、处理级别、质量标记和访问条件。",
         "sourceUrl": "https://science.nasa.gov/earth/data/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ]
   },
@@ -2880,9 +2904,9 @@
     "usageEvidence": [
       {
         "organization": "Sandia / SPARTA Project",
-        "context": "官方项目说明其开发背景与 DSMC 能力；此处不构成某一飞行器或任务采用证明。",
-        "sourceUrl": "https://sparta.github.io/features.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "项目文档将稀薄气体 DSMC 的颗粒、网格与采样输出分开说明。读算例时要核对统计样本量与采样时间窗口。",
+        "sourceUrl": "https://sparta.github.io/doc/Manual.html",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "alternatives": [
@@ -2944,9 +2968,9 @@
     "usageEvidence": [
       {
         "organization": "ESA Flight Dynamics",
-        "context": "官方库文档及许可用于核实接口和使用条件；此记录不宣称特定公司或任务采用。",
-        "sourceUrl": "https://godot.io.esa.int/docs/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "文档按宇宙模型、时间和轨迹接口组织。先确认所需扩展和内核的访问条件，再固定历元及参考系。",
+        "sourceUrl": "https://godot.io.esa.int/docs/guides/hhgtg.html",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "additionalSources": [
@@ -3009,9 +3033,9 @@
     "usageEvidence": [
       {
         "organization": "NASA Johnson Space Center",
-        "context": "NASA 仓库说明模型结构、公开验证材料及已知限制；不把仿真样例名称视为真实任务采用证明。",
+        "context": "仓库给出环境与航天器动力学模型的组织方法。查看模型验证资料时应记录使用的环境模型、边界条件与时间步。",
         "sourceUrl": "https://github.com/nasa/jeod/blob/main/README_jeod",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "additionalSources": [
@@ -3073,9 +3097,9 @@
     "usageEvidence": [
       {
         "organization": "NASA JPL Solar System Dynamics",
-        "context": "官方服务手册说明数据来源和限制；不据此声称本站结果已与任务导航真值验证。",
+        "context": "手册分别说明观测者表、矢量表和轨道要素表。下载前固定目标、原点、时标、方向及输出单位。",
         "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/manual.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "additionalSources": [
@@ -3133,9 +3157,9 @@
     "usageEvidence": [
       {
         "organization": "IERS Rapid Service / Prediction Center · USNO",
-        "context": "官方产品说明列出观测来源、字段和预测范围；属于数据规范证据，不是某航天企业采用证明。",
-        "sourceUrl": "https://maia.usno.navy.mil/products/bulletin-a",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "Bulletin A 分列快速测得值与外推预报。按 MJD 匹配极移与 UT1−UTC，并在交付时标注所取行的性质。",
+        "sourceUrl": "https://data.iers.org/bulletins.php",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "additionalSources": [
@@ -3193,9 +3217,9 @@
     "usageEvidence": [
       {
         "organization": "NASA Ames Intelligent Robotics Group",
-        "context": "开发团队的文档和官方样例证明公开处理流程；不把研究历史概述外推成某任务全部地形均由本软件生成。",
-        "sourceUrl": "https://stereopipeline.readthedocs.io/en/latest/introduction.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "从双目图像、相机模型和立体匹配生成点云，再用 point2dem 形成地形网格。影像对齐和控制点残差需单独检查。",
+        "sourceUrl": "https://stereopipeline.readthedocs.io/en/stable/tutorial.html",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "additionalSources": [
@@ -3258,9 +3282,9 @@
     "usageEvidence": [
       {
         "organization": "University of Michigan MDO Lab",
-        "context": "开发团队文档说明方法、算例和论文；不作为商业航天公司采购或型号采用证明。",
+        "context": "教程将涡格法气动和梁结构通过位移与荷载关联。检查气动力、结构质量和约束时先保留参考翼面积与网格分辨率。",
         "sourceUrl": "https://mdolab-openaerostruct.readthedocs-hosted.com/en/latest/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "additionalSources": [
@@ -3309,15 +3333,21 @@
       "软件集成",
       "验证与数据"
     ],
-    "summary": "任务控制后端框架：连接遥测、任务数据库、参数处理、归档、报警与指令历史。",
+    "summary": "把原始遥测包接入任务数据库，按生成与接收时刻查参数、事件和历史记录。含 ISS 的 SOLAR 载荷地面案例。",
     "details": "Yamcs 以可配置的数据链路、任务数据库与处理器组织地面数据流。通用归档保存原始遥测包、参数、事件、报警及指令历史；研究时应同时核对产生时刻与接收时刻。它可扩展自定义协议和处理逻辑，但任务数据库、定标、链路配置及指令确认规则仍由使用者建立。",
     "inputs": "原始遥测包、任务数据库 / XTCE、定标与报警规则、数据链路配置。",
     "outputs": "带时间语义的参数、原始包归档、事件、报警及指令历史，可通过 API 访问。",
     "limitations": "框架能力不等于任务适航或运行批准；需验证协议适配、时间同步、权限、冗余与恢复。AGPL 与商业许可是不同使用路径。",
     "usageEvidence": [
       {
+        "organization": "B.USOC · 国际空间站 SOLAR 载荷",
+        "context": "运行团队的 SpaceOps 2012 论文记录了 Columbus 载荷支持中心的地面系统。图 3 将接收包的原字节与工程参数并列。图 4 给出 SOLAR 实际事件记录，操作员能按生成时间和级别回溯异常。归档浏览器还按起止时间取回包或批量参数。",
+        "sourceUrl": "https://orfeo.belnet.be/bitstream/handle/internal/3049/Sela%282012b%29.pdf?isAllowed=y&sequence=1",
+        "evidenceType": "机构公开应用记录"
+      },
+      {
         "organization": "Space Applications Services / Yamcs",
-        "context": "官方服务器手册列出原始包、参数、事件、报警与指令历史的归档结构；仅据此说明功能，不推断某一客户的实际部署。",
+        "context": "服务器手册分别列出原始包、参数、事件、报警和指令历史的存储。按事件调查时应记录生成时刻、接收时刻和参数定义版本。",
         "sourceUrl": "https://docs.yamcs.org/yamcs-server-manual/data-management/archive/",
         "evidenceType": "项目文档"
       }
@@ -3335,7 +3365,7 @@
       "产生时刻、接收时刻与重放时钟如何区分？",
       "需要开源许可还是商业支持路径？"
     ],
-    "verifiedOn": "2026-10-26",
+    "verifiedOn": "2026-11-20",
     "starterWorkflowStatus": "本站研究建议；未在本站执行外部工具"
   },
   {
@@ -3435,9 +3465,9 @@
     "usageEvidence": [
       {
         "organization": "OpenC3",
-        "context": "官方产品资料说明设备命令与遥测、日志、脚本和回放能力；仅为功能证据。",
-        "sourceUrl": "https://openc3.com/",
-        "evidenceType": "项目文档"
+        "context": "到命令与遥测文档查目标、数据包和字段定义，再看日志如何回放。版本与源码许可可在同条目的另一份资料核对。",
+        "sourceUrl": "https://docs.openc3.com/",
+        "evidenceType": "产品与项目资料"
       },
       {
         "organization": "OpenC3",
@@ -3527,27 +3557,35 @@
     "license": "公开可读的 CCSDS 文档；复制与使用遵守文档版权说明",
     "url": "https://ccsds.org/",
     "docsUrl": "https://ccsds.org/Pubs/502x0b3e1.pdf",
-    "sourceTitle": "CCSDS Orbit Data Messages 502.0-B-3（2023，含勘误）",
+    "sourceTitle": "CCSDS · Orbit Data Messages 与 Space Packet Protocol",
     "tags": [
       "数据互操作",
       "OEM",
-      "OMM"
+      "OMM",
+      "空间包",
+      "地面遥测"
     ],
     "workflow": [
       "系统工程",
       "软件集成",
       "验证与数据"
     ],
-    "summary": "以明确格式和元数据交换航天数据。轨道数据消息规定 OPM、OMM、OEM 与 OCM 的结构和语义。",
-    "details": "本条以 2023 年 4 月的 502.0-B-3 及所链接勘误版本为阅读基线：OPM 描述轨道参数，OMM 表达平均根数，OEM 表达轨道星历，OCM 提供综合轨道信息。格式中的中心、参考系、时标与协方差语义决定数据能否正确使用。需要按项目选定具体标准、版本及适用配置，不能只说“支持 CCSDS”。",
-    "inputs": "状态 / 根数 / 星历、中心与参考系、时间系统、协方差及相关元数据。",
-    "outputs": "具有指定语义与结构的交换消息，以及可验证的接口契约。",
+    "summary": "查两类常用交换规范。502.0-B-3 描述轨道数据消息，133.0-B-2 描述空间包及其标识和序列。",
+    "details": "轨道数据消息采用 502.0-B-3。OPM 描述轨道参数，OMM 表达平均根数，OEM 表达按时刻列出的星历，OCM 可合并多类轨道信息。接收方依赖中心天体、参考系和时标来解释这些数值。地面收到的空间包则由 133.0-B-2 描述，主头给出包标识、序列与长度。实际遥测字段怎样换算成温度或电压，需要任务提供的参数定义。",
+    "inputs": "轨道消息需要状态或根数、参考系和时标。地面遥测还需空间包、任务数据库及字段定义。",
+    "outputs": "可互读的轨道消息，或可按包标识、序列与长度检查的记录。两种交换层次各有独立的验证条件。",
     "limitations": "格式符合性不是物理准确度或任务认证；还需检查单位、来源、适用时段和双方解释的一致性。这里选定阅读版本，不宣称它永远是最新版本。",
     "usageEvidence": [
       {
         "organization": "CCSDS",
         "context": "官方 502.0-B-3 文件定义四种轨道数据消息及语法、元数据和交换要求。",
         "sourceUrl": "https://ccsds.org/Pubs/502x0b3e1.pdf",
+        "evidenceType": "公开标准"
+      },
+      {
+        "organization": "CCSDS Space Link Services",
+        "context": "133.0-B-2 第 4 章图 4-2 展开六个字节的主头，标出包版本、包标识、序列控制和数据长度。排查归档中两次载荷事件的次序时，可将这些字段与事件生成时刻、地面接收时刻和任务参数库一起核对。",
+        "sourceUrl": "https://ccsds.org/Pubs/133x0b2e2.pdf",
         "evidenceType": "公开标准"
       }
     ],
@@ -3563,7 +3601,7 @@
       "需要交换瞬时状态、平均根数还是时间序列？",
       "双方实现对应哪个版本、哪些可选字段？"
     ],
-    "verifiedOn": "2026-10-26",
+    "verifiedOn": "2026-11-20",
     "starterWorkflowStatus": "本站研究建议；未在本站执行外部工具"
   },
   {
@@ -3768,9 +3806,9 @@
     "usageEvidence": [
       {
         "organization": "Dassault Systèmes / CATIA-Systems",
-        "context": "官方仓库提供 FMU 仿真、检查、图形界面及耦合示例；这是开发方功能与示例证据，不是具体航天任务采用证明。",
+        "context": "项目示例给出读取 FMU 描述、选择模拟类型、运行并导出变量的做法。先核对 FMU 平台二进制与本机架构。",
         "sourceUrl": "https://github.com/CATIA-Systems/FMPy",
-        "evidenceType": "作者仓库与示例（非任务采用证明）"
+        "evidenceType": "作者示例"
       }
     ],
     "starterWorkflow": [
@@ -4177,9 +4215,9 @@
     "usageEvidence": [
       {
         "organization": "dSPACE",
-        "context": "厂商产品页描述模块化实时硬件、I/O 和总线配置及仿真测试流程；本次仅核实产品能力，没有据此声称某航天机构或任务采用。",
+        "context": "从设备配置分别查处理器、I/O 板卡、总线和实时环境。目标模型的运行周期还要由实际硬件、接口和负载验证。",
         "sourceUrl": "https://www.dspace.com/en/ltd/home/products/hw/simulator_hardware/scalexio.cfm",
-        "evidenceType": "厂商能力说明（非任务采用证明）"
+        "evidenceType": "厂商配置说明"
       }
     ],
     "starterWorkflow": [
@@ -4226,9 +4264,9 @@
     "usageEvidence": [
       {
         "organization": "NASA",
-        "context": "官方发布任务三维资源的能力与获取入口；不据此声称具体模型被用于工程仿真。",
-        "sourceUrl": "https://science.nasa.gov/3d-resources/",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "资源页分别列出各对象和下载格式。阅读模型时核对提供方、文件说明、坐标与尺度，再决定可否用于外观展示。",
+        "sourceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "alternatives": [
@@ -4279,9 +4317,9 @@
     "usageEvidence": [
       {
         "organization": "MeshLab 项目",
-        "context": "官方说明网格处理能力和 GPL 3.0 许可；这里不把功能说明当作商业航天采用案例。",
+        "context": "用手册和维护仓库查网格清理、采样、简化及许可证。用于定量比较时保留原网格并记录每次滤镜的参数。",
         "sourceUrl": "https://www.meshlab.net/",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "alternatives": [
@@ -4332,9 +4370,9 @@
     "usageEvidence": [
       {
         "organization": "ParaView 项目",
-        "context": "官方用户手册说明过滤和数据管线能力；未将此说明扩展成某航天企业采用证明。",
+        "context": "从阅读器、过滤器和导出器分别查输出。对带单位的场量先分清点数据、单元数据以及所选时间步。",
         "sourceUrl": "https://docs.paraview.org/en/latest/UsersGuide/filteringData.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "alternatives": [
@@ -4386,9 +4424,9 @@
     "usageEvidence": [
       {
         "organization": "Open Cascade",
-        "context": "官方文档支持建模内核与属性计算能力；此处没有为某型号的设计软件作采用背书。",
+        "context": "建模内核参考手册区分拓扑实体与几何曲面。求物性之前先确认模型闭合、单位尺度和容差。",
         "sourceUrl": "https://occt3d.com/dev/doc/overview/html/index.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "alternatives": [
@@ -4440,9 +4478,9 @@
     "usageEvidence": [
       {
         "organization": "CGAL 项目",
-        "context": "官方手册说明多边形处理和算法前提；不据此声称某航天公司已采用整套工具。",
+        "context": "多边形网格处理手册分别列出交叉检测、修复与测量的输入前提。体积读数需说明网格闭合性和面朝向。",
         "sourceUrl": "https://doc.cgal.org/latest/Polygon_mesh_processing/index.html",
-        "evidenceType": "项目文档（非采用证明）"
+        "evidenceType": "产品与项目资料"
       }
     ],
     "alternatives": [
@@ -4494,9 +4532,9 @@
     "usageEvidence": [
       {
         "organization": "GFZ / ICGEM",
-        "context": "官方说明确认平台负责收集、长期归档和发布多机构重力模型，并提供计算服务。这是机构托管的数据基础设施证据，不是某颗卫星采用某一模型的飞行证明。",
+        "context": "GFZ 服务集中归档多家机构的全球重力场模型，并提供格网和点值计算。下载系数时要保留模型版本、归一化、参考常数和潮汐系统。",
         "sourceUrl": "https://icgem.gfz.de/faq",
-        "evidenceType": "机构数据服务；非具体任务采用证据"
+        "evidenceType": "数据服务说明"
       }
     ],
     "alternatives": [
@@ -4603,9 +4641,9 @@
     "usageEvidence": [
       {
         "organization": "University of Colorado SWx TREC",
-        "context": "官方文档明确说明其在线 MSIS 查看器使用 pymsis，通过云端函数展示模型数据。这是作者提供的实际演示应用说明，不代表飞行定轨或商业运营部署。",
+        "context": "维护团队的在线 MSIS 查看器使用 pymsis 调用大气模型。示例输出是按指定时空条件与活动指数生成的模型密度与组分。",
         "sourceUrl": "https://swxtrec.github.io/pymsis/",
-        "evidenceType": "项目作者自述的在线演示；非飞行应用证据"
+        "evidenceType": "维护团队应用示例"
       }
     ],
     "alternatives": [],
@@ -4654,9 +4692,9 @@
     "usageEvidence": [
       {
         "organization": "IAU SOFA Board / SOFA Center",
-        "context": "官方主页说明其职责是维护基础天文标准模型的算法与过程，并与 IERS 协作。这证明标准算法维护来源，不作为任何特定航天器采用证明。",
+        "context": "SOFA Board 维护基础天文学算法与测试值。调用时先确认函数所需的时标、历元表示和角度单位，再使用官方测试向量核对移植。",
         "sourceUrl": "https://www.iausofa.org/",
-        "evidenceType": "标准算法维护机构；非任务采用证据"
+        "evidenceType": "算法维护资料"
       }
     ],
     "alternatives": [
@@ -4747,7 +4785,7 @@
     "category": "轨道与任务",
     "kind": "工程软件",
     "accessModel": "commercial",
-    "summary": "用跟踪观测估计轨道与参数，输出状态、协方差和残差；与 STK 任务几何及机动设计分工。",
+    "summary": "用跟踪观测估计轨道，输出状态、协方差和残差。JWST 地面系统以 ODTK 承担主要滤波定轨，并记录了早期采用其他工具的阶段。",
     "details": "ODTK 处理跟踪测量的滤波和后处理平滑。输入除了航天器初态，还包括跟踪站、观测类型、测量误差、动力学与待估参数；输出应同时保留状态、协方差、处理状态和诊断记录。官方帮助支持滤波后的星历及协方差导出，也提供状态、转移矩阵、过程噪声和增益等调试矩阵。平滑使用未来观测改进已过去时刻的估计，不能用作当时实时可用信息的证明。与 STK/Astrogator 联合时，应区分观测定轨、任务设计和机动后的再次估计。",
     "tags": [
       "轨道确定",
@@ -4760,7 +4798,7 @@
     "url": "https://help.agi.com/odtk/",
     "docsUrl": "https://help.agi.com/odtk/content/od/ODObjectsFilterOutputControls.htm",
     "sourceTitle": "Ansys ODTK 13.1 · Filter Output / Smoother / STK 联合教程",
-    "verifiedOn": "2026-11-11",
+    "verifiedOn": "2026-11-20",
     "workflow": [
       "轨道确定",
       "任务设计",
@@ -4777,10 +4815,16 @@
     ],
     "usageEvidence": [
       {
+        "organization": "NASA GSFC · JWST 飞行动力学团队",
+        "context": "AAS 22-611 PDF 第 4 页说明地面系统接收 DSN 跟踪量与已预处理遥测，由 ODTK 负责主要的序贯滤波定轨。论文还注明，在第二次中途修正 MCC-1b 之前主定轨工具是批处理最小二乘 GTDS。",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20220010259",
+        "evidenceType": "官方任务资料"
+      },
+      {
         "organization": "Ansys",
-        "context": "官方产品教程与帮助文档证明接口及工作流；此处没有据此声称某个具体任务采用该软件。",
-        "sourceUrl": "https://help.agi.com/stk/Content/training/STK_ODTK.htm",
-        "evidenceType": "项目文档（非采用证明）"
+        "context": "查 Filter、Smoother 和输出配置时，先决定需要逐次观测残差、滤波状态还是事后平滑解，再选择对应输出。",
+        "sourceUrl": "https://help.agi.com/odtk/content/od/ODObjectsFilterOutputControls.htm",
+        "evidenceType": "产品与项目资料"
       }
     ],
     "starterWorkflowStatus": "ODTK 13.1 官方帮助阅读；未运行商业软件。",
@@ -5120,6 +5164,73 @@
       "接到的角坐标使用哪个天体和哪套制图轴？",
       "输出是投影米、像元序号还是像元中心坐标？",
       "是否需要把上下游的参考球、投影定义与坐标轴方向一并交付？"
+    ]
+  },
+  {
+    "id": "pymseed",
+    "title": "EarthScope pymseed / libmseed",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "accessModel": "open",
+    "language": "Python / C",
+    "license": "Apache-2.0（pymseed）",
+    "url": "https://github.com/EarthScope/pymseed",
+    "docsUrl": "https://earthscope.github.io/pymseed/",
+    "sourceTitle": "EarthScope · pymseed 与 miniSEED 文件说明",
+    "verifiedOn": "2026-11-20",
+    "tags": [
+      "火星",
+      "InSight",
+      "SEIS",
+      "miniSEED",
+      "Steim-2",
+      "地震波形"
+    ],
+    "workflow": [
+      "波形解码",
+      "通道核对",
+      "归档复算"
+    ],
+    "summary": "用 libmseed 解码观测记录，保留每条记录的起始 UTC、采样率和整数计数。本站用它独立核对了 InSight 火震的三轴波形。",
+    "details": "pymseed 是 EarthScope 维护的 libmseed Python 接口，可读写 miniSEED 2 和 3。在 SEIS 样本里，时间从每个记录的头部读取。跨记录的首末样本相距 49 至 51 毫秒。按每条记录自身的起点拼接，能保留目录与台站实际使用的时间标签。方位、响应和事件拾取分别取自 StationXML 与 QuakeML。",
+    "inputs": "miniSEED 波形，台站、位置和通道代码。解释振幅和方向还需对应有效期的 StationXML。",
+    "outputs": "各记录的源标识、时间、采样率与解码样本；可另存逐样本 UTC、计数与校验值。",
+    "limitations": "计数单位取决于仪器。速度标定、三轴旋转和震源解释需要仪器响应、方向、事件目录及处理假设。",
+    "usageEvidence": [
+      {
+        "organization": "EarthScope",
+        "context": "库的记录读取接口可选择解压样本。源标识、起止时刻、采样率和数据数组能随同一记录读出。底层格式编解码委托给 libmseed。",
+        "sourceUrl": "https://github.com/EarthScope/pymseed",
+        "evidenceType": "项目手册"
+      }
+    ],
+    "alternatives": [
+      "nasa-pds",
+      "pds4-tools"
+    ],
+    "starterWorkflowStatus": "本站使用 pymseed 1.1.0 / libmseed 3.6.0 核对 195 条记录、28,800 个计数及每个样本的时标。",
+    "starterWorkflow": [
+      "从火震读片页下载两个 XML 文件、一份 miniSEED 和复算脚本。按文件记录的 SHA-256 核对原件。",
+      "逐条解压，用网络 XB、台站 ELYSE、位置 02 和通道分组。沿记录自己的时钟生成 UTC，再检查相邻样本的间隔。",
+      "按通道、有效期比对 StationXML，分别输出方位角、倾角和响应。在 QuakeML 中按首选震源解的 arrival 查 pickID，再计算 P 与 S 的间隔。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "XB · SEIS 原始数据集",
+        "url": "https://doi.org/10.18715/SEIS.INSIGHT.XB_2016"
+      },
+      {
+        "title": "InSight Marsquake Service · V14 目录",
+        "url": "https://doi.org/10.12686/a21"
+      },
+      {
+        "title": "EarthScope · pymseed",
+        "url": "https://github.com/EarthScope/pymseed"
+      }
+    ],
+    "selectionQuestions": [
+      "要读的是仪器计数、校准后的速度，还是事件目录中的人工拾取？",
+      "记录起始时刻是否与元数据有效期相交？"
     ]
   }
 ]

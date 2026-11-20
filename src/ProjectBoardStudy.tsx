@@ -3,6 +3,7 @@ import {ArrowDownToLine,ArrowRight,ArrowUpRight} from 'lucide-react';
 import review from '../research/project-review-v18.json';
 import {assetUrl} from './assetUrl';
 import AssetDownload from './AssetDownload';
+import {sumRecordedJoules} from './ProjectRecordingData';
 import './project-board.css';
 
 type Probe = {
@@ -86,14 +87,13 @@ function ProbeReader({study}:{study:Study}) {
 }
 
 function energyRows(contact:Contact,cumulative:boolean,study:Study) {
-  let coarseSum=0,fineSum=0;
+  const coarseTerms:number[]=[],fineTerms:number[]=[];
   return contact.windows.map(window=>{
-    const coarseJ=Number(window.coarseJ);
-    const fineJ=Number(window.fineFirstJ)+Number(window.fineSecondJ);
-    coarseSum+=coarseJ; fineSum+=fineJ;
-    const coarse=(cumulative?coarseSum:coarseJ)*1e12;
-    const fine=(cumulative?fineSum:fineJ)*1e12;
-    const difference=coarse-fine;
+    const left=[Number(window.coarseJ)],right=[Number(window.fineFirstJ),Number(window.fineSecondJ)];
+    coarseTerms.push(...left);fineTerms.push(...right);
+    const a=cumulative?coarseTerms:left,b=cumulative?fineTerms:right;
+    const coarse=sumRecordedJoules(a)*1e12,fine=sumRecordedJoules(b)*1e12;
+    const difference=sumRecordedJoules([...a,...b.map(value=>-value)])*1e12;
     const limit=study.cumulativeAbsoluteBudgetJ*1e12+study.cumulativeRelativeBudget*Math.max(Math.abs(coarse),Math.abs(fine));
     return {coarse,fine,difference,limit};
   });
@@ -139,7 +139,7 @@ function ContactReader({study}:{study:Study}) {
       </div>
       <p className={'pb-budget'+(over?' exceeded':'')}><strong>{over?'超过':'符合'}{cumulative?'原端点限值':'区间诊断尺度'}</strong>允许幅值 {limit.toFixed(3)} pJ，当前幅值 {Math.abs(difference).toFixed(3)} pJ。</p>
     </div>
-    <p className="pc-caption">柱高为粗步减细步的热量差，零线上方为正。读数本身以铜面向胶层传热为正。热量为负表示净方向相反。原检查评估从起点累计的热量，限值为 1 pJ 加粗细两值中较大绝对值的 1%。在单个区间沿用该尺度，可查看相邻时间步的偏差怎样相抵。</p>
+    <p className="pc-caption">柱高为粗步减细步的热量差，零线上方为正。读数本身以铜面向胶层传热为正。网页按各窗原始焦耳数保留符号求和，最后转成 pJ 显示。累计端点的限值为 1 pJ 加粗细两值中较大绝对值的 1%。单窗沿用这一尺度，便于定位相邻时间步的抵消。</p>
     <section className="pc-study-section"><h3>首窗的温度通过了，接合面还有四项超限</h3>
       <p className="pc-prose">两份原生日志都从相同地面工况出发，一份以 16 步走完 100 µs，另一份以 32 步走完。每个共同端点比较 11 处器件温度，176 项均落在 0.005 K 限值内。最大温差为 0.00469612 K，出现在 56.25 µs 的 Q2 第一颗芯片。</p>
       <p className="pc-prose">对 16 个支承热量通道做同样的端点核对，256 项中有四项在 6.25 µs 超限，分别位于四个板端铜面与胶层接合处。H1 首窗的粗细差为 +6.037 pJ，次窗为 −6.969 pJ。到 12.5 µs，累计差已缩小到 −0.932 pJ。查看区间差时仍能看到两次偏移。</p>
@@ -154,6 +154,7 @@ function ContactReader({study}:{study:Study}) {
         {study.stageContributions.filter(s=>s.joint===joint).map(s=><tr key={s.window}><th scope="row">{time(s.window-1)}–{time(s.window)} µs</th><td>{signed(s.copperPj,4)}</td><td>{signed(s.adhesivePj,4)}</td><td>{signed(s.copperPj+s.adhesivePj,4)}</td></tr>)}
       </tbody></table></div><p className="pc-caption">头两窗的差值以铜面一侧的贡献为主。此处比较模拟器减小时间步后的数值变化，尚无实物接合面热流测量可用于判断绝对偏差。</p>
       <a className="pb-next" href={boardLink}>查看器件测点的板坐标和原始帧 <ArrowRight size={16}/></a>
+      <a className="pb-next" href="#/project?section=recording-comparison">比较记录版本里的累计量和原始增量 <ArrowRight size={16}/></a>
     </section>
   </>;
 }

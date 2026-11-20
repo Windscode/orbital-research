@@ -1,0 +1,530 @@
+{
+  "checkedOn": "2026-11-20",
+  "entries": [
+    {
+      "id": "nasa-news",
+      "url": "https://www.nasa.gov/news/",
+      "code": 200,
+      "final": "https://www.nasa.gov/news/",
+      "title": "NASA News",
+      "outcome": "opened"
+    },
+    {
+      "id": "nasa-science",
+      "url": "https://science.nasa.gov/science-blogs/",
+      "code": 200,
+      "final": "https://science.nasa.gov/science-blogs/",
+      "title": "Science.NASA Blogs - NASA Science",
+      "outcome": "opened"
+    },
+    {
+      "id": "jpl-news",
+      "url": "https://www.jpl.nasa.gov/news/",
+      "code": 200,
+      "final": "https://www.jpl.nasa.gov/news/",
+      "title": "NASA JPL News – Latest Space Science & Missions | NASA Jet Propulsion Laboratory (JPL)",
+      "outcome": "opened"
+    },
+    {
+      "id": "esa-news",
+      "url": "https://www.esa.int/news-media/news",
+      "code": 200,
+      "final": "https://www.esa.int/news-media/news",
+      "title": "News",
+      "outcome": "opened"
+    },
+    {
+      "id": "cnsa",
+      "url": "https://www.cnsa.gov.cn/",
+      "code": 200,
+      "final": "https://www.cnsa.gov.cn/",
+      "title": "国家航天局",
+      "outcome": "opened"
+    },
+    {
+      "id": "cmse",
+      "url": "https://www.cmse.gov.cn/xwzx/",
+      "code": 200,
+      "final": "https://www.cmse.gov.cn/xwzx/",
+      "title": "新闻中心",
+      "outcome": "opened"
+    },
+    {
+      "id": "nssc",
+      "url": "https://nssc.ac.cn/",
+      "code": 200,
+      "final": "https://nssc.ac.cn/",
+      "title": "中国科学院国家空间科学中心",
+      "outcome": "opened"
+    },
+    {
+      "id": "jaxa",
+      "url": "https://www.jaxa.jp/press/2026/index_j.html",
+      "code": 200,
+      "final": "https://www.jaxa.jp/press/2026/index_j.html",
+      "title": "JAXA | プレスリリース・記者会見等（2026年）",
+      "outcome": "opened"
+    },
+    {
+      "id": "isro",
+      "url": "https://www.isro.gov.in/ISRO_EN/Press.html",
+      "code": 200,
+      "final": "https://www.isro.gov.in/ISRO_EN/Press.html",
+      "title": "Press",
+      "outcome": "opened"
+    },
+    {
+      "id": "dlr",
+      "url": "https://www.dlr.de/en/latest/news",
+      "code": 200,
+      "final": "https://www.dlr.de/en/latest/news",
+      "title": "News",
+      "outcome": "opened"
+    },
+    {
+      "id": "cnes",
+      "url": "https://cnes.fr/presse",
+      "code": 200,
+      "final": "https://cnes.fr/presse",
+      "title": "Espace presse | CNES",
+      "outcome": "opened"
+    },
+    {
+      "id": "spacex-updates",
+      "url": "https://www.spacex.com/updates/reusability",
+      "code": 200,
+      "final": "https://www.spacex.com/updates/reusability",
+      "title": "SpaceX",
+      "outcome": "opened"
+    },
+    {
+      "id": "blue-origin",
+      "url": "https://www.blueorigin.com/news",
+      "code": 429,
+      "outcome": "inspect"
+    },
+    {
+      "id": "rocket-lab",
+      "url": "https://rocketlabcorp.com/updates/index.jsp",
+      "code": 200,
+      "final": "https://rocketlabcorp.com/updates/index.jsp",
+      "title": "NEWS | Rocket Lab",
+      "outcome": "opened"
+    },
+    {
+      "id": "ula",
+      "url": "https://newsroom.ulalaunch.com/",
+      "code": 200,
+      "final": "https://newsroom.ulalaunch.com/",
+      "title": "Newsroom",
+      "outcome": "opened"
+    },
+    {
+      "id": "airbus-space",
+      "url": "https://www.airbus.com/en/newsroom",
+      "code": 200,
+      "final": "https://www.airbus.com/en/newsroom",
+      "title": "Newsroom | Airbus",
+      "outcome": "opened"
+    },
+    {
+      "id": "arianespace",
+      "url": "https://www.arianespace.com/fr/actualites/",
+      "code": 200,
+      "final": "https://www.arianespace.com/fr/actualites/",
+      "title": "Actualités - Arianespace",
+      "outcome": "opened"
+    },
+    {
+      "id": "landspace",
+      "url": "https://www.landspace.com/news.html?catid=1&mao=1",
+      "code": 200,
+      "final": "https://www.landspace.com/news.html?catid=1&mao=1",
+      "title": "LANDSPACE 新闻中心",
+      "outcome": "opened"
+    },
+    {
+      "id": "casc",
+      "url": "https://www.spacechina.com/n25/n2014789/n2014804/index.html",
+      "code": 200,
+      "final": "https://www.spacechina.com/n25/n2014789/n2014804/index.html",
+      "title": "集团要闻_中国航天科技集团有限公司",
+      "outcome": "opened"
+    },
+    {
+      "id": "thales-alenia",
+      "url": "https://www.thalesaleniaspace.com/en/press-releases",
+      "code": 200,
+      "final": "https://www.thalesaleniaspace.com/en/press-releases",
+      "title": "Press Release | Thales Alenia Space",
+      "outcome": "opened"
+    },
+    {
+      "id": "nasa-ntrs",
+      "url": "https://ntrs.nasa.gov/",
+      "code": 200,
+      "final": "https://ntrs.nasa.gov/",
+      "title": "NASA Technical Reports Server (NTRS)",
+      "outcome": "opened"
+    },
+    {
+      "id": "arxiv",
+      "url": "https://arxiv.org/list/physics.space-ph/recent",
+      "code": 200,
+      "final": "https://arxiv.org/list/physics.space-ph/recent",
+      "title": "Space Physics",
+      "outcome": "opened"
+    },
+    {
+      "id": "aiaa-jgcd",
+      "url": "https://arc.aiaa.org/journal/jgcd",
+      "code": 403,
+      "outcome": "inspect"
+    },
+    {
+      "id": "acta-astronautica",
+      "url": "https://www.sciencedirect.com/journal/acta-astronautica",
+      "code": 403,
+      "outcome": "inspect"
+    },
+    {
+      "id": "astrodynamics",
+      "url": "https://link.springer.com/journal/42064",
+      "code": 200,
+      "final": "https://link.springer.com/journal/42064",
+      "title": "Home | Astrodynamics | Springer Nature Link",
+      "outcome": "opened"
+    },
+    {
+      "id": "hkxb",
+      "url": "https://hkxb.buaa.edu.cn/CN/article/showOldVolumnList.do",
+      "code": 200,
+      "final": "https://hkxb.buaa.edu.cn/CN/article/showOldVolumnList.do",
+      "title": "航空学报",
+      "outcome": "opened"
+    },
+    {
+      "id": "cja",
+      "url": "https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics",
+      "code": 403,
+      "outcome": "inspect"
+    },
+    {
+      "id": "joss",
+      "url": "https://joss.theoj.org/",
+      "code": 200,
+      "final": "https://joss.theoj.org/",
+      "title": "Journal of Open Source Software",
+      "outcome": "opened"
+    },
+    {
+      "id": "hal",
+      "url": "https://hal.science/",
+      "code": 403,
+      "outcome": "inspect"
+    },
+    {
+      "id": "zenodo",
+      "url": "https://zenodo.org/",
+      "code": 200,
+      "final": "https://zenodo.org/",
+      "title": "Zenodo",
+      "outcome": "opened"
+    },
+    {
+      "id": "crossref",
+      "url": "https://search.crossref.org/",
+      "code": 200,
+      "final": "https://search.crossref.org/",
+      "title": "Crossref Metadata Search",
+      "outcome": "opened"
+    },
+    {
+      "id": "gmat-releases",
+      "url": "https://software.nasa.gov/software/GSC-19640-1",
+      "code": 200,
+      "final": "https://software.nasa.gov/software/GSC-19640-1",
+      "title": "General Mission Analysis Tool (GMAT) Version R2026(GSC-19640-1) | NASA Software Catalog",
+      "outcome": "opened"
+    },
+    {
+      "id": "orekit-news",
+      "url": "https://www.orekit.org/news.html",
+      "code": 200,
+      "final": "https://www.orekit.org/news.html",
+      "title": "Making sure you're not a bot!",
+      "outcome": "inspect"
+    },
+    {
+      "id": "tudat-releases",
+      "url": "https://py.api.tudat.space/en/stable/release_notes.html",
+      "code": 200,
+      "final": "https://py.api.tudat.space/en/stable/release_notes.html",
+      "title": "Release notes - TudatPy API Reference",
+      "outcome": "opened"
+    },
+    {
+      "id": "basilisk-docs",
+      "url": "https://hanspeterschaub.info/basilisk/",
+      "code": 200,
+      "final": "https://hanspeterschaub.info/basilisk/",
+      "title": "Welcome to Basilisk: an Astrodynamics Simulation Framework — Basilisk 2.4.0 documentation",
+      "outcome": "opened"
+    },
+    {
+      "id": "naif-announcements",
+      "url": "https://naif.jpl.nasa.gov/naif/announcements.html",
+      "code": 200,
+      "final": "https://naif.jpl.nasa.gov/naif/announcements.html",
+      "title": "Announcements",
+      "outcome": "opened"
+    },
+    {
+      "id": "pds-releases",
+      "url": "https://pds.nasa.gov/",
+      "code": 200,
+      "final": "https://pds.nasa.gov/",
+      "title": "Welcome to the Planetary Data System",
+      "outcome": "opened"
+    },
+    {
+      "id": "esa-psa",
+      "url": "https://psa.esa.int/psa/",
+      "code": 200,
+      "final": "https://psa.esa.int/psa/",
+      "title": "Planetary Science Archive",
+      "outcome": "opened"
+    },
+    {
+      "id": "openmdao-releases",
+      "url": "https://github.com/OpenMDAO/OpenMDAO/releases",
+      "code": 200,
+      "final": "https://github.com/OpenMDAO/OpenMDAO/releases",
+      "title": "Releases · OpenMDAO/OpenMDAO · GitHub",
+      "outcome": "opened"
+    },
+    {
+      "id": "nasa-software",
+      "url": "https://software.nasa.gov/",
+      "code": 200,
+      "final": "https://software.nasa.gov/",
+      "title": "Home | NASA Software Catalog",
+      "outcome": "opened"
+    },
+    {
+      "id": "ecss",
+      "url": "https://ecss.nl/",
+      "code": 200,
+      "final": "https://ecss.nl/",
+      "title": "| European Cooperation for Space Standardization",
+      "outcome": "opened"
+    },
+    {
+      "id": "spacenews",
+      "url": "https://spacenews.com/",
+      "code": 200,
+      "final": "https://spacenews.com/",
+      "title": "SpaceNews: The space industry's source",
+      "outcome": "opened"
+    },
+    {
+      "id": "nasaspaceflight",
+      "url": "https://www.nasaspaceflight.com/",
+      "code": 200,
+      "final": "https://www.nasaspaceflight.com/",
+      "title": "NASASpaceFlight.com -",
+      "outcome": "opened"
+    },
+    {
+      "id": "ars-space",
+      "url": "https://arstechnica.com/space/",
+      "code": 200,
+      "final": "https://arstechnica.com/space/",
+      "title": "Category: Space - Ars Technica",
+      "outcome": "opened"
+    },
+    {
+      "id": "spaceflight-now",
+      "url": "https://spaceflightnow.com/",
+      "code": 200,
+      "final": "https://spaceflightnow.com/",
+      "title": "Spaceflight Now — The leading source for online space news",
+      "outcome": "opened"
+    },
+    {
+      "id": "orbital-index",
+      "url": "https://orbitalindex.com/",
+      "code": 200,
+      "final": "https://orbitalindex.com/",
+      "title": "The Orbital Index | Space: weekly, technical, curated.",
+      "outcome": "opened"
+    },
+    {
+      "id": "china-space-news",
+      "url": "https://www.spacechina.com/n25/n2014789/n2014829/c4066380/content.html",
+      "code": 200,
+      "final": "https://www.spacechina.com/n25/n2014789/n2014829/c4066380/content.html",
+      "title": "《中国航天报》_中国航天科技集团",
+      "outcome": "opened"
+    },
+    {
+      "id": "nasa-nesc",
+      "url": "https://www.nasa.gov/nesc/knowledge-products/technical-updates/",
+      "code": 200,
+      "final": "https://www.nasa.gov/nesc/knowledge-products/technical-updates/",
+      "title": "NESC Technical Updates - NASA",
+      "outcome": "opened"
+    },
+    {
+      "id": "nasa-smallsat-soa",
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/",
+      "code": 200,
+      "final": "https://www.nasa.gov/smallsat-institute/sst-soa/",
+      "title": "State-of-the-Art of Small Spacecraft Technology - NASA",
+      "outcome": "opened"
+    },
+    {
+      "id": "ccsds-publications",
+      "url": "https://ccsds.org/publications/",
+      "code": 200,
+      "final": "https://ccsds.org/publications/",
+      "title": "CCSDS.org - Publications",
+      "outcome": "opened"
+    },
+    {
+      "id": "jaxa-darts",
+      "url": "https://darts.isas.jaxa.jp/en/",
+      "code": 200,
+      "final": "https://darts.isas.jaxa.jp/en/",
+      "title": "DARTS at ISAS/JAXA",
+      "outcome": "opened"
+    },
+    {
+      "id": "jpl-horizons",
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "code": 200,
+      "final": "https://ssd.jpl.nasa.gov/horizons/",
+      "title": "Horizons System",
+      "outcome": "opened"
+    },
+    {
+      "id": "tmr",
+      "url": "https://tmbwg.github.io/turbmodels/",
+      "code": 200,
+      "final": "https://tmbwg.github.io/turbmodels/",
+      "title": "Turbulence Modeling Resource",
+      "outcome": "opened"
+    },
+    {
+      "id": "celestrak",
+      "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+      "code": 200,
+      "final": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+      "title": "CelesTrak: A New Way to Obtain GP Data",
+      "outcome": "opened"
+    },
+    {
+      "id": "freeflyer-help",
+      "url": "https://ai-solutions.com/_help_Files/kalmanfilterod_nanosecond.htm",
+      "code": 200,
+      "final": "https://ai-solutions.com/_help_Files/kalmanfilterod_nanosecond.htm",
+      "title": "KalmanFilterOD Object",
+      "outcome": "opened"
+    },
+    {
+      "id": "odtk-help",
+      "url": "https://help.agi.com/odtk/content/od/ODObjectsFilterOutputControls.htm",
+      "code": 200,
+      "final": "https://help.agi.com/odtk/content/od/ODObjectsFilterOutputControls.htm",
+      "title": "Filter Output Controls",
+      "outcome": "opened"
+    },
+    {
+      "id": "trick-docs",
+      "url": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html",
+      "code": 200,
+      "final": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html",
+      "title": "Trick | ATutNumericSim.md",
+      "outcome": "opened"
+    },
+    {
+      "id": "heasarc-swift",
+      "url": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html",
+      "code": 200,
+      "final": "https://heasarc.gsfc.nasa.gov/W3Browse/swift/swiftmastr.html",
+      "title": "SWIFTMASTR - Swift Master Catalog",
+      "outcome": "opened"
+    },
+    {
+      "id": "usgs-landsat-products",
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+      "code": null,
+      "outcome": "inspect",
+      "error": "TimeoutError"
+    },
+    {
+      "id": "euclid-release-manual",
+      "url": "https://euclid.esac.esa.int/dr/dr1/expsup/master.html",
+      "code": 200,
+      "final": "https://euclid.esac.esa.int/dr/dr1/expsup/master.html",
+      "title": "Euclid Explanatory Supplement Data Release DR1-Foundation Documentation release 1",
+      "outcome": "opened"
+    },
+    {
+      "id": "voyager-mission-log",
+      "url": "https://science.nasa.gov/blogs/voyager/",
+      "code": 200,
+      "final": "https://science.nasa.gov/blogs/voyager/",
+      "title": "Voyager Archives - NASA Science",
+      "outcome": "opened"
+    },
+    {
+      "id": "apollo11-transcripts",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11trans.html",
+      "code": 200,
+      "final": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11trans.html",
+      "title": "Apollo 11 Transcripts",
+      "outcome": "opened"
+    },
+    {
+      "id": "gfz-kp",
+      "url": "https://kp.gfz.de/en/data",
+      "code": 200,
+      "final": "https://kp.gfz.de/en/data",
+      "title": "Data - Kp index",
+      "outcome": "opened"
+    },
+    {
+      "id": "noaa-goes-exis",
+      "url": "https://www.ncei.noaa.gov/products/goes-r-extreme-ultraviolet-xray-irradiance",
+      "code": 200,
+      "final": "https://www.ncei.noaa.gov/products/goes-r-extreme-ultraviolet-xray-irradiance",
+      "title": "GOES-R Extreme Ultraviolet and X-ray Irradiance Sensors (EXIS) | National Centers for Environmental Information (NCEI)",
+      "outcome": "opened"
+    },
+    {
+      "id": "noaa-swpc",
+      "url": "https://www.swpc.noaa.gov/noaa-scales-explanation",
+      "code": 200,
+      "final": "https://www.spaceweather.gov/noaa-scales-explanation",
+      "title": "NOAA Space Weather Scales | NOAA / NWS Space Weather Prediction Center",
+      "outcome": "opened"
+    },
+    {
+      "id": "nsidc-notices",
+      "url": "https://nsidc.org/data/user-resources/data-announcements",
+      "code": 200,
+      "final": "https://nsidc.org/data/user-resources/data-announcements",
+      "title": "Data Announcements | National Snow and Ice Data Center",
+      "outcome": "opened"
+    },
+    {
+      "id": "nasa-cmr",
+      "url": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
+      "code": 200,
+      "final": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
+      "title": "CMR Search - API Documentation",
+      "outcome": "opened"
+    }
+  ]
+}

@@ -126,8 +126,8 @@
   },
   {
     "id": "esa-news",
-    "name": "ESA · 新闻稿",
-    "url": "https://www.esa.int/Newsroom/Press_Releases",
+    "name": "ESA · 任务与科学新闻",
+    "url": "https://www.esa.int/news-media/news",
     "type": "机构与任务",
     "region": [
       "欧洲"
@@ -142,7 +142,7 @@
       "空间站"
     ],
     "evidenceRole": "official",
-    "description": "欧洲航天局正式新闻稿目录，便于识别任务决策、科学阶段与合作进展的机构口径。",
+    "description": "欧洲航天局的新闻目录。可按任务找到科学观测、运行进度和机构公告，再沿文章进入具体任务组。",
     "whatToLookFor": [
       "任务里程碑、科学运行和任务延期",
       "航天员、空间站与计划决策"
@@ -156,13 +156,18 @@
       "多语言页面可能发布时间不同，保存原始版本"
     ],
     "cadence": "每周",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "公开新闻稿；专业技术信息还需跟进 Science & Exploration、Operations 或论文。",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "旧新闻稿入口现转到媒体活动预告。2026-11-20 改为 ESA 的 News 目录，发布会预告仍可在 Media advisories 查阅。",
     "status": "active",
     "verification": {
       "method": "page-read",
-      "note": "已打开新闻稿列表，核对编号、日期与类别。"
-    }
+      "note": "对照 ESA 新站的 News 与 Media advisories，核查两个栏目分别刊登的内容。"
+    },
+    "matchPrefixes": [
+      "/news-media/news",
+      "/Newsroom/Press_Releases",
+      "/Science_Exploration"
+    ]
   },
   {
     "id": "cnsa",
@@ -245,7 +250,7 @@
   {
     "id": "nssc",
     "name": "中国科学院国家空间科学中心",
-    "url": "https://www.nssc.cas.cn/",
+    "url": "https://nssc.ac.cn/",
     "type": "机构与任务",
     "region": [
       "中国"
@@ -274,18 +279,18 @@
       "确认 DOI、数据时段和科学载荷，不把研究结果扩展到未测试工况"
     ],
     "cadence": "每两周（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "中文、英文站本轮抓取超时；官方索引均可检索。",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "旧 cas.cn 入口在本次读取时未返回页面，已改为中心公开使用的 nssc.ac.cn 主页，首页有子午工程与微笑卫星的近期研究动态。",
     "status": "active",
     "verification": {
-      "method": "search-result",
-      "note": "读到官方索引中的 SMILE 状态及科研新闻摘要；未宣称全文全部可读。"
+      "method": "page-read",
+      "note": "已对照新入口的机构名称与研究新闻，并保留旧入口的访问状况。"
     }
   },
   {
     "id": "jaxa",
     "name": "JAXA · 新闻稿与记者会",
-    "url": "https://www.jaxa.jp/press/index_j.html",
+    "url": "https://www.jaxa.jp/press/2026/index_j.html",
     "type": "机构与任务",
     "region": [
       "日本"
@@ -314,13 +319,16 @@
       "同一试验的执行日、结果发布日与认证状态分开"
     ],
     "cadence": "每周",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "索引可读，本轮直接打开新闻稿入口只返回跳转页；需跟进具体新闻。",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "旧入口仅返回执行脚本后跳转的页面，已改用 2026 年日文新闻正文目录。换年时从当年索引进入下一年度。",
     "status": "active",
     "verification": {
-      "method": "search-result",
-      "note": "已核对官方新闻稿和更新信息搜索索引。"
-    }
+      "method": "page-read",
+      "note": "核对旧页跳转目标，并在年度目录查到 11 月 19 日记者会的发布日期与时刻。"
+    },
+    "matchPrefixes": [
+      "/press/"
+    ]
   },
   {
     "id": "isro",
@@ -2528,5 +2536,219 @@
       "method": "page-read",
       "note": "已核对原稿目录，并对读 NASA 技术通话扫描件第 311–316 页。"
     }
+  },
+  {
+    "id": "gfz-kp",
+    "name": "GFZ · 行星地磁指数",
+    "url": "https://kp.gfz.de/en/data",
+    "type": "软件与数据",
+    "region": [
+      "德国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "空间天气",
+      "Kp",
+      "ap",
+      "Ap"
+    ],
+    "evidenceRole": "release",
+    "description": "IAGA 认定的 Kp 发布机构。可查询三小时指数及其派生量，接口同时给出时间、数据许可和定值状态。",
+    "whatToLookFor": [
+      "区间的开始时刻",
+      "def 与预估值的区别",
+      "Kp 与线性 ap 的换算表"
+    ],
+    "queryExamples": [
+      "site:kp.gfz.de definitive Kp ap web service"
+    ],
+    "checks": [
+      "按 UTC 分箱并保留 status。",
+      "引用数据集 DOI 10.5880/Kp.0001 和 CC BY 4.0。"
+    ],
+    "cadence": "复查历史磁暴或替换临时指数时",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "读取 2024-05-10 至 14 日的 40 个三小时记录，逐项核对 def 标志。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "读取 2024-05-10 至 14 日的 40 个三小时记录，逐项核对 def 标志。"
+    },
+    "matchPrefixes": [
+      "/app/",
+      "/en/"
+    ]
+  },
+  {
+    "id": "noaa-goes-exis",
+    "name": "NOAA NCEI · GOES 辐照度科学产品",
+    "url": "https://www.ncei.noaa.gov/products/goes-r-extreme-ultraviolet-xray-irradiance",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "太阳耀斑",
+      "EXIS",
+      "XRS",
+      "netCDF"
+    ],
+    "evidenceRole": "release",
+    "description": "GOES-R 系列太阳辐照度的长期归档。产品表按卫星、处理级别和平均时长给出文件与指南。",
+    "whatToLookFor": [
+      "科学重处理的文件版本",
+      "两通道波段、质量标志与平均计数"
+    ],
+    "queryExamples": [
+      "site:ncei.noaa.gov GOES XRS 1-minute science EXIS"
+    ],
+    "checks": [
+      "核对 science 与 operational 两条产品线。",
+      "按 netCDF 内时间和单位读值，剔除无效数据。"
+    ],
+    "cadence": "研究某次耀斑或归档重新处理时",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "直接读取 GOES-18 三个 v2.2.2 日文件的变量、有效范围和采样统计。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "直接读取 GOES-18 三个 v2.2.2 日文件的变量、有效范围和采样统计。"
+    },
+    "matchPrefixes": []
+  },
+  {
+    "id": "noaa-swpc",
+    "name": "NOAA SWPC · 空间天气业务分级",
+    "url": "https://www.swpc.noaa.gov/noaa-scales-explanation",
+    "type": "机构与任务",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "地磁暴",
+      "射电中断",
+      "质子",
+      "G/R/S"
+    ],
+    "evidenceRole": "official",
+    "description": "查空间天气业务通告中的术语和阈值。G、R、S 三张表分别对应地磁扰动、太阳 X 射线引起的无线电中断和高能质子事件。",
+    "whatToLookFor": [
+      "阈值对应的物理量",
+      "通告用的业务指数与签发时间"
+    ],
+    "queryExamples": [
+      "site:swpc.noaa.gov G5 observed May 2024",
+      "site:swpc.noaa.gov NOAA scales flux"
+    ],
+    "checks": [
+      "把预测时段、观察时刻与通报日期分开。",
+      "业务快报和事后科学定值分别引用。"
+    ],
+    "cadence": "预报或历史事件需要解释业务等级时",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "逐项对照 NOAA 分级表并复核 2024 年 5 月归档事件。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "逐项对照 NOAA 分级表并复核 2024 年 5 月归档事件。"
+    },
+    "matchPrefixes": [
+      "/news/",
+      "/products/"
+    ]
+  },
+  {
+    "id": "nsidc-notices",
+    "name": "NSIDC DAAC · 数据用户公告",
+    "url": "https://nsidc.org/data/user-resources/data-announcements",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "资料停更",
+      "MODIS",
+      "冰雪",
+      "版本迁移"
+    ],
+    "evidenceRole": "release",
+    "description": "冰冻圈数据档案的停更、再处理和版本迁移通知。用户公告说明何时停止接收新数据以及历史记录如何访问。",
+    "whatToLookFor": [
+      "公告针对的中心和仪器",
+      "采集、交付和存档的不同日期",
+      "产品短名、版本及用户指南"
+    ],
+    "queryExamples": [
+      "site:nsidc.org Terra observations cease MOD10A1"
+    ],
+    "checks": [
+      "公告中的日期只用于该公告明确的环节。",
+      "核对新旧产品时段、格网和质量字段。"
+    ],
+    "cadence": "使用中的产品有版本或任务变更时",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "直接阅读 11 月 18 日 Terra 公告，并对照 Terra 和 Aqua 的 500 米日积雪产品目录。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "直接阅读 11 月 18 日 Terra 公告，并对照 Terra 和 Aqua 的 500 米日积雪产品目录。"
+    },
+    "matchPrefixes": [
+      "/data/"
+    ]
+  },
+  {
+    "id": "nasa-cmr",
+    "name": "NASA Earthdata · CMR 颗粒级目录",
+    "url": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "Earthdata",
+      "颗粒元数据",
+      "UMM-G",
+      "CMR"
+    ],
+    "evidenceRole": "release",
+    "description": "用 collection、日期、地理位置查科学产品的颗粒记录。每个概念 ID 有修订号，保留二者可重新读取同一版元数据。",
+    "whatToLookFor": [
+      "GranuleUR 和 CollectionReference",
+      "观测覆盖期与生产时间",
+      "ArchiveAndDistributionInformation 中的文件级大小和校验值"
+    ],
+    "queryExamples": [
+      "site:cmr.earthdata.nasa.gov granules.umm_json temporal concept revision"
+    ],
+    "checks": [
+      "先固定 collection 版本。",
+      "文件校验值属于科学文件，不能当作目录 JSON 自身的校验值。"
+    ],
+    "cadence": "复查下载对象或产品版本时",
+    "reviewedOn": "2026-11-20",
+    "accessNote": "读取 h25v05 的两份 UMM-G 修订 1，并按目录字段对照文件身份与大小。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "读取 h25v05 的两份 UMM-G 修订 1，并按目录字段对照文件身份与大小。"
+    },
+    "matchPrefixes": [
+      "/search/"
+    ]
   }
 ]

@@ -1,0 +1,79 @@
+{
+  "reader": "EarthScope pymseed 1.1.0 / libmseed 3.6.0",
+  "source_sha256": {
+    "s0173a.mseed": "2c70c09a772b3c993b87ac5565ea2fb2a7c73513e549212e21c114ade3c39856",
+    "elyse.station.xml": "1e700d6a64924455309bb2f3f1e345e940a13241a6217de58b6d3915e8aa5bc2",
+    "s0173a.quakeml.xml": "b4597a8fbd57653cf5ec294474dfb3717fd3cc5485f6f218084ad347d5225121"
+  },
+  "channels": {
+    "BHU": {
+      "records": 68,
+      "samples": 9600,
+      "first": "2019-05-23T02:21:00.031+00:00",
+      "last": "2019-05-23T02:28:59.980+00:00",
+      "min": -6994,
+      "max": -3487,
+      "counts_i32le_sha256": "b3049b16ff39a10715783fd7d5ad92463c4152948daa7974d30b1e343e4a7abc",
+      "utc_milliseconds_i64le_sha256": "39d0682d153100fae041de06a5d71e626bfd21753bf13810a864dea823d28f67",
+      "azimuth_deg": 135.1,
+      "dip_deg": -29.4,
+      "rate_hz": 20.0,
+      "sensitivity": 86262200000.0,
+      "frequency_hz": 0.1,
+      "input_unit": "m/s",
+      "output_unit": "counts"
+    },
+    "BHV": {
+      "records": 62,
+      "samples": 9600,
+      "first": "2019-05-23T02:21:00.030+00:00",
+      "last": "2019-05-23T02:28:59.980+00:00",
+      "min": -1181,
+      "max": 848,
+      "counts_i32le_sha256": "4a323f8c06be9876a490f811fcca3f0a2962db1f589b41cff55a3d1f2b9bbc6b",
+      "utc_milliseconds_i64le_sha256": "77145a80a849cd109de0f500fd44bc0e5b644f68806a90be5dc721847104ec8c",
+      "azimuth_deg": 15.0,
+      "dip_deg": -29.2,
+      "rate_hz": 20.0,
+      "sensitivity": 90450300000.0,
+      "frequency_hz": 0.1,
+      "input_unit": "m/s",
+      "output_unit": "counts"
+    },
+    "BHW": {
+      "records": 65,
+      "samples": 9600,
+      "first": "2019-05-23T02:21:00.030+00:00",
+      "last": "2019-05-23T02:28:59.980+00:00",
+      "min": -10465,
+      "max": -2079,
+      "counts_i32le_sha256": "dfecf811a17ea69b1d16d1afd0aac74be47053d10e2eb5764fbb7336e5249d12",
+      "utc_milliseconds_i64le_sha256": "3c78db4cd19b7ece442615e9b17608642faaf3dd16480f26e60caf0644fbfbf5",
+      "azimuth_deg": 255.0,
+      "dip_deg": -29.7,
+      "rate_hz": 20.0,
+      "sensitivity": 86549400000.0,
+      "frequency_hz": 0.1,
+      "input_unit": "m/s",
+      "output_unit": "counts"
+    }
+  },
+  "event_id": "smi:insight.mqs/mqs2019jzqa",
+  "preferred_origin": "smi:insight.mqs/Origin/20220922140939.76027.73369",
+  "picks": [
+    {
+      "phase": "P",
+      "utc": "2019-05-23T02:22:59.069095Z",
+      "lower_seconds": 1.0,
+      "upper_seconds": 1.0,
+      "channel": "BHZ"
+    },
+    {
+      "phase": "S",
+      "utc": "2019-05-23T02:25:53.764513Z",
+      "lower_seconds": 2.0,
+      "upper_seconds": 2.0,
+      "channel": "BHZ"
+    }
+  ]
+}

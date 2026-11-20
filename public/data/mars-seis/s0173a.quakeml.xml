@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<q:quakeml xmlns="http://quakeml.org/xmlns/bed/1.2" xmlns:q="http://quakeml.org/xmlns/quakeml/1.2" xmlns:mars="http://quakeml.org/xmlns/bed/1.2/mars">
+  <eventParameters publicID="smi:insight.mqs/EventParameters">
+    <event publicID="smi:insight.mqs/mqs2019jzqa">
+      <description>
+        <text>S0173a</text>
+        <type>earthquake name</type>
+      </description>
+      <description>
+        <text>Elysium Southeast</text>
+        <type>region name</type>
+      </description>
+      <typeCertainty>suspected</typeCertainty>
+      <creationInfo>
+        <agencyID>mqs</agencyID>
+        <author>scevent@sc3mars-op</author>
+        <creationTime>2019-05-23T10:09:01.028138Z</creationTime>
+      </creationInfo>
+      <origin publicID="smi:insight.mqs/Origin/20211124110302.904779.84174">
+        <arrival publicID="smi:insight.mqs/Pick/20200706112721.989508.41374_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20200706112721.989508.41374</pickID>
+          <phase>noise_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124105007.336647.84159_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124105007.336647.84159</pickID>
+          <phase>S</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20191001151257.942305.193965_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20191001151257.942305.193965</pickID>
+          <phase>Peak_M2.4</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20190927204140.793233.25635_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20190927204140.793233.25635</pickID>
+          <phase>S_spectral_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124105130.401273.84162_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124105130.401273.84162</pickID>
+          <phase>P_spectral_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124104922.22929.84157_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124104922.22929.84157</pickID>
+          <phase>start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20191001151257.942916.193967_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20191001151257.942916.193967</pickID>
+          <phase>Peak_MbS</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124105130.40101.84161_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124105130.40101.84161</pickID>
+          <phase>P_spectral_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124104847.752655.84155_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124104847.752655.84155</pickID>
+          <phase>P</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20191001151257.942687.193966_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20191001151257.942687.193966</pickID>
+          <phase>Peak_MbP</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20200706112721.988975.41373_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20200706112721.988975.41373</pickID>
+          <phase>noise_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20190927203943.299486.25625_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20190927203943.299486.25625</pickID>
+          <phase>end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20190927204140.793326.25636_Origin/20211124110302.904779.84174">
+          <azimuth>91.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20190927204140.793326.25636</pickID>
+          <phase>S_spectral_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <time>
+          <value>2019-05-23T02:19:09.8528Z</value>
+        </time>
+        <longitude>
+          <value>165.6832075</value>
+        </longitude>
+        <latitude>
+          <value>3.398374295</value>
+        </latitude>
+        <quality>
+          <depthPhaseCount>0</depthPhaseCount>
+        </quality>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>sc</author>
+          <creationTime>2021-11-24T11:03:02.904859Z</creationTime>
+        </creationInfo>
+        <methodID>smi:insight.mqs/algorithms/azimuth/default</methodID>
+        <evaluationStatus>reviewed</evaluationStatus>
+        <mars:locationQuality>http://quakeml.org/vocab/marsquake/1.0/MarsLocationQualityType#A</mars:locationQuality>
+        <mars:azimuth>
+          <mars:value>91.0</mars:value>
+        </mars:azimuth>
+      </origin>
+      <origin publicID="smi:insight.mqs/Origin/20220922140939.76027.73369">
+        <arrival publicID="smi:insight.mqs/Pick/20191001151257.942916.193967_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20191001151257.942916.193967</pickID>
+          <phase>Peak_MbS</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124104847.752655.84155_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124104847.752655.84155</pickID>
+          <phase>P</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124105130.40101.84161_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124105130.40101.84161</pickID>
+          <phase>P_spectral_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20190927204140.793326.25636_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20190927204140.793326.25636</pickID>
+          <phase>S_spectral_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124105007.336647.84159_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124105007.336647.84159</pickID>
+          <phase>S</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20191001151257.942687.193966_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20191001151257.942687.193966</pickID>
+          <phase>Peak_MbP</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20191001151257.942305.193965_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20191001151257.942305.193965</pickID>
+          <phase>Peak_M2.4</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20200706112721.988975.41373_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20200706112721.988975.41373</pickID>
+          <phase>noise_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20200706112721.989508.41374_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20200706112721.989508.41374</pickID>
+          <phase>noise_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124105130.401273.84162_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124105130.401273.84162</pickID>
+          <phase>P_spectral_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20190927204140.793233.25635_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20190927204140.793233.25635</pickID>
+          <phase>S_spectral_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20220922081513.733025.75141_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20220922081513.733025.75141</pickID>
+          <phase>end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Pick/20211124104922.22929.84157_Origin/20220922140939.76027.73369">
+          <azimuth>88.0</azimuth>
+          <distance>30.00650651</distance>
+          <pickID>smi:insight.mqs/Pick/20211124104922.22929.84157</pickID>
+          <phase>start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <time>
+          <value>2019-05-23T02:19:09.8528Z</value>
+        </time>
+        <longitude>
+          <value>165.7310364</value>
+        </longitude>
+        <latitude>
+          <value>4.897782193</value>
+        </latitude>
+        <quality>
+          <depthPhaseCount>0</depthPhaseCount>
+        </quality>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>sc</author>
+          <creationTime>2022-09-22T14:09:39.760361Z</creationTime>
+        </creationInfo>
+        <methodID>smi:insight.mqs/algorithms/azimuth/10.1785/0120220019</methodID>
+        <evaluationStatus>reviewed</evaluationStatus>
+        <mars:locationQuality>http://quakeml.org/vocab/marsquake/1.0/MarsLocationQualityType#A</mars:locationQuality>
+        <mars:azimuth>
+          <mars:value>88.0</mars:value>
+        </mars:azimuth>
+      </origin>
+      <origin publicID="smi:insight.mqs/origin/20230331-122140/175cbad7">
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/832a8d89">
+          <pickID>smi:insight.mqs/Pick/20191001151257.942916.193967</pickID>
+          <phase>Peak_MbS</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/b82f0ec3">
+          <pickID>smi:insight.mqs/Pick/20220922081513.733025.75141</pickID>
+          <phase>end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/a66687b9">
+          <pickID>smi:insight.mqs/Pick/20200706112721.989508.41374</pickID>
+          <phase>noise_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/d85877f8">
+          <pickID>smi:insight.mqs/Pick/20211124105130.40101.84161</pickID>
+          <phase>P_spectral_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/275f427f">
+          <pickID>smi:insight.mqs/Pick/20211124104922.22929.84157</pickID>
+          <phase>start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/36db86d2">
+          <pickID>smi:insight.mqs/Pick/20191001151257.942687.193966</pickID>
+          <phase>Peak_MbP</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/933906fb">
+          <pickID>smi:insight.mqs/Pick/20230331-122140/e3b38d06</pickID>
+          <phase>S</phase>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/5eae2706">
+          <pickID>smi:insight.mqs/Pick/20211124105130.401273.84162</pickID>
+          <phase>P_spectral_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/d1ae8354">
+          <pickID>smi:insight.mqs/Pick/20190927204140.793326.25636</pickID>
+          <phase>S_spectral_end</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/75a4ab6f">
+          <pickID>smi:insight.mqs/Pick/20190927204140.793233.25635</pickID>
+          <phase>S_spectral_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/8dade54e">
+          <pickID>smi:insight.mqs/Pick/20200706112721.988975.41373</pickID>
+          <phase>noise_start</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/f91a6db9">
+          <pickID>smi:insight.mqs/Pick/20230331-122140/f365bb65</pickID>
+          <phase>P</phase>
+        </arrival>
+        <arrival publicID="smi:insight.mqs/Arrival/20230331-122140/de04fb4d">
+          <pickID>smi:insight.mqs/Pick/20191001151257.942305.193965</pickID>
+          <phase>Peak_M2.4</phase>
+          <timeWeight>1.0</timeWeight>
+        </arrival>
+        <time>
+          <value>2019-05-23T02:18:49.0000Z</value>
+        </time>
+        <longitude>
+          <value>165.664</value>
+        </longitude>
+        <latitude>
+          <value>4.9027</value>
+        </latitude>
+        <creationInfo>
+          <author>Ceylan and Giardini alignment</author>
+          <creationTime>2022-01-09T00:00:00.000000Z</creationTime>
+        </creationInfo>
+        <mars:locationQuality>http://quakeml.org/vocab/marsquake/1.0/MarsLocationQualityType#A</mars:locationQuality>
+        <mars:azimuth>
+          <mars:value>88.0</mars:value>
+        </mars:azimuth>
+      </origin>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/1c37c0ee">
+        <mag>
+          <value>3.7</value>
+          <lowerUncertainty>0.3</lowerUncertainty>
+          <upperUncertainty>0.3</upperUncertainty>
+        </mag>
+        <type>MWspec</type>
+        <originID>smi:insight.mqs/Origin/20220922140939.76027.73369</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/a24f912f">
+        <mag>
+          <value>3.8</value>
+        </mag>
+        <type>MbS</type>
+        <originID>smi:insight.mqs/origin/20230331-122140/175cbad7</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/547eb76f">
+        <mag>
+          <value>3.7</value>
+          <lowerUncertainty>0.3</lowerUncertainty>
+          <upperUncertainty>0.3</upperUncertainty>
+        </mag>
+        <type>MW</type>
+        <originID>smi:insight.mqs/origin/20230331-122140/175cbad7</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/15e24e4a">
+        <mag>
+          <value>4.0</value>
+        </mag>
+        <type>MbP</type>
+        <originID>smi:insight.mqs/origin/20230331-122140/175cbad7</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/S0173a/1/10.1016/j.tecto.2022.229434">
+        <mag>
+          <value>3.02</value>
+        </mag>
+        <type>Mw</type>
+        <originID>smi:insight.mqs/Origin/S0173a/1/10.1016/j.tecto.2022.229434</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/1e84762f">
+        <mag>
+          <value>4.0</value>
+        </mag>
+        <type>MbP</type>
+        <originID>smi:insight.mqs/Origin/20220922140939.76027.73369</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/bc8e9a30">
+        <mag>
+          <value>3.7</value>
+          <lowerUncertainty>0.3</lowerUncertainty>
+          <upperUncertainty>0.3</upperUncertainty>
+        </mag>
+        <type>MWspec</type>
+        <originID>smi:insight.mqs/origin/20230331-122140/175cbad7</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/S0173a/10.1029/2020JE006546">
+        <mag>
+          <value>3.0</value>
+        </mag>
+        <type>Mw</type>
+        <originID>smi:insight.mqs/Origin/S0173a/10.1029/2020JE006546</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/S0173a/2/10.1016/j.tecto.2022.229434">
+        <mag>
+          <value>3.21</value>
+        </mag>
+        <type>Mw</type>
+        <originID>smi:insight.mqs/Origin/S0173a/2/10.1016/j.tecto.2022.229434</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/cf978236">
+        <mag>
+          <value>3.8</value>
+        </mag>
+        <type>MbS</type>
+        <originID>smi:insight.mqs/Origin/20220922140939.76027.73369</originID>
+      </magnitude>
+      <magnitude publicID="smi:insight.mqs/Magnitude/20230331-122600/448efa09">
+        <mag>
+          <value>3.7</value>
+          <lowerUncertainty>0.3</lowerUncertainty>
+          <upperUncertainty>0.3</upperUncertainty>
+        </mag>
+        <type>MW</type>
+        <originID>smi:insight.mqs/Origin/20220922140939.76027.73369</originID>
+      </magnitude>
+      <preferredMagnitudeID>smi:insight.mqs/Magnitude/20230331-122600/448efa09</preferredMagnitudeID>
+      <pick publicID="smi:insight.mqs/Pick/20211124105130.40101.84161">
+        <phaseHint>P_spectral_start</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>sc</author>
+          <creationTime>2021-11-24T10:51:30.401158Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:23:43.770382Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20211124105007.336647.84159">
+        <phaseHint>S</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>sc</author>
+          <creationTime>2021-11-24T10:50:07.336884Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:25:53.764513Z</value>
+          <lowerUncertainty>2.0</lowerUncertainty>
+          <upperUncertainty>2.0</upperUncertainty>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20211124105130.401273.84162">
+        <phaseHint>P_spectral_end</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>sc</author>
+          <creationTime>2021-11-24T10:51:30.401351Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:24:56.475446Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20191001151257.942305.193965">
+        <phaseHint>Peak_M2.4</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>mb_v1</author>
+          <creationTime>2019-10-01T15:12:57.942540Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:24:23.111479Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20191001151257.942916.193967">
+        <phaseHint>Peak_MbS</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>mb_v1</author>
+          <creationTime>2019-10-01T15:12:57.943012Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:25:59.982800Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHN"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20230331-122140/f365bb65">
+        <phaseHint>P</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <author>Ceylan and Giardini alignment</author>
+          <creationTime>2022-01-09T00:00:00.000000Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:22:42.300000Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BH?"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20190927204140.793326.25636">
+        <phaseHint>S_spectral_end</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>scs</author>
+          <creationTime>2019-09-27T20:41:40.793367Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:27:55.310415Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHN"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20190927203943.299486.25625">
+        <phaseHint>end</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>scs</author>
+          <creationTime>2019-09-27T20:39:43.299536Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T03:00:23.550454Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20200706112721.988975.41373">
+        <phaseHint>noise_start</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>scs</author>
+          <creationTime>2020-07-06T11:27:21.989286Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:09:24.902459Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+        <filterID>smi:local/sc3filter/BW(3,0.333,0.666)</filterID>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20211124104922.22929.84157">
+        <phaseHint>start</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>sc</author>
+          <creationTime>2021-11-24T10:49:22.229431Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:22:58.043698Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20230331-122140/e3b38d06">
+        <phaseHint>S</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <author>Ceylan and Giardini alignment</author>
+          <creationTime>2022-01-09T00:00:00.000000Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:25:41.700000Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BH?"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20200706112721.989508.41374">
+        <phaseHint>noise_end</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>scs</author>
+          <creationTime>2020-07-06T11:27:21.989603Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:17:09.132826Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHN"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20211124104847.752655.84155">
+        <phaseHint>P</phaseHint>
+        <polarity>positive</polarity>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>sc</author>
+          <creationTime>2021-11-24T10:48:47.752924Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:22:59.069095Z</value>
+          <lowerUncertainty>1.0</lowerUncertainty>
+          <upperUncertainty>1.0</upperUncertainty>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20191001151257.942687.193966">
+        <phaseHint>Peak_MbP</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>mb_v1</author>
+          <creationTime>2019-10-01T15:12:57.942800Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:23:07.810382Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHZ"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20220922081513.733025.75141">
+        <phaseHint>end</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>fab</author>
+          <creationTime>2022-09-22T08:15:13.733199Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T03:00:23.609129Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="65" channelCode="EHW"/>
+      </pick>
+      <pick publicID="smi:insight.mqs/Pick/20190927204140.793233.25635">
+        <phaseHint>S_spectral_start</phaseHint>
+        <evaluationMode>manual</evaluationMode>
+        <creationInfo>
+          <agencyID>mqs</agencyID>
+          <author>scs</author>
+          <creationTime>2019-09-27T20:41:40.793276Z</creationTime>
+        </creationInfo>
+        <time>
+          <value>2019-05-23T02:25:51.537132Z</value>
+        </time>
+        <waveformID networkCode="XB" stationCode="ELYSE" locationCode="02" channelCode="BHN"/>
+      </pick>
+      <preferredOriginID>smi:insight.mqs/Origin/20220922140939.76027.73369</preferredOriginID>
+      <type>other event</type>
+      <mars:type>http://quakeml.org/vocab/marsquake/1.0/MarsEventType#LOW_FREQUENCY</mars:type>
+      <mars:typeCertainty>suspected</mars:typeCertainty>
+      <mars:snr snrMQS="91.3" snrPressure="54.5"/>
+      <focalMechanism publicID="smi:insight.mqs/FocalMechanism/S0173a/2/10.1016/j.tecto.2022.229434">
+        <creationInfo>
+          <author>Jacob et al.</author>
+          <creationTime>2022-06-06T00:00:00.000000Z</creationTime>
+        </creationInfo>
+        <evaluationStatus>final</evaluationStatus>
+        <evaluationMode>manual</evaluationMode>
+        <triggeringOriginID>smi:insight.mqs/Origin/S0173a/2/10.1016/j.tecto.2022.229434</triggeringOriginID>
+        <nodalPlanes>
+          <nodalPlane1>
+            <strike>
+              <value>72.0</value>
+            </strike>
+            <dip>
+              <value>81.0</value>
+            </dip>
+            <rake>
+              <value>-89.0</value>
+            </rake>
+          </nodalPlane1>
+          <nodalPlane2>
+            <strike>
+              <value>246.0</value>
+            </strike>
+            <dip>
+              <value>10.0</value>
+            </dip>
+            <rake>
+              <value>-95.0</value>
+            </rake>
+          </nodalPlane2>
+        </nodalPlanes>
+        <momentTensor publicID="smi:insight.mqs/MomentTensor/S0173a/2/GS/10.1016/j.tecto.2022.229434">
+          <derivedOriginID>smi:insight.mqs/Origin/S0173a/2/10.1016/j.tecto.2022.229434</derivedOriginID>
+          <momentMagnitudeID>smi:insight.mqs/Magnitude/S0173a/2/10.1016/j.tecto.2022.229434</momentMagnitudeID>
+          <tensor/>
+        </momentTensor>
+      </focalMechanism>
+      <focalMechanism publicID="smi:insight.mqs/FocalMechanism/S0173a/1/10.1016/j.tecto.2022.229434">
+        <creationInfo>
+          <author>Jacob et al.</author>
+          <creationTime>2022-06-06T00:00:00.000000Z</creationTime>
+        </creationInfo>
+        <evaluationStatus>final</evaluationStatus>
+        <evaluationMode>manual</evaluationMode>
+        <triggeringOriginID>smi:insight.mqs/Origin/S0173a/1/10.1016/j.tecto.2022.229434</triggeringOriginID>
+        <nodalPlanes>
+          <nodalPlane1>
+            <strike>
+              <value>76.0</value>
+            </strike>
+            <dip>
+              <value>72.0</value>
+            </dip>
+            <rake>
+              <value>-76.0</value>
+            </rake>
+          </nodalPlane1>
+          <nodalPlane2>
+            <strike>
+              <value>219.0</value>
+            </strike>
+            <dip>
+              <value>22.0</value>
+            </dip>
+            <rake>
+              <value>-113.0</value>
+            </rake>
+          </nodalPlane2>
+        </nodalPlanes>
+        <momentTensor publicID="smi:insight.mqs/MomentTensor/S0173a/1/GS/10.1016/j.tecto.2022.229434">
+          <derivedOriginID>smi:insight.mqs/Origin/S0173a/1/10.1016/j.tecto.2022.229434</derivedOriginID>
+          <momentMagnitudeID>smi:insight.mqs/Magnitude/S0173a/1/10.1016/j.tecto.2022.229434</momentMagnitudeID>
+          <tensor/>
+        </momentTensor>
+      </focalMechanism>
+      <focalMechanism publicID="smi:insight.mqs/FocalMechanism/S0173a/10.1029/2020JE006546">
+        <creationInfo>
+          <author>Brinkman et al.</author>
+          <creationTime>2021-02-13T00:00:00.000000Z</creationTime>
+        </creationInfo>
+        <evaluationStatus>final</evaluationStatus>
+        <evaluationMode>manual</evaluationMode>
+        <triggeringOriginID>smi:insight.mqs/Origin/S0173a/10.1029/2020JE006546</triggeringOriginID>
+        <nodalPlanes>
+          <nodalPlane1>
+            <strike>
+              <value>55.0</value>
+            </strike>
+            <dip>
+              <value>88.0</value>
+            </dip>
+            <rake>
+              <value>-105.0</value>
+            </rake>
+          </nodalPlane1>
+          <nodalPlane2>
+            <strike>
+              <value>320.0</value>
+            </strike>
+            <dip>
+              <value>15.0</value>
+            </dip>
+            <rake>
+              <value>-6.0</value>
+            </rake>
+          </nodalPlane2>
+        </nodalPlanes>
+        <momentTensor publicID="smi:insight.mqs/MomentTensor/S0173a/GS/10.1029/2020JE006546">
+          <derivedOriginID>smi:insight.mqs/Origin/S0173a/10.1029/2020JE006546</derivedOriginID>
+          <momentMagnitudeID>smi:insight.mqs/Magnitude/S0173a/10.1029/2020JE006546</momentMagnitudeID>
+          <scalarMoment>
+            <value>4.1E13</value>
+            <lowerUncertainty>1.1E13</lowerUncertainty>
+            <upperUncertainty>1.1E13</upperUncertainty>
+          </scalarMoment>
+          <tensor>
+            <Mrr>
+              <value>-3.8E12</value>
+              <lowerUncertainty>7.6E12</lowerUncertainty>
+              <upperUncertainty>7.6E12</upperUncertainty>
+            </Mrr>
+            <Mrt>
+              <value>-1.9E13</value>
+              <lowerUncertainty>1.5E13</lowerUncertainty>
+              <upperUncertainty>1.5E13</upperUncertainty>
+            </Mrt>
+            <Mpp>
+              <value>7.0E12</value>
+              <lowerUncertainty>9.6E12</lowerUncertainty>
+              <upperUncertainty>9.6E12</upperUncertainty>
+            </Mpp>
+            <Mrp>
+              <value>-1.6E13</value>
+              <lowerUncertainty>6.8E12</lowerUncertainty>
+              <upperUncertainty>6.8E12</upperUncertainty>
+            </Mrp>
+            <Mtt>
+              <value>-3.3E12</value>
+              <lowerUncertainty>6.2E12</lowerUncertainty>
+              <upperUncertainty>6.2E12</upperUncertainty>
+            </Mtt>
+            <Mtp>
+              <value>-5.8E12</value>
+              <lowerUncertainty>6.4E12</lowerUncertainty>
+              <upperUncertainty>6.4E12</upperUncertainty>
+            </Mtp>
+          </tensor>
+        </momentTensor>
+      </focalMechanism>
+    </event>
+  </eventParameters>
+</q:quakeml>

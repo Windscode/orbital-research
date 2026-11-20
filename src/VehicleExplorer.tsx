@@ -13,9 +13,10 @@ import './rosetta-model.css';
 const modes:{id:ModelMode;label:string;icon:typeof Box}[]=[{id:'solid',label:'外观',icon:Box},{id:'cutaway',label:'剖切',icon:Scissors},{id:'xray',label:'透明外壳',icon:Eye},{id:'internal',label:'移除外壳',icon:Layers3},{id:'wire',label:'线框',icon:SlidersHorizontal}];
 const views:{id:ViewPreset;label:string}[]=[{id:'iso',label:'轴测方向'},{id:'front',label:'前视 +Z'},{id:'right',label:'侧视 +X'},{id:'top',label:'顶视 +Y'},{id:'rear',label:'后视 −Z'}];
 
-export default function VehicleExplorer({vehicle,onRead}:{vehicle:Vehicle;onRead:()=>void}){
+export default function VehicleExplorer({vehicle,onRead,initialPart}:{vehicle:Vehicle;onRead:()=>void;initialPart?:string}){
   const host=useRef<HTMLDivElement>(null);
-  const [view,setView]=useState<ModelViewState>({...initialModelView}),[ortho,setOrtho]=useState(false),[tab,setTab]=useState<'parts'|'research'>('parts'),[query,setQuery]=useState('');
+  const selectedOnOpen=vehicle.model?.parts.some(part=>part.id===initialPart)?initialPart:undefined;
+  const [view,setView]=useState<ModelViewState>(()=>({...initialModelView,selected:selectedOnOpen??''})),[ortho,setOrtho]=useState(false),[tab,setTab]=useState<'parts'|'research'>('parts'),[query,setQuery]=useState('');
   const [released,setReleased]=useState(false);
   const isRosetta=vehicle.id==='rosetta', afterRelease=isRosetta&&released;
   const sceneView=useMemo(()=>afterRelease?{...view,hidden:[...view.hidden,'philae']}:view,[afterRelease,view]);
@@ -24,8 +25,10 @@ export default function VehicleExplorer({vehicle,onRead}:{vehicle:Vehicle;onRead
   const choose=(id:string)=>{patch({selected:id,hidden:view.hidden.filter(item=>item!==id)});setTab('parts');};
   const scene=useVehicleScene(host,vehicle,sceneView,choose);
   useEffect(()=>{
-    if(isRosetta&&scene.ready)scene.api.current.preset('rear-quarter');
-  },[isRosetta,scene.ready,scene.api]);
+    if(!scene.ready)return;
+    if(selectedOnOpen)scene.api.current.preset('iso',selectedOnOpen);
+    else if(isRosetta)scene.api.current.preset('rear-quarter');
+  },[isRosetta,selectedOnOpen,scene.ready,scene.api]);
   const model=vehicle.model!,review=model.review,selected=model.parts.find(p=>p.id===view.selected);
   const selectedFeatures=review?.features.filter(feature=>feature.partId===view.selected)||[];
   const carriedParts=afterRelease?scene.parts.filter(id=>id!=='philae'):scene.parts;

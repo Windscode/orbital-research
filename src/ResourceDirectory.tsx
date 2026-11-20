@@ -4,22 +4,19 @@ import ToolSelectionGuide,{toolTasks} from './ToolSelectionGuide';
 import {accessLabels,resourceAccess} from './resourceAccess';
 import {rankResearchSearch} from './researchSearch';
 import {isApplicationEvidence} from './UsageEvidence';
+import {directoryCategories as categories,directoryDefaults as defaults,readToolRoute,toolDirectoryHash} from './toolDirectoryRoute';
+import type {DirectoryFilters} from './toolDirectoryRoute';
 import type {Resource} from './types';
 
-const defaults={category:'全部',access:'全部许可',query:'',depth:'全部内容',applications:false};
-const categories=['全部','轨道与任务','飞行动力学','多物理场','设计与优化','数据与环境'];
 const pageSize=18;
-function readTask(){
-  const id=new URLSearchParams(location.hash.split('?')[1]).get('task');
-  return toolTasks.some(task=>task.id===id)?id!:'all';
-}
+const taskIds=toolTasks.map(task=>task.id);
 function comparisonSources(resource:Resource){
   const evidence=resource.usageEvidence??[];
   const applications=evidence.filter(isApplicationEvidence);
   if(applications.length)return <ul>{applications.map(e=><li key={e.sourceUrl}><a href={e.sourceUrl} target="_blank" rel="noreferrer">{e.organization} · {e.evidenceType}</a><p>{e.context}</p></li>)}</ul>;
   const platform=evidence.filter(e=>e.evidenceType==='相关软件平台案例');
   if(platform.length)return <>任务资料确认使用所属软件平台，未明确是否用了此附加模块。<ul>{platform.map(e=><li key={e.sourceUrl}><a href={e.sourceUrl} target="_blank" rel="noreferrer">{e.organization}</a></li>)}</ul></>;
-  return <>{'当前收录资料为能力说明或研究示例。 '}<a href={resource.docsUrl} target="_blank" rel="noreferrer">{resource.title} 文档</a></>;
+  return <ul>{evidence.map(e=><li key={e.sourceUrl}><a href={e.sourceUrl} target="_blank" rel="noreferrer">{e.organization} · {e.evidenceType}</a><p>{e.context}</p></li>)}</ul>;
 }
 const comparisonRows:{name:string;value:(r:Resource)=>React.ReactNode}[]=[
   {name:'工程阶段',value:r=>r.workflow?.join(' / ')||r.category},
@@ -31,18 +28,25 @@ const comparisonRows:{name:string;value:(r:Resource)=>React.ReactNode}[]=[
   {name:'应用资料',value:comparisonSources}
 ];
 export default function ResourceDirectory({resources,onRead,saved,toggle}:{resources:Resource[];onRead:(r:Resource)=>void;saved:string[];toggle:(id:string)=>void}){
-  const [task,setTask]=useState(readTask), lastTask=useRef(task);
-  const [filters,setFilters]=useState(defaults),[limit,setLimit]=useState(pageSize);
-  const [compare,setCompare]=useState<string[]>([]),[showCompare,setShowCompare]=useState(false);
+  const [route,setRoute]=useState(()=>readToolRoute(location.hash,taskIds,resources.map(r=>r.id)));
+  const {task,filters,compare,showCompare}=route;
+  const [limit,setLimit]=useState(pageSize);
   const comparisonRef=useRef<HTMLElement>(null);
   const focusComparison=()=>{comparisonRef.current?.focus({preventScroll:true});comparisonRef.current?.scrollIntoView({behavior:'instant',block:'start'});};
   useEffect(()=>{if(showCompare)focusComparison();},[showCompare]);
   useEffect(()=>{
-    const sync=()=>{const next=readTask();if(next!==lastTask.current){lastTask.current=next;setTask(next);setFilters(defaults);setLimit(pageSize);}};
-    window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync);
-  },[]);
-  function filter<K extends keyof typeof defaults>(key:K,value:typeof defaults[K]){setFilters(old=>({...old,[key]:value}));setLimit(pageSize);}
-  function reset(){setFilters(defaults);setLimit(pageSize);}
+    const sync=()=>setRoute(readToolRoute(location.hash,taskIds,resources.map(r=>r.id)));
+    window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
+    return()=>{window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync);};
+  },[resources]);
+  useEffect(()=>{setLimit(pageSize);},[task,filters.category,filters.access,filters.query,filters.depth,filters.applications]);
+  function writeState(nextFilters:DirectoryFilters,nextCompare:string[],show:boolean,replace=false){
+    const hash=toolDirectoryHash(location.hash,nextFilters,nextCompare,show);
+    if(hash!==location.hash){if(replace)history.replaceState(history.state,'',hash);else history.pushState(null,'',hash);}
+    setRoute({task,filters:nextFilters,compare:nextCompare,showCompare:show});
+  }
+  function filter<K extends keyof DirectoryFilters>(key:K,value:DirectoryFilters[K]){writeState({...filters,[key]:value},compare,showCompare,key==='query'&&!!filters.query);}
+  function reset(){writeState(defaults,compare,showCompare);}
   const selectedTask=toolTasks.find(t=>t.id===task);
   const filtered=resources.filter(r=>(!selectedTask||selectedTask.tools.includes(r.id))&&
     (filters.depth==='全部内容'||(filters.depth==='含操作步骤'?!!r.starterWorkflow?.length:!r.starterWorkflow?.length))&&
@@ -53,7 +57,7 @@ export default function ResourceDirectory({resources,onRead,saved,toggle}:{resou
   const comparing=compare.map(id=>resources.find(r=>r.id===id)).filter((r):r is Resource=>!!r);
   function toggleCompare(id:string){
     const next=compare.includes(id)?compare.filter(x=>x!==id):[...compare,id].slice(0,3);
-    setCompare(next);if(next.length<2)setShowCompare(false);
+    writeState(filters,next,next.length>=2&&showCompare);
   }
   const hasFilters=Object.keys(defaults).some(k=>filters[k as keyof typeof defaults]!==defaults[k as keyof typeof defaults]);
   return <>
@@ -78,13 +82,13 @@ export default function ResourceDirectory({resources,onRead,saved,toggle}:{resou
         <p>{r.summary}</p>
         <div className="resource-flow">{(r.workflow||r.tags).slice(0,3).map(s=><span key={s}>{s}</span>)}</div>
         {r.inputs&&<dl className="resource-io"><dt>输入</dt><dd>{r.inputs}</dd><dt>输出</dt><dd>{r.outputs}</dd></dl>}
-        {evidence&&<div className="resource-proof"><Check size={13}/><a href={evidence.sourceUrl} target="_blank" rel="noreferrer">应用资料 · {evidence.organization}</a></div>}
+        {evidence&&<details className="resource-case-note" open={filters.applications||undefined} key={'record-'+Number(filters.applications)}><summary><Check size={14}/>工程记录 · {evidence.organization}</summary><p>{evidence.context}</p><a href={evidence.sourceUrl} target="_blank" rel="noreferrer">阅读任务原文<ArrowUpRight size={13}/></a></details>}
         <div className="resource-bottom"><button className="text-link" onClick={()=>onRead(r)}>{r.starterWorkflow?.length?'查看步骤与来源':'查看资源与文档'}<ArrowRight size={14}/></button><button className={compare.includes(r.id)?'compare active':'compare'} disabled={!compare.includes(r.id)&&compare.length>=3} onClick={()=>toggleCompare(r.id)} aria-label={r.title+' 对比'} aria-pressed={compare.includes(r.id)}>{compare.includes(r.id)?<Check size={13}/>:<GitCompareArrows size={13}/>}对比</button></div>
       </article>;
     })}</div>
     {results.length===0&&<div className="empty-state resource-directory-empty"><Search size={28}/><p>当前条件下没有匹配资源。</p>{hasFilters&&<button onClick={reset}>清除目录筛选</button>}{selectedTask&&<a href="#/resources">浏览全部任务</a>}</div>}
     {results.length>limit&&<div className="load-more"><button className="button secondary" onClick={()=>setLimit(limit+pageSize)}>继续展开工具目录 <span>还有 {results.length-limit} 项</span><ArrowRight size={16}/></button></div>}
-    {compare.length>0&&<div className="comparison-dock" aria-label="已选对比工具"><div className="resource-selected-tools">{comparing.map(r=><button key={r.id} aria-label={'从对比移除'+r.title} onClick={()=>toggleCompare(r.id)}>{r.title}<X size={12}/></button>)}</div>{compare.length<2?<span className="tool-comparison-hint">再选一个工具即可对比</span>:<button className="button primary" onClick={()=>showCompare?focusComparison():setShowCompare(true)}>比较 {compare.length} 个工具</button>}<button className="icon-button" aria-label="清空工具对比" onClick={()=>{setCompare([]);setShowCompare(false);}}><X size={17}/></button></div>}
-    {showCompare&&comparing.length>=2&&<section ref={comparisonRef} tabIndex={-1} aria-label="工具能力对比" className="atlas-comparison tool-compare-panel"><div><h3>工具能力对比</h3><button className="icon-button" onClick={()=>setShowCompare(false)} aria-label="关闭工具对比"><X size={18}/></button></div><div className="comparison-scroll"><table><thead><tr><th scope="col">选型依据</th>{comparing.map(r=><th scope="col" key={r.id}>{r.title}</th>)}</tr></thead><tbody>{comparisonRows.map(row=><tr key={row.name}><th scope="row">{row.name}</th>{comparing.map(r=><td key={r.id}>{row.value(r)}</td>)}</tr>)}</tbody></table></div></section>}
+    {compare.length>0&&<div className="comparison-dock" aria-label="已选对比工具"><div className="resource-selected-tools">{comparing.map(r=><button key={r.id} aria-label={'从对比移除'+r.title} onClick={()=>toggleCompare(r.id)}>{r.title}<X size={12}/></button>)}</div>{compare.length<2?<span className="tool-comparison-hint">再选一个工具即可对比</span>:<button className="button primary" onClick={()=>showCompare?focusComparison():writeState(filters,compare,true)}>比较 {compare.length} 个工具</button>}<button className="icon-button" aria-label="清空工具对比" onClick={()=>writeState(filters,[],false)}><X size={17}/></button></div>}
+    {showCompare&&comparing.length>=2&&<section ref={comparisonRef} tabIndex={-1} aria-label="工具能力对比" className="atlas-comparison tool-compare-panel"><div><h3>工具能力对比</h3><button className="icon-button" onClick={()=>writeState(filters,compare,false)} aria-label="关闭工具对比"><X size={18}/></button></div><div className="comparison-scroll"><table><thead><tr><th scope="col">选型依据</th>{comparing.map(r=><th scope="col" key={r.id}>{r.title}</th>)}</tr></thead><tbody>{comparisonRows.map(row=><tr key={row.name}><th scope="row">{row.name}</th>{comparing.map(r=><td key={r.id}>{row.value(r)}</td>)}</tr>)}</tbody></table></div></section>}
   </>;
 }

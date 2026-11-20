@@ -1,5 +1,16 @@
 [
   {
+    "id": "mars-seis",
+    "title": "火震波形与仪器响应",
+    "question": "用单台三轴的原始计数核对火震目录的 P、S 到时",
+    "input": "XB.ELYSE.02 的 8 分钟 miniSEED、同一时期的 StationXML，以及事件 S0173a 的 QuakeML。",
+    "output": "三轴读数、记录连续性检查、目录到时与误差、可按窗口导出的逐样本计数。",
+    "tools": ["pymseed", "nasa-pds"],
+    "handoff": "交付原文件、台站通道、UTC、首选震源解标识，并保留参考库解码的样本校验值。",
+    "choice": "pymseed 解压 Steim-2 的原始数字计数。StationXML 解释响应与方向，QuakeML 保存震源解及其拾取关联。PDS 保管 InSight 产品，本站读片使用 EarthScope 的窗口查询。",
+    "missing": "计数需要完整仪器响应才能还原速度。目录给出的相位时间本身不能确定震源深度或由单台独立定位。"
+  },
+  {
     "id": "mission",
     "title": "任务几何与轨道设计",
     "question": "已知初态，研究轨迹、可见性与机动方案",
@@ -44,6 +55,7 @@
       "su2",
       "openfoam",
       "ansys-fluent",
+      "fun3d",
       "nasa-tmr"
     ],
     "handoff": "几何 → 网格 → 求解 → 载荷/数据库；各阶段保留坐标原点、参考面积和力矩参考点。",
@@ -84,6 +96,17 @@
     "handoff": "把控制采样、积分推进、接口交换和显示刷新分开定义；异常后从哪个状态恢复也应明确。",
     "choice": "Basilisk 提供航天器仿真模块，JSBSim 面向飞行动力学，Trick 管理模型作业，Aerospace Blockset 服务于模型化工作流，FMI 是交换接口标准。它们不属于同一层。",
     "missing": "接口可以运行，只能说明接线成立；传感器误差、执行器限制和物理模型仍需单独验证。"
+  },
+  {
+    "id": "ground",
+    "title": "地面遥测与运行回放",
+    "question": "从一条载荷报警追到原始包和对应的工程参数",
+    "input": "原始遥测包、任务数据库、生成与接收时刻、值班事件记录和显示配置。",
+    "output": "按时间检索的包、带单位的参数历史、已解码事件和可回放的值班视图。",
+    "tools": ["yamcs", "openmct", "openc3-cosmos", "ccsds-standards"],
+    "handoff": "同时保留生成和接收时间、原始字节、字段定义版本和显示单位，才能区分链路延迟、解码差异与仪器状态。",
+    "choice": "Yamcs 服务器可以解包并保存参数历史，Open MCT 通过数据接口把实时和历史记录放到运行画面。OpenC3 的另一条路径把设备定义、记录与运行界面组合起来。CCSDS 的空间包规范提供格式，载荷字段要向任务数据库查询。",
+    "missing": "SOLAR 的运行人员记录了 Yamcs 的实际用法。Open MCT 在下方有自己的工程出处，两套工具能否用于同一地面站还取决于数据接口。"
   },
   {
     "id": "data",

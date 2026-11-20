@@ -561,10 +561,11 @@
   {
     "id": "viking-1-lander",
     "configuration": "Viking 1 火星着陆后构型 · 六边平台、三腿和双 RTG",
-    "reviewedOn": "2026-10-26",
+    "reviewedOn": "2026-11-20",
     "changes": [
       "保留已有三腿六边平台、两台 RTG、双扫描相机与取样机械臂。",
-      "补充原始结构说明与内部实验舱边界，不为着陆器添加太阳翼。"
+      "补充原始结构说明与内部实验舱边界，不为着陆器添加太阳翼。",
+      "拆分扫描相机与取样臂、三只脚垫与三组支杆，脚垫上表面按着陆后首幅影像表达浅凹形；二者可从实拍读图页直接定位。"
     ],
     "features": [
       {
@@ -580,20 +581,41 @@
         "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
       },
       {
-        "title": "双相机和取样臂",
-        "detail": "两台圆柱扫描相机与取样臂配合观察和采集表面样品；内部生命探测实验包只以功能空间显示。",
+        "title": "取样臂和实验入口",
+        "detail": "取样臂采集表面物质并送至平台上的实验装置。外部管节与实验入口保留为可选系统，内部实验包只展示功能空间。",
         "partId": "instruments",
         "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
+      },
+      {
+        "title": "近场影像中的脚垫",
+        "detail": "三只盘式足垫可和支腿分别着色。上表面的凹陷关系参照首幅扫描，厚度、盘径及足垫编号没有实物定标。",
+        "partId": "footpads",
+        "sourceUrl": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
+      },
+      {
+        "title": "两台独立扫描相机",
+        "detail": "每根镜筒的上段可绕方位轴转动，内部反射镜完成纵向扫描；小立柱在停用时保护窗口。两台一起突出显示，区分实物需要安装坐标。",
+        "partId": "cameras",
+        "sourceUrl": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
       }
     ],
     "uncertainties": [
       "不根据官方页面存在冲突的质量换算反推质量或惯量。",
-      "RTG 防风罩、内部实验装置和喷口细节未按完整工程图复原。"
+      "RTG 防风罩、内部实验装置和喷口细节未按完整工程图复原。",
+      "成对镜筒的位置为系统示意。归档标签的 Camera 2、飞前目标脚垫与实际照片中的编号不能自动指认到模型个体。"
     ],
     "sources": [
       {
         "title": "NASA · Viking 着陆器结构与科学系统",
         "url": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
+      },
+      {
+        "title": "维京着陆相机资料卷 · 仪器原理、结构和图像归档",
+        "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
+      },
+      {
+        "title": "NASA/JPL · 维京一号 Camera 2 着陆日图像说明",
+        "url": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
       }
     ]
   }

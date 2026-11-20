@@ -1,0 +1,34 @@
+InSight SEIS · S0173a 火震记录
+
+波形区间为 2019-05-23 02:21:00 至 02:29:00 UTC，台站 XB.ELYSE，位置代码 02。
+采样率 20 Hz。BHU、BHV、BHW 是仪器的三个测量轴。
+归档快照取自 EarthScope，下载日期 2026-11-20。下列三个文件保持服务返回的原字节。
+
+s0173a.mseed — miniSEED 2，Steim-2，195 条 512 字节记录。
+https://service.earthscope.org/fdsnws/dataselect/1/query?net=XB&sta=ELYSE&loc=02&cha=BHU,BHV,BHW&starttime=2019-05-23T02:21:00&endtime=2019-05-23T02:29:00
+
+elyse.station.xml — FDSN StationXML。包含当时有效的通道方向及完整仪器响应。
+https://service.earthscope.org/fdsnws/station/1/query?net=XB&sta=ELYSE&loc=02&cha=BHU,BHV,BHW&starttime=2019-05-23T02:21:00&endtime=2019-05-23T02:29:00&level=response&format=xml
+
+s0173a.quakeml.xml — Mars-event 服务返回的 QuakeML。查询包含各震源解及关联的拾取。
+https://service.earthscope.org/irisws/mars-event/1/query?eventid=mqs2019jzqa&includearrivals=true
+
+数据署名
+InSight Mars SEIS Data Service (2019), SEIS raw data, InSight Mission.
+IPGP, JPL, CNES, ETHZ, ICL, MPS, ISAE-Supaero, LPG, MFSC.
+数据集 https://doi.org/10.18715/SEIS.INSIGHT.XB_2016
+波形与台站数据许可 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+InSight Marsquake Service (2023), Mars Seismic Catalogue, InSight Mission V14.
+目录说明 https://doi.org/10.12686/a21
+
+独立读片
+1. 解压并在同一目录保留上述三个文件、verify_seis.py 和 reference.json。
+2. 使用有 pymseed 1.1.0 的 Python 环境。如需安装，运行 python -m pip install pymseed==1.1.0。
+3. 运行 python verify_seis.py。脚本用 libmseed 解压记录，按各记录自己的起点保留 UTC，
+   并将每个通道的计数、时标、响应字段与目录的 P、S 拾取对照 reference.json。
+4. counts_i32le_sha256 按时间顺序将样本编码为小端有符号 32 位整数后取散列。
+   utc_milliseconds_i64le_sha256 对相应的 Unix UTC 毫秒时间戳取小端有符号 64 位整数散列。
+   独立参照使用 pymseed 1.1.0 / libmseed 3.6.0 生成。脚本在核对阶段不访问网络。
+
+网页中的“扣除局部均值”是本站的显示处理。每个样本减去前后各 50 个样本连同自身的简单平均，
+两端各 50 个样本缺少完整窗口，导出的对应列留空。这一列和原样本均以数字计数表示。

@@ -1,0 +1,53 @@
+.mars-seis-study{border-top:1px solid #c8c9b6;background:#faf8f0;color:#392f2b;--seis-rule:#d1c2b2;--seis-inset:clamp(16px,3vw,36px)}
+.seis-intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(190px,.8fr);align-items:center;gap:clamp(14px,3vw,36px);padding:var(--seis-inset);background:#eee6d7}
+.seis-intro h3{font:600 clamp(23px,3vw,37px)/1.4 Georgia,"Songti SC",serif;margin:5px 0 11px;color:#462e25}
+.seis-intro p,.seis-findings p,.seis-sources p{font-size:15px;color:#524b40;line-height:1.85;margin:7px 0}
+.seis-intro .seis-kicker,.seis-station{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#824b32}
+.seis-intro figure,.seis-recorder figure{margin:0}
+.seis-intro figure{position:relative;overflow:hidden}
+.seis-intro img{display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:50% 100%}
+.seis-intro figure{width:min(100%,290px);justify-self:end}
+.seis-intro figcaption{padding:5px 7px;background:#e3d7c6;text-align:right;font-size:11px}
+.seis-intro figcaption a{color:#55463a;text-decoration:underline;text-underline-offset:2px}
+.seis-recorder{margin:var(--seis-inset) var(--seis-inset) 0;padding:clamp(13px,2vw,24px);border:1px solid var(--seis-rule);background:#fffdf7;min-width:0;scroll-margin-top:84px}
+.seis-recorder header,.seis-recorder figcaption,.seis-controls,.seis-readout,.seis-scrub,.seis-source-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.seis-recorder header{justify-content:space-between;border-bottom:1px solid var(--seis-rule);padding-bottom:12px}
+.seis-recorder h4,.seis-findings h4{font-size:clamp(17px,2vw,21px);line-height:1.5;color:#473329;margin:4px 0}
+.seis-mode,.seis-recorder figcaption span,.seis-sources small{font:12px/1.5 ui-monospace,monospace;color:#695e52}
+.seis-controls{justify-content:space-between;align-items:flex-end;padding:15px 0}
+.seis-controls fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap}
+.seis-controls legend,.seis-display,.seis-scrub,.seis-readout span{font-size:13px;line-height:1.5;color:#615647}
+.seis-controls legend,.seis-display select{margin-bottom:3px}
+.seis-controls button,.seis-display select,.seis-readout button,.seis-status button{border:1px solid #bcae9b;min-height:36px;background:#fffdf7;color:#4d4439;padding:6px 10px;font-size:13px}
+.seis-controls button+button{border-left:0}
+.seis-controls button[aria-pressed=true]{background:#78452e;color:#fffdf5;border-color:#78452e}
+.seis-display{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.seis-display select{margin:0;border-radius:0}
+.seis-recorder figure{border-block:1px solid #e0d6c9;padding:10px 0 4px}
+.seis-recorder figcaption{font-size:13px;color:#554a3c;gap:7px}.seis-recorder figcaption strong{font:600 15px/1 ui-monospace,monospace;color:#75432d}
+.seis-recorder figcaption span{margin-left:auto}
+.seis-plot{width:100%;height:clamp(160px,19vw,215px);display:block;cursor:crosshair}
+.seis-plot text{font:12px ui-monospace,monospace;fill:#635a4e}
+.seis-plot .seis-mark{font-weight:bold;fill:#8c461e}.seis-grid{stroke:#d8d0c5;stroke-width:.8}
+.seis-scrub{padding:8px 0;flex-wrap:nowrap}.seis-scrub input{flex:1;min-width:0;accent-color:#236a74;height:24px}
+.seis-readout{align-items:baseline;gap:8px clamp(12px,2.6vw,36px);padding:10px 0}
+.seis-readout strong{display:block;font:600 15px/1.6 ui-monospace,monospace;color:#324e4c}
+.seis-readout button{display:inline-flex;align-items:center;gap:5px;margin-left:auto;color:#31554f}
+.seis-note{font-size:13px;color:#63594b;line-height:1.7;margin:7px 0 0}
+.seis-findings{padding:0 var(--seis-inset);display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.5vw,42px);margin:24px 0}
+.seis-findings section{min-width:0}.seis-findings dl{margin:14px 0}.seis-findings dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:9px;border-top:1px solid #d9cfbf;padding:8px 0;font-size:14px}
+.seis-findings dt{color:#6c5e4e}.seis-findings dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.seis-findings dd button,.seis-source-links a,.seis-sources li a{color:#30594f;text-decoration:underline;text-underline-offset:3px}
+.seis-findings dd small,.seis-sources small{display:block}
+.seis-peak{color:#30594f;text-decoration:underline;text-underline-offset:3px;padding:2px 1px}
+.seis-sources{border-top:1px solid var(--seis-rule);padding:15px var(--seis-inset)}
+.seis-sources summary{cursor:pointer;font-weight:600;padding:4px 0;color:#514233}
+.seis-kit{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;color:#fffdf7;background:#33594c;margin:5px 0;font-size:14px}
+.seis-sources ul{margin:8px 0 16px;padding:0;list-style:none}
+.seis-sources li{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e0d6c9;font-size:14px}
+.seis-sources li>div{flex:1}.seis-sources li a,.seis-source-links a{display:inline-flex;align-items:center;gap:3px;min-height:32px}
+.seis-source-links{gap:8px 15px;font-size:14px}.seis-status{padding:18px var(--seis-inset)}
+.mars-seis-study :is(input,a,button,select,summary):focus-visible{outline:3px solid #217681;outline-offset:3px}
+.mars-seis-study .seis-recorder :is(h4,p,figure,fieldset){min-width:0}
+.tool-feature.seis-feature{background:#f0e9dc;color:#583d2f}.seis-feature p{color:#624e40}.seis-feature img{height:66px;object-fit:cover;object-position:center;image-rendering:auto;border:0}
+@media(max-width:730px){.seis-intro{grid-template-columns:minmax(0,1fr) minmax(105px,.5fr);gap:12px}.seis-intro img{height:130px}.seis-intro figcaption{font-size:10px;text-align:left}.seis-controls{justify-content:flex-start;gap:8px 15px}.seis-findings{grid-template-columns:1fr;gap:12px}.seis-plot text{font-size:12px}.seis-readout button{margin-left:0}.seis-recorder figcaption span{font-size:10px}.seis-plot{height:155px}.seis-readout strong{font-size:13px}}
+@media(max-width:465px){.seis-intro{grid-template-columns:1fr}.seis-intro figure{display:flex;align-items:stretch;min-width:0}.seis-intro img{width:46%;height:85px}.seis-intro figcaption{display:flex;align-items:flex-end;background:transparent;max-width:145px}.seis-plot{height:160px}.seis-plot text{font-size:11px}.seis-sources li>div{flex-basis:100%}.seis-intro p,.seis-findings p,.seis-sources p{font-size:14px}}

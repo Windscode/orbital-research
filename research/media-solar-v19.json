@@ -1,0 +1,25 @@
+[
+  {
+    "id": "sdo-may14-flare",
+    "title": "2024 年 5 月 14 日，太阳右缘的耀斑",
+    "src": "/data/space-weather/sdo-may14-flare.webp",
+    "alt": "黑色背景中红黄色太阳圆面，右缘耀斑突亮，可见日面活动区",
+    "caption": "SDO 的极紫外多波段合成。画面右缘可定位 5 月 14 日的亮斑。GOES XRS 在两个软 X 射线波段记录全日面辐照度，读太阳图与读 XRS 分钟表所用的仪器不同。",
+    "credit": "NASA / SDO",
+    "sourceUrl": "https://science.nasa.gov/blogs/solar-cycle-25/2024/05/14/strong-solar-flare-erupts-from-sun-15/",
+    "assetUrl": "https://science.nasa.gov/wp-content/uploads/2024/05/X8pt7-Flare-1651-May-14-2024-171-131-193-304.jpg",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "kind": "观测数据图",
+    "licenseNote": "NASA / SDO 发布的科学影像，沿用发布方的伪彩色，将 4096 像素原图缩放并转换为 WebP。",
+    "fit": "contain",
+    "reviewedOn": "2026-11-20",
+    "verifiedOn": "2026-11-20",
+    "missionIds": [
+      "sdo"
+    ],
+    "lessonIds": [
+      "space-environment"
+    ],
+    "studyHref": "#/research?view=space-weather"
+  }
+]

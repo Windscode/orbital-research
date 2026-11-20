@@ -1,5 +1,115 @@
 [
   {
+    "id": "terra-data-transition",
+    "title": "Terra 将停止科学观测，怎样接续一条积雪时间序列？",
+    "category": "地球观测",
+    "date": "2026-11-18",
+    "publishedOn": "2026-11-18",
+    "verifiedOn": "2026-11-20",
+    "dateNote": "11 月 17 日 NASA 公布任务安排，18 日 NSIDC 发出资料交付通知。12 月 1 日是计划停止采集和交付新资料的日期。",
+    "summary": "Terra 的历史档案会继续开放。对已有的积雪时间序列，接续工作要落实到产品和质量字段。这里对读同日、同瓦片的 Terra 和 Aqua 颗粒元数据，检查哪些信息能在下载影像之前确定。",
+    "analysis": "NASA 计划于 2026 年 12 月 1 日停止 Terra 的科学数据采集。MOPITT 和 CERES、ASTER 的部分设备此前已关闭。卫星团队计划用剩余燃料降低轨道，2027 年 1 月关闭整星系统。NSIDC 随后说明其档案中心接收新资料的安排，并确认历史数据仍可使用。截至 11 月 20 日，后两项操作仍在计划中。",
+    "implication": "本站固定 2024 年 5 月 14 日、东经 85° 北纬 32° 所在瓦片 h25v05，取 MOD10A1 与 MYD10A1 的版本 61 作为迁移演练。两份目录记录覆盖同一 UTC 日，文件身份、大小和生成时刻各自独立。比较积雪面积之前，应在有重叠的历史时期读取质量层，对两景共同可用的像元计算差异，并另报云和缺测的面积。",
+    "source": {
+      "title": "NSIDC DAAC · 新 Terra 资料交付安排（11 月 18 日）",
+      "url": "https://nsidc.org/data/user-resources/data-announcements/user-notice-new-terra-observations-cease"
+    },
+    "additionalSources": [
+      {
+        "title": "NASA · Terra 结束科学运行的安排（11 月 17 日）",
+        "url": "https://science.nasa.gov/blogs/science-news/2026/11/17/nasas-terra-mission-to-end/"
+      },
+      {
+        "title": "NSIDC · Terra 每日积雪 MOD10A1，版本 61",
+        "url": "https://nsidc.org/data/mod10a1/versions/61"
+      },
+      {
+        "title": "NSIDC · Aqua 每日积雪 MYD10A1，版本 61",
+        "url": "https://nsidc.org/data/myd10a1/versions/61"
+      },
+      {
+        "title": "CMR · Terra 文件颗粒记录，修订 1",
+        "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3245037744-NSIDC_CPRD/1.umm_json"
+      },
+      {
+        "title": "CMR · Aqua 文件颗粒记录，修订 1",
+        "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3334314410-NSIDC_CPRD/1.umm_json"
+      }
+    ],
+    "sourceIds": [
+      "nsidc-notices",
+      "nasa-science",
+      "nasa-cmr"
+    ],
+    "relatedResources": [
+      "earthdata",
+      "gdal"
+    ],
+    "tags": [
+      "Terra",
+      "MODIS",
+      "积雪",
+      "数据迁移",
+      "CMR"
+    ],
+    "technicalNotes": [
+      {
+        "title": "采集截止、资料交付、整星关机是三件事",
+        "detail": "NASA 公告谈观测和整星处置，NSIDC 的用户通知只说明本中心接收和分发科学产品的安排。停更后，归档目录仍可能因补处理或校订产生新修订。查最后一个可用观测日时，应看颗粒的覆盖结束时间并核对版本。",
+        "sources": [
+          {
+            "title": "NASA · Terra 结束科学运行的安排（11 月 17 日）",
+            "url": "https://science.nasa.gov/blogs/science-news/2026/11/17/nasas-terra-mission-to-end/"
+          },
+          {
+            "title": "NSIDC DAAC · 新 Terra 资料交付安排（11 月 18 日）",
+            "url": "https://nsidc.org/data/user-resources/data-announcements/user-notice-new-terra-observations-cease"
+          }
+        ]
+      },
+      {
+        "title": "相同日标签覆盖的是整日合成",
+        "detail": "两个归档都写 00:00:00 至 23:59:59 UTC，指日产品覆盖期。单像元的实际观测不必同刻。版本 61 使用 500 m 正弦投影格网。保留短名、瓦片号、版本和颗粒对应的科学文件哈希，日后才能找回比较时实际使用的两景。",
+        "sources": [
+          {
+            "title": "NSIDC · Terra 每日积雪 MOD10A1，版本 61",
+            "url": "https://nsidc.org/data/mod10a1/versions/61"
+          },
+          {
+            "title": "NSIDC · Aqua 每日积雪 MYD10A1，版本 61",
+            "url": "https://nsidc.org/data/myd10a1/versions/61"
+          },
+          {
+            "title": "CMR · Terra 文件颗粒记录，修订 1",
+            "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3245037744-NSIDC_CPRD/1.umm_json"
+          },
+          {
+            "title": "CMR · Aqua 文件颗粒记录，修订 1",
+            "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3334314410-NSIDC_CPRD/1.umm_json"
+          }
+        ]
+      },
+      {
+        "title": "接着比较哪一层",
+        "detail": "读取 NDSI_Snow_Cover 及其 Basic_QA、Algorithm_Flags_QA。先区分有效雪值与云、水体、夜间等代码，再按地形或高程分组统计。换平台后的差异可能包含观测时段和云遮蔽的影响。同一日期和格网只完成了配对的第一步。",
+        "sources": [
+          {
+            "title": "NSIDC · Terra 每日积雪 MOD10A1，版本 61",
+            "url": "https://nsidc.org/data/mod10a1/versions/61"
+          },
+          {
+            "title": "NSIDC · Aqua 每日积雪 MYD10A1，版本 61",
+            "url": "https://nsidc.org/data/myd10a1/versions/61"
+          }
+        ]
+      }
+    ],
+    "scheduled": {
+      "label": "计划停止科学观测",
+      "date": "2026-12-01"
+    }
+  },
+  {
     "id": "voyager-one-light-day",
     "title": "旅行者 1 号抵达一光日，地球收到了什么？",
     "category": "深空探测",

@@ -1,0 +1,61 @@
+{
+  "vehicleId": "viking-1-lander",
+  "day": "1976-07-20",
+  "dataSet": "VL1/VL2-M-LCS-2-EDR-V1.0",
+  "index": "https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html",
+  "dictionary": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/browse/dd.htm",
+  "archive": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=VL1%2FVL2-M-LCS-2-EDR-V1.0",
+  "camera": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm",
+  "photojournal": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/",
+  "pressKit": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf",
+  "frames": [
+    {
+      "product": "12A001-BB1",
+      "mediaId": "viking-12a001-bb1",
+      "name": "着陆脚垫",
+      "purpose": "着陆后的首幅影像。相机朝近处地面扫描，画面右下能辨认着陆脚垫。NASA 的图注把发布图的中心放在距相机约 1.4 米处。不同地物远近有别，整张扫描没有统一的米／像元比例。",
+      "width": 1439,
+      "height": 512,
+      "startUtc": "11:53:15",
+      "stopUtc": "11:58:22",
+      "azimuth": [102.5, 160],
+      "centerElevation": -50,
+      "interval": 0.04,
+      "filter": "BB1",
+      "mode": "近焦、宽带黑白",
+      "missingColumns": [1439],
+      "checksum": 37473172,
+      "sourceSha256": "a892ecf5edd18b17ed36c2b6227ceb3a7d2c2c4945bc610d54f3578b3d0c9297",
+      "pixelSha256": "f43a25754409d448548c2e8f0caa7f290c53ad61e8bf9d26fe165f4adfe74459",
+      "landmarks": [
+        {"name":"脚垫","x":1126,"y":366,"dn":80},
+        {"name":"岩块","x":611,"y":120,"dn":28},
+        {"name":"末列缺测","x":1439,"y":256,"dn":0}
+      ]
+    },
+    {
+      "product": "12A002-SUR",
+      "mediaId": "viking-12a002-sur",
+      "name": "着陆点全景",
+      "purpose": "同一台相机随后抬高视线，扫过 300°，把地平线、岩地和着陆器设备收入同一幅图。每个采样点在方位上相隔 0.12°，是前一幅的三倍。远处岩石在图上占多少像素，还要看距离。",
+      "width": 2501,
+      "height": 512,
+      "startUtc": "11:58:58",
+      "stopUtc": "12:07:51",
+      "azimuth": [10, 310],
+      "centerElevation": -10,
+      "interval": 0.12,
+      "filter": "SURVEY",
+      "mode": "宽视场勘察",
+      "missingColumns": [],
+      "checksum": 130309584,
+      "sourceSha256": "e0b4e100ab75205c8f30b8787619609148f9c3d7cfa0dcec8dc46fc515d17e83",
+      "pixelSha256": "ed97f39aa0a08e2f526d61d3e524d508cbce823759cc7fb477e3d10ce15d780f",
+      "landmarks": [
+        {"name":"地表","x":1208,"y":190,"dn":68},
+        {"name":"天空","x":1210,"y":95,"dn":168},
+        {"name":"着陆器","x":1865,"y":239,"dn":248}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+{
+  "format": "orbital-board-recordings/1",
+  "reviewRevision": "4aac7bcc",
+  "sourceDate": "2026-11-19",
+  "domainSha256": "5829842eff61ae55ff64143e0445b2c520e4fb95de43f05f731e533de16a44b3",
+  "clockUnit": "s",
+  "channels": [
+    {
+      "id": "source-voltage",
+      "label": "供电端电压",
+      "group": "电端",
+      "key": "obc.source_voltage_v.override:3.3V-installed-board-bench",
+      "unit": "V",
+      "method": "point"
+    },
+    {
+      "id": "source-current",
+      "label": "供电端电流",
+      "group": "电端",
+      "key": "obc.source_current_a.override:3.3V-installed-board-bench",
+      "unit": "A",
+      "method": "point"
+    },
+    {
+      "id": "source-work",
+      "label": "供电端做功",
+      "group": "电端",
+      "key": "obc.source_work_j.override:3.3V-installed-board-bench",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "load-voltage",
+      "label": "33 Ω 负载端电压",
+      "group": "电端",
+      "key": "obc.load_voltage_v.original-33ohm-condition-load",
+      "unit": "V",
+      "method": "point"
+    },
+    {
+      "id": "load-work",
+      "label": "33 Ω 负载做功",
+      "group": "电端",
+      "key": "obc.load_work_j.original-33ohm-condition-load",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H1.board",
+      "label": "H1 · 板端接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H1:board",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H1.lower-bond",
+      "label": "H1 · 下胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H1:lower-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H1.tray",
+      "label": "H1 · 托盘接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H1:tray",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H1.upper-bond",
+      "label": "H1 · 上胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H1:upper-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H2.board",
+      "label": "H2 · 板端接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H2:board",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H2.lower-bond",
+      "label": "H2 · 下胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H2:lower-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H2.tray",
+      "label": "H2 · 托盘接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H2:tray",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H2.upper-bond",
+      "label": "H2 · 上胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H2:upper-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H3.board",
+      "label": "H3 · 板端接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H3:board",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H3.lower-bond",
+      "label": "H3 · 下胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H3:lower-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H3.tray",
+      "label": "H3 · 托盘接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H3:tray",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H3.upper-bond",
+      "label": "H3 · 上胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H3:upper-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H4.board",
+      "label": "H4 · 板端接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H4:board",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H4.lower-bond",
+      "label": "H4 · 下胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H4:lower-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H4.tray",
+      "label": "H4 · 托盘接合面",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H4:tray",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "H4.upper-bond",
+      "label": "H4 · 上胶层",
+      "group": "支承换热",
+      "key": "obc.support_transfer_j.override:project-obc-four-bonded-carrier-spacers:v1:8d5b7e530f215e1335d017a27354a48ea2ec94a1fa92f4ea6674cda83b1dd035:H4:upper-bond",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "U3",
+      "label": "U3 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-0000614ee223:project-gate-drive:active-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "Q2.die1",
+      "label": "Q2 第一颗硅片 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-000061523817:die1:active-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "Q2.die2",
+      "label": "Q2 第二颗硅片 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-000061523817:die2:active-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R46",
+      "label": "R46 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/30824d16-8c4e-435a-9936-fd9598d85597:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R8",
+      "label": "R8 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/4005eaaa-10a4-417a-97d3-458c9d215ab6:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R5",
+      "label": "R5 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/55e23dde-085a-4b71-b67d-c45bdfbf6b12:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R48",
+      "label": "R48 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/76ac7833-1a56-4905-a1e9-f0b72edc3a30:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R39",
+      "label": "R39 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/82e9226f-5961-47fd-bf16-9f227b20369e:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R33",
+      "label": "R33 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/84dfc6b0-f05c-4625-88f0-9c8878db3747:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R6",
+      "label": "R6 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/f10537ee-5191-453a-a70c-e3c1dd607a88:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "R7",
+      "label": "R7 温度",
+      "group": "器件点温",
+      "key": "obc.temperature_k.carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/fb9b32e2-6141-4265-a637-76701cc6b04f:film-temperature-port",
+      "unit": "K",
+      "method": "point"
+    },
+    {
+      "id": "heat-stored",
+      "label": "内能变化",
+      "group": "热收支",
+      "key": "obc.heat_j.stored",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "heat-dissipated",
+      "label": "耗散热",
+      "group": "热收支",
+      "key": "obc.heat_j.dissipated",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "heat-reversible",
+      "label": "可逆热",
+      "group": "热收支",
+      "key": "obc.heat_j.reversible",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    },
+    {
+      "id": "heat-radiation",
+      "label": "辐射交换",
+      "group": "热收支",
+      "key": "obc.heat_j.radiation",
+      "unit": "J",
+      "method": "cumulative",
+      "originS": "0"
+    }
+  ],
+  "archives": [
+    {
+      "id": "legacy",
+      "label": "累计读数",
+      "revision": "5d5982ee",
+      "runId": "installed-obc-C5383E8B4C29CE0A56CD6B955845B49B",
+      "streamSha256": "f9d3aece1fe94fa189ca5ff9bda2d1e0065e6fd0aa958c8bb72deacdef884c4b",
+      "streamBytes": 16481,
+      "indexSha256": "b6442a966d617b808a555234659150f561a46342abdcfa2381d60ce8c080f5be",
+      "timeBasis": null,
+      "probeTable": null,
+      "frames": [
+        {
+          "sequence": 1,
+          "timeS": "6.2500000000000037e-08",
+          "values": [
+            "3.299997658588294",
+            "2.341411706339223e-05",
+            "4.8124969697894845e-12",
+            "3.2036929885658755e-06",
+            "1.0959445409123141e-20",
+            "-2.5575075121428279e-13",
+            "-4.5069476288582785e-15",
+            "-1.2167538599343127e-15",
+            "-4.5168723530350437e-15",
+            "-2.5280544379462858e-13",
+            "-4.5069476288585562e-15",
+            "-1.216753878134949e-15",
+            "-4.5167912735215086e-15",
+            "-2.5483993488987314e-13",
+            "-4.5069476288584323e-15",
+            "-1.2167538722560747e-15",
+            "-4.5167895166532535e-15",
+            "-2.5988989120615961e-13",
+            "-4.5069476288584568e-15",
+            "-1.216753871953358e-15",
+            "-4.51689358509932e-15",
+            "299.00000003316768",
+            "299.00000001058174",
+            "298.99999999981117",
+            "299.0000000000208",
+            "299.00000000006247",
+            "299",
+            "299.00000000000529",
+            "299.00000000000398",
+            "299.00000000000398",
+            "299.0000000003123",
+            "299.00000000017951",
+            "-1.3496121789689678e-07",
+            "6.4320575089049387e-12",
+            "1.7766402419781901e-13",
+            "1.34967830961882e-07"
+          ],
+          "intervalStartS": null,
+          "increments": {}
+        },
+        {
+          "sequence": 2,
+          "timeS": "1.2499999999999997e-07",
+          "values": [
+            "3.2999976508666555",
+            "2.3491333444072571e-05",
+            "9.6496199885107043e-12",
+            "4.8983267207742734e-06",
+            "4.2467812871742302e-20",
+            "-7.4058631820711251e-13",
+            "-1.3519709835210125e-14",
+            "-3.6501213190392132e-15",
+            "-1.3552851841733232e-14",
+            "-7.3331626237368725e-13",
+            "-1.3519709835211209e-14",
+            "-3.6501213752105407e-15",
+            "-1.3552551179857694e-14",
+            "-7.3887416612782842e-13",
+            "-1.3519709835210753e-14",
+            "-3.6501213563157529e-15",
+            "-1.3552547967238955e-14",
+            "-7.5225461656952706e-13",
+            "-1.3519709835210818e-14",
+            "-3.6501213555195185e-15",
+            "-1.3552935978425113e-14",
+            "299.00000006636878",
+            "299.00000002085648",
+            "298.99999999960306",
+            "299.00000000004167",
+            "299.00000000012494",
+            "299",
+            "299.00000000001057",
+            "299.0000000000079",
+            "299.0000000000079",
+            "299.0000000006246",
+            "299.00000000035902",
+            "-2.6992242967627036e-07",
+            "1.2870464318194083e-11",
+            "3.5378626641845378e-13",
+            "2.6993566051818662e-07"
+          ],
+          "intervalStartS": null,
+          "increments": {}
+        }
+      ]
+    },
+    {
+      "id": "interval",
+      "label": "原始区间",
+      "revision": "9c8fbbe5",
+      "runId": "installed-obc-92B7F20A4187CA78AC8B6E838B069C07",
+      "streamSha256": "1b8030c0d391be33d56ca1dcfd34ad5ccc160352d090c5a44907b5b81d721ed6",
+      "streamBytes": 19716,
+      "indexSha256": "074ae51bfa0d0f9c9b08d005cadf726af9851bd3503580331943bb4ef1b1d949",
+      "timeBasis": "producer_elapsed",
+      "probeTable": null,
+      "frames": [
+        {
+          "sequence": 1,
+          "timeS": "6.2500000000000037e-08",
+          "values": [
+            "3.299997658588294",
+            "2.341411706339223e-05",
+            "4.8124969697894845e-12",
+            "3.2036929885658755e-06",
+            "1.0959445409123141e-20",
+            "-2.5575075121428279e-13",
+            "-4.5069476288582785e-15",
+            "-1.2167538599343127e-15",
+            "-4.5168723530350437e-15",
+            "-2.5280544379462858e-13",
+            "-4.5069476288585562e-15",
+            "-1.216753878134949e-15",
+            "-4.5167912735215086e-15",
+            "-2.5483993488987314e-13",
+            "-4.5069476288584323e-15",
+            "-1.2167538722560747e-15",
+            "-4.5167895166532535e-15",
+            "-2.5988989120615961e-13",
+            "-4.5069476288584568e-15",
+            "-1.216753871953358e-15",
+            "-4.51689358509932e-15",
+            "299.00000003316768",
+            "299.00000001058174",
+            "298.99999999981117",
+            "299.0000000000208",
+            "299.00000000006247",
+            "299",
+            "299.00000000000529",
+            "299.00000000000398",
+            "299.00000000000398",
+            "299.0000000003123",
+            "299.00000000017951",
+            "-1.3496121789689678e-07",
+            "6.4320575089049387e-12",
+            "1.7766402419781901e-13",
+            "1.34967830961882e-07"
+          ],
+          "intervalStartS": "0",
+          "increments": {
+            "source-work": "4.8124969697894845e-12",
+            "load-work": "1.0959445409123141e-20",
+            "H1.board": "-2.5575075121428279e-13",
+            "H1.lower-bond": "-4.5069476288582785e-15",
+            "H1.tray": "-1.2167538599343127e-15",
+            "H1.upper-bond": "-4.5168723530350437e-15",
+            "H2.board": "-2.5280544379462858e-13",
+            "H2.lower-bond": "-4.5069476288585562e-15",
+            "H2.tray": "-1.216753878134949e-15",
+            "H2.upper-bond": "-4.5167912735215086e-15",
+            "H3.board": "-2.5483993488987314e-13",
+            "H3.lower-bond": "-4.5069476288584323e-15",
+            "H3.tray": "-1.2167538722560747e-15",
+            "H3.upper-bond": "-4.5167895166532535e-15",
+            "H4.board": "-2.5988989120615961e-13",
+            "H4.lower-bond": "-4.5069476288584568e-15",
+            "H4.tray": "-1.216753871953358e-15",
+            "H4.upper-bond": "-4.51689358509932e-15",
+            "heat-stored": "-1.3496121789689678e-07",
+            "heat-dissipated": "6.4320575089049387e-12",
+            "heat-reversible": "1.7766402419781901e-13",
+            "heat-radiation": "1.34967830961882e-07"
+          }
+        },
+        {
+          "sequence": 2,
+          "timeS": "1.2499999999999997e-07",
+          "values": [
+            "3.2999976508666555",
+            "2.3491333444072571e-05",
+            "9.6496199885107043e-12",
+            "4.8983267207742734e-06",
+            "4.2467812871742302e-20",
+            "-7.4058631820711251e-13",
+            "-1.3519709835210125e-14",
+            "-3.6501213190392132e-15",
+            "-1.3552851841733232e-14",
+            "-7.3331626237368725e-13",
+            "-1.3519709835211209e-14",
+            "-3.6501213752105407e-15",
+            "-1.3552551179857694e-14",
+            "-7.3887416612782842e-13",
+            "-1.3519709835210753e-14",
+            "-3.6501213563157529e-15",
+            "-1.3552547967238955e-14",
+            "-7.5225461656952706e-13",
+            "-1.3519709835210818e-14",
+            "-3.6501213555195185e-15",
+            "-1.3552935978425113e-14",
+            "299.00000006636878",
+            "299.00000002085648",
+            "298.99999999960306",
+            "299.00000000004167",
+            "299.00000000012494",
+            "299",
+            "299.00000000001057",
+            "299.0000000000079",
+            "299.0000000000079",
+            "299.0000000006246",
+            "299.00000000035902",
+            "-2.6992242967627036e-07",
+            "1.2870464318194083e-11",
+            "3.5378626641845378e-13",
+            "2.6993566051818662e-07"
+          ],
+          "intervalStartS": "6.2500000000000037e-08",
+          "increments": {
+            "source-work": "4.8371230187212197e-12",
+            "load-work": "3.1508367462619159e-20",
+            "H1.board": "-4.8483556699282973e-13",
+            "H1.lower-bond": "-9.012762206351847e-15",
+            "H1.tray": "-2.4333674591049004e-15",
+            "H1.upper-bond": "-9.0359794886981885e-15",
+            "H2.board": "-4.8051081857905867e-13",
+            "H2.lower-bond": "-9.0127622063526532e-15",
+            "H2.tray": "-2.4333674970755916e-15",
+            "H2.upper-bond": "-9.0357599063361844e-15",
+            "H3.board": "-4.8403423123795532e-13",
+            "H3.lower-bond": "-9.0127622063523203e-15",
+            "H3.tray": "-2.4333674840596782e-15",
+            "H3.upper-bond": "-9.035758450585701e-15",
+            "H4.board": "-4.9236472536336749e-13",
+            "H4.lower-bond": "-9.0127622063523613e-15",
+            "H4.tray": "-2.4333674835661601e-15",
+            "H4.upper-bond": "-9.036042393325793e-15",
+            "heat-stored": "-1.3496121177937361e-07",
+            "heat-dissipated": "6.4384068092891434e-12",
+            "heat-reversible": "1.7612224222063478e-13",
+            "heat-radiation": "1.3496782955630465e-07"
+          }
+        }
+      ]
+    },
+    {
+      "id": "located",
+      "label": "测点定位",
+      "revision": "3c5821bd",
+      "runId": "installed-obc-45BB8614428C3ED686CF24A76A2743C8",
+      "streamSha256": "dc2b711dd94a6011a702161b9d1c01fadc1c58b6ca69867d188bacae3924e687",
+      "streamBytes": 19906,
+      "indexSha256": "48a211a50fd4c08df9849ee5bdaa2079ab28ac676db72e6e4791592cdecc4c18",
+      "timeBasis": "producer_elapsed",
+      "probeTable": {
+        "bytes": 6119,
+        "sha256": "53a8b823b428f08e689d2c86ab9c90eb80036e8100f8bf4e47c032943db9172d",
+        "frame": "PCB model",
+        "points": {
+          "R46": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/30824d16-8c4e-435a-9936-fd9598d85597:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/30824d16-8c4e-435a-9936-fd9598d85597:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.13590000000000002",
+              "-0.066200000000000009",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R46"
+          },
+          "R8": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/4005eaaa-10a4-417a-97d3-458c9d215ab6:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/4005eaaa-10a4-417a-97d3-458c9d215ab6:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.13590000000000002",
+              "-0.063200000000000006",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R8"
+          },
+          "R5": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/55e23dde-085a-4b71-b67d-c45bdfbf6b12:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/55e23dde-085a-4b71-b67d-c45bdfbf6b12:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.13059999999999999",
+              "-0.0591",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R5"
+          },
+          "R48": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/76ac7833-1a56-4905-a1e9-f0b72edc3a30:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/76ac7833-1a56-4905-a1e9-f0b72edc3a30:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.1336",
+              "-0.067000000000000004",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R48"
+          },
+          "R39": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/82e9226f-5961-47fd-bf16-9f227b20369e:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/82e9226f-5961-47fd-bf16-9f227b20369e:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.1336",
+              "-0.065500000000000003",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R39"
+          },
+          "R33": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/84dfc6b0-f05c-4625-88f0-9c8878db3747:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/84dfc6b0-f05c-4625-88f0-9c8878db3747:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.1336",
+              "-0.064000000000000001",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R33"
+          },
+          "R6": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/f10537ee-5191-453a-a70c-e3c1dd607a88:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/f10537ee-5191-453a-a70c-e3c1dd607a88:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.1333",
+              "-0.060200000000000004",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R6"
+          },
+          "R7": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/fb9b32e2-6141-4265-a637-76701cc6b04f:film-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/fb9b32e2-6141-4265-a637-76701cc6b04f:project-ceramic",
+            "material": "alumina_sintered_995_5um_reference",
+            "positionM": [
+              "0.1336",
+              "-0.0625",
+              "0.00215"
+            ],
+            "locationSource": "override:project-obc-eight-ceramic-heat-ports:v1:top-centre; R7"
+          },
+          "U3": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-0000614ee223:project-gate-drive:active-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-0000614ee223:project-gate-drive:project-silicon",
+            "material": "silicon_bulk_reference",
+            "positionM": [
+              "0.12959999999999999",
+              "-0.063799999999999996",
+              "0.002"
+            ],
+            "locationSource": "override:acubesat-obc-u3-silicon-reference-v1:top-centre; U3"
+          },
+          "Q2.die1": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-000061523817:die1:active-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-000061523817:die1:project-silicon",
+            "material": "silicon_bulk_reference",
+            "positionM": [
+              "0.12375000000000001",
+              "-0.061599999999999995",
+              "0.002"
+            ],
+            "locationSource": "override:acubesat-obc-q2-dual-silicon-reference-v1:top-centre; Q2.die1"
+          },
+          "Q2.die2": {
+            "binding": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-000061523817:die2:active-temperature-port",
+            "body": "carrier.avionics.pcb/264ea1cd-7e3a-479f-996a-c3cc3e2732eb/91e18cb9-58d8-46b9-8757-75285bd297f6/00000000-0000-0000-0000-000061523817:die2:project-silicon",
+            "material": "silicon_bulk_reference",
+            "positionM": [
+              "0.12505000000000002",
+              "-0.061599999999999995",
+              "0.002"
+            ],
+            "locationSource": "override:acubesat-obc-q2-dual-silicon-reference-v1:top-centre; Q2.die2"
+          }
+        }
+      },
+      "frames": [
+        {
+          "sequence": 1,
+          "timeS": "6.2500000000000037e-08",
+          "values": [
+            "3.299997658588294",
+            "2.341411706339223e-05",
+            "4.8124969697894845e-12",
+            "3.2036929885658755e-06",
+            "1.0959445409123141e-20",
+            "-2.5575075121428279e-13",
+            "-4.5069476288582785e-15",
+            "-1.2167538599343127e-15",
+            "-4.5168723530350437e-15",
+            "-2.5280544379462858e-13",
+            "-4.5069476288585562e-15",
+            "-1.216753878134949e-15",
+            "-4.5167912735215086e-15",
+            "-2.5483993488987314e-13",
+            "-4.5069476288584323e-15",
+            "-1.2167538722560747e-15",
+            "-4.5167895166532535e-15",
+            "-2.5988989120615961e-13",
+            "-4.5069476288584568e-15",
+            "-1.216753871953358e-15",
+            "-4.51689358509932e-15",
+            "299.00000003316768",
+            "299.00000001058174",
+            "298.99999999981117",
+            "299.0000000000208",
+            "299.00000000006247",
+            "299",
+            "299.00000000000529",
+            "299.00000000000398",
+            "299.00000000000398",
+            "299.0000000003123",
+            "299.00000000017951",
+            "-1.3496121789689678e-07",
+            "6.4320575089049387e-12",
+            "1.7766402419781901e-13",
+            "1.34967830961882e-07"
+          ],
+          "intervalStartS": "0",
+          "increments": {
+            "source-work": "4.8124969697894845e-12",
+            "load-work": "1.0959445409123141e-20",
+            "H1.board": "-2.5575075121428279e-13",
+            "H1.lower-bond": "-4.5069476288582785e-15",
+            "H1.tray": "-1.2167538599343127e-15",
+            "H1.upper-bond": "-4.5168723530350437e-15",
+            "H2.board": "-2.5280544379462858e-13",
+            "H2.lower-bond": "-4.5069476288585562e-15",
+            "H2.tray": "-1.216753878134949e-15",
+            "H2.upper-bond": "-4.5167912735215086e-15",
+            "H3.board": "-2.5483993488987314e-13",
+            "H3.lower-bond": "-4.5069476288584323e-15",
+            "H3.tray": "-1.2167538722560747e-15",
+            "H3.upper-bond": "-4.5167895166532535e-15",
+            "H4.board": "-2.5988989120615961e-13",
+            "H4.lower-bond": "-4.5069476288584568e-15",
+            "H4.tray": "-1.216753871953358e-15",
+            "H4.upper-bond": "-4.51689358509932e-15",
+            "heat-stored": "-1.3496121789689678e-07",
+            "heat-dissipated": "6.4320575089049387e-12",
+            "heat-reversible": "1.7766402419781901e-13",
+            "heat-radiation": "1.34967830961882e-07"
+          }
+        },
+        {
+          "sequence": 2,
+          "timeS": "1.2499999999999997e-07",
+          "values": [
+            "3.2999976508666555",
+            "2.3491333444072571e-05",
+            "9.6496199885107043e-12",
+            "4.8983267207742734e-06",
+            "4.2467812871742302e-20",
+            "-7.4058631820711251e-13",
+            "-1.3519709835210125e-14",
+            "-3.6501213190392132e-15",
+            "-1.3552851841733232e-14",
+            "-7.3331626237368725e-13",
+            "-1.3519709835211209e-14",
+            "-3.6501213752105407e-15",
+            "-1.3552551179857694e-14",
+            "-7.3887416612782842e-13",
+            "-1.3519709835210753e-14",
+            "-3.6501213563157529e-15",
+            "-1.3552547967238955e-14",
+            "-7.5225461656952706e-13",
+            "-1.3519709835210818e-14",
+            "-3.6501213555195185e-15",
+            "-1.3552935978425113e-14",
+            "299.00000006636878",
+            "299.00000002085648",
+            "298.99999999960306",
+            "299.00000000004167",
+            "299.00000000012494",
+            "299",
+            "299.00000000001057",
+            "299.0000000000079",
+            "299.0000000000079",
+            "299.0000000006246",
+            "299.00000000035902",
+            "-2.6992242967627036e-07",
+            "1.2870464318194083e-11",
+            "3.5378626641845378e-13",
+            "2.6993566051818662e-07"
+          ],
+          "intervalStartS": "6.2500000000000037e-08",
+          "increments": {
+            "source-work": "4.8371230187212197e-12",
+            "load-work": "3.1508367462619159e-20",
+            "H1.board": "-4.8483556699282973e-13",
+            "H1.lower-bond": "-9.012762206351847e-15",
+            "H1.tray": "-2.4333674591049004e-15",
+            "H1.upper-bond": "-9.0359794886981885e-15",
+            "H2.board": "-4.8051081857905867e-13",
+            "H2.lower-bond": "-9.0127622063526532e-15",
+            "H2.tray": "-2.4333674970755916e-15",
+            "H2.upper-bond": "-9.0357599063361844e-15",
+            "H3.board": "-4.8403423123795532e-13",
+            "H3.lower-bond": "-9.0127622063523203e-15",
+            "H3.tray": "-2.4333674840596782e-15",
+            "H3.upper-bond": "-9.035758450585701e-15",
+            "H4.board": "-4.9236472536336749e-13",
+            "H4.lower-bond": "-9.0127622063523613e-15",
+            "H4.tray": "-2.4333674835661601e-15",
+            "H4.upper-bond": "-9.036042393325793e-15",
+            "heat-stored": "-1.3496121177937361e-07",
+            "heat-dissipated": "6.4384068092891434e-12",
+            "heat-reversible": "1.7612224222063478e-13",
+            "heat-radiation": "1.3496782955630465e-07"
+          }
+        }
+      ]
+    }
+  ]
+}

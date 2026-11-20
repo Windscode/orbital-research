@@ -17,3 +17,7 @@
 /public/data/project-board-thermal/* -text -whitespace
 /public/data/voyager-light-day/* -text -whitespace
 /public/images/archive/rosetta-philae-window.f32 -text -whitespace
+/public/data/project-recordings/* -text -whitespace
+/public/data/mars-seis/* -text -whitespace
+/public/data/space-weather/* -text -whitespace
+/public/data/terra-snow/* -text -whitespace

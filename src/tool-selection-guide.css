@@ -12,6 +12,11 @@
 .tool-feature img{width:74px;height:74px;image-rendering:pixelated;border:1px solid #748b79}
 .tool-feature strong,.tool-task-detail h3{font-size:19px;line-height:1.5}
 .tool-feature p{margin-top:4px}
+.tool-feature-pair{display:grid;grid-template-columns:1fr 1fr}
+.tool-feature-pair .tool-feature{padding:16px clamp(15px,2vw,26px);grid-template-columns:60px minmax(0,1fr) auto;gap:12px}
+.tool-feature-pair .tool-feature img{height:64px;width:60px;object-fit:cover}
+.tool-feature-pair .seis-feature{background:#f0e9dc;color:#583d2f}.tool-feature-pair .seis-feature img{image-rendering:auto;border:0}
+@media(max-width:900px){.tool-feature-pair{grid-template-columns:1fr}}
 .tool-task-detail{background:#fcfbf5}
 .tool-task-detail h3{margin:0 0 20px}
 .tool-task-contract{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:14px}
@@ -19,12 +24,22 @@
 .tool-task-contract p{margin:3px 0}
 .tool-task-limit{padding:8px 12px;border-left:3px solid #bda578;background:#f2efe3;margin:15px 0!important}
 .tool-task-links,.resource-selected-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tool-field-notes{margin-top:22px;padding-top:14px;border-top:1px solid #cdd6ca}
+.tool-field-notes h4{font-size:17px;margin:0 0 10px}
+.tool-field-notes article{display:grid;grid-template-columns:minmax(90px,.35fr) minmax(0,1.65fr);gap:12px;padding:10px 0;border-top:1px dotted #c4cfc3}
+.tool-field-notes strong{font-size:15px}.tool-field-notes p{font-size:14px}
+.tool-field-notes a{display:inline-flex;align-items:center;gap:5px;min-height:30px;color:#305747;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.tool-case-compare{margin-top:4px}.tool-field-notes article a{margin-top:3px}
+@media(max-width:540px){.tool-field-notes article{grid-template-columns:1fr;gap:3px}}
 .resource-selected-tools button{display:inline-flex;gap:6px;align-items:center;min-height:32px;padding:3px 7px;color:inherit;border:1px solid #819087;border-radius:3px;font-size:13px;text-align:left}
 .tool-compare-panel table td{vertical-align:top;white-space:normal}
 .tool-compare-panel td ul{padding:0;list-style:none;margin:0}
 .tool-compare-panel td li+li{margin-top:9px}
 .tool-compare-panel td a,.resource-proof a{text-decoration:underline;text-underline-offset:3px;color:#315b49}
 .resource-proof a{line-height:1.55}
+.resource-case-note{margin:8px 0 12px;padding:8px 10px;border-left:2px solid #8d9f83;background:#eff3ea;line-height:1.6;color:#365543}
+.resource-case-note summary{cursor:pointer;font-size:13px}.resource-case-note summary svg{vertical-align:-2px;margin-right:3px}.resource-card .resource-case-note p{font-size:14px;font-weight:400;margin:7px 0;color:#374f43}
+.resource-case-note a{display:inline-flex;align-items:center;gap:4px;min-height:28px;text-decoration:underline;text-underline-offset:3px;font-size:13px;color:#315b49}
 .tool-comparison-hint{font-size:13px}
 .resource-page-filters .directory-controls{flex-wrap:wrap}
 .resource-page-filters select{min-height:40px}

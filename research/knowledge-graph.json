@@ -2046,6 +2046,17 @@
         "frames-and-time",
         "event-time-reconstruction"
       ]
+    },
+    {
+      "id": "solar-storm-observations",
+      "title": "从空间天气观测到热层阻力",
+      "description": "先找出仪器、单位与时间窗，再把太阳与地磁指数对应到密度模型的输入。",
+      "nodeIds": [
+        "data-provenance",
+        "space-environment",
+        "thermosphere-drag",
+        "orbit-propagation"
+      ]
     }
   ]
 }

@@ -1,0 +1,23 @@
+import {useState} from 'react';
+import report from '../research/source-access-v19.json';
+import type {IntelligenceSource} from './intelligenceLibrary';
+
+const entries=report.entries;
+const openCount=entries.filter(x=>x.outcome==='opened').length;
+const corrected:Record<string,string>={'esa-news':'旧新闻稿入口转到了媒体活动预告，现指向任务新闻。',jaxa:'旧页面依赖脚本跳转，现直接打开年度发布目录。',nssc:'旧域名未返回页面，现指向国家空间科学中心正在更新的主页。'};
+function resultText(entry:typeof entries[number]){
+ if(entry.outcome==='opened')return '已读取页面标题';
+ if(entry.code===200)return '返回验证页，需在浏览器复核';
+ if(entry.code===429)return '站点限制了访问频率（429）';
+ if(entry.code===403)return '站点限制直接读取（403）';
+ return entry.code?'此次请求返回 HTTP '+entry.code:'此次请求未取得页面';
+}
+export function AccessLine({id}:{id:string}){
+ const entry=entries.find(x=>x.id===id);
+ return entry?<div className="source-check-line"><strong>{report.checkedOn} · {resultText(entry)}</strong>{entry.outcome==='opened'&&entry.title&&<small lang="und">{entry.title}</small>}{corrected[id]&&<p>{corrected[id]}</p>}</div>:null;
+}
+export default function SourceAccessReview({sources,select}:{sources:IntelligenceSource[];select:(id:string)=>void}){
+ const [view,setView]=useState<'inspect'|'fixed'>('inspect');
+ const items=sources.filter(s=>view==='fixed'?!!corrected[s.id]:entries.some(e=>e.id===s.id&&e.outcome==='inspect'));
+ return <details className="source-review-log"><summary>入口巡查 <span>{report.checkedOn} · {entries.length} 个入口</span></summary><p>这次从登记地址直接读取网页，{openCount} 个返回了页面标题，{entries.length-openCount} 个需要进一步复核。访问受限的期刊和数据服务仍保留在目录里。每篇文章引用的具体材料另有核查记录。</p><div className="source-review-switch"><button aria-pressed={view==='inspect'} onClick={()=>setView('inspect')}>待复核 · {entries.length-openCount}</button><button aria-pressed={view==='fixed'} onClick={()=>setView('fixed')}>本次修正 · {Object.keys(corrected).length}</button></div><ul>{items.map(s=><li key={s.id}><button onClick={()=>select(s.id)}>{s.name}</button><span>{view==='fixed'?corrected[s.id]:resultText(entries.find(e=>e.id===s.id)!)}</span></li>)}</ul></details>;
+}

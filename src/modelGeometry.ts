@@ -110,9 +110,29 @@ export function buildVehicleModel(vehicle:Vehicle, clip:THREE.Plane):BuiltModel 
   }else if(id==='viking-1-lander'){
     // NASA Viking lander: hexagonal platform, three legs, two RTGs, no wings.
     const body=group('body',new THREE.Vector3(-1.6,.3,0));mesh(body,new THREE.CylinderGeometry(1.1,1.1,.42,6),SILVER,[0,0,0],true);
-    const legs=group('legs',new THREE.Vector3(0,-1.3,0));for(let i=0;i<3;i++){const a=i*Math.PI*2/3;const foot:[number,number,number]=[Math.cos(a)*1.8,-1.1,Math.sin(a)*1.8];detailRod(legs,[Math.cos(a)*.8,-.1,Math.sin(a)*.8],foot,.045);detailRod(legs,[Math.cos(a+.3)*.9,.15,Math.sin(a+.3)*.9],foot,.025);cylinder(legs,.24,.06,foot,DARK);}
+    const legs=group('legs',new THREE.Vector3(0,-1.3,0));
+    const footpads=group('footpads',new THREE.Vector3(0,-1.9,0));
+    const padProfile=[[0,-.045],[.13,-.045],[.20,-.025],[.25,.045],[.241,.054],[.187,.001],[.12,-.018],[0,-.018]].map(([radius,y])=>new THREE.Vector2(radius,y));
+    for(let i=0;i<3;i++){
+      const a=i*Math.PI*2/3;
+      const foot:[number,number,number]=[Math.cos(a)*1.8,-1.1,Math.sin(a)*1.8];
+      detailRod(legs,[Math.cos(a)*.8,-.1,Math.sin(a)*.8],foot,.045);
+      detailRod(legs,[Math.cos(a+.3)*.9,.15,Math.sin(a+.3)*.9],foot,.025);
+      mesh(footpads,new THREE.LatheGeometry(padProfile,32),SILVER,foot).name='landing-footpad-dish';
+    }
     const rtg=group('service',new THREE.Vector3(1.6,.3,-.8));for(const side of [-1,1]){const x=side*1.1;const gen=cylinder(rtg,.2,.65,[x,.32,-.45],DARK);gen.rotation.z=Math.PI/2;for(let j=0;j<9;j++){const fin=mesh(rtg,new THREE.CylinderGeometry(.32,.32,.025,12),SILVER,[x+(j-4)*.07,.32,-.45]);fin.rotation.z=Math.PI/2;}}
-    const ins=group('instruments',new THREE.Vector3(1,1.4,0));for(const x of [-.45,.45]){cylinder(ins,.055,.7,[x,.57,.4],SILVER);cylinder(ins,.09,.15,[x,.98,.4],DARK);}detailRod(ins,[.6,.2,.65],[.9,.3,1.3],.05);detailRod(ins,[.9,.3,1.3],[1.2,-.6,1.85],.035);box(ins,[.25,.1,.18],[1.2,-.62,1.85],DARK);box(ins,[.5,.23,.4],[0,.3,0],GOLD);
+    const cameras=group('cameras',new THREE.Vector3(-.8,1.5,.5));
+    for(const x of [-.45,.45]){
+      cylinder(cameras,.061,.59,[x,.505,.4],SILVER).name='scan-camera-fixed-body';
+      cylinder(cameras,.088,.22,[x,.91,.4],SILVER).name='scan-camera-moving-head';
+      box(cameras,[.083,.116,.012],[x,.918,.477],DARK).name='scan-camera-window';
+      cylinder(cameras,.015,.25,[x+.089,.925,.402],SILVER).name='scan-camera-protection-post';
+    }
+    const ins=group('instruments',new THREE.Vector3(1,1.4,0));
+    detailRod(ins,[.6,.2,.65],[.9,.3,1.3],.05);
+    detailRod(ins,[.9,.3,1.3],[1.2,-.6,1.85],.035);
+    box(ins,[.25,.1,.18],[1.2,-.62,1.85],DARK);
+    box(ins,[.5,.23,.4],[0,.3,0],GOLD);
     const prop=group('propulsion',new THREE.Vector3(0,-1.5,1));for(let i=0;i<3;i++){const a=i*Math.PI*2/3;engine(prop,.16,-.2,Math.cos(a)*.8,Math.sin(a)*.8);}
     const tank=group('tank',new THREE.Vector3(-1.4,0,1));for(const x of [-.4,.4])sphere(tank,.25,[x,-.1,0],GOLD);
     const av=group('avionics',new THREE.Vector3(0,1.3,-1));electronics(av,.05,6,.55);

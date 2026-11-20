@@ -1,0 +1,21 @@
+{
+  "format": "orbital-device-comparison-fixtures/1",
+  "revision": "4aac7bcc",
+  "source": "AerospaceSim.Product.DeviceChannelComparison",
+  "kind": "构造输入，取自回放比较器的原生回归测试。时间单位为秒；能量通道从 0 s 累计。",
+  "runs": {
+    "bench-A": [
+      {"sequence":7,"time":1,"channels":{"voltage":{"value":3.25,"unit":"V"},"temperature":{"value":273.15,"unit":"K"},"energy":{"value":100000,"unit":"J","start":0,"increment":100000}}},
+      {"sequence":8,"time":2,"channels":{"voltage":{"value":3.25,"unit":"V"},"temperature":{"value":273.15,"unit":"K"},"energy":{"value":100000,"unit":"J","start":1,"increment":4e-12}}}
+    ],
+    "bench-B": [
+      {"sequence":10,"time":1,"channels":{"voltage":{"value":3250,"unit":"mV"},"temperature":{"value":0,"unit":"degC"},"energy":{"value":100000,"unit":"J","start":0,"increment":100000}}},
+      {"sequence":11,"time":2,"channels":{"voltage":{"value":3250,"unit":"mV"},"temperature":{"value":0,"unit":"degC"},"energy":{"value":100000,"unit":"J","start":1,"increment":-4e-12}}}
+    ],
+    "bench-C": [
+      {"sequence":20,"time":1,"channels":{"temperature":{"value":273.15,"unit":"degC"},"voltage":{"value":3.25,"unit":"V","quality":"invalid"}}},
+      {"sequence":21,"time":1.5,"channels":{"temperature":{"value":273.15,"unit":"K"}}},
+      {"sequence":22,"time":2,"channels":{"temperature":{"value":273.15,"unit":"V"}}}
+    ]
+  }
+}

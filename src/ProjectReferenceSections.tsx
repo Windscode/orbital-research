@@ -2,12 +2,13 @@ import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,ArrowUpRight,ChevronDown,FileCode2,Search} from 'lucide-react';
 import report from '../research/project-deep-dive.json';
 import fieldReview from '../research/project-review-v17.json';
-import latest from '../research/project-review-v18.json';
+import boardReview from '../research/project-review-v18.json';
+import latest from '../research/project-review-v19.json';
 
 const statusLabels: Record<string,string> = {
   implemented:'源码已实现','test-code':'测试代码',recorded:'运行记录',planned:'拟做实验','not-found':'待确认',
 };
-const newEvidence = [...latest.evidence,...fieldReview.evidence];
+const newEvidence = [...latest.evidence,...boardReview.evidence,...fieldReview.evidence];
 const evidence = [...newEvidence,...report.evidence.map(record=>({...record,section:''}))];
 
 function Status({value}:{value:string}) {
@@ -137,8 +138,8 @@ function Validation() {
     <div className="proj-validation-filter" role="group" aria-label="验证证据类型">
       {[['all','全部'],['recorded','运行记录'],['test-code','测试代码']].map(([id,label])=><button key={id} onClick={()=>setFilter(id)} aria-pressed={filter===id} className={filter===id?'active':''}>{label}</button>)}
     </div>
-    {filter!=='test-code' && <div className="pc-latest-validations">{newEvidence.map(e=><a key={e.id} href={'#/project?section='+e.section}>
-      <strong>{e.title}</strong><span>{e.detail}</span><ArrowUpRight size={16}/></a>)}</div>}
+    <div className="pc-latest-validations">{newEvidence.filter(e=>filter==='all'||e.status===filter).map(e=><a key={e.id} href={'#/project?section='+e.section}>
+      <strong>{e.title}</strong><span>{e.detail}</span><ArrowUpRight size={16}/></a>)}</div>
     <div className="proj-validations">{report.validation.filter(v=>filter==='all'||v.status===filter).map(v=>
       <article key={v.id}><Status value={v.status}/><h3>{v.title}</h3><p>{v.method}</p>
         {v.chart && <RecordChart chart={v.chart}/>}<ul>{v.assertions.map(s=><li key={s}>{s}</li>)}</ul>

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "insight-seis-shield",
+    "title": "InSight · 地震仪的防风隔热罩",
+    "src": "/data/mars-seis/pia23177.webp",
+    "alt": "火星地表上的半球形防风隔热罩与连接着陆器的线缆",
+    "caption": "防风隔热罩覆盖部署在地面的 SEIS。影像用于定位仪器和环境。地震目录中的 P、S 波拾取来自地震仪的时间序列，专题可读取三轴波形以及台站参数。",
+    "credit": "NASA / JPL-Caltech · PIA23177",
+    "kind": "实拍影像",
+    "fit": "contain",
+    "missionIds": [
+      "insight"
+    ],
+    "lessonIds": [
+      "sensors-navigation"
+    ],
+    "studyHref": "#/resources?task=mars-seis",
+    "sourceUrl": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23177/PIA23177.jpg",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "NASA / JPL-Caltech，图像编号 PIA23177。网站缩放并转为 WebP，署名随影像和阅片页保留。",
+    "verifiedOn": "2026-11-20"
+  }
+]

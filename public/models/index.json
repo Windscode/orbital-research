@@ -2125,11 +2125,13 @@
       "file": "/models/viking-1-lander.glb",
       "preview": "/models/viking-1-lander.webp",
       "record": "/models/viking-1-lander.json",
-      "bytes": 569024,
+      "bytes": 602144,
       "groups": [
         "body",
         "legs",
+        "footpads",
         "service",
+        "cameras",
         "instruments",
         "propulsion",
         "tank",
@@ -2161,6 +2163,26 @@
         {
           "title": "PDS · Viking 1 着陆器上下文",
           "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.vl1&version=1.2"
+        },
+        {
+          "title": "PDS · 维京一号图像索引（含带标签原文件）",
+          "url": "https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html"
+        },
+        {
+          "title": "E. A. Guinness · Viking LCS EDR V1.0",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=VL1%2FVL2-M-LCS-2-EDR-V1.0"
+        },
+        {
+          "title": "PDS · 相机数据字典与时间、角度定义",
+          "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/browse/dd.htm"
+        },
+        {
+          "title": "NASA/JPL · PIA00381 当时的图注",
+          "url": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
+        },
+        {
+          "title": "NASA · Viking Encounter Press Kit 飞前操作说明",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf"
         }
       ],
       "classification": "研究示意模型，非制造CAD"

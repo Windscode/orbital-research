@@ -1,0 +1,34 @@
+[
+  {
+    "id": "viking-12a001-bb1",
+    "title": "维京一号落地首幅影像 · 脚垫与近场岩地",
+    "vehicleIds": ["viking-1-lander"],
+    "src": "/images/archive/viking-12a001.png",
+    "alt": "镜头俯向布满岩块和细土的火星表面，着陆脚垫和支撑杆占据画面右下角。",
+    "caption": "1976 年 7 月 20 日，火星着陆日 Sol 0。Camera 2 以 BB1 波段从方位 102.5° 扫至 160°，记录脚垫附近的地表。末列在归档中为零填补的缺失扫描线。",
+    "credit": "NASA Viking Lander Imaging Team · E. A. Guinness / NASA Planetary Data System (1997)",
+    "kind": "实拍影像",
+    "sourceUrl": "https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html",
+    "assetUrl": "https://pds-geosciences.wustl.edu/viking/vl1_vl2-m-lcs-2-edr-v1/vl_0001/A0XX/12A001.BB1",
+    "rightsUrl": "https://science.data.nasa.gov/about/license",
+    "licenseNote": "NASA 主导任务科学观测，数据标签无额外限制，依 NASA 科学数据许可说明使用 CC0。本站读取 ^IMAGE 记录，将原尺寸 8 位灰度样本无损封装为 PNG，保留方向、量化与缺列。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain"
+  },
+  {
+    "id": "viking-12a002-sur",
+    "title": "维京一号着陆点首幅勘察全景",
+    "vehicleIds": ["viking-1-lander"],
+    "src": "/images/archive/viking-12a002.png",
+    "alt": "火星岩地的地平线横贯狭长的全景图，上方是天空，近处可见着陆器上伸出的设备。",
+    "caption": "首幅近景结束后，同一台 Camera 2 切换到 SURVEY 感光元件。PDS 的 12A002-SUR 从相机方位 10° 扫至 310°，完整留存 2501 列，未拼接或校正地平线。",
+    "credit": "NASA Viking Lander Imaging Team · E. A. Guinness / NASA Planetary Data System (1997)",
+    "kind": "实拍影像",
+    "sourceUrl": "https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html",
+    "assetUrl": "https://pds-geosciences.wustl.edu/viking/vl1_vl2-m-lcs-2-edr-v1/vl_0001/A0XX/12A002.SUR",
+    "rightsUrl": "https://science.data.nasa.gov/about/license",
+    "licenseNote": "NASA 主导任务科学观测，数据标签无额外限制，依 NASA 科学数据许可说明使用 CC0。本站从 ^IMAGE 起读到文件末尾，按 2501 × 512 原行列顺序保存为无损 PNG，保留原灰度。",
+    "verifiedOn": "2026-11-20",
+    "fit": "contain"
+  }
+]

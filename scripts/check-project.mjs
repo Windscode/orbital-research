@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {boardComparison,compareDeviceFixtures,sumRecordedJoules} from '../src/ProjectRecordingData.ts';
 const report=JSON.parse(await readFile(new URL('../research/project-deep-dive.json',import.meta.url),'utf8'));
 const statuses=new Set(['implemented','test-code','recorded','planned','not-found']);
 assert.equal(report.schemaVersion,1);
@@ -123,3 +124,81 @@ assert.deepEqual(supportFailures.sort(),board.contacts.map(c=>[6.25,c.id+'.board
 assert.equal(supportFailures.length,limits.supportFailures);
 assert.deepEqual(intervalFlags.sort(),board.contacts.flatMap(c=>[[6.25,c.id],[12.5,c.id]]).sort());
 console.log('PASS: 11 mapped probes, 22 original readings, 176 paired endpoint temperatures, 256 cumulative heat comparisons and four independent two-window side contributions.');
+
+const recordingReview=JSON.parse(await readFile(new URL('../research/project-review-v19.json',import.meta.url),'utf8'));
+const recordingsBase=new URL('../public/data/project-recordings/',import.meta.url);
+for (const [name,expectedDigest] of Object.entries(recordingReview.files)) {
+  const bytes=await readFile(new URL(name,recordingsBase));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),expectedDigest,name);
+  assert.doesNotMatch(bytes.toString(),/[A-Za-z]:[\\/](?:Users|AI)[\\/]|file:\/\//i);
+}
+const recordings=JSON.parse(await readFile(new URL('board-recordings.json',recordingsBase),'utf8'));
+const deviceCases=JSON.parse(await readFile(new URL('channel-fixtures.json',recordingsBase),'utf8'));
+const [legacy,interval,located]=recordings.archives;
+assert.equal(recordings.domainSha256,board.probeDomainSha256);
+assert.equal(new Set(recordings.archives.map(r=>r.runId)).size,3);
+assert.deepEqual(recordings.archives.map(r=>r.streamBytes),[16481,19716,19906]);
+assert.equal(recordings.channels.length,36);
+assert.equal(recordings.channels.filter(c=>c.method==='point').length,14);
+assert.equal(Object.keys(located.probeTable.points).length,11);
+assert.equal(legacy.probeTable,null);
+assert.equal(interval.probeTable,null);
+for (const [index,channel] of recordings.channels.entries()) {
+  for (const archive of recordings.archives) {
+    assert.deepEqual(archive.frames.map(f=>Number(f.timeS)),board.sampleTimesS.map(Number));
+    assert.deepEqual(archive.frames.map(f=>f.values[index]),located.frames.map(f=>f.values[index]));
+    for (const f of archive.frames) {
+      assert.equal(f.values.length,36);
+      assert.equal(Object.keys(f.increments).length,archive===legacy?0:22);
+      if (archive!==legacy && channel.method==='cumulative') {
+        assert.equal(f.intervalStartS,f.sequence===1?'0':archive.frames[0].timeS);
+        assert.equal(f.increments[channel.id],located.frames[f.sequence-1].increments[channel.id]);
+      }
+    }
+    const decision=boardComparison(located,archive,channel,index);
+    if (archive===legacy || (archive===interval && channel.group==='器件点温')) assert.equal(decision.compared,0);
+    else {assert.equal(decision.compared,2);assert.equal(decision.different,0);}
+  }
+  const point=located.probeTable.points[channel.id];
+  if (point) {
+    const oldPoint=board.probes.find(p=>p.id===channel.id);
+    assert.deepEqual(point.positionM.map(Number),oldPoint.positionM);
+    assert.deepEqual(located.frames.map(f=>Number(f.values[index])),oldPoint.valuesK.map(Number));
+  }
+}
+const sourceChannel=recordings.channels.findIndex(c=>c.id==='source-work');
+assert.equal(Number(located.frames[1].increments['source-work']),4.8371230187212197e-12);
+assert.equal(Number(located.frames[1].increments['H1.board']),-4.8483556699282973e-13);
+const secondWindowResiduals=Object.entries(located.frames[1].increments).map(([id,value])=>{
+  const index=recordings.channels.findIndex(c=>c.id===id);
+  return [id,sumRecordedJoules([Number(value),Number(located.frames[0].values[index]),-Number(located.frames[1].values[index])])];
+});
+assert.equal(secondWindowResiduals.filter(([,value])=>value!==0).length,10);
+assert.equal(new Map(secondWindowResiduals).get('heat-radiation'),2**-75);
+const changedWindow=structuredClone(interval);
+changedWindow.frames[1].increments['source-work']=String(-Number(changedWindow.frames[1].increments['source-work']));
+assert.equal(boardComparison(located,changedWindow,recordings.channels[sourceChannel],sourceChannel).different,1);
+const mismatchedProbe=structuredClone(located),probeIndex=recordings.channels.findIndex(c=>c.id==='Q2.die1');
+mismatchedProbe.probeTable.points['Q2.die1'].positionM[0]='.124';
+assert.equal(boardComparison(located,mismatchedProbe,recordings.channels[probeIndex],probeIndex).comparable,false);
+const runs=deviceCases.runs;
+const compareCase=(channel,candidate)=>compareDeviceFixtures(runs['bench-A'],runs['bench-'+candidate],channel);
+for (const channel of ['temperature','voltage']) {
+  const pair=compareCase(channel,'B');
+  assert.deepEqual([pair.compared,pair.differences,pair.converted,pair.maximum],[2,0,2,0]);
+}
+const meter=compareCase('energy','B');
+assert.deepEqual([meter.compared,meter.differences,meter.maximum,meter.firstDifference],[2,1,0,2]);
+assert.equal(meter.rows[1].a.increment-meter.rows[1].b.increment,8e-12);
+const temperature=compareCase('temperature','C');
+assert.deepEqual([temperature.compared,temperature.differences,temperature.missingLeft,temperature.maximum,temperature.firstDifference],[1,3,1,273.15,1]);
+const voltage=compareCase('voltage','C');
+assert.deepEqual([voltage.compared,voltage.differences,voltage.invalid,voltage.missingLeft,voltage.missingRight],[0,2,1,1,2]);
+// Two large endpoint totals would erase a unit of work; rounding is only safe after the signed subtraction.
+const whole=2**53;
+assert.equal(sumRecordedJoules([whole,1,-whole]),1);
+assert.equal(sumRecordedJoules([-whole,-1,whole]),-1);
+assert.equal(sumRecordedJoules([whole,3]),whole+4);
+assert.equal(sumRecordedJoules([Number.MAX_VALUE,Number.MIN_VALUE,-Number.MAX_VALUE]),Number.MIN_VALUE);
+assert.equal(sumRecordedJoules([whole,-whole]),0);
+console.log('PASS: three verified board archives, 216 sampled values, signed increments, alignment and five device comparison cases.');

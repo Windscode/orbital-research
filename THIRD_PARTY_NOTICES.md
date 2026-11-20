@@ -244,3 +244,12 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 - 地心矢量与观测者表来自 NASA/JPL Horizons。冻结的原始响应保留任务轨迹解、单位及来源信息。[Horizons 手册](https://ssd.jpl.nasa.gov/horizons/manual.html) · [两次查询和来源标识](research/voyager-light-time-v18.json)
 - 月面反射器坐标摘自 Park 等人的 DE440/DE441 论文，坐标与地形比较采用 NAIF/JPL Solar System Dynamics 参考系内核以及 NASA GSFC LOLA Science Team / PDS 的公开网格和覆盖计数。本站制作局部栅格和预览。[Park 等人](https://doi.org/10.3847/1538-3881/abd414) · [LOLA 归档数据](https://doi.org/10.17189/1520642) · [NAIF 月球参考系](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf)
 - 电路板布局取自 SpaceDot 的 AcubeSAT OBC PCB。本站据指定版本重绘局部表层走线、焊盘和过孔以定位模拟测点，保存来源、变更说明与 CERN-OHL-P-2.0 全文。[SpaceDot 原设计](https://gitlab.com/acubesat/obc/obc-pcb) · [本地归属与变更](public/data/project-board-thermal/NOTICE.txt) · [许可文本](public/data/project-board-thermal/CERN-OHL-P-2.0.txt)
+
+## 太阳、火星和地球观测资料
+
+- 太阳影像署名 NASA / Solar Dynamics Observatory。此处使用 2024 年 5 月 14 日极紫外合成图，沿用官方配色。WebP 从 4096 像素原图缩小，首页随设备显示局部。[NASA 原图及说明](https://science.nasa.gov/blogs/solar-cycle-25/2024/05/14/strong-solar-flare-erupts-from-sun-15/)
+- GOES-18 数据来自 NOAA NCEI STP Solar Irradiance Team。三个 XRS L2 科学版日文件的版本均为 2.2.2。文件全局 license 属性允许使用及再分发。CSV 和三小时关联为本站整理。[NCEI 产品目录](https://www.ncei.noaa.gov/products/goes-r-extreme-ultraviolet-xray-irradiance) · [本地清单与校验值](public/data/space-weather/manifest.json)
+- 行星地磁指数归属 GFZ Helmholtz Centre for Geosciences，Matzka 等人的 Kp 数据集，依据 CC BY 4.0 使用。本站保留原 API 响应，绘图使用定值，并将十进制索引换成三分之一级标签。[GFZ 数据说明](https://kp.gfz.de/en/data) · [数据 DOI](https://doi.org/10.5880/Kp.0001) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Viking 1 两幅影像署名 NASA Viking Lander Imaging Team，E. A. Guinness / NASA Planetary Data System（1997）。从原 EDR 抽取图像数组，以无损 PNG 保存输入方向、位深和缺失列。归档标签和原文件地址见资料记录。[维京号影像索引](https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html) · [归属与处理记录](research/media-viking-v19.json)
+- InSight 火星台站 XB.ELYSE 数据与台站记录署名 InSight Mars SEIS Data Service（2019），使用 CC BY 4.0。事件与人工拾取来自 Marsquake Service（MQS）目录，波形与到时通过 EarthScope 服务获取。照片 PIA23177 署名 NASA/JPL-Caltech，缩放转为 WebP。[SEIS 数据 DOI](https://doi.org/10.18715/SEIS.INSIGHT.XB_2016) · [MQS V14 目录](https://doi.org/10.12686/a21) · [照片来源](https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Terra 和 Aqua 日积雪示例随附 NASA Earthdata CMR 的 UMM-G 元数据。所选科学产品为 NASA NSIDC DAAC 的 MOD10A1 和 MYD10A1 版本 61。科学文件的原大小和哈希保留在各自目录记录中。[Terra 目录](https://nsidc.org/data/mod10a1/versions/61) · [Aqua 目录](https://nsidc.org/data/myd10a1/versions/61)

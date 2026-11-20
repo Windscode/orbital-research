@@ -1,6 +1,7 @@
 import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
-import review from '../research/project-review-v18.json';
+import boardReview from '../research/project-review-v18.json';
+import review from '../research/project-review-v19.json';
 import {assetUrl} from './assetUrl';
 import './project-casebook.css';
 
@@ -12,10 +13,12 @@ const HistoricalPhysics = lazy(()=>import('./ProjectTechnical'));
 const HistoricalFigure = lazy(()=>import('./ProjectTechnical').then(module=>({default:module.ProjectSystemFigure})));
 const ReferenceSections = lazy(()=>import('./ProjectReferenceSections'));
 const BoardStudy = lazy(()=>import('./ProjectBoardStudy'));
+const RecordingStudy = lazy(()=>import('./ProjectRecordingStudy'));
 
 const groups = [
   {label:'项目概况',icon:NotebookPen,sections:[{id:'overview',label:'项目概况'}]},
   {label:'工程记录',icon:BookOpen,sections:[
+    {id:'recording-comparison',label:'设备记录对读'},
     {id:'board-probes',label:'电路板测点'}, {id:'board-contacts',label:'铜面与胶层'},
     {id:'thermal-memory',label:'温度场与内存'}, {id:'file-identity',label:'文件摘要与装配'},
     {id:'conductors',label:'电芯互连'}, {id:'material',label:'材料与初温'}, {id:'technical',label:'电热、流体与接触'},
@@ -43,6 +46,10 @@ function subscribe(notify:()=>void) {
 
 const getProjectHash=()=>location.hash;
 const otherCases=[
+  {id:'recording-comparison',date:'2026-11-20',title:'三份电路板记录，哪一份能定位 Q2 芯片？',
+    text:'按通道对读三代归档。可单独取出两帧的读数和区间量，检查温度错标、缺测与反向热量。'},
+  {id:'board-probes',date:'2026-11-19',title:'沿板上走线找到十一处器件测点',
+    text:'从 AcubeSAT 公开的器件布局找到 R46 与 Q2，核对仿真板坐标和顶层材料表面的温度。'},
   {id:'board-contacts',date:'2026-11-19',title:'同一段 100 微秒，四处接合面的换热差了多少',
     text:'切换 16 步与 32 步的逐窗记录，看到 H1 热量差怎样在相邻两个区间中相抵。'},
   {id:'file-identity',date:'2026-11-17',title:'一次读了 44 分钟才发现的文件错配',
@@ -59,9 +66,9 @@ function ProjectOverview() {
   return <>
     <section className="pc-masthead">
       <div><p className="pc-dateline">个人研究项目 · C++20 / Unreal Engine 5</p><h1>Aerospace<wbr/>SimUE</h1>
-        <h2>从实体装配到多物理场仿真</h2>
-        <p>一块电路板进入仿真时，电阻、芯片和板上支承各有自己的网格、材料与安装位置。AerospaceSimUE 用 C++ 计算装配中的热、电和力学状态，再交给 Unreal 展示与回放。下方工程手记保留了输入、运行记录和读者可以自行核对的数据。</p>
-        <div className="pc-leading-links"><a href={projectHref('board-probes')}>查看电路板上的十一处测点<ArrowRight size={16}/></a>
+        <h2>星载设备的电热仿真与回放</h2>
+        <p>电阻的热怎样传到支架？两份温度读数能否追到同一颗芯片？AerospaceSimUE 用 C++ 计算装配的电、热与力学状态，在 Unreal 中回放。这里保留电路板地面工况的读数、电池互连的逐件热量，以及大网格读入时留下的失败记录。</p>
+        <div className="pc-leading-links"><a href={projectHref('recording-comparison')}>对读三份地面板卡归档<ArrowRight size={16}/></a>
           <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
       </div><a className="pb-cover" href={projectHref('board-probes')}><figure><div className="pb-cover-plane">
         <img src={assetUrl('/data/project-board-thermal/probe-layout.webp')} width="1008" height="728" alt="AcubeSAT 顶层板布局局部，可见铜线、过孔与器件焊盘。"/>
@@ -108,23 +115,27 @@ export default function ProjectShowcase() {
     if (exporting) return;
     setExporting(true);setNotice('');
     try {
-      const [{default:report},{default:conductors},{default:materials},{default:technical},{default:fieldReview},boardObservations]=await Promise.all([
+      const loadData=async (path:string)=>{
+        const response=await fetch(assetUrl('/data/'+path));
+        if (!response.ok) throw new Error('Project records unavailable');
+        return response.json();
+      };
+      const [{default:report},{default:conductors},{default:materials},{default:technical},{default:fieldReview},
+        boardObservations,recordings,comparisonFixtures]=await Promise.all([
         import('../research/project-deep-dive.json'),import('../research/project-review-v16.json'),
         import('../research/project-review-v15.json'),import('../research/project-technical-v11.json'),
-        import('../research/project-review-v17.json'),fetch(assetUrl('/data/project-board-thermal/observations.json')).then(response=>{
-          if (!response.ok) throw new Error('Board observations unavailable');
-          return response.json();
-        }),
+        import('../research/project-review-v17.json'),loadData('project-board-thermal/observations.json'),
+        loadData('project-recordings/board-recordings.json'),loadData('project-recordings/channel-fixtures.json')
       ]);
       const {siteCorrections:conductorEdits,presentationRecommendations:editorialNotes,...conductorRecord}=conductors;
       const {siteCorrections:materialEdits,...materialRecord}=materials;
       const record={
-        format:'orbital-project-notes',version:3,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
-        currentReview:review,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
+        format:'orbital-project-notes',version:4,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
+        currentReview:review,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
         overview:{title:report.title,scope:review.scope,archive:report.overview},
         architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,scenarios:report.scenarios,
         validation:report.validation,limitations:report.limitations,nextExperiments:report.nextExperiments,
-        stories:technical.stories,evidence:[...review.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
+        stories:technical.stories,evidence:[...review.evidence,...boardReview.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
       };
       const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
       const link=document.createElement('a');
@@ -142,6 +153,7 @@ export default function ProjectShowcase() {
   function panel() {
     switch(section) {
       case 'overview':return <ProjectOverview/>;
+      case 'recording-comparison':return <RecordingStudy params={parameters}/>;
       case 'board-probes':return <BoardStudy view="probes"/>;
       case 'board-contacts':return <BoardStudy view="contacts"/>;
       case 'thermal-memory':return <ThermalMemoryCase/>;

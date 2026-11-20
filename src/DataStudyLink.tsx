@@ -2,6 +2,11 @@ import {ArrowUpRight} from 'lucide-react';
 import {studies} from './studyCatalog';
 type Kind='lessonIds'|'resourceIds'|'vehicleIds'|'dossierIds';
 const links:{study:string;context?:string;lessonIds:string[];resourceIds:string[];vehicleIds:string[];dossierIds:string[]}[]=[
+ {study:'space-weather',lessonIds:['thermosphere-drag','space-environment'],resourceIds:[],vehicleIds:[],dossierIds:[]},
+ {study:'project-recordings',lessonIds:['systems-engineering'],resourceIds:[],vehicleIds:[],dossierIds:[]},
+ {study:'mars-seis',lessonIds:['sensors-navigation'],resourceIds:['pymseed'],vehicleIds:[],dossierIds:[]},
+ {study:'terra-product',lessonIds:['earth-observation-quality'],resourceIds:['earthdata'],vehicleIds:[],dossierIds:[]},
+ {study:'viking-camera',lessonIds:['data-provenance'],resourceIds:[],vehicleIds:[],dossierIds:[]},
  {study:'voyager-light-time',lessonIds:['event-time-reconstruction','frames-and-time'],resourceIds:['jpl-horizons'],vehicleIds:['voyager-1'],dossierIds:[]},
  {study:'apollo-descent',lessonIds:['fdir','event-time-reconstruction'],resourceIds:[],vehicleIds:['apollo-lm','apollo-csm'],dossierIds:[]},
  {study:'rosetta-philae',lessonIds:['event-time-reconstruction'],resourceIds:['esa-psa'],vehicleIds:[],dossierIds:[]},

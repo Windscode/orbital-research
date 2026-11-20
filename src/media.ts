@@ -7,7 +7,7 @@ export interface ResearchMedia {
   focus?:string; fit?:'cover'|'contain'; rightsUrl?:string; studyHref?:string;
 }
 const documents=import.meta.glob('../research/media-*.json',{eager:true,import:'default'});
-const editorialOrder=['webb-lights-out-inspection','apollo-lm-eagle-return','diagram-six-dof-coupling','concept-spacecraft-study','saturn-v-apollo11-launch','diagram-reference-frames','diagram-two-body-orbit','concept-lunar-horizon'];
+const editorialOrder=['sdo-may14-flare','viking-12a001-bb1','insight-seis-shield','webb-lights-out-inspection','apollo11-eagle-descent','clipper-array-deployed','landsat7-pearl-delta-scene','diagram-six-dof-coupling'];
 export const mediaItems=(Object.values(documents).flatMap(value=>Array.isArray(value)?value:[]) as ResearchMedia[]).map(item=>({...item,src:assetUrl(item.src)})).sort((a,b)=>{
   const ai=editorialOrder.indexOf(a.id),bi=editorialOrder.indexOf(b.id);
   return (ai<0?100:ai)-(bi<0?100:bi);

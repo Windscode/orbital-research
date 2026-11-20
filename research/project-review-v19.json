@@ -1,0 +1,36 @@
+{
+  "version": "19.0.0",
+  "reviewedOn": "2026-11-20",
+  "baselineCommit": "7284b3e305390d475166df089316a248cb674776",
+  "implementationCommit": "4aac7bcc432bb5a626053ceb16e8ffddfcc0952f",
+  "implementationDate": "2026-11-20",
+  "commitsInComparedRange": 4,
+  "title": "三份地面板卡归档的时间、增量与测点位置",
+  "scope": "核对四次已提交的实现变更、设备面板的原生回归断言、三份归档的字节摘要及两个采样时刻的全部通道。网页对读和独立复核程序使用工程记录中的读数。本次重跑了热记录比较工具的 14 项 Python 回归；UE 编辑器的执行结果引自工程提交记录。",
+  "checks": {
+    "archives":3, "framesPerArchive":2, "channelsPerFrame":36, "pointChannels":14, "cumulativeChannels":22,
+    "probesInLatest":11, "nominalDurationNs":125, "secondWindowResidualCount":10,
+    "radiationSecondWindowResidualJ":2.6469779601696886e-23, "fixtureWindowDifferencePj":8, "thermalRegressionsRerun":14
+  },
+  "changes": [
+    {"revision":"0dd5bb21","title":"四面体包围范围的几何索引","description":"在原坐标的有序序列里存索引。候选对最终仍回到原始顶点检查。在 1,572,864 单元的机箱上，为索引新增的私有提交量由 137.52 降至 90.38 MiB；32,953,624 输出字节和十一项标量一致。"},
+    {"revision":"bc80629d","title":"原始区间热量的有符号比较","description":"用粗步积分及其对应的两个细步原始积分直接求差，累计数经过舍入前就保留抵消。12.5 µs 与 100 µs 的两对历史记录各自保留四处累计接合超限。三档步长的比较工具已有构造用例；这两次历史对照都只有两档。"},
+    {"revision":"c8f04a37","title":"辐射边界的两种材料条件","description":"地面板卡的等温室边界只有两组漫灰表面参数。9,561,912 个积分点各存一个选择位，分配 1,195,240 B，另存两组参数。此前为每点复制参数，数组共占 535,467,072 B。该项取自首次求解时的边界分配。"},
+    {"revision":"4aac7bcc","title":"回放面板对照两份设备记录","description":"分别验证档案身份，保留参考档的播放位置。按各自的真实采样时间对齐，检查单位、质量、累计原点、区间覆盖与测点归属。工程中的 Q2 自检比较两帧。错标和丢帧等构造用例有各自记录。"}
+  ],
+  "files": {
+    "board-recordings.json": "d76dc41393b9a35aed9edc858dc3151aef96335cedc14b67901abff3dc9fa6c0",
+    "channel-fixtures.json": "4706cbe567f57bdf274bc58e69b702435a7a68760081a9d8eb2be49ec745276a",
+    "verify.py": "b56e3f2c0fe65ab5049f12780c54516ab29bb507ac55415481dac268e023174e"
+  },
+  "evidence": [
+    {"id":"device-recording-version-history","title":"三份板卡记录的 72 个同值端点与不同测点依据","status":"recorded","detail":"三份遥测文件分别长 16,481、19,716、19,906 字节。逐一核对两个生产时刻及各自的 36 个读数，数值完全一致。只有测点定位版另外带有 11 个位置定义；较新的两版每帧都保存 22 个原始增量。","section":"recording-comparison"},
+    {"id":"device-recording-fixture-cases","title":"设备回放怎样识别错标、缺测与反向增量","status":"test-code","detail":"三套构造输入分别覆盖单位换算、质量无效、错时、量纲冲突，以及累计值 100000 J 时的一对 ±4 pJ 区间增量。可切换五种情况，按原始时刻核查首处差异。","section":"recording-comparison"},
+    {"id":"board-fine-window-original-work","title":"从原始焦耳数计算粗细步热量差","status":"recorded","detail":"网页直接合计来自原记录的正负区间量，最后换单位并舍入。本次重新执行 14 项热记录比较回归。即使两份大累计量舍入到同一数字，原始窗内留存的小量依然能保住符号。","section":"board-contacts"},
+    {"id":"enclosure-geometry-boundary-memory","title":"机箱几何索引与辐射边界的两处分配","status":"recorded","detail":"工程提交记录给出同一独立几何索引前后 137.52 与 90.38 MiB，并逐字节核对输出。另一项地面板工况只存两份漫灰表面参数，逐积分点保存选择位。两项分别对应几何验证与首次热求解。","section":"thermal-memory"}
+  ],
+  "sources": [
+    {"title":"Python · math.ulp","url":"https://docs.python.org/3/library/math.html#math.ulp","detail":"用标准库读取某个二进制浮点值附近的最小间隔。下载程序用它核对 100000 J 附近的表示精度。"},
+    {"title":"BIPM · 国际单位制手册，第九版 §2.3.1","url":"https://www.bipm.org/en/publications/si-brochure","detail":"温度单位一节给出绝对温度和摄氏温度的换算，以及温差采用 K 或 °C 时数值相同的条件。"}
+  ]
+}

@@ -96,6 +96,16 @@ export function ThermalMemoryCase() {
       <RunTimeline/>
     </section>
     <EvidenceNote topic={thermal}/>
+    <section className="pc-study-section"><h3>11 月 20 日的机箱索引和板面辐射</h3>
+      <p className="pc-prose">后续两次修改各保留了原几何和积分点。要看具体省下了哪笔内存，需要先分清编译几何的阶段和热求解的阶段。</p>
+      <dl className="pc-proof-list">
+        <div><dt>机箱几何 · 0dd5bb21<strong>137.52 → 90.38 MiB</strong></dt><dd>
+          在 1,572,864 个四面体的独立算例中，包围范围只存原坐标的排序编号，判断候选单元是否重叠时仍取原顶点。两次索引分配的私有提交量差 47.14 MiB；输出的 32,953,624 个字节和十一项标量逐一相同。另一个倾斜算例在每个方向都用到 68,628 个不同坐标，超过 16 位无符号整数的编号范围。窄缝模型能通过，与之对应的重叠模型被拒绝。</dd></div>
+        <div><dt>地面板辐射 · c8f04a37<strong>9,561,912 个选择位</strong></dt><dd>
+          露出和绝热表面原先在每个积分点都存一份漫灰条件。由两份公共参数加上逐点选择位，可保留原材料位置与积分顺序。第一次原生求解中，选择位分配 1,195,240 B，原逐点属性数组占 535,467,072 B。需要逐点独立辐照时，写入者展开自己的副本。对照小算例核查了各点温度和正、负热量。</dd></div>
+      </dl>
+      <p className="pc-caption">这些数字取自相应工程提交的实测记录，分别统计原数组之上的几何索引分配和一次板卡求解里的表面条件分配。上方六次历史运行的数字则按整个进程统计。</p>
+    </section>
     <details className="pc-source-note"><summary>核对输入归档身份<ChevronDown size={16}/></summary>
       <p>7 件材料的温度场输入共 {integer.format(thermal.input.inputBytes)} B。以下为历史台账固定的归档摘要，供持有该版工程档案者复核。</p><code>{thermal.input.inputSha256}</code>
     </details>

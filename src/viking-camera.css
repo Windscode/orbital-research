@@ -1,0 +1,81 @@
+.viking-camera-study {
+  --vk-ink: #252b29;
+  --vk-grey: #515954;
+  --vk-paper: #f5f2ea;
+  --vk-line: #cecbbd;
+  --vk-amber: #ffce80;
+  margin: 24px 0 32px;
+  container: viking / inline-size;
+  color: var(--vk-ink);
+}
+.vk-heading > div {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 11px;
+  color: #71462f; font: 600 11px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .12em;
+}
+.vk-heading > div span {letter-spacing: .035em; color: var(--vk-grey)}
+.reader-content .vk-heading h2 {margin: 6px 0; color: var(--vk-ink); font-size: clamp(22px,3.8vw,32px); line-height: 1.4}
+.reader-content .vk-heading p, .reader-content p.vk-purpose {margin: 7px 0 15px; color: #424b44; font-size: 14px; line-height: 1.85}
+.vk-switch {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border: 1px solid var(--vk-line)}
+.vk-switch button {position: relative; display: grid; justify-items: start; align-content: center; gap: 4px; min-height: 67px; padding: 10px 16px; background: var(--vk-paper); color: #52594e; text-align: left}
+.vk-switch button + button {border-left: 1px solid var(--vk-line)}
+.vk-switch button[aria-pressed="true"] {background: #313933; color: #fff; box-shadow: inset 0 -3px var(--vk-amber)}
+.vk-switch button span {font-weight: 700; font-size: 15px}
+.vk-switch button small {font: 11px/1.4 ui-monospace, Consolas, monospace}
+.vk-inspector {border: 1px solid var(--vk-line); border-top: 0; background: #f9f7f1; padding-bottom: 15px}
+.vk-image-options {display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 2px 12px; color: #e9e8dc; background: #202722}
+.vk-image-options span, .vk-image-options button {display: inline-flex; gap: 5px; align-items: center; font-size: 12px}
+.vk-image-options span {flex: 1; font-weight: 650}
+.vk-image-options button {min-height: 36px; color: #e9e8dc; background: transparent}
+.vk-image-options button[aria-pressed="true"] {color: var(--vk-amber); text-decoration: underline; text-underline-offset: 4px}
+.vk-plane {position: relative; overflow: hidden; background: #111610}
+.vk-plane img {display: block; width: 100%; height: auto; cursor: crosshair; user-select: none; -webkit-user-drag: none}
+.vk-plane img.vk-bright {filter: brightness(1.55)}
+.vk-cross {position: absolute; pointer-events: none; width: 19px; height: 19px; transform: translate(-50%,-50%); border: 1.5px solid var(--vk-amber); border-radius: 50%; box-shadow: 0 0 0 1px #241d15}
+.vk-cross::before, .vk-cross::after {content: ""; position: absolute; background: var(--vk-amber); outline: 1px solid #251f141f}
+.vk-cross::before {top: 8px; left: -5px; width: 26px; height: 1px}
+.vk-cross::after {top: -5px; left: 8px; height: 26px; width: 1px}
+.vk-presets {display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 14px 0}
+.vk-presets button {min-height: 35px; padding: 5px 12px; border: 1px solid #b1b4a7; border-radius: 4px; background: transparent; color: #424838; font-size: 12px}
+.vk-presets button[aria-pressed="true"] {background: #e4e8db; border-color: #4d624e; color: #223c2a; font-weight: 700}
+.vk-readout {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; align-items: center; padding: 8px 14px 2px}
+.vk-coordinates {display: grid; gap: 2px}
+.vk-coordinates > div {display: flex; gap: 8px; align-items: center}
+.vk-coordinates label {display: flex; gap: 8px; justify-content: space-between; align-items: baseline; width: 64px; flex: none; color: var(--vk-grey); font-size: 12px}
+.vk-coordinates strong {color: var(--vk-ink); font-variant-numeric: tabular-nums}
+.vk-coordinates input[type="range"] {flex: 1; min-width: 0; width: 100%; height: 24px; margin: 0; accent-color: #536b53}
+.vk-values {display: flex; align-items: stretch; background: #29332b; color: #fff; border-radius: 3px}
+.vk-values > div {display: grid; align-content: center; gap: 4px; min-width: 83px; padding: 7px 11px}
+.vk-values > div + div {border-left: 1px solid #54604e}
+.vk-values small {color: #e6e7d8; font-size: 11px}
+.vk-values strong {color: var(--vk-amber); font: 650 23px/1.15 ui-monospace, Consolas, monospace}
+.vk-values strong.vk-missing {font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.55}
+.reader-content p.vk-hint, .reader-content .vk-credit, .reader-content .vk-notes p {color: var(--vk-grey); font-size: 12px; line-height: 1.8}
+.reader-content p.vk-hint {margin: 5px 14px 12px}
+.vk-metadata {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; margin: 0 14px 10px; background: var(--vk-line); border-block: 1px solid var(--vk-line)}
+.vk-metadata > div {padding: 8px; background: #f1efe6}
+.vk-metadata dt {font-size: 11px; color: var(--vk-grey)}
+.vk-metadata dd {margin: 4px 0 0; color: var(--vk-ink); font: 600 13px/1.5 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums}
+.reader-content p.vk-purpose {margin: 6px 14px 8px}
+.vk-file, .vk-notes a, .vk-credit a, .vk-credit button {color: #405c46; font-size: 12px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px}
+.vk-file {display: inline-flex; align-items: center; gap: 4px; margin: 0 14px}
+.vk-notes {padding: 11px 1px; border-bottom: 1px solid var(--vk-line)}
+.vk-notes summary {cursor: pointer; color: var(--vk-ink); font-size: 14px; font-weight: 650}
+.reader-content .vk-notes p {margin: 8px 0; font-size: 13px}
+.vk-notes a {display: inline-block; margin: 0 16px 1px 0}
+.vk-model-links {padding: 11px 14px; background: #edece2; border: 1px solid var(--vk-line); border-top: none}
+.vk-model-links > strong {font-size: 13px; color: var(--vk-ink)}
+.reader-content .vk-model-links p {margin: 3px 0 5px; font-size: 12px; line-height: 1.7; color: var(--vk-grey)}
+.vk-model-links button {display: inline-flex; align-items: center; gap: 4px; min-height: 36px; margin-right: 16px; padding: 0; color: #35553c; background: none; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px}
+.vk-credit {padding-top: 10px}
+.vk-credit > div {display: flex; flex-wrap: wrap; gap: 6px 15px; align-items: baseline; margin-top: 4px}
+.vk-credit button {padding: 0; background: none}
+.viking-camera-study :is(button,input,summary,a):focus-visible {outline: 2px solid #bd5e35; outline-offset: -2px}
+@container viking (max-width: 440px) {
+  .vk-readout {grid-template-columns: minmax(0,1fr); gap: 4px}
+  .vk-values {justify-self: start}
+  .vk-values > div {display: flex; align-items: baseline; gap: 7px; padding: 5px 8px}
+  .vk-values strong {font-size: 18px}
+  .vk-switch button {padding-inline: 9px}
+  .vk-image-options {gap: 8px; padding-inline: 8px}
+  .vk-metadata dd {font-size: 12px}
+}
