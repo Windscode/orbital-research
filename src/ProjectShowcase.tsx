@@ -192,7 +192,7 @@ export default function ProjectShowcase() {
     {notice && <p role="status" className="pc-export-status">{notice}</p>}
     {section!=='overview' && <header className="pc-subhead">
       <a href={projectHref('overview')}>AerospaceSimUE</a><h1>{group.label}</h1>
-      {group===groups[1]?<label className="pc-reading-select">切换工程手记<select value={section} onChange={e=>{location.hash=projectHref(e.target.value);}}>{group.sections.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>:<nav aria-label={group.label+'子栏目'}>{group.sections.map(item=><a key={item.id} href={projectHref(item.id)} aria-current={section===item.id?'page':undefined}>{item.label}</a>)}</nav>}
+      {group===groups[1]?<label className="pc-reading-select">切换工程手记<select aria-label="切换工程手记" value={section} onChange={e=>{location.hash=projectHref(e.target.value);}}>{group.sections.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>:<nav aria-label={group.label+'子栏目'}>{group.sections.map(item=><a key={item.id} href={projectHref(item.id)} aria-current={section===item.id?'page':undefined}>{item.label}</a>)}</nav>}
     </header>}
     <div className="pc-panel" ref={main} tabIndex={-1}>
       <Suspense fallback={<p className="pc-loading" role="status">正在打开工程记录…</p>}>{panel()}</Suspense>

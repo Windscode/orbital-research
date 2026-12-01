@@ -329,7 +329,11 @@ function DataReader({
         <div className="pc-plate-controls">
           <label>
             CalculiX 构建 / 位移步长
-            <select value={run} onChange={(e) => change('run', e.target.value)}>
+            <select
+              aria-label="CalculiX 构建 / 位移步长"
+              value={run}
+              onChange={(e) => change('run', e.target.value)}
+            >
               {runs.map((k) => (
                 <option key={k} value={k}>
                   {runLabels[k]}
@@ -340,6 +344,7 @@ function DataReader({
           <label>
             受力阶段
             <select
+              aria-label="受力阶段"
               value={branch}
               onChange={(e) => change('branch', e.target.value)}
             >
@@ -353,6 +358,7 @@ function DataReader({
           <label>
             载荷 / kN
             <select
+              aria-label="载荷 / kN"
               value={load}
               onChange={(e) => change('load', e.target.value)}
             >
@@ -386,6 +392,7 @@ function DataReader({
           <label>
             光学记录 · 固定 120 kN
             <select
+              aria-label="光学记录 · 固定 120 kN"
               value={branch}
               onChange={(e) => change('branch', e.target.value)}
             >
@@ -399,6 +406,7 @@ function DataReader({
           <label>
             测段端点
             <select
+              aria-label="测段端点"
               value={gauge + 1}
               onChange={(e) => change('gauge', e.target.value)}
             >
@@ -412,6 +420,7 @@ function DataReader({
           <label>
             模型表面
             <select
+              aria-label="模型表面"
               value={face ? 'plus' : 'minus'}
               onChange={(e) => change('face', e.target.value)}
             >
