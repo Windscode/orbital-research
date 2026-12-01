@@ -1,0 +1,48 @@
+{
+  "version": "22.0.0",
+  "reviewedOn": "2026-12-02",
+  "baselineCommit": "5022085aba0cefd340c06a6c6dfacf62de627bb3",
+  "audit": [
+    {
+      "area": "知识库与图谱",
+      "finding": "默认局部领域把全图藏起来，窄屏改成列表，学科之间的关系难以辨认。",
+      "result": "以真实关联聚合学科弦图，逐层进入具体概念及关系依据。知识目录从带出处的观测与工程图版进入方法笔记。",
+      "evidence": [
+        "src/AtlasChart.tsx",
+        "scripts/test-knowledge-atlas.mjs",
+        "docs/screenshots/v22-graph-mobile.jpg"
+      ]
+    },
+    {
+      "area": "工具与数据",
+      "finding": "既有工具卡片难以识别软件，也不能从目录看出哪些领域有相应许可条件的工具。",
+      "result": "可操作的领域和使用条件矩阵、逐条软件名录、项目标识和带原件的 Gmsh 剖面样件。",
+      "evidence": [
+        "research/software-marks.json",
+        "scripts/test-software-atlas.mjs",
+        "src/SoftwareMeshBench.tsx"
+      ]
+    },
+    {
+      "area": "研究情报与来源",
+      "finding": "列表中的任务影像缺席，发布月份和来源的证据用途只能逐项查阅。",
+      "result": "Hera 观测对读、可筛选的发布日历及来源流图，保留原文、待查项和选中条件。",
+      "evidence": [
+        "src/IntelligencePlates.tsx",
+        "src/intelligenceDeskRoute.ts",
+        "src/IntelligenceJournal.tsx"
+      ]
+    },
+    {
+      "area": "导航、实验与阅读",
+      "finding": "实物图和实验视图出现在数排控件之后，手机搜索中空分类占用了结果位置。",
+      "result": "减少重复页头，型号陈列随地区筛选，移动端压缩轨道预设和搜索条件，放大影像可回到对应原文件。",
+      "evidence": [
+        "src/FleetExhibit.tsx",
+        "src/ObservatoryCover.tsx",
+        "src/OrbitObservatory.tsx",
+        "docs/screenshots/v22-workspaces.jpg"
+      ]
+    }
+  ]
+}

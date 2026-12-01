@@ -1,34 +1,563 @@
-import {useMemo,useRef,useState} from 'react';
-import {ArrowRight,ArrowUpRight,BookOpen,Check,ChevronRight,Compass,GitBranch,List,Minus,Plus,RotateCcw,Search} from 'lucide-react';
-import type {KnowledgeGraphData,Lesson} from './types';
-import {readingOrder} from './readingOrder';
-import {layoutKnowledgeGraph} from './graphLayout';
-const relationLabels={prerequisite:'前置知识',coupling:'物理耦合',validation:'验证关系'};
-const colors={prerequisite:'#a8c7ff',coupling:'#85d3b7',validation:'#e2b67e'};
-export default function KnowledgeMap({graph,lessons,onRead,completed=[],initialNode}:{graph:KnowledgeGraphData;lessons:Lesson[];onRead:(l:Lesson)=>void;completed?:string[];initialNode?:string|null}){
- const start=graph.nodes.find(n=>n.id===initialNode)||graph.nodes[0];
- const [domain,setDomain]=useState(start?.domain||'all'),[selected,setSelected]=useState(start?.id),[view,setView]=useState(()=>matchMedia('(max-width:760px)').matches?'list':'graph'),[query,setQuery]=useState(''),[path,setPath]=useState(''),[relation,setRelation]=useState('all'),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0});
- const drag=useRef<{x:number;y:number;px:number;py:number}|null>(null),svgRef=useRef<SVGSVGElement>(null),inspectorRef=useRef<HTMLElement>(null);
- const selectListNode=(id:string)=>{setSelected(id);if(matchMedia('(max-width:760px)').matches)requestAnimationFrame(()=>{inspectorRef.current?.scrollIntoView({behavior:'smooth',block:'start'});inspectorRef.current?.focus({preventScroll:true});});};
- const layout=useMemo(()=>layoutKnowledgeGraph(graph,domain),[graph,domain]),positions=new Map(layout.nodes.map(n=>[n.id,n]));
- const chosenPath=graph.paths.find(p=>p.id===path),domainInfo=graph.domains.find(d=>d.id===domain);
- const matches=(id:string)=>{const l=lessons.find(l=>l.id===id);return (!chosenPath||chosenPath.nodeIds.includes(id))&&(!query||`${l?.title} ${l?.summary} ${l?.category}`.toLowerCase().includes(query.trim().toLowerCase()));};
- const visibleNodes=layout.nodes.filter(n=>matches(n.id));
- const activeId=visibleNodes.some(n=>n.id===selected)?selected:visibleNodes[0]?.id;
- const lesson=lessons.find(l=>l.id===activeId),related=graph.edges.filter(e=>(e.from===activeId||e.to===activeId)&&(view!=='graph'||relation==='all'||relation===e.type));
- const prerequisites=useMemo(()=>readingOrder(lessons,activeId||''),[lessons,activeId]);
- const resetView=()=>{setZoom(1);setPan({x:0,y:0});};
- const selectDomain=(id:string)=>{setDomain(id);setPath('');setQuery('');resetView();setSelected(graph.nodes.find(n=>id==='all'||n.domain===id)?.id||'');};
- const selectNode=(id:string)=>{if(!matches(id)){setQuery('');setPath('');}setSelected(id);const n=graph.nodes.find(n=>n.id===id);if(domain!=='all'&&n?.domain!==domain){setDomain(n?.domain||'all');setPath('');setQuery('');resetView();}};
- const focusSibling=(id:string,delta:number)=>{const i=visibleNodes.findIndex(n=>n.id===id),next=visibleNodes[(i+delta+visibleNodes.length)%visibleNodes.length];if(next){setSelected(next.id);svgRef.current?.querySelector<SVGGElement>(`[data-node="${next.id}"]`)?.focus();}};
- return <div className="knowledge-map knowledge-map-v10"><div className="graph-topbar"><div className="graph-view-label"><GitBranch size={18}/><strong>知识关系与学习路线</strong><span>{graph.nodes.length} 篇笔记 · {graph.edges.length} 条关系</span></div><div className="graph-view-switch" role="group" aria-label="图谱显示方式"><button aria-pressed={view==='graph'} onClick={()=>setView('graph')}><GitBranch size={14}/>图谱</button><button aria-pressed={view==='list'} onClick={()=>setView('list')}><List size={14}/>概念列表</button></div></div>
- <div className="graph-domain-index" role="group" aria-label="知识领域"><button aria-pressed={domain==='all'} onClick={()=>selectDomain('all')}><span>全部领域</span><b>{graph.nodes.length}</b></button>{graph.domains.map(d=><button key={d.id} aria-pressed={domain===d.id} onClick={()=>selectDomain(d.id)}><i style={{background:d.color}}/><span>{d.label}</span><b>{graph.nodes.filter(n=>n.domain===d.id).length}</b></button>)}</div>
- <div className="graph-context"><div><h3>{domainInfo?.label||'全部研究领域'}</h3><p>{domainInfo?.description||'查看不同学科之间的前置、耦合与验证关系；选择一个领域可放大阅读。'}</p></div><label className="inline-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="在当前领域查找概念…" aria-label="搜索图谱节点"/></label></div>
- <div className="graph-layout"><div className="graph-main">{view==='graph'?<><div className={`graph-canvas ${layout.focused?'domain-focus':'full-map'}`}><svg ref={svgRef} viewBox={`0 0 ${layout.width} ${layout.height}`} role="group" aria-label="航天仿真知识关系图。Enter 选择节点，方向键切换可见节点；箭头从前置概念指向后续概念。" onPointerDown={e=>{if((e.target as Element).closest('[data-node]'))return;const m=e.currentTarget.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());drag.current={x:p.x,y:p.y,px:pan.x,py:pan.y};e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{if(!drag.current)return;const m=e.currentTarget.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());setPan({x:drag.current.px+p.x-drag.current.x,y:drag.current.py+p.y-drag.current.y});}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}>
- <defs><pattern id="graph-v10-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#829ab7" opacity=".22"/></pattern>{Object.entries(colors).map(([key,color])=><marker key={key} id={`graph-v10-${key}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke={color}/></marker>)}</defs><rect width={layout.width} height={layout.height} fill="url(#graph-v10-grid)"/><g transform={`translate(${pan.x} ${pan.y}) translate(${layout.width/2} ${layout.height/2}) scale(${zoom}) translate(${-layout.width/2} ${-layout.height/2})`}>
- {layout.groups.map((g,i)=><g key={g.id}><rect x={g.x} y={g.y} width={g.width} height={g.height} rx="5" fill="#12243a" fillOpacity=".65" stroke="#34506d" strokeOpacity=".65"/><text x={g.x+22} y={g.y+33} fill="#a9bfdb" fontSize={layout.focused?15:12}>{String(i+1).padStart(2,'0')} / {g.label}</text></g>)}
- {graph.edges.map((e,i)=>{const a=positions.get(e.from),b=positions.get(e.to);if(!a||!b||(relation!=='all'&&e.type!==relation))return null;const connected=e.from===activeId||e.to===activeId,active=matches(e.from)&&matches(e.to),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,edge=Math.min(a.width/2/Math.max(Math.abs(dx/len),.00001),a.height/2/Math.max(Math.abs(dy/len),.00001)),end=Math.min(b.width/2/Math.max(Math.abs(dx/len),.00001),b.height/2/Math.max(Math.abs(dy/len),.00001));return <path key={i} d={`M${a.x+dx/len*edge} ${a.y+dy/len*edge}Q${(a.x+b.x)/2+dy*.08} ${(a.y+b.y)/2-dx*.08} ${b.x-dx/len*(end+4)} ${b.y-dy/len*(end+4)}`} fill="none" stroke={colors[e.type]} strokeWidth={connected?2:1} opacity={active?(connected?.95:.28):.06} strokeDasharray={e.type==='coupling'?'5 4':e.type==='validation'?'2 5':undefined} markerEnd={`url(#graph-v10-${e.type})`}><title>{e.reason}</title></path>;})}
- {layout.nodes.map(n=>{const active=matches(n.id),isSelected=activeId===n.id;return <g key={n.id} data-node={n.id} role="button" tabIndex={active?0:-1} aria-label={`${lessons.find(l=>l.id===n.id)?.title||n.label}，层级 ${n.level}`} aria-pressed={isSelected} onClick={()=>{if(active)setSelected(n.id);}} onKeyDown={e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();setSelected(n.id);}if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();focusSibling(n.id,['ArrowRight','ArrowDown'].includes(e.key)?1:-1);}}} transform={`translate(${n.x} ${n.y})`} opacity={active?1:.17} aria-hidden={!active} className="graph-node"><rect x={-n.width/2} y={-n.height/2} width={n.width} height={n.height} rx="4" fill={isSelected?'#d8e8ff':'#1b3552'} stroke={isSelected?'#e6f1ff':'#7294bc'} strokeWidth={isSelected?2:1}/><text textAnchor="middle" fill={isSelected?'#173b65':'#e0eafa'} fontSize={layout.focused?14:11}>{[n.label.slice(0,layout.focused?15:10),n.label.slice(layout.focused?15:10)].filter(Boolean).map((line,j,lines)=><tspan key={j} x="0" y={(j-(lines.length-1)/2)*16+4}>{line}</tspan>)}</text>{completed.includes(n.id)&&<circle cx={n.width/2-8} cy={-n.height/2+8} r="3" fill={isSelected?'#2c6d54':'#94d4af'}/>}</g>;})}</g></svg><div className="graph-zoom"><button aria-label="放大知识图谱" onClick={()=>setZoom(Math.min(2.3,zoom+.2))}><Plus size={15}/></button><span>{Math.round(zoom*100)}%</span><button aria-label="缩小知识图谱" onClick={()=>setZoom(Math.max(.5,zoom-.2))}><Minus size={15}/></button><button aria-label="重置知识图谱视角" onClick={resetView}><RotateCcw size={15}/></button></div></div><div className="graph-legend"><button aria-pressed={relation==='all'} onClick={()=>setRelation('all')}>全部关系</button>{Object.entries(colors).map(([key,color])=><button key={key} aria-pressed={relation===key} onClick={()=>setRelation(key)}><i style={{background:color}}/>{relationLabels[key as keyof typeof relationLabels]}</button>)}</div></>:<div className="graph-concept-list">{visibleNodes.map(n=>{const l=lessons.find(l=>l.id===n.id);return <button key={n.id} aria-pressed={activeId===n.id} onClick={()=>selectListNode(n.id)}><span>LEVEL {n.level}{completed.includes(n.id)&&<Check size={14}/>}</span><strong>{l?.title||n.label}</strong><p>{l?.summary}</p><ArrowUpRight size={16}/></button>;})}</div>}{visibleNodes.length===0&&<p className="graph-empty" role="status">没有匹配概念，可清除检索词或切换领域。</p>}<p className="graph-help">{visibleNodes.length} 个匹配概念 · 领域视图显示内部连线，跨领域关系列在详情中。选择关系项可跳到另一领域。</p></div>
- <aside className="graph-inspector" ref={inspectorRef} tabIndex={-1}>{!lesson&&<p>调整检索词或领域后，可在这里查看笔记与关联依据。</p>}{lesson&&<><span className="eyebrow">{lesson.category} / {lesson.level}</span><h3>{lesson.title}</h3><p>{lesson.summary}</p><button className="button primary wide" onClick={()=>onRead(lesson)}><BookOpen size={15}/>阅读完整笔记<ArrowUpRight size={15}/></button><a className="graph-permalink" href={'#/knowledge?view=graph&node='+lesson.id}>此概念的固定链接 <ArrowUpRight size={12}/></a>{prerequisites.length>0&&<details className="graph-before" key={lesson.id}><summary>先修笔记 · 已读 {prerequisites.filter(p=>completed.includes(p.id)).length} / {prerequisites.length}</summary><p>从基础到当前概念排列，共同依赖仅列一次。</p><ol>{prerequisites.map(p=><li key={p.id}><button onClick={()=>onRead(p)}>{p.title}{completed.includes(p.id)?<Check aria-label="已读" size={13}/>:<ArrowUpRight size={13}/>}</button></li>)}</ol></details>}<h4>关联依据 · {related.length}</h4><div className="graph-relations">{related.map((e,i)=>{const other=e.from===activeId?e.to:e.from,n=graph.nodes.find(n=>n.id===other);return <button key={i} onClick={()=>selectNode(other)}><span style={{color:colors[e.type]}}>{e.from===activeId?'指向':'来自'} / {relationLabels[e.type]}</span><strong>{n?.label}<ArrowRight size={13}/></strong><p>{e.reason}</p></button>;})}</div></>}</aside></div>
- <div className="learning-paths"><div className="paths-heading"><span className="eyebrow">STUDY SEQUENCES</span><h3>研究学习路线</h3><p>按概念依赖组织阅读；每条路线保留已读进度。</p></div><div className="path-options">{graph.paths.map(p=><button key={p.id} aria-pressed={path===p.id} onClick={()=>{setPath(path===p.id?'':p.id);setDomain('all');setQuery('');setSelected(p.nodeIds[0]);resetView();}}><Compass size={17}/><span><b>{p.title}</b><small>{p.description}</small></span><span className="mono">{p.nodeIds.filter(id=>completed.includes(id)).length} / {p.nodeIds.length} 已读</span></button>)}</div>{chosenPath&&<div className="learning-sequence">{chosenPath.nodeIds.map((id,i)=>{const l=lessons.find(l=>l.id===id);return l&&<button key={id} onClick={()=>onRead(l)}><span>{completed.includes(id)?'✓':String(i+1).padStart(2,'0')}</span>{l.title}<ChevronRight size={13}/></button>;})}</div>}</div></div>;
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  BookOpen,
+  Check,
+  ChevronRight,
+  Compass,
+  List,
+  Network,
+  Search,
+  X,
+} from 'lucide-react'
+import type { KnowledgeGraphData, Lesson } from './types'
+import { readingOrder } from './readingOrder'
+import {
+  domainConnections,
+  domainInk,
+  relationInk,
+  relationNames,
+} from './graphLayout'
+import type { Relation } from './graphLayout'
+import AtlasChart from './AtlasChart'
+import './knowledge-atlas.css'
+
+type Props = {
+  graph: KnowledgeGraphData
+  lessons: Lesson[]
+  onRead: (l: Lesson) => void
+  completed: string[]
+}
+const paramsNow = () => new URLSearchParams(location.hash.split('?')[1])
+type Selection = {
+  domain?: string | null
+  node?: string | null
+  pair?: string | null
+  path?: string | null
+  relation?: string | null
+  display?: string | null
+}
+export function atlasAddress(update: Selection) {
+  const p = paramsNow()
+  p.set('view', 'graph')
+  p.delete('read')
+  p.delete('field')
+  p.delete('q')
+  for (const [key, value] of Object.entries(update)) {
+    if (value) p.set(key, value)
+    else p.delete(key)
+  }
+  return '#/knowledge?' + p.toString()
+}
+export default function KnowledgeMap({
+  graph,
+  lessons,
+  onRead,
+  completed,
+}: Props) {
+  const [params, setParams] = useState(paramsNow),
+    [query, setQuery] = useState(''),
+    [searchOpen, setSearchOpen] = useState(false)
+  const searchRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const restore = () => {
+      setParams(paramsNow())
+      setQuery('')
+      setSearchOpen(false)
+    }
+    window.addEventListener('hashchange', restore)
+    return () => window.removeEventListener('hashchange', restore)
+  }, [])
+  const byLesson = useMemo(
+    () => new Map(lessons.map((l) => [l.id, l])),
+    [lessons],
+  )
+  const byNode = useMemo(
+    () => new Map(graph.nodes.map((n) => [n.id, n])),
+    [graph],
+  )
+  const selected = byNode.get(params.get('node') || ''),
+    lesson = selected && byLesson.get(selected.id)
+  const path = graph.paths.find((p) => p.id === params.get('path'))
+  const domain = graph.domains.find(
+    (d) =>
+      d.id === (selected?.domain || params.get('domain')) ||
+      d.label === params.get('field'),
+  )
+  const routeNodes = useMemo(
+    () => path?.nodeIds.map((id) => byNode.get(id)!).filter(Boolean),
+    [path, byNode],
+  )
+  const filter = params.get('relation') || 'all',
+    relation: Relation = Object.hasOwn(relationNames, filter)
+      ? (filter as Relation)
+      : 'all'
+  const relationEdges = graph.edges.filter(
+    (e) => relation === 'all' || relation === e.type,
+  )
+  const pairs = useMemo(
+    () => domainConnections(graph, relation),
+    [graph, relation],
+  )
+  const allPairs = useMemo(() => domainConnections(graph, 'all'), [graph])
+  const activePair = allPairs.find(
+    (p) => p.a + '/' + p.b === params.get('pair'),
+  )
+  const list = params.get('display') === 'list'
+  const prereqs = useMemo(
+    () => readingOrder(lessons, selected?.id || ''),
+    [selected, lessons],
+  )
+  const related = selected
+    ? relationEdges.filter(
+        (e) => e.to === selected.id || e.from === selected.id,
+      )
+    : []
+  const nearest = new Set(
+    related.map((e) => (e.to === selected?.id ? e.from : e.to)),
+  )
+  const scoped = selected
+    ? graph.nodes.filter((n) => nearest.has(n.id))
+    : routeNodes || graph.nodes.filter((n) => !domain || n.domain === domain.id)
+  const scopeIds = new Set(scoped.map((n) => n.id))
+  const scopeEdges = selected
+    ? graph.edges.filter((e) => e.from === selected.id || e.to === selected.id)
+    : path || domain
+      ? graph.edges.filter((e) => scopeIds.has(e.from) && scopeIds.has(e.to))
+      : activePair
+        ? activePair.edges
+        : allPairs.flatMap((p) => p.edges)
+  const pairEdges =
+    activePair?.edges.filter(
+      (e) => relation === 'all' || e.type === relation,
+    ) || []
+  const matches = query.trim()
+    ? graph.nodes.filter((n) => {
+        const note = byLesson.get(n.id)
+        return (
+          n.label +
+          ' ' +
+          note?.title +
+          ' ' +
+          note?.category +
+          ' ' +
+          note?.summary
+        )
+          .toLowerCase()
+          .includes(query.trim().toLowerCase())
+      })
+    : []
+  const name = (id: string) =>
+    graph.domains.find((d) => d.id === id)?.label || id
+  const visit = (updates: Selection) => {
+    const url = atlasAddress(updates)
+    setQuery('')
+    setSearchOpen(false)
+    if (location.hash !== url) location.hash = url
+  }
+  const chooseDomain = (id: string) =>
+    visit({ domain: id, node: null, pair: null, path: null })
+  const chooseNode = (id: string) =>
+    visit({
+      node: id,
+      domain: null,
+      pair: null,
+      path: path?.nodeIds.includes(id) ? path.id : null,
+    })
+  const home = () => visit({ node: null, domain: null, pair: null, path: null })
+  return (
+    <section className="ka-workspace" aria-label="知识图谱工作区">
+      <div className="ka-toolbar">
+        <nav className="ka-crumbs" aria-label="图谱层级">
+          <button
+            onClick={home}
+            aria-current={!domain && !path && !activePair ? 'page' : undefined}
+          >
+            <Compass size={16} />
+            全域图
+          </button>
+          {path && (
+            <>
+              <ChevronRight size={13} />
+              <button onClick={() => visit({ node: null, domain: null })}>
+                {path.title}
+              </button>
+            </>
+          )}
+          {domain && (
+            <>
+              <ChevronRight size={13} />
+              <button onClick={() => chooseDomain(domain.id)}>
+                {domain.label}
+              </button>
+            </>
+          )}
+          {selected && (
+            <>
+              <ChevronRight size={13} />
+              <strong>{selected.label}</strong>
+            </>
+          )}
+          {activePair && !selected && !domain && (
+            <>
+              <ChevronRight size={13} />
+              <strong>跨域关系</strong>
+            </>
+          )}
+        </nav>
+        <div
+          className="ka-search"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node))
+              setSearchOpen(false)
+          }}
+        >
+          <label>
+            <Search size={15} />
+            <input
+              ref={searchRef}
+              aria-label="搜索图谱节点"
+              placeholder="定位概念…"
+              value={query}
+              onFocus={() => setSearchOpen(true)}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setSearchOpen(true)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  setQuery('')
+                  setSearchOpen(false)
+                }
+                if (e.key === 'Enter' && matches[0]) chooseNode(matches[0].id)
+              }}
+            />
+          </label>
+          {query && (
+            <button
+              aria-label="清除概念搜索"
+              onClick={() => {
+                setQuery('')
+                searchRef.current?.focus()
+              }}
+            >
+              <X size={14} />
+            </button>
+          )}
+          {query && searchOpen && (
+            <div className="ka-matches" aria-label="概念搜索结果">
+              <small role="status">{matches.length} 个概念</small>
+              {matches.map((n) => (
+                <button key={n.id} onClick={() => chooseNode(n.id)}>
+                  <i style={{ background: domainInk[n.domain] }} />
+                  {n.label}
+                  <span>{name(n.domain)}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="ka-view-toggle" role="group" aria-label="图谱显示方式">
+          <button aria-pressed={!list} onClick={() => visit({ display: null })}>
+            <Network size={15} />
+            图谱
+          </button>
+          <button
+            aria-pressed={list}
+            onClick={() => visit({ display: 'list' })}
+          >
+            <List size={15} />
+            列表
+          </button>
+        </div>
+      </div>
+      <div className="ka-surface">
+        <div className="ka-chart-area">
+          {list ? (
+            <div className="ka-list-mode">
+              <h2>
+                {selected
+                  ? '直接关联'
+                  : path?.title || domain?.label || '全域概念列表'}
+              </h2>
+              <div>
+                {scoped.map((n) => (
+                  <button key={n.id} onClick={() => chooseNode(n.id)}>
+                    <i style={{ background: domainInk[n.domain] }} />
+                    <strong>{n.label}</strong>
+                    <span>{name(n.domain)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <AtlasChart
+              graph={graph}
+              domain={domain?.id}
+              selected={selected}
+              pathNodes={routeNodes}
+              relation={relation}
+              completed={completed}
+              pair={activePair && activePair.a + '/' + activePair.b}
+              onPair={(pair) =>
+                visit({ pair, node: null, domain: null, path: null })
+              }
+              onDomain={chooseDomain}
+              onNode={chooseNode}
+            />
+          )}
+          <div
+            className="ka-relations-filter"
+            role="group"
+            aria-label="按关系类型筛选"
+          >
+            <button
+              aria-pressed={relation === 'all'}
+              onClick={() => visit({ relation: null })}
+            >
+              全部关系
+            </button>
+            {(Object.keys(relationNames) as (keyof typeof relationNames)[]).map(
+              (key) => (
+                <button
+                  key={key}
+                  aria-pressed={relation === key}
+                  onClick={() => visit({ relation: key })}
+                >
+                  <i
+                    data-kind={key}
+                    style={{ borderColor: relationInk[key] }}
+                  />
+                  {relationNames[key]}
+                  <span>{scopeEdges.filter((e) => e.type === key).length}</span>
+                </button>
+              ),
+            )}
+          </div>
+        </div>
+        <aside className="ka-inspector" aria-label="当前图谱对象">
+          {selected && lesson ? (
+            <>
+              <div className="ka-kicker">
+                <i style={{ background: domainInk[selected.domain] }} />
+                {domain?.label} / 概念
+              </div>
+              <h2>{lesson.title}</h2>
+              <p>{lesson.summary}</p>
+              <button className="ka-read" onClick={() => onRead(lesson)}>
+                <BookOpen size={16} />
+                阅读完整笔记
+              </button>
+              {prereqs.length > 0 && (
+                <details className="ka-pre" key={lesson.id}>
+                  <summary>
+                    先修笔记 · 已读{' '}
+                    {prereqs.filter((l) => completed.includes(l.id)).length} /{' '}
+                    {prereqs.length}
+                  </summary>
+                  <ol>
+                    {prereqs.map((p) => (
+                      <li key={p.id}>
+                        <button onClick={() => onRead(p)}>
+                          {p.title}
+                          {completed.includes(p.id) && <Check size={13} />}
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+              <h3>
+                直接关系 <span>{related.length}</span>
+              </h3>
+              <div className="ka-related">
+                {related.map((e) => {
+                  const incoming = e.to === selected.id,
+                    other = byNode.get(incoming ? e.from : e.to)!
+                  return (
+                    <button
+                      key={e.from + e.to + e.type}
+                      onClick={() => chooseNode(other.id)}
+                    >
+                      <small style={{ color: relationInk[e.type] }}>
+                        {e.type === 'prerequisite'
+                          ? incoming
+                            ? '先修概念'
+                            : '后续概念'
+                          : relationNames[e.type]}
+                      </small>
+                      <strong>{other.label}</strong>
+                      <p>{e.reason}</p>
+                    </button>
+                  )
+                })}
+                {!related.length && <p>此概念没有当前类型的标注关系。</p>}
+              </div>
+            </>
+          ) : path ? (
+            <>
+              <div className="ka-kicker">
+                <Compass size={14} />
+                阅读路线
+              </div>
+              <h2>{path.title}</h2>
+              <p>{path.description}</p>
+              <h3>
+                路线顺序{' '}
+                <span>
+                  {path.nodeIds.filter((id) => completed.includes(id)).length} /{' '}
+                  {path.nodeIds.length} 已读
+                </span>
+              </h3>
+              <div className="ka-sequence">
+                {routeNodes?.map((n, i) => (
+                  <button key={n.id} onClick={() => chooseNode(n.id)}>
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    {n.label}
+                    {completed.includes(n.id) && <Check size={13} />}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : domain ? (
+            <>
+              <div className="ka-kicker">
+                <i style={{ background: domainInk[domain.id] }} />
+                学科分区
+              </div>
+              <h2>{domain.label}</h2>
+              <p>{domain.description}</p>
+              <h3>
+                领域概念 <span>{scoped.length} 篇</span>
+              </h3>
+              <div className="ka-sequence">
+                {scoped.map((n) => (
+                  <button key={n.id} onClick={() => chooseNode(n.id)}>
+                    <i style={{ background: domainInk[n.domain] }} />
+                    {n.label}
+                    {completed.includes(n.id) && <Check size={13} />}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : activePair ? (
+            <>
+              <div className="ka-kicker">
+                <Network size={14} />
+                跨学科联系
+              </div>
+              <h2>
+                {name(activePair.a)}
+                <em>×</em>
+                {name(activePair.b)}
+              </h2>
+              <h3>
+                已标注的关系 <span>{pairEdges.length}</span>
+              </h3>
+              <div className="ka-related">
+                {pairEdges.length === 0 && (
+                  <p>这两个领域之间没有当前类型的关系。</p>
+                )}
+                {pairEdges.map((e) => (
+                  <div key={e.from + e.to + e.type}>
+                    <small style={{ color: relationInk[e.type] }}>
+                      {relationNames[e.type]}
+                    </small>
+                    <div>
+                      <button onClick={() => chooseNode(e.from)}>
+                        {byNode.get(e.from)?.label}
+                      </button>{' '}
+                      →{' '}
+                      <button onClick={() => chooseNode(e.to)}>
+                        {byNode.get(e.to)?.label}
+                      </button>
+                    </div>
+                    <p>{e.reason}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="ka-kicker">
+                <Network size={15} />
+                学科分布
+              </div>
+              <h2>学科索引</h2>
+              <p>
+                色弧进入学科，外缘刻度进入具体笔记。选择弧间的连线可对读两个领域的关系依据。
+              </p>
+              <div
+                className="ka-domain-index"
+                role="group"
+                aria-label="知识领域"
+              >
+                {graph.domains.map((d) => (
+                  <button key={d.id} onClick={() => chooseDomain(d.id)}>
+                    <i style={{ background: domainInk[d.id] }} />
+                    {d.label}
+                    <span>
+                      {graph.nodes.filter((n) => n.domain === d.id).length} 篇
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <label className="ka-pair-pick">
+                <span>跨学科联系</span>
+                <select
+                  aria-label="选择跨学科联系"
+                  value=""
+                  onChange={(e) =>
+                    visit({
+                      pair: e.target.value,
+                      node: null,
+                      domain: null,
+                      path: null,
+                    })
+                  }
+                >
+                  <option value="" disabled>
+                    查看两个领域的关联
+                  </option>
+                  {pairs.map((p) => (
+                    <option key={p.a + p.b} value={p.a + '/' + p.b}>
+                      {name(p.a)} × {name(p.b)} · {p.edges.length}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </>
+          )}
+        </aside>
+      </div>
+      <div className="ka-route-shelf">
+        <Compass size={21} />
+        <div>
+          <h2>学习路线</h2>
+          <p>沿同一个研究问题阅读跨学科笔记。</p>
+        </div>
+        <label>
+          <span>选择路线</span>
+          <select
+            aria-label="选择学习路线"
+            value={path?.id || ''}
+            onChange={(e) =>
+              visit({
+                path: e.target.value || null,
+                node: null,
+                domain: null,
+                pair: null,
+              })
+            }
+          >
+            <option value="">全部 {graph.paths.length} 条路线</option>
+            {graph.paths.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.title} · {p.nodeIds.length} 篇
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </section>
+  )
 }

@@ -1,0 +1,231 @@
+.fleet-exhibit {
+  display: grid;
+  grid-template-columns: 0.88fr 1.3fr;
+  background: #0d1c2c;
+  color: #e6eef0;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.fleet-exhibit-copy {
+  align-self: center;
+  padding: clamp(22px, 3.5vw, 48px);
+}
+.fleet-exhibit-copy > small,
+.fleet-plate > small {
+  font:
+    600 11px/1.6 'Space Grotesk',
+    monospace;
+  letter-spacing: 0.1em;
+  color: #96c6c8;
+}
+.fleet-exhibit-copy h1 {
+  color: #f2f1e9;
+  font-size: clamp(34px, 3.6vw, 55px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+.fleet-exhibit-copy p {
+  font-size: 14px;
+  color: #b7c7d0;
+  max-width: 29em;
+  line-height: 1.85;
+}
+.fleet-exhibit-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+}
+.fleet-exhibit-count b {
+  font:
+    500 41px/1.1 'Space Grotesk',
+    sans-serif;
+  color: #f4ba91;
+}
+.fleet-exhibit-count span {
+  color: #b1c1c9;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.fleet-display {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-width: 0;
+  align-items: stretch;
+}
+.fleet-projection {
+  padding: 0;
+  position: relative;
+  border: 0;
+  cursor: zoom-in;
+  background: #0a162b;
+  overflow: hidden;
+  min-height: 205px;
+}
+.fleet-projection img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+.fleet-projection:hover img {
+  transform: scale(1.06);
+}
+.fleet-projection span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: #c1dbed;
+  background: #0a1d2ccc;
+  border: 1px solid #466073;
+  padding: 4px 6px;
+  border-radius: 2px;
+  font-size: 11px;
+}
+.fleet-plate {
+  align-self: center;
+  padding: 18px clamp(12px, 2vw, 32px) 18px 15px;
+  min-width: 0;
+}
+.fleet-plate h2 {
+  color: #eef0eb;
+  margin: 6px 0;
+  font:
+    550 clamp(18px, 1.7vw, 28px) / 1.4 'DM Sans',
+    'Microsoft YaHei',
+    sans-serif;
+}
+.fleet-plate p {
+  color: #a1b8c4;
+  font-size: 13px;
+}
+.fleet-file,
+.fleet-stepper button,
+.fleet-stepper select {
+  color: #d7eeea;
+  border: 1px solid #4f6974;
+  background: #1a3041;
+  border-radius: 2px;
+  padding: 6px;
+  cursor: pointer;
+}
+.fleet-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+.fleet-stepper {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  margin-top: 18px;
+}
+.fleet-stepper label {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+.fleet-stepper label > span {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 5px;
+  color: #9db5bf;
+}
+.fleet-stepper button {
+  height: 31px;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+.fleet-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.fleet-stepper select {
+  width: 100%;
+  height: 31px;
+  font-size: 12px;
+}
+.fleet-no-match {
+  align-self: center;
+  padding: 32px;
+  color: #c4d6df;
+}
+.vehicle-gallery-page .atlas-card {
+  border-radius: 2px;
+  box-shadow: none;
+}
+.vehicle-gallery-page .atlas-card-body {
+  padding: 14px 16px;
+}
+@media (max-width: 790px) {
+  .fleet-exhibit {
+    grid-template-columns: 1fr 1.3fr;
+  }
+  .fleet-display {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+  .fleet-plate {
+    padding: 12px;
+  }
+  .fleet-exhibit-copy {
+    padding: 18px;
+  }
+  .fleet-exhibit-copy p {
+    font-size: 13px;
+  }
+  .fleet-exhibit-count {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 640px) {
+  .fleet-exhibit {
+    grid-template-columns: 1fr;
+  }
+  .fleet-exhibit-copy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 8px;
+  }
+  .fleet-exhibit-copy > small,
+  .fleet-exhibit-copy h1,
+  .fleet-exhibit-copy p {
+    grid-column: 1;
+  }
+  .fleet-exhibit-copy p {
+    margin: 0;
+  }
+  .fleet-exhibit-count {
+    grid-column: 2;
+    grid-row: 1/4;
+    align-self: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .fleet-exhibit-count b {
+    font-size: 32px;
+  }
+  .fleet-display {
+    border-top: 1px solid #36485a;
+    grid-template-columns: 1fr 1fr;
+  }
+  .fleet-projection {
+    min-height: 160px;
+  }
+  .fleet-stepper {
+    margin-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleet-projection img {
+    transition: none;
+  }
+}

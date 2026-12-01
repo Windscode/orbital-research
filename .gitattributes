@@ -29,3 +29,4 @@
 /public/data/voyager-pws/* -text -whitespace
 /public/data/project-bearing/* -text -whitespace
 /public/data/change6-nils/* -text -whitespace
+/public/data/tool-atlas/* -text -whitespace

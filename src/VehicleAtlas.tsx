@@ -1,3 +1,4 @@
+import FleetExhibit from './FleetExhibit';
 import {assetUrl} from './assetUrl';
 import ReviewedVehicleGlyph,{reviewedGlyphIds} from './ReviewedVehicleGlyph';
 import {useEffect,useMemo,useRef,useState} from 'react';
@@ -44,7 +45,7 @@ export default function VehicleAtlas({vehicles,onRead,onModel,saved,toggle}:{veh
   }
   function compare(id:string){setComparison(prev=>prev.includes(id)?prev.filter(p=>p!==id):prev.length<3?[...prev,id]:prev);}
   function openArt(v:Vehicle,images:ResearchMedia[]){if(photos&&images.length)openPhoto(images[0],images);else if(v.model)onModel(v);else onRead(v);}
-  return <><div className="fleet-summary"><strong>{fleet[0]?.v.year}–{fleet.at(-1)?.v.year}</strong><span>{vehicles.length} 个代表型号，按档案选用的飞行年份排列。其中 {fleet.filter(f=>f.images.length).length} 个型号附有实拍照片。</span></div>
+  return <><FleetExhibit vehicles={filtered.map(entry=>entry.v)} total={vehicles.length} region={region} onModel={onModel} onRead={onRead}/>
   <nav className="fleet-readings" aria-label="专题型号"><a href="#/research?view=apollo11">鹰号 · 下降记录 <ArrowUpRight size={15}/></a><a href="#/vehicles?read=vehicle%2Frosetta">罗塞塔 · 寻找菲莱 <ArrowUpRight size={15}/></a><a href="#/vehicles?read=vehicle%2Fhubble">哈勃 · 在轨维修 <ArrowUpRight size={15}/></a><a href="#/research?view=mission">Europa Clipper · 仪器配置 <ArrowUpRight size={15}/></a></nav>
   <div className="atlas-filters"><div className="filter-chips">{families.map(f=><button key={f} className={family===f?'selected':''} aria-pressed={family===f} onClick={()=>set({family:f})}>{f}</button>)}</div><div className="atlas-controls"><label><Filter size={13}/><select aria-label="飞行器年代筛选" value={era} onChange={e=>set({era:e.target.value})}>{eras.map(e=><option key={e}>{e}</option>)}</select></label><select aria-label="飞行器地区筛选" value={region} onChange={e=>set({region:e.target.value})}>{countries.map(c=><option key={c}>{c}</option>)}</select><label className="inline-search"><Search size={15}/><input aria-label="搜索飞行器" value={q} onChange={e=>set({q:e.target.value},true)} placeholder="型号、仪器、任务或机构…"/></label></div></div>
   <div className="atlas-v8-display"><span role="status">{filtered.length} 个匹配型号 · {photos?'选择照片可放大并核对署名':'选择构型图可旋转、剖切或拆看部件'}</span><div><button className={!photos?'active':''} aria-pressed={!photos} onClick={()=>set({media:'models'})}><Box size={13}/>构型模型</button><button className={photos?'active':''} aria-pressed={photos} onClick={()=>set({media:'photos'})}><Camera size={13}/>实拍影像</button></div></div>

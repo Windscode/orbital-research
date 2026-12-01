@@ -269,3 +269,9 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 - CTIM 遥测与字典取自科罗拉多大学 LASP 的固定仓库版本，保留随附许可。地面试验样本与在轨日均辐照度各有出处。芯片照片署名 Nathan Tomlin / NIST。[LASP 数据](https://lasp.colorado.edu/ctim/data/) · [NIST 照片](https://www.nist.gov/image/ctim-radiometer) · [源码和使用信息](research/ctim-telemetry-v21.json)
 - 销孔承压试验照片出自 Studer 与 Taras 发表的论文，采用 CC BY 4.0；独立的 ETH 数据记录采用 InC-NC。本站注明了原图与读数的出处、转码、转录和插值方式。[论文](https://doi.org/10.1016/j.dib.2024.110127) · [大学数据记录](https://doi.org/10.3929/ethz-b-000636803) · [数据权利声明](https://rightsstatements.org/page/InC-NC/1.0/)
 - 嫦娥六号 NILS 数据署名 Martin Wieser 与 Aibing Zhang，采用 CC BY-NC-SA 4.0。所选第三版的数据与文档由瑞典研究数据门户发布，原记录中列有早期版本。[数据 DOI](https://doi.org/10.5878/v4sy-3t95) · [使用许可](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+## 软件项目标识与网格陈列
+
+软件索引从项目官网、文档或项目维护的仓库取用 18 个标识。页面用于辨认对应的软件，逐项列明权利主体、原始图像与取得时的文件摘要。[标识来源](research/software-marks.json)
+
+工具页的转接环为本站用于展示网格操作的教学几何。可下载 Gmsh 的 `.geo` 几何描述和 `.msh` 原生网格，核对四面体单元与节点。首页太阳的不同颜色为本站对归档灰度影像的显示映射，原始计数和归档出处保留在 SOHO 专题。[Gmsh 项目](https://gmsh.info/) · [EIT 原始文件](https://lasco-www.nrl.navy.mil/lz/level_05/981013/c4/)

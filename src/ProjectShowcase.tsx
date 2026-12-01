@@ -1,3 +1,4 @@
+import ProjectCasePlate from './ProjectCasePlate';
 import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
 import boardReview from '../research/project-review-v18.json';
@@ -84,9 +85,7 @@ function ProjectOverview() {
         <p>AerospaceSimUE 在 C++ 中计算装配的质量、电和热，在 Unreal 编辑器中检查几何、比较材料输入、回放设备记录。工程手记收录了地面钢板拉伸、摆架称重和板卡热响应。每个案例给出试件、观测通道和对应记录，可以沿一条曲线追到数据文件里的那一行。</p>
         <div className="pc-leading-links"><a href={projectHref('bearing-test')}>读钢板承压试验<ArrowRight size={16}/></a>
           <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
-      </div><a className="pb-cover" href={projectHref('bearing-test')}><figure><div className="pb-cover-plane pc-bearing-cover">
-        <img src={assetUrl('/data/project-bearing/instrument.webp')} width="1280" height="740" alt="试验机前布置两台光学相机，旁图为夹具中的散斑钢板。"/>
-        </div><figcaption><span>用于跟踪钢板变形的双相机<small>Studer 与 Taras · 苏黎世联邦理工学院 · 论文插图，CC BY 4.0</small></span><ArrowUpRight size={18}/></figcaption></figure></a>
+      </div><ProjectCasePlate/>
     </section>
     <section className="pc-overview-body">
       <div><h2>工程手记</h2><label className="pc-journal-search"><input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label="搜索工程手记" placeholder="查试件、器件或工程问题"/><small aria-live="polite">{cases.length} / {otherCases.length} 篇</small></label><div className="pc-case-rows">{cases.map(item=><a key={item.id} href={projectHref(item.id)}>

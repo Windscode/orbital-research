@@ -4,11 +4,18 @@
 
 - 网站：https://windscode.github.io/orbital-research/
 - 仓库：https://github.com/Windscode/orbital-research
-- 当前版本：21.0.0 · 2026-12-02
+- 当前版本：22.0.0 · 2026-12-02
 
-![首页的 SOHO 控制室及恢复日志入口](docs/screenshots/v21-home.jpg)
+![知识图谱、工程软件和任务来源的实际页面](docs/screenshots/v22-workspaces.jpg)
 
 ## 本次更新
+
+- [知识图谱](https://windscode.github.io/orbital-research/#/knowledge?view=graph)将 63 篇笔记与 229 条关系统计到学科环。可选择学科、跨学科关系或单篇笔记，查看关系类型、原文、先修与路线。窄屏也可直接操作图谱。[知识库](https://windscode.github.io/orbital-research/#/knowledge)从带出处的观测图版进入方法笔记。
+- [工程软件与数据](https://windscode.github.io/orbital-research/#/resources)将 100 个条目接到领域与使用条件矩阵。18 个软件采用经出处核对的项目标识。可旋转和剖开真实 Gmsh 网格，下载教学几何及网格原件。
+- [情报档案](https://windscode.github.io/orbital-research/#/intelligence)提供 Hera 两种仪器的观测对读和按月查询。[来源库](https://windscode.github.io/orbital-research/#/intelligence?view=sources)按发布类型和证据用途组织 70 个来源，点击或用键盘选择流带会筛选实际名录。
+- 首页可切换四份 SOHO 极紫外曝光并放大日冕，各通道使用显示伪彩。研究索引用实物图版选择资料形态，飞行器的陈列随地区筛选切换。轨道实验室增加轨道形状缩略图与手机预设选择器，个人项目与影像图鉴提供直接进入原资料的选片台。
+
+## v21 · SOHO 恢复与仪器档案
 
 - [SOHO 失联以后](https://windscode.github.io/orbital-research/#/research?view=soho)并排展示恢复日记与事件表，保留两者的时间精度。可以检查 1998 年 10 月 13 日的五份 EIT 曝光、读取原始像元，下载 FITS 与复算脚本。
 - [CTIM 遥测](https://windscode.github.io/orbital-research/#/resources?task=telemetry-packets)读取实际地面包流与任务字典。[旅行者等离子体波档案](https://windscode.github.io/orbital-research/#/vehicles?read=vehicle%2Fvoyager-1)对照宽带波形、频谱、密度标记和电场天线构型。

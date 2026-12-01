@@ -1,0 +1,128 @@
+[
+  {
+    "id": "gmat",
+    "owner": "NASA · GMAT",
+    "page": "https://github.com/nasa/GMAT",
+    "original": "https://raw.githubusercontent.com/nasa/GMAT/main/application/data/graphics/icons/GMATLogo.png",
+    "sourceSha256": "eef773ace7351ca12f2e8208906b8db2dbe981f0141a6e13f3a3e3a7ae89bd2e"
+  },
+  {
+    "id": "basilisk",
+    "owner": "University of Colorado Boulder · Basilisk",
+    "page": "https://avslab.github.io/basilisk/",
+    "original": "https://avslab.github.io/basilisk/_static/Basilisk-Logo.png",
+    "sourceSha256": "5cdac301ab66a75193acb4af6eb4ff33ed6dc5af38b96ff7826981ed745ae1f0"
+  },
+  {
+    "id": "tudat",
+    "owner": "Tudat",
+    "page": "https://docs.tudat.space/en/stable/index.html",
+    "original": "https://docs.tudat.space/en/stable/_static/cover_black_small.png",
+    "sourceSha256": "a51d4e7a5d62fda9d0d288dcacc5cf968dda97dfaf5669ab83575cd67edc6a44"
+  },
+  {
+    "id": "jsbsim",
+    "owner": "JSBSim",
+    "page": "https://jsbsim-team.github.io/jsbsim-reference-manual/",
+    "original": "https://jsbsim-team.github.io/jsbsim-reference-manual/assets/img/logo_jsbsim_globe_no_text.png",
+    "sourceSha256": "40829ac9bef57356676b338025ef6044a30c5b2649323ff80116f5f05867f198"
+  },
+  {
+    "id": "rocketpy",
+    "owner": "RocketPy",
+    "page": "https://github.com/RocketPy-Team/RocketPy",
+    "original": "https://raw.githubusercontent.com/RocketPy-Team/RocketPy/master/docs/static/RocketPy_Logo_black.png",
+    "sourceSha256": "2894f1199f3cc0d51669d823af179362b8c3f6b063ff7d874215443a1ace0e66"
+  },
+  {
+    "id": "orekit",
+    "owner": "Orekit",
+    "page": "https://github.com/CS-SI/Orekit",
+    "original": "https://raw.githubusercontent.com/CS-SI/Orekit/develop/src/site/resources/images/orekit-logo.png",
+    "sourceSha256": "d511e5965b69b061cf55af94764a8c63b62f228077c1bf32804cc7ca1cffde8b"
+  },
+  {
+    "id": "trick",
+    "owner": "NASA · Trick",
+    "page": "https://github.com/nasa/trick",
+    "original": "https://raw.githubusercontent.com/nasa/trick/master/TrickLogo.png",
+    "sourceSha256": "b563636bf671705ab9e1f323ef66b5df7440f2bc0b5688c342000999eff7e5ff"
+  },
+  {
+    "id": "openmdao",
+    "owner": "OpenMDAO",
+    "page": "https://openmdao.org/",
+    "original": "https://openmdao.org/wp-content/uploads/2020/12/openmdao_main_logo.png",
+    "sourceSha256": "b6a4c994ef697ee3daf1362bd233091ace0c82a3a72a009a501655af9eee49a0"
+  },
+  {
+    "id": "openvsp",
+    "owner": "OpenVSP",
+    "page": "https://openvsp.org/",
+    "original": "https://openvsp.org/images/title_small.png",
+    "sourceSha256": "d6248a74b120f4050552855df6a10af8b4d0040bd557887c130b6e5a8f96918b"
+  },
+  {
+    "id": "su2",
+    "owner": "SU2 Foundation",
+    "page": "https://su2code.github.io/",
+    "original": "https://su2code.github.io/img/logos/logoSU2.png",
+    "sourceSha256": "88b430bb80ea76590ebba2727122b3405cdf167780da5b6b473604a1dd89a1a8"
+  },
+  {
+    "id": "freecad",
+    "owner": "FreeCAD",
+    "page": "https://www.freecad.org/",
+    "original": "https://www.freecad.org/svg/logo-freecad.svg",
+    "sourceSha256": "d21292c03ce1a668d87aa9680327339c8236f77c775b8d68081e45456e1d1d6e"
+  },
+  {
+    "id": "gmsh",
+    "owner": "Christophe Geuzaine · Jean-François Remacle",
+    "page": "https://gmsh.info/",
+    "original": "https://gmsh.info/favicon.ico",
+    "sourceSha256": "28dba084f2e9b020d0a6b8181d6d450f5af310d208f064c22b4715c1e4dc45fe"
+  },
+  {
+    "id": "paraview",
+    "owner": "Kitware · ParaView",
+    "page": "https://www.paraview.org/",
+    "original": "https://www.paraview.org/wp-content/uploads/2022/09/ParaView-Logo.svg",
+    "sourceSha256": "14e86cb2e4091c19b511c5bc874de8c6e447c0804b91a17e76107f47fd2c0f0c"
+  },
+  {
+    "id": "gdal",
+    "owner": "OSGeo · GDAL",
+    "page": "https://gdal.org/en/stable/",
+    "original": "https://gdal.org/en/stable/_static/gdalicon.png",
+    "sourceSha256": "aa4ec0556ac6c2036639f0d2fcf6a9c4586a105991327af6ca98ace545803a76"
+  },
+  {
+    "id": "astropy-fits",
+    "owner": "Astropy",
+    "page": "https://www.astropy.org/",
+    "original": "https://www.astropy.org/_images/astropy_project_logo.svg",
+    "sourceSha256": "fdaa6a5a8f28eb71f991e70ee07742995580ac50390461416474c85859122cf1"
+  },
+  {
+    "id": "cantera",
+    "owner": "Cantera",
+    "page": "https://www.cantera.org/",
+    "original": "https://www.cantera.org/_static/cantera-logo.png",
+    "sourceSha256": "b1a5f0bba5d6270d3fe57ed67cd0ce5cd28b596f337f368f1d06d90aaaca1798"
+  },
+  {
+    "id": "yamcs",
+    "owner": "Space Applications Services · Yamcs",
+    "page": "https://yamcs.org/",
+    "original": "https://yamcs.org/static/images/logo/yamcs.cf5cf5c0a7fa.svg",
+    "sourceSha256": "0781c2c0ef8f33e93a94bbbd004505738712228261d2c738288030416b1e9b88"
+  },
+  {
+    "id": "openmct",
+    "owner": "NASA · Open MCT",
+    "page": "https://github.com/nasa/openmct",
+    "original": "https://raw.githubusercontent.com/nasa/openmct/master/src/ui/layout/assets/images/logo-openmct.svg",
+    "sourceSha256": "eb2e93e8eaa18d390599628d676beefff690712bb0e960b6f52bdbe930e19d02"
+  }
+]

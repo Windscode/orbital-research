@@ -1,8 +1,24 @@
 import { filterStudies, materialGroups, studies } from './studyCatalog'
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Search } from 'lucide-react'
+import { assetUrl } from './assetUrl'
 import './study-index.css'
 
+const plates: Record<string, { src: string; alt: string }> = {
+  records: {
+    src: '/data/soho-recovery/working.webp',
+    alt: 'SOHO 恢复工作期间的任务控制室',
+  },
+  observations: {
+    src: '/data/soho-recovery/42089365.webp',
+    alt: 'EIT 171 埃通道原幅缩略图',
+  },
+  bench: {
+    src: '/data/project-bearing/instrument.webp',
+    alt: '钢板承压试验的相机和夹具',
+  },
+  models: { src: '/data/project-bearing/mesh.webp', alt: '有限元网格局部' },
+}
 const groups = ['全部', '任务与系统', '公开数据', '解析基准', '估计与验证']
 function readFilters() {
   const p = new URLSearchParams(location.hash.split('?')[1]),
@@ -38,7 +54,7 @@ export default function StudyIndex({
     const p = new URLSearchParams()
     if (type !== '全部') p.set('type', type)
     if (q) p.set('q', q)
-    if (showDetails) p.set('layout','detail')
+    if (showDetails) p.set('layout', 'detail')
     if (nextMaterial) p.set('material', nextMaterial)
     const address = '#/research' + (p.size ? '?' + p : '')
     setFilters({ type, q, material: nextMaterial, expanded: showDetails })
@@ -51,13 +67,41 @@ export default function StudyIndex({
   const results = filterStudies(filter, query, material)
   return (
     <div className="study-index content-wrap">
-      <header className="study-index-header">
+      <header className="research-material-desk">
         <div>
           <span className="study-overline">ORBITAL / RESEARCH</span>
           <h1>研究专题</h1>
           <p>
             按资料形态查找专题，或输入仪器、任务、文件格式。切换到“资料与结果”可先比较每项研究使用的输入和能检查的输出。
           </p>
+          <button
+            className="study-all-material"
+            aria-pressed={!material}
+            onClick={() => update(filter, query, false, '')}
+          >
+            全部资料形态
+          </button>
+        </div>
+        <div
+          className="material-plates"
+          role="group"
+          aria-label="按资料形态筛选"
+        >
+          {materialGroups.map((m) => (
+            <button
+              key={m.id}
+              aria-pressed={material === m.id}
+              onClick={() =>
+                update(filter, query, false, material === m.id ? '' : m.id)
+              }
+            >
+              <img src={assetUrl(plates[m.id].src)} alt={plates[m.id].alt} />
+              <span>
+                {m.label}
+                <b>{filterStudies(filter, query, m.id).length}</b>
+              </span>
+            </button>
+          ))}
         </div>
       </header>
       <div className="study-index-controls">
@@ -87,38 +131,38 @@ export default function StudyIndex({
           />
         </label>
       </div>
-      <div className="study-materials" role="group" aria-label="按资料形态筛选">
-        <strong>手头有什么资料？</strong>
-        <button
-          aria-pressed={!material}
-          onClick={() => update(filter, query, false, '')}
+      <div className="study-result-bar">
+        <div className="study-result-count" role="status">
+          {results.length} 项研究
+          {(query || filter !== '全部' || material) && (
+            <button
+              className="study-reset"
+              onClick={() => update('全部', '', false, '')}
+            >
+              清除全部筛选
+            </button>
+          )}
+        </div>
+        <div
+          className="study-layout-choice"
+          role="group"
+          aria-label="索引显示形式"
         >
-          不限
-        </button>
-        {materialGroups.map((m) => (
           <button
-            key={m.id}
-            aria-pressed={material === m.id}
-            onClick={() => update(filter, query, false, m.id)}
+            aria-pressed={!expanded}
+            onClick={() => update(filter, query, false, material, false)}
           >
-            {m.label}
-            <small>{filterStudies(filter, query, m.id).length}</small>
+            题名目录
           </button>
-        ))}
-      </div>
-      <div className="study-result-bar"><div className="study-result-count" role="status">
-        {results.length} 项研究
-        {(query || filter !== '全部' || material) && (
           <button
-            className="study-reset"
-            onClick={() => update('全部', '', false, '')}
+            aria-pressed={expanded}
+            onClick={() => update(filter, query, false, material, true)}
           >
-            清除全部筛选
+            资料与结果
           </button>
-        )}
+        </div>
       </div>
-      <div className="study-layout-choice" role="group" aria-label="索引显示形式"><button aria-pressed={!expanded} onClick={()=>update(filter,query,false,material,false)}>题名目录</button><button aria-pressed={expanded} onClick={()=>update(filter,query,false,material,true)}>资料与结果</button></div></div>
-      <div className={'study-index-grid'+(expanded?'':' study-lines')}>
+      <div className={'study-index-grid' + (expanded ? '' : ' study-lines')}>
         {results.map((s) => (
           <article className={`study-index-card ${s.accent || ''}`} key={s.id}>
             <div className="study-card-meta">
