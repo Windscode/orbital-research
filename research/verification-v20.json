@@ -1,0 +1,44 @@
+{
+  "version": "20.0.0",
+  "reviewedOn": "2026-12-02",
+  "baselineCommit": "58144a82455748df963cdc10f2f5be7157adefb9",
+  "audit": [
+    {
+      "area": "光学载荷与像元",
+      "finding": "原有任务图像没有可改变相机孔径并逐帧对照光变的入口。",
+      "result": "本地独立解码两份原始产品的 223 个匹配采样，三处观测入口共享同一采样编号。",
+      "evidence": [
+        "public/data/tess-photometry/sources.json",
+        "scripts/test-tess-photometry.mjs"
+      ]
+    },
+    {
+      "area": "任务与来源",
+      "finding": "已过期的预计时间和旧访问结果影响任务描述。",
+      "result": "六份任务沿革，重查来源入口，附 Terra/Aqua 目录样本。",
+      "evidence": [
+        "research/mission-bulletins-v20.json",
+        "research/source-access-v19.json"
+      ]
+    },
+    {
+      "area": "个人项目与轨道实验室",
+      "finding": "地面实验记录和公共测站单发回波在先前专题中缺席。",
+      "result": "从两档实体网格重算摆架质量属性。以 3 站 22 个标准点和单站 89 次回波建立可选观测台。",
+      "evidence": [
+        "research/project-review-v20.json",
+        "scripts/test-project-swing.mjs",
+        "scripts/test-laser-ranging.mjs"
+      ]
+    },
+    {
+      "area": "读者工作流",
+      "finding": "研究索引、搜索和阅读队列使用不同内容范围，文章草稿关闭时丢失。",
+      "result": "搜索按研究索引生成，支持逐项收藏、按节定位和会话草稿。",
+      "evidence": [
+        "src/studyCatalog.ts",
+        "src/ReadingWorkspace.tsx"
+      ]
+    }
+  ]
+}

@@ -253,3 +253,11 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 - Viking 1 两幅影像署名 NASA Viking Lander Imaging Team，E. A. Guinness / NASA Planetary Data System（1997）。从原 EDR 抽取图像数组，以无损 PNG 保存输入方向、位深和缺失列。归档标签和原文件地址见资料记录。[维京号影像索引](https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html) · [归属与处理记录](research/media-viking-v19.json)
 - InSight 火星台站 XB.ELYSE 数据与台站记录署名 InSight Mars SEIS Data Service（2019），使用 CC BY 4.0。事件与人工拾取来自 Marsquake Service（MQS）目录，波形与到时通过 EarthScope 服务获取。照片 PIA23177 署名 NASA/JPL-Caltech，缩放转为 WebP。[SEIS 数据 DOI](https://doi.org/10.18715/SEIS.INSIGHT.XB_2016) · [MQS V14 目录](https://doi.org/10.12686/a21) · [照片来源](https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Terra 和 Aqua 日积雪示例随附 NASA Earthdata CMR 的 UMM-G 元数据。所选科学产品为 NASA NSIDC DAAC 的 MOD10A1 和 MYD10A1 版本 61。科学文件的原大小和哈希保留在各自目录记录中。[Terra 目录](https://nsidc.org/data/mod10a1/versions/61) · [Aqua 目录](https://nsidc.org/data/myd10a1/versions/61)
+
+
+## TESS 测光、地面测距和摆架实验
+
+- TESS 地面试验照片由 NASA / Leif Heimbold 拍摄于 2018-02-21。本站缩放并转码为 WebP。科学数据来自 NASA TESS、SPOC 和 MAST，目标标识为 TIC 100100827。像元图按校准电子率作平方根显示，描边来自原始孔径位。观测文件保留两份上游标识和 SHA-256。[照片记录](https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114) · [MAST 数据清单](public/data/tess-photometry/sources.json)
+- LAGEOS-1 实物照片署名 NASA/MSFC。三个台站的标准点和下里全速率回波由国际激光测距服务 ILRS 与 EDC 归档，提供原格式副本。[NASA 照片记录](https://www.nasa.gov/image-article/lageos-i-satellite-1976/) · [下里站 EDC 归档](https://edc.dgfi.tum.de/en/data/frd2/1169452/)
+- 摆架的 CAD 和现场照片源自 Gabl 等人发布的 University of Edinburgh 数据集，依据 CC BY 4.0 使用。本站将 STL 渲染成插图，对照片缩放转码，并从原论文整理拟合参数与实验照片。[大学数据集](https://doi.org/10.7488/ds/3043) · [论文](https://doi.org/10.3390/app11125345) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Hera 双相机对照图由 ESA 发布，本站缩放转码并保留可见光、热红外并列布局；图像署名与原发布页见任务记录。[ESA 原图](https://media.esa.int/global/public/common/misc/2026/11/afc-tiri-comparison-261109.png) · [任务沿革及出处](research/mission-bulletins-v20.json)

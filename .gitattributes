@@ -21,3 +21,6 @@
 /public/data/mars-seis/* -text -whitespace
 /public/data/space-weather/* -text -whitespace
 /public/data/terra-snow/* -text -whitespace
+/public/data/tess-photometry/* -text -whitespace
+/public/data/lageos-slr/* -text -whitespace
+/public/data/project-swing/* -text -whitespace

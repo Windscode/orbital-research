@@ -1,6 +1,6 @@
 {
-  "generatedOn": "2026-11-20",
-  "count": 56,
+  "generatedOn": "2026-12-01",
+  "count": 57,
   "models": [
     {
       "id": "falcon-9",
@@ -1019,7 +1019,7 @@
       "file": "/models/bepicolombo.glb",
       "preview": "/models/bepicolombo.webp",
       "record": "/models/bepicolombo.json",
-      "bytes": 909840,
+      "bytes": 911056,
       "groups": [
         "service",
         "body",
@@ -1044,6 +1044,18 @@
         {
           "title": "ESA · Mercury Transfer Module",
           "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Mercury_Transfer_Module"
+        },
+        {
+          "title": "ESA · 水星到达运行日志",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+        },
+        {
+          "title": "ESA · 11 月 23 日入轨结果",
+          "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+        },
+        {
+          "title": "JAXA 宇宙科学研究所 · 11 月 24 日任务报告",
+          "url": "https://www.isas.jaxa.jp/topics/004695.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -2286,6 +2298,42 @@
         {
           "title": "NASA/IPAC · Euclid data release timeline",
           "url": "https://euclid.caltech.edu/page/data-release-timeline"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "tess",
+      "name": "TESS 凌星系外行星巡天卫星",
+      "kind": "telescope",
+      "file": "/models/tess.glb",
+      "preview": "/models/tess.webp",
+      "record": "/models/tess.json",
+      "bytes": 192636,
+      "groups": [
+        "body",
+        "solar",
+        "camera-1",
+        "camera-2",
+        "camera-3",
+        "camera-4"
+      ],
+      "sources": [
+        {
+          "title": "MIT · TESS 航天器、轨道与光学系统",
+          "url": "https://tess.mit.edu/tess-spacecraft/"
+        },
+        {
+          "title": "NASA · 四台相机和焦面",
+          "url": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+        },
+        {
+          "title": "NASA / KSC · 两翼展开试验",
+          "url": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+        },
+        {
+          "title": "NASA · 科学产品",
+          "url": "https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"

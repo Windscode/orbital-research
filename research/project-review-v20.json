@@ -1,0 +1,79 @@
+{
+  "version": "20.0.0",
+  "reviewedOn": "2026-12-02",
+  "baselineCommit": "4aac7bcc432bb5a626053ceb16e8ffddfcc0952f",
+  "implementationCommit": "32309debd17ba0ca973ceb553da5018b9f7a0e82",
+  "implementationDate": "2026-12-01",
+  "commitsInComparedRange": 269,
+  "title": "爱丁堡 FloWave 摆架的双支点惯量与材料检验",
+  "scope": "对照 2026 年 11 月 20 日至 12 月 1 日的提交历史，专题核查 11 月 29 日至 12 月 1 日的地面摆架案例。已从六组公开 F2 拟合、五件曲面质量属性及两份实际四面体网格独立复算。本次网页审查未启动 Unreal 编辑器或重跑整套工程。实验对象为海洋工程实验室的地面计量装置。",
+  "changes": [
+    {
+      "revision": "96dd7b75",
+      "title": "以两处支点反演重心与中心惯量",
+      "description": "来自两条平行轴的六次振荡拟合，与地面摆架称重、原始几何及另行静态测得的重心核对。"
+    },
+    {
+      "revision": "1e4b09a5",
+      "title": "加载六角试件的静态倾斜复核",
+      "description": "区分均匀模型重心、三组实际静态拟合和全体设置的合并拟合。"
+    },
+    {
+      "revision": "3eb7c635",
+      "title": "地面装配审查并列显示两套材料假设",
+      "description": "把改变的材料输入定位到铝框。同一份 STEP 在两个支点分别产生相反的周期变化。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "swing-two-pivot-fits",
+      "title": "六组释放拟合与九种跨轴配对",
+      "status": "recorded",
+      "detail": "实验以称重及倾角仪合计 42.280 kg、轴间距 1.200 m 为输入，从论文表 5/6 的六组 F2 拟合反演得 P1 轴下 71.693721 mm 和中心横向惯量 39.836549 kg·m²。九组配对的重心跨度为 71.333–71.962 mm。",
+      "section": "swing-inertia"
+    },
+    {
+      "id": "swing-model-density",
+      "title": "同一地面摆架在两种铝密度下的几何与网格对照",
+      "status": "recorded",
+      "detail": "保持称重、STEP 和四件钢支块不变，铝框密度从 2700 改为假设的 2770 kg/m³，P1 预测周期缩短约 104 ms，P2 延长约 0.80 ms。两份原始网格的 96,204 和 329,582 个四面体已重新积分，八个周期与工程记录相符。",
+      "section": "swing-inertia"
+    },
+    {
+      "id": "swing-loaded-specimen",
+      "title": "六角试件的三组静态拟合",
+      "status": "recorded",
+      "detail": "论文表 4 的三组试件重心高度分别为 100.4、108.7 和 99.3 mm。34 个砝码设置的合并拟合给出 101.4 mm。均匀密度、已知壁厚的模型给出 100.273428 mm。",
+      "section": "swing-inertia"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gabl 等，Accuracy Analysis of the Measurement of Centre of Gravity and Moment of Inertia with a Swing",
+      "url": "https://doi.org/10.3390/app11125345",
+      "detail": "材料、称重、自由振荡与加载静态倾斜均见原文表 1、3–8。实验照片为图 1 的 WebP 转码，依 CC BY 4.0 使用。"
+    },
+    {
+      "title": "爱丁堡大学 FloWave 原始摆架 CAD",
+      "url": "https://www.research.ed.ac.uk/en/datasets/cad-files-for-the-swing-to-measure-the-centre-of-gravity-and-mome/",
+      "detail": "DataShare DOI 10.7488/ds/3043。已从大学服务器分别下载 IGES 和 STL，两份 SHA-256 均与工程内保留的原件一致。摆架渲染直接使用原始 STL 的 57,858 个三角面，六角试件照片由数据集 Example.jpeg 缩放转码。"
+    }
+  ],
+  "files": {
+    "experiment.webp": "2c0084b2566df96d5f3567abd43f54d5df8080dbf24792b34255ae697089637b",
+    "measurements.json": "a793dadc8db5798587adb5cff6375a10ead7a251bf65c3f5d43689800ceaf5c4",
+    "rig.webp": "76119653ccd7f6a59d91643086369270f76c24302fdac081cacf5ba8d74b78b4",
+    "specimen.webp": "3bb9901fee6adcd749c11fbcf2073d561b4e0debf40f8a6b7c1b7524487770b7",
+    "verify.py": "49bd7b13f612ef119d8841c0356580446ff08fb08ec2133c1c97ac530897ca19"
+  },
+  "checks": {
+    "p1DepthM": 0.07169372099339728,
+    "centralXInertia": 39.836548617799416,
+    "staticSpecimenHeightM": 0.10027342816284701,
+    "editorRunDate": "2026-12-01",
+    "maxTetraPeriodErrorMs": [
+      0.22332783936462874,
+      0.05619314565041833
+    ]
+  }
+}

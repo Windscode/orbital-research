@@ -116,12 +116,12 @@
       "通过某项环境试验不等于整任务所有工况已经验证"
     ],
     "cadence": "每周",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "新闻正文及照片说明公开；影像使用需保留具体署名。",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "沿 NASA 主站可检索到同篇报道，影像应保留具体署名。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "已读新闻列表及 Griffin-1 环境试验报道。"
+      "method": "access-limited",
+      "note": "本次登记的 JPL 新闻入口返回 403。Griffin-1 报道与试验图注可在 NASA 主站阅读。"
     }
   },
   {
@@ -200,12 +200,12 @@
       "宣传介绍中的目标与已完成里程碑分别标注"
     ],
     "cadence": "每周",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "本轮正文抓取超时，官方搜索索引可见；维护时需实际打开目标文章。",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "读到官网页面标题和任务报道。",
     "status": "active",
     "verification": {
-      "method": "search-result",
-      "note": "确认官网身份及近期索引，未将抓取超时等同于网站停更。"
+      "method": "page-read",
+      "note": "本轮分别打开国家航天局官网与嫦娥六号采样返回任务的原始发布。"
     }
   },
   {
@@ -999,12 +999,12 @@
       "Hybrid 发表模式下逐篇核对开放获取状态"
     ],
     "cadence": "每月（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "期刊主页公开；全文权限按单篇文章确定。",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "具体论文可沿 DOI、题名和作者复查。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "已打开期刊主页，核对 Hybrid 与 online-first/卷期入口。"
+      "method": "access-limited",
+      "note": "本次期刊入口返回 Client Challenge 验证页，未取得新的目录。"
     }
   },
   {
@@ -1484,12 +1484,12 @@
       "科学产品不等同完整工程遥测；数据发布时间与观测日期分开"
     ],
     "cadence": "每月；任务数据发布时",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "公开档案，按节点和产品说明下载。",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "总目录、数据包 XML 和集合清单分别给出登记信息、时间覆盖与产品标识。",
     "status": "active",
     "verification": {
       "method": "page-read",
-      "note": "已读发布列表、发布日历与节点导航。"
+      "note": "对照十月 Artemis II 延期公告，已在 PDS 总库与 NAIF 核实 SPICE 数据包 1.0 版。"
     }
   },
   {
@@ -2462,7 +2462,7 @@
       "英文"
     ],
     "evidenceRole": "official",
-    "reviewedOn": "2026-11-20",
+    "reviewedOn": "2026-12-02",
     "id": "voyager-mission-log",
     "name": "NASA · Voyager 任务运行日志",
     "url": "https://science.nasa.gov/blogs/voyager/",
@@ -2486,13 +2486,13 @@
       "分开记录 Voyager 1 与 Voyager 2。"
     ],
     "cadence": "任务团队发布运行更新时",
-    "accessNote": "已阅读 2026-11-18 的载波与数据问题记录，并核对 11-19 新闻稿。",
+    "accessNote": "载波接收、工程帧和仪器状态各自记录接收日与发布日期。",
     "matchPrefixes": [
       "/blogs/voyager/"
     ],
     "verification": {
       "method": "page-read",
-      "note": "已阅读 2026-11-18 的载波与数据问题记录，并核对 11-19 新闻稿。"
+      "note": "对读十月恢复通信与十一月载波异常的两份日志，并复核一光日公告。"
     }
   },
   {
@@ -2697,12 +2697,12 @@
       "核对新旧产品时段、格网和质量字段。"
     ],
     "cadence": "使用中的产品有版本或任务变更时",
-    "reviewedOn": "2026-11-20",
-    "accessNote": "直接阅读 11 月 18 日 Terra 公告，并对照 Terra 和 Aqua 的 500 米日积雪产品目录。",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "历史资料仍开放。新文件的归档情况可另查对应 collection 的 CMR 记录。",
     "status": "active",
     "verification": {
       "method": "page-read",
-      "note": "直接阅读 11 月 18 日 Terra 公告，并对照 Terra 和 Aqua 的 500 米日积雪产品目录。"
+      "note": "对读 Terra 新观测交付通知与积雪目录，核查日期、颗粒身份和覆盖期。"
     },
     "matchPrefixes": [
       "/data/"
@@ -2740,15 +2740,61 @@
       "文件校验值属于科学文件，不能当作目录 JSON 自身的校验值。"
     ],
     "cadence": "复查下载对象或产品版本时",
-    "reviewedOn": "2026-11-20",
-    "accessNote": "读取 h25v05 的两份 UMM-G 修订 1，并按目录字段对照文件身份与大小。",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "观测起止与产品生产时间各有字段。核查时保留 collection ID 和原始响应。",
     "status": "active",
     "verification": {
       "method": "page-read",
-      "note": "读取 h25v05 的两份 UMM-G 修订 1，并按目录字段对照文件身份与大小。"
+      "note": "对读 12 月 1 日 Terra L1B 条带的两份固定修订，保存 Terra/Aqua 每日积雪的限定时间窗查询。"
     },
     "matchPrefixes": [
       "/search/"
+    ]
+  },
+  {
+    "id": "asf-nisar",
+    "name": "Alaska Satellite Facility · NISAR 数据用户指南",
+    "url": "https://nisar-docs.asf.alaska.edu/availability-overview/",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "NISAR",
+      "L 波段",
+      "CRID",
+      "永久缺测",
+      "重处理"
+    ],
+    "evidenceRole": "release",
+    "description": "ASF 作为 NASA 合成孔径雷达数据的档案与分发中心，逐批说明 NISAR L 波段数据的验证范围、可用时期与处理版本。",
+    "whatToLookFor": [
+      "已验证、暂定与早期产品各自的覆盖期",
+      "CRID 变化及跨版本干涉产品",
+      "仪器停止采集的永久空档与能够重处理的产品问题"
+    ],
+    "queryExamples": [
+      "site:nisar-docs.asf.alaska.edu NISAR validated CRID data gap",
+      "site:earthdata.nasa.gov NISAR P05036 release notes"
+    ],
+    "checks": [
+      "在时间序列中同时记录采集日、波段、产品级别和 CRID。",
+      "用 Known Issues 的生效区间对照具体采集时刻，涉及 S 波段时另查 ISRO 的资料。"
+    ],
+    "cadence": "产品版本变更、缺测公告或重新处理之前",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "已读取数据可用性及已知问题文档，核对 7 至 8 月的永久采集空档和 11 月发布的已验证 L 波段资料。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "逐项对读可用性页与问题表，复核首批已验证 CRID 为 P05036 及 Level 3 SME2 单列的验证状态。"
+    },
+    "matchPrefixes": [
+      "/nisar-known-issues",
+      "/release-notes"
     ]
   }
 ]

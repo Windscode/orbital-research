@@ -415,6 +415,12 @@
       "label": "事件与接收时刻",
       "domain": "methods",
       "level": 2
+    },
+    {
+      "id": "aperture-photometry",
+      "label": "目标像元与孔径测光",
+      "domain": "methods",
+      "level": 2
     }
   ],
   "edges": [
@@ -1767,6 +1773,12 @@
       "to": "event-time-reconstruction",
       "type": "validation",
       "reason": "用独立通话记录与任务事件表复查告警处置过程。"
+    },
+    {
+      "type": "prerequisite",
+      "reason": "先确定数据级别、文件版本与单位，再复算孔径电子率。",
+      "from": "data-provenance",
+      "to": "aperture-photometry"
     }
   ],
   "paths": [
@@ -2056,6 +2068,16 @@
         "space-environment",
         "thermosphere-drag",
         "orbit-propagation"
+      ]
+    },
+    {
+      "id": "tess-photometry-path",
+      "title": "从 CCD 小窗到凌星曲线",
+      "description": "读懂归档质量和单位，连接像元表、光变曲线与仪器校正。",
+      "nodeIds": [
+        "data-provenance",
+        "earth-observation-quality",
+        "aperture-photometry"
       ]
     }
   ]

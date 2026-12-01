@@ -1,0 +1,287 @@
+{
+  "paper": "https://doi.org/10.3390/app11125345",
+  "geometry": "https://doi.org/10.7488/ds/3043",
+  "authors": "Roman Gabl, Thomas Davey, Edd Nixon and David M. Ingram (2021)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "stlSha256": "697daa78e4ecff98fc891638db231cbfb7417ebbb0bb87e73c10c4954a92ddcb",
+  "stlTriangles": 57858,
+  "stepSha256": "1772eb399365924b6f40e6bfbc82bc26104773b56eb9cb40511d23b0e19b79b5",
+  "experimentSha256": "7f83528988c725e4569293a349c8ca0b47d35284853c03d1091e726b491104ae",
+  "modelRecordSha256": "2afa63190399c011e89f67f4c62ea3bf1269b94726aff34e078373c4c9415829",
+  "gravity": 9.81,
+  "axisSpacing": 1.2,
+  "bareMass": 41.98,
+  "sensorMass": 0.3,
+  "sensorDepth": 0.917,
+  "frameDensityCase": 2770,
+  "pivots": {
+    "P1": {
+      "table": 6,
+      "axisHeight": 0.9877512626584709,
+      "staticDepth": 0.0713,
+      "runs": [
+        {
+          "run": 1,
+          "period": 7.3083,
+          "decay": 0.0048,
+          "amplitude": 1.116
+        },
+        {
+          "run": 2,
+          "period": 7.2809,
+          "decay": 0.0055,
+          "amplitude": 1.101
+        },
+        {
+          "run": 3,
+          "period": 7.2878,
+          "decay": 0.00489,
+          "amplitude": 1.34
+        }
+      ]
+    },
+    "P2": {
+      "table": 5,
+      "axisHeight": 2.187751262658471,
+      "staticDepth": 1.2767,
+      "runs": [
+        {
+          "run": 1,
+          "period": 2.8455,
+          "decay": 0.00299,
+          "amplitude": 3.495
+        },
+        {
+          "run": 2,
+          "period": 2.846,
+          "decay": 0.00321,
+          "amplitude": 4.306
+        },
+        {
+          "run": 3,
+          "period": 2.8463,
+          "decay": 0.00339,
+          "amplitude": 4.71
+        }
+      ]
+    }
+  },
+  "solids": [
+    {
+      "id": "P1-left-steel",
+      "density": 7850.0,
+      "volume": 0.00017015242165184036,
+      "centerY": -5.766523249281779e-16,
+      "centerZ": 1.0119082897370997,
+      "centralXPerMass": 0.00023379145948552944
+    },
+    {
+      "id": "P1-right-steel",
+      "density": 7850.0,
+      "volume": 0.00017015242164379013,
+      "centerY": 1.0730956015992952e-15,
+      "centerZ": 1.0119082897389098,
+      "centralXPerMass": 0.00023379145939633145
+    },
+    {
+      "id": "P2-left-steel",
+      "density": 7850.0,
+      "volume": 0.00017015242165183575,
+      "centerY": -6.095033612435061e-16,
+      "centerZ": 2.2119082897371003,
+      "centralXPerMass": 0.00023379145948087255
+    },
+    {
+      "id": "P2-right-steel",
+      "density": 7850.0,
+      "volume": 0.000170152421643784,
+      "centerY": 1.0305514220270671e-15,
+      "centerZ": 2.21190828973891,
+      "centralXPerMass": 0.0002337914593979541
+    },
+    {
+      "id": "frame-aluminium",
+      "density": 2700.0,
+      "volume": 0.013543362149674302,
+      "centerY": -2.1350569006610404e-15,
+      "centerZ": 0.822988081273116,
+      "centralXPerMass": 0.9415502401136341
+    }
+  ],
+  "meshes": [
+    {
+      "cells": 96204,
+      "originalSha256": "8988aa95c48c9656832ec99240099b447785390816e80064fbff2ee43e01f8fe",
+      "solids": [
+        {
+          "id": "P1-left-steel",
+          "volume": 0.0001701423781689073,
+          "centerY": -3.138819978923844e-10,
+          "centerZ": 1.01191296445007,
+          "centralXPerMass": 0.00023348978503956452,
+          "density": 7850
+        },
+        {
+          "id": "P1-right-steel",
+          "volume": 0.000170142325373029,
+          "centerY": 6.86383301409117e-10,
+          "centerZ": 1.0119129824738022,
+          "centralXPerMass": 0.00023348823480096037,
+          "density": 7850
+        },
+        {
+          "id": "P2-left-steel",
+          "volume": 0.00017014237538086173,
+          "centerY": 1.5234968259304566e-09,
+          "centerZ": 2.211912961410807,
+          "centralXPerMass": 0.0002334899030769222,
+          "density": 7850
+        },
+        {
+          "id": "P2-right-steel",
+          "volume": 0.00017014235078359686,
+          "centerY": 3.2525334466221066e-10,
+          "centerZ": 2.2119129752391493,
+          "centralXPerMass": 0.0002334886189032659,
+          "density": 7850
+        },
+        {
+          "id": "frame-aluminium",
+          "volume": 0.013543367014480416,
+          "centerY": 1.1291009186314631e-11,
+          "centerZ": 0.8229883157176838,
+          "centralXPerMass": 0.9415502315089533,
+          "density": 2700
+        }
+      ],
+      "recorded": {
+        "nominal": {
+          "mass": 42.20956096229232,
+          "P1": 7.338205595092262,
+          "P2": 2.8415738915101465
+        },
+        "sensitivity": {
+          "mass": 43.15759665330595,
+          "P1": 7.234546066499158,
+          "P2": 2.842378303853539
+        }
+      }
+    },
+    {
+      "cells": 329582,
+      "originalSha256": "7e1a5c5db728f640c88bf84cf22ceb28efadf71dcc6ac55f40f2612383705747",
+      "solids": [
+        {
+          "id": "P1-left-steel",
+          "volume": 0.00017014989985764402,
+          "centerY": 1.5733755068610746e-10,
+          "centerZ": 1.0119094697018127,
+          "centralXPerMass": 0.0002337151798994519,
+          "density": 7850
+        },
+        {
+          "id": "P1-right-steel",
+          "volume": 0.00017014987145224977,
+          "centerY": 6.333823242462911e-11,
+          "centerZ": 1.0119094761189193,
+          "centralXPerMass": 0.00023371481716383258,
+          "density": 7850
+        },
+        {
+          "id": "P2-left-steel",
+          "volume": 0.00017014989522228885,
+          "centerY": -1.1098842062172883e-10,
+          "centerZ": 2.2119094680980886,
+          "centralXPerMass": 0.00023371528742366365,
+          "density": 7850
+        },
+        {
+          "id": "P2-right-steel",
+          "volume": 0.00017014988386183374,
+          "centerY": -1.3665779191375429e-10,
+          "centerZ": 2.211909470189847,
+          "centralXPerMass": 0.00023371528665272479,
+          "density": 7850
+        },
+        {
+          "id": "frame-aluminium",
+          "volume": 0.01354336337543988,
+          "centerY": 2.8661293168242644e-12,
+          "centerZ": 0.8229881404875897,
+          "centralXPerMass": 0.9415502379943163,
+          "density": 2700
+        }
+      ],
+      "recorded": {
+        "nominal": {
+          "mass": 42.209787584280704,
+          "P1": 7.338372729785976,
+          "P2": 2.841572303840534
+        },
+        "sensitivity": {
+          "mass": 43.157823020561494,
+          "P1": 7.234702804270169,
+          "P2": 2.8423767532800484
+        }
+      }
+    }
+  ],
+  "staticSpecimen": {
+    "side": 0.28,
+    "height": 0.277,
+    "wall": 0.012,
+    "base": 0.012,
+    "mass": 11.27,
+    "sets": [
+      {
+        "id": "C1",
+        "settings": 17,
+        "lever": 0.64,
+        "maxMass": 1.0,
+        "height": 0.1004
+      },
+      {
+        "id": "C2",
+        "settings": 11,
+        "lever": 0.4,
+        "maxMass": 1.0,
+        "height": 0.1087
+      },
+      {
+        "id": "C3",
+        "settings": 6,
+        "lever": 0.2,
+        "maxMass": 1.1,
+        "height": 0.0993
+      }
+    ],
+    "pooledHeight": 0.1014,
+    "pooledSettings": 34
+  },
+  "originalGeometry": {
+    "STL": {
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/e3d2b302-9346-487f-8a96-336530b932bb/content",
+      "bytes": 2892984,
+      "sha256": "697daa78e4ecff98fc891638db231cbfb7417ebbb0bb87e73c10c4954a92ddcb"
+    },
+    "IGES": {
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/71e5fd17-1156-4ca6-a5ef-b86ee5f84567/content",
+      "bytes": 1768740,
+      "sha256": "2c2a8692acc2d534ccb52324d8d4f25f923888ccda87aaa10443efb5ec714ec0"
+    }
+  },
+  "imageSources": {
+    "rig.webp": {
+      "source": "Swing.stl",
+      "change": "Axonometric shaded rendering of 57,858 original facets."
+    },
+    "experiment.webp": {
+      "source": "https://mdpi-res.com/d_attachment/applsci/applsci-11-05345/article_deploy/html/images/applsci-11-05345-g001.png",
+      "change": "Published Figure 1 converted to WebP."
+    },
+    "specimen.webp": {
+      "source": "https://datashare.ed.ac.uk/server/api/core/bitstreams/d86b4dfe-abd2-4cb2-867a-3a740b0117f8/content",
+      "change": "Original Example.jpeg scaled and converted to WebP."
+    }
+  }
+}

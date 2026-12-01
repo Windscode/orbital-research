@@ -1,14 +1,14 @@
 [
   {
     "id": "terra-data-transition",
-    "title": "Terra 将停止科学观测，怎样接续一条积雪时间序列？",
+    "title": "Terra 停采安排与 12 月 1 日的 MODIS 归档记录",
     "category": "地球观测",
     "date": "2026-11-18",
     "publishedOn": "2026-11-18",
-    "verifiedOn": "2026-11-20",
-    "dateNote": "11 月 17 日 NASA 公布任务安排，18 日 NSIDC 发出资料交付通知。12 月 1 日是计划停止采集和交付新资料的日期。",
-    "summary": "Terra 的历史档案会继续开放。对已有的积雪时间序列，接续工作要落实到产品和质量字段。这里对读同日、同瓦片的 Terra 和 Aqua 颗粒元数据，检查哪些信息能在下载影像之前确定。",
-    "analysis": "NASA 计划于 2026 年 12 月 1 日停止 Terra 的科学数据采集。MOPITT 和 CERES、ASTER 的部分设备此前已关闭。卫星团队计划用剩余燃料降低轨道，2027 年 1 月关闭整星系统。NSIDC 随后说明其档案中心接收新资料的安排，并确认历史数据仍可使用。截至 11 月 20 日，后两项操作仍在计划中。",
+    "verifiedOn": "2026-12-02",
+    "dateNote": "11 月 18 日 NSIDC 发出停采通知。新增的五分钟条带覆盖 12 月 1 日，目录快照存于 12 月 2 日香港时间。",
+    "summary": "12 月 1 日的 Terra 辐射条带已入库。核查同一时段的日积雪产品时，Terra 与 Aqua 在指定瓦片都只列到 11 月 29 日。打开这两组目录，可以分清最后可见的文件与任务结束时刻。",
+    "analysis": "NASA 在 11 月公布停止科学数据采集的日期为 12 月 1 日，计划在 2027 年 1 月关闭整星。在 12 月 2 日（香港时间）的复核中，可读取覆盖 12 月 1 日 15:30–15:35 UTC 的近实时条带。任务公告与这个五分钟样本没有给出整星或全部仪器的最后采集时刻。",
     "implication": "本站固定 2024 年 5 月 14 日、东经 85° 北纬 32° 所在瓦片 h25v05，取 MOD10A1 与 MYD10A1 的版本 61 作为迁移演练。两份目录记录覆盖同一 UTC 日，文件身份、大小和生成时刻各自独立。比较积雪面积之前，应在有重叠的历史时期读取质量层，对两景共同可用的像元计算差异，并另报云和缺测的面积。",
     "source": {
       "title": "NSIDC DAAC · 新 Terra 资料交付安排（11 月 18 日）",
@@ -34,6 +34,26 @@
       {
         "title": "CMR · Aqua 文件颗粒记录，修订 1",
         "url": "https://cmr.earthdata.nasa.gov/search/concepts/G3334314410-NSIDC_CPRD/1.umm_json"
+      },
+      {
+        "title": "NASA CMR · Terra 15:30 UTC 近实时条带，修订 1",
+        "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4433983519-LANCEMODIS/1.umm_json"
+      },
+      {
+        "title": "NASA CMR · Terra 05:55 UTC 标准条带，修订 1",
+        "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4433869102-LAADS/1.umm_json"
+      },
+      {
+        "title": "NASA CMR · Terra 积雪目录查询",
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2565093311-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50"
+      },
+      {
+        "title": "NASA CMR · Aqua 积雪目录查询",
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C3091256524-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50"
+      },
+      {
+        "title": "Terra 团队 · 仪器状态与轨道沿革",
+        "url": "https://terra.nasa.gov/terra-the-eos-flagship-2"
       }
     ],
     "sourceIds": [
@@ -54,16 +74,42 @@
     ],
     "technicalNotes": [
       {
-        "title": "采集截止、资料交付、整星关机是三件事",
-        "detail": "NASA 公告谈观测和整星处置，NSIDC 的用户通知只说明本中心接收和分发科学产品的安排。停更后，归档目录仍可能因补处理或校订产生新修订。查最后一个可用观测日时，应看颗粒的覆盖结束时间并核对版本。",
+        "title": "任务安排与实际档案",
+        "detail": "NASA 及 NSIDC 分别说明观测与数据交付。CMR 的近实时条带说明 Terra 在 12 月 1 日 15:30–15:35 UTC 仍有观测进入该产品。它没有记录最终关机指令回执。",
         "sources": [
           {
-            "title": "NASA · Terra 结束科学运行的安排（11 月 17 日）",
+            "title": "NASA · Terra 任务结束安排",
             "url": "https://science.nasa.gov/blogs/science-news/2026/11/17/nasas-terra-mission-to-end/"
           },
           {
-            "title": "NSIDC DAAC · 新 Terra 资料交付安排（11 月 18 日）",
+            "title": "NSIDC · 新观测交付安排",
             "url": "https://nsidc.org/data/user-resources/data-announcements/user-notice-new-terra-observations-cease"
+          },
+          {
+            "title": "NASA CMR · Terra 15:30 UTC 近实时条带，修订 1",
+            "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4433983519-LANCEMODIS/1.umm_json"
+          }
+        ]
+      },
+      {
+        "title": "日积雪与条带的目录为何错开",
+        "detail": "东经 85°、北纬 32° 所在的 h25v05 瓦片，查询覆盖 11 月 24 日 00:00 至 12 月 1 日 16:00 UTC。Terra 和 Aqua 查询各返回 6 条积雪记录，覆盖 24 至 29 日。积雪经过格网化和日合成，目录尚未出现某天时应保留缺条状态。",
+        "sources": [
+          {
+            "title": "NASA CMR · Terra 积雪目录查询",
+            "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2565093311-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50"
+          },
+          {
+            "title": "NASA CMR · Aqua 积雪目录查询",
+            "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C3091256524-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50"
+          },
+          {
+            "title": "NASA CMR · Terra 05:55 UTC 标准条带，修订 1",
+            "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4433869102-LAADS/1.umm_json"
+          },
+          {
+            "title": "NASA CMR · Terra 15:30 UTC 近实时条带，修订 1",
+            "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4433983519-LANCEMODIS/1.umm_json"
           }
         ]
       },
@@ -105,7 +151,7 @@
       }
     ],
     "scheduled": {
-      "label": "计划停止科学观测",
+      "label": "公告列出的停采日期",
       "date": "2026-12-01"
     }
   },
@@ -116,9 +162,9 @@
     "date": "2026-11-19",
     "publishedOn": "2026-11-19",
     "eventDate": "2026-11-18",
-    "verifiedOn": "2026-11-20",
+    "verifiedOn": "2026-12-02",
     "dateNote": "NASA 给出的跨越时刻为 11 月 18 日 02:16 PST，即 10:16 UTC。确认公告发布于次日。",
-    "summary": "堪培拉天线锁定了载波，工程和科学数据仍中断。任务团队用载波与轨迹计算确认旅行者 1 号跨过一光日。这个案例可以从公开星历复查到分钟，也能看出星历回答不了哪些设备状态。",
+    "summary": "11 月 14 日，堪培拉站收到载波，团队未获得工程与科学数据。19 日发布的一光日公告用载波与轨迹确认距离。本站保留两种独立定义的星历读数，以及两次通信异常各自的日期。",
     "analysis": "11 月 14 日，NASA 深空网在澳大利亚的天线收到旅行者 1 号的载波，但没有收到科学或工程数据。团队在 18 日披露这个现象，19 日确认探测器已到达距地球一光日处。载波持续给出了天线指向及发射链路仍在工作的证据。团队正在调查负责汇集和编排数据的机载计算机，11 月 19 日通报仍未确定根因。",
     "implication": "本站取 JPL Horizons 的两套地心表。11 月 18 日 10:16 UTC 这行，同时刻几何距离为 25,902,068,193 km，除以光速得到 86,399.999 秒；观测表给当时接收的信号约 86,395.137 秒。复查时保留观测中心、历元、单位和光时修正设置。两项读数来自同一轨迹解，不能用来证实遥测是否成功解码。",
     "source": {
@@ -133,6 +179,14 @@
       {
         "title": "JPL Horizons · 观测者时刻、矢量与单程光行时",
         "url": "https://ssd.jpl.nasa.gov/horizons/manual.html"
+      },
+      {
+        "title": "NASA · 十月短时失联后的恢复",
+        "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/"
+      },
+      {
+        "title": "NASA · Voyager 工程团队日志",
+        "url": "https://science.nasa.gov/blogs/voyager/"
       }
     ],
     "sourceIds": [
@@ -182,6 +236,24 @@
           {
             "title": "NASA 任务团队 · 11 月 18 日的载波和遥测情况",
             "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/"
+          }
+        ]
+      },
+      {
+        "title": "十月的恢复公告指哪次通信异常",
+        "detail": "10 月 20 日发生的约 48 小时失联自行恢复。11 月 14 日的异常有载波却缺少有效数据帧。12 月 2 日香港时间复核任务日志时，最新工程条目日期仍是 11 月 18 日；一光日公告没有给出遥测恢复的通报。",
+        "sources": [
+          {
+            "title": "NASA · 十月短时失联后的恢复",
+            "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/"
+          },
+          {
+            "title": "NASA · 11 月 18 日工程通报",
+            "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/"
+          },
+          {
+            "title": "NASA · Voyager 工程团队日志",
+            "url": "https://science.nasa.gov/blogs/voyager/"
           }
         ]
       }
@@ -538,7 +610,7 @@
       "trick",
       "fprime"
     ],
-    "verifiedOn": "2026-10-28",
+    "verifiedOn": "2026-12-02",
     "accessedAt": "2026-10-25 05:39:21 UTC",
     "publishedOn": "2026-10-23",
     "eventDate": null,
@@ -558,6 +630,22 @@
       {
         "title": "下一步可复核的故障注入实验",
         "detail": "固定场景、初始状态和随机种子，分别注入相机帧丢失、IMU 时间戳偏移和测距离群值；导出估计创新、有效测量数、控制饱和次数与状态机转移时间。各组仅改变一个因素，再检查组合故障。此处是可实施研究设计；报道未公开可供本站复跑的测试台模型和原始日志。"
+      },
+      {
+        "title": "实物相机已用什么场景检验",
+        "detail": "在十月航电台架仿真之外，NASA 11 月 24 日公布，七台 DragonCam 科学相机已装入隔热组件并集成到飞行器。公布的洁净室全景取自 11 月 9 日的三张广角图。夏季装上的两台导航相机另计。地面样片可查视场拼接与色调，土卫六大气下的实际地表影像仍需抵达后获得。",
+        "sources": [
+          {
+            "title": "NASA · DragonCam 安装与洁净室样片",
+            "url": "https://science.nasa.gov/missions/dragonfly/nasas-titan-bound-dragonfly-rotorcraft-gets-its-eyes/"
+          }
+        ]
+      }
+    ],
+    "additionalSources": [
+      {
+        "title": "NASA · DragonCam 安装与洁净室样片",
+        "url": "https://science.nasa.gov/missions/dragonfly/nasas-titan-bound-dragonfly-rotorcraft-gets-its-eyes/"
       }
     ]
   },
@@ -583,9 +671,27 @@
       "PSF",
       "指向稳定"
     ],
-    "verifiedOn": "2026-10-26",
+    "verifiedOn": "2026-12-02",
     "sourceIds": [
       "nasa-science"
+    ],
+    "additionalSources": [
+      {
+        "title": "NASA · 11 月 13 日 Roman 仪器在轨对准结果",
+        "url": "https://science.nasa.gov/blogs/roman/2026/11/13/instruments-on-nasas-roman-space-telescope-get-in-sync-for-science/"
+      }
+    ],
+    "technicalNotes": [
+      {
+        "title": "用导星落点校正在轨仪器几何",
+        "detail": "11 月 13 日的后续公告说明，团队拍摄星场，把恒星在探测器上的实际落点与预计落点相比。宽视场仪的 18 块探测器既做科学成像，也参与导星。更新仪器之间的相对位置后，地面可以更准确地预测导星落入哪个窗口。报道记录了在轨对准，科学观测计划和调试结束时间另查任务通报。",
+        "sources": [
+          {
+            "title": "NASA · 11 月 13 日 Roman 仪器在轨对准结果",
+            "url": "https://science.nasa.gov/blogs/roman/2026/11/13/instruments-on-nasas-roman-space-telescope-get-in-sync-for-science/"
+          }
+        ]
+      }
     ]
   },
   {
@@ -666,13 +772,13 @@
       "系统仿真",
       "可复现性"
     ],
-    "dateNote": "采用官方 Releases 表中的版本日期，未将通用产品功能冒充该补丁新增能力。",
+    "dateNote": "官方产品表将 EcosimPro 7.2.2 列为 Service Pack，发布日期 2026-10-19。此次重新读取产品发布表，7.2.1 与 7.2.2 分行列示。",
     "relatedResources": [
       "ecosimpro",
       "espss",
       "openmodelica"
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-12-02",
     "accessedAt": "2026-10-25 04:53:32 UTC",
     "sourceIds": []
   },
@@ -690,7 +796,7 @@
     "implication": "研究练习：在真实或模拟恒星背景中注入带速度、亮度和彗发变化的轨迹，分别统计单帧检出率、跨帧关联精确率和误报数。用未参与拟合的帧验证位置预测，再检查掩膜是否误删静态天体；仅有视觉上连贯的轨迹不足以确认新发现。",
     "source": {
       "title": "ESA · Euclid discovers new comet",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_discovers_new_comet"
+      "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-discovers-new-comet"
     },
     "tags": [
       "Euclid",
@@ -698,9 +804,31 @@
       "数据关联",
       "巡天"
     ],
-    "verifiedOn": "2026-10-26",
+    "verifiedOn": "2026-12-02",
     "sourceIds": [
       "esa-news"
+    ],
+    "additionalSources": [
+      {
+        "title": "ESA · C/2026 S1 (Euclid) 在巡天图像中的条纹",
+        "url": "https://www.esa.int/media/comet-c-2026-s1-euclid-streaks-across-the-sky"
+      }
+    ],
+    "technicalNotes": [
+      {
+        "title": "把发现日、确认日和公布日分别记下",
+        "detail": "在巡天图上先识别移动条纹，再比较不同曝光中的位置并与已知天体记录核对。小行星中心（MPC）在 10 月 8 日确认其为彗星，ESA 于 19 日发布发现经过及图像。使用这段记录做目标检测验证时，保留原曝光的时间顺序。",
+        "sources": [
+          {
+            "title": "ESA · Euclid discovers new comet",
+            "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-discovers-new-comet"
+          },
+          {
+            "title": "ESA · C/2026 S1 (Euclid) 在巡天图像中的条纹",
+            "url": "https://www.esa.int/media/comet-c-2026-s1-euclid-streaks-across-the-sky"
+          }
+        ]
+      }
     ]
   },
   {
@@ -711,13 +839,13 @@
     "publishedOn": "2026-10-13",
     "eventDate": null,
     "eventDateNote": "试验自 7 月起分阶段进行；本条以 10 月 13 日报道日期索引，不虚构单一完成日期。",
-    "verifiedOn": "2026-10-26",
+    "verifiedOn": "2026-12-02",
     "summary": "JPL 报道 Griffin-1 经历了质量特性、EMI/EMC、振动、声学和热真空试验。环境试验完成后返回企业设施继续总装，发射仍是后续安排。",
     "analysis": "这些试验分别约束动力学、电子兼容性和热环境模型，不能用一次“通过”替代完整验证链。原文未提供频响、测点时序或验收准则；只能据此建立试验类型和模型输出之间的对照。",
     "implication": "本站建议建立验证矩阵：质量特性对应重心与惯量，振动对应结构响应，热真空对应温度和热平衡。传感器布置、输入谱与误差阈值需要单独证据。原文载荷质量的英制与公制数字不一致，本条未采用该数值。",
     "source": {
-      "title": "NASA JPL · Testing Readies Voyager Technologies Lander for Moon Mission，2026-10-13",
-      "url": "https://www.jpl.nasa.gov/news/nasa-jpl-testing-readies-voyager-technologies-lander-for-moon-mission/"
+      "title": "NASA · JPL 环境试验的原文与图注（10 月 13 日）",
+      "url": "https://www.nasa.gov/missions/moon-base/nasa-jpl-testing-readies-voyager-technologies-lander-for-moon-mission/"
     },
     "tags": [
       "Griffin-1",
@@ -731,17 +859,40 @@
       "calculix"
     ],
     "sourceIds": [
-      "jpl-news"
+      "jpl-news",
+      "nasa-news"
+    ],
+    "additionalSources": [
+      {
+        "title": "NASA 影像库 · PIA26708，Griffin-1 热真空试验",
+        "url": "https://science.nasa.gov/photojournal/voyager-technologies-griffin-1-completes-environmental-testing-at-nasa-jpl/"
+      }
+    ],
+    "technicalNotes": [
+      {
+        "title": "按图注找到三类不同的试验",
+        "detail": "NASA 图注把质量特性转台的照片记在 7 月 20 日，把声学室照片记在 8 月 12 日。热真空试验则在九月下旬结束整轮环境试验前进行。三组资料可以分别校验质量属性、结构对声学激励的响应、温变中的功能状态；试验场的最大温度或最大声压还要对照具体对象和施加时段。",
+        "sources": [
+          {
+            "title": "NASA · JPL 环境试验的原文与图注（10 月 13 日）",
+            "url": "https://www.nasa.gov/missions/moon-base/nasa-jpl-testing-readies-voyager-technologies-lander-for-moon-mission/"
+          },
+          {
+            "title": "NASA 影像库 · PIA26708，Griffin-1 热真空试验",
+            "url": "https://science.nasa.gov/photojournal/voyager-technologies-griffin-1-completes-environmental-testing-at-nasa-jpl/"
+          }
+        ]
+      }
     ]
   },
   {
     "id": "artemis-ii-science-data-2026",
-    "title": "Artemis II 月球科学数据与影像开放",
+    "title": "Artemis II 的影像、音频与 SPICE 几何内核可以从哪里取得？",
     "category": "公开数据",
     "date": "2026-10-07",
-    "summary": "NASA 于 10 月 7 日公开月球科学影像、音频、标注和任务文档；PDS 节点说明 SPICE bundle 延迟，不能把用户指南中的计划链接当作已可下载资料。",
-    "analysis": "NASA 新闻确认科学数据开放，PDS 节点进一步列出实际交付内容与 SPICE 内核延迟说明。用户指南描述了计划中的轨迹/姿态内核及引用标识，但在本次核查中其 NAIF 指定目录返回 404，因此影像可用与任务几何数据齐备必须分别判断。观测主要发生于 4 月 6 日月球飞掠，而 10 月 7 日是归档发布。即便以后取得内核，也需检查重构/预测类型、时段和相机姿态覆盖，不能把新闻配图或单一目录存在视为完整遥测可用。",
-    "implication": "本站研究建议：先按 PDS 产品标识选取少量图像和 XML 标签，整理时间、相机及处理等级，并对照音频与标注。将几何重建列为依赖内核发布和覆盖检查的后续步骤；暂用示意几何时明确标为假设，不把视觉匹配称作实飞轨迹验证。",
+    "summary": "十月首批影像与音频开放时，地学节点把 SPICE 标为延期。此次复核已在 PDS 总库和 NAIF 找到 1.0 版，读到了带覆盖范围的标签、33 项清单以及区分补缝与重构轨道的装载文件。",
+    "analysis": "PDS 地学节点的十月公告仍保留延迟说明。当前 PDS 总库登记了 urn:nasa:pds:artemis2_spice::1.0，NAIF 数据包标签与元内核 artemis2_v01.tm 均可读取。XML 给出的数据包覆盖从 4 月 2 日 01:58:21 至 4 月 10 日 23:53:25 UTC。具体相机姿态内核有各自的时间段。",
+    "implication": "复查影像时，先从这幅图自己的 PDS 标签取得曝光时刻与相机名，再选状态矢量和姿态内核。在官方元内核中，补缝 SPK 先于重构 SPK 列出。对于同一目标的重叠有效段，后装入的轨道段优先。想确认某个时刻取了哪一类数据，还须检查各段实际覆盖。",
     "source": {
       "title": "NASA · Releases Artemis II Lunar Science Data, Images",
       "url": "https://www.nasa.gov/blogs/missions/2026/10/07/nasa-releases-artemis-ii-lunar-science-data-images/"
@@ -751,13 +902,13 @@
       "Artemis II",
       "数据溯源"
     ],
-    "dateNote": "采用科学归档公开日，区别于 4 月 6 日观测和 4 月 11 日 00:07 UTC 返回。",
+    "dateNote": "10 月 7 日是首批科学档案公告日期。12 月 2 日香港时间是本站读取 SPICE 1.0 版的日期。所读数据包标签没有给出具体的上架日。",
     "relatedResources": [
       "nasa-pds",
       "spice",
       "nasa-ntrs"
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-12-02",
     "accessedAt": "2026-10-25 05:39:21 UTC",
     "publishedOn": "2026-10-07",
     "eventDate": "2026-10-07",
@@ -770,10 +921,66 @@
       {
         "title": "Artemis II Lunar Science Data User Guide",
         "url": "https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/artemis2_data_user_guide.pdf?emrc=6ac65c2316ac9"
+      },
+      {
+        "title": "NASA PDS · SPICE 数据包登记",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn:nasa:pds:artemis2_spice"
+      },
+      {
+        "title": "NAIF · 数据包版本 1.0 的 XML 标签",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/artemis2_spice/bundle_artemis2_spice_v001.xml"
+      },
+      {
+        "title": "NAIF · 科学内核清单 CSV",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/artemis2_spice/spice_kernels/collection_spice_kernels_inventory_v001.csv"
+      },
+      {
+        "title": "NAIF · artemis2_v01.tm 官方装载清单",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/artemis2_spice/spice_kernels/mk/artemis2_v01.tm"
       }
     ],
     "sourceIds": [
-      "nasa-news"
+      "nasa-news",
+      "pds-releases",
+      "naif-announcements"
+    ],
+    "technicalNotes": [
+      {
+        "title": "为什么两个 PDS 页面给出不同状态",
+        "detail": "地学节点在 10 月 7 日发布首批科学存档时列出了延期说明。复查时，总目录登记了该数据包 1.0 版，负责分发的 NAIF 节点提供 bundle XML、元内核及科学文件。",
+        "sources": [
+          {
+            "title": "PDS 地学节点 · 十月归档公告",
+            "url": "https://pds-geosciences.wustl.edu/missions/artemis2/index.htm"
+          },
+          {
+            "title": "NASA PDS · SPICE 数据包登记",
+            "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn:nasa:pds:artemis2_spice"
+          },
+          {
+            "title": "NAIF · 数据包版本 1.0 的 XML 标签",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/artemis2_spice/bundle_artemis2_spice_v001.xml"
+          }
+        ]
+      },
+      {
+        "title": "定位可复用的几何文件",
+        "detail": "从 XML 读取版本及数据包起止时刻，从内核集合清单取回 33 项唯一标识。元内核给出位置 SPK、姿态 CK、时钟 SCLK 及坐标系 FK 的实际装载顺序。",
+        "sources": [
+          {
+            "title": "NAIF · 数据包版本 1.0 的 XML 标签",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/artemis2_spice/bundle_artemis2_spice_v001.xml"
+          },
+          {
+            "title": "NAIF · 科学内核清单 CSV",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/artemis2_spice/spice_kernels/collection_spice_kernels_inventory_v001.csv"
+          },
+          {
+            "title": "NAIF · artemis2_v01.tm 官方装载清单",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/artemis2_spice/spice_kernels/mk/artemis2_v01.tm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -942,30 +1149,32 @@
   },
   {
     "id": "bepicolombo-rehearsal-2026",
-    "title": "BepiColombo 任务运行与故障演练",
-    "category": "仿真方法",
-    "date": "2026-07-10",
-    "summary": "ESA / JAXA 团队在继续执行巡航任务的同时，开展水星到达阶段的操作仿真与跨团队演练。",
-    "analysis": "报道中的仿真包含分离流程、时序协调、准备状态判定和异常处理；其中一次异常情景迫使团队中止并重新安排分离。它说明系统级仿真的验收目标不应只是一条平滑轨迹，还包括事件顺序、故障可见性和恢复操作。文中列出的后续到达计划是当时计划，本站不将其自动标记为已完成事件。",
-    "implication": "地面演练要覆盖决策权限和故障通报路径。举例来说，模拟控制组可以注入异常，值班团队则需在给定时间内判断继续还是中止，并让另一机构确认下一步。这份记录适合研究事件日志、交接与恢复步骤。",
+    "title": "BepiColombo 已入水星轨道，首圈周期从预计 58 小时变为 75 小时",
+    "category": "任务运行",
+    "date": "2026-11-23",
+    "summary": "11 月 21 日，MPO 与 Mio 组合体在水星近旁点火。点火提前结束，地面恢复通信后读到安全模式。ESA 随后公布了实测首圈周期，JAXA 确认两台轨道器均已绕水星飞行。",
+    "analysis": "ESA 报告点火于 18:24 UTC 开始，当时距水星表面约 635 km。软件问题使点火提前结束，首圈绕行用时约 75 小时。预定周期为 58 小时。团队根据定轨结果重新安排之后的机动，11 月 23 日的估计是无需增加点火次数。",
+    "implication": "重建抵达过程时，先在时间轴上记下点火开始、恢复通信和公布定轨结果。模拟可用计划与实测周期对照首圈，但原公告没有给出完整状态矢量，单一周期无法确定轨道的朝向、偏心率或探测器在任一时刻的位置。",
     "source": {
-      "title": "ESA · Training while flying: Inside BepiColombo's arrival simulations",
-      "url": "https://www.esa.int/Enabling_Support/Operations/Training_while_flying_Inside_BepiColombo_s_arrival_simulations"
+      "title": "ESA · 11 月 23 日入轨结果",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
     },
     "tags": [
-      "系统仿真",
-      "故障注入",
-      "任务状态机"
+      "BepiColombo",
+      "水星",
+      "定轨",
+      "任务演练",
+      "Mio"
     ],
-    "verifiedOn": "2026-11-20",
-    "accessedAt": "2026-10-25 04:55:02 UTC",
-    "dateNote": "采用官方报道发布日期；涉及任务计划时保留报道当时语境。",
+    "verifiedOn": "2026-12-02",
+    "dateNote": "ESA 11 月 23 日公布飞行结果，JAXA 于 24 日以日本时间说明同一事件。",
     "sourceIds": [
-      "esa-news"
+      "esa-news",
+      "jaxa"
     ],
-    "publishedOn": "2026-07-10",
-    "eventDate": "2026-10-29",
-    "eventDateNote": "7 月 10 日为原报道发布日期，10 月 29 日为最后一次模拟。11 月 21 日为当时计划的入轨日期。",
+    "publishedOn": "2026-11-23",
+    "eventDate": "2026-11-21",
+    "eventDateNote": "11 月 21 日 18:24 UTC 为入轨点火开始时刻，对应日本 11 月 22 日 03:24。",
     "additionalSources": [
       {
         "title": "ESA · 水星抵达运行日志（10 月 29 日条目）",
@@ -974,26 +1183,52 @@
       {
         "title": "ESA · 11 月 18 日的到达阶段安排",
         "url": "https://www.esa.int/media-advisories/media-invitation-briefing-on-bepicolombo-arrival-at-mercury-on-27-november"
+      },
+      {
+        "title": "ESA · Training while flying: Inside BepiColombo's arrival simulations",
+        "url": "https://www.esa.int/Enabling_Support/Operations/Training_while_flying_Inside_BepiColombo_s_arrival_simulations"
+      },
+      {
+        "title": "JAXA 宇宙科学研究所 · 11 月 24 日任务报告",
+        "url": "https://www.isas.jaxa.jp/topics/004695.html"
       }
     ],
     "technicalNotes": [
       {
-        "title": "从飞行中构型变化到最后一次演练",
-        "detail": "9 月 3 日转移模块实际分离。9 月 15 日，MPO 在新构型下首次同时开启所有科学仪器。10 月 29 日进行的最后一次模拟聚焦遮阳与接口结构 MOSIF 的分离；实际分离安排在 12 月。读运行日志时，训练完成、飞行器已执行和仍在计划中的动作应分别记日期。",
+        "title": "UTC 与日本时间为何差一天",
+        "detail": "UTC 加九小时得到日本标准时间。先换算时区，再比较两家机构的日期，才不会把同一次入轨当成两次事件。",
         "sources": [
           {
-            "title": "ESA · 水星抵达运行日志（10 月 29 日条目）",
-            "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+            "title": "ESA · 11 月 23 日入轨结果",
+            "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+          },
+          {
+            "title": "JAXA 宇宙科学研究所 · 11 月 24 日任务报告",
+            "url": "https://www.isas.jaxa.jp/topics/004695.html"
           }
         ]
       },
       {
-        "title": "11 月 20 日复查时，哪些事件仍在计划中",
-        "detail": "ESA 的 11 月 18 日公告将 9 月 3 日转移模块分离列为已发生事件。两台科学轨道器组成的组合体预定于 11 月 21 日被水星捕获，MPO 与 Mio 计划于 12 月 9–10 日分开，科学阶段预计 2027 年 4 月开始。公告所说的 11 月 27 日是媒体简报会日期。重建任务时间线时给预定事件保留状态字段，等待飞行结果更新。",
+        "title": "巡航构型与抵达构型",
+        "detail": "MTM 已在 9 月 3 日分离，MPO 接手推进和供电。10 月 29 日完成的是一次地面仿真。ESA 把两台科学轨道器分离排在 12 月 9–10 日，JAXA 写作日本时间 12 月 10 日。",
         "sources": [
           {
-            "title": "ESA · 11 月 18 日的到达阶段安排",
-            "url": "https://www.esa.int/media-advisories/media-invitation-briefing-on-bepicolombo-arrival-at-mercury-on-27-november"
+            "title": "ESA · 水星到达运行日志",
+            "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+          },
+          {
+            "title": "JAXA 宇宙科学研究所 · 11 月 24 日任务报告",
+            "url": "https://www.isas.jaxa.jp/topics/004695.html"
+          }
+        ]
+      },
+      {
+        "title": "按实测轨道修改下一次机动",
+        "detail": "不同阶段的记录有不同精度。ESA 已公开实际入轨以及周期的变化。飞行团队逐次完成定轨，据此设计下一段机动。完整点火曲线、每一时刻的姿态和轨道协方差需要另外的飞行产品。",
+        "sources": [
+          {
+            "title": "ESA · 11 月 23 日入轨结果",
+            "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
           }
         ]
       }
@@ -1036,26 +1271,76 @@
   },
   {
     "id": "hera-dsm-2026",
-    "title": "Hera 深空机动与有限推力建模",
-    "category": "轨道动力学",
-    "date": "2026-03-17",
-    "summary": "ESA 报道 Hera 完成深空机动：约四周内分三次主要点火及一次小修正，总速度改变量 367 m/s，消耗约 123 kg 推进剂。",
-    "analysis": "把这段任务简化为单次瞬时速度增量，可以支持早期方案分析，但会丢失点火时刻、有限推力方向、质量变化及中间测轨修正的作用。总速度增量与总推进剂消耗是约束，不足以唯一反推出发动机性能或完整控制指令。",
-    "implication": "本站研究建议：在同一初始状态和同一总速度增量下，对比单次脉冲、分次脉冲和有限推力三种教学模型，记录末端位置偏差与剩余质量；对公开总量的吻合只作为一致性检查。",
+    "title": "Hera 近看双小行星：可见光图像与热红外图相隔 11 秒",
+    "category": "行星观测",
+    "date": "2026-11-25",
+    "summary": "Hera 已从数十千米外观测 Didymos 和小卫星 Dimorphos。ESA 公布了物体表面形状及周围碎块的初步结果，也给出一对几乎同时拍到的可见光与热红外图。",
+    "analysis": "两幅对照图摄于 11 月 9 日。AFC 记录反射太阳光的明暗，TIRI 记录表面热辐射。小卫星在可见光阴影中隐去的部分，在热图上仍有轮廓。团队在 25 日通报中报告当时的距离约 25–30 km。该范围描述当期运行情况，不能直接作为 9 日每一张图的拍摄距离。",
+    "implication": "研究相同地貌时先记仪器、拍摄日和太阳照射方向。热红外图是带伪彩的发布图，ESA 在这幅图中没有给出数值色标。可以比较哪里较暖、哪里仍可见，若要量出开尔文温度，需要辐射定标与温度产品。",
     "source": {
-      "title": "ESA · Hera on course for asteroid rendezvous",
-      "url": "https://www.esa.int/Space_Safety/Hera/Hera_on_course_for_asteroid_rendezvous"
+      "title": "ESA · 11 月 25 日近距离观测结果",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact"
     },
     "tags": [
-      "有限推力",
-      "深空导航",
-      "模型保真度"
+      "Hera",
+      "Didymos",
+      "Dimorphos",
+      "热红外",
+      "AFC"
     ],
-    "verifiedOn": "2026-10-25",
-    "accessedAt": "2026-10-25 04:55:02 UTC",
-    "dateNote": "采用官方报道发布日期；涉及任务计划时保留报道当时语境。",
+    "verifiedOn": "2026-12-02",
+    "dateNote": "两幅图相隔 11 秒。三月的深空机动是此前的航行记录。",
     "sourceIds": [
       "esa-news"
+    ],
+    "publishedOn": "2026-11-25",
+    "additionalSources": [
+      {
+        "title": "ESA · Hera on course for asteroid rendezvous",
+        "url": "https://www.esa.int/Space_Safety/Hera/Hera_on_course_for_asteroid_rendezvous"
+      },
+      {
+        "title": "ESA · 11 月 9 日 AFC 与 TIRI 原始发布图",
+        "url": "https://www.esa.int/media/afc-and-tiri-images-of-didymos-and-dimorphos"
+      }
+    ],
+    "eventDate": "2026-11-09",
+    "eventDateNote": "11 月 9 日摄下这里并列的两幅图。11 月 25 日为 ESA 发布该对照图及近距离观测综述的日期。",
+    "technicalNotes": [
+      {
+        "title": "从地面光变到近距离形貌",
+        "detail": "地面观测测得 Dimorphos 的绕行周期缩短约 33 分钟。Hera 的近距离相机进一步提供表面形貌。两种数据分别约束周期与可见形状，读图时应区分。",
+        "sources": [
+          {
+            "title": "ESA · 11 月 25 日近距离观测结果",
+            "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact"
+          }
+        ]
+      },
+      {
+        "title": "三种仪器提供互补视角",
+        "detail": "AFC 提供灰度可见光影像，TIRI 对表面热辐射成像。Hyperscout H 在 25 个波段观测，长曝光画面使附近小块体更显眼。比较公开图像时要同时检查曝光与波段。",
+        "sources": [
+          {
+            "title": "ESA · 11 月 25 日近距离观测结果",
+            "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact"
+          },
+          {
+            "title": "ESA · 11 月 9 日 AFC 与 TIRI 原始发布图",
+            "url": "https://www.esa.int/media/afc-and-tiri-images-of-didymos-and-dimorphos"
+          }
+        ]
+      },
+      {
+        "title": "三月的机动记录",
+        "detail": "3 月 17 日的航行通报汇总了约四周内的三次主要点火和一次小修正，总速度改变量 367 m/s，消耗约 123 kg 推进剂。该段巡航的总量与 11 月近距离测量按阶段分别保存。",
+        "sources": [
+          {
+            "title": "ESA · Hera 三月深空机动",
+            "url": "https://www.esa.int/Space_Safety/Hera/Hera_on_course_for_asteroid_rendezvous"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1116,31 +1401,70 @@
   },
   {
     "id": "nisar-science-phase-2025",
-    "title": "NISAR 进入科学阶段与仪器定标",
+    "title": "NISAR 科学数据如何选版，哪些观测无法补回？",
     "category": "地球观测",
     "date": "2025-11-28",
-    "summary": "ISRO 发布 NISAR 科学阶段介绍，回顾大型反射面展开及 S 波段数据定标、成像参数调整。",
+    "summary": "ISRO 记录了雷达展开与定标，ASF 则按处理阶段列出可下载的 L 波段产品。11 月的已验证版从 0 级到 2 级开放。一个跨越 7 月与 8 月的永久仪器空档仍需从时间序列中标出。",
     "analysis": "文章将天线展开与科学数据定标分开说明：机械部署成功只是任务链的一环，成像还依赖指向、载荷配置和参考目标。它提到使用角反射器及雨林数据进行定标，说明漂亮的首幅图像背后需要可解释的观测模型和独立参考。对仿真研究，载荷性能不应只由轨道覆盖率决定，还应考虑姿态误差、观测几何与数据处理链如何影响最终产品。",
-    "implication": "本站研究建议：将大型展开结构状态、姿态指向与载荷观测条件拆成可验证模块；构建合成观测时保留几何、噪声和定标参数，并把定标样本与验证样本分开，避免在同一数据上同时拟合和宣称验证。",
+    "implication": "制作多时相序列时，为每幅输入保留采集时刻、产品级别与处理版本号 CRID。在空档两端分别核对极化与版本。永久采集空档可标为缺测，重新下载或重处理均无法恢复该段观测。",
     "source": {
       "title": "ISRO · NISAR Mission enters Science Phase",
       "url": "https://www.isro.gov.in/NISAR_Mission_Science_Phase.html"
     },
     "tags": [
       "NISAR",
-      "展开机构",
-      "定标"
+      "L 波段",
+      "SAR",
+      "CRID",
+      "数据缺口"
     ],
-    "dateNote": "采用官方报道发布日期；展开与首批成像发生于更早的 2025 年 8 月。",
+    "dateNote": "2025 年 11 月 28 日为 ISRO 科学阶段报道日期。ASF 的指南记载 2026 年 11 月 6 日开放已验证 L 波段数据。",
     "relatedResources": [
       "spice",
       "earthdata",
       "ansys-stk"
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-12-02",
     "accessedAt": "2026-10-25 04:53:32 UTC",
     "sourceIds": [
-      "isro"
+      "isro",
+      "asf-nisar"
+    ],
+    "technicalNotes": [
+      {
+        "title": "从试用产品到已验证产品",
+        "detail": "二月 BETA 用于熟悉资料，七月 PROVISIONAL 的 CRID 为 P05023。11 月 6 日开放的 VALIDATED 版初始 CRID 为 P05036，收录从 10 月 21 日起采集的 L 波段 0–2 级产品。ASF 仍把 3 级土壤湿度 SME2 的已验证版列为待发布。",
+        "sources": [
+          {
+            "title": "ASF · NISAR L 波段数据可用性",
+            "url": "https://nisar-docs.asf.alaska.edu/availability-overview/"
+          }
+        ]
+      },
+      {
+        "title": "缺测与版本更换分别处理",
+        "detail": "ASF 记录的永久仪器缺口从 7 月 27 日 22:03:25 UTC 至 8 月 10 日 00:55:27 UTC。另一些问题只影响特定模式或处理版本。先查观测时刻有没有落入永久空档，再查 CRID 对应的问题表。",
+        "sources": [
+          {
+            "title": "ASF · NISAR L 波段数据可用性",
+            "url": "https://nisar-docs.asf.alaska.edu/availability-overview/"
+          },
+          {
+            "title": "ASF · 已知问题与永久缺测",
+            "url": "https://nisar-docs.asf.alaska.edu/nisar-known-issues/"
+          }
+        ]
+      }
+    ],
+    "additionalSources": [
+      {
+        "title": "ASF · NISAR L 波段数据可用性",
+        "url": "https://nisar-docs.asf.alaska.edu/availability-overview/"
+      },
+      {
+        "title": "ASF · 已知问题与永久缺测",
+        "url": "https://nisar-docs.asf.alaska.edu/nisar-known-issues/"
+      }
     ]
   },
   {
@@ -1148,7 +1472,7 @@
     "title": "Proba-3 人造日食与编队导航",
     "category": "轨道动力学",
     "date": "2025-06-16",
-    "summary": "ESA 发布 Proba-3 首批日冕图像，展示双星精密编队形成遮光几何的任务效果。",
+    "summary": "2025 年 6 月首次公开的日冕图来自两颗卫星编队遮光。2026 年 2 月日冕仪卫星一度失联，团队恢复姿态后再次编队成像。两批影像把首次演示与故障恢复后的验证联系起来。",
     "analysis": "两个平台需要同时满足相对位置与太阳方向对齐，单看各自绝对轨道误差无法判断遮光是否成功。官方介绍的约 150 米间距、遮光盘和接收孔径将动力学、姿态、相对导航与光学目标连接起来。报道还区分地面监督下的自主编队和未来更完整的自主运行，因此不能把一次成功图像等同于所有工况都已验证。任务结果也为日冕数值模型提供新的对照资料。",
     "implication": "本站研究建议：建立双星相对运动与太阳几何教学场景，分离沿视线和横向误差，并以孔径是否位于阴影内作为任务指标。逐项加入测量噪声、控制延迟和微扰，展示误差如何传递到观测可用时长。",
     "source": {
@@ -1166,10 +1490,42 @@
       "nasa-42",
       "spice"
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-12-02",
     "accessedAt": "2026-10-25 04:53:32 UTC",
     "sourceIds": [
       "esa-news"
+    ],
+    "technicalNotes": [
+      {
+        "title": "先恢复链路，再检查科学仪器",
+        "detail": "日冕仪卫星在 2026 年 2 月 14–15 日期间出现异常。反作用轮卸载时发生的问题使卫星逐步失去姿态，太阳翼不再对日。3 月调查记录描述了故障链，重获通信与重新取得科学数据有不同的时间节点。",
+        "sources": [
+          {
+            "title": "ESA Proba-3 团队 · 二月故障调查",
+            "url": "https://blogs.esa.int/proba-3/2026/03/19/what-happened-to-the-coronagraph/"
+          }
+        ]
+      },
+      {
+        "title": "编队条件恢复后怎样确认科学能力",
+        "detail": "6 月 9 日 ESA 报告，恢复后的首次编队飞行已完成，ASPIICS 再次取得日冕图像。这为两颗星的遮光几何与载荷共同工作提供了在轨验证。",
+        "sources": [
+          {
+            "title": "ESA · 恢复编队后的日冕观测",
+            "url": "https://www.esa.int/articles/we-re-back-proba-3-ready-for-more-science"
+          }
+        ]
+      }
+    ],
+    "additionalSources": [
+      {
+        "title": "ESA Proba-3 团队 · 二月故障调查",
+        "url": "https://blogs.esa.int/proba-3/2026/03/19/what-happened-to-the-coronagraph/"
+      },
+      {
+        "title": "ESA · 恢复编队后的日冕观测",
+        "url": "https://www.esa.int/articles/we-re-back-proba-3-ready-for-more-science"
+      }
     ]
   },
   {

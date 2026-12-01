@@ -21,7 +21,8 @@ globalThis.FileReader=class{result=null;onloadend=null;onerror=null;readAsArrayB
  if(!batch.length)throw Error('No matching vehicle model');
  const indexPath=path.join(out,'index.json');
  const previous=requestedId?JSON.parse(await readFile(indexPath,'utf8')):null;
- if(previous && (previous.models.length!==vehicles.length || previous.models.some((entry,i)=>entry.id!==vehicles[i].id)))
+ const otherIds=list=>list.filter(row=>row.id!==requestedId).map(row=>row.id);
+ if(previous && JSON.stringify(otherIds(previous.models))!==JSON.stringify(otherIds(vehicles)))
    throw Error('The model catalogue changed. Run a full export to rebuild its index.');
  const exporter=new GLTFExporter(),index=[];
  for(const v of batch){const built=buildVehicleModel(v,new THREE.Plane(new THREE.Vector3(-1,0,0),0));
@@ -35,7 +36,7 @@ globalThis.FileReader=class{result=null;onloadend=null;onerror=null;readAsArrayB
   index.push({id:v.id,name:v.name,kind:v.model.kind,file:`/models/${v.id}.glb`,preview:`/models/${v.id}.webp`,record:`/models/${v.id}.json`,bytes:bytes.length,groups:built.parts.map(p=>p.id),sources:v.sources,classification:'研究示意模型，非制造CAD'});
   built.meshes.forEach(m=>m.geometry.dispose());built.materials.forEach(m=>m.dispose());
  }
- const models=previous?previous.models.map(entry=>entry.id===requestedId?index[0]:entry):index;
+ const models=previous?vehicles.map(v=>v.id===requestedId?index[0]:previous.models.find(entry=>entry.id===v.id)):index;
  await writeFile(indexPath,JSON.stringify({generatedOn:new Date().toISOString().slice(0,10),count:models.length,models},null,2));
  console.log(`Exported and checked ${index.length} GLB files (${(index.reduce((s,m)=>s+m.bytes,0)/1024/1024).toFixed(1)} MiB).`);
 }

@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-11-20",
+  "checkedOn": "2026-12-02",
   "entries": [
     {
       "id": "nasa-news",
@@ -20,10 +20,10 @@
     {
       "id": "jpl-news",
       "url": "https://www.jpl.nasa.gov/news/",
-      "code": 200,
+      "code": 403,
       "final": "https://www.jpl.nasa.gov/news/",
-      "title": "NASA JPL News – Latest Space Science & Missions | NASA Jet Propulsion Laboratory (JPL)",
-      "outcome": "opened"
+      "title": "",
+      "outcome": "inspect"
     },
     {
       "id": "esa-news",
@@ -86,7 +86,7 @@
       "url": "https://cnes.fr/presse",
       "code": 200,
       "final": "https://cnes.fr/presse",
-      "title": "Espace presse | CNES",
+      "title": "Espace presse | CNES journalistes50",
       "outcome": "opened"
     },
     {
@@ -101,6 +101,8 @@
       "id": "blue-origin",
       "url": "https://www.blueorigin.com/news",
       "code": 429,
+      "final": "https://www.blueorigin.com/news",
+      "title": "",
       "outcome": "inspect"
     },
     {
@@ -179,12 +181,16 @@
       "id": "aiaa-jgcd",
       "url": "https://arc.aiaa.org/journal/jgcd",
       "code": 403,
+      "final": "https://arc.aiaa.org/journal/jgcd",
+      "title": "",
       "outcome": "inspect"
     },
     {
       "id": "acta-astronautica",
       "url": "https://www.sciencedirect.com/journal/acta-astronautica",
       "code": 403,
+      "final": "https://www.sciencedirect.com/journal/acta-astronautica",
+      "title": "",
       "outcome": "inspect"
     },
     {
@@ -192,8 +198,8 @@
       "url": "https://link.springer.com/journal/42064",
       "code": 200,
       "final": "https://link.springer.com/journal/42064",
-      "title": "Home | Astrodynamics | Springer Nature Link",
-      "outcome": "opened"
+      "title": "Client Challenge",
+      "outcome": "inspect"
     },
     {
       "id": "hkxb",
@@ -207,6 +213,8 @@
       "id": "cja",
       "url": "https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics",
       "code": 403,
+      "final": "https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics",
+      "title": "",
       "outcome": "inspect"
     },
     {
@@ -220,8 +228,10 @@
     {
       "id": "hal",
       "url": "https://hal.science/",
-      "code": 403,
-      "outcome": "inspect"
+      "code": 200,
+      "final": "https://hal.science/",
+      "title": "Accueil - Archive ouverte HAL",
+      "outcome": "opened"
     },
     {
       "id": "zenodo",
@@ -252,8 +262,8 @@
       "url": "https://www.orekit.org/news.html",
       "code": 200,
       "final": "https://www.orekit.org/news.html",
-      "title": "Making sure you're not a bot!",
-      "outcome": "inspect"
+      "title": "News",
+      "outcome": "opened"
     },
     {
       "id": "tudat-releases",
@@ -330,10 +340,10 @@
     {
       "id": "nasaspaceflight",
       "url": "https://www.nasaspaceflight.com/",
-      "code": 200,
+      "code": 403,
       "final": "https://www.nasaspaceflight.com/",
-      "title": "NASASpaceFlight.com -",
-      "outcome": "opened"
+      "title": "",
+      "outcome": "inspect"
     },
     {
       "id": "ars-space",
@@ -444,7 +454,7 @@
       "url": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html",
       "code": 200,
       "final": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html",
-      "title": "Trick | ATutNumericSim.md",
+      "title": "Trick | ATutNumericSim.md trick | Trick Simulation Environment. Trick provides a common set of simulation capabilities and utilities to build simulations automatically.",
       "outcome": "opened"
     },
     {
@@ -458,9 +468,10 @@
     {
       "id": "usgs-landsat-products",
       "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
-      "code": null,
-      "outcome": "inspect",
-      "error": "TimeoutError"
+      "code": 200,
+      "final": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+      "title": "Landsat Collection 2 | U.S. Geological Survey",
+      "outcome": "opened"
     },
     {
       "id": "euclid-release-manual",
@@ -524,6 +535,14 @@
       "code": 200,
       "final": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
       "title": "CMR Search - API Documentation",
+      "outcome": "opened"
+    },
+    {
+      "id": "asf-nisar",
+      "url": "https://nisar-docs.asf.alaska.edu/availability-overview/",
+      "code": 200,
+      "final": "https://nisar-docs.asf.alaska.edu/availability-overview/",
+      "title": "Available NISAR Data - NISAR Data User Guide",
       "outcome": "opened"
     }
   ]

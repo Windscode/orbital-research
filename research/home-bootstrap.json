@@ -1,19 +1,19 @@
 {
   "briefings": [
     {
+      "id": "hera-dsm-2026",
+      "title": "Hera 近看双小行星：可见光图像与热红外图相隔 11 秒",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "bepicolombo-rehearsal-2026",
+      "title": "BepiColombo 已入水星轨道，首圈周期从预计 58 小时变为 75 小时",
+      "date": "2026-11-23"
+    },
+    {
       "id": "voyager-one-light-day",
       "title": "旅行者 1 号抵达一光日，地球收到了什么？",
       "date": "2026-11-19"
-    },
-    {
-      "id": "terra-data-transition",
-      "title": "Terra 将停止科学观测，怎样接续一条积雪时间序列？",
-      "date": "2026-11-18"
-    },
-    {
-      "id": "euclid-dr1-foundation",
-      "title": "Euclid 发布 DR1‑Foundation：从巡天图像选到具体产品",
-      "date": "2026-11-12"
     }
   ]
 }

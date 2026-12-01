@@ -13,7 +13,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const research=path.join(root,'research');
 const publicRoot=await realpath(path.join(root,'public'));
-const today=new Date().toISOString().slice(0,10);
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const readJson=async filename=>JSON.parse(await readFile(path.join(research,filename),'utf8'));
 const researchFiles=await readdir(research);
 const mediaFiles=researchFiles.filter(name=>/^media-[a-z0-9-]+\.json$/.test(name)).sort();

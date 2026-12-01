@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tess-ground-test",
+    "title": "TESS · 太阳翼地面展开试验",
+    "src": "/data/tess-photometry/tess-deployment.webp",
+    "alt": "TESS 在洁净室中向两侧展开太阳翼，机身包覆银色隔热材料",
+    "caption": "2018 年 2 月 21 日，肯尼迪航天中心在地面验证两翼展开。照片中的隔热覆盖和支撑工装属于测试环境，难以据此辨认飞行时的镜面和内部设备。",
+    "credit": "NASA / Leif Heimbold",
+    "kind": "实拍影像",
+    "vehicleIds": [
+      "tess"
+    ],
+    "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114",
+    "assetUrl": "https://images-assets.nasa.gov/image/KSC-20180221-PH_LCH01_0114/KSC-20180221-PH_LCH01_0114~orig.JPG",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "NASA 发布的地面试验照片。保留作者署名，本地 WebP 为整幅缩放版本。",
+    "verifiedOn": "2026-12-02",
+    "fit": "contain"
+  }
+]

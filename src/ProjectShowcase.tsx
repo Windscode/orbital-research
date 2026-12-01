@@ -1,7 +1,8 @@
 import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
 import boardReview from '../research/project-review-v18.json';
-import review from '../research/project-review-v19.json';
+import recordingReview from '../research/project-review-v19.json';
+import review from '../research/project-review-v20.json';
 import {assetUrl} from './assetUrl';
 import './project-casebook.css';
 
@@ -14,10 +15,12 @@ const HistoricalFigure = lazy(()=>import('./ProjectTechnical').then(module=>({de
 const ReferenceSections = lazy(()=>import('./ProjectReferenceSections'));
 const BoardStudy = lazy(()=>import('./ProjectBoardStudy'));
 const RecordingStudy = lazy(()=>import('./ProjectRecordingStudy'));
+const SwingStudy = lazy(()=>import('./ProjectSwingStudy'));
 
 const groups = [
   {label:'项目概况',icon:NotebookPen,sections:[{id:'overview',label:'项目概况'}]},
   {label:'工程记录',icon:BookOpen,sections:[
+    {id:'swing-inertia',label:'摆架惯量试验'},
     {id:'recording-comparison',label:'设备记录对读'},
     {id:'board-probes',label:'电路板测点'}, {id:'board-contacts',label:'铜面与胶层'},
     {id:'thermal-memory',label:'温度场与内存'}, {id:'file-identity',label:'文件摘要与装配'},
@@ -46,6 +49,8 @@ function subscribe(notify:()=>void) {
 
 const getProjectHash=()=>location.hash;
 const otherCases=[
+  {id:'swing-inertia',date:'2026-12-01',title:'用两处支点量出摆架的转动惯量',
+    text:'把公开实验的三对振荡读数与装配 CAD 摆在一起，核查改变铝框的密度为什么会让两个支点的周期一长一短。'},
   {id:'recording-comparison',date:'2026-11-20',title:'三份电路板记录，哪一份能定位 Q2 芯片？',
     text:'按通道对读三代归档。可单独取出两帧的读数和区间量，检查温度错标、缺测与反向热量。'},
   {id:'board-probes',date:'2026-11-19',title:'沿板上走线找到十一处器件测点',
@@ -66,13 +71,13 @@ function ProjectOverview() {
   return <>
     <section className="pc-masthead">
       <div><p className="pc-dateline">个人研究项目 · C++20 / Unreal Engine 5</p><h1>Aerospace<wbr/>SimUE</h1>
-        <h2>星载设备的电热仿真与回放</h2>
-        <p>电阻的热怎样传到支架？两份温度读数能否追到同一颗芯片？AerospaceSimUE 用 C++ 计算装配的电、热与力学状态，在 Unreal 中回放。这里保留电路板地面工况的读数、电池互连的逐件热量，以及大网格读入时留下的失败记录。</p>
-        <div className="pc-leading-links"><a href={projectHref('recording-comparison')}>对读三份地面板卡归档<ArrowRight size={16}/></a>
+        <h2>装配计量、星载设备仿真与遥测回放</h2>
+        <p>AerospaceSimUE 在 C++ 中计算装配的质量、电和热，在 Unreal 编辑器中检查几何、比较材料输入、回放设备记录。这里可以把地面摆架的预测与六次实测对读，也可以沿星载计算机板上的一条走线，找到当时记录温度的器件。</p>
+        <div className="pc-leading-links"><a href={projectHref('swing-inertia')}>查看摆架与六次实测<ArrowRight size={16}/></a>
           <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
-      </div><a className="pb-cover" href={projectHref('board-probes')}><figure><div className="pb-cover-plane">
-        <img src={assetUrl('/data/project-board-thermal/probe-layout.webp')} width="1008" height="728" alt="AcubeSAT 顶层板布局局部，可见铜线、过孔与器件焊盘。"/>
-        </div><figcaption><span>AcubeSAT 星载计算机板<small>SpaceDot 公开布局 · AerospaceSimUE 器件测点记录</small></span><ArrowUpRight size={18}/></figcaption></figure></a>
+      </div><a className="pb-cover" href={projectHref('swing-inertia')}><figure><div className="pb-cover-plane pc-swing-cover">
+        <img src={assetUrl('/data/project-swing/specimen.webp')} width="1400" height="1050" alt="FloWave 实验室内，一件红色开口六角试件放在摆架底部横梁上。"/>
+        </div><figcaption><span>FloWave 摆架上的六角试件<small>Gabl 等，爱丁堡大学 · 原始实验照片，CC BY 4.0</small></span><ArrowUpRight size={18}/></figcaption></figure></a>
     </section>
     <section className="pc-overview-body">
       <div><h2>工程手记</h2><div className="pc-case-rows">{otherCases.map(item=><a key={item.id} href={projectHref(item.id)}>
@@ -83,7 +88,7 @@ function ProjectOverview() {
         <p>代码里有一条调用路径、一个小模型通过了对照、完整装配成功读入，分别回答不同的问题。沿以下两个入口，可以核查某一项结果究竟覆盖到了哪一步。</p>
         <a href={projectHref('pipeline')}>跟一次仿真步，看状态如何提交<ArrowRight size={15}/></a>
         <a href={projectHref('validation')}>查运行输入、断言与原始数值<ArrowRight size={15}/></a>
-        <p className="pc-aside-scope">目前有装配读入、局部多物理场计算和有限工况的验证记录。完整任务的连续运行仍在研究中。</p>
+        <p className="pc-aside-scope">摆架记录对应地面计量，板卡记录对应地面热工况。每项手记单列试件、数据时间和工程版本，便于回到同一次运行。</p>
       </aside>
     </section>
   </>;
@@ -121,21 +126,22 @@ export default function ProjectShowcase() {
         return response.json();
       };
       const [{default:report},{default:conductors},{default:materials},{default:technical},{default:fieldReview},
-        boardObservations,recordings,comparisonFixtures]=await Promise.all([
+        boardObservations,recordings,comparisonFixtures,swingMeasurements]=await Promise.all([
         import('../research/project-deep-dive.json'),import('../research/project-review-v16.json'),
         import('../research/project-review-v15.json'),import('../research/project-technical-v11.json'),
         import('../research/project-review-v17.json'),loadData('project-board-thermal/observations.json'),
-        loadData('project-recordings/board-recordings.json'),loadData('project-recordings/channel-fixtures.json')
+        loadData('project-recordings/board-recordings.json'),loadData('project-recordings/channel-fixtures.json'),
+        loadData('project-swing/measurements.json')
       ]);
       const {siteCorrections:conductorEdits,presentationRecommendations:editorialNotes,...conductorRecord}=conductors;
       const {siteCorrections:materialEdits,...materialRecord}=materials;
       const record={
-        format:'orbital-project-notes',version:4,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
-        currentReview:review,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
+        format:'orbital-project-notes',version:5,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
+        currentReview:review,swingMeasurements,recordingReview,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
         overview:{title:report.title,scope:review.scope,archive:report.overview},
         architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,scenarios:report.scenarios,
         validation:report.validation,limitations:report.limitations,nextExperiments:report.nextExperiments,
-        stories:technical.stories,evidence:[...review.evidence,...boardReview.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
+        stories:technical.stories,evidence:[...review.evidence,...recordingReview.evidence,...boardReview.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
       };
       const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
       const link=document.createElement('a');
@@ -153,6 +159,7 @@ export default function ProjectShowcase() {
   function panel() {
     switch(section) {
       case 'overview':return <ProjectOverview/>;
+      case 'swing-inertia':return <SwingStudy params={parameters}/>;
       case 'recording-comparison':return <RecordingStudy params={parameters}/>;
       case 'board-probes':return <BoardStudy view="probes"/>;
       case 'board-contacts':return <BoardStudy view="contacts"/>;

@@ -1,0 +1,43 @@
+{
+  "fetchedAt": "2026-12-01T16:37:28Z",
+  "timeZone": "Asia/Hong_Kong",
+  "interval": {
+    "from": "2026-11-24T00:00:00Z",
+    "through": "2026-12-01T16:00:00Z"
+  },
+  "point": {
+    "lon": 85,
+    "lat": 32,
+    "tile": "h25v05"
+  },
+  "queries": [
+    {
+      "file": "terra-2026-12-02.json",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2565093311-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50",
+      "sha256": "073e1b28b66f413befa8bb4f2763d509c46fd5a5aee6a5691248f04187d0a445",
+      "platform": "Terra",
+      "hits": 6
+    },
+    {
+      "file": "aqua-2026-12-02.json",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C3091256524-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50",
+      "sha256": "af47d49ffe9f4fe3a97d8aac53e680c375263a3b367dec1c0ce715d3fa1c32a6",
+      "platform": "Aqua",
+      "hits": 6
+    }
+  ],
+  "swaths": [
+    {
+      "file": "G4433983519-LANCEMODIS.json",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4433983519-LANCEMODIS/1.umm_json",
+      "sha256": "80e33b1380c094da9070cbc5aaf1c330078f7cb91ffe0a19aa94d380d540a503",
+      "stream": "nrt"
+    },
+    {
+      "file": "G4433869102-LAADS.json",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4433869102-LAADS/1.umm_json",
+      "sha256": "0f7ecdfb4110ca2eb26306031a078244df7114410f9ad5906346c21fa444c7a1",
+      "stream": "standard"
+    }
+  ]
+}

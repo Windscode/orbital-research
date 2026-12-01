@@ -1,9 +1,13 @@
 export const studies=[
+ {id:'tess',group:'公开数据',field:'空间测光',title:'TESS：一颗恒星的 28 个像元',question:'去掉光斑中心，WASP-18 的亮度和凌星降幅各变多少？',input:'两份 SPOC DR42 FITS，223 帧 11 × 11 像元和独立光变记录',output:'逐像元孔径、SAP 与 PDCSAP 对照、两个时间窗口的中位数',files:'FITS 节选 · CSV · Python',keywords:'WASP-18b TIC 100100827 TESS CCD 测光 相机 恒星 凌星 Astropy',href:'#/research?view=tess',accent:'copper'},
+ {id:'laser-ranging',group:'公开数据',field:'卫星测地',title:'LAGEOS-1：三座测站的激光回波',question:'同一颗反射球经过三座测站，标准点的时间和斜距如何读取？',input:'ILRS 的三组 CRD 标准点和下里逐发回波',output:'逐站核对往返光时、采样历元与斜距',files:'CRD · ILRS 标准点',keywords:'LAGEOS 激光 测距 标准点 MOBLAS 下里 筑波',href:'#/lab?experiment=laser-ranging',accent:'teal'},
+ {id:'swing-inertia',group:'估计与验证',field:'个人项目 · 惯量试验',title:'摆架的六次自由振荡',question:'改换悬挂支点后，摆动周期能告诉我们哪些质量属性？',input:'FloWave 摆架 CAD、两处支点各三次试验的拟合结果',output:'配对估计质心与惯量，核对测量和网格模型的差异',files:'公开 CAD · 论文表格 · 复算',keywords:'AerospaceSimUE 摆架 STL CAD 惯量 FloWave 转动惯量 摆锤',href:'#/project?section=swing-inertia',accent:'copper'},
+ {id:'mission-desk',group:'任务与系统',field:'任务追踪',title:'从公告追到任务实绩',question:'水星捕获、近距成像和卫星数据停更，各有哪些后续证据？',input:'BepiColombo、Hera、Terra 和 Voyager 的任务公告与产品目录',output:'核对事件日期、公告日期，跟读任务后续证据',files:'机构原文 · 任务时间线',keywords:'BepiColombo Hera Terra Voyager 水星 Didymos 任务追踪',href:'#/intelligence?view=missions&mission=bepicolombo',accent:'teal'},
  {id:'space-weather',keywords:'GOES-18 XRS EXIS GFZ Kp ap AP SDO NOAA 太阳耀斑 空间天气 地磁暴 磁暴 X8.7',group:'公开数据',field:'太阳与地球',title:'2024 年 5 月的耀斑与地磁暴',question:'太阳辐照度达到峰值时，地磁统计的三小时区间实际是多少？',input:'GOES-18 三个科学版分钟文件和 GFZ 五日三小时定值',output:'逐分钟软 X 射线通量、质量和样本数，以及该时刻所属的地磁区间',files:'netCDF · 原始 JSON · CSV · Python',href:'#/research?view=space-weather',accent:'copper'},
  {id:'mars-seis',keywords:'InSight SEIS Marsquake S0173a QuakeML StationXML miniSEED P波 S波 pymseed 火星 地震',group:'公开数据',field:'行星地震学',title:'InSight 地震仪记录到的 S0173a',question:'三轴的原始计数和地震目录中的两次到时怎样对齐？',input:'三通道 miniSEED、StationXML 与 MQS 事件目录',output:'按首选震源读取 P 和 S 到时，比较未定标计数与基线变化',files:'miniSEED · StationXML · QuakeML',href:'#/resources?task=mars-seis',accent:'teal'},
  {id:'viking-camera',keywords:'Viking 1 Camera 2 EDR 12A001-BB1 12A002-SUR 像元 维京 火星海盗 着陆 脚垫',group:'公开数据',field:'火星表面成像',title:'维京一号的头两幅地表图像',question:'第一台相机扫到了脚下的什么，哪一列没有收到读数？',input:'两份 PDS 着陆相机影像、图像标签和飞前手册',output:'打开近景与全景，回读指定行列的归档灰度',files:'原幅像元 · PDS 标签 · 型号构型',href:'#/vehicles?read=vehicle%2Fviking-1-lander',accent:'copper'},
  {id:'project-recordings',keywords:'AerospaceSimUE AcubeSAT PCB 区间能量 温度 回放 H1 有符号 能量 36 归档',group:'估计与验证',field:'个人项目 · 板卡记录',title:'AerospaceSimUE 板卡的三代运行归档',question:'72 个端点数值都相同，两帧之间的热量还能认出来吗？',input:'三个历史归档的精选工程输入、读数及回归反例',output:'比较两个时刻与间隔数据，查看单位、方向、质量和测点身份',files:'工程摘录 · 归档对比 · Python',href:'#/project?section=recording-comparison',accent:'copper'},
- {id:'terra-product',keywords:'Terra Aqua MODIS MOD10A1 MYD10A1 CMR UMM-G NSIDC 积雪 颗粒 h25v05',group:'公开数据',field:'地球观测归档',title:'Terra 停更前后的积雪产品',question:'同一天、同一格网的两份积雪产品，目录里能核实哪些信息？',input:'任务公告、两个产品说明和两份 CMR 颗粒元数据',output:'同日瓦片的观测覆盖、生产历元与科学文件校验值',files:'CMR UMM-G · Terra 与 Aqua 产品记录',href:'#/intelligence?read=briefing%2Fterra-data-transition',accent:'teal'},
+ {id:'terra-product',keywords:'Terra Aqua MODIS MOD10A1 MYD10A1 CMR UMM-G NSIDC 积雪 颗粒 h25v05',group:'公开数据',field:'地球观测归档',title:'从 Terra 条带查到日积雪产品',question:'同一天、同一格网的两份积雪产品，目录里能核实哪些信息？',input:'12 月 1 日 MODIS L1B 条带、两份日积雪查询与同日瓦片目录',output:'区分仪器条带、派生产品的最新观测日、生产历元与目录快照',files:'CMR UMM-G · Terra 与 Aqua 产品记录',href:'#/intelligence?read=briefing%2Fterra-data-transition',accent:'teal'},
  {id:'apollo-descent',keywords:'Apollo 11 Eagle LM-5 Apollo guidance computer AGC LGC 1201 1202 P63 P64 CAPCOM GOSS GET PDI 阿波罗 登月舱 飞行日志',group:'任务与系统',field:'飞行记录',title:'阿波罗 11 号：鹰号下降时的五次告警',question:'Apollo 11 的四次 1202 和一次 1201，分别能在任务报告和地空通话中找到什么？',input:'任务报告表 5-I、技术地空通话、MIT 仪器实验室备忘录',output:'逐次对齐表格、点火后约时与通话，核对事件和发言的区别',files:'扫描原页 · 通话摘录 · NASA 音频 · CSV',href:'#/research?view=apollo11',accent:'copper'},
  {id:'rosetta-philae',keywords:'Rosetta Philae ESA OSIRIS NAC NAVCAM Abydos Agilkia 67P 辐亮度 菲莱',group:'公开数据',field:'彗星成像',title:'罗塞塔：在原始影像中找菲莱',question:'贴在彗核阴影里的亮点如何辨认？换一种显示拉伸，轮廓还在吗？',input:'OSIRIS 窄角相机已定标 FITS 与 PDS 标签、NAVCAM 定位照片',output:'曝光起始时刻，原幅像元与局部辐亮度，照片与模型的构型差异',files:'FITS 原产品 · 实拍定位 · 局部读数',href:'#/vehicles?read=vehicle%2Frosetta',accent:'teal'},
  {id:'lunar-frames',keywords:'LRO LOLA DE440 PA DE421 ME reflector LLR GIS 反射器 地形 高程 覆盖',group:'公开数据',field:'月面测绘',title:'同一台月面反射器，为什么落在不同像元？',question:'从月固坐标到高程栅格，漏掉一次参考系转换会走偏多远？',input:'五座反射器的坐标表、月球姿态内核、LOLA 高程与覆盖数据',output:'换算前后的位置误差、实际地形像元与测点覆盖',files:'SPICE · PROJ · GDAL / GeoTIFF',href:'#/resources?task=lunar-frames',accent:'teal'},
@@ -30,4 +34,16 @@ export const studies=[
 export function filterStudies(group:string,query:string){
  const terms=query.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
  return studies.filter(s=>{const text=[s.id,s.title,s.question,s.input,s.output,s.files,s.field,s.group,s.keywords].join(' ').normalize('NFKC').toLocaleLowerCase();return (group==='全部'||s.group===group)&&terms.every(t=>text.includes(t));});
+}
+
+type SearchPage={id:string;title:string;summary:string;searchText:string;label:string;page:string};
+/** One result per canonical study route. Retain search vocabulary of legacy entries. */
+export function studySearchEntries(extras:SearchPage[]) {
+ const indexed=new Set(studies.map(s=>s.href.slice(2)));
+ return [...studies.map(s=>{
+   const page=s.href.slice(2),alias=extras.find(entry=>entry.page===page);
+   return {id:'study-'+s.id,title:s.title,summary:s.question,page,
+     searchText:[s.field,s.input,s.output,s.files,s.keywords,s.id,alias?.title,alias?.searchText].join(' '),
+     label:alias?.label||(page.startsWith('lab')?'交互实验':page.startsWith('project')?'个人项目':s.group==='公开数据'?'公开数据研究':'研究专题')};
+ }),...extras.filter(entry=>!indexed.has(entry.page))];
 }

@@ -1,0 +1,14 @@
+{
+  "tp": {
+    "name": "tess2018234235059-s0002-0000000100100827-0121-s_tp.fits",
+    "url": "https://stpubdata.s3.amazonaws.com/tess/public/tid/s0002/0000/0001/0010/0827/tess2018234235059-s0002-0000000100100827-0121-s_tp.fits",
+    "bytes": 48355200,
+    "sha256": "e85db6d4f2630330921709c2e0fdc5c4d4628c25fd02d59f5f42960c94399599"
+  },
+  "lc": {
+    "name": "tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "url": "https://stpubdata.s3.amazonaws.com/tess/public/tid/s0002/0000/0001/0010/0827/tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "bytes": 2004480,
+    "sha256": "9e83d10406a7ee0274409cd19f39857abbadfbe907e0a1f033d18c00136b0c7b"
+  }
+}

@@ -1,0 +1,279 @@
+.tess-study {
+  padding-block: 32px 64px;
+}
+.tess-intro,
+.tess-tools,
+.tess-evidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 60px);
+}
+.tess-intro {
+  align-items: center;
+  margin-bottom: 30px;
+}
+.tess-intro h1 {
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  margin: 12px 0 18px;
+}
+.tess-intro small,
+.tess-console-top span,
+.tess-pixread,
+.tess-values dd {
+  font-family: var(--font-mono, monospace);
+}
+.tess-intro p,
+.tess-evidence p,
+.tess-tools p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #bccbc9;
+}
+.tess-intro figure {
+  margin: 0;
+}
+.tess-intro img {
+  width: 100%;
+  max-height: 270px;
+  object-fit: cover;
+}
+.tess-intro figcaption {
+  font-size: 13px;
+  color: #b5bcbc;
+  margin-top: 5px;
+}
+.tess-console {
+  background: #122329;
+  border: 1px solid #355052;
+  color: #f0f1e9;
+  border-radius: 6px;
+  padding: clamp(16px, 2.5vw, 36px);
+}
+.tess-console-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #405357;
+  padding-bottom: 15px;
+}
+.tess-console h2,
+.tess-console h3 {
+  margin: 0;
+  color: #faf5e7;
+}
+.tess-tools {
+  grid-template-columns: minmax(245px, 0.76fr) minmax(0, 1.45fr);
+  padding-top: 25px;
+}
+.tess-tools p {
+  margin: 8px 0 18px;
+}
+.tess-pixels {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  width: min(100%, 336px);
+  gap: 2px;
+  background: #263237;
+  padding: 3px;
+  border: 1px solid #506366;
+}
+.tess-pixels button {
+  border: 1px solid transparent;
+  border-radius: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  position: relative;
+}
+.tess-pixels button[aria-pressed='true'] {
+  border-color: #fce0a6;
+}
+.tess-pixels button:focus-visible {
+  z-index: 1;
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+.tess-pixread {
+  font-size: 13px;
+  margin: 8px 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tess-buttons,
+.tess-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tess-buttons button,
+.tess-legend select {
+  background: #20393d;
+  color: #f4f2df;
+  border: 1px solid #627a7b;
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 9px;
+  border-radius: 3px;
+}
+.tess-legend {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.tess-legend span {
+  color: #ffd098;
+}
+.tess-legend span:before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  margin-right: 5px;
+  border-top: 2px dashed currentColor;
+  vertical-align: middle;
+}
+.tess-legend label {
+  color: #a0e3e5;
+}
+.tess-curve {
+  width: 100%;
+  margin-top: 15px;
+  overflow: visible;
+}
+.tess-curve text {
+  fill: #cad7d0;
+  font: 10px monospace;
+}
+.tess-slider {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 8px 0 17px;
+  font-size: 14px;
+}
+.tess-slider input {
+  width: 100%;
+  accent-color: #f3b66b;
+}
+.tess-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #435354;
+}
+.tess-values dt {
+  font-size: 14px;
+  color: #c5d0c8;
+}
+.tess-values dd {
+  font-size: clamp(17px, 2.2vw, 28px);
+  margin: 4px 0;
+}
+.tess-values small {
+  font-size: 13px;
+}
+.tess-evidence {
+  margin-top: 38px;
+  grid-template-columns: 1.45fr 0.8fr;
+}
+.tess-evidence h2 {
+  margin-top: 0;
+}
+.tess-evidence h3 {
+  margin: 22px 0 4px;
+}
+.tess-evidence p {
+  margin: 6px 0 12px;
+}
+.tess-evidence aside {
+  border-left: 1px solid #485451;
+  padding-left: 24px;
+}
+.tess-evidence a {
+  display: block;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #a7d9d6;
+}
+.tess-evidence code {
+  white-space: normal;
+}
+.tess-console button {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .tess-intro,
+  .tess-tools,
+  .tess-evidence {
+    grid-template-columns: 1fr;
+  }
+  .tess-study {
+    padding-top: 18px;
+  }
+  .tess-intro img {
+    max-height: 220px;
+  }
+  .tess-evidence aside {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid #485451;
+    padding-top: 18px;
+  }
+  .tess-console-top span {
+    font-size: 13px;
+  }
+  .tess-pixels {
+    margin-inline: auto;
+  }
+  .tess-console {
+    padding: 16px;
+  }
+  .tess-tools {
+    gap: 30px;
+  }
+}
+
+.tess-intro p,
+.tess-evidence p {
+  color: #414f4a;
+}
+.tess-intro figcaption {
+  color: #53635e;
+}
+.tess-evidence aside {
+  border-color: #bcc5b9;
+}
+.tess-evidence a {
+  color: #205d55;
+}
+.tess-evidence code {
+  color: #244942;
+}
+.tess-study h1,
+.tess-evidence h2,
+.tess-evidence h3 {
+  color: #1e3530;
+}
+.study-bookmark {
+  border-color: #75827a;
+  color: #2c4940;
+}
+.tess-export {
+  display: inline-block;
+  color: #eff2df;
+  border: 1px solid #678181;
+  background: #20393d;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.tess-export:disabled {
+  opacity: 0.55;
+}

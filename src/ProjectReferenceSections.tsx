@@ -3,12 +3,13 @@ import {ArrowRight,ArrowUpRight,ChevronDown,FileCode2,Search} from 'lucide-react
 import report from '../research/project-deep-dive.json';
 import fieldReview from '../research/project-review-v17.json';
 import boardReview from '../research/project-review-v18.json';
-import latest from '../research/project-review-v19.json';
+import recordingReview from '../research/project-review-v19.json';
+import latest from '../research/project-review-v20.json';
 
 const statusLabels: Record<string,string> = {
   implemented:'源码已实现','test-code':'测试代码',recorded:'运行记录',planned:'拟做实验','not-found':'待确认',
 };
-const newEvidence = [...latest.evidence,...boardReview.evidence,...fieldReview.evidence];
+const newEvidence = [...latest.evidence,...recordingReview.evidence,...boardReview.evidence,...fieldReview.evidence];
 const evidence = [...newEvidence,...report.evidence.map(record=>({...record,section:''}))];
 
 function Status({value}:{value:string}) {
@@ -134,7 +135,7 @@ function Scenarios() {
 
 function Validation() {
   const [filter,setFilter]=useState('all');
-  return <section id="project-validation"><Heading title="验证与对照数据" description="工程日志给出一次运行的输入、时间和结果。测试代码说明程序在检查什么。可按这两类依据筛选。"/>
+  return <section id="project-validation"><Heading title="验证与对照数据" description="摆架条目可回查论文里的六次释放和两档网格的复算值，板卡条目可追到器件、采样时刻与记录格式。运行结果和测试用例分别列出。"/>
     <div className="proj-validation-filter" role="group" aria-label="验证证据类型">
       {[['all','全部'],['recorded','运行记录'],['test-code','测试代码']].map(([id,label])=><button key={id} onClick={()=>setFilter(id)} aria-pressed={filter===id} className={filter===id?'active':''}>{label}</button>)}
     </div>
@@ -163,7 +164,7 @@ function Evidence({entry}:{entry:string}) {
     }
   },[entry]);
   return <section id="project-evidence"><Heading title="实现与记录索引" description="按模块查找一项结论，展开可查其依据与适用范围。"/>
-    <label className="proj-evidence-search"><Search size={17}/><input aria-label="筛选项目实现说明" placeholder="搜索温度场、积分器、摘要…" value={query} onChange={event=>setQuery(event.target.value)}/>
+    <label className="proj-evidence-search"><Search size={17}/><input aria-label="筛选项目实现说明" placeholder="搜索摆架、密度、温度场、积分器…" value={query} onChange={event=>setQuery(event.target.value)}/>
       <span>{matched.length} / {evidence.length}</span></label>
     <div className="proj-evidence-list">{matched.map(e=>
       <details key={e.id} id={'evidence-'+e.id} ref={e.id===entry?linked:undefined}>
@@ -176,7 +177,8 @@ function Evidence({entry}:{entry:string}) {
 
 function Limits() {
   return <section id="project-limitations" className="proj-future"><div>
-    <Heading title="工程范围" description="旧版档案保留各项限制所处的工程背景。11 月的器件测点、接合换热和整个温度场的运行范围可在工程手记中核查。"/>
+    <Heading title="工程范围" description={'下列条目保留 '+report.reviewedAt+' 版工程背景。此后的器件测点、接合换热以及 12 月摆架实测的适用范围，可在对应手记中核查。'}/>
+    <a href="#/project?section=swing-inertia" className="pc-limits-link">地面摆架的两轴观测与材料假设 <ArrowUpRight size={14}/></a>
     {report.limitations.map(item=><details key={item.id}><summary>{item.title}<ChevronDown size={14}/></summary>
       <p>{item.detail}</p><EvidenceLinks ids={item.evidenceIds}/></details>)}</div><div>
     <Heading title="拟做实验" description="这些研究安排保留问题、方法和需要准备的条件。"/>

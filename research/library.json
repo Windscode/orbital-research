@@ -5232,5 +5232,118 @@
       "要读的是仪器计数、校准后的速度，还是事件目录中的人工拾取？",
       "记录起始时刻是否与元数据有效期相交？"
     ]
+  },
+  {
+    "id": "astropy-fits",
+    "title": "Astropy · FITS 表与图像",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "accessModel": "open",
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "url": "https://www.astropy.org/",
+    "docsUrl": "https://docs.astropy.org/en/stable/io/fits/usage/table.html",
+    "sourceTitle": "Astropy Project · 项目与文档",
+    "verifiedOn": "2026-12-02",
+    "tags": [
+      "FITS",
+      "SPOC",
+      "天文",
+      "数据格式"
+    ],
+    "workflow": [
+      "读取数据",
+      "核查产品",
+      "复算观测"
+    ],
+    "summary": "检查 FITS 的头部、二进制表和掩码，逐列读取带单位的科学数据。本站用它重建了 WASP-18 的 223 帧观测。",
+    "details": "同一 FITS 可在主 HDU 中存放目标标识，在表扩展中存放每帧的二维浮点数组。读取 TESS 时应按扩展名称和列名查找，保留时间精度。把列数组摊平便于画图，但也会遗失列顺序和坐标，因此复算包仍保留三种原生扩展。",
+    "inputs": "二进制 FITS 表或图像，及其列格式、时间和坐标头。",
+    "outputs": "可寻址的表列、像元数组、头卡和带扩展的 FITS 节选。",
+    "limitations": "库负责格式和单位表达。天体事件识别、产品校正和质量筛选须由具体任务定义。",
+    "usageEvidence": [
+      {
+        "organization": "Astropy Project",
+        "context": "官方表格手册展示字段取值、列定义和表扩展读写。",
+        "sourceUrl": "https://docs.astropy.org/en/stable/io/fits/usage/table.html",
+        "evidenceType": "项目教程"
+      }
+    ],
+    "alternatives": [
+      "lightkurve"
+    ],
+    "starterWorkflowStatus": "TESS 归档数据的操作步骤",
+    "starterWorkflow": [
+      "列出扩展和列格式。",
+      "从相同 CADENCENO 找到 PIXELS 和 LIGHTCURVE，核对 TIME。",
+      "将 APERTURE 与 2 按位与，核对电子率总和。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "文件与示例",
+        "url": "https://docs.astropy.org/en/stable/io/fits/usage/table.html"
+      }
+    ],
+    "selectionQuestions": [
+      "输入是预处理的目标产品，还是全帧影像裁片？",
+      "复算是否保留采样编号、时间系统、质量位和孔径？"
+    ]
+  },
+  {
+    "id": "lightkurve",
+    "title": "Lightkurve · 恒星时序测光",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "accessModel": "open",
+    "language": "Python",
+    "license": "MIT",
+    "url": "https://github.com/lightkurve/lightkurve",
+    "docsUrl": "https://lightkurve.github.io/lightkurve/tutorials/2-creating-light-curves/2-1-cutting-out-tpfs.html",
+    "sourceTitle": "Lightkurve Project · 项目与文档",
+    "verifiedOn": "2026-12-02",
+    "tags": [
+      "TESS",
+      "Kepler",
+      "光变",
+      "孔径",
+      "背景"
+    ],
+    "workflow": [
+      "读取数据",
+      "核查产品",
+      "复算观测"
+    ],
+    "summary": "对 Kepler、K2 和 TESS 影像划定孔径、提取光变曲线并检查背景。",
+    "details": "官方教程从 TESS 全帧裁片选孔径，展示目标与背景的叠加，再用独立背景区域估计污染。对同一目标，SPOC 目标像元文件的 FLUX 已经扣除背景，重复套用全帧裁片步骤会留下系统性偏差。",
+    "inputs": "TESSCut 天区裁片或 SPOC 目标像元文件，明确各自处理级别。",
+    "outputs": "带时间、单位和所用像元的光变曲线。",
+    "limitations": "在线 MAST 查询可能超时。阈值孔径和去趋势选项必须保存，过强的平滑也会改变真实事件。",
+    "usageEvidence": [
+      {
+        "organization": "Lightkurve Project",
+        "context": "教程给出基于阈值的目标与背景掩码以及两者的尺度换算。",
+        "sourceUrl": "https://lightkurve.github.io/lightkurve/tutorials/2-creating-light-curves/2-1-cutting-out-tpfs.html",
+        "evidenceType": "项目教程"
+      }
+    ],
+    "alternatives": [
+      "astropy-fits"
+    ],
+    "starterWorkflowStatus": "TESS 归档数据的操作步骤",
+    "starterWorkflow": [
+      "查看任务、扇区和时间范围。",
+      "依产品类型选取像元和背景，保留两张掩码。",
+      "比较提取曲线与管线产物，并记录质量筛选。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "文件与示例",
+        "url": "https://lightkurve.github.io/lightkurve/tutorials/2-creating-light-curves/2-1-cutting-out-tpfs.html"
+      }
+    ],
+    "selectionQuestions": [
+      "输入是预处理的目标产品，还是全帧影像裁片？",
+      "复算是否保留采样编号、时间系统、质量位和孔径？"
+    ]
   }
 ]

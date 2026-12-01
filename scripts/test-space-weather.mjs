@@ -54,7 +54,9 @@ assert.deepEqual(new Set(report.entries.map(e=>e.id)),new Set(sources.map(s=>s.i
 for(const source of sources)assert.equal(report.entries.find(e=>e.id===source.id).url,source.url);
 const terra=read('research/briefings.json').find(x=>x.id==='terra-data-transition');
 assert.equal(terra.eventDate,undefined);assert.equal(terra.scheduled.date,'2026-12-01');
-assert.ok(terra.scheduled.date>terra.verifiedOn);
+assert.ok(terra.scheduled.date<terra.verifiedOn);
+assert.ok(terra.sourceIds.includes('nasa-cmr'));
+assert.ok(terra.additionalSources.some(s=>s.url.includes('G4433983519-LANCEMODIS/1.umm_json')));
 for(const [id,platform,count] of [['G3245037744-NSIDC_CPRD','MOD10A1',11011719],['G3334314410-NSIDC_CPRD','MYD10A1',8836742]]){
  const record=read('public/data/terra-snow/'+id+'.json');
  assert.ok(record.GranuleUR.startsWith(platform+'.A2024135.h25v05.061.'));

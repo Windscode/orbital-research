@@ -5,8 +5,8 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "bepicolombo",
-    "configuration": "历史巡航组合体：MTM、MPO、MOSIF 与 Mio；非当前实时装配状态",
-    "reviewedOn": "2026-10-26",
+    "configuration": "2018 年发射至 2026 年 9 月 3 日 MTM 分离前的巡航组合体（MTM、MPO、MOSIF、Mio）",
+    "reviewedOn": "2026-12-02",
     "changes": [
       "将单体探测器拆成四层任务组件",
       "加入 MTM 长太阳翼、离子推进端面与 Mio 周围遮阳结构"
@@ -32,7 +32,7 @@
       }
     ],
     "uncertainties": [
-      "这是可研究层间接口的历史巡航配置，不能用来表示当日飞行状态。",
+      "11 月入水星轨道时已无 MTM。这个巡航模型保留分离前的部件位置，以便查看各层接口。",
       "MOSIF 开口和 Mio 遮挡程度为观察而简化，未建立真实热辐射模型。"
     ],
     "sources": [
@@ -47,6 +47,14 @@
       {
         "title": "ESA · BepiColombo 巡航组合体规格",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      },
+      {
+        "title": "ESA · 水星到达运行日志",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+      },
+      {
+        "title": "ESA · 11 月 23 日入轨结果",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
       }
     ]
   },

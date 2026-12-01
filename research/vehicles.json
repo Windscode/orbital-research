@@ -6228,8 +6228,8 @@
     "name": "BepiColombo · 贝皮科伦坡",
     "organization": "ESA · JAXA",
     "type": "双科学轨道器与转移模块组合",
-    "status": "历史任务档案 · 以所引资料版本为准",
-    "summary": "贝皮科伦坡在巡航阶段将欧洲行星轨道器、日本磁层轨道器与转移模块连接为组合体，抵达阶段再按序分离。其研究价值是低推力巡航、引力辅助、热环境与复杂状态机的协同；本页模型冻结为巡航结构，不冒充当前实时在轨构型。",
+    "status": "已进入水星轨道 · MPO 与 Mio 组合飞行",
+    "summary": "ESA 的 MPO 与 JAXA 的 Mio 于 2026 年 11 月 21 日 UTC 共同进入水星轨道，首次绕行周期约 75 小时。三维模型展示的是 9 月 3 日转移舱 MTM 分离以前的巡航组合体，可逐层查看长太阳翼、MPO、遮阳与接口结构 MOSIF 及 Mio。",
     "dimensions": [
       {
         "label": "巡航组合体",
@@ -6262,6 +6262,21 @@
         "parameter": "任务目标",
         "value": "水星表面、内部及空间环境",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      },
+      {
+        "parameter": "首次水星轨道周期（2026-11-21 入轨后）",
+        "value": "约 75 h（原定约 58 h）",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+      },
+      {
+        "parameter": "入轨点火开始",
+        "value": "2026-11-21 18:24 UTC / 11-22 03:24 JST",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+      },
+      {
+        "parameter": "Mio 分离窗口（公告计划）",
+        "value": "2026-12-09 至 12-10",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
       }
     ],
     "inference": [
@@ -6269,12 +6284,12 @@
         "parameter": "多模块到达状态机",
         "method": "为巡航、MTM 分离、组合体到达和科学轨道器分离分别建立配置。用事件前后状态快照核对质量、推进器集合及参考点，独立检查取消和重排流程是否保持系统一致。",
         "assumptions": "巡航图中的转移舱、欧洲水星轨道器与日本水星磁层轨道器应逐一核对，每一事件前后保留部件清单。",
-        "uncertainty": "任务构型图无法提供分离实测时刻或两器飞行状态。事件的计划日期和实测记录需要分别标记。",
+        "uncertainty": "75 小时周期约束了初始绕行时间。轨道朝向、偏心率及完整推力时序仍须查独立的飞行数据。",
         "stage": "proposal"
       }
     ],
     "limitations": [
-      "巡航组合上有两台独立的科学轨道器，不能把转移舱及其太阳翼的参数带入分离后的两个轨道器。"
+      "尺寸表中的约 30 m 展开跨度属于 MTM 太阳翼。该部件已于 2026 年 9 月 3 日脱离，11 月入轨时的组合体不含 MTM。"
     ],
     "sources": [
       {
@@ -6292,17 +6307,30 @@
       {
         "title": "ESA · Mercury Transfer Module",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Mercury_Transfer_Module"
+      },
+      {
+        "title": "ESA · 水星到达运行日志",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+      },
+      {
+        "title": "ESA · 11 月 23 日入轨结果",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+      },
+      {
+        "title": "JAXA 宇宙科学研究所 · 11 月 24 日任务报告",
+        "url": "https://www.isas.jaxa.jp/topics/004695.html"
       }
     ],
-    "verifiedOn": "2026-10-25",
+    "verifiedOn": "2026-12-02",
     "year": 2018,
     "country": "欧洲 / 日本",
     "family": "深空探测器",
     "mission": "向水星投送 MPO 与 Mio 两个科学轨道器",
     "history": [
       "贝皮科伦坡于 2018 年发射，是 ESA 与 JAXA 合作的水星任务。它以两个科学轨道器研究同一天体的不同方面，同时依靠转移模块完成长距离航行；各机构硬件、操作团队和数据流程之间的接口属于任务成功的重要条件。",
-      "巡航组合体包含 MPO、Mio、转移模块及相应遮热接口结构，大型太阳翼提供能源。抵达阶段涉及多次机动与分离，某一张公开巡航示意图只表示特定阶段，不应在后续模块分离后继续当作当前航天器的真实结构图使用。",
-      "研究可将低推力传播与离散分离事件结合，验证不同模块切换后的质量、姿态和控制权限。ESA 的操作演练还表明，任务状态机必须容纳取消与重排分支；数值轨迹正确但事件顺序错误，同样不是有效的系统级仿真。"
+      "巡航时期，MTM 的太阳电推进把 MPO、Mio 和 MOSIF 一同带往内太阳系。2026 年 9 月 3 日 MTM 实际脱离，之后由 MPO 为组合体提供动力与电能。模型底层和长太阳翼对应分离前的 MTM。",
+      "11 月 21 日 18:24 UTC，组合体在距水星表面约 635 km 处开始入轨点火。软件问题使点火提前结束。地面恢复联系后发现安全模式，随后测得实际首圈周期为 75 小时。JAXA 的 11 月 22 日是同一事件的日本日期。",
+      "ESA 与 JAXA 把 MPO 与 Mio 分离排在 12 月 9–10 日。该窗口属于公布的后续飞行计划。研究这次任务时，可分别记录 MTM 分离后的组合体、两器分离以及之后 MPO 与 MOSIF 的构型变化。"
     ],
     "systems": [
       {
@@ -6398,8 +6426,8 @@
       "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
       "review": {
         "id": "bepicolombo",
-        "configuration": "历史巡航组合体：MTM、MPO、MOSIF 与 Mio；非当前实时装配状态",
-        "reviewedOn": "2026-10-26",
+        "configuration": "2018 年发射至 2026 年 9 月 3 日 MTM 分离前的巡航组合体（MTM、MPO、MOSIF、Mio）",
+        "reviewedOn": "2026-12-02",
         "changes": [
           "将单体探测器拆成四层任务组件",
           "加入 MTM 长太阳翼、离子推进端面与 Mio 周围遮阳结构"
@@ -6425,7 +6453,7 @@
           }
         ],
         "uncertainties": [
-          "这是可研究层间接口的历史巡航配置，不能用来表示当日飞行状态。",
+          "11 月入水星轨道时已无 MTM。这个巡航模型保留分离前的部件位置，以便查看各层接口。",
           "MOSIF 开口和 Mio 遮挡程度为观察而简化，未建立真实热辐射模型。"
         ],
         "sources": [
@@ -6440,6 +6468,14 @@
           {
             "title": "ESA · BepiColombo 巡航组合体规格",
             "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+          },
+          {
+            "title": "ESA · 水星到达运行日志",
+            "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+          },
+          {
+            "title": "ESA · 11 月 23 日入轨结果",
+            "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
           }
         ]
       }
@@ -14270,6 +14306,247 @@
           }
         ]
       }
+    }
+  },
+  {
+    "id": "tess",
+    "name": "TESS 凌星系外行星巡天卫星",
+    "organization": "NASA / MIT",
+    "type": "宽视场空间望远镜",
+    "status": "任务档案 · 附第二扇区观测",
+    "year": 2018,
+    "country": "美国",
+    "family": "空间天文",
+    "mission": "在近邻亮星的连续时序中寻找周期性掩星，并向后续观测提供候选目标。",
+    "summary": "四台相机沿着一条长天区同时测光。目标并非单独落在一个像元中，点扩散、背景和邻星都参与孔径选择。可用档案中的 WASP-18 样本连接相机结构与科学产品。",
+    "verifiedOn": "2026-12-02",
+    "dimensions": [
+      {
+        "label": "单相机有效口径",
+        "value": "约 10 cm",
+        "sourceUrl": "https://tess.mit.edu/tess-spacecraft/"
+      },
+      {
+        "label": "单相机视场",
+        "value": "24° × 24°",
+        "sourceUrl": "https://tess.mit.edu/tess-spacecraft/"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "四相机联合视场",
+        "value": "约 24° × 96°",
+        "sourceUrl": "https://tess.mit.edu/tess-spacecraft/"
+      },
+      {
+        "parameter": "焦平面",
+        "value": "每台相机 4 片 CCD；四台共 16 片",
+        "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      },
+      {
+        "parameter": "轨道选择",
+        "value": "与月球运动近 2:1 共振的高椭圆地球轨道",
+        "sourceUrl": "https://tess.mit.edu/tess-spacecraft/"
+      },
+      {
+        "parameter": "本例产品",
+        "value": "第 2 扇区，2 号相机的 CCD 2，采样间隔约 2 分钟。",
+        "sourceUrl": "https://stpubdata.s3.amazonaws.com/tess/public/tid/s0002/0000/0001/0010/0827/tess2018234235059-s0002-0000000100100827-0121-s_tp.fits"
+      }
+    ],
+    "history": [
+      "2018 年 2 月在肯尼迪航天中心测试两侧太阳翼展开。",
+      "2018 年 4 月发射。主任务以长条视场分扇区巡天，各目标可观测时长取决于天区重叠。",
+      "本例取自 2018 年第二扇区。产品标记 DATA_REL=42，属于后续重处理版本。"
+    ],
+    "systems": [
+      {
+        "name": "航天器平台",
+        "function": "隔热包覆的平台承载相机基板。模型依据地面照片简化外形。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+      },
+      {
+        "name": "双侧太阳翼",
+        "function": "在洁净室试验中向机身两侧展开。网格表示翼板，铰链及电池片数为示意。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+      },
+      {
+        "name": "1 号相机",
+        "function": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "选定孔径的有效通量",
+        "method": "用 APERTURE 第 2 位置位的像元在各采样时刻求和，与另一份产品的 SAP_FLUX 比对，再变动一个边缘或中心像元。",
+        "assumptions": "同一扇区、CCD、处理版本及采样编号，电子率已经扣除背景。",
+        "uncertainty": "对比检验求和与文件对应关系。仪器绝对灵敏度、邻星真实占比和目标半径各需额外资料。",
+        "stage": "reproduced"
+      }
+    ],
+    "limitations": [
+      "镜筒间距、镜片位置、平台尺寸与支架均为展示比例。",
+      "相机序号采用沿阵列的局部展示方向。指向特定天区还需扇区姿态与 WCS，图中不标 CCD 在天球上的方位。"
+    ],
+    "sources": [
+      {
+        "title": "MIT · TESS 航天器、轨道与光学系统",
+        "url": "https://tess.mit.edu/tess-spacecraft/"
+      },
+      {
+        "title": "NASA · 四台相机和焦面",
+        "url": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      },
+      {
+        "title": "NASA / KSC · 两翼展开试验",
+        "url": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+      },
+      {
+        "title": "NASA · 科学产品",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html"
+      }
+    ],
+    "dataProducts": [
+      {
+        "name": "WASP-18 · 目标像元原档",
+        "description": "包含时间、逐像元校准电子率、背景、质量位和测光孔径。",
+        "url": "https://stpubdata.s3.amazonaws.com/tess/public/tid/s0002/0000/0001/0010/0827/tess2018234235059-s0002-0000000100100827-0121-s_tp.fits"
+      },
+      {
+        "name": "WASP-18 · 光变曲线原档",
+        "description": "按 CADENCENO 与像元文件对齐。SAP 与 PDCSAP 的系统校正层次不同。",
+        "url": "https://stpubdata.s3.amazonaws.com/tess/public/tid/s0002/0000/0001/0010/0827/tess2018234235059-s0002-0000000100100827-0121-s_lc.fits"
+      }
+    ],
+    "studyQuestions": [
+      "改换孔径，对绝对电子率和归一化窗口降幅各有什么影响？",
+      "为何已知相机编号仍不足以把一个局部像元投到天球上？"
+    ],
+    "model": {
+      "kind": "telescope",
+      "height": 2.2,
+      "diameter": 1.5,
+      "stages": 1,
+      "boosters": 0,
+      "solarPanels": 2,
+      "color": "#c6d4d2",
+      "parts": [
+        {
+          "id": "body",
+          "name": "航天器平台",
+          "description": "隔热包覆的平台承载相机基板。模型依据地面照片简化外形。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+        },
+        {
+          "id": "solar",
+          "name": "双侧太阳翼",
+          "description": "在洁净室试验中向机身两侧展开。网格表示翼板，铰链及电池片数为示意。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+        },
+        {
+          "id": "camera-1",
+          "name": "1 号相机",
+          "description": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+        },
+        {
+          "id": "camera-2",
+          "name": "2 号相机",
+          "description": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。WASP-18 第二扇区观测使用这台相机的 CCD 2。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+        },
+        {
+          "id": "camera-3",
+          "name": "3 号相机",
+          "description": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+        },
+        {
+          "id": "camera-4",
+          "name": "4 号相机",
+          "description": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+        }
+      ],
+      "review": {
+        "id": "tess",
+        "configuration": "巡天时双翼展开、四相机视线沿长条视场依次排列。",
+        "reviewedOn": "2026-12-02",
+        "changes": [
+          "将每台相机做成独立可拆分部件，外筒和内部焦面分别建模。"
+        ],
+        "features": [
+          {
+            "title": "航天器平台",
+            "detail": "隔热包覆的平台承载相机基板。模型依据地面照片简化外形。",
+            "partId": "body",
+            "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+          },
+          {
+            "title": "双侧太阳翼",
+            "detail": "在洁净室试验中向机身两侧展开。网格表示翼板，铰链及电池片数为示意。",
+            "partId": "solar",
+            "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+          },
+          {
+            "title": "1 号相机",
+            "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+            "partId": "camera-1",
+            "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+          },
+          {
+            "title": "2 号相机",
+            "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。WASP-18 第二扇区观测使用这台相机的 CCD 2。",
+            "partId": "camera-2",
+            "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+          },
+          {
+            "title": "3 号相机",
+            "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+            "partId": "camera-3",
+            "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+          },
+          {
+            "title": "4 号相机",
+            "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+            "partId": "camera-4",
+            "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+          }
+        ],
+        "uncertainties": [
+          "镜筒间距、镜片位置、平台尺寸与支架均为展示比例。",
+          "相机序号采用沿阵列的局部展示方向。指向特定天区还需扇区姿态与 WCS，图中不标 CCD 在天球上的方位。"
+        ],
+        "sources": [
+          {
+            "title": "MIT · TESS 航天器、轨道与光学系统",
+            "url": "https://tess.mit.edu/tess-spacecraft/"
+          },
+          {
+            "title": "NASA · 四台相机和焦面",
+            "url": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+          },
+          {
+            "title": "NASA / KSC · 两翼展开试验",
+            "url": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+          },
+          {
+            "title": "NASA · 科学产品",
+            "url": "https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html"
+          }
+        ]
+      },
+      "disclaimer": "采用归一化展示尺度。相机和焦面按功能区分，视场与有效口径另见公开参数。镜片曲率、片间距和内部布线均未重建。"
     }
   }
 ]

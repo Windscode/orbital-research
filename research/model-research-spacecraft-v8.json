@@ -673,8 +673,8 @@
   },
   {
     "id": "bepicolombo",
-    "configuration": "历史巡航组合体：MTM、MPO、MOSIF 与 Mio；非当前实时装配状态",
-    "reviewedOn": "2026-10-26",
+    "configuration": "2018 年发射至 2026 年 9 月 3 日 MTM 分离前的巡航组合体（MTM、MPO、MOSIF、Mio）",
+    "reviewedOn": "2026-12-02",
     "changes": [
       "将单体探测器拆成四层任务组件",
       "加入 MTM 长太阳翼、离子推进端面与 Mio 周围遮阳结构"
@@ -700,7 +700,7 @@
       }
     ],
     "uncertainties": [
-      "这是可研究层间接口的历史巡航配置，不能用来表示当日飞行状态。",
+      "11 月入水星轨道时已无 MTM。这个巡航模型保留分离前的部件位置，以便查看各层接口。",
       "MOSIF 开口和 Mio 遮挡程度为观察而简化，未建立真实热辐射模型。"
     ],
     "sources": [
@@ -715,6 +715,14 @@
       {
         "title": "ESA · BepiColombo 巡航组合体规格",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      },
+      {
+        "title": "ESA · 水星到达运行日志",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+      },
+      {
+        "title": "ESA · 11 月 23 日入轨结果",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
       }
     ]
   },
@@ -1392,6 +1400,74 @@
       {
         "title": "ESA · Euclid 太阳电池遮阳板安装",
         "url": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Euclid_gains_solar_power_and_protection"
+      }
+    ]
+  },
+  {
+    "id": "tess",
+    "configuration": "巡天时双翼展开、四相机视线沿长条视场依次排列。",
+    "reviewedOn": "2026-12-02",
+    "changes": [
+      "将每台相机做成独立可拆分部件，外筒和内部焦面分别建模。"
+    ],
+    "features": [
+      {
+        "title": "航天器平台",
+        "detail": "隔热包覆的平台承载相机基板。模型依据地面照片简化外形。",
+        "partId": "body",
+        "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+      },
+      {
+        "title": "双侧太阳翼",
+        "detail": "在洁净室试验中向机身两侧展开。网格表示翼板，铰链及电池片数为示意。",
+        "partId": "solar",
+        "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+      },
+      {
+        "title": "1 号相机",
+        "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+        "partId": "camera-1",
+        "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      },
+      {
+        "title": "2 号相机",
+        "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。WASP-18 第二扇区观测使用这台相机的 CCD 2。",
+        "partId": "camera-2",
+        "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      },
+      {
+        "title": "3 号相机",
+        "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+        "partId": "camera-3",
+        "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      },
+      {
+        "title": "4 号相机",
+        "detail": "独立镜头与遮光筒，焦面由四片 CCD 拼成。单相机视场约 24° × 24°。",
+        "partId": "camera-4",
+        "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      }
+    ],
+    "uncertainties": [
+      "镜筒间距、镜片位置、平台尺寸与支架均为展示比例。",
+      "相机序号采用沿阵列的局部展示方向。指向特定天区还需扇区姿态与 WCS，图中不标 CCD 在天球上的方位。"
+    ],
+    "sources": [
+      {
+        "title": "MIT · TESS 航天器、轨道与光学系统",
+        "url": "https://tess.mit.edu/tess-spacecraft/"
+      },
+      {
+        "title": "NASA · 四台相机和焦面",
+        "url": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
+      },
+      {
+        "title": "NASA / KSC · 两翼展开试验",
+        "url": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114"
+      },
+      {
+        "title": "NASA · 科学产品",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html"
       }
     ]
   }
