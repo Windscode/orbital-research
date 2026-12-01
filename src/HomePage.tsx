@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import './observatory-home.css'
 import './field-home.css'
+import './recovery-home.css'
 import { assetUrl } from './assetUrl'
 import { mediaItems } from './media'
 import { useMediaViewer } from './VisualMedia'
@@ -42,90 +43,87 @@ const paths = [
   },
 ]
 
-const frames = [
-  { cadence: 106241, label: '凌星前', value: '45,876.38' },
-  { cadence: 106352, label: '中心附近', value: '45,388.85' },
-  { cadence: 106463, label: '凌星后', value: '45,901.97' },
+const checkpoints = [
+  {
+    date: '07.23',
+    id: 'radar',
+    label: '雷达回波',
+    detail:
+      '阿雷西博与深空网确认了探测器的位置和自旋。此时地面还读不到星上温度。',
+  },
+  {
+    date: '08.08',
+    id: 'telemetry',
+    label: '遥测解码',
+    detail:
+      '值班日记记下七组完整遥测。第二天又有两段下传，分别持续约四分钟和五分钟。',
+  },
+  {
+    date: '10.13',
+    id: 'image',
+    label: '科学影像',
+    detail:
+      '当夜第一份归档曝光落在 195 Å 通道。随后 40 分钟，EIT 又留下四份全日面图像。',
+  },
 ]
 function ObservationCover() {
-  const [index, setIndex] = useState(1),
-    f = frames[index]
+  const [index, setIndex] = useState(0)
+  const selected = checkpoints[index]
   return (
-    <div className="field-home-cover">
-      <header className="field-mast">
+    <div className="recovery-home">
+      <header className="recovery-mast">
         <div>
           <span>ORBITAL RESEARCH</span>
           <h1>航天仿真研究手记</h1>
         </div>
-        <p>任务档案、观测数据与个人仿真实验</p>
+        <p>任务档案 · 观测数据 · 工程实验</p>
       </header>
-      <section className="field-feature">
-        <div className="field-lead">
-          <small>观测手记　/　TESS 空间望远镜</small>
+      <section className="recovery-lead">
+        <div className="recovery-copy">
+          <small>飞行记录　/　1998</small>
           <h2>
-            一颗恒星的
+            SOHO
             <br />
-            <em>28 个像元</em>
+            <em>失联以后</em>
           </h2>
           <p>
-            一颗行星从 WASP-18
-            星前经过。把相机发回的像元逐个加起来，读出七个多小时里星光的变化。
+            六月失联，七月被雷达发现。八月，控制室终于收到可读的遥测。到十月，太阳才重新出现在
+            EIT 相机的画面里。
           </p>
-          <a
-            className="field-launch"
-            href={'#/research?view=tess&cadence=' + f.cadence}
-          >
-            打开测光台 <ArrowUpRight size={18} />
+          <a href="#/research?view=soho">
+            翻开任务日志 <ArrowUpRight size={17} />
           </a>
         </div>
-        <figure className="field-hardware">
+        <figure>
           <img
-            src={assetUrl('/data/tess-photometry/tess-deployment.webp')}
-            alt="洁净室内，TESS 银色隔热膜覆盖的机身和两侧已展开的太阳能板"
-            width="1900"
-            height="1267"
+            src={assetUrl('/data/soho-recovery/night-watch.webp')}
+            width="630"
+            height="386"
             fetchPriority="high"
+            alt="SOHO 恢复工作期间的夜班控制室与亮着的监视器"
           />
           <figcaption>
-            <b>TESS 地面展开试验</b>
-            <span>2018.02.21　肯尼迪航天中心 · NASA / Leif Heimbold</span>
+            <b>夜班控制室</b>
+            <span>1998 年 9 月 16 至 17 日　SOHO / EIT</span>
           </figcaption>
         </figure>
       </section>
-      <div className="field-strip">
-        <img
-          src={assetUrl(
-            '/data/tess-photometry/' +
-              (index === 1 ? 'aperture' : 'aperture-' + f.cadence) +
-              '.png',
-          )}
-          width="72"
-          height="72"
-          alt={f.label + '的观测帧，28 个带框像元为 SPOC 孔径'}
-        />
-        <div>
-          <span>第二扇区 · 两分钟测光</span>
-          <strong>WASP-18</strong>
-        </div>
-        <div className="field-switch" role="group" aria-label="选取观测帧">
-          {frames.map((frame, i) => (
+      <div className="recovery-selector">
+        <div role="group" aria-label="切换恢复记录">
+          {checkpoints.map((c, i) => (
             <button
-              key={frame.cadence}
+              key={c.id}
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
             >
-              {frame.label}
+              <time>{c.date}</time>
+              {c.label}
             </button>
           ))}
         </div>
-        <a
-          aria-live="polite"
-          href={'#/research?view=tess&cadence=' + f.cadence}
-        >
-          <small>采样 {f.cadence} · SAP</small>
-          <b>
-            {f.value} <i>e⁻/s</i>
-          </b>
+        <p aria-live="polite">{selected.detail}</p>
+        <a href={'#/research?view=soho&stage=' + selected.id}>
+          读当班记录 <ArrowUpRight size={16} />
         </a>
       </div>
     </div>
@@ -133,34 +131,34 @@ function ObservationCover() {
 }
 const desk = [
   {
-    href: '#/project?section=swing-inertia',
+    href: '#/vehicles?read=vehicle%2Fvoyager-1',
+    label: '飞行器档案 / Voyager 1',
+    title: '星际空间里的一段电场记录',
+    body: '对照宽带频谱与研究团队标记的谱线，看看怎样区分航天器自身的干扰和周围的等离子体。',
+    image: '/data/voyager-pws/voyager-testing.webp',
+    alt: '1977 年旅行者探测器在空间模拟设施中进行试验',
+    credit: 'NASA / JPL-Caltech · 旅行者地面试验',
+    kind: 'voyager',
+  },
+  {
+    href: '#/resources?task=telemetry-packets',
+    label: '工具与数据 / CTIM',
+    title: '从一包字节读到仪器字段',
+    body: '打开 LASP 的实测包流，按任务字典边界读取字段，再比较在轨科学产品给出的两种太阳辐照度。',
+    image: '/data/ctim-telemetry/radiometer.webp',
+    alt: 'CTIM 任务使用的微型太阳辐射计芯片',
+    credit: 'NIST / Nathan Tomlin · 辐射计芯片',
+    kind: 'ctim',
+  },
+  {
+    href: '#/project?section=bearing-test',
     label: '个人项目 / AerospaceSimUE',
-    title: '用两处支点测摆架的惯量',
-    body: '读六次自由振荡的试验表，再打开同一摆架的 CAD。比较换支点和换网格时，重心与转动惯量各自变了多少。',
-    image: '/data/project-swing/specimen.webp',
-    alt: '置于摆架上的红色六角试件',
-    credit: 'Gabl 等 / University of Edinburgh · CC BY 4.0',
-    kind: 'rig',
-  },
-  {
-    href: '#/lab?experiment=laser-ranging',
-    label: '轨道实验室 / LAGEOS-1',
-    title: '三座测站收到的激光回波',
-    body: '取出筑波、下里和格林贝尔特的标准点。回到下里的逐发记录，看看一条斜距背后有多少回波。',
-    image: '/data/lageos-slr/lageos-1.webp',
-    alt: 'LAGEOS-1 球体表面的角反射器',
-    credit: 'NASA / MSFC · LAGEOS-1',
-    kind: 'slr',
-  },
-  {
-    href: '#/intelligence?view=missions&mission=hera',
-    label: '任务追踪 / Hera',
-    title: '两种相机所见的小行星',
-    body: '对照 Hera 导航相机与热红外仪器的观测，分开读成像日期、发布日和下一次飞近计划。',
-    image: '/images/archive/hera-afc-tiri-20261109.webp',
-    alt: 'Hera 任务同一观测日的可见光与热红外影像',
-    credit: 'ESA / Hera · AFC 与 TIRI',
-    kind: 'hera',
+    title: '销孔钢板在峰值前后',
+    body: '在公开试验曲线上找到两次 120 kN，查看相机与试验机测量的位置，再核对有限元求解实际停在哪一步。',
+    image: '/data/project-bearing/instrument.webp',
+    alt: '钢板销孔试验的加载装置与光学测量区域',
+    credit: 'Studer & Taras · 2024 年试验装置',
+    kind: 'bearing',
   },
 ]
 function ReadingDesk() {
@@ -189,6 +187,7 @@ const archiveGroups = [
   {
     label: '观测文件',
     items: [
+      ['空间测光', 'TESS：一颗恒星的 28 个像元', '#/research?view=tess'],
       [
         '太阳与地球',
         '2024 年 5 月的耀斑与地磁暴',
@@ -211,6 +210,11 @@ const archiveGroups = [
     label: '任务档案',
     items: [
       [
+        '任务跟踪',
+        'Hera 两种相机所见的小行星',
+        '#/intelligence?view=missions&mission=hera',
+      ],
+      [
         '火星表面',
         '维京一号最早的两张地面影像',
         '#/vehicles?read=vehicle%2Fviking-1-lander',
@@ -231,6 +235,7 @@ const archiveGroups = [
   {
     label: '轨道实验',
     items: [
+      ['惯量试验', '摆架的六次自由振荡', '#/project?section=swing-inertia'],
       ['光行时间', '旅行者 1 号与一光日的距离', '#/lab?experiment=light-time'],
       [
         '卫星测地',
@@ -277,7 +282,7 @@ export default function HomePage({
   const openMedia = useMediaViewer()
   const gallery = [
     'tess-ground-test',
-    'sdo-may14-flare',
+    'voyager-simulator-1977',
     'viking-lander-components',
   ]
     .map((id) => mediaItems.find((m) => m.id === id))

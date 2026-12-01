@@ -42,6 +42,9 @@ export function toolDirectoryHash(hash:string, filters:DirectoryFilters, compare
 export function taskDirectoryHash(hash:string, id:string) {
   const params=new URLSearchParams(hash.split('?')[1]);
   params.delete('plan');params.delete('read');
+  if(params.get('task')==='telemetry-packets'&&id!=='telemetry-packets'){
+    for(const key of ['packet','signal','sheet','day'])params.delete(key);
+  }
   if(id==='all')params.delete('task');else params.set('task',id);
   return '#/resources'+(params.size?'?'+params.toString():'');
 }

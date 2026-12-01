@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {boardComparison,compareDeviceFixtures,sumRecordedJoules} from '../src/ProjectRecordingData.ts';
 await import('./test-project-swing.mjs');
+await import('./test-project-bearing.mjs');
 const report=JSON.parse(await readFile(new URL('../research/project-deep-dive.json',import.meta.url),'utf8'));
 const statuses=new Set(['implemented','test-code','recorded','planned','not-found']);
 assert.equal(report.schemaVersion,1);

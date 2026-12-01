@@ -1,0 +1,23 @@
+CTIM telemetry study — offline files
+2026-12-02, Orbital Research
+
+Run python verify.py --csv decoded.csv in this directory (Python 3 standard library).
+The columns are zero-based positions within the captured stream or packet; raw is an
+integer recovered from the dictionary. The packet stream and the subsequent on-orbit
+radiometry product are separate records. They cannot be matched by observation time.
+
+LASP pre-launch parser test fixture, BSD-3-Clause. See LASP-license.txt.
+https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/test_data/ctim/ccsds_2021_155_14_39_51
+https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/test_data/ctim/ctim_xtce_v1.xml
+https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/integration/test_xtce_based_parsing/test_ctim_parsing.py
+
+Harber, D. (2023), CTIM Level 3 Total Solar Irradiance 24-hour Means, version 01.
+University of Colorado Boulder, Laboratory for Atmospheric and Space Physics.
+Accessed 2026-12-02.
+https://lasp.colorado.edu/data/ctim/tsi_data/ctim_tsi_L3_c24h_latest.txt
+https://lasp.colorado.edu/ctim/data/
+
+SHA-256 of the original files
+c6ecdf8325d290dc42c2dd093c8d5b3280d2eeec5af8a1018e1133be17f140e0  ctim-2021.ccsds
+de779a36abfff7d213f507781550752fbbf778b6949a9759ed86e3d009281cec  ctim-xtce.xml
+988e13664fae95fb00fca89e590717fb9f12d71fcb52258e432ac1b938f9ecfc  ctim-l3-daily.txt

@@ -1,0 +1,53 @@
+{
+  "version": "21.0.0",
+  "reviewedOn": "2026-12-02",
+  "baselineCommit": "c944d1ce002e103275cee3c81a4590a87b2da6eb",
+  "audit": [
+    {
+      "area": "飞行与故障调查",
+      "finding": "原研究缺少地面模拟器与真实失联记录的对照。",
+      "result": "逐项核对八个节点，两种载荷舱热分析工况和五份可逐像元读取的 EIT 原件。",
+      "evidence": [
+        "research/soho-recovery-v21.json",
+        "scripts/test-soho-recovery.mjs"
+      ]
+    },
+    {
+      "area": "工具与仪器",
+      "finding": "遥测包结构和地面样本的适用范围无法在工具目录内检验。",
+      "result": "以固定版 CTIM 字典解码样本，将试验批次和在轨日产品分别列示。",
+      "evidence": [
+        "research/ctim-telemetry-v21.json",
+        "scripts/test-ctim-telemetry.mjs"
+      ]
+    },
+    {
+      "area": "型号与轨道",
+      "finding": "旅行者外观、仪器数据与星历之间缺少连接。",
+      "result": "加入电场天线资料与构型校核、宽带原始波形和两台旅行者的目录标记，并展示星历接收与发射历元。",
+      "evidence": [
+        "public/data/voyager-pws/sources.json",
+        "scripts/test-voyager-pws.mjs"
+      ]
+    },
+    {
+      "area": "个人工程",
+      "finding": "单一载荷读数掩盖了峰前峰后和不同位移通道的差别。",
+      "result": "公开实验与历史求解分别对读，保留未收敛阶段和缺失的应变标距。",
+      "evidence": [
+        "research/project-review-v21.json",
+        "scripts/test-project-bearing.mjs"
+      ]
+    },
+    {
+      "area": "情报及阅读",
+      "finding": "同一实验的研究论文、数据修订和原始计数需要分别定位。跨栏目案例按术语查找时容易错过不同学科的同类材料。",
+      "result": "加入嫦娥六号 NILS 档案和机构来源，研究索引按资料形态筛选，知识图谱按当前目标给出先修顺序。",
+      "evidence": [
+        "research/briefings.json",
+        "research/knowledge-graph.json",
+        "src/studyCatalog.ts"
+      ]
+    }
+  ]
+}

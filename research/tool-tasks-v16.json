@@ -1,5 +1,16 @@
 [
   {
+    "id": "telemetry-packets",
+    "title": "遥测解码与地面显示",
+    "question": "怎样从一个混合遥测包流找到指定通道的原始数？",
+    "input": "LASP 的 CTIM 测试包流、配套的 XTCE XML 字典，以及由任务团队单独公布的辐照度日产品。",
+    "output": "按 APID 解出包长度、字段起始位和原始计数，保留所用字典。日产品另列两种距离口径和不确定度。",
+    "tools": ["space-packet-parser", "ccsdspy", "yamcs", "openmct"],
+    "handoff": "向归档或显示软件交付参数标识、原始数、时标和质量条件。将未提供的工程单位和校准关系留空。",
+    "choice": "LASP 解码器按 XTCE 选择容器；CCSDSPy 支持显式字段表，适合复查已知布局。Yamcs 维护地面参数数据库，Open MCT 使用整理后的数据与元数据绘图。",
+    "missing": "测试字典没有温度换算系数，任务也没有公布这段地面测试与在轨辐照度日表的逐条对应关系。"
+  },
+  {
     "id": "mars-seis",
     "title": "火震波形与仪器响应",
     "question": "用单台三轴的原始计数核对火震目录的 P、S 到时",

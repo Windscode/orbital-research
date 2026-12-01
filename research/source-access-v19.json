@@ -544,6 +544,24 @@
       "final": "https://nisar-docs.asf.alaska.edu/availability-overview/",
       "title": "Available NISAR Data - NISAR Data User Guide",
       "outcome": "opened"
+    },
+    {
+      "id": "swedish-national-data-service",
+      "url": "https://researchdata.se/en/catalogue",
+      "code": 200,
+      "final": "https://researchdata.se/en/catalogue",
+      "title": "Find data",
+      "outcome": "opened",
+      "checkedAt": "2026-12-01T17:32:21+00:00"
+    },
+    {
+      "id": "swedish-space-physics",
+      "url": "https://www.irf.se/en/",
+      "code": 200,
+      "final": "https://www.irf.se/en/",
+      "title": "Swedish Institute of Space Physics",
+      "outcome": "opened",
+      "checkedAt": "2026-12-01T17:32:21+00:00"
     }
   ]
 }

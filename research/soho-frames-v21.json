@@ -1,0 +1,70 @@
+[
+  {
+    "id": "42089364",
+    "sector": "195A",
+    "time": "20:58:10.059",
+    "exposure": 13.3364,
+    "zeros": 0,
+    "zeroTiles": [],
+    "low": 854,
+    "high": 3540,
+    "sha256": "060525726138ccbfc5809caa58d32563d87169763960c29f0d72b9a9eed424ae"
+  },
+  {
+    "id": "42089365",
+    "sector": "171A",
+    "time": "21:18:42.490",
+    "exposure": 7.09473,
+    "zeros": 3072,
+    "zeroTiles": [
+      [
+        768,
+        480
+      ],
+      [
+        800,
+        768
+      ],
+      [
+        800,
+        800
+      ]
+    ],
+    "low": 855,
+    "high": 2720,
+    "sha256": "4a3fa890584630bf42f863e2bc8bfa73ae6534d20071e0d5de35793f8481651b"
+  },
+  {
+    "id": "42089366",
+    "sector": "284A",
+    "time": "21:24:26.687",
+    "exposure": 152.098,
+    "zeros": 0,
+    "zeroTiles": [],
+    "low": 856,
+    "high": 3310,
+    "sha256": "12177d13f5a53fe8b3f17d93e21f4cdb408121af121e94ac65fe32a3fa71ffd0"
+  },
+  {
+    "id": "42089367",
+    "sector": "195A",
+    "time": "21:32:34.482",
+    "exposure": 12.0977,
+    "zeros": 0,
+    "zeroTiles": [],
+    "low": 856,
+    "high": 3658,
+    "sha256": "e6ab141c86b64fa8d2c64467e0d608c0b4e88b2a034095d6b8d18c030a5ef17b"
+  },
+  {
+    "id": "42089368",
+    "sector": "304A",
+    "time": "21:38:24.479",
+    "exposure": 52.0991,
+    "zeros": 0,
+    "zeroTiles": [],
+    "low": 862,
+    "high": 3746,
+    "sha256": "dd4ecc1e130998c374ccf6f4dbf92d83fdb5c289ca0d096209012c072ed433b2"
+  }
+]

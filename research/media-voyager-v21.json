@@ -1,0 +1,20 @@
+[
+  {
+    "id": "voyager-simulator-1977",
+    "title": "旅行者 · JPL 空间环境试验",
+    "src": "/data/voyager-pws/voyager-testing.webp",
+    "alt": "旅行者探测器悬在 JPL 空间模拟室内，抛物面天线位于机身上方",
+    "caption": "1977 年 4 月 27 日，一艘旅行者探测器在 JPL 的空间模拟室中接受试验。NASA 图注未区分两艘姊妹船，图中构型也处于地面试验状态。",
+    "credit": "NASA / JPL-Caltech",
+    "kind": "实拍影像",
+    "vehicleIds": [
+      "voyager-1"
+    ],
+    "sourceUrl": "https://science.nasa.gov/image-detail/pia21737/",
+    "assetUrl": "https://science.nasa.gov/wp-content/uploads/2024/04/pia21737.jpg",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "NASA/JPL-Caltech 任务影像 PIA21737，本地 WebP 为整幅缩放版。",
+    "verifiedOn": "2026-12-02",
+    "fit": "contain"
+  }
+]

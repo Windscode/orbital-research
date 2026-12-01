@@ -1,0 +1,208 @@
+.recovery-home {
+  background: #eae8da;
+  color: #182d29;
+}
+.recovery-mast {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: clamp(20px, 2.5vw, 40px) clamp(22px, 5vw, 80px) 18px;
+  background: #faf9f1;
+  border-bottom: 1px solid #c5c9b7;
+}
+.recovery-mast span,
+.recovery-copy small {
+  font: 600 12px/1.5 monospace;
+  letter-spacing: 0.13em;
+  color: #536b59;
+}
+.recovery-mast h1 {
+  margin: 5px 0 0;
+  color: #1f3831;
+  font-size: clamp(25px, 2.7vw, 42px);
+  letter-spacing: 0.015em;
+  line-height: 1.3;
+}
+.recovery-mast p {
+  margin: 0;
+  color: #536255;
+  font-size: 14px;
+}
+.recovery-lead {
+  display: grid;
+  grid-template-columns: 0.87fr 1.13fr;
+}
+.recovery-copy {
+  align-self: center;
+  padding: clamp(25px, 3.2vw, 55px) clamp(22px, 5vw, 80px);
+}
+.recovery-copy h2 {
+  font:
+    500 clamp(48px, 5.6vw, 89px) / 1.02 Georgia,
+    SimSun,
+    serif;
+  letter-spacing: -0.04em;
+  color: #233d31;
+  margin: 15px 0;
+}
+.recovery-copy em {
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+.recovery-copy p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 30em;
+  color: #38483e;
+  margin: 16px 0 21px;
+}
+.recovery-copy > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  background: #284a3e;
+  color: white;
+  padding: 11px 17px;
+  font-size: 15px;
+}
+.recovery-lead figure {
+  position: relative;
+  margin: 0;
+  min-height: 320px;
+  background: #5e543d;
+}
+.recovery-lead figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 47%;
+}
+.recovery-lead figcaption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 42px 20px 13px;
+  background: linear-gradient(transparent, #161f1bea);
+  display: flex;
+  color: #fff;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.recovery-lead figcaption b {
+  font-size: 15px;
+}
+.recovery-selector {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.8vw, 45px);
+  padding: 16px clamp(20px, 5vw, 80px);
+  background: #1c302a;
+  color: #e6e8db;
+}
+.recovery-selector > div {
+  display: flex;
+}
+.recovery-selector button {
+  cursor: pointer;
+  color: #dae2d7;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid #59695e;
+  padding: 3px 15px;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: left;
+  border-bottom: 2px solid transparent;
+}
+.recovery-selector button time {
+  display: block;
+  font:
+    500 20px/1.4 Georgia,
+    serif;
+}
+.recovery-selector button[aria-pressed='true'] {
+  border-bottom-color: #edc47e;
+  color: #f4cb85;
+}
+.recovery-selector p {
+  flex: 1;
+  max-width: 48em;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.65;
+}
+.recovery-selector a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #f5d9a0;
+  white-space: nowrap;
+}
+.fieldnote.ctim figure img {
+  object-fit: contain;
+  background: #151a1d;
+}
+.fieldnote.bearing figure img {
+  object-fit: contain;
+  background: #e9e9e2;
+}
+@media (max-width: 760px) {
+  .recovery-mast {
+    align-items: start;
+  }
+  .recovery-mast p {
+    display: none;
+  }
+  .recovery-lead {
+    grid-template-columns: 1fr;
+  }
+  .recovery-copy h2 br {
+    display: none;
+  }
+  .recovery-copy h2 em {
+    margin-left: 0.17em;
+  }
+  .recovery-copy h2 {
+    font-size: clamp(39px, 8vw, 60px);
+  }
+  .recovery-copy p {
+    margin: 10px 0 14px;
+  }
+  .recovery-lead figure {
+    min-height: 210px;
+  }
+  .recovery-selector {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .recovery-selector > div {
+    grid-column: 1/-1;
+  }
+  .recovery-selector button {
+    flex: 1;
+  }
+  .recovery-selector a {
+    white-space: normal;
+  }
+  .recovery-lead figcaption {
+    padding-left: 14px;
+  }
+  .recovery-selector p {
+    font-size: 13px;
+  }
+}
+
+.observatory-home .recovery-copy > a,
+.observatory-home .recovery-copy > a:hover {
+  color: #fff;
+}
+.observatory-home .recovery-selector > a {
+  color: #f3dba8;
+}

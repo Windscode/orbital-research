@@ -1,0 +1,187 @@
+{
+  "instrument": "CTIM",
+  "reviewedOn": "2026-12-02",
+  "packetFile": "https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/test_data/ctim/ccsds_2021_155_14_39_51",
+  "dictionaryFile": "https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/test_data/ctim/ctim_xtce_v1.xml",
+  "upstreamTest": "https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/integration/test_xtce_based_parsing/test_ctim_parsing.py",
+  "level3Page": "https://lasp.colorado.edu/ctim/data/",
+  "level3File": "https://lasp.colorado.edu/data/ctim/tsi_data/ctim_tsi_L3_c24h_latest.txt",
+  "photoSource": "https://www.nist.gov/image/ctim-radiometer",
+  "photoFile": "https://www.nist.gov/sites/default/files/images/2022/11/04/CTIM-Radiometer.jpg",
+  "photoCredit": "Nathan Tomlin / NIST",
+  "photoRights": "https://www.nist.gov/disclaimer",
+  "layouts": {
+    "1": {
+      "fields": {
+        "PKT_APID": [
+          5,
+          11,
+          false
+        ],
+        "SEQ_CTR": [
+          18,
+          14,
+          false
+        ],
+        "PKT_LEN": [
+          32,
+          16,
+          false
+        ],
+        "SHCOARSE": [
+          48,
+          32,
+          false
+        ],
+        "SHFINE": [
+          80,
+          16,
+          false
+        ],
+        "sw_major_version": [
+          96,
+          8,
+          false
+        ],
+        "sw_minor_version": [
+          104,
+          8,
+          false
+        ],
+        "ana_zynq_temp": [
+          123,
+          16,
+          false
+        ],
+        "ana_proc_temp": [
+          251,
+          16,
+          true
+        ],
+        "sw_ccd_frame_id": [
+          501,
+          32,
+          false
+        ]
+      },
+      "definedBits": 901
+    },
+    "32": {
+      "fields": {
+        "PKT_APID": [
+          5,
+          11,
+          false
+        ],
+        "SEQ_CTR": [
+          18,
+          14,
+          false
+        ],
+        "PKT_LEN": [
+          32,
+          16,
+          false
+        ],
+        "SHCOARSE": [
+          48,
+          32,
+          false
+        ],
+        "SHFINE": [
+          80,
+          16,
+          false
+        ],
+        "img_state": [
+          96,
+          16,
+          false
+        ],
+        "img_currprocType": [
+          112,
+          16,
+          false
+        ],
+        "img_biasStatus_0": [
+          128,
+          8,
+          false
+        ],
+        "img_biasStatus_15": [
+          248,
+          8,
+          false
+        ],
+        "packet_checksum": [
+          256,
+          16,
+          false
+        ]
+      },
+      "definedBits": 272
+    },
+    "34": {
+      "fields": {
+        "PKT_APID": [
+          5,
+          11,
+          false
+        ],
+        "SEQ_CTR": [
+          18,
+          14,
+          false
+        ],
+        "PKT_LEN": [
+          32,
+          16,
+          false
+        ],
+        "SHCOARSE": [
+          48,
+          32,
+          false
+        ],
+        "SHFINE": [
+          80,
+          16,
+          false
+        ],
+        "img_frame_id_bin2d": [
+          96,
+          32,
+          false
+        ],
+        "img_expose_actual_bin2d": [
+          160,
+          32,
+          false
+        ],
+        "img_ccd_temp_bin2d": [
+          288,
+          16,
+          false
+        ],
+        "img_rad_temp_bin2d": [
+          304,
+          16,
+          false
+        ]
+      },
+      "definedBits": 1264
+    }
+  },
+  "sha256": {
+    "ctim-2021.ccsds": "c6ecdf8325d290dc42c2dd093c8d5b3280d2eeec5af8a1018e1133be17f140e0",
+    "ctim-xtce.xml": "de779a36abfff7d213f507781550752fbbf778b6949a9759ed86e3d009281cec",
+    "ctim-l3-daily.txt": "988e13664fae95fb00fca89e590717fb9f12d71fcb52258e432ac1b938f9ecfc"
+  },
+  "reference": {
+    "decoder": "LASP Space Packet Parser",
+    "revision": "b14d4e23c70dd678170074c486eb5b9dea0b8cfc",
+    "fieldRows": 2089,
+    "sha256": "073e6f5692b2a24850036a7a8b1d08733c6053da7779e6262f07da46604c4329",
+    "encoding": "ASCII stream_index,file_offset,apid,sequence,parameter,bit_start,width,raw in stream and field-offset order, LF after each row."
+  }
+}

@@ -261,3 +261,11 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 - LAGEOS-1 实物照片署名 NASA/MSFC。三个台站的标准点和下里全速率回波由国际激光测距服务 ILRS 与 EDC 归档，提供原格式副本。[NASA 照片记录](https://www.nasa.gov/image-article/lageos-i-satellite-1976/) · [下里站 EDC 归档](https://edc.dgfi.tum.de/en/data/frd2/1169452/)
 - 摆架的 CAD 和现场照片源自 Gabl 等人发布的 University of Edinburgh 数据集，依据 CC BY 4.0 使用。本站将 STL 渲染成插图，对照片缩放转码，并从原论文整理拟合参数与实验照片。[大学数据集](https://doi.org/10.7488/ds/3043) · [论文](https://doi.org/10.3390/app11125345) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Hera 双相机对照图由 ESA 发布，本站缩放转码并保留可见光、热红外并列布局；图像署名与原发布页见任务记录。[ESA 原图](https://media.esa.int/global/public/common/misc/2026/11/afc-tiri-comparison-261109.png) · [任务沿革及出处](research/mission-bulletins-v20.json)
+
+## SOHO、旅行者、CTIM、销孔承压与 NILS
+
+- SOHO 任务及 EIT 团队提供恢复期间的控制室照片，本站转为 WebP。载荷舱热预测图由 P. Ayache（MMS-F）计算。EIT 的五份归档原幅无损压缩，浏览图由本站拉伸并翻转行序。[照片原册](https://soho.nascom.nasa.gov/about/Recovery/photos/umbra/soho/recovery_images.html) · [SOHO 影像使用说明](https://soho.nascom.nasa.gov/data/summary/copyright.html) · [热分析](https://soho.nascom.nasa.gov/operations/Recovery/PLM_temps/) · [NRL 档案](https://lasco-www.nrl.navy.mil/lz/level_05/981013/c4/)
+- Voyager PWS 波形与密度记录来自 NASA PDS/PPI 和爱荷华大学的 W. S. Kurth、C. W. Piker 等人；试验照片 PIA21737 署名 NASA / JPL-Caltech。频谱与声音的处理方式和完整文件出处见数据包。[旅行者来源清单](public/data/voyager-pws/sources.json)
+- CTIM 遥测与字典取自科罗拉多大学 LASP 的固定仓库版本，保留随附许可。地面试验样本与在轨日均辐照度各有出处。芯片照片署名 Nathan Tomlin / NIST。[LASP 数据](https://lasp.colorado.edu/ctim/data/) · [NIST 照片](https://www.nist.gov/image/ctim-radiometer) · [源码和使用信息](research/ctim-telemetry-v21.json)
+- 销孔承压试验照片出自 Studer 与 Taras 发表的论文，采用 CC BY 4.0；独立的 ETH 数据记录采用 InC-NC。本站注明了原图与读数的出处、转码、转录和插值方式。[论文](https://doi.org/10.1016/j.dib.2024.110127) · [大学数据记录](https://doi.org/10.3929/ethz-b-000636803) · [数据权利声明](https://rightsstatements.org/page/InC-NC/1.0/)
+- 嫦娥六号 NILS 数据署名 Martin Wieser 与 Aibing Zhang，采用 CC BY-NC-SA 4.0。所选第三版的数据与文档由瑞典研究数据门户发布，原记录中列有早期版本。[数据 DOI](https://doi.org/10.5878/v4sy-3t95) · [使用许可](https://creativecommons.org/licenses/by-nc-sa/4.0/)

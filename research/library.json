@@ -5345,5 +5345,129 @@
       "输入是预处理的目标产品，还是全帧影像裁片？",
       "复算是否保留采样编号、时间系统、质量位和孔径？"
     ]
+  },
+  {
+    "id": "space-packet-parser",
+    "title": "LASP Space Packet Parser",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "accessModel": "open",
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/lasp/space_packet_parser",
+    "docsUrl": "https://space-packet-parser.readthedocs.io/en/stable/",
+    "sourceTitle": "Colorado LASP · 源码、许可证与 CTIM 原始集成测试",
+    "verifiedOn": "2026-12-02",
+    "tags": [
+      "遥测",
+      "CCSDS",
+      "XTCE",
+      "CTIM",
+      "地面解码"
+    ],
+    "workflow": [
+      "分包",
+      "字典解码",
+      "离线核对"
+    ],
+    "summary": "把 CCSDS 空间包和任务的 XTCE 字典一起读入 Python，保留原始参数名、容器选择和字段值。",
+    "details": "CTIM 测试目录同时提交包流、XML 和带断言的解码测试。第 159 号包采用 APID 34 布局，粗时钟为 481168702。保留同一字典的提交版本，其他人才能用同一输入核对解析结果。",
+    "inputs": "已定位 CCSDS 主头的包流和经历正确版本管理的任务 XTCE 字典。",
+    "outputs": "按任务参数名读取的记录、原始值与有字典支持的校准值。",
+    "limitations": "传输帧还要先还原成空间包。CTIM 测试字典没有给出温度校准系数或 UTC 起点，解码值只能保留为计数。",
+    "usageEvidence": [
+      {
+        "organization": "LASP · CTIM 解析器集成测试",
+        "context": "项目仓库给出测试文件和按流位置选择的对照包，检查 APID、时钟与帧元数据。该包流文件名标为 2021 年，早于任务发射。",
+        "sourceUrl": "https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/integration/test_xtce_based_parsing/test_ctim_parsing.py",
+        "evidenceType": "项目测试"
+      }
+    ],
+    "alternatives": [
+      "ccsdspy",
+      "yamcs"
+    ],
+    "starterWorkflowStatus": "使用 LASP 的 CTIM 原始测试与数据字典",
+    "starterWorkflow": [
+      "按主头长度码切出空间包，记录包起点及 APID。",
+      "从 XTCE 的根容器开始，依据 PKT_APID 限制条件选择派生容器。复查字段是否跨字节、是否有符号。",
+      "把首包的 ana_zynq_temp 原始数和第 159 号包的 SHCOARSE 与工作台对读，保留字典版本与计数。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "LASP CTIM 原始测试",
+        "url": "https://github.com/lasp/space_packet_parser/blob/b14d4e23c70dd678170074c486eb5b9dea0b8cfc/tests/integration/test_xtce_based_parsing/test_ctim_parsing.py"
+      },
+      {
+        "title": "Space Packet Parser 手册",
+        "url": "https://space-packet-parser.readthedocs.io/en/stable/"
+      }
+    ],
+    "selectionQuestions": [
+      "手头输入是空间包还是尚待拆解的传输帧？",
+      "字典是否覆盖当前软件版本、单位、时间与校准？"
+    ]
+  },
+  {
+    "id": "ccsdspy",
+    "title": "CCSDSPy",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "accessModel": "open",
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/CCSDSPy/ccsdspy",
+    "docsUrl": "https://docs.ccsdspy.org/en/latest/",
+    "sourceTitle": "CCSDSPy 开发团队 · 字段定义与 CSV 字段表",
+    "verifiedOn": "2026-12-02",
+    "tags": [
+      "CCSDS",
+      "空间包",
+      "遥测",
+      "位字段",
+      "Python"
+    ],
+    "workflow": [
+      "分包",
+      "读取数据",
+      "位字段复核"
+    ],
+    "summary": "显式指定字段的类型、位宽与位置，把同一布局的一批空间包读成 NumPy 数组。",
+    "details": "已知固定布局时，PacketField 可以给出从包首计的起始位。把字段表随数据保存，可以复核哪几位参与一次测量。可变长布局的偏移规则不同。CSV 字段表能记位长和位置，字节序需在 Python 定义中说明。",
+    "inputs": "同一布局的 CCSDS 空间包，字段名称、类型、位宽，以及必要的字节序和偏移。",
+    "outputs": "按字段名组织的数组，可保留主头用于审计序列计数，再与其他解码器的结果对齐。",
+    "limitations": "混合 APID 的流要先按布局拆开处理。转换器需要明确的系数或映射，字段名本身不足以推出工程量。",
+    "usageEvidence": [
+      {
+        "organization": "CCSDSPy 项目手册",
+        "context": "PacketField 教程分别给出字段顺序、显式位偏移，以及大端和小端字段的定义方式。",
+        "sourceUrl": "https://docs.ccsdspy.org/en/latest/user-guide/packetfields.html",
+        "evidenceType": "项目手册"
+      }
+    ],
+    "alternatives": [
+      "space-packet-parser",
+      "yamcs"
+    ],
+    "starterWorkflowStatus": "官方 PacketField 与 CSV 定义示例",
+    "starterWorkflow": [
+      "按主头读取数据段长度并按 APID 分组，保留主头原样。",
+      "对固定布局写出字段名、整数类型、位宽和从包首算起的偏移。把非字节对齐的字段单独列作检查点。",
+      "按序列计数对齐输出数组和原始包，对照同一小段字节。把字节序、符号、产品版本随表保存。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "字段、位偏移与字节序",
+        "url": "https://docs.ccsdspy.org/en/latest/user-guide/packetfields.html"
+      },
+      {
+        "title": "CSV 字段表的能力与限制",
+        "url": "https://docs.ccsdspy.org/en/latest/user-guide/loadfile.html"
+      }
+    ],
+    "selectionQuestions": [
+      "字段表有没有覆盖有符号整数、跨字节字段和偏移原点？",
+      "处理前是否已把不同长度、不同 APID 的记录分开？"
+    ]
   }
 ]

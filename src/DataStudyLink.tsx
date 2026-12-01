@@ -2,6 +2,10 @@ import {ArrowUpRight} from 'lucide-react';
 import {studies} from './studyCatalog';
 type Kind='lessonIds'|'resourceIds'|'vehicleIds'|'dossierIds';
 const links:{study:string;context?:string;lessonIds:string[];resourceIds:string[];vehicleIds:string[];dossierIds:string[]}[]=[
+ {study:'soho-recovery',lessonIds:['flight-configuration','event-time-reconstruction'],resourceIds:['astropy-fits'],vehicleIds:[],dossierIds:[]},
+ {study:'bearing-test',lessonIds:['structural-dynamics'],resourceIds:[],vehicleIds:[],dossierIds:[]},
+ {study:'ctim-telemetry',lessonIds:['data-provenance'],resourceIds:[],vehicleIds:[],dossierIds:[]},
+ {study:'voyager-plasma',lessonIds:['space-environment'],resourceIds:[],vehicleIds:['voyager-1'],dossierIds:[]},
  {study:'tess',lessonIds:['aperture-photometry','data-provenance'],resourceIds:['astropy-fits'],vehicleIds:['tess'],dossierIds:[]},
  {study:'laser-ranging',lessonIds:['orbit-determination','event-time-reconstruction'],resourceIds:[],vehicleIds:[],dossierIds:[]},
  {study:'swing-inertia',lessonIds:['structural-dynamics'],resourceIds:[],vehicleIds:[],dossierIds:[]},

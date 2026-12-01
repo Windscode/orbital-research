@@ -4520,7 +4520,7 @@
     "organization": "NASA · JPL",
     "type": "放射性同位素供电的外行星探测器",
     "status": "延伸科学任务档案 · 仪器状态按2026-04-17官方表快照",
-    "summary": "旅行者一号通过大口径通信天线、伸展臂和放射性同位素电源支持远离太阳的长寿命任务。它没有太阳翼，不能沿用近地卫星的能源模型；研究重点是距离增长、电力衰减、姿态指向与通信能力之间的长期耦合。",
+    "summary": "旅行者一号用 3.7 米抛物面天线把记录传回地球，两根更细的 10 米天线则测量飞船附近的电场。这里可以拆看这两套天线，听一段 2013 年实测波形，查清原始记录中的两条窄谱线各自可能来自哪里。",
     "dimensions": [
       {
         "label": "高增益天线直径",
@@ -4531,6 +4531,16 @@
         "label": "不含伸展臂主体包络",
         "value": "约可放入边长 4 m 的立方体",
         "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+      },
+      {
+        "label": "PWS / PRA 共用电天线",
+        "value": "两根各 10 m 的单极天线，互成直角",
+        "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+      },
+      {
+        "label": "低场磁强计与机身间距",
+        "value": "约 6 m、13 m，各有一个测头",
+        "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
       }
     ],
     "publicData": [
@@ -4572,10 +4582,10 @@
     ],
     "inference": [
       {
-        "parameter": "从宽带谱线估计电子密度",
-        "method": "先分清数据链：16 通道频谱分析器最快每 4 s 返回一谱；2021 年弱窄带研究使用的是 28,800 samples/s、每段约 48 s 的波形。对波形去除坏段和供电干扰，再做频谱、三天分箱和谱线关联。教学验算：若已确认电子等离子体谱线为 3000 Hz，nₑ=(f/8980)²≈0.111607 cm⁻³；若频率区间为 2980–3020 Hz，对应密度为 0.110123–0.113100 cm⁻³。",
-        "assumptions": "该频率区间是自设例子，未从真实 Voyager 数据提取。真实处理必须保存波形采样率、窗长、频率分辨率、坏段掩膜和谱线判别方法；4 秒产品的时间分辨率不能替代宽带频率分辨率。",
-        "uncertainty": "谱线身份、低信噪比、自动增益和遥测错误会影响推断。论文的噪声基线校正后谱强是相对量，不能当绝对电场强度；插值跨越缺测区间也不是新增观测。"
+        "parameter": "旅行者一号 2013-04-09 窄带电场谱线",
+        "method": "逐段去均值、加 Hann 窗，分别算功率后合并 155 段。1.8–3.24 kHz 内最强格点在 2394 Hz，靠近论文记录的供电干扰。在 2484–2628 Hz 内峰值为 2538 Hz。若后者是局地电子等离子体振荡，推得约 0.080 cm⁻³。",
+        "assumptions": "2394 Hz 和 2538 Hz 是本段的 18 Hz 离散频率格点。密度目录最近一条是早约 10 分钟的独立记录，可核对频率量级。",
+        "uncertainty": "接收器自动增益没有遥测，站内图形保留相对功率。谱线身份、自选分析频带及间歇采样会影响解释。"
       },
       {
         "parameter": "电力衰减与负载调度",
@@ -4622,9 +4632,25 @@
       {
         "title": "University of Iowa · Voyager PWS Instrument Description",
         "url": "https://space.physics.uiowa.edu/plasma-wave/plasma-wave/voyager/instdesc.html"
+      },
+      {
+        "title": "Gurnett & Scarf · PWS 接收器和天线",
+        "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+      },
+      {
+        "title": "NASA · Voyager 磁强计位置与仪器分类",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
+      },
+      {
+        "title": "NASA PDS/PPI · 双船星际电子密度标记表 v2.0",
+        "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/data/"
+      },
+      {
+        "title": "Kurth & Gurnett (2020) · 旅行者二号相邻接收通道",
+        "url": "https://space.physics.uiowa.edu/~dag/publications/2020_Observations_of_a_radial_density_gradient_in_the_very_local_interstellar_medium_by_Voyager2_ApJL.pdf"
       }
     ],
-    "verifiedOn": "2026-10-28",
+    "verifiedOn": "2026-12-02",
     "year": 1977,
     "country": "美国",
     "family": "深空探测器",
@@ -4632,7 +4658,8 @@
     "history": [
       "旅行者一号在 1977 年发射，最初面向外行星探测，之后把科学任务延伸到太阳圈边界及更远环境。长时间运行使供电衰减、热状态和地面通信能力成为核心资源约束，任务延续依赖于不断调整仪器与工程系统的工作安排。",
       "大型抛物面天线负责深空通信，伸展臂把科学传感器与放射性同位素电源同主体分离。姿态系统需要维持天线方向和相关平台定位，电力来自 RTG 而非太阳阵；模型如果增加普通太阳翼，就会错误表达该任务最基本的能源设计。",
-      "任务的科学工作状态随电力管理持续变化。官方状态表在2026年4月17日列出旅行者一号的MAG和PWS开启，并记录CRS与LECP的关停日期；相机早在1990年停止工作。个人研究应把原始载荷清单、某时刻运行状态和具体数据产品分开，利用波谱或磁场归档开展分析，而不是把航天器动画误称为当前实时影像。"
+      "任务的科学工作状态随电力管理持续变化。官方状态表在2026年4月17日列出旅行者一号的MAG和PWS开启，并记录CRS与LECP的关停日期；相机早在1990年停止工作。个人研究应把原始载荷清单、某时刻运行状态和具体数据产品分开，利用波谱或磁场归档开展分析，而不是把航天器动画误称为当前实时影像。",
+      "2013 年 4 月 9 日，一号机上磁带记录了一组等离子体波形。档案首段的飞船观测时刻为 00:17:21.244 UTC，地面收讯时刻为 4 月 25 日 13:05 UTC。两列时标包含了机上保存、回放与传播过程。"
     ],
     "systems": [
       {
@@ -4654,10 +4681,10 @@
         "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
       },
       {
-        "name": "科学伸展臂与平台",
-        "function": "承载粒子、磁场和历史成像相关仪器。",
+        "name": "科学扫描平台",
+        "function": "侧向伸展臂末端安装可转动的扫描平台，历史成像设备随平台指向目标。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+        "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
       },
       {
         "name": "姿态推进器",
@@ -4682,6 +4709,18 @@
         "function": "记录电场波谱；可通过识别等离子体频率约束电子密度，区别于直接测量体等离子体分布的PLS。",
         "evidence": "公开结构",
         "sourceUrl": "https://science.nasa.gov/mission/voyager/instruments/"
+      },
+      {
+        "name": "PWS / PRA 电天线",
+        "function": "两根 10 米单极天线互成直角，由等离子体波和行星射电天文实验共用。PWS 记录两输入间随时间变化的电信号。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+      },
+      {
+        "name": "磁强计伸展臂及双低场探头",
+        "function": "两个低场测头距机身约 6 米和 13 米。沿臂分置有助于区分随距离衰减的航天器杂散磁场与周围磁场。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
       }
     ],
     "model": {
@@ -4717,10 +4756,10 @@
         },
         {
           "id": "instruments",
-          "name": "科学伸展臂与平台",
-          "description": "承载粒子、磁场和历史成像相关仪器。",
+          "name": "科学扫描平台",
+          "description": "侧向伸展臂末端安装可转动的扫描平台，历史成像设备随平台指向目标。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+          "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
         },
         {
           "id": "propulsion",
@@ -4735,16 +4774,31 @@
           "description": "协调指向及仪器平台动作。",
           "evidence": "公开结构",
           "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+        },
+        {
+          "id": "pws",
+          "name": "PWS / PRA 电天线",
+          "description": "两根 10 米单极天线互成直角，由等离子体波和行星射电天文实验共用。PWS 记录两输入间随时间变化的电信号。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+        },
+        {
+          "id": "mag",
+          "name": "磁强计伸展臂及双低场探头",
+          "description": "两个低场测头距机身约 6 米和 13 米。沿臂分置有助于区分随距离衰减的航天器杂散磁场与周围磁场。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
         }
       ],
       "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
       "review": {
         "id": "voyager-1",
-        "configuration": "历史行星探测硬件构型；仪器展示不代表当前开机状态",
-        "reviewedOn": "2026-10-26",
+        "configuration": "外行星任务历史硬件构型，附电天线与磁场探头位置",
+        "reviewedOn": "2026-12-02",
         "changes": [
           "替换圆筒探测器模板为十边形平台和大口径天线",
-          "三台 RTG 沿同一支臂串列，科学扫描平台与磁强计臂分开"
+          "三台 RTG 沿同一支臂串列，科学扫描平台与磁强计臂分开",
+          "电天线和磁强计臂可分别选中、剖切与拆开，补入内外两处低场磁强计。"
         ],
         "features": [
           {
@@ -4764,26 +4818,58 @@
             "detail": "3.7 m 高增益天线和侧向扫描平台是不同部件；科学臂与远伸磁强计臂分别表达。",
             "partId": "antenna",
             "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
+          },
+          {
+            "title": "两根电场天线",
+            "detail": "两根单极天线的轴线相交成 90°，各长 10 米，在电气上构成偶极输入。通信大天线单独选取。",
+            "partId": "pws",
+            "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+          },
+          {
+            "title": "同一伸展臂上的两个测头",
+            "detail": "两个低场磁强计按 6:13 的沿臂距离比定位。可沿格架观察靠内的测头和臂末端测头。",
+            "partId": "mag",
+            "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
           }
         ],
         "uncertainties": [
           "磁强计臂长度为显示比例，未恢复实际柔性和格架杆件尺寸。",
-          "历史成像载荷仍显示在模型中，不宣称其目前工作。"
+          "历史成像载荷仍显示在模型中，不宣称其目前工作。",
+          "电天线保留夹角及相对磁强计臂的长度比，为看清部件加粗了杆径。接头、实际安装方位及线束不具备测量精度。"
         ],
         "sources": [
           {
             "title": "NASA · Voyager 平台、天线及三台 RTG",
             "url": "https://science.nasa.gov/mission/voyager/spacecraft/"
+          },
+          {
+            "title": "Gurnett & Scarf · PWS 接收器和天线",
+            "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+          },
+          {
+            "title": "NASA · Voyager 磁强计位置与仪器分类",
+            "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
           }
         ]
       }
     },
     "studyQuestions": [
-      "PWS观测频率增加10%时，按等离子体频率关系推得的电子密度增加多少？",
+      "2013 年波形中，为什么直接选 1.8–3.24 kHz 内最强的格点会得到可疑密度？",
+      "2020 年二号记录的 3110 Hz 与归档的 0.087 cm⁻³ 如何联系？从接收器通道和论文推导查证。",
       "为什么当前在运行的仪器数量不应直接抄载荷清单或页面开头的旧概述？",
       "单程光时和指令往返时间在故障排查流程中分别约束什么？"
     ],
     "dataProducts": [
+      {
+        "name": "PWS 宽带波形 · 2013-04-09",
+        "url": "https://pds-ppi.igpp.ucla.edu/data/voyager1-pws-wf/data/2013/vg1_pws_wf_2013-04-09T00_v1.0.cdf",
+        "description": "PDS4 单小时 CDF 文件，内含 155 个波形片段、飞船事件时刻和地面接收时刻。可用文件旁的 XML 核对字段。"
+      },
+      {
+        "name": "两艘旅行者的星际密度标记表",
+        "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/data/",
+        "description": "v2.0 保留来源标签、观测时刻与密度上下限。一号 755 行，二号 5 行。二号窄带接收器的通道中心和推断波频率具有不同含义。"
+      },
       {
         "name": "NASA Helio Data · PWS 4 秒频谱产品入口",
         "url": "https://helio.data.nasa.gov/dataset/Voyager1_PWS_ASCII_PT4S",

@@ -143,7 +143,27 @@ export function buildSpacecraftModel(c:ModelBuilderContext):boolean {
     drum(part('body'),.72,.42,[0,0,0],10,GOLD);dish(part('antenna'),[0,.3,0],1.4,[0,1,0],WHITE);
     const svc=part('service');rod(svc,[-.55,-.1,0],[-2.1,-.35,0],.035);for(let i=0;i<3;i++)rtg(svc,[-2.15-i*.42,-.35,0],.37,.14,[1,0,0]);
     const ins=part('instruments');rod(ins,[.6,-.05,0],[2.05,-.1,0],.035);box(ins,[.55,.22,.48],[2.15,-.02,0],DARK,true);for(const z of [-.13,.13]){const camera=cyl(ins,.11,.4,[2.25,-.02,z],BLACK);camera.rotation.z=Math.PI/2;}
-    rod(ins,[0,-.1,-.6],[0,-.1,-4.8],.014);for(let j=0;j<12;j++){const z=-.6-j*.35;rod(ins,[-.055,-.1,z],[.055,-.1,z-.35],.009);rod(ins,[.055,-.1,z],[-.055,-.1,z-.35],.009);}joint(ins,[0,-.1,-4.8],.08);for(const s of [-1,1])rod(ins,[s*.5,-.2,.2],[s*2.1,-1.1,1.8],.012);
+    // Two low-field MAG sensors at 6 and 13 m measured from the bus,
+    // and two PRA/PWS monopoles sharing the same local orientation convention.
+    const mag=c.group('mag',new THREE.Vector3(0,.6,-1.4));
+    rod(mag,[0,-.1,-.6],[0,-.1,-4.8],.014).name='mag-spine';
+    for(let j=0;j<12;j++){
+      const z=-.6-j*.35;
+      rod(mag,[-.055,-.1,z],[.055,-.1,z-.35],.009);
+      rod(mag,[.055,-.1,z],[-.055,-.1,z-.35],.009);
+    }
+    for(const [name,distance] of [['inboard',6],['outboard',13]] as const){
+      box(mag,[.16,.11,.14],[0,-.1,-4.8*distance/13],DARK,true).name='mag-'+name;
+    }
+    const pws=c.group('pws',new THREE.Vector3(-.4,-1.4,.5));
+    const length=4.8*10/13;
+    for(const sign of [-1,1]){
+      // Half-angle 45 degrees. Bus and antenna mount positions are schematic.
+      const root:Point3=[-.30,-.20,sign*.14];
+      const tip:Point3=[root[0]-length*.5,root[1]-length*.5,root[2]+sign*length/Math.sqrt(2)];
+      box(pws,[.16,.13,.16],root,SILVER,true).name='pws-mount';
+      rod(pws,root,tip,.018,SILVER,true).name='pws-electric-element';
+    }
     const prop=part('propulsion');thrusters(prop,.72,-.2,3);
     const av=part('avionics');electronics(av,0,8,.48);const record=cyl(part('body'),.18,.018,[.7,-.05,0],GOLD);record.rotation.z=Math.PI/2;
   } else if(id==='cassini'){

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "soho-recovery-night",
+    "title": "SOHO · 恢复期间的夜班",
+    "src": "/data/soho-recovery/night-watch.webp",
+    "alt": "SOHO 地面工作区的夜班人员和亮着的控制屏幕",
+    "caption": "EIT 团队把这张照片收在 1998 年 9 月 16 至 17 日的相册。同期值班记录将锁定太阳的时刻记在 16 日 18:30 UT，相册只对这组照片给出了日期范围。",
+    "credit": "SOHO（ESA / NASA）· EIT 团队",
+    "kind": "实拍影像",
+    "missionIds": [
+      "soho-recovery"
+    ],
+    "lessonIds": [
+      "flight-configuration"
+    ],
+    "sourceUrl": "https://soho.nascom.nasa.gov/about/Recovery/photos/umbra/soho/recovery_images.html",
+    "assetUrl": "https://soho.nascom.nasa.gov/about/Recovery/photos/umbra/soho/images/recovery/night_watch.jpg",
+    "rightsUrl": "https://soho.nascom.nasa.gov/data/summary/copyright.html",
+    "licenseNote": "SOHO 任务档案影像，保留 ESA、NASA 与 EIT 团队署名。本站转为 WebP。",
+    "verifiedOn": "2026-12-02",
+    "fit": "contain",
+    "studyHref": "#/research?view=soho"
+  }
+]

@@ -4516,5 +4516,85 @@
         "url": "https://lightkurve.github.io/lightkurve/tutorials/2-creating-light-curves/2-1-cutting-out-tpfs.html"
       }
     ]
+  },
+  {
+    "id": "flight-configuration",
+    "title": "地面模拟器与实际飞行构型的复核",
+    "category": "工程方法",
+    "level": "进阶",
+    "readTime": 9,
+    "summary": "沿 1998 年 SOHO 的调查和载荷复验，核查一项结论适用于哪版软件、哪种状态、哪一级产品。",
+    "bodyHeadings": [
+      "先找真正丢失的那条记录",
+      "核对台架与星上版本",
+      "把热预报的输入写在曲线旁",
+      "平台、载荷与科学产品分别验收",
+      "给相互冲突的时间留下出处"
+    ],
+    "body": [
+      "联合调查报告把遥测消失记为 6 月 25 日 04:43:56 UT，也说明当时不足以判断最后中断究竟来自供电不足还是链路几何变化。复验记录应把最后有效采样、首个缺失采样和故障假设分栏。即便数据库把缺测填成零，也不能据此给飞行器写一条“电压归零”的事实。",
+      "委员会调查发现，NASA 模拟器未跟上全部星上软件更改，两个地面模拟器的差异也未在执行前得到解释。为历史试验补一张构型表，应记录软件版本、参数集、传感器状态和试验开始条件。只有操作名称相同，不能保证重播了同一条状态轨迹。对于找不到的设置，保留未知。",
+      "热分析团队公开了替代加热器关闭和按表设置的两组曲线。读某部件温度之前，先抄下计算工况、曲线对应的部件及纵轴范围。若得到飞行遥测，再核对传感器安装位置、加热器通断记录和时间零点。缺了这些约束，预测线仍可用于比较两个工况，预测误差则无法估计。",
+      "9 月 25 日平台进入正常模式。10 月 13 日 EIT 的归档中已能看到太阳，同日 LASCO 另做暗场和快门检查。要验收数据链，可检查文件能否解码以及像元是否缺失；要验收辐射定标，另需曝光、响应与背景。一次开机或一幅好看的图像不能替后者签字。",
+      "8 月 8 日首次收到遥测，任务表列 23:14，值班日记列 23:15。两个来源描述的是同一阶段，但没有给出足以解释一分钟差异的信息。交付时同时列出原文与时间精度，优先寻找更细粒度的值班原件；做持续时间算例时说明采用哪一份记录。"
+    ],
+    "pitfall": "把地面试验的预期状态写作飞行实测，或把平台恢复日期填入所有仪器的科学产品验收栏。",
+    "exercise": "取 10 月 13 日 171 Å 文件，检查 3072 个零值的位置。分别写下文件层面能复核的事实、需要链路日志才能解释的原因，以及跨通道比较还需哪些定标数据。",
+    "prerequisites": [
+      "systems-engineering",
+      "data-provenance"
+    ],
+    "related": [
+      "event-time-reconstruction",
+      "verification-uncertainty"
+    ],
+    "objectives": [
+      "核查试验与飞行的构型对应",
+      "分开处理观测、推断和模型输入"
+    ],
+    "applications": [
+      "任务异常记录复盘",
+      "仪器恢复后的数据验收"
+    ],
+    "steps": [
+      {
+        "title": "记录基线",
+        "detail": "分别登记星上与模拟器的软件、设置以及初始状态。"
+      },
+      {
+        "title": "定位实物证据",
+        "detail": "将时间和状态连回日记、原始文件或模型工况说明。"
+      },
+      {
+        "title": "交付判据",
+        "detail": "为每个验收项注明证据、适用范围和仍待补齐的材料。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "联合调查委员会最终报告 · 第 5、6 节",
+        "url": "https://soho.nascom.nasa.gov/operations/Recovery/docs/SOHO_final_report.html"
+      },
+      {
+        "title": "任务方事件表",
+        "url": "https://soho.nascom.nasa.gov/about/Recovery/docs/table.html"
+      },
+      {
+        "title": "SOHO 恢复值班日记",
+        "url": "https://soho.nascom.nasa.gov/operations/Recovery/recovery_diary.html"
+      },
+      {
+        "title": "MMS-F · 平台热模型与两个工况",
+        "url": "https://soho.nascom.nasa.gov/operations/Recovery/PLM_temps/"
+      },
+      {
+        "title": "LASCO 恢复调试逐日记录",
+        "url": "https://umbra.nascom.nasa.gov/lasco/observations/status/Daily_Status/recommis_oct_1998.html"
+      },
+      {
+        "title": "NRL · 10 月 13 日 EIT 归档目录",
+        "url": "https://lasco-www.nrl.navy.mil/lz/level_05/981013/c4/"
+      }
+    ]
   }
 ]

@@ -2796,5 +2796,96 @@
       "/nisar-known-issues",
       "/release-notes"
     ]
+  },
+  {
+    "id": "swedish-national-data-service",
+    "name": "瑞典国家数据服务 · Researchdata.se",
+    "url": "https://researchdata.se/en/catalogue",
+    "type": "软件与数据",
+    "region": [
+      "瑞典"
+    ],
+    "language": [
+      "英文",
+      "瑞典文"
+    ],
+    "topics": [
+      "科研数据",
+      "NILS",
+      "月球表面",
+      "负离子",
+      "版本 DOI"
+    ],
+    "evidenceRole": "release",
+    "description": "按版本查瑞典科研机构发布的观测文件、处理说明和使用条款。嫦娥六号 NILS 数据的三个版本分别分配了 DOI。",
+    "whatToLookFor": [
+      "数据版本的日期、精确 DOI 和更正说明",
+      "矩阵文件、README 和处理包三者的列定义与授权"
+    ],
+    "queryExamples": [
+      "site:researchdata.se/en/catalogue NILS lunar surface",
+      "site:researchdata.se “Swedish Institute of Space Physics” dataset"
+    ],
+    "checks": [
+      "分别记录观测区间、README 编辑日与数据公开日。",
+      "试读机器文件，检查分隔符、量纲、积分方向和版本对应的软件。"
+    ],
+    "cadence": "引用观测数值或遇到版本更新时",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "NILS 资料可匿名下载。原始数据及其改编内容适用 CC BY-NC-SA 4.0；处理示例采用 Apache 2.0。其他数据集需另查各自许可。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "逐行核对 48 档能量的 64 通道计数，确认 v3 数据许可与软件许可分别记录。"
+    },
+    "matchPrefixes": [
+      "/en/catalogue",
+      "/catalogue"
+    ]
+  },
+  {
+    "id": "swedish-space-physics",
+    "name": "瑞典空间物理研究所 · 仪器与任务报道",
+    "url": "https://www.irf.se/en/",
+    "type": "机构与任务",
+    "region": [
+      "瑞典"
+    ],
+    "language": [
+      "英文",
+      "瑞典文"
+    ],
+    "topics": [
+      "等离子体",
+      "粒子仪器",
+      "月球",
+      "NILS"
+    ],
+    "evidenceRole": "official",
+    "description": "瑞典空间物理研究所公布仪器任务背景、项目团队与研究报道。可沿新闻进入主论文，再找到观测数据及定标说明。",
+    "whatToLookFor": [
+      "探测器身份、载荷团队和现场观测条件",
+      "新闻所引论文与数据档案之间的对应关系"
+    ],
+    "queryExamples": [
+      "site:irf.se NILS negative ions Moon Chang’e-6",
+      "site:irf.se/en/aktuellt instrument calibration"
+    ],
+    "checks": [
+      "按论文确认物种辨识与显著性标准。",
+      "将研究所新闻日期与论文日期、数据公开日期分别登记。"
+    ],
+    "cadence": "仪器团队公开论文、任务说明或定标更正时",
+    "reviewedOn": "2026-12-02",
+    "accessNote": "研究所 2025 年 6 月的报道链接已发表论文，介绍 NILS 来自基律纳的仪器团队。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "核对研究所的任务报道与论文署名、仪器团队和公布日期。"
+    },
+    "matchPrefixes": [
+      "/en/aktuellt",
+      "/en/publikation"
+    ]
   }
 ]

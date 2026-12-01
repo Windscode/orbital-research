@@ -105,6 +105,34 @@
     "voyagerMark": {
       "title": "NASA · 11 月 19 日一光日公告",
       "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+    },
+    "nilsArchive": {
+      "title": "瑞典国家数据服务 · 第三版目录、版本历史与许可",
+      "url": "https://researchdata.se/en/catalogue/dataset/2024-442/3"
+    },
+    "nilsReadme": {
+      "title": "Wieser 与 Zhang · 第三版文件说明",
+      "url": "https://api.researchdata.se/dataset/2024-442/3/file/documentation/README.txt"
+    },
+    "nilsMatrix": {
+      "title": "NILS · 48 × 64 原始符合计数矩阵",
+      "url": "https://api.researchdata.se/dataset/2024-442/3/file/data/nils_exm_matrix_surface.csv"
+    },
+    "nilsSoftware": {
+      "title": "NILS · 第三版 Python 处理程序与标定",
+      "url": "https://api.researchdata.se/dataset/2024-442/3/file/documentation/nils_analysis.zip"
+    },
+    "nilsPaper": {
+      "title": "Wieser 等 · 月表负离子测量论文",
+      "url": "https://www.nature.com/articles/s43247-025-02399-7"
+    },
+    "nilsInstrument": {
+      "title": "瑞典空间物理研究所 · 仪器团队说明",
+      "url": "https://www.irf.se/en/aktuellt/2025/06-30-svenskt-rymdinstrument-har-upptackt-ny-partikeltyp-pa-manen/"
+    },
+    "nilsLicence": {
+      "title": "数据许可 · CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   },
   "missions": [
@@ -510,6 +538,96 @@
         }
       ],
       "related": null
+    },
+    {
+      "id": "change6-nils",
+      "name": "嫦娥六号 NILS",
+      "scope": "月背 · 负离子测量",
+      "briefing": "change6-nils-ions",
+      "headline": "一次月面观测，三个公开数据版本",
+      "summary": "从月表采集期追到论文，逐行复算能量与质量通道的计数。物种和通量还要通过仪器响应与统计检验。",
+      "measures": [
+        {
+          "label": "合并扫描",
+          "value": "172 次",
+          "source": "nilsReadme"
+        },
+        {
+          "label": "每能档累积",
+          "value": "43.3 秒",
+          "source": "nilsReadme"
+        }
+      ],
+      "entries": [
+        {
+          "date": "2024-06-02",
+          "label": "6 月 2–3 日 · UTC",
+          "kind": "confirmed",
+          "title": "着陆器完成负离子观测",
+          "detail": "第三版 README 给出覆盖端点 6 月 2 日 03:01:53.000 至 6 月 3 日 03:37:35.021 UTC。矩阵仅纳入高压正常且视向指向月表的扫描。",
+          "sources": [
+            "nilsReadme"
+          ]
+        },
+        {
+          "date": "2024-08-05",
+          "label": "2024 年 8 月 5 日",
+          "kind": "published",
+          "title": "第一版能量－质量矩阵公开",
+          "detail": "版本 DOI 为 10.5878/ma50-ys69。读早期论文或处理代码时须确认其引用的数据版本。",
+          "sources": [
+            "nilsArchive"
+          ]
+        },
+        {
+          "date": "2024-10-03",
+          "label": "2024 年 10 月 3 日",
+          "kind": "published",
+          "title": "第二版加入数据处理示例",
+          "detail": "版本 DOI 为 10.5878/npy0-t504，归档的处理包 README 指定 Python 3.8 或以上。",
+          "sources": [
+            "nilsArchive"
+          ]
+        },
+        {
+          "date": "2025-03-17",
+          "label": "2025 年 3 月 17 日",
+          "kind": "published",
+          "title": "第三版修订观测覆盖时间",
+          "detail": "新版修订覆盖时间并更新处理包。README 的 2 月 13 日编辑日期与 3 月 17 日公开日期各自记录。数据适用 CC BY-NC-SA 4.0，示例代码采用 Apache 2.0。",
+          "sources": [
+            "nilsArchive",
+            "nilsReadme",
+            "nilsSoftware",
+            "nilsLicence"
+          ]
+        },
+        {
+          "date": "2025-06-10",
+          "label": "2025 年 6 月 10 日",
+          "kind": "published",
+          "title": "研究团队发表 H⁻ 测量结果",
+          "detail": "作者对仪器响应进行拟合，给出 H⁻ 的结论与 O⁻ 溅射产额上限，论文与数据版本可各自回查。",
+          "sources": [
+            "nilsPaper"
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "label": "2026 年 12 月 2 日",
+          "kind": "checked",
+          "title": "逐格重读第 48 行",
+          "detail": "8.5 eV 的 64 个通道共 8,517 次符合计数，其中 M01 为 2,619。原文件已沿时间和视向累加，单格无法直接判定离子物种。",
+          "sources": [
+            "nilsMatrix",
+            "nilsReadme"
+          ]
+        }
+      ],
+      "related": {
+        "href": "#/intelligence?view=sources&source=swedish-national-data-service",
+        "label": "查看数据来源与维护说明"
+      }
     }
   ]
 }

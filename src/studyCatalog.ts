@@ -1,4 +1,8 @@
 export const studies=[
+ {"id": "soho-recovery", "group": "任务与系统", "field": "太阳观测台 · 飞行记录", "title": "SOHO 失联以后", "question": "从找到雷达回波到重新拍到太阳，地面逐次取得了哪些证据？", "input": "恢复事件表、调查结论、两张载荷舱热模型图和五份 EIT 原始曝光", "output": "逐日查明证据与疑点，识别曝光时间和三个全零像元块", "files": "飞行日记 · FITS · Python", "keywords": "EIT LASCO CELIAS SOHO 太阳 雷达 遥测 构型 热分析", "href": "#/research?view=soho", "accent": "teal"},
+ {"id": "ctim-telemetry", "group": "公开数据", "field": "太阳辐照度 · 遥测", "title": "CTIM 的包字典与太阳辐照度", "question": "地面试验里的二进制包怎样解码？在轨产品又怎样报告日地距离？", "input": "LASP 地面样本、XTCE 字典和 2022 年 8 月的日产品", "output": "按包头与字段检查原始记录，在同一科学产品内比较两种距离定义", "files": "CCSDS 包 · XTCE · 科学产品", "keywords": "CTIM 辐照度 数据包 解码 1 AU", "href": "#/resources?task=telemetry-packets", "accent": "teal"},
+ {"id": "voyager-plasma", "group": "公开数据", "field": "星际空间 · 等离子体波", "title": "旅行者一号听到了什么频率？", "question": "原始频谱上最亮的频带，和论文采用的谱线频率有何区别？", "input": "PDS 宽带仪的 2013 年 4 月 9 日记录、爱荷华大学的密度目录", "output": "对照频谱、航天器干扰和作者标注，检查模型上的电场天线", "files": "CDF · 频谱 · 三维构型", "keywords": "Voyager 1 PWS plasma density 等离子体 频谱 旅行者", "href": "#/vehicles?read=vehicle%2Fvoyager-1", "accent": "teal"},
+ {"id": "bearing-test", "group": "估计与验证", "field": "个人项目 · 结构试验", "title": "销孔钢板的两次 120 kN", "question": "同一个力值为何会出现在不同的加载阶段？", "input": "公开试验曲线、光学测量、网格和 AerospaceSimUE 历史计算记录", "output": "区分峰前峰后位移、实验测量定义和求解终止状态", "files": "试验曲线 · 光学测量 · 网格", "keywords": "AerospaceSimUE 销孔 承压 钢板 峰值 ETH Zurich", "href": "#/project?section=bearing-test", "accent": "teal"},
  {id:'tess',group:'公开数据',field:'空间测光',title:'TESS：一颗恒星的 28 个像元',question:'去掉光斑中心，WASP-18 的亮度和凌星降幅各变多少？',input:'两份 SPOC DR42 FITS，223 帧 11 × 11 像元和独立光变记录',output:'逐像元孔径、SAP 与 PDCSAP 对照、两个时间窗口的中位数',files:'FITS 节选 · CSV · Python',keywords:'WASP-18b TIC 100100827 TESS CCD 测光 相机 恒星 凌星 Astropy',href:'#/research?view=tess',accent:'copper'},
  {id:'laser-ranging',group:'公开数据',field:'卫星测地',title:'LAGEOS-1：三座测站的激光回波',question:'同一颗反射球经过三座测站，标准点的时间和斜距如何读取？',input:'ILRS 的三组 CRD 标准点和下里逐发回波',output:'逐站核对往返光时、采样历元与斜距',files:'CRD · ILRS 标准点',keywords:'LAGEOS 激光 测距 标准点 MOBLAS 下里 筑波',href:'#/lab?experiment=laser-ranging',accent:'teal'},
  {id:'swing-inertia',group:'估计与验证',field:'个人项目 · 惯量试验',title:'摆架的六次自由振荡',question:'改换悬挂支点后，摆动周期能告诉我们哪些质量属性？',input:'FloWave 摆架 CAD、两处支点各三次试验的拟合结果',output:'配对估计质心与惯量，核对测量和网格模型的差异',files:'公开 CAD · 论文表格 · 复算',keywords:'AerospaceSimUE 摆架 STL CAD 惯量 FloWave 转动惯量 摆锤',href:'#/project?section=swing-inertia',accent:'copper'},
@@ -31,9 +35,16 @@ export const studies=[
  {id:'apollo',group:'估计与验证',field:'任务质量属性',title:'Apollo 11：两舱质量与惯量重构',question:'依据任务原始表格检查质量、重心与平行轴项。',input:'任务报告表 A-I：两舱质量、站位重心与对角惯量',output:'单位换算、组合重心与平行轴项开关对照',files:'原报告页码 · 原始数据表',href:'#/vehicles?read=vehicle%2Fapollo-csm'},
  {id:'integrators',group:'估计与验证',field:'数值积分',title:'轨道数值验证台',question:'与开普勒解对照，比较误差、守恒量与计算步数。',input:'三种初值、时间跨度、步长与积分方法',output:'位置误差、能量漂移与步长求精',files:'JSON / CSV',href:'#/lab?experiment=numerical'}
 ];
-export function filterStudies(group:string,query:string){
+export const materialGroups = [
+ {id:'records',label:'飞行日志与调查报告',items:['soho-recovery','mission-desk','apollo-descent','hubble-service','clipper','terra-product','swift-xrt']},
+ {id:'observations',label:'仪器文件与台站观测',items:['soho-recovery','ctim-telemetry','voyager-plasma','tess','laser-ranging','space-weather','mars-seis','viking-camera','terra-product','rosetta-philae','lunar-frames','voyager-light-time','landsat7','swift-xrt','hubble-service','galileo','mro']},
+ {id:'bench',label:'地面试验与工程归档',items:['bearing-test','ctim-telemetry','swing-inertia','project-recordings','project-board-probes','naca','hubble-service']},
+ {id:'models',label:'计算模型与数值基准',items:['soho-recovery','thermal-cycle','thermal','radiation','mass','wls','gci','modes','apollo','integrators','estimation','lunar-frames','voyager-light-time','mro','bearing-test']},
+]
+export function filterStudies(group:string,query:string,material=''){
+ const selected=materialGroups.find(m=>m.id===material);
  const terms=query.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
- return studies.filter(s=>{const text=[s.id,s.title,s.question,s.input,s.output,s.files,s.field,s.group,s.keywords].join(' ').normalize('NFKC').toLocaleLowerCase();return (group==='全部'||s.group===group)&&terms.every(t=>text.includes(t));});
+ return studies.filter(s=>{const text=[s.id,s.title,s.question,s.input,s.output,s.files,s.field,s.group,s.keywords].join(' ').normalize('NFKC').toLocaleLowerCase();return (!selected||selected.items.includes(s.id))&&(group==='全部'||s.group===group)&&terms.every(t=>text.includes(t));});
 }
 
 type SearchPage={id:string;title:string;summary:string;searchText:string;label:string;page:string};

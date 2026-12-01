@@ -1529,6 +1529,109 @@
     ]
   },
   {
+    "id": "change6-nils-ions",
+    "title": "嫦娥六号 NILS 的月面负离子计数怎样读",
+    "category": "月球科学",
+    "date": "2025-06-10",
+    "publishedOn": "2025-06-10",
+    "eventDate": "2024-06-02",
+    "eventDateNote": "观测覆盖 2024-06-02 至 06-03 UTC。",
+    "verifiedOn": "2026-12-02",
+    "dateNote": "页面日期采用论文上线日。仪器于 2024 年观测，第三版数据于 2025 年 3 月 17 日公开，本次属于历史档案复核。",
+    "summary": "8.5 eV 一行有 8,517 次符合计数，其中 2,619 次落在 M01。NILS 记录粒子飞行时间与能量，必须考虑仪器响应才能解释这些计数对应的物种。",
+    "analysis": "仪器把入射粒子的能量分为 48 档，每档保留 64 个内部质量通道。第三版矩阵把朝向当地地平线以下超过 5°、高压工作正常的记录累加起来，共纳入 172 次能量与方向扫描。单个能档的积分时间为 43.3 秒；整段任务的起止时差不能直接充当曝光时间。",
+    "implication": "论文通过拟合仪器的质量响应、扣除背景并处理几何因子，识别出月表反向散射的 H⁻。O⁻ 微分通量低于作者设定的 90% 显著性界限，溅射产额的约束为低于 19.7%。对建模而言，能量档的原始计数可检查读入逻辑，论文的推断才包含响应与统计处理。",
+    "source": {
+      "title": "Wieser 等 · 月表负离子测量论文",
+      "url": "https://www.nature.com/articles/s43247-025-02399-7"
+    },
+    "additionalSources": [
+      {
+        "title": "瑞典国家数据服务 · 第三版目录、版本历史与许可",
+        "url": "https://researchdata.se/en/catalogue/dataset/2024-442/3"
+      },
+      {
+        "title": "NILS · 48 × 64 原始符合计数矩阵",
+        "url": "https://api.researchdata.se/dataset/2024-442/3/file/data/nils_exm_matrix_surface.csv"
+      },
+      {
+        "title": "Wieser 与 Zhang · 第三版文件说明",
+        "url": "https://api.researchdata.se/dataset/2024-442/3/file/documentation/README.txt"
+      },
+      {
+        "title": "NILS · 第三版 Python 处理程序与标定",
+        "url": "https://api.researchdata.se/dataset/2024-442/3/file/documentation/nils_analysis.zip"
+      },
+      {
+        "title": "瑞典空间物理研究所 · 仪器团队说明",
+        "url": "https://www.irf.se/en/aktuellt/2025/06-30-svenskt-rymdinstrument-har-upptackt-ny-partikeltyp-pa-manen/"
+      },
+      {
+        "title": "数据许可 · CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    ],
+    "sourceIds": [
+      "swedish-national-data-service",
+      "swedish-space-physics"
+    ],
+    "tags": [
+      "嫦娥六号",
+      "NILS",
+      "负离子",
+      "月球背面",
+      "符合计数"
+    ],
+    "technicalNotes": [
+      {
+        "title": "复查 8.5 eV 的第 48 行",
+        "detail": "保留表头计作第 1 行，用空白字符拆分。第 48 行的首列是 8.5，随后 M00–M63 的整数相加得 8,517，M01 为 2,619。全表共 58,510 次符合计数。通道编号为仪器内部刻度；在同一格中不能从编号直接读出原子质量或粒子种类。",
+        "sources": [
+          {
+            "title": "NILS · 48 × 64 原始符合计数矩阵",
+            "url": "https://api.researchdata.se/dataset/2024-442/3/file/data/nils_exm_matrix_surface.csv"
+          },
+          {
+            "title": "Wieser 与 Zhang · 第三版文件说明",
+            "url": "https://api.researchdata.se/dataset/2024-442/3/file/documentation/README.txt"
+          }
+        ]
+      },
+      {
+        "title": "哪两个坐标已经合并",
+        "detail": "原始遥测有时间、能量、视向和质量通道四个维度。发布表只保留能量与质量通道。若要重建某一分钟的计数或区分单一视向，聚合后的表缺少相应坐标。以扫描方向筛选及几何因子计算通量时，还需读 README 列出的方向 4–7 与 12–15。",
+        "sources": [
+          {
+            "title": "Wieser 与 Zhang · 第三版文件说明",
+            "url": "https://api.researchdata.se/dataset/2024-442/3/file/documentation/README.txt"
+          },
+          {
+            "title": "Wieser 等 · 月表负离子测量论文",
+            "url": "https://www.nature.com/articles/s43247-025-02399-7"
+          }
+        ]
+      },
+      {
+        "title": "核对三个版本和处理文件",
+        "detail": "最初数据于 2024-08-05 发布。v2 于 2024-10-03 增加处理示例，v3 于 2025-03-17 修订覆盖时间与软件。v3 的 loader.py 跳过表头并将能量列从计数矩阵剥离，压缩包含 Python ≥3.12 的示例和标定文件。数据作者为 Martin Wieser 与 Aibing Zhang，数据适用 CC BY-NC-SA 4.0，示例代码适用 Apache 2.0。",
+        "sources": [
+          {
+            "title": "瑞典国家数据服务 · 第三版目录、版本历史与许可",
+            "url": "https://researchdata.se/en/catalogue/dataset/2024-442/3"
+          },
+          {
+            "title": "NILS · 第三版 Python 处理程序与标定",
+            "url": "https://api.researchdata.se/dataset/2024-442/3/file/documentation/nils_analysis.zip"
+          },
+          {
+            "title": "数据许可 · CC BY-NC-SA 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "blue-ghost-landing-2025",
     "title": "Blue Ghost 月面着陆与接触稳定性",
     "category": "商业航天",

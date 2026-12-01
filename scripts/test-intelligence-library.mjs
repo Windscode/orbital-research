@@ -31,6 +31,10 @@ assert.deepEqual(parseSourceWatchlist('{'),[]);assert.deepEqual(parseSourceWatch
 for(const b of briefings)for(const id of b.sourceIds||[])assert.ok(ids.has(id),`${b.id}: unknown source ID ${id}`);
 for(const s of sources)for(const b of sourceBriefings(s.id,briefings))assert.ok(b.sourceIds?.includes(s.id)||[b.source,...(b.additionalSources||[])].some(x=>match(x.url)?.id===s.id));
 assert.equal(sources.find(s=>s.id==='orbital-index').status,'archive');assert.equal(sources.find(s=>s.id==='ecss').status,'review');
+for(const [id,url] of [['swedish-national-data-service','https://researchdata.se/en/catalogue/dataset/2024-442/3'],['swedish-space-physics','https://www.irf.se/en/aktuellt/2025/06-30-svenskt-rymdinstrument-har-upptackt-ny-partikeltyp-pa-manen/']]){
+ assert.equal(match(url)?.id,id);
+ assert.ok(sourceBriefings(id,briefings).some(b=>b.id==='change6-nils-ions'));
+}
 const packet=sourceMaintenancePacket(sources.slice(0,2),briefings,'J2');assert.equal(packet.sources.length,2);assert.equal(packet.existingBriefings.length,briefings.length);assert.equal(packet.topic,'J2');assert.match(packet.mode,/no feeds fetched/);assert.ok(packet.instructions.length>=4);
 assert.ok(maintenance.stages.length>=7&&maintenance.searchTemplates.length>=8&&maintenance.inclusionCriteria.length>0&&maintenance.history.length>0);
 for(const b of briefings){if(b.relatedResources){const resources=JSON.parse(readFileSync('research/library.json','utf8'));for(const id of b.relatedResources)assert.ok(resources.some(r=>r.id===id),`${b.id}: missing resource ${id}`);}}

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model 
+  href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1H00.sch"
+  schematypens="http://purl.oclc.org/dsdl/schematron"
+?>
+<?xml-model 
+  href="https://pds.nasa.gov/pds4/mission/vg1/v1/PDS4_VG1_1D00_1001.sch"
+  schematypens="http://purl.oclc.org/dsdl/schematron"
+?>
+<?xml-stylesheet type="text/xsl" href="../../miscellaneous/vgr_label_display_v1.0.xsl" ?>
+
+<Product_Observational
+  xmlns="http://pds.nasa.gov/pds4/pds/v1"
+  xmlns:v="http://pds.nasa.gov/pds4/mission/vg1/v1"
+  
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://pds.nasa.gov/pds4/pds/v1
+	  https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1H00.xsd
+    http://pds.nasa.gov/pds4/mission/vg1/v1
+	  https://pds.nasa.gov/pds4/mission/vg1/v1/PDS4_VG1_1D00_1001.xsd"
+>
+
+  <!-- ======================================================================================================= -->
+  <Identification_Area>
+    <logical_identifier>urn:nasa:pds:voyager1.pws.wf:data:2013-04-09t00</logical_identifier>
+    <version_id>1.0</version_id>
+    <title>Voyager 1 PWS Electric Waveforms</title>
+    <information_model_version>1.17.0.0</information_model_version>
+    <product_class>Product_Observational</product_class>
+        
+    <Modification_History>
+      <Modification_Detail>
+        <modification_date>2022-06-14</modification_date>
+        <version_id>1.0</version_id>
+         <description>Initial version</description>
+      </Modification_Detail>
+    </Modification_History>
+    
+  </Identification_Area>
+
+  <!-- ======================================================================================================= -->
+  <Observation_Area>
+
+    <Time_Coordinates>
+      <start_date_time>2013-04-09T00:17:21.244Z</start_date_time>
+      <stop_date_time>2013-04-09T00:18:07.499521Z</stop_date_time>
+    </Time_Coordinates>
+    
+    <Primary_Result_Summary>
+      <purpose>Science</purpose>
+      <processing_level>Partially Processed</processing_level>
+      <description>
+        An automatic gain control is used to keep the signal within the usable range of the 4-bit digitization, 
+        however, the gain information is not returned to the ground, hence, there is no direct, absolute 
+        calibration.  However, a power spectral analysis returns a spectrum that has accurate relative amplitudes 
+        between spectral elements. In order to prevent an artifical DC component from appearing in generated 
+        spectra the 4-bit values have been multiplied by 2 and added to the value -15.  This transformation
+        has no affect on the relative amplitudes between spectral elements.
+      </description>
+      <Science_Facets>
+        <wavelength_range>Radio</wavelength_range>
+        <domain>Interstellar</domain>
+        <discipline_name>Fields</discipline_name>
+        <facet1>Electric</facet1>
+        <facet2>Waves</facet2>
+      </Science_Facets>
+    </Primary_Result_Summary>
+     
+    <Investigation_Area>
+      <name>Voyager 1</name>
+      <type>Mission</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:investigation:mission.voyager</lid_reference>
+        <reference_type>data_to_investigation</reference_type>
+      </Internal_Reference>
+    </Investigation_Area>
+    
+    <Observing_System>
+      <Observing_System_Component>
+        <name>Voyager 1</name>
+        <type>Host</type>
+        <Internal_Reference>
+          <lid_reference>urn:nasa:pds:context:instrument_host:spacecraft.vg1</lid_reference>
+          <reference_type>is_instrument_host</reference_type>
+        </Internal_Reference>
+      </Observing_System_Component>
+      
+      <Observing_System_Component>
+        <name>Plasma Wave Science</name>
+          <type>Instrument</type>
+            <Internal_Reference>
+              <lid_reference>urn:nasa:pds:context:instrument:vg1.pws</lid_reference>
+              <reference_type>is_instrument</reference_type>
+            </Internal_Reference>
+      </Observing_System_Component>
+    </Observing_System>
+    
+    <Target_Identification>
+      <name>Interstellar Medium</name>
+      <type>Plasma Stream</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:target:plasma_stream.interstellar_medium</lid_reference>
+        <reference_type>data_to_target</reference_type>
+      </Internal_Reference>
+    </Target_Identification>
+
+    <Target_Identification>
+      <name>INTERSTELLAR PARTICLES</name>
+      <type>Dust</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:target:dust.interstellar_particles</lid_reference>
+        <reference_type>data_to_target</reference_type>
+      </Internal_Reference>
+    </Target_Identification>
+
+
+    <Mission_Area>
+       <v:Voyager1>
+        <v:mission_phase_name>Interstellar Mission</v:mission_phase_name>
+        <v:spacecraft_clock_start_count>8/14226:41:022</v:spacecraft_clock_start_count>
+        <v:spacecraft_clock_stop_count>8/14226:41:792</v:spacecraft_clock_stop_count>
+      </v:Voyager1>
+    </Mission_Area>
+  
+  </Observation_Area>
+  
+  <!-- ======================================================================================================= -->
+  <File_Area_Observational>
+    <File>
+      <file_name>vg1_pws_wf_2013-04-09T00_v1.0.cdf</file_name>
+      <md5_checksum>e27d860e294bbb00f1d9a587cbab41eb</md5_checksum>
+    </File>
+    
+    <Array>
+      <name>Epoch</name>
+      <offset unit="byte">37213</offset>
+      <axes>1</axes>
+      <axis_index_order>Last Index Fastest</axis_index_order>
+      <description>
+      Calibrated Spacecraft Event Time in UTC of the first capture of the Waveform
+      Values are nanoseconds since the J2000 epoch, which is 2000-01-01T11:58:55.816 UTC.
+      </description>
+      
+      <Element_Array>
+        <data_type>SignedLSB8</data_type>
+        <unit>ns</unit>
+      </Element_Array>
+      
+      <!-- Axis arrays appear to just define a correlation set.  So any two Arrays that 
+           have an Axis_Array in common can be correlated for plotting purposes.  -->
+      <Axis_Array>
+        <axis_name>time</axis_name>
+        <elements>155</elements>
+        <sequence_number>1</sequence_number>
+      </Axis_Array>
+    </Array>
+    
+    <Array>
+      <name>Part</name>
+      <offset unit="byte">45557</offset>
+      <axes>1</axes>
+      <axis_index_order>Last Index Fastest</axis_index_order>
+      <description>
+      Ground assigned spacecraft clock partition, accounts for rollover
+      </description>
+      
+      <Element_Array>
+        <data_type>UnsignedByte</data_type>
+      </Element_Array>
+      
+      <Axis_Array>
+        <axis_name>time</axis_name>
+        <elements>155</elements>
+        <sequence_number>1</sequence_number>
+      </Axis_Array>
+    </Array>
+    
+    <!-- Since Array's can't have charater data, were switching to tables.
+         I think this means we're losing the correlation tag provided by 
+         axis_name.  Would be much easier if Strings were allowed in
+         arrays.  -cwp -->
+    <Table_Binary>
+      <name>SCLK</name>
+      <offset unit="byte">53901</offset>
+      <records>155</records>
+      <description>
+      Immutable Spacecraft Clock value of first capture of the waveform
+      </description>
+    
+      <Record_Binary>
+        <fields>1</fields>
+        <groups>0</groups>
+        <record_length unit="byte">12</record_length>
+         
+        <Field_Binary>
+          <name>SCLK</name>
+          <field_location unit="byte">1</field_location>
+          <data_type>UTF8_String</data_type>
+          <field_length unit="byte">12</field_length>          
+        </Field_Binary>  
+      </Record_Binary>
+    </Table_Binary>
+        
+    <Array>
+      <name>ERT</name>
+      <offset unit="byte">62249</offset>
+      <axes>1</axes>
+      <axis_index_order>Last Index Fastest</axis_index_order>
+      <description>
+      Earth Receive Time of the Waveform, a sanity check for Epoch values
+      Values are nanoseconds since the J2000 epoch, which is 2000-01-01T11:58:55.816 UTC.
+      </description>
+      
+      <Element_Array>
+        <data_type>SignedLSB8</data_type>
+        <unit>ns</unit>
+      </Element_Array>
+      
+      <Axis_Array>
+        <axis_name>time</axis_name>
+        <elements>155</elements>
+        <sequence_number>1</sequence_number>
+      </Axis_Array>
+    </Array>
+    
+    <Array>
+      <name>timeOffsets</name>
+      <offset unit="byte">23052</offset>
+      <axes>1</axes>
+      <axis_index_order>Last Index Fastest</axis_index_order>
+      <description>
+      Number of microseconds to add to Epoch time to get sample time.
+      </description>
+      
+      <Element_Array>
+        <data_type>IEEE754LSBDouble</data_type>
+        <unit>μs</unit>
+      </Element_Array>
+      
+      <Axis_Array>
+        <axis_name>sample_offset</axis_name>
+        <elements>1600</elements>
+        <sequence_number>1</sequence_number>
+      </Axis_Array>
+    </Array>
+    
+    <Array>
+      <name>Waveform</name>
+      <offset unit="byte">70593</offset>
+      <axes>2</axes>
+      <axis_index_order>Last Index Fastest</axis_index_order>
+      <description>
+      Raw Values, Centered/Scaled (RAW*2 - 15)
+      </description>
+      
+      <Element_Array>
+        <data_type>SignedByte</data_type>
+      </Element_Array>
+      
+      <Axis_Array>
+        <axis_name>time</axis_name>
+        <elements>155</elements>
+        <sequence_number>1</sequence_number>
+      </Axis_Array>
+      
+      <Axis_Array>
+        <axis_name>sample_offset</axis_name>
+        <elements>1600</elements>
+        <sequence_number>2</sequence_number>
+      </Axis_Array>
+      
+    </Array>
+    
+  </File_Area_Observational>
+
+</Product_Observational>
+

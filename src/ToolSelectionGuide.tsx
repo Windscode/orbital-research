@@ -7,6 +7,7 @@ import {isApplicationEvidence} from './UsageEvidence';
 import tasks from '../research/tool-tasks-v16.json';
 import './tool-selection-guide.css';
 
+const CtimTelemetryStudy=lazy(()=>import('./CtimTelemetryStudy'));
 const LunarFrameStudy=lazy(()=>import('./LunarFrameStudy'));
 const MarsSeisStudy=lazy(()=>import('./MarsSeisStudy'));
 export const toolTasks=tasks;
@@ -23,12 +24,16 @@ export default function ToolSelectionGuide({selected,resources,onRead}:{selected
       <a href={taskDirectoryHash(location.hash,'all')} aria-current={selected==='all'?'page':undefined}>全部任务</a>
       {toolTasks.map(t=><a key={t.id} href={taskDirectoryHash(location.hash,t.id)} aria-current={t.id===selected?'page':undefined}>{t.title}</a>)}
     </nav>
-    {task?.id==='mars-seis'?<Suspense fallback={<p className="lunar-loading">正在加载火震记录…</p>}><MarsSeisStudy/></Suspense>:task?.id==='lunar-frames'?<Suspense fallback={<p className="lunar-loading">正在加载月面地图…</p>}><LunarFrameStudy/></Suspense>:task?<div className="tool-task-detail">
+    {task?.id==='telemetry-packets'?<Suspense fallback={<p className="lunar-loading">正在加载 CTIM 遥测工作台…</p>}><CtimTelemetryStudy/></Suspense>:task?.id==='mars-seis'?<Suspense fallback={<p className="lunar-loading">正在加载火震记录…</p>}><MarsSeisStudy/></Suspense>:task?.id==='lunar-frames'?<Suspense fallback={<p className="lunar-loading">正在加载月面地图…</p>}><LunarFrameStudy/></Suspense>:task?<div className="tool-task-detail">
       <h3>{task.question}</h3><div className="tool-task-contract">{[['输入',task.input],['输出',task.output],['交接',task.handoff]].map(([name,body])=><div key={name}><strong>{name}</strong><p>{body}</p></div>)}</div>
       <p>{task.choice}</p><p className="tool-task-limit">{task.missing}</p>
       <div className="tool-task-links">{task.tools.map(id=>{const r=resources.find(x=>x.id===id);return r&&<button key={r.id} onClick={()=>onRead(r)}>{r.title}<ArrowUpRight size={14}/></button>;})}</div>
       {applications.length>0&&<section className="tool-field-notes"><h4>工程记录</h4>{applications.map(({resource,entry})=><article key={resource.id}><strong>{resource.title}</strong><div><p>{entry.context}</p><a href={entry.sourceUrl} target="_blank" rel="noreferrer">{entry.organization}<ArrowUpRight size={13}/></a></div></article>)}{selected==='od'&&<a className="tool-case-compare" href="#/resources?task=od&compare=ansys-odtk,freeflyer&view=compare">并列查看 JWST 两套工具的输入与产物<ArrowUpRight size={14}/></a>}</section>}
-    </div>:<div className="tool-feature-pair"><a href="#/resources?task=mars-seis" className="tool-feature seis-feature">
+    {selected==='ground'&&<a className="tool-worked-link" href="#/resources?task=telemetry-packets">打开 CTIM 字节流，核对遥测参数解码与显示的交接 <ArrowUpRight size={15}/></a>}
+    </div>:<div className="tool-feature-pair"><a href="#/resources?task=telemetry-packets" className="tool-feature ctim-feature">
+      <img alt="" src={assetUrl('/data/ctim-telemetry/radiometer.webp')} width="96" height="96"/>
+      <div><strong>拆读 CTIM 的地面遥测测试包</strong><p>从完整字节流、数据字典查出原始计数，再读科学团队交付的太阳辐照度日表。</p></div><ArrowUpRight size={22} aria-hidden="true"/>
+    </a><a href="#/resources?task=mars-seis" className="tool-feature seis-feature">
       <img alt="" src={assetUrl('/data/mars-seis/pia23177.webp')} width="96" height="96"/>
       <div><strong>读一场火震的三轴记录</strong><p>在 InSight 地震仪的原始计数上对齐 P、S 到时，按通道与时间窗口导出样本。</p></div><ArrowUpRight size={22} aria-hidden="true"/>
     </a><a href="#/resources?task=lunar-frames" className="tool-feature">

@@ -1,0 +1,21 @@
+{
+  "dataTitle": "Negative ion mass spectrum from observations by the Negative Ion at the Lunar Surface (NILS) instrument onboard of the Chang’E-6 lunar lander",
+  "version": 3,
+  "authors": [
+    "Martin Wieser",
+    "Aibing Zhang"
+  ],
+  "dataDoi": "10.5878/v4sy-3t95",
+  "credit": "Swedish Institute of Space Physics and National Space Science Center, Chinese Academy of Sciences",
+  "original": "https://api.researchdata.se/dataset/2024-442/3/file/data/nils_exm_matrix_surface.csv",
+  "changes": "Unmodified source CSV. Row sums and explanations on the site are derived from this dataset.",
+  "dataLicense": "CC BY-NC-SA 4.0",
+  "dataLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "codeLicense": "Apache-2.0",
+  "rows": 48,
+  "massChannels": 64,
+  "counts": 58510,
+  "sha256": "7c079dab71dace9ac5eae37f1ef4646e4687e291d8fbc8d426cf0cef51bbc0ef",
+  "readmeSha256": "8c57ee806ae4e87c00d8f6e0fb8c4b5a2e7438c1be56fefdcba596d62f3a0a7d",
+  "softwareSha256": "85fd9dbefc3016cd79ecdd6afda0072da0e19d34655a118d8455e49971ac3a8e"
+}

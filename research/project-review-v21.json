@@ -1,0 +1,44 @@
+{
+  "version": "21.0.0",
+  "reviewedOn": "2026-12-02",
+  "implementationCommit": "32309debd17ba0ca973ceb553da5018b9f7a0e82",
+  "implementationDate": "2026-12-01",
+  "caseCommit": "cefe0fe2",
+  "title": "苏黎世联邦理工建筑钢连接：峰前与峰后的孔壁承压",
+  "scope": "项目版本与上一期相同。本期回查归档中的地面钢结构案例，独立读取大学原始曲线 ZIP 及四次外部 CalculiX 计算的原生增量记录。工作表测段采用工程归档导出。覆盖一个构型、两份构建、两档位移增量。",
+  "evidence": [
+    {
+      "id": "bearing-force-branches",
+      "title": "单孔试件 120 kN 的两组位移",
+      "status": "recorded",
+      "section": "bearing-test",
+      "detail": "原始 SB 试验前两列给出 4,695 对读数。峰前首次升过 120 kN 对应 6.272 mm，峰后首次降至同载荷对应 20.383 mm。四次项目运行的 120 kN 峰后预测落在 22.158–22.535 mm。实验与模型的位移通道定义分别见力曲线说明。"
+    },
+    {
+      "id": "bearing-optical-spans",
+      "title": "光学弦段的218个候选与78处缺测",
+      "status": "recorded",
+      "section": "bearing-test",
+      "detail": "以 1.1615 kN 的光学帧为参考，比较 120 kN 峰前与峰后的三维弦长。峰前有 218 段，峰后有 140 段可比，其余保留缺测。两侧网格面的结果可分别检查；独立摄影面标定仍待完成。"
+    },
+    {
+      "id": "bearing-increment-matrix",
+      "title": "构建与位移增量的四组交叉运行",
+      "status": "recorded",
+      "section": "bearing-test",
+      "detail": "固定 5,288 个实体单元，比较 2.23 与 2.21 构建、0.125 与 0.100 mm 增量上限。步长缩短后峰值从 127.3615 降至 126.9488 kN。构建与操作系统同时变化；原生输出和输入的 SHA-256 见下载数据。"
+    }
+  ],
+  "sources": [
+    {
+      "name": "论文、装置与有限元示意",
+      "doi": "10.1016/j.dib.2024.110127",
+      "rights": "CC BY 4.0"
+    },
+    {
+      "name": "ETH Research Collection，力曲线和 DIC 工作簿",
+      "doi": "10.3929/ethz-b-000636803",
+      "rights": "In Copyright - Non-Commercial Use Permitted"
+    }
+  ]
+}

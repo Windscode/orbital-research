@@ -2,9 +2,11 @@ import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'reac
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
 import boardReview from '../research/project-review-v18.json';
 import recordingReview from '../research/project-review-v19.json';
-import review from '../research/project-review-v20.json';
+import swingReview from '../research/project-review-v20.json';
+import review from '../research/project-review-v21.json';
 import {assetUrl} from './assetUrl';
 import './project-casebook.css';
+import './project-bearing.css';
 
 const ThermalMemoryCase = lazy(()=>import('./ProjectEngineeringCases').then(module=>({default:module.ThermalMemoryCase})));
 const ArchiveIdentityCase = lazy(()=>import('./ProjectEngineeringCases').then(module=>({default:module.ArchiveIdentityCase})));
@@ -15,11 +17,13 @@ const HistoricalFigure = lazy(()=>import('./ProjectTechnical').then(module=>({de
 const ReferenceSections = lazy(()=>import('./ProjectReferenceSections'));
 const BoardStudy = lazy(()=>import('./ProjectBoardStudy'));
 const RecordingStudy = lazy(()=>import('./ProjectRecordingStudy'));
+const BearingStudy = lazy(()=>import('./ProjectBearingStudy'));
 const SwingStudy = lazy(()=>import('./ProjectSwingStudy'));
 
 const groups = [
   {label:'项目概况',icon:NotebookPen,sections:[{id:'overview',label:'项目概况'}]},
   {label:'工程记录',icon:BookOpen,sections:[
+    {id:'bearing-test',label:'钢板孔壁承压'},
     {id:'swing-inertia',label:'摆架惯量试验'},
     {id:'recording-comparison',label:'设备记录对读'},
     {id:'board-probes',label:'电路板测点'}, {id:'board-contacts',label:'铜面与胶层'},
@@ -49,6 +53,8 @@ function subscribe(notify:()=>void) {
 
 const getProjectHash=()=>location.hash;
 const otherCases=[
+  {id:'bearing-test',date:'2026-12-01',title:'同一块钢板，两次经过 120 kN',
+    text:'沿 4,695 对实测读数找到峰前与峰后的同载荷位移，查看 218 段散斑测量在哪个阶段失去了跟踪。'},
   {id:'swing-inertia',date:'2026-12-01',title:'用两处支点量出摆架的转动惯量',
     text:'把公开实验的三对振荡读数与装配 CAD 摆在一起，核查改变铝框的密度为什么会让两个支点的周期一长一短。'},
   {id:'recording-comparison',date:'2026-11-20',title:'三份电路板记录，哪一份能定位 Q2 芯片？',
@@ -65,25 +71,28 @@ const otherCases=[
     text:'从七个并联组的连接图选择一组，按件查看 0.1 s 条件计算的焦耳热与端面电功校验。'},
   {id:'material',date:'2026-11-04',title:'材料数据怎样落到支承板的每一个温度节点',
     text:'从材料比热的温度插值，到 33,379 个自由度的非均匀初温与整份装配的读入记录。'},
+  {id:'technical',date:'',title:'电热、流体与接触怎样分别检验',text:'从历史工程专题查看计算对象、模型假设和验证记录。'},
 ];
 
 function ProjectOverview() {
+  const [query,setQuery]=useState('');
+  const cases=otherCases.filter(item=>(item.title+item.text+item.date).toLowerCase().includes(query.trim().toLowerCase()));
   return <>
     <section className="pc-masthead">
       <div><p className="pc-dateline">个人研究项目 · C++20 / Unreal Engine 5</p><h1>Aerospace<wbr/>SimUE</h1>
-        <h2>装配计量、星载设备仿真与遥测回放</h2>
-        <p>AerospaceSimUE 在 C++ 中计算装配的质量、电和热，在 Unreal 编辑器中检查几何、比较材料输入、回放设备记录。这里可以把地面摆架的预测与六次实测对读，也可以沿星载计算机板上的一条走线，找到当时记录温度的器件。</p>
-        <div className="pc-leading-links"><a href={projectHref('swing-inertia')}>查看摆架与六次实测<ArrowRight size={16}/></a>
+        <h2>地面试验、星载设备仿真与遥测回放</h2>
+        <p>AerospaceSimUE 在 C++ 中计算装配的质量、电和热，在 Unreal 编辑器中检查几何、比较材料输入、回放设备记录。工程手记收录了地面钢板拉伸、摆架称重和板卡热响应。每个案例给出试件、观测通道和对应记录，可以沿一条曲线追到数据文件里的那一行。</p>
+        <div className="pc-leading-links"><a href={projectHref('bearing-test')}>读钢板承压试验<ArrowRight size={16}/></a>
           <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
-      </div><a className="pb-cover" href={projectHref('swing-inertia')}><figure><div className="pb-cover-plane pc-swing-cover">
-        <img src={assetUrl('/data/project-swing/specimen.webp')} width="1400" height="1050" alt="FloWave 实验室内，一件红色开口六角试件放在摆架底部横梁上。"/>
-        </div><figcaption><span>FloWave 摆架上的六角试件<small>Gabl 等，爱丁堡大学 · 原始实验照片，CC BY 4.0</small></span><ArrowUpRight size={18}/></figcaption></figure></a>
+      </div><a className="pb-cover" href={projectHref('bearing-test')}><figure><div className="pb-cover-plane pc-bearing-cover">
+        <img src={assetUrl('/data/project-bearing/instrument.webp')} width="1280" height="740" alt="试验机前布置两台光学相机，旁图为夹具中的散斑钢板。"/>
+        </div><figcaption><span>用于跟踪钢板变形的双相机<small>Studer 与 Taras · 苏黎世联邦理工学院 · 论文插图，CC BY 4.0</small></span><ArrowUpRight size={18}/></figcaption></figure></a>
     </section>
     <section className="pc-overview-body">
-      <div><h2>工程手记</h2><div className="pc-case-rows">{otherCases.map(item=><a key={item.id} href={projectHref(item.id)}>
-        <time dateTime={item.date}>{item.date.replaceAll('-','.')}</time>
+      <div><h2>工程手记</h2><label className="pc-journal-search"><input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label="搜索工程手记" placeholder="查试件、器件或工程问题"/><small aria-live="polite">{cases.length} / {otherCases.length} 篇</small></label><div className="pc-case-rows">{cases.map(item=><a key={item.id} href={projectHref(item.id)}>
+        {item.date?<time dateTime={item.date}>{item.date.replaceAll('-','.')}</time>:<small>基础记录</small>}
         <div><h3>{item.title}</h3><p>{item.text}</p></div><ArrowUpRight size={17}/>
-      </a>)}</div></div>
+      </a>)}{!cases.length&&<p>没有匹配的手记。<button onClick={()=>setQuery('')}>清除搜索</button></p>}</div></div>
       <aside className="pc-overview-aside"><h2>怎样读这个项目</h2>
         <p>代码里有一条调用路径、一个小模型通过了对照、完整装配成功读入，分别回答不同的问题。沿以下两个入口，可以核查某一项结果究竟覆盖到了哪一步。</p>
         <a href={projectHref('pipeline')}>跟一次仿真步，看状态如何提交<ArrowRight size={15}/></a>
@@ -126,22 +135,22 @@ export default function ProjectShowcase() {
         return response.json();
       };
       const [{default:report},{default:conductors},{default:materials},{default:technical},{default:fieldReview},
-        boardObservations,recordings,comparisonFixtures,swingMeasurements]=await Promise.all([
+        boardObservations,recordings,comparisonFixtures,swingMeasurements,bearingHistories,bearingOptics]=await Promise.all([
         import('../research/project-deep-dive.json'),import('../research/project-review-v16.json'),
         import('../research/project-review-v15.json'),import('../research/project-technical-v11.json'),
         import('../research/project-review-v17.json'),loadData('project-board-thermal/observations.json'),
         loadData('project-recordings/board-recordings.json'),loadData('project-recordings/channel-fixtures.json'),
-        loadData('project-swing/measurements.json')
+        loadData('project-swing/measurements.json'),loadData('project-bearing/histories.json'),loadData('project-bearing/optical.json')
       ]);
       const {siteCorrections:conductorEdits,presentationRecommendations:editorialNotes,...conductorRecord}=conductors;
       const {siteCorrections:materialEdits,...materialRecord}=materials;
       const record={
-        format:'orbital-project-notes',version:5,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
-        currentReview:review,swingMeasurements,recordingReview,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
+        format:'orbital-project-notes',version:6,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
+        currentReview:review,bearingHistories,bearingOptics,swingReview,swingMeasurements,recordingReview,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
         overview:{title:report.title,scope:review.scope,archive:report.overview},
         architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,scenarios:report.scenarios,
         validation:report.validation,limitations:report.limitations,nextExperiments:report.nextExperiments,
-        stories:technical.stories,evidence:[...review.evidence,...recordingReview.evidence,...boardReview.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
+        stories:technical.stories,evidence:[...review.evidence,...swingReview.evidence,...recordingReview.evidence,...boardReview.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
       };
       const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
       const link=document.createElement('a');
@@ -159,6 +168,7 @@ export default function ProjectShowcase() {
   function panel() {
     switch(section) {
       case 'overview':return <ProjectOverview/>;
+      case 'bearing-test':return <BearingStudy params={parameters}/>;
       case 'swing-inertia':return <SwingStudy params={parameters}/>;
       case 'recording-comparison':return <RecordingStudy params={parameters}/>;
       case 'board-probes':return <BoardStudy view="probes"/>;
@@ -182,7 +192,7 @@ export default function ProjectShowcase() {
     {notice && <p role="status" className="pc-export-status">{notice}</p>}
     {section!=='overview' && <header className="pc-subhead">
       <a href={projectHref('overview')}>AerospaceSimUE</a><h1>{group.label}</h1>
-      <nav aria-label={group.label+'子栏目'}>{group.sections.map(item=><a key={item.id} href={projectHref(item.id)} aria-current={section===item.id?'page':undefined}>{item.label}</a>)}</nav>
+      {group===groups[1]?<label className="pc-reading-select">切换工程手记<select value={section} onChange={e=>{location.hash=projectHref(e.target.value);}}>{group.sections.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>:<nav aria-label={group.label+'子栏目'}>{group.sections.map(item=><a key={item.id} href={projectHref(item.id)} aria-current={section===item.id?'page':undefined}>{item.label}</a>)}</nav>}
     </header>}
     <div className="pc-panel" ref={main} tabIndex={-1}>
       <Suspense fallback={<p className="pc-loading" role="status">正在打开工程记录…</p>}>{panel()}</Suspense>

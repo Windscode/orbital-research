@@ -6,6 +6,7 @@ import './knowledge-directory.css';
 
 const KnowledgeMap=lazy(()=>import('./KnowledgeMap'));
 const readings=[
+  {lesson:'flight-configuration',label:'飞行试验',question:'两套地面模拟器给出不同结果，怎样复查？',asset:'SOHO · 事故调查与载荷复验',href:'#/research?view=soho&stage=mode'},
   {lesson:'earth-observation-quality',label:'遥感影像',question:'哪些像元真的观测到了地表？',asset:'Landsat 7 · 五波段 GeoTIFF',href:'#/research?view=data&case=landsat7'},
   {lesson:'space-environment',label:'空间环境',question:'耀斑达到峰值时，地面磁场也在剧烈扰动吗？',asset:'GOES-18 与 GFZ · 分钟与三小时',href:'#/research?view=space-weather'},
   {lesson:'systems-engineering',label:'工程验收',question:'两帧温度一样，帧间的能量也一样吗？',asset:'AerospaceSimUE · 三份归档',href:'#/project?section=recording-comparison'}

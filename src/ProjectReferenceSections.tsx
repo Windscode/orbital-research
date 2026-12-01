@@ -4,12 +4,13 @@ import report from '../research/project-deep-dive.json';
 import fieldReview from '../research/project-review-v17.json';
 import boardReview from '../research/project-review-v18.json';
 import recordingReview from '../research/project-review-v19.json';
-import latest from '../research/project-review-v20.json';
+import earlier from '../research/project-review-v20.json';
+import latest from '../research/project-review-v21.json';
 
 const statusLabels: Record<string,string> = {
   implemented:'源码已实现','test-code':'测试代码',recorded:'运行记录',planned:'拟做实验','not-found':'待确认',
 };
-const newEvidence = [...latest.evidence,...recordingReview.evidence,...boardReview.evidence,...fieldReview.evidence];
+const newEvidence = [...latest.evidence,...earlier.evidence,...recordingReview.evidence,...boardReview.evidence,...fieldReview.evidence];
 const evidence = [...newEvidence,...report.evidence.map(record=>({...record,section:''}))];
 
 function Status({value}:{value:string}) {
@@ -135,7 +136,7 @@ function Scenarios() {
 
 function Validation() {
   const [filter,setFilter]=useState('all');
-  return <section id="project-validation"><Heading title="验证与对照数据" description="摆架条目可回查论文里的六次释放和两档网格的复算值，板卡条目可追到器件、采样时刻与记录格式。运行结果和测试用例分别列出。"/>
+  return <section id="project-validation"><Heading title="验证与对照数据" description="承压试验可核对同一载荷在峰前与峰后的两组位移；摆架可回查论文里的六次释放和两档网格；板卡记录可追到器件和采样时刻。运行结果和测试用例分别列出。"/>
     <div className="proj-validation-filter" role="group" aria-label="验证证据类型">
       {[['all','全部'],['recorded','运行记录'],['test-code','测试代码']].map(([id,label])=><button key={id} onClick={()=>setFilter(id)} aria-pressed={filter===id} className={filter===id?'active':''}>{label}</button>)}
     </div>

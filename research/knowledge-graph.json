@@ -421,6 +421,12 @@
       "label": "目标像元与孔径测光",
       "domain": "methods",
       "level": 2
+    },
+    {
+      "id": "flight-configuration",
+      "label": "飞行构型复核",
+      "domain": "methods",
+      "level": 3
     }
   ],
   "edges": [
@@ -1779,6 +1785,24 @@
       "reason": "先确定数据级别、文件版本与单位，再复算孔径电子率。",
       "from": "data-provenance",
       "to": "aperture-photometry"
+    },
+    {
+      "from": "systems-engineering",
+      "to": "flight-configuration",
+      "type": "prerequisite",
+      "reason": "把对平台的验收分解到具体试验和产品。"
+    },
+    {
+      "from": "data-provenance",
+      "to": "flight-configuration",
+      "type": "prerequisite",
+      "reason": "先确定记录版本、观测量与来源，再比对构型。"
+    },
+    {
+      "from": "event-time-reconstruction",
+      "to": "flight-configuration",
+      "type": "validation",
+      "reason": "原始事件表与值班日记可相互检查记录精度。"
     }
   ],
   "paths": [
@@ -2078,6 +2102,16 @@
         "data-provenance",
         "earth-observation-quality",
         "aperture-photometry"
+      ]
+    },
+    {
+      "id": "flight-recommissioning",
+      "title": "从运行记录到载荷复验",
+      "description": "先明确验收对象，再核对文件出处及试验构型。",
+      "nodeIds": [
+        "systems-engineering",
+        "data-provenance",
+        "flight-configuration"
       ]
     }
   ]

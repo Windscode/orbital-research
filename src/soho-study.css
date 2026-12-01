@@ -1,0 +1,351 @@
+.soho-study {
+  --ink: #233d39;
+  --paper: #f6f4eb;
+  --line: #c6cec2;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.75 Inter,
+    'Microsoft YaHei',
+    sans-serif;
+  padding-bottom: 48px;
+}
+.soho-study h1,
+.soho-study h2,
+.soho-study h3,
+.soho-study h4 {
+  color: var(--ink);
+  line-height: 1.35;
+}
+.soho-study a {
+  color: #236657;
+  text-underline-offset: 3px;
+}
+.soho-study a:hover {
+  text-decoration: underline;
+}
+.soho-study a svg {
+  vertical-align: middle;
+}
+.soho-opening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #1b312e;
+  color: #e5e7d9;
+}
+.soho-opening > div {
+  padding: clamp(25px, 5vw, 80px);
+  align-self: center;
+}
+.soho-opening h1 {
+  font:
+    600 clamp(36px, 5vw, 76px) / 1.22 Georgia,
+    SimSun,
+    serif;
+  color: #f8eed8;
+  margin: 24px 0 16px;
+}
+.soho-opening a {
+  color: #ecc889;
+}
+.soho-opening p {
+  max-width: 33em;
+  margin: 0;
+}
+.soho-study figure {
+  margin: 0;
+}
+.soho-opening figure {
+  position: relative;
+  min-height: 280px;
+}
+.soho-opening img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+.soho-opening figcaption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(transparent, #12221fee);
+  padding: 34px 18px 10px;
+  font-size: 12px;
+  color: white;
+}
+.soho-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(30px, 5vw, 65px) clamp(17px, 4vw, 64px);
+  border-bottom: 1px solid var(--line);
+}
+.soho-section header {
+  margin-bottom: 23px;
+}
+.soho-section header small,
+.soho-entry > small {
+  font: 600 12px/1.6 monospace;
+  color: #5b6858;
+  letter-spacing: 0.06em;
+}
+.soho-section h2 {
+  font:
+    600 clamp(24px, 3.2vw, 43px) / 1.35 Georgia,
+    SimSun,
+    serif;
+  margin: 8px 0;
+}
+.soho-section p {
+  max-width: 54em;
+  margin: 10px 0;
+}
+.soho-log {
+  display: grid;
+  grid-template-columns: minmax(185px, 0.7fr) 1.9fr;
+  border: 1px solid #b4bdb2;
+}
+.soho-log nav {
+  display: flex;
+  flex-direction: column;
+  background: #eceee4;
+}
+.soho-log button {
+  border: 0;
+  border-bottom: 1px solid #cbd2c7;
+  background: transparent;
+  color: #32483f;
+  text-align: left;
+  padding: 9px 15px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+.soho-log button[aria-pressed='true'] {
+  background: #234a41;
+  color: white;
+}
+.soho-log time {
+  font-family: monospace;
+  margin-right: 14px;
+}
+.soho-entry {
+  padding: clamp(20px, 3.6vw, 48px);
+  align-self: center;
+}
+.soho-entry h3 {
+  font-size: clamp(20px, 2.2vw, 31px);
+  margin: 10px 0 18px;
+}
+.soho-entry h4 {
+  font-size: 14px;
+  margin: 20px 0 0;
+}
+.soho-section footer,
+.soho-method footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.soho-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.soho-viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  background: #172324;
+  color: #e5e9dd;
+  align-items: center;
+}
+.soho-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.soho-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.soho-frame i {
+  position: absolute;
+  width: 3.125%;
+  height: 3.125%;
+  outline: 2px solid #8af3ed;
+}
+.soho-controls {
+  padding: clamp(16px, 3vw, 42px);
+  min-width: 0;
+}
+.soho-controls label {
+  display: block;
+}
+.soho-controls select {
+  margin: 8px 0 14px;
+  width: 100%;
+  background: #f4f2e8;
+  color: #203e38;
+  border: 0;
+  border-radius: 2px;
+  padding: 9px 6px;
+  font-family: monospace;
+}
+.soho-controls dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 14px;
+  gap: 7px 10px;
+}
+.soho-controls dd {
+  margin: 0;
+  font: 600 15px/1.6 monospace;
+}
+.soho-controls .soho-check {
+  margin-top: 16px;
+  cursor: pointer;
+}
+.soho-controls p {
+  font-size: 14px;
+  color: #c4d1ca;
+}
+.soho-controls a {
+  color: #edd293;
+}
+.soho-method {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+.soho-method summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.soho-models,
+.soho-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6em;
+}
+.soho-models img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+}
+.soho-models figcaption {
+  font-size: 14px;
+  margin: 5px 0;
+}
+.soho-notes header {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.soho-notes h3 {
+  margin: 0;
+}
+.soho-notes a {
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .soho-opening,
+  .soho-viewer,
+  .soho-notes,
+  .soho-models,
+  .soho-log {
+    grid-template-columns: 1fr;
+  }
+  .soho-opening figure {
+    min-height: 220px;
+  }
+  .soho-log nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .soho-log button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .soho-log time {
+    margin-right: 6px;
+  }
+  .soho-section {
+    padding-block: 30px;
+  }
+  .soho-entry {
+    padding: 20px;
+  }
+  .soho-notes header {
+    grid-column: auto;
+  }
+}
+
+.soho-pick {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: none;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+.soho-cross {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffd77c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #15211c;
+  pointer-events: none;
+}
+.soho-frame i {
+  pointer-events: none;
+}
+.soho-probe-toggle,
+.soho-probe button {
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #95a69e;
+  padding: 5px 9px;
+  border-radius: 2px;
+  background: #243f38;
+  color: #ffebbc;
+  cursor: pointer;
+}
+.soho-probe-toggle {
+  display: block;
+  margin: 12px 0;
+}
+.soho-probe {
+  border-block: 1px solid #6c7973;
+  padding: 12px 0;
+}
+.soho-probe form {
+  display: flex;
+  gap: 7px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.soho-probe input {
+  display: block;
+  width: 5em;
+  border: 1px solid #84998a;
+  padding: 4px;
+  color: #15271e;
+  background: #f7f6ed;
+}
+.soho-probe output {
+  display: block;
+  font: 600 16px/1.8 monospace;
+  color: #efd599;
+  margin: 6px 0;
+}
+.soho-probe p {
+  font-size: 13px;
+}

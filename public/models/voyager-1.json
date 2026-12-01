@@ -5,11 +5,12 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "voyager-1",
-    "configuration": "历史行星探测硬件构型；仪器展示不代表当前开机状态",
-    "reviewedOn": "2026-10-26",
+    "configuration": "外行星任务历史硬件构型，附电天线与磁场探头位置",
+    "reviewedOn": "2026-12-02",
     "changes": [
       "替换圆筒探测器模板为十边形平台和大口径天线",
-      "三台 RTG 沿同一支臂串列，科学扫描平台与磁强计臂分开"
+      "三台 RTG 沿同一支臂串列，科学扫描平台与磁强计臂分开",
+      "电天线和磁强计臂可分别选中、剖切与拆开，补入内外两处低场磁强计。"
     ],
     "features": [
       {
@@ -29,16 +30,37 @@
         "detail": "3.7 m 高增益天线和侧向扫描平台是不同部件；科学臂与远伸磁强计臂分别表达。",
         "partId": "antenna",
         "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
+      },
+      {
+        "title": "两根电场天线",
+        "detail": "两根单极天线的轴线相交成 90°，各长 10 米，在电气上构成偶极输入。通信大天线单独选取。",
+        "partId": "pws",
+        "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+      },
+      {
+        "title": "同一伸展臂上的两个测头",
+        "detail": "两个低场磁强计按 6:13 的沿臂距离比定位。可沿格架观察靠内的测头和臂末端测头。",
+        "partId": "mag",
+        "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
       }
     ],
     "uncertainties": [
       "磁强计臂长度为显示比例，未恢复实际柔性和格架杆件尺寸。",
-      "历史成像载荷仍显示在模型中，不宣称其目前工作。"
+      "历史成像载荷仍显示在模型中，不宣称其目前工作。",
+      "电天线保留夹角及相对磁强计臂的长度比，为看清部件加粗了杆径。接头、实际安装方位及线束不具备测量精度。"
     ],
     "sources": [
       {
         "title": "NASA · Voyager 平台、天线及三台 RTG",
         "url": "https://science.nasa.gov/mission/voyager/spacecraft/"
+      },
+      {
+        "title": "Gurnett & Scarf · PWS 接收器和天线",
+        "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+      },
+      {
+        "title": "NASA · Voyager 磁强计位置与仪器分类",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
       }
     ]
   },
@@ -66,10 +88,10 @@
     },
     {
       "id": "instruments",
-      "name": "科学伸展臂与平台",
-      "description": "承载粒子、磁场和历史成像相关仪器。",
+      "name": "科学扫描平台",
+      "description": "侧向伸展臂末端安装可转动的扫描平台，历史成像设备随平台指向目标。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+      "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
     },
     {
       "id": "propulsion",
@@ -84,6 +106,20 @@
       "description": "协调指向及仪器平台动作。",
       "evidence": "公开结构",
       "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+    },
+    {
+      "id": "pws",
+      "name": "PWS / PRA 电天线",
+      "description": "两根 10 米单极天线互成直角，由等离子体波和行星射电天文实验共用。PWS 记录两输入间随时间变化的电信号。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+    },
+    {
+      "id": "mag",
+      "name": "磁强计伸展臂及双低场探头",
+      "description": "两个低场测头距机身约 6 米和 13 米。沿臂分置有助于区分随距离衰减的航天器杂散磁场与周围磁场。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
     }
   ]
 }

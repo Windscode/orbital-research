@@ -1,0 +1,145 @@
+{
+  "sources": {
+    "table": [
+      "任务方事件表",
+      "https://soho.nascom.nasa.gov/about/Recovery/docs/table.html"
+    ],
+    "diary": [
+      "SOHO 恢复值班日记",
+      "https://soho.nascom.nasa.gov/operations/Recovery/recovery_diary.html"
+    ],
+    "board": [
+      "联合调查委员会最终报告 · 第 5、6 节",
+      "https://soho.nascom.nasa.gov/operations/Recovery/docs/SOHO_final_report.html"
+    ],
+    "updates": [
+      "任务通报 · 1998 年 11 月 4 日",
+      "https://soho.nascom.nasa.gov/operations/Recovery/updates.html"
+    ],
+    "eit": [
+      "NRL · 10 月 13 日 EIT 归档目录",
+      "https://lasco-www.nrl.navy.mil/lz/level_05/981013/c4/"
+    ],
+    "lasco": [
+      "LASCO 恢复调试逐日记录",
+      "https://umbra.nascom.nasa.gov/lasco/observations/status/Daily_Status/recommis_oct_1998.html"
+    ],
+    "thermal": [
+      "MMS-F · 平台热模型与两个工况",
+      "https://soho.nascom.nasa.gov/operations/Recovery/PLM_temps/"
+    ],
+    "settings": [
+      "工程师采用的加热器占空比",
+      "https://soho.nascom.nasa.gov/operations/Recovery/PLM_temps/heater-settings.html"
+    ],
+    "photos": [
+      "EIT 团队 · 9 月 16 至 17 日的控制室",
+      "https://soho.nascom.nasa.gov/about/Recovery/photos/umbra/soho/recovery_images.html"
+    ]
+  },
+  "stages": [
+    {
+      "id": "loss",
+      "date": "06-25",
+      "time": "04:43",
+      "label": "通信中断",
+      "finding": "控制中心失去与平台的联系。",
+      "evidence": "联合调查报告附录 C 记录了两次掉线。6 月 24 日 23:16 UT 出现短时中断，23:55 UT 地面恢复低速数据。延续到夏季的那次遥测中断发生于 25 日 04:43:56 UT，事件表简记为 04:43。",
+      "limit": "失去信号的这一刻，地面无法仅靠静默区分天线失指、电源状态和其他故障。",
+      "sources": [
+        "table",
+        "board"
+      ]
+    },
+    {
+      "id": "radar",
+      "date": "07-23",
+      "time": "10:00",
+      "label": "雷达找到 SOHO",
+      "finding": "阿雷西博与深空网雷达确认位置和自旋。",
+      "evidence": "地面照射航天器，再接收反射波。探测到回波，即使星上发射机没有向地面发送可读消息，仍能约束目标的位置与自旋。",
+      "limit": "能被雷达定位，还不能说明航天器在供电、天线已经对准或仪器工作正常。",
+      "sources": [
+        "table",
+        "diary"
+      ]
+    },
+    {
+      "id": "carrier",
+      "date": "08-03",
+      "time": "22:51",
+      "label": "短暂收到载波",
+      "finding": "深空网收到来自航天器的射频载波。",
+      "evidence": "恢复日记描述了数秒长的断续信号。这次信号来自星上发射机，比被动雷达回波多确认了一个环节。",
+      "limit": "接收机仍需锁定并解码数据。载波本身不包含可供值班人员判读的仪器温度。",
+      "sources": [
+        "table",
+        "diary"
+      ]
+    },
+    {
+      "id": "telemetry",
+      "date": "08-08",
+      "time": "23:14",
+      "label": "首次读出遥测",
+      "finding": "地面解出了七组完整遥测。",
+      "evidence": "事件表列 23:14，恢复日记列 23:15 并记录了完整数据组数。次日的日记又记下约四分钟和五分钟的两个接收段。",
+      "limit": "相差一分钟的两份记录应各自保留；这几段下传也不能外推为全天连续覆盖。",
+      "sources": [
+        "table",
+        "diary"
+      ]
+    },
+    {
+      "id": "sun",
+      "date": "09-16",
+      "time": "18:30",
+      "label": "重新锁定太阳",
+      "finding": "平台重新取得太阳指向。",
+      "evidence": "当天恢复日记单独交代了滚转仍未受控。面向太阳关系到能源与热环境，科学相机的定向还涉及绕太阳方向的转角。",
+      "limit": "此时仍不能给一张科学影像赋予完整的姿态与标定状态。",
+      "sources": [
+        "table",
+        "diary"
+      ]
+    },
+    {
+      "id": "mode",
+      "date": "09-25",
+      "time": "19:52",
+      "label": "平台回到正常模式",
+      "finding": "恢复记录给出了模式切换时刻。",
+      "evidence": "事件表只列小时与分钟，日记给出 19:52:58。它们描述同一次平台状态变化，分别保留原有精度。",
+      "limit": "各载荷有自己的开机、测试曝光、指向检查和标定记录，需逐台查证。",
+      "sources": [
+        "table",
+        "diary"
+      ]
+    },
+    {
+      "id": "image",
+      "date": "10-13",
+      "time": "20:58:10.059",
+      "label": "EIT 留下太阳图像",
+      "finding": "当夜归档第一份 EIT 文件包含完整图像数组。",
+      "evidence": "42089364.fts 的 TIME-OBS 指向这次曝光。NRL 的同日目录保留了随后四帧，五份文件覆盖四个极紫外通道。",
+      "limit": "文件可以出图。跨通道做定量比较仍需要处理不同曝光、仪器响应和质量信息。",
+      "sources": [
+        "eit",
+        "lasco"
+      ]
+    },
+    {
+      "id": "inventory",
+      "date": "11-04",
+      "time": "",
+      "label": "逐台核查仪器",
+      "finding": "任务通报汇总了 12 台仪器的恢复情况。",
+      "evidence": "通报列出一个例外：LASCO 的 C1 日冕仪仍在测试。SUMER 团队已重新标定探测器 B，并继续标定探测器 A。",
+      "limit": "通报日期只精确到日；单台仪器有信号，和它所有观测模式已完成标定，是两个不同的验收项。",
+      "sources": [
+        "updates"
+      ]
+    }
+  ]
+}

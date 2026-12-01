@@ -14,5 +14,9 @@
   "insight": {
     "title": "InSight 地震记录与仪器",
     "href": "#/resources?task=mars-seis"
+  },
+  "soho-recovery": {
+    "title": "SOHO 恢复档案",
+    "href": "#/research?view=soho"
   }
 }

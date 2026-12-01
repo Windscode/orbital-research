@@ -11,7 +11,7 @@ const briefs=read('research/briefings.json');
 const knownKinds=['confirmed','published','checked','planned'];
 const ids=new Set(bulletin.missions.map(m=>m.id));
 assert.equal(ids.size,bulletin.missions.length);
-assert.deepEqual([...ids],['bepicolombo','hera','terra','voyager','artemis2','nisar']);
+assert.deepEqual([...ids],['bepicolombo','hera','terra','voyager','artemis2','nisar','change6-nils']);
 for(const m of bulletin.missions){
  const b=briefs.find(b=>b.id===m.briefing);
  assert.ok(b&&b.verifiedOn===bulletin.reviewedOn);
@@ -80,4 +80,27 @@ for(const swath of manifest.swaths){
  assert.ok(p.Identifiers.some(id=>id.IdentifierType==='ProducerGranuleId'&&id.Identifier.includes('.A2026335.')));
  assert.ok(statSync(new URL(folder+swath.file,root)).size>0);
 }
-console.log('PASS: six mission histories, cited claims and flight/model configurations, ESA image metadata, two frozen CMR catalogs and both 1 December radiance swaths.');
+const lunar=bulletin.missions.find(m=>m.id==='change6-nils');
+const lunarBrief=briefs.find(b=>b.id===lunar.briefing);
+assert.equal(lunarBrief.publishedOn,'2025-06-10');
+assert.equal(lunarBrief.eventDate,'2024-06-02');
+assert.deepEqual(lunar.entries.map(e=>e.date),['2024-06-02','2024-08-05','2024-10-03','2025-03-17','2025-06-10','2026-12-02']);
+const nilsBase='public/data/change6-nils/';
+const nilsMeta=read(nilsBase+'source.json');
+const matrix=bytes(nilsBase+'nils_exm_matrix_surface.csv');
+assert.equal(createHash('sha256').update(matrix).digest('hex'),nilsMeta.sha256);
+const [header,...records]=matrix.toString().trim().split(/\r?\n/).map(line=>line.trim().split(/\s+/));
+assert.equal(header[0],'Energy(eV)');
+assert.equal(header[2],'M01');
+assert.equal(header.at(-1),'M63');
+assert.equal(records.length,nilsMeta.rows);
+const counts=records.map(row=>row.slice(1).map(Number));
+assert.ok(counts.every(row=>row.length===64&&row.every(v=>Number.isInteger(v)&&v>=0)));
+const row=counts[46];
+assert.equal(Number(records[46][0]),8.5);
+assert.equal(row.reduce((a,b)=>a+b,0),8517);
+assert.equal(row[1],2619);
+assert.equal(counts.flat().reduce((a,b)=>a+b,0),58510);
+assert.equal(nilsMeta.version,3);
+assert.equal(nilsMeta.dataLicense,'CC BY-NC-SA 4.0');
+console.log('PASS: seven mission histories, NILS source bytes and raw energy/mass counts, cited claims and flight/model configurations, ESA image metadata, two frozen CMR catalogs and both 1 December radiance swaths.');

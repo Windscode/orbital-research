@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1Q00.sch"
+    schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-model href="https://pds.nasa.gov/pds4/particle/v2/PDS4_PARTICLE_1Q00_2030.sch"
+  schematypens="http://purl.oclc.org/dsdl/schematron"?>      
+<?xml-model href="https://pds.nasa.gov/pds4/msn/v1/PDS4_MSN_1Q00_1310.sch"
+    schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<Product_Observational xmlns="http://pds.nasa.gov/pds4/pds/v1"
+  xmlns:particle="http://pds.nasa.gov/pds4/particle/v2" 
+  xmlns:msn="http://pds.nasa.gov/pds4/msn/v1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+  http://pds.nasa.gov/pds4/pds/v1 https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1Q00.xsd
+  http://pds.nasa.gov/pds4/particle/v2 https://pds.nasa.gov/pds4/particle/v2/PDS4_PARTICLE_1Q00_2030.xsd   
+  http://pds.nasa.gov/pds4/msn/v1 https://pds.nasa.gov/pds4/msn/v1/PDS4_MSN_1Q00_1310.xsd 
+  ">
+
+  <Identification_Area>
+    <logical_identifier>urn:nasa:pds:voyager-pws-vlism-density:data:voyager2</logical_identifier>
+    <version_id>2.0</version_id>
+    <title>Voyager 2 PWS Electron Densities from Characteristic Plasma Wave Frequencies for 2019 through 2025</title>
+    <information_model_version>1.26.0.0</information_model_version>
+    <product_class>Product_Observational</product_class>
+    <Citation_Information>
+      <publication_year>2026</publication_year>
+      <description>
+        This file contains Voyager 2 electron densities in the Very Local Interstellar 
+        Medium (VLISM) produced from characteristic plasma wave frequencies for 2012 
+        through 2025.
+      </description>
+    </Citation_Information>
+    <Modification_History>
+      <Modification_Detail>
+        <modification_date>2025-11-06</modification_date>
+        <version_id>1.0</version_id>
+        <description>Voyager 2 VLISM Release 1</description>
+      </Modification_Detail>
+      <Modification_Detail>
+        <modification_date>2026-07-01</modification_date>
+        <version_id>2.0</version_id>
+        <description>Voyager 2 VLISM Release 2, which includes 
+          corrections to Lon and Lat and an additional record.</description>
+      </Modification_Detail>        
+    </Modification_History>
+  </Identification_Area>
+  <Observation_Area>
+    <Time_Coordinates>
+      <start_date_time>2019-02-18T11:22:00.000Z</start_date_time>
+      <stop_date_time>2025-09-01T13:29:00.000Z</stop_date_time>
+    </Time_Coordinates>
+    <Primary_Result_Summary>
+      <purpose>Science</purpose>
+      <processing_level>Derived</processing_level>
+      <description> 
+        This product contains plasma wave frequency and electron plasma density
+        measurements as measured by the PWS instrument on Voyager and calculated
+        from the equations of cold plasma theory.  
+      </description>
+      <Science_Facets>
+        <wavelength_range>Radio</wavelength_range>
+        <domain>Magnetosphere</domain>
+        <discipline_name>Particles</discipline_name>
+        <facet1>Electrons</facet1>
+        <facet2>Plasma</facet2>
+      </Science_Facets>
+    </Primary_Result_Summary>
+    <Investigation_Area>
+      <name>Voyager</name>
+      <type>Mission</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:investigation:mission.voyager</lid_reference>
+        <reference_type>data_to_investigation</reference_type>
+      </Internal_Reference>
+    </Investigation_Area>
+    <Observing_System>
+      <Observing_System_Component>
+        <name>Voyager 2</name>
+        <type>Host</type>
+        <Internal_Reference>
+          <lid_reference>urn:nasa:pds:context:instrument_host:spacecraft.vg2</lid_reference>
+          <reference_type>is_instrument_host</reference_type>
+        </Internal_Reference>
+      </Observing_System_Component>
+      <Observing_System_Component>
+        <name>Plasma Wave Science</name>
+        <type>Instrument</type>
+        <Internal_Reference>
+          <lid_reference>urn:nasa:pds:context:instrument:vg2.pws</lid_reference>
+          <reference_type>is_instrument</reference_type>
+        </Internal_Reference>
+      </Observing_System_Component>
+    </Observing_System>
+    <Target_Identification>
+      <name>Interstellar Medium</name>
+      <type>Plasma Stream</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:target:plasma_stream.interstellar_medium</lid_reference>
+        <reference_type>data_to_target</reference_type>
+      </Internal_Reference>
+    </Target_Identification>
+    <Target_Identification>
+      <name>Solar System</name>
+      <type>Planetary System</type>
+      <Internal_Reference>
+        <lid_reference>urn:nasa:pds:context:target:planetary_system.solar_system</lid_reference>
+        <reference_type>data_to_target</reference_type>
+      </Internal_Reference>
+    </Target_Identification>
+    <Discipline_Area>
+      <msn:Mission_Information>
+        <msn:mission_phase_identifier>Interstellar Mission</msn:mission_phase_identifier>
+      </msn:Mission_Information>
+      <particle:Particle_Observation>
+        <particle:Particle_Parameter>
+          <particle:particle_type>Electrons</particle:particle_type>
+          <particle:particle_measurement_type>Density</particle:particle_measurement_type>
+        </particle:Particle_Parameter>
+      </particle:Particle_Observation>
+    </Discipline_Area>
+  </Observation_Area>
+  <Reference_List>
+    <Internal_Reference>
+      <lidvid_reference>urn:nasa:pds:voyager-pws-vlism-density:browse:voyager2::1.0</lidvid_reference>
+      <reference_type>data_to_browse</reference_type>
+      <comment>
+        Electron number densities are plotted here. Newer browse plots may
+        also exist in which case this reference is out dated but will not be
+        updated.
+      </comment>
+    </Internal_Reference>
+  </Reference_List>
+  <File_Area_Observational>
+    <File>
+      <file_name>vg2-vlism-density-2019-2025.csv</file_name>
+      <creation_date_time>2026-07-20T19:53:00</creation_date_time>
+      <file_size unit="byte">1171</file_size>
+      <md5_checksum>76287d3eb8388b6816848b357ce927e8</md5_checksum>
+    </File>   
+    <Header>
+      <offset unit="byte">0</offset>
+      <object_length unit="byte">350</object_length>
+      <parsing_standard_id>PDS DSV 1</parsing_standard_id>
+    </Header>    
+    <Table_Delimited>
+      <offset unit="byte">350</offset>
+      <object_length unit="byte">821</object_length>
+      <parsing_standard_id>PDS DSV 1</parsing_standard_id>
+      <records>5</records>
+      <record_delimiter>Line-Feed</record_delimiter>
+      <field_delimiter>Comma</field_delimiter>
+      <Record_Delimited>
+        <fields>22</fields>
+        <groups>0</groups>
+        <Field_Delimited>
+          <name>SCET</name>
+          <field_number>1</field_number>
+          <data_type>ASCII_Date_Time_YMD</data_type>
+          <maximum_field_length unit="byte">24</maximum_field_length>
+          <unit>UTC</unit>
+          <description>Spacecraft event time for the digitized frequency</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>MarkedValue</name>
+          <field_number>2</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">6</maximum_field_length>
+          <unit>Hz</unit>
+          <description>The digitized frequency, done by human user for the purpose
+			 of finding out the number density</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Bmag</name>
+          <field_number>3</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>nT</unit>
+          <description>Magnetic field magnitude</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Fce</name>
+          <field_number>4</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>Hz</unit>
+          <description>Electron cyclotron frequency</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Fci</name>
+          <field_number>5</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">9</maximum_field_length>
+          <unit>Hz</unit>
+          <description>Ion cyclotron frequency, assumes ions are H+</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Fpe</name>
+          <field_number>6</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>Hz</unit>
+          <description>Electron plasma frequency</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Fpe_Fce</name>
+          <field_number>7</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <description>
+            Ratio between electron plasma and electron cyclotron frequencies
+          </description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Fuhr</name>
+          <field_number>8</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>Hz</unit>
+          <description>Upper hybrid resonance frequency</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Flhr</name>
+          <field_number>9</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>Hz</unit>
+          <description>Lower hybrid resonance frequency, assumes ions are H+</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>F_L0</name>
+          <field_number>10</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>Hz</unit>
+          <description>Cutoff of left handed polarized waves</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>F_R0</name>
+          <field_number>11</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>Hz</unit>
+          <description>Cutoff of right handed polarized waves</description>
+          <Special_Constants>
+            <missing_constant>-9999.0</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>N_e</name>
+          <field_number>12</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+         <unit>cm**-3</unit>
+          <description>Electron Number Density</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Marked_Type</name>
+          <field_number>13</field_number>
+          <data_type>ASCII_String</data_type>
+          <maximum_field_length unit="byte">3</maximum_field_length>
+          <description>The type of frequency being digitized</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Visual_Feature</name>
+          <field_number>14</field_number>
+          <data_type>ASCII_String</data_type>
+          <maximum_field_length unit="byte">4</maximum_field_length>
+          <description>
+            The visual feature in the spectrogram used to anchor the 
+            measurement.  This will always be "peak", meaning this is the peak 
+            of a narrowband spectral feature.
+          </description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>N_e_min</name>
+          <field_number>15</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">6</maximum_field_length>
+         <unit>cm**-3</unit>
+          <description>Minimum Possible Electron Number Density</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>N_e_max</name>
+          <field_number>16</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">6</maximum_field_length>
+         <unit>cm**-3</unit>
+          <description>Maximum Electron Number Density</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Operator</name>
+          <field_number>17</field_number>
+          <data_type>ASCII_String</data_type>
+          <maximum_field_length unit="byte">3</maximum_field_length>
+          <description>Initials of person who digitized the measurement</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Source</name>
+          <field_number>18</field_number>
+          <data_type>ASCII_String</data_type>
+          <maximum_field_length unit="byte">3</maximum_field_length>
+          <description>Either "epo" or "qtn".  The label "epo" refers to electron plasma 
+              oscillation events whose frequency is closely related to the 
+              electron plasma frequency, hence, useful for determining the 
+              electron number density.  The label "qtn" refers to a quasi-thermal line at 
+              the electron plasma frequency, hence, useful for determining 
+              the electron number density.</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>radius</name>
+          <field_number>19</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>AU</unit>
+          <description>
+            Radial distance from the Sun.
+          </description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Lon</name>
+          <field_number>20</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>deg</unit>
+          <description>Heliographic Inertial Longitude, 
+            described in https://nssdc.gsfc.nasa.gov/space/helios/plan_des.html</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Lat</name>
+          <field_number>21</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">8</maximum_field_length>
+          <unit>deg</unit>
+          <description>Heliographic Inertial Latitude, described in https://nssdc.gsfc.nasa.gov/space/helios/plan_des.html</description>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>Distance_Past_Heliopause</name>
+          <field_number>22</field_number>
+          <data_type>ASCII_Real</data_type>
+          <maximum_field_length unit="byte">7</maximum_field_length>
+          <unit>AU</unit>
+          <description>Distance past the Heliopause at 119.0 AU</description>
+        </Field_Delimited>
+      </Record_Delimited>
+    </Table_Delimited>
+  </File_Area_Observational>
+</Product_Observational>

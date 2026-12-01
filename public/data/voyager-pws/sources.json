@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "name": "errata.md",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/document/errata.md",
+      "sha256": "10bd30f3aea1095ed4a76337ec07a51c90f0fd860af73e972287ce34e9eadb4c",
+      "bytes": 870
+    },
+    {
+      "name": "vg1-vlism-density-2012-2025.csv",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/data/vg1-vlism-density-2012-2025.csv",
+      "sha256": "2c870bc5ea8ef95a3341c5c3e1af4e07b02f335b6de334f64f80e78e5d7aca55",
+      "bytes": 128955
+    },
+    {
+      "name": "vg1-vlism-density-2012-2025.lblx",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/data/vg1-vlism-density-2012-2025.lblx",
+      "sha256": "825716fed9fafd564ad99dd59d0f85d58a710dd558d25a28362e21ce2f0e211f",
+      "bytes": 18119
+    },
+    {
+      "name": "vg1_pws_wf_2013-04-09T00_v1.0.cdf",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/voyager1-pws-wf/data/2013/vg1_pws_wf_2013-04-09T00_v1.0.cdf",
+      "sha256": "390d7d3f8757118e2cb41a9a79ff8e7ae70a388d5231b086ace9cd6399c058df",
+      "bytes": 318593
+    },
+    {
+      "name": "vg1_pws_wf_2013-04-09T00_v1.0.xml",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/voyager1-pws-wf/data/2013/vg1_pws_wf_2013-04-09T00_v1.0.xml",
+      "sha256": "dd40f3509b529193349e4fe1320951ad7e067b0c4c6329846e0c2ad5f1930f84",
+      "bytes": 9673
+    },
+    {
+      "name": "vg2-vlism-density-2019-2025.csv",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/data/vg2-vlism-density-2019-2025.csv",
+      "sha256": "fd85e2468ac07c41c3dea2d927a8b7230872dfb0b046fa293a8a772da324a7c2",
+      "bytes": 1171
+    },
+    {
+      "name": "vg2-vlism-density-2019-2025.lblx",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/data/vg2-vlism-density-2019-2025.lblx",
+      "sha256": "995b054b7ae6d2e00be15fa90956af29bfceba28a998873436bb36ea95a8be4c",
+      "bytes": 16440
+    }
+  ],
+  "credit": "W. S. Kurth, C. W. Piker / University of Iowa, NASA Planetary Data System and PPI Node",
+  "densityVersion": "2.0",
+  "waveformVersion": "1.0",
+  "photo": "https://science.nasa.gov/image-detail/pia21737/",
+  "spectrumMethod": "Hann on mean-centered scaled codes [16,1600), zero-padding to N=1600; powers averaged across 155 captures without absolute gain calibration."
+}

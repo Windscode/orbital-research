@@ -766,12 +766,14 @@
       "file": "/models/voyager-1.glb",
       "preview": "/models/voyager-1.webp",
       "record": "/models/voyager-1.json",
-      "bytes": 482352,
+      "bytes": 441140,
       "groups": [
         "body",
         "antenna",
         "service",
         "instruments",
+        "mag",
+        "pws",
         "propulsion",
         "avionics"
       ],
@@ -803,6 +805,22 @@
         {
           "title": "University of Iowa · Voyager PWS Instrument Description",
           "url": "https://space.physics.uiowa.edu/plasma-wave/plasma-wave/voyager/instdesc.html"
+        },
+        {
+          "title": "Gurnett & Scarf · PWS 接收器和天线",
+          "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
+        },
+        {
+          "title": "NASA · Voyager 磁强计位置与仪器分类",
+          "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
+        },
+        {
+          "title": "NASA PDS/PPI · 双船星际电子密度标记表 v2.0",
+          "url": "https://pds-ppi.igpp.ucla.edu/data/voyager-pws-vlism-density/data/"
+        },
+        {
+          "title": "Kurth & Gurnett (2020) · 旅行者二号相邻接收通道",
+          "url": "https://space.physics.uiowa.edu/~dag/publications/2020_Observations_of_a_radial_density_gradient_in_the_very_local_interstellar_medium_by_Voyager2_ApJL.pdf"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
