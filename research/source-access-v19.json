@@ -562,6 +562,15 @@
       "title": "Swedish Institute of Space Physics",
       "outcome": "opened",
       "checkedAt": "2026-12-01T17:32:21+00:00"
+    },
+    {
+      "id": "ares-curation-newsletter",
+      "url": "https://ares.jsc.nasa.gov/astromaterials-newsletter/",
+      "code": 200,
+      "final": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no2/astromaterials-news.cfm",
+      "title": "ARES | Astromaterials Newsletter | Volume 8 No. 2 | October 2026",
+      "outcome": "opened",
+      "checkedAt": "2026-12-02T18:07:08+00:00"
     }
   ]
 }

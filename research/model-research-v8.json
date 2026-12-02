@@ -2621,5 +2621,555 @@
         "url": "https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html"
       }
     ]
+  },
+  {
+    "id": "osiris-rex",
+    "configuration": "贝努阶段仪器甲板布局 · 返回舱仍装船，TAGSAM 伸出，双翼采用标称平展位置",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "分别建立两段机械臂、环形取样头、返回舱和三台 OCAMS 的选择组。"
+    ],
+    "features": [
+      {
+        "title": "仪器甲板与平台",
+        "detail": "机体上方为科学仪器和返回舱提供安装面。可沿甲板边缘比较采样臂根部、相机和返回舱的位置。",
+        "partId": "body",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
+      },
+      {
+        "title": "两片可转动太阳翼",
+        "detail": "按额定双翼展开长度绘制。真实 TAG 期间翼板抬成 Y 形，为采样头接触地表留出空间。",
+        "partId": "solar",
+        "sourceUrl": "https://www.nasa.gov/missions/nasas-osiris-rex-begins-its-countdown-to-tag/"
+      },
+      {
+        "title": "TAGSAM 机械臂",
+        "detail": "铰链将采样头伸出，收回后把头部送至返回舱。本图两段臂中心线之和按 3.35 m 的额定臂长标定。",
+        "partId": "tagsam-arm",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
+      },
+      {
+        "title": "环形取样头",
+        "detail": "臂端的圆形收集器接触表土。SamCam 序列里能看到头部及近旁碎石，StowCam 则记录头部进入返回舱。",
+        "partId": "tagsam-head",
+        "sourceUrl": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/"
+      },
+      {
+        "title": "样品返回舱 SRC",
+        "detail": "底部防热面和上部背罩包围样品容器。单独选中这一组，可与 NASA 标出的 81 cm 舱径对照。",
+        "partId": "src",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
+      },
+      {
+        "title": "OCAMS 三台相机",
+        "detail": "PolyCam 提供窄角细节，MapCam 成像测色，SamCam 记录取样过程。图中三个独立镜筒表示各自的观察入口。",
+        "partId": "ocams",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
+      },
+      {
+        "title": "高增益天线",
+        "detail": "机体侧向的主反射面与仪器甲板分开。馈源和支杆的外形按公开插图简化。",
+        "partId": "hga",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
+      }
+    ],
+    "uncertainties": [
+      "各部件采用公开外廓与机构分组。铰点坐标、相机视轴、太阳翼转角和返回舱在舱内的固定件均仅供辨识。",
+      "3.35 m 对应机械臂长度。实际 TAG 的双翼抬起，图示不对应一帧实测姿态；照片中的前后景需各自定标。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · 2023 返回新闻资料包，第 13 页外廓与返回舱剖图",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
+      },
+      {
+        "title": "NASA · 发射资料包，仪器甲板标注图",
+        "url": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
+      },
+      {
+        "title": "NASA · TAG 期间太阳翼的避碰姿态",
+        "url": "https://www.nasa.gov/missions/nasas-osiris-rex-begins-its-countdown-to-tag/"
+      },
+      {
+        "title": "NASA · SamCam 在 2020 年 10 月 20 日拍摄的触地序列",
+        "url": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/"
+      },
+      {
+        "title": "NASA · StowCam 记录取样头入舱",
+        "url": "https://www.nasa.gov/image-article/osiris-rex-midst-of-sample-stowage/"
+      },
+      {
+        "title": "PDS · OCAMS 辐射定标与反射率产品集",
+        "url": "https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.ocams%3Adata_calibrated"
+      },
+      {
+        "title": "NASA · 任务时序",
+        "url": "https://science.nasa.gov/mission/osiris-rex/in-depth/"
+      },
+      {
+        "title": "NASA NTRS · 科学仪器外部隔热包覆与整机照片",
+        "url": "https://ntrs.nasa.gov/api/citations/20190029271/downloads/20190029271.pdf#page=7"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://science.nasa.gov/resource/osiris-rex-3d-model/"
+      }
+    ]
+  },
+  {
+    "id": "dawn",
+    "configuration": "谷神星环绕飞行 · 两翼展开，十块光伏板与三组科学载荷分开表示",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "分别建立十块翼板、双取景相机、VIR、GRaND、天线和三台离子推进器出口。"
+    ],
+    "features": [
+      {
+        "title": "矩形平台",
+        "detail": "中央机身只占翼展的一小部分。端到端尺寸包含翼根支架，不能用总长减去两翼长度来代替平台宽度。",
+        "partId": "body",
+        "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+      },
+      {
+        "title": "双翼十块翼板",
+        "detail": "制造方给出的构型是每翼五块串接。图中每块具有独立边框，电池纹理是示意分区。",
+        "partId": "solar",
+        "sourceUrl": "https://airbusdefenceandspacenetherlands.nl/nl/project/dawn/"
+      },
+      {
+        "title": "1.52 m 高增益天线",
+        "detail": "固定于机身的主反射面承担远距离下行。直径约与整个平台的横向尺度相当。",
+        "partId": "hga",
+        "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+      },
+      {
+        "title": "两台取景相机 FC",
+        "detail": "FC1 和 FC2 各有一副滤镜轮、一个光学入口和一片 CCD。隐藏外壳后可在每个简化轮盘上数出八个位置，对应一块透明和七块带通滤镜；局部间距为示意。",
+        "partId": "fc",
+        "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/fc-instrument/"
+      },
+      {
+        "title": "可见与红外光谱仪 VIR",
+        "detail": "在面向目标的仪器区通过可见和红外光谱辨别表面材料。独立的取景口提示它与 FC 有各自的观察视场。",
+        "partId": "vir",
+        "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/science-payload/"
+      },
+      {
+        "title": "GRaND 辐射探测头",
+        "detail": "测量来自天体的伽马射线与中子，以约束近地表元素组成。采样范围与取景相机像元不同。",
+        "partId": "grand",
+        "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/science-payload/"
+      },
+      {
+        "title": "三个离子推进器出口",
+        "detail": "在机体下侧标出三个独立出口，剖面用于辨认位置，不对飞行中启用的台数作帧级判断。",
+        "partId": "ion-thrusters",
+        "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+      }
+    ],
+    "uncertainties": [
+      "翼尖间距、单翼宽度与高增益天线直径有公开尺度。仪器孔位、舱内配重以及各部件局部安装坐标为展示比例。",
+      "FC、VIR、GRaND 的数据覆盖范围不同。模型里仪器口的位置不能替代曝光时的姿态核或视场标定文件。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · 机体、天线和太阳翼尺寸",
+        "url": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+      },
+      {
+        "title": "Airbus Netherlands · 光伏阵列制造方的翼板配置",
+        "url": "https://airbusdefenceandspacenetherlands.nl/nl/project/dawn/"
+      },
+      {
+        "title": "NASA · FC、VIR 与 GRaND 科学载荷",
+        "url": "https://science.nasa.gov/mission/dawn/technology/science-payload/"
+      },
+      {
+        "title": "PDS · 谷神星 FC2 定标图像 RDR",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DAWN-A-FC2-3-RDR-CERES-IMAGES-V1.0"
+      },
+      {
+        "title": "NASA · 黎明号任务回顾与结束原因",
+        "url": "https://science.nasa.gov/mission/dawn/toolkit/end-of-mission/"
+      },
+      {
+        "title": "NASA · 任务概况与飞行时间表",
+        "url": "https://science.nasa.gov/mission/dawn/toolkit/quick-facts/"
+      },
+      {
+        "title": "NASA 影像馆 · Dawn 的太阳翼完成单侧展开",
+        "url": "https://images.nasa.gov/details/KSC-07pd1268"
+      },
+      {
+        "title": "NASA · 取景相机的八位滤镜轮与探测器",
+        "url": "https://science.nasa.gov/mission/dawn/technology/fc-instrument/"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Dawn"
+      }
+    ]
+  },
+  {
+    "id": "juno",
+    "configuration": "木星科学运行外形 · 三翼展开，仪器随平台自旋，磁强计占一组太阳翼外端",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "以 4+4+3 太阳翼区分不对称翼端，按 10∶12 标定两处磁场传感器的径向位置。"
+    ],
+    "features": [
+      {
+        "title": "六边形双层平台",
+        "detail": "机体绕穿过高增益天线的轴自旋。固定安装的相机和其他仪器随之轮流扫过目标。",
+        "partId": "body",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "三组太阳翼",
+        "detail": "11 块面板分成 4、4、3 块。有三块面板的一翼外侧接磁强计伸杆，从轴向视图最容易看清；地面试验原片把这组阵列记为 1 号。",
+        "partId": "solar",
+        "sourceUrl": "https://images.nasa.gov/details/KSC-2011-3989"
+      },
+      {
+        "title": "双磁强计与翼端桁架",
+        "detail": "两套磁强计分别距机体中心约 10 m 和 12 m。每处的传感器组还带有用于姿态确定的光学部件。",
+        "partId": "mag",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20170004856"
+      },
+      {
+        "title": "轴向高增益天线",
+        "detail": "大反射面沿自旋轴指向。载荷视线与天线轴的关系使通信指向和成像几何需分别处理。",
+        "partId": "hga",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "钛制电子防护舱",
+        "detail": "电子系统置于机体中央的钛制屏蔽舱中。打开透视或独立显示，可以定位其相对平台的关系。",
+        "partId": "vault",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "侧视 JunoCam",
+        "detail": "利用自旋在连续时刻获取窄条影像。将相邻色带拼成整幅图前，需要考虑每条的时刻和观察方向。",
+        "partId": "junocam",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65"
+      }
+    ],
+    "uncertainties": [
+      "NASA 为展开宽度给出“超过 20 m”。探头的 10 m、12 m 是相对机体中心的径向距离，不能据此定义量测翼展。",
+      "模型的桁架线径、防护舱内件和相机指向只用于识别；还原具体帧的天球视线需要实际姿态和仪器核。"
+    ],
+    "sources": [
+      {
+        "title": "NASA/JPL · 入轨资料包，构型、电源和不同工作阶段自旋率",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "NASA NTRS · Connerney 等的 MAG 仪器论文，探头位置与固有采样率",
+        "url": "https://ntrs.nasa.gov/citations/20170004856"
+      },
+      {
+        "title": "NASA · 朱诺号仪器与展开外廓",
+        "url": "https://science.nasa.gov/mission/juno/"
+      },
+      {
+        "title": "NASA/JPL · 入轨资料包，第 65 页起磁强计与成像系统",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65"
+      },
+      {
+        "title": "PDS · JNO-J-3-FGM-CAL-V1.0 定标磁场矢量",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=JNO-J-3-FGM-CAL-V1.0"
+      },
+      {
+        "title": "NASA · JunoCam 公共影像与处理者署名",
+        "url": "https://science.nasa.gov/gallery/junocam-images/"
+      },
+      {
+        "title": "NASA · 近木点飞行记录",
+        "url": "https://science.nasa.gov/mission/juno/juno-orbits/"
+      },
+      {
+        "title": "NASA 影像馆 · Juno 太阳翼外端的磁强计伸杆",
+        "url": "https://images.nasa.gov/details/KSC-2011-3989"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Juno%20%28A%29"
+      }
+    ]
+  },
+  {
+    "id": "kepler",
+    "configuration": "原任务测光构型 · 遮光筒开放，固定太阳板贴身布置，焦面含 42 片科学 CCD",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "建立可分离的开口遮光筒、入口光阑、主镜和 21 对科学 CCD，另列四角导星器。"
+    ],
+    "features": [
+      {
+        "title": "航天器服务平台",
+        "detail": "平台位于望远镜底部，支承测光仪、星载电子设备与通信天线。姿态抖动会影响星像落在像元上的位置。",
+        "partId": "body",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf"
+      },
+      {
+        "title": "斜切遮光筒",
+        "detail": "倾斜的前唇挡住偏轴太阳光。旋转外观可观察唇缘高低差，移开后能看见改正板的入口。",
+        "partId": "baffle",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf"
+      },
+      {
+        "title": "四块固定太阳板",
+        "detail": "固定板分布在镜筒一侧的不同平面上。开普勒没有两翼展开机构，季度滚转兼顾光伏受照与热控。",
+        "partId": "solar",
+        "sourceUrl": "https://llis.nasa.gov/lesson/8402"
+      },
+      {
+        "title": "改正板与入瞳",
+        "detail": "环形边界标出直径 0.95 m 的入瞳。透光玻璃在模型中以边缘呈现，方便检视内部光路。",
+        "partId": "corrector",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+      },
+      {
+        "title": "1.4 m 主镜",
+        "detail": "从入口进入的光在凹主镜处折回，主镜直径大于入瞳；模型用浅曲面标记反射面。",
+        "partId": "primary",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+      },
+      {
+        "title": "焦平面与四角导星器",
+        "detail": "5×5 位置中，四角是导星器，中间 21 个模块各装两片科学 CCD。焦面独显后可从朝向主镜的一面数出 42 片。",
+        "partId": "focal-plane",
+        "sourceUrl": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19081-002-KDPH.pdf#page=103"
+      }
+    ],
+    "uncertainties": [
+      "采用入瞳与主镜直径比、科学及导星探测器数量。光学处方、镜面曲率和模块像元坐标均以功能示意。",
+      "模型焦面采用模块布局示意，不提供通道到天球的姿态映射。不同季度相同恒星会落到不同模块。"
+    ],
+    "sources": [
+      {
+        "title": "NASA/JPL · 2009 发射资料包，第 7、21、23 页",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf"
+      },
+      {
+        "title": "NASA NTRS · Kepler Instrument Handbook，光学系统与焦面",
+        "url": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+      },
+      {
+        "title": "MAST · Kepler Data Processing Handbook，第 5 章焦面模块编号",
+        "url": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19081-002-KDPH.pdf#page=103"
+      },
+      {
+        "title": "MAST · Kepler 逐星测光、目标像元与全帧影像",
+        "url": "https://archive.stsci.edu/missions-and-data/kepler"
+      },
+      {
+        "title": "NASA · 开普勒与 K2 任务时间线",
+        "url": "https://science.nasa.gov/mission/kepler/in-depth/"
+      },
+      {
+        "title": "NASA LLIS · 固定太阳板、遮光筒与机体布置",
+        "url": "https://llis.nasa.gov/lesson/8402"
+      },
+      {
+        "title": "MAST · 像素响应函数及焦平面几何标定文件",
+        "url": "https://archive.stsci.edu/kepler/ancillary.html"
+      },
+      {
+        "title": "NASA 影像馆 · Kepler 拆除运输保护后的外形",
+        "url": "https://images.nasa.gov/details/KSC-2009-1039"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Kepler%20%28A%29"
+      }
+    ]
+  },
+  {
+    "id": "lucy",
+    "configuration": "Dinkinesh 研究档案 · 两翼以额定外廓陈列，一侧接缝标记 2023 年的未锁定报告",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "将两面圆翼分成独立选择组，并把平台、L’LORRI、L’Ralph、L’TES 和天线分别建模。"
+    ],
+    "features": [
+      {
+        "title": "航天器本体",
+        "detail": "仪器安装在两面直径约 7.3 m 的太阳翼之间。仪器平台、天线与翼板的指向应分别理解。",
+        "partId": "body",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "已锁定圆形翼",
+        "detail": "圆翼展开形成扇状纹理，为远离太阳的长航程提供电力。模型用额定直径约束外缘。",
+        "partId": "array-latched",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "曾报告未锁定的一翼",
+        "detail": "用一条接缝标注任务团队报告的展开异常。展示仍取标称圆盘，缺口角度与真实设备方位未从图片反演。",
+        "partId": "array-seam",
+        "sourceUrl": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/"
+      },
+      {
+        "title": "通信高增益天线",
+        "detail": "直径约 2 m 的反射面靠近机体。与任一圆形光伏阵列相比，天线的反射面小得多。",
+        "partId": "hga",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "仪器指向平台 IPP",
+        "detail": "将科学仪器共同指向目标。指向平台和机身各自运动，飞越一瞬间的视线仍需相应姿态资料。",
+        "partId": "pointing-platform",
+        "sourceUrl": "https://lucy.swri.edu/mission/Spacecraft.html"
+      },
+      {
+        "title": "长焦相机 L’LORRI",
+        "detail": "窄视场黑白相机以高角分辨率分辨地形。可用 Dinkinesh 图像观察目标及伴体轮廓。",
+        "partId": "llorri",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "可见与红外 L’Ralph",
+        "detail": "在一台仪器内，分光器将可见光通向 MVIC、红外通向 LEISA。内部视图单列分光件和两个探测面，几何用于识别光路分支，未使用光学处方。",
+        "partId": "lralph",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "热发射光谱仪 L’TES",
+        "detail": "记录目标发出的热红外辐射，测量量与可见光相机的反射亮度不同。",
+        "partId": "ltes",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      }
+    ],
+    "uncertainties": [
+      "15.82 m 为规格表给出的总宽，不能据此反算异常一侧某个时刻的缺口、刚度或张力。翼的左右只依本站观察方向标记。",
+      "仪器平台方位、馈源支架与镜筒间距按示意布置。图中并未加载 Dinkinesh 遭遇的时变指向核。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · Lucy 飞行器额定外廓、光学与热红外仪器",
+        "url": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "NASA · 2023 年 1 月太阳翼展开与锁定状态通报",
+        "url": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/"
+      },
+      {
+        "title": "SwRI 任务团队 · 航天器与仪器指向平台",
+        "url": "https://lucy.swri.edu/mission/Spacecraft.html"
+      },
+      {
+        "title": "PDS · L’LORRI / Dinkinesh 原始影像集合",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewCollection.jsp?identifier=urn%3Anasa%3Apds%3Alucy.llorri%3Adata_dinkinesh_raw"
+      },
+      {
+        "title": "PDS · L’TES 任务档案，含 Dinkinesh 定标数据",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alucy.ltes"
+      },
+      {
+        "title": "NASA · 任务年表及飞越对象",
+        "url": "https://science.nasa.gov/mission/lucy/"
+      },
+      {
+        "title": "NASA 影像馆 · Lucy 地面试验中的折叠翼",
+        "url": "https://images.nasa.gov/details/KSC-20210819-PH-GEB01_0105"
+      }
+    ]
+  },
+  {
+    "id": "insight",
+    "configuration": "Elysium Planitia 地表台站 · 两翼展开、SEIS 与防风隔热罩在地面",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "把地震仪、罩体和系缆独立分组，保留三脚垫与两圆翼，并使仪器能在透视和拆解模式单独观察。"
+    ],
+    "features": [
+      {
+        "title": "仪器甲板与 RISE 天线",
+        "detail": "展开后双翼横跨约 6 m，中央甲板直径约 1.56 m。两支风温传感器与 RISE 喇叭天线分开建模，用于区分本地气象和直达地球的无线电测量。",
+        "partId": "body",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+      },
+      {
+        "title": "三支腿与脚垫",
+        "detail": "三处支承将平台固定在地表。当地坡度与触地后的压缩量决定甲板实际高度。",
+        "partId": "legs",
+        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "双圆形太阳翼",
+        "detail": "可从上方看清电池阵列的辐射式纹理。火星沙尘积累改变供能，不能从几何面积直接读出实际发电。",
+        "partId": "solar",
+        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "仪器部署臂与相机",
+        "detail": "1.8 m 长的 IDA 将仪器从甲板移至地面。腕部附近的相机协助选择和确认部署位置。",
+        "partId": "ida",
+        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "罩内的 SEIS 地震仪",
+        "detail": "传感器装在与地面接触的调平装置上。数据集中 U、V、W 是仪器轴，要恢复地理方向需要该时段的台站元数据。",
+        "partId": "seis",
+        "sourceUrl": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm"
+      },
+      {
+        "title": "独立防风隔热罩 WTS",
+        "detail": "单独隐藏圆顶和裙边后就能看见里面的地震仪。罩体减弱风和温度变化对观测的影响。",
+        "partId": "wts",
+        "sourceUrl": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+      },
+      {
+        "title": "仪器与着陆器之间的缆线",
+        "detail": "展开的缆线向地震仪供电并传回数据。实物影像可以辨认走线方向，图中转折和弯曲为示意。",
+        "partId": "tether",
+        "sourceUrl": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
+      }
+    ],
+    "uncertainties": [
+      "地面上 SEIS 相对机体的示意位置、支腿压缩量、机械臂关节角与缆线路由未以立体像对重建。",
+      "档案重点为 SEIS 部署，地表不展示热流探针的入土形态。模型坐标轴也没有标成火星地理坐标。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · 着陆器结构、翼展、甲板及机械臂",
+        "url": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "NASA/JPL · 防风隔热罩安装的实际影像",
+        "url": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+      },
+      {
+        "title": "NASA/JPL · SEIS 地面影像 PIA23177",
+        "url": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
+      },
+      {
+        "title": "PDS Geosciences Node · SEIS 波形、台站元数据和目录",
+        "url": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm"
+      },
+      {
+        "title": "EarthScope · S0173a 的 QuakeML 到时记录",
+        "url": "https://service.earthscope.org/irisws/mars-event/1/query?eventid=mqs2019jzqa&includearrivals=true"
+      },
+      {
+        "title": "EarthScope · XB.ELYSE 02 的 StationXML 通道方向与仪器响应",
+        "url": "https://service.earthscope.org/fdsnws/station/1/query?net=XB&sta=ELYSE&loc=02&cha=BHU,BHV,BHW&starttime=2019-05-23T02:21:00&endtime=2019-05-23T02:29:00&level=response&format=xml"
+      },
+      {
+        "title": "NASA · 任务年表与终止",
+        "url": "https://science.nasa.gov/mission/insight/"
+      },
+      {
+        "title": "NASA/JPL · 地面平台与一对 RISE 中增益喇叭天线",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://science.nasa.gov/resource/insight-lander-3d-model/"
+      }
+    ]
   }
 ]

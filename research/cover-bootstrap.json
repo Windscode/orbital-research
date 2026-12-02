@@ -1,0 +1,43 @@
+{
+  "cover": {
+    "src": "/images/bennu-v24/bennu-polycam.webp",
+    "title": "从 24 千米外看贝努",
+    "alt": "PolyCam 的十二幅实拍拼成完整的贝努轮廓，光照侧显出赤道突起和岩块。",
+    "caption": "2018 年 12 月 2 日，PolyCam 在距贝努约 24 千米处拍下这组影像。十二幅照片在约 50° 相位角下拼成了眼前的外形。",
+    "credit": "NASA / Goddard / University of Arizona",
+    "sourceUrl": "https://www.nasa.gov/image-article/osiris-rex-debuts-new-bennu-mosaic-3d-shape-model/",
+    "downloadUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/twelve-image_polycam_mosaic_12-2-18.png",
+    "instrument": "OCAMS / PolyCam",
+    "date": "2018-12-02",
+    "kind": "实拍拼接",
+    "pixels": [
+      1041,
+      984
+    ],
+    "sha256": "3903b5f8f27f0116ac28c6bc24af7646dee787fd5bc6843556adadc69c72d3b8",
+    "sourceSha256": "c9160a54a5e743094650475a90cf0333cae3a35032e3aef140547c8b2208bd89"
+  },
+  "count": 14,
+  "strip": [
+    {
+      "index": 0,
+      "title": "接近夜莺",
+      "thumbnail": "/images/bennu-v24/samcam-001-thumb.webp"
+    },
+    {
+      "index": 5,
+      "title": "接触前后",
+      "thumbnail": "/images/bennu-v24/samcam-069-thumb.webp"
+    },
+    {
+      "index": 7,
+      "title": "碎屑扬起",
+      "thumbnail": "/images/bennu-v24/samcam-071-thumb.webp"
+    },
+    {
+      "index": 11,
+      "title": "撤离采样点",
+      "thumbnail": "/images/bennu-v24/samcam-091-thumb.webp"
+    }
+  ]
+}

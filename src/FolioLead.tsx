@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { Expand } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
+import { Expand, Layers, GalleryHorizontalEnd } from 'lucide-react'
 import { mediaItems, type ResearchMedia } from './media'
 
+const ContactCompare=lazy(()=>import('./ContactCompare'))
 const picks = [
   'rosetta-agilkia-navcam',
   'apollo11-eagle-descent',
@@ -15,9 +16,10 @@ export default function FolioLead({
   open: (m: ResearchMedia, list: ResearchMedia[]) => void
 }) {
   const [active, setActive] = useState(0)
+  const [pair,setPair]=useState(true)
   const item = picks[active]
   return (
-    <header className="image-folio">
+    <><nav className="media-lead-switch" aria-label="影像阅览方式"><button aria-pressed={pair} onClick={()=>setPair(true)}><Layers size={15}/>双帧对读</button><button aria-pressed={!pair} onClick={()=>setPair(false)}><GalleryHorizontalEnd size={15}/>馆藏选片</button></nav>{pair?<Suspense fallback={<p role="status">正在打开双帧曝光…</p>}><ContactCompare/></Suspense>:<header className="image-folio">
       <div className="image-folio-intro">
         <small>MISSION IMAGE ARCHIVE</small>
         <h1>
@@ -66,6 +68,6 @@ export default function FolioLead({
           <small>{item.credit}</small>
         </figcaption>
       </figure>
-    </header>
+    </header>}</>
   )
 }

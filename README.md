@@ -2,13 +2,18 @@
 
 个人航天仿真研究网站。整理建模方法、工程工具、公开任务资料，并记录 AerospaceSimUE 项目的架构、实现与验证范围。
 
-- 网站：https://windscode.github.io/orbital-research/
-- 仓库：https://github.com/Windscode/orbital-research
-- 当前版本：23.0.0 · 2026-12-03
+[在线研究站](https://windscode.github.io/orbital-research/) · [源代码](https://github.com/Windscode/orbital-research) · v24.0.0 · 2026-12-03
 
-![概念星图、软件输出图集、知识库和任务情报实景](docs/screenshots/v23-workspaces.jpg)
+![贝努采样、太阳翼同尺对照、钱德拉原模和面板质量算例](docs/screenshots/v24-fieldwork.jpg)
 
-## 本次更新
+## v24 · 贝努采样、飞行器尺度与工程软件实例
+
+- 在贝努采样的 117 次 SamCam 曝光中选取 14 帧。拨动影像可以辨认取样头接触前后的碎石，拖动分界线可以对读相隔 1.219 秒的两幅照片。一帧附完整标定 FITS 和 PDS4 标签，可读取任意像元。在情报页还能追到地面天平上的 121.6 克，以及后来归还馆藏的两份分样。[采样连拍](https://windscode.github.io/orbital-research/#/home?exposure=6) · [接触图对](https://windscode.github.io/orbital-research/#/images) · [样品档案](https://windscode.github.io/orbital-research/#/intelligence?read=briefing%2Fbennu-sample-ledger)
+- 四个展开构型按实长投影到同一把 20 米标尺。本站建模新增 OSIRIS-REx、Dawn、Juno、Kepler、Lucy 和 InSight，可把链接直接定位到取样臂、磁强计伸杆等特定部件。另收录 NASA 发布的 44 件三维原模，可旋转、查看线框和下载发布版本。两组收录中有 8 个型号重叠。[尺度对照](https://windscode.github.io/orbital-research/#/vehicles) · [拆看 TAGSAM](https://windscode.github.io/orbital-research/#/vehicles?model=osiris-rex&part=tagsam-arm) · [机构原模馆](https://windscode.github.io/orbital-research/#/vehicles?exhibit=external)
+- 工具与数据目录收录 112 项。16 份工程实例分别介绍输入、操作、输出、验收方法和适用条件，并链接 54 处一手资料。pyNastran 可读入小型机载面板的 BDF 核对面积、质量与质心，REBOUND 可检查三种步长的行星位置误差，RTKLIB 和 SU2 提供原生结果文件。[工程实例](https://windscode.github.io/orbital-research/#/resources?bench=pynastran) · [行星积分实测](https://windscode.github.io/orbital-research/#/resources?bench=rebound-nbody)
+- 手机页首可横滑切换栏目。页尾保留本标签页最近读过的资料，也可直接清除记录。[手机实景](docs/screenshots/v24-mobile.jpg)
+
+## v23 · 概念星图、工程输出与任务图册
 
 - 63 篇笔记分布在八个学科区域。总览可以直接选中具名概念，选中后保留相邻学科的位置，沿先修关系、验证依据或学习路线打开正文。图面支持方向键、拖动、缩放和全屏。[概念星图](https://windscode.github.io/orbital-research/#/knowledge?view=graph)
 - 软件名录与工程输出并排。可以查找工具、比较输入与输出，或用放大镜检查 SPICE 火星地面轨迹、SU2 马赫数场、GDAL 假彩色影像，旋转和剖切 Gmsh 的四面体网格。[工程软件与数据](https://windscode.github.io/orbital-research/#/resources) · [制图方法与来源](research/instrument-plates-v23.json)
@@ -41,11 +46,11 @@
 | 模块 | 当前内容 |
 | --- | --- |
 | 知识库 | 63 篇笔记、63 个图谱节点、229 条关系、21 条学习路线。按问题检索笔记，可从正文定位到图谱 |
-| 工具与数据 | 100 项开源、源码可见、商业、受限软件及数据资源；输入输出、使用条件、公开应用案例、工具对比和内容深度筛选 |
-| 研究情报 | 35 条技术分析，70 个维护来源，覆盖机构、企业、论文、软件数据、专业媒体；来源关注、筛选、关联与提案 |
-| 飞行器档案 | 57 型历史与现代任务选编，公开参数、系统说明、参数推断与不确定性 |
-| 三维结构 | 57 个 GLB、57 幅几何预览、57 份构型记录；193 项结构特征关联部件与来源；五个观察方向、正交投影、三向剖切、部件隐藏、隔离、拆分与视图导出 |
-| 影像图鉴 | 70 幅图，包括 47 幅实拍或任务发布图、5 幅官方示意、4 幅观测数据图、12 幅技术图解和 2 幅生成概念图 |
+| 工具与数据 | 112 项工程软件、数据服务与开放档案。16 份工程实例、23 个项目标识、54 处实例来源，另有原生文件、工具对比与输出图版 |
+| 研究情报 | 36 条技术分析，71 个维护来源，覆盖机构、企业、论文、软件数据与专业媒体。支持来源关注、筛选、关联与提案 |
+| 飞行器档案 | 63 型历史与现代任务选编，公开参数、系统说明、参数推断与不确定性 |
+| 三维结构 | 63 件可拆 GLB 配有预览和构型记录，234 项结构特征关联部件与来源。支持正交观察、三向剖切、部件隐藏、隔离、拆分与视图导出。另有 NASA 馆藏原件 44 份 |
+| 影像图鉴 | 79 幅图，包括 56 幅实拍或任务发布图、5 幅官方示意、4 幅观测数据图、12 幅技术图解和 2 幅生成概念图 |
 | 个人项目 | 销孔承压试验的双分支曲线、四次求解和光学标距。FloWave 摆架六次振荡与两档实体网格的惯量对照。三代板卡归档的 36 路端点与 22 路区间能量对读、11 个可定位测点。七件材料温度场的六次历史运行、装配输入摘要错配与可下载样本。另有 6 个架构层、7 个流程步骤、9 个技术专题、5 个场景、35 条实现说明、6 组历史验证记录；材料来源与自由伸长计算、完整装配载入、双温场换热、完整液体场和接触专题 |
 | 轨道实验室 | 三座 ILRS 测站的 22 个标准点与下里站 89 次单发记录。旅行者 1 号几何距离与接收光行时的 13 组地心星历，另有六种轨道预设、六参数编辑、NASA 地球纹理、三维传播与地面轨迹；霍曼升轨与平面变化预算；一阶 J₂ 漂移示意；Euler / RK4 / Verlet 误差与收敛验证 |
 | 研究方案 | 5 组实施方案、20 项人工检查步骤；关联知识、工具与任务档案 |

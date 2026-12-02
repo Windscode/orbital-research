@@ -1,0 +1,143 @@
+[
+  {
+    "kind": "实拍影像",
+    "fit": "contain",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-12-03",
+    "vehicleIds": [
+      "osiris-rex"
+    ],
+    "id": "osiris-rex-array-test",
+    "title": "OSIRIS-REx 太阳阵照明试验",
+    "src": "/images/bennu-v24/osiris-rex-array-test.webp",
+    "alt": "在肯尼迪航天中心，竖立的太阳阵和镀膜平台可见，技术人员在场内工作。",
+    "caption": "2016 年 8 月 5 日，肯尼迪航天中心在飞行器进场的危险载荷处理设施内测试太阳阵的光照响应。照片展示发射准备时的构型。",
+    "credit": "NASA / Cory Huston",
+    "sourceUrl": "https://images.nasa.gov/details/KSC-20160805-PH_CSH01_0009",
+    "assetUrl": "https://images-assets.nasa.gov/image/KSC-20160805-PH_CSH01_0009/KSC-20160805-PH_CSH01_0009~orig.JPG",
+    "licenseNote": "NASA 地面试验摄影，按 NASA 使用规则注明摄影者。",
+    "date": "2016-08-05",
+    "originalSize": [
+      3000,
+      2000
+    ],
+    "width": 1800,
+    "height": 1200,
+    "originalSha256": "fa4172ebb62f815aa48cdbe4660e98a89f452d280b6eb113f45ab27dcaed8841",
+    "sha256": "f9a1cc3bd57e458462cc3a59c5b5fea16babc785e3fa96a57dff54548d66209f",
+    "handling": "按原幅比例缩小为 1800 像素宽的 WebP。",
+    "studyHref": "#/vehicles?model=osiris-rex"
+  },
+  {
+    "kind": "实拍影像",
+    "fit": "contain",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-12-03",
+    "vehicleIds": [
+      "osiris-rex"
+    ],
+    "id": "bennu-polycam-portrait",
+    "title": "从 24 千米外看贝努",
+    "src": "/images/bennu-v24/bennu-polycam.webp",
+    "alt": "PolyCam 的十二幅实拍拼成完整的贝努轮廓，光照侧显出赤道突起和岩块。",
+    "caption": "2018 年 12 月 2 日，PolyCam 在距贝努约 24 千米处拍下这组影像。十二幅照片在约 50° 相位角下拼成了眼前的外形。",
+    "credit": "NASA / Goddard / University of Arizona",
+    "sourceUrl": "https://www.nasa.gov/image-article/osiris-rex-debuts-new-bennu-mosaic-3d-shape-model/",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/twelve-image_polycam_mosaic_12-2-18.png",
+    "licenseNote": "NASA 任务新闻与科教影像，按任务方标示 NASA、Goddard 与亚利桑那大学。",
+    "date": "2018-12-02",
+    "originalSize": [
+      1041,
+      984
+    ],
+    "width": 1041,
+    "height": 984,
+    "originalSha256": "c9160a54a5e743094650475a90cf0333cae3a35032e3aef140547c8b2208bd89",
+    "sha256": "3903b5f8f27f0116ac28c6bc24af7646dee787fd5bc6843556adadc69c72d3b8",
+    "handling": "从 NASA 发布的十二幅影像拼接 PNG 转为 WebP，保留其原始方向。",
+    "studyHref": "#/home?exposure=1"
+  },
+  {
+    "kind": "实拍影像",
+    "fit": "contain",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-12-03",
+    "vehicleIds": [
+      "osiris-rex"
+    ],
+    "id": "bennu-samcam-before-contact",
+    "title": "采样头接触贝努之前",
+    "src": "/images/bennu-v24/samcam-069.webp",
+    "alt": "SamCam 实拍，接触前一幅。这是任务团队发布的接触前后两幅照片中的前一幅。",
+    "caption": "SamCam 于 2020 年 10 月 20 日 21:49:48.852 UTC 开始这次曝光。圆盘是采样头，附近碎石的位置可以在约 1.22 秒后的曝光中复查。",
+    "credit": "NASA / Goddard / University of Arizona",
+    "sourceUrl": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/",
+    "assetUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214948S882_sam_iofL2pan5.tar.gz",
+    "licenseNote": "NASA 公开任务影像，来源为 Rizk 等提交给行星数据系统的 OCAMS 标定产品。",
+    "date": "2020-10-20",
+    "originalSize": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024,
+    "originalSha256": "39b9a77982eec142b7a988ecba80b4058117e7a2dc0cbbaaf8155b4844c69d3e",
+    "sha256": "9040565f6ad539fd0c9cea02b5df39f19b8ce8edc313013ab532480cd991de9c",
+    "handling": "从经定标的 1024 × 1024 I/F 数组制图，所有曝光使用相同的 0 到 0.065 显示范围。线性亮度按 sRGB 编码为 8 位灰度，保留全视场。接触前一幅采用无损 WebP，其余展示图采用质量 88 的 WebP。",
+    "studyHref": "#/home?exposure=6"
+  },
+  {
+    "id": "bennu-sample-aggregate",
+    "title": "OREX-803022-0 · 团粒样",
+    "src": "/images/bennu-v24/sample-aggregate.webp",
+    "alt": "小容器底部聚集着黑色颗粒，白底上的标尺和样品编号随照片保留。",
+    "caption": "研究者归还的团粒样，保管组在当期馆藏通讯中公布。 照片刊于 2026 年 5 月。",
+    "credit": "NASA / Johnson Space Center / ARES",
+    "sourceUrl": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no1/osirisrex-news.cfm",
+    "kind": "实拍影像",
+    "licenseNote": "保留馆藏原图的全视场、标尺和张贴标签。网页副本仅缩放及转码。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "vehicleIds": [
+      "osiris-rex"
+    ],
+    "fit": "contain",
+    "studyHref": "#/intelligence?read=briefing%2Fbennu-sample-ledger",
+    "assetUrl": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no1/_images/orex_pic1.png",
+    "originalSize": [
+      1430,
+      951
+    ],
+    "width": 1200,
+    "height": 798,
+    "originalSha256": "cbb82114da025587680e2683716cab57b0bee2dea0db5f5f41b9d4bb476dc154",
+    "sha256": "ba497d318463024f29fa7003130a8a3e84bfa8322e92e64da1495428303c7367"
+  },
+  {
+    "id": "bennu-sample-powder",
+    "title": "OREX-800107-109 · 均质粉末",
+    "src": "/images/bennu-v24/sample-powder.webp",
+    "alt": "透明容器右端聚有一小撮黑色粉末，左下角保留原图标尺。",
+    "caption": "归还记录记载这份子样经过均质研磨，图中的细粒形态经历了实验室处理。 照片刊于 2026 年 10 月。",
+    "credit": "NASA / Johnson Space Center / ARES",
+    "sourceUrl": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no2/osirisrex-news.cfm",
+    "kind": "实拍影像",
+    "licenseNote": "保留馆藏原图的全视场、标尺和张贴标签。网页副本仅缩放及转码。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "vehicleIds": [
+      "osiris-rex"
+    ],
+    "fit": "contain",
+    "studyHref": "#/intelligence?read=briefing%2Fbennu-sample-ledger",
+    "assetUrl": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no2/_images/orex_pic1.jpg",
+    "originalSize": [
+      1430,
+      951
+    ],
+    "width": 1200,
+    "height": 798,
+    "originalSha256": "950bed0bf92d8eac9eca3c6a31b162ef0238f6da721e350be3bfa5edcb1fd929",
+    "sha256": "01ad99abc61c86153ec02e9dd79e5f67242d947fb8063300b82b571ae7c3951e"
+  }
+]

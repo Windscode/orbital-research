@@ -1,0 +1,86 @@
+.bennu-specimens {
+  margin: 22px 0;
+  border-block: 2px solid #48615a;
+  background: #edf0e8;
+  color: #243b36;
+}
+.specimen-strip-head,
+.bennu-specimens footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 10px 14px;
+}
+.reader-content .specimen-strip-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.specimen-strip-head button {
+  border: 1px solid #8b9b8c;
+  padding: 6px 12px;
+  background: #faf9f2;
+  color: #355046;
+  font-size: 13px;
+}
+.specimen-strip-head button[aria-pressed='true'] {
+  background: #243b36;
+  color: #f6dfae;
+}
+.bennu-specimens figure {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  background: #1a2c2c;
+  color: #f4eedf;
+}
+.bennu-specimens figure > a {
+  display: grid;
+  background: #0f191b;
+  align-items: center;
+}
+.bennu-specimens figure img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  display: block;
+}
+.bennu-specimens figcaption {
+  padding: 20px;
+  align-self: center;
+}
+.bennu-specimens figcaption strong {
+  display: block;
+  font-size: clamp(19px, 2vw, 26px);
+  font-family: Georgia, 'Songti SC', serif;
+  line-height: 1.32;
+}
+.bennu-specimens figcaption small,
+.bennu-specimens figcaption a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #efd398;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.reader-content .bennu-specimens figcaption p {
+  color: #d2dcd3;
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.bennu-specimens footer a {
+  color: #2d5047;
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .bennu-specimens figure {
+    grid-template-columns: 1fr;
+  }
+  .bennu-specimens figcaption {
+    padding: 10px 14px;
+  }
+}

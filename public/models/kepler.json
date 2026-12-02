@@ -1,0 +1,138 @@
+{
+  "vehicleId": "kepler",
+  "name": "Kepler 开普勒空间望远镜",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "kepler",
+    "configuration": "原任务测光构型 · 遮光筒开放，固定太阳板贴身布置，焦面含 42 片科学 CCD",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "建立可分离的开口遮光筒、入口光阑、主镜和 21 对科学 CCD，另列四角导星器。"
+    ],
+    "features": [
+      {
+        "title": "航天器服务平台",
+        "detail": "平台位于望远镜底部，支承测光仪、星载电子设备与通信天线。姿态抖动会影响星像落在像元上的位置。",
+        "partId": "body",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf"
+      },
+      {
+        "title": "斜切遮光筒",
+        "detail": "倾斜的前唇挡住偏轴太阳光。旋转外观可观察唇缘高低差，移开后能看见改正板的入口。",
+        "partId": "baffle",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf"
+      },
+      {
+        "title": "四块固定太阳板",
+        "detail": "固定板分布在镜筒一侧的不同平面上。开普勒没有两翼展开机构，季度滚转兼顾光伏受照与热控。",
+        "partId": "solar",
+        "sourceUrl": "https://llis.nasa.gov/lesson/8402"
+      },
+      {
+        "title": "改正板与入瞳",
+        "detail": "环形边界标出直径 0.95 m 的入瞳。透光玻璃在模型中以边缘呈现，方便检视内部光路。",
+        "partId": "corrector",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+      },
+      {
+        "title": "1.4 m 主镜",
+        "detail": "从入口进入的光在凹主镜处折回，主镜直径大于入瞳；模型用浅曲面标记反射面。",
+        "partId": "primary",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+      },
+      {
+        "title": "焦平面与四角导星器",
+        "detail": "5×5 位置中，四角是导星器，中间 21 个模块各装两片科学 CCD。焦面独显后可从朝向主镜的一面数出 42 片。",
+        "partId": "focal-plane",
+        "sourceUrl": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19081-002-KDPH.pdf#page=103"
+      }
+    ],
+    "uncertainties": [
+      "采用入瞳与主镜直径比、科学及导星探测器数量。光学处方、镜面曲率和模块像元坐标均以功能示意。",
+      "模型焦面采用模块布局示意，不提供通道到天球的姿态映射。不同季度相同恒星会落到不同模块。"
+    ],
+    "sources": [
+      {
+        "title": "NASA/JPL · 2009 发射资料包，第 7、21、23 页",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf"
+      },
+      {
+        "title": "NASA NTRS · Kepler Instrument Handbook，光学系统与焦面",
+        "url": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+      },
+      {
+        "title": "MAST · Kepler Data Processing Handbook，第 5 章焦面模块编号",
+        "url": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19081-002-KDPH.pdf#page=103"
+      },
+      {
+        "title": "MAST · Kepler 逐星测光、目标像元与全帧影像",
+        "url": "https://archive.stsci.edu/missions-and-data/kepler"
+      },
+      {
+        "title": "NASA · 开普勒与 K2 任务时间线",
+        "url": "https://science.nasa.gov/mission/kepler/in-depth/"
+      },
+      {
+        "title": "NASA LLIS · 固定太阳板、遮光筒与机体布置",
+        "url": "https://llis.nasa.gov/lesson/8402"
+      },
+      {
+        "title": "MAST · 像素响应函数及焦平面几何标定文件",
+        "url": "https://archive.stsci.edu/kepler/ancillary.html"
+      },
+      {
+        "title": "NASA 影像馆 · Kepler 拆除运输保护后的外形",
+        "url": "https://images.nasa.gov/details/KSC-2009-1039"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Kepler%20%28A%29"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "航天器服务平台",
+      "description": "平台位于望远镜底部，支承测光仪、星载电子设备与通信天线。姿态抖动会影响星像落在像元上的位置。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "baffle",
+      "name": "斜切遮光筒",
+      "description": "倾斜的前唇挡住偏轴太阳光。旋转外观可观察唇缘高低差，移开后能看见改正板的入口。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "四块固定太阳板",
+      "description": "固定板分布在镜筒一侧的不同平面上。开普勒没有两翼展开机构，季度滚转兼顾光伏受照与热控。",
+      "sourceUrl": "https://llis.nasa.gov/lesson/8402",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "corrector",
+      "name": "改正板与入瞳",
+      "description": "环形边界标出直径 0.95 m 的入瞳。透光玻璃在模型中以边缘呈现，方便检视内部光路。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "primary",
+      "name": "1.4 m 主镜",
+      "description": "从入口进入的光在凹主镜处折回，主镜直径大于入瞳；模型用浅曲面标记反射面。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "focal-plane",
+      "name": "焦平面与四角导星器",
+      "description": "5×5 位置中，四角是导星器，中间 21 个模块各装两片科学 CCD。焦面独显后可从朝向主镜的一面数出 42 片。",
+      "sourceUrl": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19081-002-KDPH.pdf#page=103",
+      "evidence": "公开结构"
+    }
+  ]
+}

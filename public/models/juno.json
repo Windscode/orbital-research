@@ -1,0 +1,138 @@
+{
+  "vehicleId": "juno",
+  "name": "Juno 朱诺号",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "juno",
+    "configuration": "木星科学运行外形 · 三翼展开，仪器随平台自旋，磁强计占一组太阳翼外端",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "以 4+4+3 太阳翼区分不对称翼端，按 10∶12 标定两处磁场传感器的径向位置。"
+    ],
+    "features": [
+      {
+        "title": "六边形双层平台",
+        "detail": "机体绕穿过高增益天线的轴自旋。固定安装的相机和其他仪器随之轮流扫过目标。",
+        "partId": "body",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "三组太阳翼",
+        "detail": "11 块面板分成 4、4、3 块。有三块面板的一翼外侧接磁强计伸杆，从轴向视图最容易看清；地面试验原片把这组阵列记为 1 号。",
+        "partId": "solar",
+        "sourceUrl": "https://images.nasa.gov/details/KSC-2011-3989"
+      },
+      {
+        "title": "双磁强计与翼端桁架",
+        "detail": "两套磁强计分别距机体中心约 10 m 和 12 m。每处的传感器组还带有用于姿态确定的光学部件。",
+        "partId": "mag",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20170004856"
+      },
+      {
+        "title": "轴向高增益天线",
+        "detail": "大反射面沿自旋轴指向。载荷视线与天线轴的关系使通信指向和成像几何需分别处理。",
+        "partId": "hga",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "钛制电子防护舱",
+        "detail": "电子系统置于机体中央的钛制屏蔽舱中。打开透视或独立显示，可以定位其相对平台的关系。",
+        "partId": "vault",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "侧视 JunoCam",
+        "detail": "利用自旋在连续时刻获取窄条影像。将相邻色带拼成整幅图前，需要考虑每条的时刻和观察方向。",
+        "partId": "junocam",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65"
+      }
+    ],
+    "uncertainties": [
+      "NASA 为展开宽度给出“超过 20 m”。探头的 10 m、12 m 是相对机体中心的径向距离，不能据此定义量测翼展。",
+      "模型的桁架线径、防护舱内件和相机指向只用于识别；还原具体帧的天球视线需要实际姿态和仪器核。"
+    ],
+    "sources": [
+      {
+        "title": "NASA/JPL · 入轨资料包，构型、电源和不同工作阶段自旋率",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+      },
+      {
+        "title": "NASA NTRS · Connerney 等的 MAG 仪器论文，探头位置与固有采样率",
+        "url": "https://ntrs.nasa.gov/citations/20170004856"
+      },
+      {
+        "title": "NASA · 朱诺号仪器与展开外廓",
+        "url": "https://science.nasa.gov/mission/juno/"
+      },
+      {
+        "title": "NASA/JPL · 入轨资料包，第 65 页起磁强计与成像系统",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65"
+      },
+      {
+        "title": "PDS · JNO-J-3-FGM-CAL-V1.0 定标磁场矢量",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=JNO-J-3-FGM-CAL-V1.0"
+      },
+      {
+        "title": "NASA · JunoCam 公共影像与处理者署名",
+        "url": "https://science.nasa.gov/gallery/junocam-images/"
+      },
+      {
+        "title": "NASA · 近木点飞行记录",
+        "url": "https://science.nasa.gov/mission/juno/juno-orbits/"
+      },
+      {
+        "title": "NASA 影像馆 · Juno 太阳翼外端的磁强计伸杆",
+        "url": "https://images.nasa.gov/details/KSC-2011-3989"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Juno%20%28A%29"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "六边形双层平台",
+      "description": "机体绕穿过高增益天线的轴自旋。固定安装的相机和其他仪器随之轮流扫过目标。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "三组太阳翼",
+      "description": "11 块面板分成 4、4、3 块。有三块面板的一翼外侧接磁强计伸杆，从轴向视图最容易看清；地面试验原片把这组阵列记为 1 号。",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-2011-3989",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "mag",
+      "name": "双磁强计与翼端桁架",
+      "description": "两套磁强计分别距机体中心约 10 m 和 12 m。每处的传感器组还带有用于姿态确定的光学部件。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20170004856",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga",
+      "name": "轴向高增益天线",
+      "description": "大反射面沿自旋轴指向。载荷视线与天线轴的关系使通信指向和成像几何需分别处理。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vault",
+      "name": "钛制电子防护舱",
+      "description": "电子系统置于机体中央的钛制屏蔽舱中。打开透视或独立显示，可以定位其相对平台的关系。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "junocam",
+      "name": "侧视 JunoCam",
+      "description": "利用自旋在连续时刻获取窄条影像。将相邻色带拼成整幅图前，需要考虑每条的时刻和观察方向。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65",
+      "evidence": "公开结构"
+    }
+  ]
+}

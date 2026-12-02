@@ -124,5 +124,40 @@
     "page": "https://github.com/nasa/openmct",
     "original": "https://raw.githubusercontent.com/nasa/openmct/master/src/ui/layout/assets/images/logo-openmct.svg",
     "sourceSha256": "eb2e93e8eaa18d390599628d676beefff690712bb0e960b6f52bdbe930e19d02"
+  },
+  {
+    "id": "pynastran",
+    "owner": "Steven Doyle / pyNastran",
+    "page": "https://pynastran-git.readthedocs.io/en/latest/quick_start/gui.html",
+    "original": "https://raw.githubusercontent.com/SteveDoyle2/pyNastran/22ffc99cb356c815ae7599fd081ea9269a694d37/docs/html_docs/logo.png",
+    "sourceSha256": "a20fba772bd1d623d45f4d6e147fbf536c792a8a0e3302fd12e34d448efaf34c"
+  },
+  {
+    "id": "esa-pykep",
+    "owner": "ESA Advanced Concepts Team · PyKEP",
+    "page": "https://esa.github.io/pykep/",
+    "original": "https://raw.githubusercontent.com/esa/pykep/d7ed41b791c6d1cca099e74392bee1f3d001db73/doc/_static/pykep_logo.png",
+    "sourceSha256": "3102a087168971095bc60286dec7e02ee1654a18785170addab1b925b0bb4eb7"
+  },
+  {
+    "id": "precice",
+    "owner": "preCICE developers",
+    "page": "https://precice.org/",
+    "original": "https://raw.githubusercontent.com/precice/precice/f6110885b2a3347749c436087c633f7667674d97/docs/source/fragments/logo.svg",
+    "sourceSha256": "c3ad2c3ba0bfafcf118bd35f4cbb8d2955859c65271cf7be52d008b1f7bd935e"
+  },
+  {
+    "id": "stsci-stpsf",
+    "owner": "Space Telescope Science Institute · STPSF",
+    "page": "https://stpsf.readthedocs.io/en/latest/index.html",
+    "original": "https://raw.githubusercontent.com/spacetelescope/stpsf/677eac9b31c9e158f226c60d4909f426b55cfdc4/docs/_themes/theme_stpsf/static/stpsf_logo_32.png",
+    "sourceSha256": "f7cf5daeb0341e0199d64eca332f183aecde576e89f07b681ab5a0c162d123c5"
+  },
+  {
+    "id": "rebound-nbody",
+    "owner": "Hanno Rein et al. · REBOUND",
+    "page": "https://rebound.hanno-rein.de/",
+    "original": "https://raw.githubusercontent.com/hannorein/rebound/c3d71243c9ef71cd25063a9186e13a03f4c28b92/docs/img/favicon.ico",
+    "sourceSha256": "b5d6745ae4263dd06c3f905b239519e535c4b6b151d666e5fd8c6551230ec68e"
   }
 ]

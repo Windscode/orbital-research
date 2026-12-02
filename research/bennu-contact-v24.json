@@ -1,0 +1,509 @@
+{
+  "id": "bennu-contact",
+  "cover": {
+    "src": "/images/bennu-v24/bennu-polycam.webp",
+    "title": "从 24 千米外看贝努",
+    "alt": "PolyCam 的十二幅实拍拼成完整的贝努轮廓，光照侧显出赤道突起和岩块。",
+    "caption": "2018 年 12 月 2 日，PolyCam 在距贝努约 24 千米处拍下这组影像。十二幅照片在约 50° 相位角下拼成了眼前的外形。",
+    "credit": "NASA / Goddard / University of Arizona",
+    "sourceUrl": "https://www.nasa.gov/image-article/osiris-rex-debuts-new-bennu-mosaic-3d-shape-model/",
+    "downloadUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/twelve-image_polycam_mosaic_12-2-18.png",
+    "instrument": "OCAMS / PolyCam",
+    "date": "2018-12-02",
+    "kind": "实拍拼接",
+    "pixels": [
+      1041,
+      984
+    ],
+    "sha256": "3903b5f8f27f0116ac28c6bc24af7646dee787fd5bc6843556adadc69c72d3b8",
+    "sourceSha256": "c9160a54a5e743094650475a90cf0333cae3a35032e3aef140547c8b2208bd89"
+  },
+  "hardware": {
+    "src": "/images/bennu-v24/osiris-rex-array-test.webp",
+    "title": "OSIRIS-REx 太阳阵照明试验",
+    "alt": "在肯尼迪航天中心，竖立的太阳阵和镀膜平台可见，技术人员在场内工作。",
+    "caption": "2016 年 8 月 5 日，肯尼迪航天中心在飞行器进场的危险载荷处理设施内测试太阳阵的光照响应。照片展示发射准备时的构型。",
+    "date": "2016-08-05",
+    "credit": "NASA / Cory Huston",
+    "sourceUrl": "https://images.nasa.gov/details/KSC-20160805-PH_CSH01_0009",
+    "downloadUrl": "https://images-assets.nasa.gov/image/KSC-20160805-PH_CSH01_0009/KSC-20160805-PH_CSH01_0009~orig.JPG",
+    "nasaId": "KSC-20160805-PH_CSH01_0009",
+    "kind": "地面实拍",
+    "pixels": [
+      1800,
+      1200
+    ],
+    "sourcePixels": [
+      3000,
+      2000
+    ],
+    "sha256": "f9a1cc3bd57e458462cc3a59c5b5fea16babc785e3fa96a57dff54548d66209f",
+    "sourceSha256": "fa4172ebb62f815aa48cdbe4660e98a89f452d280b6eb113f45ab27dcaed8841",
+    "vehicleId": "osiris-rex"
+  },
+  "sequence": {
+    "title": "贝努采样现场",
+    "date": "2020-10-20",
+    "instrument": "OCAMS / SamCam",
+    "target": "(101955) Bennu",
+    "site": "Nightingale 夜莺采样点",
+    "credit": "NASA / Goddard / University of Arizona",
+    "sourceUrl": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/",
+    "archiveUrl": "https://pds.nasa.gov/ds-view/pds/viewCollection.jsp?identifier=urn:nasa:pds:orex.ocams:data_calibrated",
+    "sourceFrameCount": 117,
+    "totalSourceFrames": 117,
+    "selectedCount": 14,
+    "orientation": "贝努西向在上。按 PDS 标签将文件自下而上的行顺序翻转为屏幕行顺序。",
+    "timeNote": "时间取自每份 PDS 标签的观测起始 UTC，记录到毫秒。序号按所选时段内的 117 次 SamCam 全色曝光排列，拨动一格跨过的真实时间随取样间隔而变。",
+    "dateLabel": "2020.10.20",
+    "timeRangeUtc": [
+      "2020-10-20T21:45:41.638Z",
+      "2020-10-20T21:50:47.294Z"
+    ],
+    "processing": "从经定标的 1024 × 1024 I/F 数组制图，所有曝光使用相同的 0 到 0.065 显示范围。线性亮度按 sRGB 编码为 8 位灰度，保留全视场。接触前一幅采用无损 WebP，其余展示图采用质量 88 的 WebP。",
+    "units": "I/F 为无量纲辐射因子。下载的 FITS 保留标定结果及负值，显示图按灰度范围截断。",
+    "sourceIndexBasis": "PDS OCAMS data_calibrated 内 2020-10-20T21:45:41.638Z 至 21:50:47.294Z（含两端），筛选 SamCam 的 iofL2pan5 产品，按 start_date_time 升序，从 1 起编号。",
+    "displayRangeIof": [
+      0,
+      0.065
+    ]
+  },
+  "frames": [
+    {
+      "src": "/images/bennu-v24/samcam-001.webp",
+      "thumbnail": "/images/bennu-v24/samcam-001-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-001-thumb.webp",
+      "alt": "SamCam 实拍，夜莺采样点。圆形采样头伸在画面下半部。",
+      "sourceIndex": 1,
+      "timeLabel": "21:45:41.638",
+      "utc": "2020-10-20T21:45:41.638Z",
+      "title": "夜莺采样点",
+      "caption": "圆形采样头伸在画面下半部。沿它左侧找一块有影子的石头，下一幅可以用它判断地面如何移动。",
+      "stage": "approach",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214541s667_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214541S667_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214541s667_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "09f052071ab5030a6a1ad79d0e95a9e7d6067b18aa0ae93a639e99bd2ed9ab35",
+      "sha256": "4c0e5b33f9cad2529db3671782b4b1328614ea905375a624cf6972db8d50aea4",
+      "thumbSha256": "8cb4cdf0e50d28c0346363827b3f5c16cd111a0ac97002d31aeeba14c2b301e1"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-017.webp",
+      "thumbnail": "/images/bennu-v24/samcam-017-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-017-thumb.webp",
+      "alt": "SamCam 实拍，地表掠过采样臂。采样头在相机里的位置基本稳定，后方石块已移过它的边缘。",
+      "sourceIndex": 17,
+      "timeLabel": "21:47:17.577",
+      "utc": "2020-10-20T21:47:17.577Z",
+      "title": "地表掠过采样臂",
+      "caption": "采样头在相机里的位置基本稳定，后方石块已移过它的边缘。相机和机械臂都装在同一艘飞行器上。",
+      "stage": "approach",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214717s606_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214717S606_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214717s606_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "f64950dc16b0bc72b34bc09459e1254f3adf765aed3c6c821036807bb667940d",
+      "sha256": "bfa089bb3e27527f5a73eaf21bd53927c42fec3608f78a861f75214e9e332f89",
+      "thumbSha256": "711129a2af0b506e60cd0c13c075f630c9eb3bd9cb9437e3e96f8fcca2732346"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-035.webp",
+      "thumbnail": "/images/bennu-v24/samcam-035-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-035-thumb.webp",
+      "alt": "SamCam 实拍，靠近碎石带。岩块的棱角已能逐个分辨。",
+      "sourceIndex": 35,
+      "timeLabel": "21:49:05.630",
+      "utc": "2020-10-20T21:49:05.630Z",
+      "title": "靠近碎石带",
+      "caption": "岩块的棱角已能逐个分辨。用亮面的边缘辨认同一块岩石，阴影里仍能看见较小颗粒。",
+      "stage": "approach",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214905s659_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214905S659_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214905s659_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "7bf108f231a7657e541e9bbb74f8b0b81744d2744f71a61a5576096b607df66c",
+      "sha256": "8bdedd973cfd8defb34112345efc9874886f3827c2d2d0458d3c829adcf2aaf0",
+      "thumbSha256": "871c471fcf19574be7dec04d2e0157865c94384432976edf316fc3c876aaa9ec"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-054.webp",
+      "thumbnail": "/images/bennu-v24/samcam-054-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-054-thumb.webp",
+      "alt": "SamCam 实拍，采样头前方。较大的棱角石块占据右上方，采样头指向其左侧的碎石。",
+      "sourceIndex": 54,
+      "timeLabel": "21:49:30.593",
+      "utc": "2020-10-20T21:49:30.593Z",
+      "title": "采样头前方",
+      "caption": "较大的棱角石块占据右上方，采样头指向其左侧的碎石。圆盘与地面之间的间距仍不能由这张单目照片独立求得。",
+      "stage": "approach",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214930s622_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214930S622_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214930s622_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "620bf474902cd1e2b1ab283c581fc2e25b457cc8c90616ac038bca1e7d4b5c0c",
+      "sha256": "6c9ba15d6ca1f65270956f96fc748dcbc36a54952e92baeb64a80399be94300d",
+      "thumbSha256": "106d14a97135df5bf0e993f94f9d3db217bc87b4afb899b15781251996dad0d5"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-065.webp",
+      "thumbnail": "/images/bennu-v24/samcam-065-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-065-thumb.webp",
+      "alt": "SamCam 实拍，最后几秒。采样头的圆缘靠近裸露岩屑。",
+      "sourceIndex": 65,
+      "timeLabel": "21:49:43.984",
+      "utc": "2020-10-20T21:49:43.984Z",
+      "title": "最后几秒",
+      "caption": "采样头的圆缘靠近裸露岩屑。与下一幅来回切换，可以跟踪圆盘左侧同一簇碎石。",
+      "stage": "approach",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214944s013_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214944S013_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214944s013_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "a187bacd313e51f3a739122e88048f2dd1b8ccd30817b9d75ec223e8507ff2c2",
+      "sha256": "d6f1c4e46af529328b73412743ae541940850de2b54c1e22cd82660156789271",
+      "thumbSha256": "0a352ceb3f209e5c7d42910efa7ff98d9f07b929284fd690502fa05700b59ea1"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-069.webp",
+      "thumbnail": "/images/bennu-v24/samcam-069-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-069-thumb.webp",
+      "alt": "SamCam 实拍，接触前一幅。这是任务团队发布的接触前后两幅照片中的前一幅。",
+      "sourceIndex": 69,
+      "timeLabel": "21:49:48.852",
+      "utc": "2020-10-20T21:49:48.852Z",
+      "title": "接触前一幅",
+      "caption": "这是任务团队发布的接触前后两幅照片中的前一幅。盯住圆盘边缘外侧的亮石，向后拨一格。",
+      "stage": "contact",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214948s882_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214948S882_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214948s882_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "39b9a77982eec142b7a988ecba80b4058117e7a2dc0cbbaaf8155b4844c69d3e",
+      "sha256": "9040565f6ad539fd0c9cea02b5df39f19b8ce8edc313013ab532480cd991de9c",
+      "thumbSha256": "978c1ca6b12145ca91fc4a41456b082e8d3a18d7e5f505e259a2d26fbc8529b4"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-070.webp",
+      "thumbnail": "/images/bennu-v24/samcam-070-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-070-thumb.webp",
+      "alt": "SamCam 实拍，接触后一幅。与上一幅相隔 1.219 秒。",
+      "sourceIndex": 70,
+      "timeLabel": "21:49:50.071",
+      "utc": "2020-10-20T21:49:50.071Z",
+      "title": "接触后一幅",
+      "caption": "与上一幅相隔 1.219 秒。圆盘边缘旁的碎块已换了位置，圆盘的可见轮廓也发生了变化。",
+      "stage": "contact",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214950s101_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214950S101_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214950s101_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "68393c44aa34f440b5c4bfeeb9c23f5bc4843e5fd2b512f773cde0be33a82ca1",
+      "sha256": "94f3fd7c808622f7049499d2801a6e74671e7b20de061d06a0c4484906f9c0f4",
+      "thumbSha256": "3456d1483e923713b6aaef94a334fea9aa38053c28ee9caa75c224a2f25599f7"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-071.webp",
+      "thumbnail": "/images/bennu-v24/samcam-071-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-071-thumb.webp",
+      "alt": "SamCam 实拍，碎屑穿过视场。短短一格以后，大量颗粒出现在采样头的前方。",
+      "sourceIndex": 71,
+      "timeLabel": "21:49:51.290",
+      "utc": "2020-10-20T21:49:51.290Z",
+      "title": "碎屑穿过视场",
+      "caption": "短短一格以后，大量颗粒出现在采样头的前方。这段变化发生在接触后氮气释放的阶段。",
+      "stage": "disturbance",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214951s319_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214951S319_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214951s319_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "92f4b58cb1f9a2764a481500f36d62963ffaf8eab46bc15541749a972fb9bb74",
+      "sha256": "02976cacfc200621a51c7e1905d9eb82ecb1661df5728a757e4fd03b6186c68d",
+      "thumbSha256": "d35bc79f8cf94c8ed7e7dcd9a02f66c24b686488a2e2a981b567a09a2b9c15e0"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-072.webp",
+      "thumbnail": "/images/bennu-v24/samcam-072-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-072-thumb.webp",
+      "alt": "SamCam 实拍，地表被遮住。画面中心已难以辨出原来的岩块。",
+      "sourceIndex": 72,
+      "timeLabel": "21:49:52.507",
+      "utc": "2020-10-20T21:49:52.507Z",
+      "title": "地表被遮住",
+      "caption": "画面中心已难以辨出原来的岩块。较亮的碎屑经过采样臂两侧，臂的轮廓仍留在下方。",
+      "stage": "disturbance",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214952s536_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214952S536_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214952s536_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "50c64fe97ff574869fe479ae92155f2c9dd6aa7096e82eea8af7577744e469a7",
+      "sha256": "524dfe9b58a443d911d375d7faa3d789f0e74d123a4b78e8f7f431f3c39fe59b",
+      "thumbSha256": "b30dbaa18371c69ec50ce22d0530a6cd9ceeecfbe8ee6b10aecf97df4367898a"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-076.webp",
+      "thumbnail": "/images/bennu-v24/samcam-076-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-076-thumb.webp",
+      "alt": "SamCam 实拍，近处的明亮颗粒。画面大部变暗，近处有零散明亮颗粒。",
+      "sourceIndex": 76,
+      "timeLabel": "21:49:57.376",
+      "utc": "2020-10-20T21:49:57.376Z",
+      "title": "近处的明亮颗粒",
+      "caption": "画面大部变暗，近处有零散明亮颗粒。相机记录它们在视场中的位置，单张照片还缺少沿视线的距离。",
+      "stage": "disturbance",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214957s406_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214957S406_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214957s406_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "8334aaed9aa8c0279e368d1da0de55cc3feb462a0fa5a831b26db0655939d635",
+      "sha256": "06de400b795477aebf4d0db32b1a866a845db3339ab5c08496a5b5327083febf",
+      "thumbSha256": "cc99fe4654ec1d2de0020cc4145b90ce18aadeac0ea896abede1930b2b490601"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-085.webp",
+      "thumbnail": "/images/bennu-v24/samcam-085-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-085-thumb.webp",
+      "alt": "SamCam 实拍，采样头轮廓重现。后撤已经开始。",
+      "sourceIndex": 85,
+      "timeLabel": "21:50:08.332",
+      "utc": "2020-10-20T21:50:08.332Z",
+      "title": "采样头轮廓重现",
+      "caption": "后撤已经开始。颗粒散开后，圆形采样头的上缘重新显出来，周围仍可见密集亮点。",
+      "stage": "disturbance",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t215008s361_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T215008S361_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t215008s361_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "4c11310ff95ba61deee517e8ad980f7f25be0c158eab1f20ca5fea7e1dae5f88",
+      "sha256": "edcdda6e8b49757da1cf757570b3014c8bdfb1e83f8cb7637a3797927ebcd409",
+      "thumbSha256": "d33ddd7e432ded8992414f58ae4afcd542c0c557c2cbceece4fad4705e4c2a53"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-091.webp",
+      "thumbnail": "/images/bennu-v24/samcam-091-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-091-thumb.webp",
+      "alt": "SamCam 实拍，撤离夜莺。采样头再次有了清晰轮廓。",
+      "sourceIndex": 91,
+      "timeLabel": "21:50:15.638",
+      "utc": "2020-10-20T21:50:15.638Z",
+      "title": "撤离夜莺",
+      "caption": "采样头再次有了清晰轮廓。后方还能辨出尘幕，亮点与最初附着在地表的岩块形态明显不同。",
+      "stage": "departure",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t215015s667_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T215015S667_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t215015s667_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "faaa125b5b1464325be9a2d33d07367b0e41ec55f5ec7f1a926a49f6d05876c7",
+      "sha256": "109fcf4dc4018fba2ee2eb4717f6def577098bb8fa9f8394bb203988f9d8f5f2",
+      "thumbSha256": "3a9bf5de567729430616337083ec8f2cb5d33468b548203255b648ba36e2bbc2"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-103.webp",
+      "thumbnail": "/images/bennu-v24/samcam-103-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-103-thumb.webp",
+      "alt": "SamCam 实拍，碎屑逐渐散开。右侧有一粒特别明亮的碎屑。",
+      "sourceIndex": 103,
+      "timeLabel": "21:50:30.250",
+      "utc": "2020-10-20T21:50:30.250Z",
+      "title": "碎屑逐渐散开",
+      "caption": "右侧有一粒特别明亮的碎屑。拨到下一幅，可以尝试依据外形和周边纹理追踪它的运动。",
+      "stage": "departure",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t215030s279_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T215030S279_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t215030s279_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "bd1614b2d2ccea8bdb22a7ca1ea0cefb3b0bb1a7d98243200742af7fd813f018",
+      "sha256": "92a6fe0fbe571e424f289a9e8a46d9aca4b269b1c1d30b9846a48ba71b4e522e",
+      "thumbSha256": "e28b49e4c88daecf7e59c42a8a0452575429d833e1f2dc582970a541ea365b29"
+    },
+    {
+      "src": "/images/bennu-v24/samcam-117.webp",
+      "thumbnail": "/images/bennu-v24/samcam-117-thumb.webp",
+      "thumb": "/images/bennu-v24/samcam-117-thumb.webp",
+      "alt": "SamCam 实拍，后撤中的视场。采样臂仍在画面下方，背景上留下大片散射光和细小亮点。",
+      "sourceIndex": 117,
+      "timeLabel": "21:50:47.294",
+      "utc": "2020-10-20T21:50:47.294Z",
+      "title": "后撤中的视场",
+      "caption": "采样臂仍在画面下方，背景上留下大片散射光和细小亮点。此处结束本页所选的相机记录。",
+      "stage": "departure",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "exposureMs": 12.285275,
+      "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t215047s323_sam_iofl2pan5.fits::1.0",
+      "sourceUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T215047S323_sam_iofL2pan5.tar.gz",
+      "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t215047s323_sam_iofl2pan5.fits::1.0",
+      "sourceSha256": "ffabda6d845499dd5e1f41202647d419a4c72449d2c1340de6061620a9bd01c2",
+      "sha256": "a55b40e23b03c526ab7f86e9c6f194382873dcd7899343854273a5eee2dcd3a5",
+      "thumbSha256": "6423b149b900b50a2ac0658e70ec5f5ff3b9c9e093408f90721150e0d52faba7"
+    }
+  ],
+  "stages": [
+    {
+      "id": "approach",
+      "label": "接近夜莺",
+      "firstFrame": 0,
+      "lastFrame": 4,
+      "caption": "采样头留在画面下方，观察它背后逐渐变大的石块。"
+    },
+    {
+      "id": "contact",
+      "label": "接触前后",
+      "firstFrame": 5,
+      "lastFrame": 6,
+      "caption": "对读任务团队鉴定的两幅相邻曝光。相机在约 1.22 秒内记录了圆盘附近碎石的移动。"
+    },
+    {
+      "id": "disturbance",
+      "label": "碎屑扬起",
+      "firstFrame": 7,
+      "lastFrame": 10,
+      "caption": "岩面被运动的颗粒遮住，采样头的轮廓随后重新出现。"
+    },
+    {
+      "id": "departure",
+      "label": "撤离采样点",
+      "firstFrame": 11,
+      "lastFrame": 13,
+      "caption": "飞行器带着采样头离开表面，视场内仍残留悬起的碎屑。"
+    }
+  ],
+  "sample": {
+    "frameIndex": 5,
+    "sourceIndex": 69,
+    "title": "接触前的 SamCam 标定影像",
+    "file": "/images/bennu-v24/20201020T214948S882_sam_iofL2pan5.fits",
+    "labelFile": "/images/bennu-v24/20201020T214948S882_sam_iofL2pan5.xml",
+    "sourceUrl": "https://sbnarchive.psi.edu/pds4/orex/orex.ocams_v11.1/data_calibrated/sample_collection/20201020T214948S882_sam_iofL2pan5.fits",
+    "labelUrl": "https://sbnarchive.psi.edu/pds4/orex/orex.ocams_v11.1/data_calibrated/sample_collection/20201020T214948S882_sam_iofL2pan5.xml",
+    "archiveUrl": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214948S882_sam_iofL2pan5.tar.gz",
+    "registryUrl": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:orex.ocams:data_calibrated:20201020t214948s882_sam_iofl2pan5.fits::1.0",
+    "productId": "urn:nasa:pds:orex.ocams:data_calibrated:20201020t214948s882_sam_iofl2pan5.fits::1.0",
+    "sha256": "39b9a77982eec142b7a988ecba80b4058117e7a2dc0cbbaaf8155b4844c69d3e",
+    "md5": "542873f05031fadfb2f13285de4fe9ad",
+    "labelSha256": "9bb2a202a4097c6f2fde2761ae231178e9a41f229db63f3bb7a0e029e0ca075b",
+    "bytes": 4207680,
+    "offset": 11520,
+    "bitpix": -32,
+    "pixels": [
+      1024,
+      1024
+    ],
+    "firstPixel": 0.06318149715662003,
+    "units": "I/F",
+    "utc": "2020-10-20T21:49:48.852Z",
+    "exposureMs": 12.285275,
+    "note": "小天体影像浏览器将这份 FITS 与同期 PDS4 标签一同分发。FITS 的校验值与 NASA 注册表一致。文件第一个像元位于显示图左下角。"
+  },
+  "sources": [
+    {
+      "label": "NASA 任务说明与接触前后两幅图像",
+      "url": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/"
+    },
+    {
+      "label": "Small Bodies Image Browser 原文件与处理说明",
+      "url": "https://sbn.psi.edu/pds/sbib/data/PDS-Bennu/about.html"
+    },
+    {
+      "label": "NASA PDS 标定数据集合",
+      "url": "https://pds.nasa.gov/ds-view/pds/viewCollection.jsp?identifier=urn:nasa:pds:orex.ocams:data_calibrated"
+    },
+    {
+      "label": "OCAMS 相机数据集 DOI",
+      "url": "https://doi.org/10.26033/asca-b202"
+    },
+    {
+      "label": "Lauretta 等，地表接触研究，图 S6 和 S7",
+      "url": "https://doi.org/10.1126/science.abm1018"
+    },
+    {
+      "label": "NASA 发布的两幅接触对照原图",
+      "url": "https://www.nasa.gov/wp-content/uploads/2020/10/d_tag-2-frames.gif"
+    }
+  ],
+  "rights": {
+    "credit": "NASA / Goddard / University of Arizona",
+    "text": "用于任务记录、研究和教学说明。相机科学数据引用 Rizk 等的 OCAMS PDS 数据集。各地面照片按发布页面保留摄影者署名。",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "verification": {
+    "date": "2026-12-03",
+    "sourceFiles": 14,
+    "digestCheck": "逐一比较经 Small Bodies Image Browser 下载的 FITS 与 NASA PDS 注册表列出的 MD5。14 份数据均相符。",
+    "contactPair": {
+      "frameIndices": [
+        5,
+        6
+      ],
+      "intervalSeconds": 1.219,
+      "reference": "https://www.nasa.gov/wp-content/uploads/2020/10/d_tag-2-frames.gif",
+      "referenceSha256": "b4906780d0be1ec8b967545cc6917a91520ea2c38db060b3e1630671b0a1a042",
+      "method": "将发布方的触地前后两幅图与本站的两幅显示图按相同的 96 × 96 区块平均取样，逐幅计算亮度的 Pearson 相关系数。",
+      "correlations": [
+        0.98292,
+        0.98067
+      ]
+    },
+    "sourceCount": {
+      "afterUtc": "2020-10-20T21:45:41.638Z",
+      "throughUtc": "2020-10-20T21:50:47.294Z",
+      "instrument": "SamCam",
+      "productSuffix": "_sam_iofL2pan5.fits",
+      "count": 117
+    }
+  }
+}

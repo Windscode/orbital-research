@@ -20,6 +20,7 @@ import type { Resource } from './types'
 import { taskDirectoryHash } from './toolDirectoryRoute'
 import InstrumentGallery from './InstrumentGallery'
 import SoftwareMatrix, {SoftwareSpectrum} from './SoftwareMatrix'
+import {fieldNoteFor} from './softwareFieldData'
 import { SoftwareRecord } from './SoftwareRegister'
 import './software-atlas.css'
 import './instrument-room.css'
@@ -221,6 +222,8 @@ export default function ResourceDirectory({
         r.inputs,
         r.outputs,
         r.limitations,
+        fieldNoteFor(r.id)?.caseTitle,
+        fieldNoteFor(r.id)?.question,
         ...(r.starterWorkflow || []),
         ...(r.selectionQuestions || []),
         ...r.tags,

@@ -1,0 +1,156 @@
+{
+  "vehicleId": "lucy",
+  "name": "Lucy 露西号",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "lucy",
+    "configuration": "Dinkinesh 研究档案 · 两翼以额定外廓陈列，一侧接缝标记 2023 年的未锁定报告",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "将两面圆翼分成独立选择组，并把平台、L’LORRI、L’Ralph、L’TES 和天线分别建模。"
+    ],
+    "features": [
+      {
+        "title": "航天器本体",
+        "detail": "仪器安装在两面直径约 7.3 m 的太阳翼之间。仪器平台、天线与翼板的指向应分别理解。",
+        "partId": "body",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "已锁定圆形翼",
+        "detail": "圆翼展开形成扇状纹理，为远离太阳的长航程提供电力。模型用额定直径约束外缘。",
+        "partId": "array-latched",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "曾报告未锁定的一翼",
+        "detail": "用一条接缝标注任务团队报告的展开异常。展示仍取标称圆盘，缺口角度与真实设备方位未从图片反演。",
+        "partId": "array-seam",
+        "sourceUrl": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/"
+      },
+      {
+        "title": "通信高增益天线",
+        "detail": "直径约 2 m 的反射面靠近机体。与任一圆形光伏阵列相比，天线的反射面小得多。",
+        "partId": "hga",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "仪器指向平台 IPP",
+        "detail": "将科学仪器共同指向目标。指向平台和机身各自运动，飞越一瞬间的视线仍需相应姿态资料。",
+        "partId": "pointing-platform",
+        "sourceUrl": "https://lucy.swri.edu/mission/Spacecraft.html"
+      },
+      {
+        "title": "长焦相机 L’LORRI",
+        "detail": "窄视场黑白相机以高角分辨率分辨地形。可用 Dinkinesh 图像观察目标及伴体轮廓。",
+        "partId": "llorri",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "可见与红外 L’Ralph",
+        "detail": "在一台仪器内，分光器将可见光通向 MVIC、红外通向 LEISA。内部视图单列分光件和两个探测面，几何用于识别光路分支，未使用光学处方。",
+        "partId": "lralph",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "热发射光谱仪 L’TES",
+        "detail": "记录目标发出的热红外辐射，测量量与可见光相机的反射亮度不同。",
+        "partId": "ltes",
+        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      }
+    ],
+    "uncertainties": [
+      "15.82 m 为规格表给出的总宽，不能据此反算异常一侧某个时刻的缺口、刚度或张力。翼的左右只依本站观察方向标记。",
+      "仪器平台方位、馈源支架与镜筒间距按示意布置。图中并未加载 Dinkinesh 遭遇的时变指向核。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · Lucy 飞行器额定外廓、光学与热红外仪器",
+        "url": "https://science.nasa.gov/mission/lucy/spacecraft/"
+      },
+      {
+        "title": "NASA · 2023 年 1 月太阳翼展开与锁定状态通报",
+        "url": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/"
+      },
+      {
+        "title": "SwRI 任务团队 · 航天器与仪器指向平台",
+        "url": "https://lucy.swri.edu/mission/Spacecraft.html"
+      },
+      {
+        "title": "PDS · L’LORRI / Dinkinesh 原始影像集合",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewCollection.jsp?identifier=urn%3Anasa%3Apds%3Alucy.llorri%3Adata_dinkinesh_raw"
+      },
+      {
+        "title": "PDS · L’TES 任务档案，含 Dinkinesh 定标数据",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alucy.ltes"
+      },
+      {
+        "title": "NASA · 任务年表及飞越对象",
+        "url": "https://science.nasa.gov/mission/lucy/"
+      },
+      {
+        "title": "NASA 影像馆 · Lucy 地面试验中的折叠翼",
+        "url": "https://images.nasa.gov/details/KSC-20210819-PH-GEB01_0105"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "航天器本体",
+      "description": "仪器安装在两面直径约 7.3 m 的太阳翼之间。仪器平台、天线与翼板的指向应分别理解。",
+      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "array-latched",
+      "name": "已锁定圆形翼",
+      "description": "圆翼展开形成扇状纹理，为远离太阳的长航程提供电力。模型用额定直径约束外缘。",
+      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "array-seam",
+      "name": "曾报告未锁定的一翼",
+      "description": "用一条接缝标注任务团队报告的展开异常。展示仍取标称圆盘，缺口角度与真实设备方位未从图片反演。",
+      "sourceUrl": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga",
+      "name": "通信高增益天线",
+      "description": "直径约 2 m 的反射面靠近机体。与任一圆形光伏阵列相比，天线的反射面小得多。",
+      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "pointing-platform",
+      "name": "仪器指向平台 IPP",
+      "description": "将科学仪器共同指向目标。指向平台和机身各自运动，飞越一瞬间的视线仍需相应姿态资料。",
+      "sourceUrl": "https://lucy.swri.edu/mission/Spacecraft.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "llorri",
+      "name": "长焦相机 L’LORRI",
+      "description": "窄视场黑白相机以高角分辨率分辨地形。可用 Dinkinesh 图像观察目标及伴体轮廓。",
+      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "lralph",
+      "name": "可见与红外 L’Ralph",
+      "description": "在一台仪器内，分光器将可见光通向 MVIC、红外通向 LEISA。内部视图单列分光件和两个探测面，几何用于识别光路分支，未使用光学处方。",
+      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "ltes",
+      "name": "热发射光谱仪 L’TES",
+      "description": "记录目标发出的热红外辐射，测量量与可见光相机的反射亮度不同。",
+      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "evidence": "公开结构"
+    }
+  ]
+}

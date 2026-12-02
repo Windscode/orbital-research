@@ -1821,5 +1821,78 @@
     "sourceIds": [
       "celestrak"
     ]
+  },
+  {
+    "id": "bennu-sample-ledger",
+    "title": "贝努的 121.6 克，后来去了哪里？",
+    "category": "行星探测",
+    "date": "2024-02-15",
+    "publishedOn": "2024-02-15",
+    "eventDate": "2023-09-24",
+    "verifiedOn": "2026-12-03",
+    "dateNote": "返回舱在 2023 年 9 月 24 日着陆。总量由地面团队在次年 2 月公布，分样照片来自 2026 年 5 月和 10 月的馆藏通讯。",
+    "summary": "采样头离开贝努时，有颗粒从挡片旁飘走。四年后，实验室公布了返回总量。再往下追，同一次采样还有团粒、研磨后的粉末和已经消耗的分样记录。",
+    "analysis": "2020 年 10 月 22 日的检查影像显示采样头周围有颗粒逸出。任务组判断较大的石块可能卡住了聚酯薄膜挡片，取消原定的在轨称量旋转，并提早收舱。10 月 28 日飞控发送了关盖指令。SamCam 拍到的接触、StowCam 拍到的固定动作，以及地面天平上的读数，分别回答了三个不同的问题。",
+    "implication": "复核模拟时可以用连拍限定接触发生的时间范围，用收舱照片核对机械臂与容器的相对位置。返回颗粒总量要查地面称量。单颗样本的形貌、处理历史和分配状态要继续查分样编号。把这四种观察分列出来，就能逐项决定模型有哪些参数仍缺约束。",
+    "source": {
+      "title": "NASA 约翰逊中心 · 分批称量与返回总量",
+      "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/"
+    },
+    "additionalSources": [
+      {
+        "title": "NASA · 2020 年 10 月 22 日取样头检查影像",
+        "url": "https://www.nasa.gov/news-release/nasas-osiris-rex-spacecraft-collects-significant-amount-of-asteroid/"
+      },
+      {
+        "title": "NASA · 收舱相机与锁定回执",
+        "url": "https://www.nasa.gov/news-release/nasas-osiris-rex-successfully-stows-sample-of-asteroid-bennu/"
+      },
+      {
+        "title": "ARES · 2026 年 5 月馆藏通讯，图 1",
+        "url": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no1/osirisrex-news.cfm"
+      },
+      {
+        "title": "ARES · 2026 年 10 月馆藏通讯，图 1",
+        "url": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no2/osirisrex-news.cfm"
+      }
+    ],
+    "sourceIds": [
+      "nasa-science",
+      "nasa-news",
+      "ares-curation-newsletter"
+    ],
+    "relatedResources": [
+      "nasa-pds",
+      "pds4-tools"
+    ],
+    "tags": [
+      "贝努",
+      "OSIRIS-REx",
+      "TAGSAM",
+      "样品管理",
+      "分样"
+    ],
+    "technicalNotes": [
+      {
+        "title": "70.3 克与 51.2 克如何入账",
+        "detail": "完全打开取样头前，团队已收取并称量了 70.3 克。随后从取样头倒出 51.2 克，另外还有在这次倾倒之外收集的颗粒。NASA 给出的总量为 121.6 克，任务下限为 60 克。分项取到 0.1 克，不能用总量减去这两个舍入值来给零散颗粒单独定重。",
+        "sources": [
+          {
+            "title": "NASA 约翰逊中心 · 分批称量与返回总量",
+            "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/"
+          }
+        ]
+      },
+      {
+        "title": "一条分样记录代表什么",
+        "detail": "2026 年 10 月通讯在目录中增列约 1,200 条样本或分样记录，其中 426 条归为已消耗、已损毁或已完全细分。一个母样可以有多个子编号。比较两期库存时，应同时记录编号、母样、处理历史与登记状态，避免把记录条数当作颗粒数或质量。",
+        "sources": [
+          {
+            "title": "ARES · 2026 年 10 月馆藏通讯，图 1",
+            "url": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no2/osirisrex-news.cfm"
+          }
+        ]
+      }
+    ]
   }
 ]

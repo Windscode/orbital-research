@@ -1,0 +1,111 @@
+{
+  "panel": {
+    "engine": "pyNastran 1.4.1",
+    "file": "instrument-panel.bdf",
+    "units": "m, kg, Pa",
+    "cases": [
+      {
+        "elementId": 101,
+        "propertyId": 11,
+        "materialId": 21,
+        "areaM2": 0.1,
+        "thicknessM": 0.002,
+        "densityKgM3": 2700.0,
+        "massKg": 0.54,
+        "centroidM": [
+          0.2,
+          0.125,
+          0.0
+        ]
+      },
+      {
+        "elementId": 101,
+        "propertyId": 11,
+        "materialId": 21,
+        "areaM2": 0.1,
+        "thicknessM": 0.003,
+        "densityKgM3": 2700.0,
+        "massKg": 0.81,
+        "centroidM": [
+          0.20000000000000004,
+          0.125,
+          0.0
+        ]
+      }
+    ]
+  },
+  "orbits": {
+    "engine": "REBOUND 4.4.10",
+    "file": "orbit-comparison.csv",
+    "reference": "IAS15",
+    "integrator": "WHFast",
+    "coordinates": "heliocentric relative position",
+    "units": "dimensionless",
+    "periodConvention": "t / (2π), G = 1, inner initial a = 1",
+    "stepsPer2Pi": [
+      16,
+      32,
+      64
+    ],
+    "epochs": [
+      1,
+      5,
+      10,
+      25,
+      50
+    ]
+  },
+  "receiver": {
+    "engine": "RTKLIB rnx2rtkp 2.4.2",
+    "file": "station0759.pos",
+    "dateGPST": "2005-04-02",
+    "inputIntervalS": 30,
+    "solutionCount": 115,
+    "qualityCounts": {
+      "5": 115
+    },
+    "satellitesUsed": {
+      "7": 36,
+      "6": 78,
+      "5": 1
+    },
+    "heightReference": "WGS 84 ellipsoidal",
+    "command": "rnx2rtkp -t -p 0 -o station0759.pos 07590920.05o 07590920.05n",
+    "sources": [
+      {
+        "name": "07590920.05o",
+        "url": "https://github.com/tomojitakasu/RTKLIB/blob/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/test/data/rinex/07590920.05o",
+        "sha256": "8474af556633e9c03293a8fb1e2c1f55180b42336b17574a84fda06eb6a02f9e"
+      },
+      {
+        "name": "07590920.05n",
+        "url": "https://github.com/tomojitakasu/RTKLIB/blob/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/test/data/rinex/07590920.05n",
+        "sha256": "eb26dce205b59269147035be49db481d38dc51bb8601dac6e84c0c868bb8094a"
+      }
+    ],
+    "binary": {
+      "url": "https://github.com/tomojitakasu/RTKLIB_bin/blob/a28fe19b627956c7bc7f447472b752b74e9d2cbe/bin/rnx2rtkp.exe",
+      "sha256": "759741a5593c918f91d53612b6d0137d6d497dbccdda81a55c2c032d3e260d47"
+    }
+  },
+  "sha256": {
+    "instrument-panel.bdf": "a6cfb0ff14b860a7f60fd95aa0311a31c63a6fa9e3b268ed4b648504557f7b92",
+    "read_panel.py": "da5e90d131e8ae6af74528f6f3e6d7173c5677737fd97b61a1d4d039a8ba05e3",
+    "compare_orbits.py": "274bf0685bece87342d615b7ba2f9d8dadd2fe2397347a02c820930251f4b27d",
+    "orbit-comparison.csv": "a0c3a7a5973e1e733ca0994b02a9d982c747745388de95275ba3601171f9df6d",
+    "station0759.pos": "b3abb4a2964903a28b3d66d559152bb7c68c8c36d01d08dfb60c97764a9d8d09",
+    "su2-flow.vtu.gz": "4ba8b2251eef799851d82b59229ecbfb86786cd50d9d1665cbb7dfed1685ae38",
+    "su2-history.csv": "a70d4ecd31ac6ead4a681d4db81925048f8cc642003141ef0c607d111d8fa454"
+  },
+  "su2": {
+    "engine": "SU2_CFD 8.6.0",
+    "sourcePlate": "su2-mach",
+    "fieldFile": "su2-flow.vtu.gz",
+    "rawSha256": "70186e5054c31ab64aad44aa13a490448f4f00209736db8829c1f7494ae010e7",
+    "historyFile": "su2-history.csv",
+    "lastIteration": 170,
+    "log10DensityResidual": -8.009306647,
+    "nodes": 5233,
+    "triangles": 10216
+  }
+}

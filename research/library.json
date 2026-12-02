@@ -5469,5 +5469,816 @@
       "字段表有没有覆盖有符号整数、跨字节字段和偏移原点？",
       "处理前是否已把不同长度、不同 APID 的记录分开？"
     ]
+  },
+  {
+    "id": "pynastran",
+    "title": "pyNastran",
+    "category": "设计与优化",
+    "kind": "工程软件",
+    "summary": "读取 Nastran 结构输入和已有结果。适合把单元、属性、材料交叉引用与质量汇总做成可复查的脚本。",
+    "details": "结构工程交接中，模型在前处理器里能显示，并不保证单元引用的属性、材料、坐标系或单位正确。pyNastran 将 BDF 卡片解析为有编号的对象，也提供对 OP2 结果的读取接口。节点、壳单元、属性和材料可以沿引用链复核，再按属性组输出质量和质心。在本站的安装板例子中，修改一个厚度字段便能在求解前检查质量预算。",
+    "tags": [
+      "结构交换",
+      "BDF",
+      "质量属性",
+      "OP2"
+    ],
+    "language": "Python · BDF / OP2",
+    "license": "开源，按 pyNastran 发行包的三条款 BSD 许可。商用 Nastran 的求解器按其自身条款授权。",
+    "accessModel": "open",
+    "url": "https://pynastran-git.readthedocs.io/",
+    "docsUrl": "https://pynastran-git.readthedocs.io/en/latest/manual/bdf_developer.html",
+    "sourceTitle": "pyNastran 项目文档与公开发行包",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "有限元建模",
+      "模型交接",
+      "质量复查"
+    ],
+    "inputs": "下载 instrument-panel.bdf。四个 GRID 节点围成 0.40 × 0.25 m 的矩形，单元 CQUAD4 101 引用 PSHELL 11，材料 MAT1 21 的密度是 2700 kg/m³。文件自注采用 m、kg、Pa。",
+    "outputs": "2 mm 时，面积 0.100 m²，质量 0.540 kg，质心 (0.200, 0.125, 0) m。3 mm 时，质量 0.810 kg，质心在显示精度内保持原位。两次原生读数均收入结果文件。",
+    "limitations": "这份输入没有载荷、连接或边界条件，交付物仅是质量汇总。pyNastran 还可以读取 OP2 的已有结果。要取得应力或模态须另有求解器与相应分析工况。",
+    "alternatives": [
+      "msc-nastran",
+      "calculix",
+      "gmsh"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "pyNastran 开发者",
+        "context": "开发者文档给出从 BDF 读入到 GRID、CQUAD4、PSHELL 与 MAT1 的关系，质量工具支持按单元 ID 或属性组查询。",
+        "sourceUrl": "https://pynastran-git.readthedocs.io/en/latest/manual/bdf_developer.html",
+        "evidenceType": "项目手册"
+      }
+    ],
+    "starterWorkflow": [
+      "下载 instrument-panel.bdf。四个 GRID 节点围成 0.40 × 0.25 m 的矩形，单元 CQUAD4 101 引用 PSHELL 11，材料 MAT1 21 的密度是 2700 kg/m³。文件自注采用 m、kg、Pa。",
+      "用 pyNastran 1.4.1 执行 read_panel.py。read_bdf 按引用关系连接单元、属性和材料，再由 mass_properties 汇总。复制输入，只把 PSHELL 的 0.002 m 改成 0.003 m，将第二个文件名作为脚本参数重跑。",
+      "沿着 101 → 11 → 21 逐级追踪编号。在纸上用长 × 宽 × 厚 × 密度复算，厚度增加 50% 应使质量也增加 50%。若厚度和密度来自不同单位制，这项核验会先出问题。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "BDF 卡片与交叉引用",
+        "url": "https://pynastran-git.readthedocs.io/en/latest/manual/bdf_developer.html"
+      },
+      {
+        "title": "质量与质心函数的单位、返回值",
+        "url": "https://pynastran-git.readthedocs.io/en/latest/reference/bdf/mesh_utils/pyNastran.bdf.mesh_utils.mass_properties.html"
+      },
+      {
+        "title": "项目发行包与许可",
+        "url": "https://pypi.org/project/pyNastran/1.4.1/"
+      }
+    ],
+    "starterWorkflowStatus": "本站用 pyNastran 1.4.1 原生读取两个工况。",
+    "selectionQuestions": [
+      "手头是可编辑 BDF，还是求解后生成的 OP2？",
+      "模型单位和质量汇总的参考点由谁定义？"
+    ]
+  },
+  {
+    "id": "rebound-nbody",
+    "title": "REBOUND · 行星 N 体积分",
+    "category": "轨道与任务",
+    "kind": "工程软件",
+    "summary": "为行星、卫星及小天体系统积分相互引力。可用同一组初值比较长时间轨道相位与能量误差。",
+    "details": "REBOUND 由 C 核心提供多种引力积分器，并暴露粒子状态、轨道要素、系统能量与存档。中心天体占主导的长期演化常采用固定步长的辛积分。频繁近遇改变了模型的数值条件，需要重新选择算法。项目作者的 WHFast 论文把速度、偏差与长期误差分开讨论。本站保留一组相同历元、两种积分器的原生输出，供自行比较。",
+    "tags": [
+      "N 体积分",
+      "WHFast",
+      "IAS15",
+      "行星系统"
+    ],
+    "language": "C · Python",
+    "license": "开源，GNU GPL v3。模拟快照与初值来源应另行记录。",
+    "accessModel": "open",
+    "url": "https://rebound.hanno-rein.de/",
+    "docsUrl": "https://rebound.hanno-rein.de/ipython_examples/WHFast/",
+    "sourceTitle": "REBOUND 作者文档与 WHFast 原论文",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "初值准备",
+      "轨道演化",
+      "步长验证"
+    ],
+    "inputs": "以 G=1、恒星质量 1、内行星初始半长轴 1 归一化。两颗行星的质量分别为 3×10⁻⁶ 和 10⁻³，偏心率为 0.05 和 0.10。外行星初始半长轴为 2.3。原脚本给出完整初值。",
+    "outputs": "CSV 的 15 行同时给出位置差模与相对能量误差。到 t=50×2π，三种步长的位置差依次为 0.001856、0.000451、0.000112，单位是初始内行星半长轴。",
+    "limitations": "2π 是脚本的时间标尺，这组初值描述教学系统。WHFast 假定中心天体引力占主导。近距离相遇会破坏该近似，IAS15 也是数值参照，观测星历和严格解析真值须另取。",
+    "alternatives": [
+      "tudat",
+      "esa-pykep",
+      "gmat"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "Rein 与 Tamayo",
+        "context": "WHFast 原论文在长期引力积分中对照速度、精度与数值偏差。作者公开教程还指出固定步长及近距离会合的适用条件。",
+        "sourceUrl": "https://arxiv.org/abs/1506.01084",
+        "evidenceType": "研究论文"
+      }
+    ],
+    "starterWorkflow": [
+      "以 G=1、恒星质量 1、内行星初始半长轴 1 归一化。两颗行星的质量分别为 3×10⁻⁶ 和 10⁻³，偏心率为 0.05 和 0.10。外行星初始半长轴为 2.3。原脚本给出完整初值。",
+      "用 compare_orbits.py 以 IAS15 产生五个共同时刻的数值参照，再把 WHFast 的固定步长设为 2π/16、2π/32、2π/64。所有计算先移到质心系，输出时相减得到同一颗内行星相对恒星的位置。",
+      "先固定同一历元比较三列步长，再固定步长看五个时刻。16 步那一组到终点的相对能量误差约 2.22×10⁻⁸，与位置差的变化幅度不成比例。不同输出时刻的最后一行不能直接相减。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "作者的 WHFast 教程与近遇限制",
+        "url": "https://rebound.hanno-rein.de/ipython_examples/WHFast/"
+      },
+      {
+        "title": "作者公开的 WHFast 论文全文",
+        "url": "https://arxiv.org/abs/1506.01084"
+      },
+      {
+        "title": "REBOUND 源码与许可",
+        "url": "https://github.com/hannorein/rebound"
+      }
+    ],
+    "starterWorkflowStatus": "本站用 REBOUND 4.4.10 原生运行两个积分器。",
+    "selectionQuestions": [
+      "是否有近距离相遇或极短的周期？",
+      "结果需要对上观测时刻，还是比较长期统计？"
+    ]
+  },
+  {
+    "id": "rtklib",
+    "title": "RTKLIB · GNSS 后处理",
+    "category": "数据与环境",
+    "kind": "工程软件",
+    "summary": "用 RINEX 观测和星历解算接收机位置。解类型、参与卫星数和椭球高与坐标一起输出。",
+    "details": "RTKLIB 提供观测格式转换、后处理和解显示等应用。单点定位可以只给接收机观测与广播导航文件，相对定位还需要参考站观测、已知参考点和相应配置。读 .pos 时应保留坐标基准、时间系统、Q 状态和精度列。日本民用测站样本展示了连续记录与实际出解历元数的差别，站内可下载命令行程序原生生成的解表。",
+    "tags": [
+      "RINEX",
+      "地面测站",
+      "GNSS",
+      "单点定位"
+    ],
+    "language": "C · RNX2RTKP / RTKPOST",
+    "license": "开源。2.4.2 发行按 BSD 二条款并列有附加声明，外部组件与接收机数据另有各自条款。",
+    "accessModel": "open",
+    "url": "https://gpspp.sakura.ne.jp/rtklib/",
+    "docsUrl": "https://github.com/tomojitakasu/RTKLIB/tree/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/test/data/rinex",
+    "sourceTitle": "RTKLIB 开发者手册、源码和测试数据",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "接收机观测",
+      "广播星历",
+      "坐标复查"
+    ],
+    "inputs": "开发者的站号 0759 测试数据由日本国土地理院提供，RINEX 2.10。07590920.05o 含观测值，07590920.05n 含广播星历，采样间隔 30 s。文件头的历元采用 GPST。",
+    "outputs": "原生输出 115 条，Q 均为 5。36 条用了 7 颗卫星，78 条用了 6 颗，1 条用了 5 颗。解算椭球高从 81.1794 m 到 97.0361 m，最后一条在 00:57:00 GPST。",
+    "limitations": "Q=5 表示广播星历单点解，和载波整周模糊度固定解的 Q=1 分开解读。此处的高度相对 WGS 84 椭球，和相对平均海平面的正高之间还差大地水准面改正。",
+    "alternatives": [
+      "iers-eop",
+      "orekit"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "RTKLIB 开发者 / 日本国土地理院观测",
+        "context": "开发者的回归样本保留 0759 测站的 RINEX 观测与导航文件，头部载有 GSI Japan、GPS 时间、接收机和天线型号。本站用它复现广播星历单点定位。",
+        "sourceUrl": "https://github.com/tomojitakasu/RTKLIB/tree/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/test/data/rinex",
+        "evidenceType": "官方样例数据"
+      }
+    ],
+    "starterWorkflow": [
+      "开发者的站号 0759 测试数据由日本国土地理院提供，RINEX 2.10。07590920.05o 含观测值，07590920.05n 含广播星历，采样间隔 30 s。文件头的历元采用 GPST。",
+      "下载项目的两份原文件，运行 rnx2rtkp -t -p 0 -o station0759.pos 07590920.05o 07590920.05n。模式 0 是单点定位。打开文本表，保留列名，依次读 Q、ns、height(m) 和 sdu(m)。",
+      "首条解的 ns=7、height=83.8246 m。把实际有解的历元与文件头 00:00:00 至 00:59:30 的输入区间分别统计。sdu 是解给出的垂直方向精度估计。用末条离首条的高差代替 sdu 会得到另一个量。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "站 0759 原始 RINEX 文件",
+        "url": "https://github.com/tomojitakasu/RTKLIB/tree/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/test/data/rinex"
+      },
+      {
+        "title": "RTKLIB 2.4.2 操作手册",
+        "url": "https://github.com/tomojitakasu/RTKLIB/blob/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/doc/manual_2.4.2.pdf"
+      },
+      {
+        "title": "开发者源代码与使用条件",
+        "url": "https://github.com/tomojitakasu/RTKLIB"
+      }
+    ],
+    "starterWorkflowStatus": "本站用作者发布的 rnx2rtkp 2.4.2 实算，保留带原始表头的 .pos。",
+    "selectionQuestions": [
+      "目标是单点坐标、站间基线还是精密单点？",
+      "能否取得同历元的观测、星历及质量标记？"
+    ]
+  },
+  {
+    "id": "esa-pykep",
+    "title": "ESA PyKEP",
+    "category": "轨道与任务",
+    "kind": "工程软件",
+    "summary": "用公开行星星历建立日心转移边值问题，检查固定飞行时间下的端点速度和不同转移解。",
+    "details": "ESA 高级概念团队的 PyKEP 面向行星际任务的早期轨道研究。研究者显式取得目标和出发天体的状态，再自行组织转移段、单位和比较量。Lambert 构造器返回各解的端点速度和多圈参数。图形化轨迹很容易掩盖历元或参照物的错位，目录内的例子将行星本身的速度与转移轨道的速度分别记录。",
+    "tags": [
+      "行星际转移",
+      "Lambert",
+      "日心星历"
+    ],
+    "language": "Python · C++",
+    "license": "开源。此处使用的 PyKEP 3.x 源码采用 MPL 2.0，外部星历核和依赖按各自条款。",
+    "accessModel": "open",
+    "url": "https://esa.github.io/pykep/",
+    "docsUrl": "https://esa.github.io/pykep/notebooks/plotting.html",
+    "sourceTitle": "ESA Advanced Concepts Team · PyKEP",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "轨道初步设计",
+      "端点状态",
+      "几何验证"
+    ],
+    "inputs": "采用 ESA 教程的低精度日心星历 jpl_lp。出发历元为 MJD2000 4340.0，飞行时间 280.22 d。地球取出发日，火星取到达日，两个历元分别留下行星的位置和速度。",
+    "outputs": "同一张表包含日心出发速度、日心到达速度，以及两端分别相对行星的速度差。PyKEP 的示例以 m 和 s 表示输入，出表为 km/s 时统一缩小 1000 倍。",
+    "limitations": "端点速度差属于日心二体转移与低精度行星星历。行星附近的停泊轨道、捕获、修正机动和导航不确定度需要另外建模。此教程按 PyKEP 3.x API 编写，2.x 的方法名不同。",
+    "alternatives": [
+      "esa-godot",
+      "tudat",
+      "rebound-nbody"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "ESA Advanced Concepts Team",
+        "context": "官方绘图笔记本以低精度行星星历构造地火转移，列出起始日、飞行时长和日心引力参数。例题用于方法演示。",
+        "sourceUrl": "https://esa.github.io/pykep/notebooks/plotting.html",
+        "evidenceType": "官方示例"
+      }
+    ],
+    "starterWorkflow": [
+      "采用 ESA 教程的低精度日心星历 jpl_lp。出发历元为 MJD2000 4340.0，飞行时间 280.22 d。地球取出发日，火星取到达日，两个历元分别留下行星的位置和速度。",
+      "按官方笔记本建立 earth 与 mars，分别调用 eph(t0) 和 eph(t0+tof_days)。把两端位置、MU_SUN 与 tof_days×DAY2SEC 送入 lambert_problem。保留 lp.v0[0] 和 lp.v1[0] 的向量，再与相应端点的行星速度相减。",
+      "把默认类例题 r₀=(1,0,0)、r₁=(0,1,0)、μ=1、飞行时间 π/2 单独运行。顺行零圈解的起始速度应接近 (0,1,0)。先检查这个有解析解的例子，再去解释地火图上的箭头。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "ESA 地火转移原始绘图例程",
+        "url": "https://esa.github.io/pykep/notebooks/plotting.html"
+      },
+      {
+        "title": "Lambert 类、默认算例与速度字段",
+        "url": "https://esa.github.io/pykep/lambert.html"
+      },
+      {
+        "title": "ESA 源码许可",
+        "url": "https://github.com/esa/pykep/blob/master/COPYING"
+      }
+    ],
+    "starterWorkflowStatus": "依据 ESA 原始笔记本整理，四分之一圆周给出可独立复核的解析值。",
+    "selectionQuestions": [
+      "需要自由编写边值问题，还是需要带完整环境和事件的任务序列？",
+      "低精度行星星历能否满足当前比较尺度？"
+    ]
+  },
+  {
+    "id": "code-aster",
+    "title": "EDF code_aster",
+    "category": "多物理场",
+    "kind": "工程软件",
+    "summary": "通过命令文件描述连续体、热载荷与结构响应，附带可运行的验证题及逐项容差。",
+    "details": "code_aster 由 EDF 研发。MED 网格、命令文件和 export 输入清单彼此独立，测试目录按算例保存载荷、本构和边界条件。其验证题允许读者对照解析式、离散模型与回归断言，特别适合检查局部后处理量是否稳定。本站选的单边裂纹题把能量释放率和应力强度因子的来源分开记录。",
+    "tags": [
+      "结构验证",
+      "裂纹后处理",
+      "EDF",
+      "MED"
+    ],
+    "language": "Python 命令文件 · MED",
+    "license": "开源，GNU GPL v3 或后续版本。算例命令文件头列出版权与许可。",
+    "accessModel": "open",
+    "url": "https://gitlab.com/codeaster/src",
+    "docsUrl": "https://gitlab.com/codeaster/src/-/raw/main/astest/forma05b.comm",
+    "sourceTitle": "EDF code_aster 源码与 forma05b 验证题",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "材料与边界",
+      "静力求解",
+      "验证题回归"
+    ],
+    "inputs": "取 EDF 的 forma05b.comm、forma05b.mmed 和 forma05b.export。命令文件设裂纹长 a=0.1 m、宽度 W=1 m、拉应力 10 MPa、弹性模量 210 GPa、泊松比 0.3，模型为二维平面应变 D_PLAN。",
+    "outputs": "原测试的回归值为 G=192.5113 J/m²（CALC_G）和 193.0088 J/m²（位移外推）。按同一脚本的有限宽板修正式可得约 191.4 J/m²，两种提取方法分别设置允许误差。",
+    "limitations": "这道验证题采用单边裂纹、线弹性和指定对称条件。系数多项式的几何假设随试件而变。外观相似的三维接头或塑性材料需要重新选本构、边界与验证基准。",
+    "alternatives": [
+      "calculix",
+      "ansys-mechanical",
+      "abaqus"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "EDF code_aster 验证集",
+        "context": "forma05b 在同一平面应变模型中用 CALC_G 与位移跳量后处理对读 G、K1，并用脚本内的有限宽修正和解析值设置逐项容差。",
+        "sourceUrl": "https://gitlab.com/codeaster/src/-/raw/main/astest/forma05b.comm",
+        "evidenceType": "官方验证算例"
+      }
+    ],
+    "starterWorkflow": [
+      "取 EDF 的 forma05b.comm、forma05b.mmed 和 forma05b.export。命令文件设裂纹长 a=0.1 m、宽度 W=1 m、拉应力 10 MPa、弹性模量 210 GPa、泊松比 0.3，模型为二维平面应变 D_PLAN。",
+      "按 export 里的编号把 MED 网格送到逻辑单元 20，运行原测试。先查 MECA_STATIQUE 的载荷和对称边界，再对照 CALC_G 积分以及 POST_K1_K2_K3 的裂口位移外推。保留命令文件里的 h 与两圈积分半径。",
+      "在 .mess 中找两张 G 表和各自的 TEST_TABLE，核对比较对象是解析近似还是此前计算值。把裂尖积分半径改动前后都留档。只盯裂尖一个节点的应力，容易把网格引起的峰值当成收敛结果。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "EDF 原始命令、参考公式与回归断言",
+        "url": "https://gitlab.com/codeaster/src/-/raw/main/astest/forma05b.comm"
+      },
+      {
+        "title": "原算例的单元号与输入清单",
+        "url": "https://gitlab.com/codeaster/src/-/raw/main/astest/forma05b.export"
+      },
+      {
+        "title": "原始 MED 网格",
+        "url": "https://gitlab.com/codeaster/src/-/blob/main/astest/forma05b.mmed"
+      }
+    ],
+    "starterWorkflowStatus": "表中数字来自 EDF 公开回归算例，解析参照可由给出的几何和材料独立重算。",
+    "selectionQuestions": [
+      "需要哪个后处理量以及对应解析参照？",
+      "网格组名、命令文件和逻辑单元号是否成套？"
+    ]
+  },
+  {
+    "id": "precice",
+    "title": "preCICE · 多求解器场耦合",
+    "category": "多物理场",
+    "kind": "工程软件",
+    "summary": "让已有求解器在公共界面交换温度、热流、位移等场，并检查数据映射与耦合迭代收敛。",
+    "details": "preCICE 在参与者间传递网格和场数据，并用 XML 定义交换方向、映射、时间窗及收敛条件。已有适配器可接 OpenFOAM、FEniCS 等程序。不同进程各自的方程、单体残差和耦合界面的残差应分别保存。分区导热教学例提供整域解析解，适合在接入复杂材料或真实几何前测试两侧数据的符号和量纲。",
+    "tags": [
+      "场耦合",
+      "多物理场",
+      "共轭传热",
+      "残差"
+    ],
+    "language": "C++ 核心 · 求解器适配器 · XML",
+    "license": "开源，核心为 LGPL v3。适配器和被连接的求解器分别授权。",
+    "accessModel": "open",
+    "url": "https://precice.org/",
+    "docsUrl": "https://precice.org/tutorials/partitioned-heat-conduction/",
+    "sourceTitle": "preCICE 教程、原始配置与实际耦合研究",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "界面定义",
+      "分区耦合",
+      "误差核验"
+    ],
+    "inputs": "preCICE 的 partitioned-heat-conduction 把 [0,2]×[0,1] 的矩形沿 x=1 切开。配置文件约定 Temperature 与 Heat-Flux 两个字段。示例源文件给出了随位置和时间变化的制造解与体热源。",
+    "outputs": "打开 Dirichlet.pvd、Neumann.pvd 及对应的 ref、error 场。先看界面两边温度是否连续，再比较整域误差随时间演化。XML 中为两个交换字段分别指定了相对收敛阈值。",
+    "limitations": "耦合残差描述的是参与者之间的迭代变化。空间离散、时间步进和场映射仍能给出各自的误差。适配器要使用共同可交换的字段，求解器本身还须单独安装。",
+    "alternatives": [
+      "comsol-multiphysics",
+      "openfoam",
+      "fmi"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "莱布尼茨汉诺威大学研究团队",
+        "context": "团队将 OpenFOAM 的流场与 deal.II 的结构模型通过 preCICE 耦合，研究大型风机叶片。论文记录了两个现有求解器的分工与耦合做法。",
+        "sourceUrl": "https://research.uni-hannover.de/en/publications/computational-fluidstructure-interaction-towards-simulating-large/",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "preCICE 的 partitioned-heat-conduction 把 [0,2]×[0,1] 的矩形沿 x=1 切开。配置文件约定 Temperature 与 Heat-Flux 两个字段。示例源文件给出了随位置和时间变化的制造解与体热源。",
+      "分别在 dirichlet-fenics 与 neumann-fenics 两个目录启动 run.sh。左侧读取界面温度并写出热流，右侧读取热流并回送温度。保留两边的配置、各自的迭代记录，以及同一时间窗的场输出。",
+      "使用原始 FEniCS 示例的 1+x²+αy²+βt 解作点值检查。若迭代日志显示收敛而界面两侧仍有明显误差，先核对所读物理量、界面法向与输出时刻，再调整阈值。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "两侧的启动方式、几何及误差输出",
+        "url": "https://precice.org/tutorials/partitioned-heat-conduction/"
+      },
+      {
+        "title": "交换字段和收敛准则 XML",
+        "url": "https://raw.githubusercontent.com/precice/tutorials/develop/partitioned-heat-conduction/precice-config.xml"
+      },
+      {
+        "title": "FEniCS 端的方程、制造解与符号",
+        "url": "https://github.com/precice/tutorials/blob/develop/partitioned-heat-conduction/solver-fenics/heat.py"
+      },
+      {
+        "title": "OpenFOAM 与 deal.II 风机耦合研究",
+        "url": "https://research.uni-hannover.de/en/publications/computational-fluidstructure-interaction-towards-simulating-large/"
+      }
+    ],
+    "starterWorkflowStatus": "按 preCICE 教程与其实际配置整理，制造解由作者提供。",
+    "selectionQuestions": [
+      "需要交换的是温度、通量还是面积积分量？",
+      "两侧时间步、网格和界面法向如何对齐？"
+    ]
+  },
+  {
+    "id": "ansys-zemax",
+    "title": "Ansys Zemax OpticStudio",
+    "category": "设计与优化",
+    "kind": "工程软件",
+    "summary": "用光学处方追迹成像系统的光线，比较焦面、视场和波长对点列图、点扩散函数与公差的影响。",
+    "details": "顺序系统按光线依次经过的面描述曲率、厚度、材料和光阑。处方决定几何光线，探测器内的扩散、采样与观测噪声还需单独建模。TESS 相机团队把 Zemax 光线追迹接到硅层内载流子模型，再和工程样机实测比对。选型时应先辨明交付物是光学面处方、几何像差，还是整个相机的点源响应。",
+    "tags": [
+      "望远镜光学",
+      "点列图",
+      "成像",
+      "TESS"
+    ],
+    "language": "桌面 GUI · ZOS-API",
+    "license": "商业软件。原厂教程与 TESS 论文可公开查阅，运行环境和功能以持有的 OpticStudio 许可为准。",
+    "accessModel": "commercial",
+    "url": "https://www.ansys.com/products/optics/ansys-zemax-opticstudio",
+    "docsUrl": "https://optics.ansys.com/hc/en-us/articles/42661252179987-How-to-design-a-singlet-lens-Part-1-Setup",
+    "sourceTitle": "Ansys Optics 知识库与 MIT TESS 相机团队",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "光学处方",
+      "像质分析",
+      "样机对照"
+    ],
+    "inputs": "按 Ansys 单片透镜教程建顺序光学系统。目标焦距 100 mm，F/4，玻璃 N-BK7，波长 632.8 nm，中心厚度允许 2 至 12 mm。物在无穷远，角视场取 0°、3.5° 和 5°。",
+    "outputs": "保存三行视场表、优化前后两张点列图及所用单位。每行标上视场、RMS 半径、参考点。若叠加艾里斑圆，另记波长和 F 数，使两版图采用相同绘图比例。",
+    "limitations": "几何点列图回答光线交点的离散程度。接近衍射极限时要查衍射 PSF 或 MTF。单片、单色例也没有给出宽带像质、散射、温漂或装调公差。",
+    "alternatives": [
+      "stsci-stpsf",
+      "comsol-multiphysics"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "MIT / TESS 相机团队",
+        "context": "团队用 Zemax 计算光线，用 MATLAB 建模 100 μm 硅层的光子吸收与电荷扩散，并将预测与工程相机的实验室测量比较。该文记录了光学模型和探测器模型的交接。",
+        "sourceUrl": "https://dspace.mit.edu/entities/publication/8186b5a1-a784-4d2c-a9e1-cc3c4208a999",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "按 Ansys 单片透镜教程建顺序光学系统。目标焦距 100 mm，F/4，玻璃 N-BK7，波长 632.8 nm，中心厚度允许 2 至 12 mm。物在无穷远，角视场取 0°、3.5° 和 5°。",
+      "从教程的初始表面处方建立 System Explorer 与 Lens Data Editor。打开 Standard Spot Diagram，保存各视场的 RMS 半径，再在 Quick Focus 中选径向光斑和质心参考，更新焦平面后重算三处。",
+      "100 mm 焦距和 F/4 对应 25 mm 入瞳直径。先在设置页把这项读数对齐，再比较光斑。更换质心与主光线参考或更改采样会影响 RMS 值，应保留分析设置。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "原厂单片处方与约束",
+        "url": "https://optics.ansys.com/hc/en-us/articles/42661252179987-How-to-design-a-singlet-lens-Part-1-Setup"
+      },
+      {
+        "title": "原厂点列图与 Quick Focus 分析",
+        "url": "https://optics.ansys.com/hc/en-us/articles/42661948544787-How-to-design-a-singlet-lens-Part-2-Analysis"
+      },
+      {
+        "title": "PSF 与几何、衍射计算口径",
+        "url": "https://optics.ansys.com/hc/en-us/articles/42661723066515-What-is-a-Point-Spread-Function"
+      },
+      {
+        "title": "TESS 团队的 Zemax 光线、CCD 与工程相机实测",
+        "url": "https://dspace.mit.edu/entities/publication/8186b5a1-a784-4d2c-a9e1-cc3c4208a999"
+      },
+      {
+        "title": "Ansys 在线手册的 RMS 类型与参考点",
+        "url": "https://ansyshelp.ansys.com/public/views/secured/zemax/v26103/en/opticstudio_user_guide/OpticStudio_Help/topics/RMS_vs_Field.html"
+      }
+    ],
+    "starterWorkflowStatus": "可在公开教程核对处方和设置。复跑需要 OpticStudio 许可。",
+    "selectionQuestions": [
+      "交付是处方和几何光线，还是探测器采样后的 PSF？",
+      "光谱范围、有效视场和焦面参考是否已有定义？"
+    ]
+  },
+  {
+    "id": "mathworks-satcom",
+    "title": "MathWorks Satellite Communications Toolbox",
+    "category": "轨道与任务",
+    "kind": "工程软件",
+    "summary": "将轨道可视时段、天线参数和链路损耗放入同一份通信预算，导出按时间排列的 C/N₀、Eb/N₀ 与余量。",
+    "details": "Satellite Link Budget Analyzer 支持按时变化的卫星与地面站预算及静态预算。用户可从应用导出设置对应的 MATLAB 脚本，也能把表送入工作区或电子表格。它与用于机械动力学和控制建模的 Aerospace Blockset 分工不同。查阅结果时应保留载频、路径、码率、门限与额外损耗，使接收余量可以逐项重算。",
+    "tags": [
+      "下行链路",
+      "Eb/N₀",
+      "链路预算",
+      "时变场景"
+    ],
+    "language": "MATLAB · App · 表与脚本",
+    "license": "商业工具箱。需可用的 MATLAB 与相应产品授权。官方页面列出各示例所需产品。",
+    "accessModel": "commercial",
+    "url": "https://www.mathworks.com/products/satellite-communications.html",
+    "docsUrl": "https://www.mathworks.com/help/satcom/gs/get-started-with-satellite-link-budget-app.html",
+    "sourceTitle": "MathWorks Satellite Communications Toolbox 文档",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "场景设置",
+      "接收预算",
+      "表格核算"
+    ],
+    "inputs": "在 Satellite Link Budget Analyzer 建立单条下行链路。记录载频、发射等效全向辐射功率（EIRP）、接收 G/T、带宽、数据率及目标 Eb/N₀。复制一份场景，保持路径和其他输入一致。",
+    "outputs": "两份预算表可逐列对齐。若 C/N₀、门限和其他损耗保持不变，数据率翻倍，Eb/N₀ 与该门限定义下的余量应各减约 3.0103 dB。单位 dB-Hz 与 dB 要分列。",
+    "limitations": "余量是给定天线、传播与噪声模型下的预测。天气、指向误差、接收机实现和实测吞吐量仍有独立证据要求。应用需要商业许可，示例文档可公开阅读。",
+    "alternatives": [
+      "ansys-stk",
+      "matlab-aerospace-blockset"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "MathWorks 通信工具团队",
+        "context": "公开入门例逐项列出时间、距离、损耗、EIRP、信噪指标和余量，并演示导出工作区、电子表格及等效脚本。资料属于厂商功能示例。",
+        "sourceUrl": "https://www.mathworks.com/help/satcom/gs/get-started-with-satellite-link-budget-app.html",
+        "evidenceType": "厂商示例"
+      }
+    ],
+    "starterWorkflow": [
+      "在 Satellite Link Budget Analyzer 建立单条下行链路。记录载频、发射等效全向辐射功率（EIRP）、接收 G/T、带宽、数据率及目标 Eb/N₀。复制一份场景，保持路径和其他输入一致。",
+      "按 Analyze 导出基准表，再仅将净比特率加倍。比较同一时刻的距离、自由空间损耗、C/N₀、Eb/N₀ 和链路余量。时间变化模式可导出与设置对应的 MATLAB 脚本，同一张结果表也能导出到工作区。",
+      "先验证两次的距离和载频一致，再核对 C/N₀ 没变。按 Eb/N₀[dB]=C/N₀[dB-Hz]−10log₁₀(Rb/1 bit·s⁻¹) 复算。若同时更改编码、带宽或门限，差值便不能归因于数据率一项。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "原厂 Link Budget Analyzer 入门、指标与导出",
+        "url": "https://www.mathworks.com/help/satcom/gs/get-started-with-satellite-link-budget-app.html"
+      },
+      {
+        "title": "链路预算分析与函数目录",
+        "url": "https://www.mathworks.com/help/satcom/link-budget-analysis.html"
+      },
+      {
+        "title": "产品范围、示例及许可入口",
+        "url": "https://www.mathworks.com/products/satellite-communications.html"
+      },
+      {
+        "title": "MATLAB EXPO 工作坊的链路分析原始练习",
+        "url": "https://github.com/MikeMcLernon/SatCom-Workshop-/blob/main/Solution_Exercise3_LinkAnalysis.mlx"
+      }
+    ],
+    "starterWorkflowStatus": "基于 MathWorks 公开示例，3.0103 dB 是单变量解析预期值。",
+    "selectionQuestions": [
+      "要比较可视窗口，还是窗口内的有效解调余量？",
+      "门限与净数据率采用的是编码前还是编码后口径？"
+    ]
+  },
+  {
+    "id": "esa-snap",
+    "title": "ESA SNAP · Sentinel 科学数据处理",
+    "category": "数据与环境",
+    "kind": "工程软件",
+    "summary": "以可保存的算子图批量处理 Sentinel 产品。读辐射校准、地形校正、极化和质量标记后再比较多期影像。",
+    "details": "SNAP 引擎管理产品元数据、波段与图计算，不同传感器通过工具箱提供校准和地理处理算子。以 Sentinel-1 为例，原始强度、归一化后向散射、地理编码和 dB 显示属于不同环节。官方作物遥感例给出逐期产品标识与保存的 XML 图，可用于检验同一地块在不同月份的趋势，并保留查看每一步中间结果的能力。",
+    "tags": [
+      "Sentinel-1",
+      "雷达校准",
+      "GRD",
+      "地形校正"
+    ],
+    "language": "Java · Graph Builder · gpt",
+    "license": "开源，SNAP 引擎采用 GPL v3。附加工具箱和遥感产品分别按其发布条款使用。",
+    "accessModel": "open",
+    "url": "https://step.esa.int/main/toolboxes/snap/",
+    "docsUrl": "https://step.esa.int/docs/tutorials/S1TBX%20Time-series%20analysis%20with%20Sentinel-1.pdf",
+    "sourceTitle": "ESA STEP · SNAP 和 Sentinel-1 工具箱",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "卫星产品入库",
+      "辐射与几何校准",
+      "时间序列"
+    ],
+    "inputs": "ESA 教程提供同一轨道方向的 Sentinel-1A IW GRD 双极化产品。先取 2016-02-07 与 03-02 两景。保留完整 SAFE、measurement 和 annotation，校准查找表在产品注记内。",
+    "outputs": "每期得到有地理坐标的 Sigma0_VH_db 波段，以及能复用的处理图。对着同一地块画时间剖面，再看附近不变区域和产品边缘，有助于分开季节变化、斑点噪声和几何差异。",
+    "limitations": "σ⁰、β⁰ 和 γ⁰使用的参考面积不同。将产品都称为「已校准」不足以比较。不同极化、观测几何、DEM 和地形阴影也会影响地块值。教程是作物地表观测实例。",
+    "alternatives": [
+      "gdal",
+      "rasterio",
+      "ames-stereo-pipeline"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "ESA STEP / Sentinel-1 教程团队",
+        "context": "作物时间序列公开讲义给出 2016 年多期双极化真实产品标识，在一致处理图下比较农田 VH 后向散射，并讨论斑点与时间变化。",
+        "sourceUrl": "https://step.esa.int/docs/tutorials/S1TBX%20Time-series%20analysis%20with%20Sentinel-1.pdf",
+        "evidenceType": "官方案例"
+      }
+    ],
+    "starterWorkflow": [
+      "ESA 教程提供同一轨道方向的 Sentinel-1A IW GRD 双极化产品。先取 2016-02-07 与 03-02 两景。保留完整 SAFE、measurement 和 annotation，校准查找表在产品注记内。",
+      "在 Graph Builder 按教程串起 Read、ThermalNoiseRemoval、Apply-Orbit-File、Calibration、Terrain-Correction、LinearToFromdB、Subset 与 Write。两次都选 VH，保存 S1.xml，使用同一区域批量处理并配准。",
+      "先在线性 σ⁰ 图取正值 x，检查 dB 图相应像元是否为 10log₁₀x。时间序列若要计算线性后向散射功率的平均值，先还原线性域再平均。两个 dB 值的算术均值有不同含义。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "ESA 的 Sentinel-1 时序处理讲义与产品编号",
+        "url": "https://step.esa.int/docs/tutorials/S1TBX%20Time-series%20analysis%20with%20Sentinel-1.pdf"
+      },
+      {
+        "title": "SNAP 微波工具箱校准算子",
+        "url": "https://step.esa.int/main/wp-content/help/versions/14.0.0/snap-toolboxes/eu.esa.microwavetbx.sar.op.calibration.ui/operators/CalibrationOp.html"
+      },
+      {
+        "title": "SNAP 核心代码与许可",
+        "url": "https://github.com/senbox-org/snap-engine"
+      }
+    ],
+    "starterWorkflowStatus": "根据 ESA 发布的实景产品编号、处理图与示例输出编写。",
+    "selectionQuestions": [
+      "数据是 SLC、GRD 还是已经地形校正的产品？",
+      "反射量采用线性单位还是 dB，保存了参考面和极化吗？"
+    ]
+  },
+  {
+    "id": "nasa-heasoft",
+    "title": "NASA HEASoft / FTOOLS",
+    "category": "数据与环境",
+    "kind": "工程软件",
+    "summary": "高能天文归档的 FITS 事件、光谱与光变处理工具。可在命令行逐次筛选、检查扩展，并接到具体任务软件。",
+    "details": "HEASoft 汇集通用 FITS 表工具与高能天文任务处理程序。ftlist、ftselect 等通用工具只执行所给出的文件或行操作。针对观测的暴露、背景、响应矩阵与时间校正要用任务相应程序与标定数据库。本站取 Swift/XRT 一次真实观测，给出原始清洗事件表、选择谓词和可对照行数。",
+    "tags": [
+      "FITS",
+      "Swift",
+      "事件筛选",
+      "高能天文"
+    ],
+    "language": "命令行 · FITS / CFITSIO",
+    "license": "NASA HEASARC 提供发行与源码下载。套件内各软件及外部库的版权与使用条件须分项查阅。",
+    "accessModel": "open",
+    "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/",
+    "docsUrl": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/ftselect.html",
+    "sourceTitle": "NASA HEASARC · HEASoft 与 Swift 观测档案",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "取得任务产品",
+      "筛选事件",
+      "核对观测曝光"
+    ],
+    "inputs": "取 Swift/XRT 对 GRB 050315 的 PC 模式原始归档产品 sw00111063000xpcw4po_cl.evt.gz（已经清洗的事件表）。EVENTS 含 7,330 行，字段有 TIME、X、Y、PI 与 GRADE，时间系统为 TT。",
+    "outputs": "符合这条谓词的事件为 5,386 条。新表保留事件级数据，可以继续按天空位置和时间区间筛选。随站原文件与 NASA 归档的观测号均为 00111063000。",
+    "limitations": "PI 是标定能道，GRADE 表示事件形态。ftselect 做行筛选，不执行 XRT 仪器校准，也不自动重算筛选后某个空间区域的有效曝光。具体校准文件与任务软件版本应随结果记下。",
+    "alternatives": [
+      "astropy-fits",
+      "heasarc-swift"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "NASA HEASARC / Swift",
+        "context": "Swift 归档公开 GRB 050315 的光谱、影像与光变资料。HEASARC 的 ftselect 手册定义表选择与复制行为。所给示例直接使用这一观测号的清洗事件。",
+        "sourceUrl": "https://heasarc.gsfc.nasa.gov/docs/swift/archive/grbsummary/grb_pages/2005/grb050315/grb050315.html",
+        "evidenceType": "官方任务资料"
+      }
+    ],
+    "starterWorkflow": [
+      "取 Swift/XRT 对 GRB 050315 的 PC 模式原始归档产品 sw00111063000xpcw4po_cl.evt.gz（已经清洗的事件表）。EVENTS 含 7,330 行，字段有 TIME、X、Y、PI 与 GRADE，时间系统为 TT。",
+      "先用 ftlist 查看 EVENTS 的列。执行 ftselect 'sw00111063000xpcw4po_cl.evt.gz[EVENTS]' grade0.fits 'PI>=30 && PI<=1000 && GRADE==0'，再读取新表 NAXIS2。命令中的引号把表达式完整交给 FTOOLS。",
+      "把筛选改成只用 GRADE==0 后，入选行数应不小于 5,386。ftselect 默认复制其他扩展，应另查 GTI、曝光与筛选历史。该数字是整张事件表按条件计数，统计源光变还需源区、背景和曝光校正。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "NASA ftselect 的参数和扩展复制规则",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/ftselect.html"
+      },
+      {
+        "title": "NASA ftlist 表头与数据列检查",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/ftlist.html"
+      },
+      {
+        "title": "Swift GRB 050315 的任务记录",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/swift/archive/grbsummary/grb_pages/2005/grb050315/grb050315.html"
+      },
+      {
+        "title": "HEASARC 原始观测目录",
+        "url": "https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2005_03/00111063000/"
+      }
+    ],
+    "starterWorkflowStatus": "本站用 Astropy 7.2.4 从原 FITS 独立得到 7,330 和 5,386。命令语法依 HEASoft 手册。",
+    "selectionQuestions": [
+      "要筛光子事件，还是要重新做仪器校准？",
+      "时间系统、曝光与所用 CALDB 是否可追溯？"
+    ]
+  },
+  {
+    "id": "stsci-jwst",
+    "title": "STScI JWST Calibration Pipeline",
+    "category": "数据与环境",
+    "kind": "工程软件",
+    "summary": "对韦布望远镜曝光做探测器与仪器校准。能追踪原始 ramp、计数率图、误差、质量位和参考文件之间的关系。",
+    "details": "JWST 项目的运营流水线同时依赖程序和 CRDS 参考文件。Detector1 对非破坏读出做探测器校正和斜率拟合。随后按成像或光谱模式进入相应的第二、三阶段。重跑时应同时保存 pipeline 版本、CRDS_CONTEXT、探测器名和输出产品类型。不同阶段的数组可能共享相似的 FITS 结构，SCI 单位、DQ 和是否按 integration 保留往往决定它是否符合当前科学问题。",
+    "tags": [
+      "JWST",
+      "NIRCam",
+      "CRDS",
+      "探测器校准"
+    ],
+    "language": "Python · stpipe · FITS / CRDS",
+    "license": "开源。STScI/AURA 的流水线代码按仓库许可发布，观测数据、专有期和标定参考文件另有档案政策。",
+    "accessModel": "open",
+    "url": "https://jwst-docs.stsci.edu/jwst-science-calibration-pipeline",
+    "docsUrl": "https://github.com/spacetelescope/jwst-pipeline-notebooks/blob/main/notebooks/NIRCAM/Imaging/JWPipeNB-nircam-imaging.ipynb",
+    "sourceTitle": "STScI JWST 科学运行流水线与实测数据教程",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "取得曝光",
+      "斜率拟合",
+      "质量与产品核对"
+    ],
+    "inputs": "STScI 的 NIRCam Imaging 笔记本提供项目 02739 的演示下载。可选 jw02739001002_02105_00001_nrca2_uncal.fits，对应短波 F200W。原始 ramp 按 integration 和 group 组织，另记 CRDS 参考文件上下文。",
+    "outputs": "*_rate.fits 是每次曝光的二维计数率图。*_rateints.fits 保留各次 integration 的计数率平面，多一个沿 integration 的维度。输出还有误差和数据质量扩展，斜率对应 DN/s。",
+    "limitations": "第一阶段完成探测器层校正与斜率拟合。通量定标、天空坐标和重采样取决于后续阶段及观测类型。分段的时序观测应按其实际 integration 范围处理。",
+    "alternatives": [
+      "nasa-heasoft",
+      "astropy-fits",
+      "stsci-stpsf"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "Space Telescope Science Institute",
+        "context": "任务官方示例从 MAST 取得项目 02739 的真实 NIRCam 曝光，展示从短波 F200W 与长波 F444W 原文件到后续校准产品的处理环节。",
+        "sourceUrl": "https://github.com/spacetelescope/jwst-pipeline-notebooks/blob/main/notebooks/NIRCAM/Imaging/JWPipeNB-nircam-imaging.ipynb",
+        "evidenceType": "官方任务资料"
+      }
+    ],
+    "starterWorkflow": [
+      "STScI 的 NIRCam Imaging 笔记本提供项目 02739 的演示下载。可选 jw02739001002_02105_00001_nrca2_uncal.fits，对应短波 F200W。原始 ramp 按 integration 和 group 组织，另记 CRDS 参考文件上下文。",
+      "只选一个探测器的一次曝光，按教程运行 Detector1Pipeline。读取输出的 EXTNAME、SCI 的维度、NINTS 和 BUNIT，再检查 DQ 与校准步骤状态。按所用模式和输出选项保存逐 integration 的产品。",
+      "检查 rateints 的 integration 数目与当前文件覆盖的积分段是否一致。坏像元、跳变和丢组会影响拟合，用同一位置的 SCI 与 DQ 一起检查。对比两次重处理时要同时对齐软件版本和 CRDS 上下文。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "STScI 的 NIRCam 实测数据处理笔记本",
+        "url": "https://github.com/spacetelescope/jwst-pipeline-notebooks/blob/main/notebooks/NIRCAM/Imaging/JWPipeNB-nircam-imaging.ipynb"
+      },
+      {
+        "title": "JWST 第一阶段各校准步骤",
+        "url": "https://jwst-docs.stsci.edu/jwst-science-calibration-pipeline/stages-of-jwst-data-processing/calwebb_detector1"
+      },
+      {
+        "title": "时序曝光、计数率和扩展维度",
+        "url": "https://jwst-docs.stsci.edu/jwst-science-calibration-pipeline/key-differences-for-jwst-time-series-observations"
+      },
+      {
+        "title": "流水线代码的使用条件",
+        "url": "https://github.com/spacetelescope/jwst/blob/main/LICENSE"
+      }
+    ],
+    "starterWorkflowStatus": "依据 STScI 发布的真实曝光笔记本、流水线和文件格式说明编写。",
+    "selectionQuestions": [
+      "需要二维整次曝光还是逐 integration 的三维计数率？",
+      "是否拿得到与所选模式对应的参考文件上下文？"
+    ]
+  },
+  {
+    "id": "stsci-stpsf",
+    "title": "STScI STPSF · 望远镜点扩散函数",
+    "category": "多物理场",
+    "kind": "工程软件",
+    "summary": "结合瞳面、光程差、滤镜和探测器模型，预测 JWST 等科学相机在指定场点的点源响应。",
+    "details": "STPSF（原 WebbPSF）将望远镜与仪器光学模型组织成可计算的 PSF。一个 FITS 文件可同时保存理想光学坐标、施加几何畸变后的模型、过采样与探测器采样结果。选择扩展时应从研究材料倒推，例如比较校准曝光的星像、制作星点卷积核、分析仪器采样的差别，需要的产品并不相同。波前相位和光谱权重也是同一滤镜下结果会改变的实物因素。",
+    "tags": [
+      "JWST",
+      "PSF",
+      "波前",
+      "探测器采样"
+    ],
+    "language": "Python · FITS 图像",
+    "license": "开源，STPSF 项目采用 BSD 三条款。需另取官方光学参考数据包，波前与观测文件遵循各自档案条款。",
+    "accessModel": "open",
+    "url": "https://stpsf.readthedocs.io/",
+    "docsUrl": "https://stpsf.readthedocs.io/en/latest/usage.html",
+    "sourceTitle": "STScI · STPSF / JWST 光学性能文档",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "光学配置",
+      "衍射计算",
+      "成像对照"
+    ],
+    "inputs": "使用 STScI 发布的 STPSF 数据包，建立 NIRCam，选 F200W。记录探测器、场点、滤镜、波前光程差（OPD）文件与日期。视场取 51 个探测器像素，过采样取 2。",
+    "outputs": "OVERSAMP、OVERDIST 各为 102×102。DET_SAMP、DET_DIST 各为 51×51。前者表示过采样，后者按探测器像素采样。带 DIST 的产品采用相应几何畸变等模型，和校准曝光比较时先选相同采样。",
+    "limitations": "模型受滤镜、源光谱、视场位置和所用波前状态制约。实拍星像还带有噪声与姿态等影响。有限视场会漏掉衍射翼，所有像素简单求和不能充当绝对光度标定。",
+    "alternatives": [
+      "ansys-zemax",
+      "stsci-jwst",
+      "astropy-fits"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "STScI JWST 光学与仪器团队",
+        "context": "JWST 用户文档列出前身 WebbPSF 的迁移、观测日期相关的波前信息，以及在仪器场点模拟点源像的用途。使用手册列出四个输出扩展。",
+        "sourceUrl": "https://jwst-docs.stsci.edu/jwst-observatory-characteristics/optics-performance-stability/stpsf-formerly-webbpsf",
+        "evidenceType": "官方任务资料"
+      }
+    ],
+    "starterWorkflow": [
+      "使用 STScI 发布的 STPSF 数据包，建立 NIRCam，选 F200W。记录探测器、场点、滤镜、波前光程差（OPD）文件与日期。视场取 51 个探测器像素，过采样取 2。",
+      "设置 nrc=stpsf.NIRCam()、nrc.filter='F200W'，调用 nrc.calc_psf(fov_pixels=51, oversample=2)。把返回的 HDUList 写入 FITS，依次读 EXTNAME、像素尺度与 OVERSAMP，用同一角尺度查看中心和衍射翼。",
+      "把 oversample 从 2 改为 4，探测器采样扩展仍应是 51×51。计算同一角半径内的能量比例，并记下归一化与裁切视场。直接数亮斑跨了几个数组像素，会把采样倍率也算成像质变化。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "STPSF 输出扩展、过采样与归一化示例",
+        "url": "https://stpsf.readthedocs.io/en/latest/usage.html"
+      },
+      {
+        "title": "STScI 的波前模型与观测配置说明",
+        "url": "https://jwst-docs.stsci.edu/jwst-observatory-characteristics/optics-performance-stability/stpsf-formerly-webbpsf"
+      },
+      {
+        "title": "STPSF 源码与许可",
+        "url": "https://github.com/spacetelescope/stpsf"
+      }
+    ],
+    "starterWorkflowStatus": "扩展与尺寸按 STScI 的输出定义推得，网页未把合成 PSF 当成实测曝光。",
+    "selectionQuestions": [
+      "需要几何光线、理想衍射场还是观测探测器采样？",
+      "是否有和观测同时段的波前信息以及源光谱？"
+    ]
   }
 ]

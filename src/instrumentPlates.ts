@@ -17,6 +17,8 @@ export const names = ['SPICE', 'SU2', 'Gmsh', 'GDAL']
 export function plateAddress(id: string, keepTask = true) {
   const p = new URLSearchParams(location.hash.split('?')[1])
   p.delete('read')
+  p.delete('bench')
+  p.delete('step')
   if (!keepTask) p.delete('task')
   if (id) p.set('plate', id)
   else p.delete('plate')

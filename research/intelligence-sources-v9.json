@@ -2887,5 +2887,45 @@
       "/en/aktuellt",
       "/en/publikation"
     ]
+  },
+  {
+    "id": "ares-curation-newsletter",
+    "name": "NASA ARES · 地外样品馆藏通讯",
+    "url": "https://ares.jsc.nasa.gov/astromaterials-newsletter/",
+    "type": "机构与任务",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "小行星",
+      "贝努",
+      "返回样品",
+      "分样目录"
+    ],
+    "evidenceRole": "release",
+    "description": "约翰逊航天中心样品保管办公室按期发布馆藏变动，列出新增分样、分析后归还的实物、成像记录与申请窗口。",
+    "whatToLookFor": [
+      "每卷的 OSIRIS-REx News 与返回样品图版",
+      "分样编号、母样、已消耗标记和 XCT 扫描批次"
+    ],
+    "queryExamples": [
+      "site:ares.jsc.nasa.gov/astromaterials-newsletter/ \"OREX-800107-109\"",
+      "site:ares.jsc.nasa.gov/astromaterials-newsletter/ \"XCT\" \"Bennu\""
+    ],
+    "checks": [
+      "照片下方的分样编号与图注逐字核对，保留原摄影标尺",
+      "区分新建目录记录、归还馆藏、已消耗和新分割出的实体"
+    ],
+    "cadence": "春、秋两期，样品目录更新时复核。",
+    "reviewedOn": "2026-12-03",
+    "accessNote": "通讯索引转向最近一期，引用照片时保留含卷号、期号的固定地址。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已核对第 8 卷第 1、2 期 OSIRIS-REx 栏目的样本状态、图 1 编号与原图。"
+    }
   }
 ]

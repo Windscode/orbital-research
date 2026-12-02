@@ -13,7 +13,7 @@ import './rosetta-model.css';
 const modes:{id:ModelMode;label:string;icon:typeof Box}[]=[{id:'solid',label:'外观',icon:Box},{id:'cutaway',label:'剖切',icon:Scissors},{id:'xray',label:'透明外壳',icon:Eye},{id:'internal',label:'移除外壳',icon:Layers3},{id:'wire',label:'线框',icon:SlidersHorizontal}];
 const views:{id:ViewPreset;label:string}[]=[{id:'iso',label:'轴测方向'},{id:'front',label:'前视 +Z'},{id:'right',label:'侧视 +X'},{id:'top',label:'顶视 +Y'},{id:'rear',label:'后视 −Z'}];
 
-export default function VehicleExplorer({vehicle,onRead,initialPart}:{vehicle:Vehicle;onRead:()=>void;initialPart?:string}){
+export default function VehicleExplorer({vehicle,onRead,initialPart,onPartChange}:{vehicle:Vehicle;onRead:()=>void;initialPart?:string;onPartChange?:(id?:string)=>void}){
   const host=useRef<HTMLDivElement>(null);
   const selectedOnOpen=vehicle.model?.parts.some(part=>part.id===initialPart)?initialPart:undefined;
   const [view,setView]=useState<ModelViewState>(()=>({...initialModelView,selected:selectedOnOpen??''})),[ortho,setOrtho]=useState(false),[tab,setTab]=useState<'parts'|'research'>('parts'),[query,setQuery]=useState('');
@@ -22,7 +22,8 @@ export default function VehicleExplorer({vehicle,onRead,initialPart}:{vehicle:Ve
   const sceneView=useMemo(()=>afterRelease?{...view,hidden:[...view.hidden,'philae']}:view,[afterRelease,view]);
   const openImage=useMediaViewer();
   const patch=(value:Partial<ModelViewState>)=>setView(old=>({...old,...value}));
-  const choose=(id:string)=>{patch({selected:id,hidden:view.hidden.filter(item=>item!==id)});setTab('parts');};
+  const choose=(id:string)=>{onPartChange?.(id);patch({selected:id,hidden:view.hidden.filter(item=>item!==id)});setTab('parts');};
+  useEffect(()=>{if(selectedOnOpen)setView(previous=>({...previous,selected:selectedOnOpen}));},[selectedOnOpen]);
   const scene=useVehicleScene(host,vehicle,sceneView,choose);
   useEffect(()=>{
     if(!scene.ready)return;
@@ -35,12 +36,12 @@ export default function VehicleExplorer({vehicle,onRead,initialPart}:{vehicle:Ve
   const parts=model.parts.filter(part=>carriedParts.includes(part.id)&&`${part.name} ${part.description}`.toLowerCase().includes(query.toLowerCase()));
   const hide=(id:string)=>patch({hidden:view.hidden.includes(id)?view.hidden.filter(item=>item!==id):[...view.hidden,id]});
   const reset=()=>{
-    setView({...initialModelView});setOrtho(false);scene.api.current.projection(false);
+    onPartChange?.();setView({...initialModelView});setOrtho(false);scene.api.current.projection(false);
     if(isRosetta){setReleased(false);setQuery('');setTab('parts');requestAnimationFrame(()=>scene.api.current.preset('rear-quarter'));}
     else scene.api.current.preset('iso');
   };
   function compareRosetta(release:boolean) {
-    setReleased(release);
+    onPartChange?.(release?'payload':'philae');setReleased(release);
     setView(old=>({...old,selected:release?'payload':'philae',isolated:false,mode:'solid',explode:0,explodeOnly:undefined,rotate:false,hidden:old.hidden.filter(id=>id!=='payload'&&id!=='philae')}));
     setTab('parts');setQuery('');
     requestAnimationFrame(()=>scene.api.current.preset('rear-quarter','body'));
@@ -48,7 +49,7 @@ export default function VehicleExplorer({vehicle,onRead,initialPart}:{vehicle:Ve
   const departure=isRosetta?vehicleImages('rosetta').find(image=>image.id==='rosetta-philae-descent'):undefined;
   const activeConfiguration=isRosetta?(afterRelease?'分离后 · 母船安装面露出':'分离前 · 菲莱随船、支腿收拢'):review?.configuration;
   function inspectHubble(part:'instruments'|'wfc3'|'cos') {
-    const optical = part==='instruments';
+    onPartChange?.(part);const optical = part==='instruments';
     const visible = optical ? ['instruments','wfc3'] : ['aft-shroud','wfc3','cos','avionics'];
     patch({
       mode:optical?'internal':'xray', selected:part, hidden:model.parts.map(p=>p.id).filter(id=>!visible.includes(id)),
@@ -98,7 +99,7 @@ export default function VehicleExplorer({vehicle,onRead,initialPart}:{vehicle:Ve
         {view.hidden.length>0&&<button className="model-unhide" onClick={()=>patch({hidden:[]})}>恢复 {view.hidden.length} 个隐藏部件</button>}
         <div className="part-list">{parts.map((part,index)=><div className={`model-part-row ${view.selected===part.id?'selected':''} ${view.hidden.includes(part.id)?'part-hidden':''}`} key={part.id}><button className="model-part-select" onClick={()=>choose(view.selected===part.id?'':part.id)} aria-pressed={view.selected===part.id}><span className="mono">{String(index+1).padStart(2,'0')}</span><span>{part.name}<small>{part.evidence}</small></span>{view.selected===part.id?<Crosshair size={14}/>:<Box size={13}/>}</button><button className="model-part-visibility" aria-label={`${view.hidden.includes(part.id)?'显示':'隐藏'}${part.name}`} aria-pressed={view.hidden.includes(part.id)} onClick={()=>hide(part.id)}>{view.hidden.includes(part.id)?<EyeOff size={15}/>:<Eye size={15}/>}</button></div>)}</div>
         {!parts.length&&<p className="model-no-results">没有匹配部件，试试系统名称或功能关键词。</p>}
-        {selected?<div className="part-detail"><span className="eyebrow">PART / {selected.id.toUpperCase()}</span><h3>{selected.name}</h3><p>{selected.description}</p>{selectedFeatures.map(feature=><div className="model-selected-fact" key={feature.title}><strong>{feature.title}</strong><p>{feature.detail}</p></div>)}<a href={selectedFeatures[0]?.sourceUrl||selected.sourceUrl} target="_blank" rel="noreferrer">部件资料来源<ArrowUpRight size={13}/></a><button className={`button secondary wide ${view.isolated?'selected':''}`} onClick={()=>patch({isolated:!view.isolated,hidden:view.hidden.filter(id=>id!==selected.id)})}>{view.isolated?<Layers3 size={14}/>:<Eye size={14}/>} {view.isolated?'恢复全部部件':'单独查看该部件'}</button></div>:<div className="part-detail empty"><Crosshair size={27} strokeWidth={1}/><p>选择部件查看功能与资料；用眼睛按钮逐层隐藏结构。</p></div>}
+        {selected?<div className="part-detail"><span className="eyebrow">PART / {selected.id.toUpperCase()}</span><h3>{selected.name}</h3><p>{selected.description}</p>{selectedFeatures.filter(f=>f.title!==selected.name||f.detail!==selected.description).map(feature=><div className="model-selected-fact" key={feature.title}><strong>{feature.title}</strong><p>{feature.detail}</p></div>)}<a href={selectedFeatures[0]?.sourceUrl||selected.sourceUrl} target="_blank" rel="noreferrer">部件资料来源<ArrowUpRight size={13}/></a><button className={`button secondary wide ${view.isolated?'selected':''}`} onClick={()=>patch({isolated:!view.isolated,hidden:view.hidden.filter(id=>id!==selected.id)})}>{view.isolated?<Layers3 size={14}/>:<Eye size={14}/>} {view.isolated?'恢复全部部件':'单独查看该部件'}</button></div>:<div className="part-detail empty"><Crosshair size={27} strokeWidth={1}/><p>选择部件查看功能与资料；用眼睛按钮逐层隐藏结构。</p></div>}
       </div>:<div className="model-side-content model-research-tab" role="tabpanel">
         <span className="eyebrow">CONFIGURATION RECORD</span><h3>{review?.configuration||vehicle.name}</h3><p className="model-review-date">资料核对 {review?.reviewedOn||vehicle.verifiedOn} · 功能级模型</p>
         {review?.features.map((feature,index)=><article className="model-feature" key={feature.title}><span>{String(index+1).padStart(2,'0')}</span><div><h4>{feature.title}</h4><p>{feature.detail}</p><div><button disabled={afterRelease&&feature.partId==='philae'} onClick={()=>choose(feature.partId)}>{afterRelease&&feature.partId==='philae'?'已离开母船':'定位部件'}<Crosshair size={12}/></button><a href={feature.sourceUrl} target="_blank" rel="noreferrer">原始资料<ArrowUpRight size={12}/></a></div></div></article>)}

@@ -38,6 +38,7 @@ export function parseResearchHash(hash:string){
 export function researchHash(page:string,detail:Detail|null,context=''){
   const params=new URLSearchParams(parseResearchHash(context).page===page?context.split('?')[1]:'');
   params.delete('read');
+  if(detail){params.delete('model');params.delete('part');}
   if(detail)params.set('read',detail.kind==='about'?'about':`${detail.kind}/${detail.item.id}`);
   return `#/${page}${params.size?'?'+params.toString():''}`;
 }

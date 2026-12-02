@@ -18,6 +18,7 @@ import { assetUrl } from './assetUrl'
 import { resourceAccess } from './resourceAccess'
 import { isApplicationEvidence } from './UsageEvidence'
 import marks from '../research/software-marks.json'
+import {fieldHref, fieldNoteFor} from './softwareFieldData'
 import { items as instrumentPlates, plateAddress } from './instrumentPlates'
 
 const markIndex = new Map(marks.map((m) => [m.id, m]))
@@ -153,6 +154,7 @@ export function SoftwareRecord({
               ))}
           </dl>
           <div className="sw-more-line">
+            {fieldNoteFor(r.id)&&<a href={fieldHref(r.id)}>查看工程实例</a>}
             <button onClick={read}>
               {r.starterWorkflow?.length ? '打开步骤与资料' : '打开完整档案'}
             </button>

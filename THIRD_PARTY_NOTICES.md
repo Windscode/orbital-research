@@ -272,7 +272,7 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 
 ## 软件项目标识与网格陈列
 
-软件索引从项目官网、文档或项目维护的仓库取用 18 个标识。页面用于辨认对应的软件，逐项列明权利主体、原始图像与取得时的文件摘要。[标识来源](research/software-marks.json)
+软件索引从项目官网、文档或项目维护的仓库取用 23 个标识。页面用于辨认对应的软件，逐项列明权利主体、原始图像与取得时的文件摘要。[标识来源](research/software-marks.json)
 
 工具页的转接环为本站用于展示网格操作的教学几何。可下载 Gmsh 的 `.geo` 几何描述和 `.msh` 原生网格，核对四面体单元与节点。首页太阳的不同颜色为本站对归档灰度影像的显示映射，原始计数和归档出处保留在 SOHO 专题。[Gmsh 项目](https://gmsh.info/) · [EIT 原始文件](https://lasco-www.nrl.navy.mil/lz/level_05/981013/c4/)
 
@@ -280,3 +280,14 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 
 - 哈勃释放照片来自 NASA，金石 DSS-14 天线照片来自 NASA/JPL-Caltech。Hera 地面试验照片由 Max Alexander 为 ESA 拍摄，双星全幅来自 ESA 的 Hera AFC。哈勃照片和暗室照片在目录缩略图中裁切显示，影像图鉴可查全幅与署名。[图版及权利记录](research/media-editorial-v23.json)
 - SU2 图版来自本站运行的官方教学算例。MRO 星下轨迹依据 JPL Horizons 状态、NAIF 坐标变换和 USGS MOLA 地形绘制。珠江口图版使用 GDAL 读取 USGS Landsat 7 的近红外、红和绿波段。每幅图附绘制过程、坐标或单位、原始来源与使用说明。[工程输出清单](research/instrument-plates-v23.json)
+
+## 贝努影像与实物样品
+
+- 贝努全貌为 NASA / Goddard / University of Arizona 的十二幅 PolyCam 实拍拼图。采样现场的 14 张 SamCam 影像从 OCAMS 标定数据统一制图，原始观测产品、产品校验、处理范围和影像方向随记录列出。在轨影像署名 NASA / Goddard / University of Arizona。地面太阳阵照片由 NASA / Cory Huston 拍摄。[OCAMS 资料集](https://doi.org/10.26033/asca-b202) · [本版所用产品](research/bennu-contact-v24.json)
+- OREX-803022-0 和 OREX-800107-109 的照片取自 NASA 约翰逊航天中心 ARES 第 8 卷馆藏通讯。网页副本保留原图视场、标尺和标签。另有四幅民用任务的地面摄影或任务影像，各图附摄影者和原始发布页。[2026 年 5 月馆藏照片](https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no1/osirisrex-news.cfm) · [2026 年 10 月馆藏照片](https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no2/osirisrex-news.cfm) · [图像出处](research/media-flight-v24.json)
+
+## 机构三维原件与工程软件文件
+
+- 44 份 GLB 和相应发布方预览取自 NASA 3D Resources 的同一份仓库快照。每份原件均保留上游文件内容，馆藏记录列出目录、快照版本、Git 对象标识与 SHA-256。按原件说明及 NASA 媒体指引使用，NASA 及各任务标识的权利归属各自权利人。[NASA 3D Resources](https://science.nasa.gov/3d-resources/) · [取用的固定版本](research/nasa-model-collection-v24.json) · [NASA 媒体指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- 浏览器的 glTF 读取器与轨道控制取自 Three.js，压缩网格由该发行包随附的 Google Draco 解码器读取。[Three.js MIT 许可全文](public/licenses/three.txt) · [Draco 许可全文及附注](public/licenses/draco.txt)
+- 面板输入、复算程序和软件实算结果随各实例提供。GNSS 定位文件由 rnx2rtkp 2.4.2 读取 RTKLIB 发布的观测与导航样本生成，SU2 原生流场与残差来自教学算例的实际运行。各文件的生成环境、上游版本、示例和适用范围见实例条目。[16 份工程实例](research/software-field-notes-v24.json)

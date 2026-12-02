@@ -4,4 +4,7 @@ const read=async name=>JSON.parse(await readFile(new URL(`research/${name}.json`
 const briefings=await read('briefings');
 const payload={briefings:briefings.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(({id,title,date})=>({id,title,date}))};
 await writeFile(new URL('research/home-bootstrap.json',root),JSON.stringify(payload,null,2)+'\n');
-console.log('Prepared three headline links for the homepage.');
+const film=await read('bennu-contact-v24');
+const cover={cover:film.cover,count:film.frames.length,strip:film.stages.map(stage=>({index:stage.firstFrame,title:stage.label,thumbnail:film.frames[stage.firstFrame].thumbnail}))};
+await writeFile(new URL('research/cover-bootstrap.json',root),JSON.stringify(cover,null,2)+'\n');
+console.log('Prepared headline links and four contact-sheet thumbnails for the homepage.');

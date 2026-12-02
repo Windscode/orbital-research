@@ -1,0 +1,151 @@
+{
+  "vehicleId": "insight",
+  "name": "InSight 洞察号",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "insight",
+    "configuration": "Elysium Planitia 地表台站 · 两翼展开、SEIS 与防风隔热罩在地面",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "把地震仪、罩体和系缆独立分组，保留三脚垫与两圆翼，并使仪器能在透视和拆解模式单独观察。"
+    ],
+    "features": [
+      {
+        "title": "仪器甲板与 RISE 天线",
+        "detail": "展开后双翼横跨约 6 m，中央甲板直径约 1.56 m。两支风温传感器与 RISE 喇叭天线分开建模，用于区分本地气象和直达地球的无线电测量。",
+        "partId": "body",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+      },
+      {
+        "title": "三支腿与脚垫",
+        "detail": "三处支承将平台固定在地表。当地坡度与触地后的压缩量决定甲板实际高度。",
+        "partId": "legs",
+        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "双圆形太阳翼",
+        "detail": "可从上方看清电池阵列的辐射式纹理。火星沙尘积累改变供能，不能从几何面积直接读出实际发电。",
+        "partId": "solar",
+        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "仪器部署臂与相机",
+        "detail": "1.8 m 长的 IDA 将仪器从甲板移至地面。腕部附近的相机协助选择和确认部署位置。",
+        "partId": "ida",
+        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "罩内的 SEIS 地震仪",
+        "detail": "传感器装在与地面接触的调平装置上。数据集中 U、V、W 是仪器轴，要恢复地理方向需要该时段的台站元数据。",
+        "partId": "seis",
+        "sourceUrl": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm"
+      },
+      {
+        "title": "独立防风隔热罩 WTS",
+        "detail": "单独隐藏圆顶和裙边后就能看见里面的地震仪。罩体减弱风和温度变化对观测的影响。",
+        "partId": "wts",
+        "sourceUrl": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+      },
+      {
+        "title": "仪器与着陆器之间的缆线",
+        "detail": "展开的缆线向地震仪供电并传回数据。实物影像可以辨认走线方向，图中转折和弯曲为示意。",
+        "partId": "tether",
+        "sourceUrl": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
+      }
+    ],
+    "uncertainties": [
+      "地面上 SEIS 相对机体的示意位置、支腿压缩量、机械臂关节角与缆线路由未以立体像对重建。",
+      "档案重点为 SEIS 部署，地表不展示热流探针的入土形态。模型坐标轴也没有标成火星地理坐标。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · 着陆器结构、翼展、甲板及机械臂",
+        "url": "https://science.nasa.gov/mission/insight/spacecraft/"
+      },
+      {
+        "title": "NASA/JPL · 防风隔热罩安装的实际影像",
+        "url": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+      },
+      {
+        "title": "NASA/JPL · SEIS 地面影像 PIA23177",
+        "url": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
+      },
+      {
+        "title": "PDS Geosciences Node · SEIS 波形、台站元数据和目录",
+        "url": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm"
+      },
+      {
+        "title": "EarthScope · S0173a 的 QuakeML 到时记录",
+        "url": "https://service.earthscope.org/irisws/mars-event/1/query?eventid=mqs2019jzqa&includearrivals=true"
+      },
+      {
+        "title": "EarthScope · XB.ELYSE 02 的 StationXML 通道方向与仪器响应",
+        "url": "https://service.earthscope.org/fdsnws/station/1/query?net=XB&sta=ELYSE&loc=02&cha=BHU,BHV,BHW&starttime=2019-05-23T02:21:00&endtime=2019-05-23T02:29:00&level=response&format=xml"
+      },
+      {
+        "title": "NASA · 任务年表与终止",
+        "url": "https://science.nasa.gov/mission/insight/"
+      },
+      {
+        "title": "NASA/JPL · 地面平台与一对 RISE 中增益喇叭天线",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+      },
+      {
+        "title": "NASA · 对照用的原始三维外观模型",
+        "url": "https://science.nasa.gov/resource/insight-lander-3d-model/"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "仪器甲板与 RISE 天线",
+      "description": "展开后双翼横跨约 6 m，中央甲板直径约 1.56 m。两支风温传感器与 RISE 喇叭天线分开建模，用于区分本地气象和直达地球的无线电测量。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "legs",
+      "name": "三支腿与脚垫",
+      "description": "三处支承将平台固定在地表。当地坡度与触地后的压缩量决定甲板实际高度。",
+      "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "双圆形太阳翼",
+      "description": "可从上方看清电池阵列的辐射式纹理。火星沙尘积累改变供能，不能从几何面积直接读出实际发电。",
+      "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "ida",
+      "name": "仪器部署臂与相机",
+      "description": "1.8 m 长的 IDA 将仪器从甲板移至地面。腕部附近的相机协助选择和确认部署位置。",
+      "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "seis",
+      "name": "罩内的 SEIS 地震仪",
+      "description": "传感器装在与地面接触的调平装置上。数据集中 U、V、W 是仪器轴，要恢复地理方向需要该时段的台站元数据。",
+      "sourceUrl": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "wts",
+      "name": "独立防风隔热罩 WTS",
+      "description": "单独隐藏圆顶和裙边后就能看见里面的地震仪。罩体减弱风和温度变化对观测的影响。",
+      "sourceUrl": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tether",
+      "name": "仪器与着陆器之间的缆线",
+      "description": "展开的缆线向地震仪供电并传回数据。实物影像可以辨认走线方向，图中转折和弯曲为示意。",
+      "sourceUrl": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/",
+      "evidence": "公开结构"
+    }
+  ]
+}

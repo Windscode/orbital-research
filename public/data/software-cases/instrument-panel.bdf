@@ -1,0 +1,12 @@
+$ SI: length m, mass kg, density kg/m3, modulus Pa.
+$ Four corners of an educational rectangular instrument mounting panel.
+CEND
+BEGIN BULK
+GRID,1,,0.,0.,0.
+GRID,2,,0.4,0.,0.
+GRID,3,,0.4,0.25,0.
+GRID,4,,0.,0.25,0.
+MAT1,21,7.0E10,,0.33,2700.
+PSHELL,11,21,0.002
+CQUAD4,101,11,1,2,3,4
+ENDDATA

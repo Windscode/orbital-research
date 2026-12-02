@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dawn-ground-test",
+    "title": "Dawn 的太阳翼完成单侧展开",
+    "src": "/images/flight-v24/dawn-ground-test.webp",
+    "alt": "洁净室内侧向望去，中央深色天线盘旁伸出长列矩形翼板，工程人员在台架附近检查。",
+    "caption": "2007 年 5 月 23 日，Dawn 在地面展开一侧太阳翼。近端能见到机身和圆形天线，翼板沿左侧延伸。轨道构型将同类翼板布置在两侧。",
+    "credit": "NASA / George Shelton · KSC-07pd1268",
+    "sourceUrl": "https://images.nasa.gov/details/KSC-07pd1268",
+    "assetUrl": "https://images-assets.nasa.gov/image/KSC-07pd1268/KSC-07pd1268~orig.jpg",
+    "kind": "实拍影像",
+    "licenseNote": "NASA 任务地面试验照片。保留彩色原幅比例，缩放并转为 WebP；摄影者和档案编号随图列出。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "vehicleIds": [
+      "dawn"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      2008,
+      3000
+    ],
+    "sourceSha256": "42a15d35cecd7f166b384680b81e102e9492d26a413b1ca6a26e8ef4e881b111",
+    "sha256": "9fcd2e406d16fabcc36197ca73f683a9121c79ac9e7166c0d5b704636e47a917"
+  },
+  {
+    "id": "juno-ground-test",
+    "title": "Juno 太阳翼外端的磁强计伸杆",
+    "src": "/images/flight-v24/juno-ground-test.webp",
+    "alt": "左侧细长开放桁架连接到右侧暗色太阳能板，穿洁净服的工程师站在地面支架旁。",
+    "caption": "2011 年 5 月 23 日，团队展开一号太阳翼与磁强计伸杆，随后才做照明试验。图左的桁架是识别这面翼与另外两翼的线索。",
+    "credit": "NASA / Jack Pfaller · KSC-2011-3989",
+    "sourceUrl": "https://images.nasa.gov/details/KSC-2011-3989",
+    "assetUrl": "https://images-assets.nasa.gov/image/KSC-2011-3989/KSC-2011-3989~orig.jpg",
+    "kind": "实拍影像",
+    "licenseNote": "NASA 任务地面试验照片。保留彩色原幅比例，缩放并转为 WebP；摄影者和档案编号随图列出。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "vehicleIds": [
+      "juno"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      3000,
+      2000
+    ],
+    "sourceSha256": "976d427751cd64a8d27b408013e530decbccb30b0334a3e329cb0d2f0391575b",
+    "sha256": "173ed21283a47c571a0157e17a07e978a05e378cb8f3044c09be9a163c61e734"
+  },
+  {
+    "id": "kepler-ground-test",
+    "title": "Kepler 拆除运输保护后的外形",
+    "src": "/images/flight-v24/kepler-ground-test.webp",
+    "alt": "直立的开普勒望远镜上部包有金色隔热层，面向镜头的一侧为深色固定板，下方为支承平台。",
+    "caption": "2009 年 1 月 7 日，在佛罗里达的载荷处理设施拆除包装。深色的固定翼板贴近镜身。照片保留地面保护状态，望远镜的开放光路可在构型模型中查看。",
+    "credit": "NASA / Kim Shiflett · KSC-2009-1039",
+    "sourceUrl": "https://images.nasa.gov/details/KSC-2009-1039",
+    "assetUrl": "https://images-assets.nasa.gov/image/KSC-2009-1039/KSC-2009-1039~orig.jpg",
+    "kind": "实拍影像",
+    "licenseNote": "NASA 任务地面试验照片。保留彩色原幅比例，缩放并转为 WebP；摄影者和档案编号随图列出。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "vehicleIds": [
+      "kepler"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      2008,
+      3000
+    ],
+    "sourceSha256": "587bf0f812ef9cea6804957b18f9a30eae1c5574d58ea0d880790e282b45254a",
+    "sha256": "872dca5d74b163c78b5af15268de53fc39a8817e1684e51a6650f379ea97826f"
+  },
+  {
+    "id": "lucy-ground-test",
+    "title": "Lucy 地面试验中的折叠翼",
+    "src": "/images/flight-v24/lucy-ground-test.webp",
+    "alt": "穿洁净服的工作人员站在平台下方，黑金色层叠翼片从航天器中央向左上方张开。",
+    "caption": "2021 年 8 月 19 日进行发射前展开试验。翼面此刻仍像半开的折扇，背景上方还能看到高增益天线。后来在轨发现的锁定问题需对照 2023 年的飞行通报。",
+    "credit": "NASA / Glenn Benson · KSC-20210819-PH-GEB01_0105",
+    "sourceUrl": "https://images.nasa.gov/details/KSC-20210819-PH-GEB01_0105",
+    "assetUrl": "https://images-assets.nasa.gov/image/KSC-20210819-PH-GEB01_0105/KSC-20210819-PH-GEB01_0105~orig.jpg",
+    "kind": "实拍影像",
+    "licenseNote": "NASA 任务地面试验照片。保留彩色原幅比例，缩放并转为 WebP；摄影者和档案编号随图列出。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "vehicleIds": [
+      "lucy"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      6720,
+      4480
+    ],
+    "sourceSha256": "69b97a434eaa492807214a5d48890b32310357400da4ba3b1c74e49f82bb6e42",
+    "sha256": "2c55c19e946a2ff918a4bed0a29aaa5c5af09db29437ebd238c86e714003fac5"
+  }
+]

@@ -1,0 +1,542 @@
+[
+  {
+    "id": "pynastran",
+    "caseTitle": "从四个节点读出一块板的质量",
+    "family": "结构与耦合",
+    "question": "结构组发来一份 BDF，如何在交给求解器以前复核板厚、质量和质心？",
+    "input": "下载 instrument-panel.bdf。四个 GRID 节点围成 0.40 × 0.25 m 的矩形，单元 CQUAD4 101 引用 PSHELL 11，材料 MAT1 21 的密度是 2700 kg/m³。文件自注采用 m、kg、Pa。",
+    "operation": "用 pyNastran 1.4.1 执行 read_panel.py。read_bdf 按引用关系连接单元、属性和材料，再由 mass_properties 汇总。复制输入，只把 PSHELL 的 0.002 m 改成 0.003 m，将第二个文件名作为脚本参数重跑。",
+    "output": "2 mm 时，面积 0.100 m²，质量 0.540 kg，质心 (0.200, 0.125, 0) m。3 mm 时，质量 0.810 kg，质心在显示精度内保持原位。两次原生读数均收入结果文件。",
+    "check": "沿着 101 → 11 → 21 逐级追踪编号。在纸上用长 × 宽 × 厚 × 密度复算，厚度增加 50% 应使质量也增加 50%。若厚度和密度来自不同单位制，这项核验会先出问题。",
+    "limit": "这份输入没有载荷、连接或边界条件，交付物仅是质量汇总。pyNastran 还可以读取 OP2 的已有结果。要取得应力或模态须另有求解器与相应分析工况。",
+    "status": "本站用 pyNastran 1.4.1 原生读取两个工况。",
+    "sources": [
+      {
+        "label": "BDF 卡片与交叉引用",
+        "url": "https://pynastran-git.readthedocs.io/en/latest/manual/bdf_developer.html"
+      },
+      {
+        "label": "质量与质心函数的单位、返回值",
+        "url": "https://pynastran-git.readthedocs.io/en/latest/reference/bdf/mesh_utils/pyNastran.bdf.mesh_utils.mass_properties.html"
+      },
+      {
+        "label": "项目发行包与许可",
+        "url": "https://pypi.org/project/pyNastran/1.4.1/"
+      }
+    ],
+    "files": [
+      {
+        "label": "结构输入 · BDF",
+        "path": "data/software-cases/instrument-panel.bdf"
+      },
+      {
+        "label": "复算程序 · Python",
+        "path": "data/software-cases/read_panel.py"
+      },
+      {
+        "label": "原生读数 · JSON",
+        "path": "data/software-cases/results.json"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "rebound-nbody",
+    "caseTitle": "三种步长下的行星位置差",
+    "family": "轨道与测量",
+    "question": "一个积分器几乎守恒能量，几十圈之后内行星的位置还能差多少？",
+    "input": "以 G=1、恒星质量 1、内行星初始半长轴 1 归一化。两颗行星的质量分别为 3×10⁻⁶ 和 10⁻³，偏心率为 0.05 和 0.10。外行星初始半长轴为 2.3。原脚本给出完整初值。",
+    "operation": "用 compare_orbits.py 以 IAS15 产生五个共同时刻的数值参照，再把 WHFast 的固定步长设为 2π/16、2π/32、2π/64。所有计算先移到质心系，输出时相减得到同一颗内行星相对恒星的位置。",
+    "output": "CSV 的 15 行同时给出位置差模与相对能量误差。到 t=50×2π，三种步长的位置差依次为 0.001856、0.000451、0.000112，单位是初始内行星半长轴。",
+    "check": "先固定同一历元比较三列步长，再固定步长看五个时刻。16 步那一组到终点的相对能量误差约 2.22×10⁻⁸，与位置差的变化幅度不成比例。不同输出时刻的最后一行不能直接相减。",
+    "limit": "2π 是脚本的时间标尺，这组初值描述教学系统。WHFast 假定中心天体引力占主导。近距离相遇会破坏该近似，IAS15 也是数值参照，观测星历和严格解析真值须另取。",
+    "status": "本站用 REBOUND 4.4.10 原生运行两个积分器。",
+    "sources": [
+      {
+        "label": "作者的 WHFast 教程与近遇限制",
+        "url": "https://rebound.hanno-rein.de/ipython_examples/WHFast/"
+      },
+      {
+        "label": "作者公开的 WHFast 论文全文",
+        "url": "https://arxiv.org/abs/1506.01084"
+      },
+      {
+        "label": "REBOUND 源码与许可",
+        "url": "https://github.com/hannorein/rebound"
+      }
+    ],
+    "files": [
+      {
+        "label": "15 组位置与能量差 · CSV",
+        "path": "data/software-cases/orbit-comparison.csv"
+      },
+      {
+        "label": "复算程序 · Python",
+        "path": "data/software-cases/compare_orbits.py"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "rtklib",
+    "caseTitle": "静止测站的 115 个单点解",
+    "family": "轨道与测量",
+    "question": "天线固定在同一处，为什么一小时的解算高度仍有十多米起伏？",
+    "input": "开发者的站号 0759 测试数据由日本国土地理院提供，RINEX 2.10。07590920.05o 含观测值，07590920.05n 含广播星历，采样间隔 30 s。文件头的历元采用 GPST。",
+    "operation": "下载项目的两份原文件，运行 rnx2rtkp -t -p 0 -o station0759.pos 07590920.05o 07590920.05n。模式 0 是单点定位。打开文本表，保留列名，依次读 Q、ns、height(m) 和 sdu(m)。",
+    "output": "原生输出 115 条，Q 均为 5。36 条用了 7 颗卫星，78 条用了 6 颗，1 条用了 5 颗。解算椭球高从 81.1794 m 到 97.0361 m，最后一条在 00:57:00 GPST。",
+    "check": "首条解的 ns=7、height=83.8246 m。把实际有解的历元与文件头 00:00:00 至 00:59:30 的输入区间分别统计。sdu 是解给出的垂直方向精度估计。用末条离首条的高差代替 sdu 会得到另一个量。",
+    "limit": "Q=5 表示广播星历单点解，和载波整周模糊度固定解的 Q=1 分开解读。此处的高度相对 WGS 84 椭球，和相对平均海平面的正高之间还差大地水准面改正。",
+    "status": "本站用作者发布的 rnx2rtkp 2.4.2 实算，保留带原始表头的 .pos。",
+    "sources": [
+      {
+        "label": "站 0759 原始 RINEX 文件",
+        "url": "https://github.com/tomojitakasu/RTKLIB/tree/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/test/data/rinex"
+      },
+      {
+        "label": "RTKLIB 2.4.2 操作手册",
+        "url": "https://github.com/tomojitakasu/RTKLIB/blob/71db0ffa0d9735697c6adfd06fdf766d0e5ce807/doc/manual_2.4.2.pdf"
+      },
+      {
+        "label": "开发者源代码与使用条件",
+        "url": "https://github.com/tomojitakasu/RTKLIB"
+      }
+    ],
+    "files": [
+      {
+        "label": "测站原生解 · POS",
+        "path": "data/software-cases/station0759.pos"
+      },
+      {
+        "label": "两份原文件校验值 · JSON",
+        "path": "data/software-cases/results.json"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "esa-pykep",
+    "caseTitle": "在同一历元核对地球与火星的端点",
+    "family": "轨道与测量",
+    "question": "地火转移弧的出发速度和地球当天的公转速度，是否在相同的坐标和单位下？",
+    "input": "采用 ESA 教程的低精度日心星历 jpl_lp。出发历元为 MJD2000 4340.0，飞行时间 280.22 d。地球取出发日，火星取到达日，两个历元分别留下行星的位置和速度。",
+    "operation": "按官方笔记本建立 earth 与 mars，分别调用 eph(t0) 和 eph(t0+tof_days)。把两端位置、MU_SUN 与 tof_days×DAY2SEC 送入 lambert_problem。保留 lp.v0[0] 和 lp.v1[0] 的向量，再与相应端点的行星速度相减。",
+    "output": "同一张表包含日心出发速度、日心到达速度，以及两端分别相对行星的速度差。PyKEP 的示例以 m 和 s 表示输入，出表为 km/s 时统一缩小 1000 倍。",
+    "check": "把默认类例题 r₀=(1,0,0)、r₁=(0,1,0)、μ=1、飞行时间 π/2 单独运行。顺行零圈解的起始速度应接近 (0,1,0)。先检查这个有解析解的例子，再去解释地火图上的箭头。",
+    "limit": "端点速度差属于日心二体转移与低精度行星星历。行星附近的停泊轨道、捕获、修正机动和导航不确定度需要另外建模。此教程按 PyKEP 3.x API 编写，2.x 的方法名不同。",
+    "status": "依据 ESA 原始笔记本整理，四分之一圆周给出可独立复核的解析值。",
+    "sources": [
+      {
+        "label": "ESA 地火转移原始绘图例程",
+        "url": "https://esa.github.io/pykep/notebooks/plotting.html"
+      },
+      {
+        "label": "Lambert 类、默认算例与速度字段",
+        "url": "https://esa.github.io/pykep/lambert.html"
+      },
+      {
+        "label": "ESA 源码许可",
+        "url": "https://github.com/esa/pykep/blob/master/COPYING"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "code-aster",
+    "caseTitle": "裂纹算例的两个能量释放率",
+    "family": "结构与耦合",
+    "question": "同一张结构网格，用应变能和裂口位移推得的断裂参数为何会略有不同？",
+    "input": "取 EDF 的 forma05b.comm、forma05b.mmed 和 forma05b.export。命令文件设裂纹长 a=0.1 m、宽度 W=1 m、拉应力 10 MPa、弹性模量 210 GPa、泊松比 0.3，模型为二维平面应变 D_PLAN。",
+    "operation": "按 export 里的编号把 MED 网格送到逻辑单元 20，运行原测试。先查 MECA_STATIQUE 的载荷和对称边界，再对照 CALC_G 积分以及 POST_K1_K2_K3 的裂口位移外推。保留命令文件里的 h 与两圈积分半径。",
+    "output": "原测试的回归值为 G=192.5113 J/m²（CALC_G）和 193.0088 J/m²（位移外推）。按同一脚本的有限宽板修正式可得约 191.4 J/m²，两种提取方法分别设置允许误差。",
+    "check": "在 .mess 中找两张 G 表和各自的 TEST_TABLE，核对比较对象是解析近似还是此前计算值。把裂尖积分半径改动前后都留档。只盯裂尖一个节点的应力，容易把网格引起的峰值当成收敛结果。",
+    "limit": "这道验证题采用单边裂纹、线弹性和指定对称条件。系数多项式的几何假设随试件而变。外观相似的三维接头或塑性材料需要重新选本构、边界与验证基准。",
+    "status": "表中数字来自 EDF 公开回归算例，解析参照可由给出的几何和材料独立重算。",
+    "sources": [
+      {
+        "label": "EDF 原始命令、参考公式与回归断言",
+        "url": "https://gitlab.com/codeaster/src/-/raw/main/astest/forma05b.comm"
+      },
+      {
+        "label": "原算例的单元号与输入清单",
+        "url": "https://gitlab.com/codeaster/src/-/raw/main/astest/forma05b.export"
+      },
+      {
+        "label": "原始 MED 网格",
+        "url": "https://gitlab.com/codeaster/src/-/blob/main/astest/forma05b.mmed"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "precice",
+    "caseTitle": "两侧求解器在接缝上交换什么",
+    "family": "结构与耦合",
+    "question": "两个求解器各算半块板，怎样检验它们交换温度与热流后的整场误差？",
+    "input": "preCICE 的 partitioned-heat-conduction 把 [0,2]×[0,1] 的矩形沿 x=1 切开。配置文件约定 Temperature 与 Heat-Flux 两个字段。示例源文件给出了随位置和时间变化的制造解与体热源。",
+    "operation": "分别在 dirichlet-fenics 与 neumann-fenics 两个目录启动 run.sh。左侧读取界面温度并写出热流，右侧读取热流并回送温度。保留两边的配置、各自的迭代记录，以及同一时间窗的场输出。",
+    "output": "打开 Dirichlet.pvd、Neumann.pvd 及对应的 ref、error 场。先看界面两边温度是否连续，再比较整域误差随时间演化。XML 中为两个交换字段分别指定了相对收敛阈值。",
+    "check": "使用原始 FEniCS 示例的 1+x²+αy²+βt 解作点值检查。若迭代日志显示收敛而界面两侧仍有明显误差，先核对所读物理量、界面法向与输出时刻，再调整阈值。",
+    "limit": "耦合残差描述的是参与者之间的迭代变化。空间离散、时间步进和场映射仍能给出各自的误差。适配器要使用共同可交换的字段，求解器本身还须单独安装。",
+    "status": "按 preCICE 教程与其实际配置整理，制造解由作者提供。",
+    "sources": [
+      {
+        "label": "两侧的启动方式、几何及误差输出",
+        "url": "https://precice.org/tutorials/partitioned-heat-conduction/"
+      },
+      {
+        "label": "交换字段和收敛准则 XML",
+        "url": "https://raw.githubusercontent.com/precice/tutorials/develop/partitioned-heat-conduction/precice-config.xml"
+      },
+      {
+        "label": "FEniCS 端的方程、制造解与符号",
+        "url": "https://github.com/precice/tutorials/blob/develop/partitioned-heat-conduction/solver-fenics/heat.py"
+      },
+      {
+        "label": "OpenFOAM 与 deal.II 风机耦合研究",
+        "url": "https://research.uni-hannover.de/en/publications/computational-fluidstructure-interaction-towards-simulating-large/"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "ansys-zemax",
+    "caseTitle": "单片透镜的视场与光斑",
+    "family": "光学与成像",
+    "question": "中心像点已对焦，在视场边缘还有多少几何弥散？改变焦平面后谁受益？",
+    "input": "按 Ansys 单片透镜教程建顺序光学系统。目标焦距 100 mm，F/4，玻璃 N-BK7，波长 632.8 nm，中心厚度允许 2 至 12 mm。物在无穷远，角视场取 0°、3.5° 和 5°。",
+    "operation": "从教程的初始表面处方建立 System Explorer 与 Lens Data Editor。打开 Standard Spot Diagram，保存各视场的 RMS 半径，再在 Quick Focus 中选径向光斑和质心参考，更新焦平面后重算三处。",
+    "output": "保存三行视场表、优化前后两张点列图及所用单位。每行标上视场、RMS 半径、参考点。若叠加艾里斑圆，另记波长和 F 数，使两版图采用相同绘图比例。",
+    "check": "100 mm 焦距和 F/4 对应 25 mm 入瞳直径。先在设置页把这项读数对齐，再比较光斑。更换质心与主光线参考或更改采样会影响 RMS 值，应保留分析设置。",
+    "limit": "几何点列图回答光线交点的离散程度。接近衍射极限时要查衍射 PSF 或 MTF。单片、单色例也没有给出宽带像质、散射、温漂或装调公差。",
+    "status": "可在公开教程核对处方和设置。复跑需要 OpticStudio 许可。",
+    "sources": [
+      {
+        "label": "原厂单片处方与约束",
+        "url": "https://optics.ansys.com/hc/en-us/articles/42661252179987-How-to-design-a-singlet-lens-Part-1-Setup"
+      },
+      {
+        "label": "原厂点列图与 Quick Focus 分析",
+        "url": "https://optics.ansys.com/hc/en-us/articles/42661948544787-How-to-design-a-singlet-lens-Part-2-Analysis"
+      },
+      {
+        "label": "PSF 与几何、衍射计算口径",
+        "url": "https://optics.ansys.com/hc/en-us/articles/42661723066515-What-is-a-Point-Spread-Function"
+      },
+      {
+        "label": "TESS 团队的 Zemax 光线、CCD 与工程相机实测",
+        "url": "https://dspace.mit.edu/entities/publication/8186b5a1-a784-4d2c-a9e1-cc3c4208a999"
+      },
+      {
+        "label": "Ansys 在线手册的 RMS 类型与参考点",
+        "url": "https://ansyshelp.ansys.com/public/views/secured/zemax/v26103/en/opticstudio_user_guide/OpticStudio_Help/topics/RMS_vs_Field.html"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "mathworks-satcom",
+    "caseTitle": "下行链路表里为何有两个信噪指标",
+    "family": "轨道与测量",
+    "question": "对于同一条民用地球观测下行链路，只改变数据率会怎样影响可用余量？",
+    "input": "在 Satellite Link Budget Analyzer 建立单条下行链路。记录载频、发射等效全向辐射功率（EIRP）、接收 G/T、带宽、数据率及目标 Eb/N₀。复制一份场景，保持路径和其他输入一致。",
+    "operation": "按 Analyze 导出基准表，再仅将净比特率加倍。比较同一时刻的距离、自由空间损耗、C/N₀、Eb/N₀ 和链路余量。时间变化模式可导出与设置对应的 MATLAB 脚本，同一张结果表也能导出到工作区。",
+    "output": "两份预算表可逐列对齐。若 C/N₀、门限和其他损耗保持不变，数据率翻倍，Eb/N₀ 与该门限定义下的余量应各减约 3.0103 dB。单位 dB-Hz 与 dB 要分列。",
+    "check": "先验证两次的距离和载频一致，再核对 C/N₀ 没变。按 Eb/N₀[dB]=C/N₀[dB-Hz]−10log₁₀(Rb/1 bit·s⁻¹) 复算。若同时更改编码、带宽或门限，差值便不能归因于数据率一项。",
+    "limit": "余量是给定天线、传播与噪声模型下的预测。天气、指向误差、接收机实现和实测吞吐量仍有独立证据要求。应用需要商业许可，示例文档可公开阅读。",
+    "status": "基于 MathWorks 公开示例，3.0103 dB 是单变量解析预期值。",
+    "sources": [
+      {
+        "label": "原厂 Link Budget Analyzer 入门、指标与导出",
+        "url": "https://www.mathworks.com/help/satcom/gs/get-started-with-satellite-link-budget-app.html"
+      },
+      {
+        "label": "链路预算分析与函数目录",
+        "url": "https://www.mathworks.com/help/satcom/link-budget-analysis.html"
+      },
+      {
+        "label": "产品范围、示例及许可入口",
+        "url": "https://www.mathworks.com/products/satellite-communications.html"
+      },
+      {
+        "label": "MATLAB EXPO 工作坊的链路分析原始练习",
+        "url": "https://github.com/MikeMcLernon/SatCom-Workshop-/blob/main/Solution_Exercise3_LinkAnalysis.mlx"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "esa-snap",
+    "caseTitle": "把两期雷达影像放回同一地块",
+    "family": "科学数据处理",
+    "question": "为什么两幅 Sentinel-1 图看起来明暗不同，直接相减未必代表地表变化？",
+    "input": "ESA 教程提供同一轨道方向的 Sentinel-1A IW GRD 双极化产品。先取 2016-02-07 与 03-02 两景。保留完整 SAFE、measurement 和 annotation，校准查找表在产品注记内。",
+    "operation": "在 Graph Builder 按教程串起 Read、ThermalNoiseRemoval、Apply-Orbit-File、Calibration、Terrain-Correction、LinearToFromdB、Subset 与 Write。两次都选 VH，保存 S1.xml，使用同一区域批量处理并配准。",
+    "output": "每期得到有地理坐标的 Sigma0_VH_db 波段，以及能复用的处理图。对着同一地块画时间剖面，再看附近不变区域和产品边缘，有助于分开季节变化、斑点噪声和几何差异。",
+    "check": "先在线性 σ⁰ 图取正值 x，检查 dB 图相应像元是否为 10log₁₀x。时间序列若要计算线性后向散射功率的平均值，先还原线性域再平均。两个 dB 值的算术均值有不同含义。",
+    "limit": "σ⁰、β⁰ 和 γ⁰使用的参考面积不同。将产品都称为「已校准」不足以比较。不同极化、观测几何、DEM 和地形阴影也会影响地块值。教程是作物地表观测实例。",
+    "status": "根据 ESA 发布的实景产品编号、处理图与示例输出编写。",
+    "sources": [
+      {
+        "label": "ESA 的 Sentinel-1 时序处理讲义与产品编号",
+        "url": "https://step.esa.int/docs/tutorials/S1TBX%20Time-series%20analysis%20with%20Sentinel-1.pdf"
+      },
+      {
+        "label": "SNAP 微波工具箱校准算子",
+        "url": "https://step.esa.int/main/wp-content/help/versions/14.0.0/snap-toolboxes/eu.esa.microwavetbx.sar.op.calibration.ui/operators/CalibrationOp.html"
+      },
+      {
+        "label": "SNAP 核心代码与许可",
+        "url": "https://github.com/senbox-org/snap-engine"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "nasa-heasoft",
+    "caseTitle": "筛出 Swift 事件表里的零级事件",
+    "family": "科学数据处理",
+    "question": "一份光子事件表中，哪些计数通过能道与事件等级选择，哪些工作尚未完成？",
+    "input": "取 Swift/XRT 对 GRB 050315 的 PC 模式原始归档产品 sw00111063000xpcw4po_cl.evt.gz（已经清洗的事件表）。EVENTS 含 7,330 行，字段有 TIME、X、Y、PI 与 GRADE，时间系统为 TT。",
+    "operation": "先用 ftlist 查看 EVENTS 的列。执行 ftselect 'sw00111063000xpcw4po_cl.evt.gz[EVENTS]' grade0.fits 'PI>=30 && PI<=1000 && GRADE==0'，再读取新表 NAXIS2。命令中的引号把表达式完整交给 FTOOLS。",
+    "output": "符合这条谓词的事件为 5,386 条。新表保留事件级数据，可以继续按天空位置和时间区间筛选。随站原文件与 NASA 归档的观测号均为 00111063000。",
+    "check": "把筛选改成只用 GRADE==0 后，入选行数应不小于 5,386。ftselect 默认复制其他扩展，应另查 GTI、曝光与筛选历史。该数字是整张事件表按条件计数，统计源光变还需源区、背景和曝光校正。",
+    "limit": "PI 是标定能道，GRADE 表示事件形态。ftselect 做行筛选，不执行 XRT 仪器校准，也不自动重算筛选后某个空间区域的有效曝光。具体校准文件与任务软件版本应随结果记下。",
+    "status": "本站用 Astropy 7.2.4 从原 FITS 独立得到 7,330 和 5,386。命令语法依 HEASoft 手册。",
+    "sources": [
+      {
+        "label": "NASA ftselect 的参数和扩展复制规则",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/ftselect.html"
+      },
+      {
+        "label": "NASA ftlist 表头与数据列检查",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/help/ftlist.html"
+      },
+      {
+        "label": "Swift GRB 050315 的任务记录",
+        "url": "https://heasarc.gsfc.nasa.gov/docs/swift/archive/grbsummary/grb_pages/2005/grb050315/grb050315.html"
+      },
+      {
+        "label": "HEASARC 原始观测目录",
+        "url": "https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2005_03/00111063000/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Swift 清洗事件 · FITS.GZ",
+        "path": "data/swift-grb050315/sw00111063000xpcw4po_cl.evt.gz"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "stsci-jwst",
+    "caseTitle": "NIRCam 的一次曝光怎样成为计数率图",
+    "family": "科学数据处理",
+    "question": "同一次 JWST 红外曝光中，rate 与 rateints 两份 FITS 为什么具有不同维度？",
+    "input": "STScI 的 NIRCam Imaging 笔记本提供项目 02739 的演示下载。可选 jw02739001002_02105_00001_nrca2_uncal.fits，对应短波 F200W。原始 ramp 按 integration 和 group 组织，另记 CRDS 参考文件上下文。",
+    "operation": "只选一个探测器的一次曝光，按教程运行 Detector1Pipeline。读取输出的 EXTNAME、SCI 的维度、NINTS 和 BUNIT，再检查 DQ 与校准步骤状态。按所用模式和输出选项保存逐 integration 的产品。",
+    "output": "*_rate.fits 是每次曝光的二维计数率图。*_rateints.fits 保留各次 integration 的计数率平面，多一个沿 integration 的维度。输出还有误差和数据质量扩展，斜率对应 DN/s。",
+    "check": "检查 rateints 的 integration 数目与当前文件覆盖的积分段是否一致。坏像元、跳变和丢组会影响拟合，用同一位置的 SCI 与 DQ 一起检查。对比两次重处理时要同时对齐软件版本和 CRDS 上下文。",
+    "limit": "第一阶段完成探测器层校正与斜率拟合。通量定标、天空坐标和重采样取决于后续阶段及观测类型。分段的时序观测应按其实际 integration 范围处理。",
+    "status": "依据 STScI 发布的真实曝光笔记本、流水线和文件格式说明编写。",
+    "sources": [
+      {
+        "label": "STScI 的 NIRCam 实测数据处理笔记本",
+        "url": "https://github.com/spacetelescope/jwst-pipeline-notebooks/blob/main/notebooks/NIRCAM/Imaging/JWPipeNB-nircam-imaging.ipynb"
+      },
+      {
+        "label": "JWST 第一阶段各校准步骤",
+        "url": "https://jwst-docs.stsci.edu/jwst-science-calibration-pipeline/stages-of-jwst-data-processing/calwebb_detector1"
+      },
+      {
+        "label": "时序曝光、计数率和扩展维度",
+        "url": "https://jwst-docs.stsci.edu/jwst-science-calibration-pipeline/key-differences-for-jwst-time-series-observations"
+      },
+      {
+        "label": "流水线代码的使用条件",
+        "url": "https://github.com/spacetelescope/jwst/blob/main/LICENSE"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "stsci-stpsf",
+    "caseTitle": "一个点源在四个 FITS 扩展里是什么样",
+    "family": "光学与成像",
+    "question": "要与 NIRCam 的校准图像比较，应该挑过采样的衍射图还是探测器采样的图？",
+    "input": "使用 STScI 发布的 STPSF 数据包，建立 NIRCam，选 F200W。记录探测器、场点、滤镜、波前光程差（OPD）文件与日期。视场取 51 个探测器像素，过采样取 2。",
+    "operation": "设置 nrc=stpsf.NIRCam()、nrc.filter='F200W'，调用 nrc.calc_psf(fov_pixels=51, oversample=2)。把返回的 HDUList 写入 FITS，依次读 EXTNAME、像素尺度与 OVERSAMP，用同一角尺度查看中心和衍射翼。",
+    "output": "OVERSAMP、OVERDIST 各为 102×102。DET_SAMP、DET_DIST 各为 51×51。前者表示过采样，后者按探测器像素采样。带 DIST 的产品采用相应几何畸变等模型，和校准曝光比较时先选相同采样。",
+    "check": "把 oversample 从 2 改为 4，探测器采样扩展仍应是 51×51。计算同一角半径内的能量比例，并记下归一化与裁切视场。直接数亮斑跨了几个数组像素，会把采样倍率也算成像质变化。",
+    "limit": "模型受滤镜、源光谱、视场位置和所用波前状态制约。实拍星像还带有噪声与姿态等影响。有限视场会漏掉衍射翼，所有像素简单求和不能充当绝对光度标定。",
+    "status": "扩展与尺寸按 STScI 的输出定义推得，网页未把合成 PSF 当成实测曝光。",
+    "sources": [
+      {
+        "label": "STPSF 输出扩展、过采样与归一化示例",
+        "url": "https://stpsf.readthedocs.io/en/latest/usage.html"
+      },
+      {
+        "label": "STScI 的波前模型与观测配置说明",
+        "url": "https://jwst-docs.stsci.edu/jwst-observatory-characteristics/optics-performance-stability/stpsf-formerly-webbpsf"
+      },
+      {
+        "label": "STPSF 源码与许可",
+        "url": "https://github.com/spacetelescope/stpsf"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "su2",
+    "caseTitle": "从残差表读回翼型的马赫数场",
+    "family": "网格与流场",
+    "question": "一张跨声速流场图的亮带来自哪些网格节点，迭代究竟停在了哪里？",
+    "input": "取 SU2 v8.6.0 QuickStart 的 inv_NACA0012.cfg 与 mesh_NACA0012_inv.su2。二维无黏 Euler 算例采用 NACA 0012，来流马赫数 0.80、迎角 1.25°，对流项使用 JST 格式。",
+    "operation": "从官方同一标签取配置与网格，运行 SU2_CFD。打开 history.csv，按 Inner_Iter 查看 rms[Rho]。将随站的 su2-flow.vtu.gz 解压，在 ParaView 读取点数据 Mach，用 Contour 取 Mach=1，再与本站图中的声速边界对照。",
+    "output": "原生 VTU 保存 5,233 个节点和 10,216 个三角单元，最大节点马赫数约 1.38391。残差记录由 0 到 170 共 171 行，末行 rms[Rho] 为 −8.009306647（十进对数）。",
+    "check": "先核对点数、单元数、Mach 字段类型和残差最后一行。节点最大值可直接由原数据求得，渲染图上的色带已做插值。比较参数变化时保留同一网格与采样位置。",
+    "limit": "残差降低说明这一次离散方程的迭代变化达到设定条件。该算例忽略黏性，单一网格不能估算离散误差。需要阻力或边界层结果时须另外设计有黏性与网格收敛验证。",
+    "status": "本站从 SU2_CFD 8.6.0 的原始 VTU 与残差表重新核查。",
+    "sources": [
+      {
+        "label": "SU2 官方翼型算例与方程",
+        "url": "https://su2code.github.io/docs_v7/Quick-Start/"
+      },
+      {
+        "label": "8.6.0 输入配置",
+        "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/QuickStart/inv_NACA0012.cfg"
+      },
+      {
+        "label": "8.6.0 计算网格",
+        "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/QuickStart/mesh_NACA0012_inv.su2"
+      }
+    ],
+    "files": [
+      {
+        "label": "节点与体单元场 · VTU.GZ",
+        "path": "data/software-cases/su2-flow.vtu.gz"
+      },
+      {
+        "label": "171 行原生残差 · CSV",
+        "path": "data/software-cases/su2-history.csv"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "gmsh",
+    "caseTitle": "光学转接环里的四面体",
+    "family": "网格与流场",
+    "question": "在屏幕上看到的孔，是否真的从三维体网格中切掉了材料？",
+    "input": "下载本站的 optical-ring.geo。基座外半径 55 mm，通光孔半径 29 mm，上下两端还有螺栓孔。OpenCASCADE 布尔操作先合并实体再挖孔，尺寸以 mm 表述。",
+    "operation": "用 Gmsh 4.14.1 执行 gmsh -3 optical-ring.geo -format msh4。打开生成的 .msh，隐藏表面单元后查看剖面。按四面体各面出现的次数区分相邻单元共享的内面与只出现一次的外表面。",
+    "output": "发布的 MSH 4.1 文件有 1,761 个节点、5,408 个一次四面体。由四面体边界提取得到 3,380 个三角面，其中包括螺栓孔内壁和通光孔内壁。网页剖切的是这同一批单元。",
+    "check": "对每个单元计算有向体积，核对节点顺序一致且体积为正。只截取显示而未改变原模型时，原始单元总数应不变。换 Gmsh 版本与网格算法后应重新记录单元数。",
+    "limit": "这是供教学的原创几何与网格，尚未分配材料、接触、约束和载荷。节点全为正体积是拓扑检查的一部分，局部形状质量和真实公差还需独立验证。",
+    "status": "本站逐单元核验原生 MSH 的正体积、边界面和网页剖切数据。",
+    "sources": [
+      {
+        "label": "Gmsh 三维算法、MSH 和 OpenCASCADE 文档",
+        "url": "https://gmsh.info/doc/texinfo/gmsh.html"
+      },
+      {
+        "label": "Gmsh 官方项目与软件许可",
+        "url": "https://gmsh.info/"
+      }
+    ],
+    "files": [
+      {
+        "label": "带孔几何 · GEO",
+        "path": "data/tool-atlas/optical-ring.geo"
+      },
+      {
+        "label": "原始三维网格 · MSH",
+        "path": "data/tool-atlas/optical-ring.msh"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "spice",
+    "caseTitle": "把 MRO 的惯性位置落在火星地面",
+    "family": "轨道与测量",
+    "question": "同一行轨道器位置，如何还原成火星表面的星心纬度与东经？",
+    "input": "取本站 2024-01-01 至 01-02 的 289 行 MRO 火星中心 J2000 几何状态。CSV 同时给出 JDTDB、km 与 km/s。使用 NAIF 的 pck00011.tpc 读取火星定向。",
+    "operation": "把 JDTDB 换为距 J2000 的 TDB 秒，使用 pxform('J2000','IAU_MARS',et) 左乘位置，再用 reclat 取半径、经纬度。角度转换为度，经度统一到 [0,360)。每行用自己的历元。",
+    "output": "第一行星心距离 3636.433414 km，东经 18.643066°，星心纬度 −52.707013°。24 小时后为 3631.595935 km、198.714022°E、−66.813057°。两组数值均可由归档 CSV 重算。",
+    "check": "旋转前后的向量模长应一致。将火星体固向量逆旋转回应得到原始位置，首尾两组都要检查。若轨迹在 0° 经线跳变，先检查经度取值范围再连线。",
+    "limit": "pxform 的 3×3 矩阵只变换位置。完整速度变换需要 sxform 的状态矩阵。这里的星心纬度和椭球大地纬度、星心距离和相对地面的高度分别采用不同定义。",
+    "status": "本站用 pck00011.tpc 与 CSPICE 重新计算首尾坐标。",
+    "sources": [
+      {
+        "label": "NAIF 行星定向核 pck00011",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc"
+      },
+      {
+        "label": "CSPICE 的位置旋转 pxform",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/pxform_c.html"
+      },
+      {
+        "label": "CSPICE 的状态变换 sxform",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/sxform_c.html"
+      },
+      {
+        "label": "JPL Horizons 参考系与时间约定",
+        "url": "https://ssd.jpl.nasa.gov/horizons/manual.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "289 个状态 · CSV",
+        "path": "data/mro-2024/states.csv"
+      },
+      {
+        "label": "Horizons 原始响应 · TXT",
+        "path": "data/mro-2024/horizons.txt"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  },
+  {
+    "id": "gdal",
+    "caseTitle": "珠江口两块窗口的缺测差了多少",
+    "family": "科学数据处理",
+    "question": "同一景 Landsat 7 影像，边缘的黑条和水域中的暗像元如何分开统计？",
+    "input": "使用珠江口 2006-12-20 的两块 384×384 GeoTIFF。由同一 L2SP 地表反射率产品裁出，中心窗口从原景列 3400 行 4600 起，东侧窗口从列 6250 行 4600 起。另有 QA_PIXEL 及 QA_RADSAT 波段。",
+    "operation": "用 gdalinfo -json east.tif 与 center.tif 核对五个波段顺序、投影 EPSG:32649 和 30 m 像元。单独读第 4 波段 QA_PIXEL，对每个整型值检查第 0 位。统计填值像元后再处理反射率。",
+    "output": "两个窗口都是 147,456 个像元。中心窗口仅 40 个填值，东侧有 58,716 个。对非填值像元检查 QA 第 7 位，两处水体标记分别为 25,243 和 2,078。水体来自 QA 的水位标记，不能靠影像亮度阈值代替。",
+    "check": "第 4 波段应用位运算，不套用地表反射率的 DN×0.0000275−0.2。逐个位置对读质量标记和反射率。放大器对显示颜色的拉伸不会改变 TIFF 里的整数或质量位。",
+    "limit": "填值包括该像元缺少观测的情形。仅凭第 0 位无法判定成因是 SLC-off、场景边界还是别的缺测机制。水体标记也不能代替经独立样本验证的水面分类产品。",
+    "status": "两块原生 GeoTIFF、原景标识与逐位计数均随站提供。",
+    "sources": [
+      {
+        "label": "USGS 的 Landsat 质量波段解释",
+        "url": "https://www.usgs.gov/faqs/how-do-i-use-quality-assessment-qa-bands-are-delivered-landsat-products"
+      },
+      {
+        "label": "USGS 地表反射率比例与偏置",
+        "url": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products"
+      },
+      {
+        "label": "GDAL 裁窗与像素偏移",
+        "url": "https://gdal.org/en/stable/programs/gdal_translate.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "东侧窗口 · TIF",
+        "path": "data/landsat7-delta/east.tif"
+      },
+      {
+        "label": "中心窗口 · TIF",
+        "path": "data/landsat7-delta/center.tif"
+      },
+      {
+        "label": "产品与窗口清单 · JSON",
+        "path": "data/landsat7-delta/provenance.json"
+      }
+    ],
+    "reviewedOn": "2026-12-03"
+  }
+]

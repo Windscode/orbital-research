@@ -1,0 +1,103 @@
+{
+  "version": "24.0.0",
+  "releasedOn": "2026-12-03",
+  "baselineCommit": "729bedbc75b23012dce9b8bafa9149eddf5f053c",
+  "browser": "Microsoft Edge",
+  "reviewedRoutes": [
+    "home",
+    "home?exposure=6",
+    "home?exposure=6&view=pixels",
+    "knowledge",
+    "knowledge?view=graph",
+    "resources",
+    "resources?bench=pynastran",
+    "resources?bench=rebound-nbody",
+    "research",
+    "intelligence",
+    "intelligence?view=sources",
+    "intelligence?read=briefing%2Fbennu-sample-ledger",
+    "vehicles",
+    "vehicles?exhibit=external",
+    "vehicles?model=osiris-rex&part=tagsam-arm",
+    "project",
+    "lab",
+    "images"
+  ],
+  "layout": {
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "screenshotsAt": [
+      390,
+      1440
+    ],
+    "observations": "手机、桌面分别检查 16 个界面。另在 320、768、1024 像素宽度检查 17 个入口，页面均无横向溢出。窄屏页首可以横滑导航。"
+  },
+  "evidence": {
+    "agency": {
+      "originalFiles": 44,
+      "webglDraws": 44,
+      "transferredFileBytes": 81204560,
+      "overlapWithLocalAnatomy": 8,
+      "method": "逐件读取发布方 GLB 的 JSON 与文件摘要，在生产预览中请求每个原件，等待解码和 WebGL 绘制，再确认网格计数。"
+    },
+    "anatomy": {
+      "total": 63,
+      "additions": [
+        "osiris-rex",
+        "dawn",
+        "juno",
+        "kepler",
+        "lucy",
+        "insight"
+      ],
+      "newAssemblies": 41,
+      "scale": "在 1440 和 390 像素窗口，量取 Dawn、OSIRIS-REx 俯视投影的横向跨度，比值误差小于 0.01。"
+    },
+    "samcam": {
+      "rawExposuresInWindow": 117,
+      "selected": 14,
+      "contactPairSeparationSeconds": 1.219,
+      "calibratedSample": {
+        "size": [
+          1024,
+          1024
+        ],
+        "firstPixelDisplay": "0.06318150",
+        "middleSelectedDisplay": "0.00441945"
+      },
+      "laboratorySpecimens": [
+        "OREX-803022-0",
+        "OREX-800107-109"
+      ],
+      "method": "比较同区块的官方触地前后图与两份标定曝光，检查 PDS4 标签及 FITS 摘要。用浏览器在图像中心、首像元和两种显示拉伸之间切换。"
+    },
+    "software": {
+      "resources": 112,
+      "fieldCases": 16,
+      "distinctCaseSourcePages": 54,
+      "massAt2mmKg": 0.54,
+      "massAt3mmKg": 0.81,
+      "orbitRows": 15,
+      "gnssEpochs": 115,
+      "su2ResidualRows": 171
+    },
+    "catalog": {
+      "media": 79,
+      "briefings": 36,
+      "intelligenceSources": 71
+    },
+    "initialJs": {
+      "bytes": 435201,
+      "gzipBytes": 142881
+    }
+  },
+  "screenshots": [
+    "docs/screenshots/v24-fieldwork.jpg",
+    "docs/screenshots/v24-mobile.jpg"
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "generatedOn": "2026-12-01",
-  "count": 57,
+  "generatedOn": "2026-12-02",
+  "count": 63,
   "models": [
     {
       "id": "falcon-9",
@@ -2352,6 +2352,339 @@
         {
           "title": "NASA · 科学产品",
           "url": "https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "osiris-rex",
+      "name": "OSIRIS-REx 奥西里斯号",
+      "kind": "probe",
+      "file": "/models/osiris-rex.glb",
+      "preview": "/models/osiris-rex.webp",
+      "record": "/models/osiris-rex.json",
+      "bytes": 494424,
+      "groups": [
+        "body",
+        "solar",
+        "tagsam-arm",
+        "tagsam-head",
+        "src",
+        "ocams",
+        "hga"
+      ],
+      "sources": [
+        {
+          "title": "NASA · 2023 返回新闻资料包，第 13 页外廓与返回舱剖图",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
+        },
+        {
+          "title": "NASA · 发射资料包，仪器甲板标注图",
+          "url": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
+        },
+        {
+          "title": "NASA · TAG 期间太阳翼的避碰姿态",
+          "url": "https://www.nasa.gov/missions/nasas-osiris-rex-begins-its-countdown-to-tag/"
+        },
+        {
+          "title": "NASA · SamCam 在 2020 年 10 月 20 日拍摄的触地序列",
+          "url": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/"
+        },
+        {
+          "title": "NASA · StowCam 记录取样头入舱",
+          "url": "https://www.nasa.gov/image-article/osiris-rex-midst-of-sample-stowage/"
+        },
+        {
+          "title": "PDS · OCAMS 辐射定标与反射率产品集",
+          "url": "https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.ocams%3Adata_calibrated"
+        },
+        {
+          "title": "NASA · 任务时序",
+          "url": "https://science.nasa.gov/mission/osiris-rex/in-depth/"
+        },
+        {
+          "title": "NASA NTRS · 科学仪器外部隔热包覆与整机照片",
+          "url": "https://ntrs.nasa.gov/api/citations/20190029271/downloads/20190029271.pdf#page=7"
+        },
+        {
+          "title": "NASA · 对照用的原始三维外观模型",
+          "url": "https://science.nasa.gov/resource/osiris-rex-3d-model/"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "dawn",
+      "name": "Dawn 黎明号",
+      "kind": "probe",
+      "file": "/models/dawn.glb",
+      "preview": "/models/dawn.webp",
+      "record": "/models/dawn.json",
+      "bytes": 623464,
+      "groups": [
+        "body",
+        "solar",
+        "hga",
+        "fc",
+        "vir",
+        "grand",
+        "ion-thrusters"
+      ],
+      "sources": [
+        {
+          "title": "NASA · 机体、天线和太阳翼尺寸",
+          "url": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+        },
+        {
+          "title": "Airbus Netherlands · 光伏阵列制造方的翼板配置",
+          "url": "https://airbusdefenceandspacenetherlands.nl/nl/project/dawn/"
+        },
+        {
+          "title": "NASA · FC、VIR 与 GRaND 科学载荷",
+          "url": "https://science.nasa.gov/mission/dawn/technology/science-payload/"
+        },
+        {
+          "title": "PDS · 谷神星 FC2 定标图像 RDR",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DAWN-A-FC2-3-RDR-CERES-IMAGES-V1.0"
+        },
+        {
+          "title": "NASA · 黎明号任务回顾与结束原因",
+          "url": "https://science.nasa.gov/mission/dawn/toolkit/end-of-mission/"
+        },
+        {
+          "title": "NASA · 任务概况与飞行时间表",
+          "url": "https://science.nasa.gov/mission/dawn/toolkit/quick-facts/"
+        },
+        {
+          "title": "NASA 影像馆 · Dawn 的太阳翼完成单侧展开",
+          "url": "https://images.nasa.gov/details/KSC-07pd1268"
+        },
+        {
+          "title": "NASA · 取景相机的八位滤镜轮与探测器",
+          "url": "https://science.nasa.gov/mission/dawn/technology/fc-instrument/"
+        },
+        {
+          "title": "NASA · 对照用的原始三维外观模型",
+          "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Dawn"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "juno",
+      "name": "Juno 朱诺号",
+      "kind": "probe",
+      "file": "/models/juno.glb",
+      "preview": "/models/juno.webp",
+      "record": "/models/juno.json",
+      "bytes": 328820,
+      "groups": [
+        "body",
+        "solar",
+        "mag",
+        "hga",
+        "vault",
+        "junocam"
+      ],
+      "sources": [
+        {
+          "title": "NASA/JPL · 入轨资料包，构型、电源和不同工作阶段自旋率",
+          "url": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+        },
+        {
+          "title": "NASA NTRS · Connerney 等的 MAG 仪器论文，探头位置与固有采样率",
+          "url": "https://ntrs.nasa.gov/citations/20170004856"
+        },
+        {
+          "title": "NASA · 朱诺号仪器与展开外廓",
+          "url": "https://science.nasa.gov/mission/juno/"
+        },
+        {
+          "title": "NASA/JPL · 入轨资料包，第 65 页起磁强计与成像系统",
+          "url": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65"
+        },
+        {
+          "title": "PDS · JNO-J-3-FGM-CAL-V1.0 定标磁场矢量",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=JNO-J-3-FGM-CAL-V1.0"
+        },
+        {
+          "title": "NASA · JunoCam 公共影像与处理者署名",
+          "url": "https://science.nasa.gov/gallery/junocam-images/"
+        },
+        {
+          "title": "NASA · 近木点飞行记录",
+          "url": "https://science.nasa.gov/mission/juno/juno-orbits/"
+        },
+        {
+          "title": "NASA 影像馆 · Juno 太阳翼外端的磁强计伸杆",
+          "url": "https://images.nasa.gov/details/KSC-2011-3989"
+        },
+        {
+          "title": "NASA · 对照用的原始三维外观模型",
+          "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Juno%20%28A%29"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "kepler",
+      "name": "Kepler 开普勒空间望远镜",
+      "kind": "telescope",
+      "file": "/models/kepler.glb",
+      "preview": "/models/kepler.webp",
+      "record": "/models/kepler.json",
+      "bytes": 348388,
+      "groups": [
+        "body",
+        "baffle",
+        "solar",
+        "corrector",
+        "primary",
+        "focal-plane"
+      ],
+      "sources": [
+        {
+          "title": "NASA/JPL · 2009 发射资料包，第 7、21、23 页",
+          "url": "https://www.jpl.nasa.gov/news/press_kits/Kepler-presskit-2-19-smfile.pdf"
+        },
+        {
+          "title": "NASA NTRS · Kepler Instrument Handbook，光学系统与焦面",
+          "url": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+        },
+        {
+          "title": "MAST · Kepler Data Processing Handbook，第 5 章焦面模块编号",
+          "url": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19081-002-KDPH.pdf#page=103"
+        },
+        {
+          "title": "MAST · Kepler 逐星测光、目标像元与全帧影像",
+          "url": "https://archive.stsci.edu/missions-and-data/kepler"
+        },
+        {
+          "title": "NASA · 开普勒与 K2 任务时间线",
+          "url": "https://science.nasa.gov/mission/kepler/in-depth/"
+        },
+        {
+          "title": "NASA LLIS · 固定太阳板、遮光筒与机体布置",
+          "url": "https://llis.nasa.gov/lesson/8402"
+        },
+        {
+          "title": "MAST · 像素响应函数及焦平面几何标定文件",
+          "url": "https://archive.stsci.edu/kepler/ancillary.html"
+        },
+        {
+          "title": "NASA 影像馆 · Kepler 拆除运输保护后的外形",
+          "url": "https://images.nasa.gov/details/KSC-2009-1039"
+        },
+        {
+          "title": "NASA · 对照用的原始三维外观模型",
+          "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Kepler%20%28A%29"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "lucy",
+      "name": "Lucy 露西号",
+      "kind": "probe",
+      "file": "/models/lucy.glb",
+      "preview": "/models/lucy.webp",
+      "record": "/models/lucy.json",
+      "bytes": 363344,
+      "groups": [
+        "body",
+        "array-latched",
+        "array-seam",
+        "hga",
+        "pointing-platform",
+        "llorri",
+        "lralph",
+        "ltes"
+      ],
+      "sources": [
+        {
+          "title": "NASA · Lucy 飞行器额定外廓、光学与热红外仪器",
+          "url": "https://science.nasa.gov/mission/lucy/spacecraft/"
+        },
+        {
+          "title": "NASA · 2023 年 1 月太阳翼展开与锁定状态通报",
+          "url": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/"
+        },
+        {
+          "title": "SwRI 任务团队 · 航天器与仪器指向平台",
+          "url": "https://lucy.swri.edu/mission/Spacecraft.html"
+        },
+        {
+          "title": "PDS · L’LORRI / Dinkinesh 原始影像集合",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewCollection.jsp?identifier=urn%3Anasa%3Apds%3Alucy.llorri%3Adata_dinkinesh_raw"
+        },
+        {
+          "title": "PDS · L’TES 任务档案，含 Dinkinesh 定标数据",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alucy.ltes"
+        },
+        {
+          "title": "NASA · 任务年表及飞越对象",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "NASA 影像馆 · Lucy 地面试验中的折叠翼",
+          "url": "https://images.nasa.gov/details/KSC-20210819-PH-GEB01_0105"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "insight",
+      "name": "InSight 洞察号",
+      "kind": "lander",
+      "file": "/models/insight.glb",
+      "preview": "/models/insight.webp",
+      "record": "/models/insight.json",
+      "bytes": 544064,
+      "groups": [
+        "body",
+        "legs",
+        "solar",
+        "ida",
+        "seis",
+        "wts",
+        "tether"
+      ],
+      "sources": [
+        {
+          "title": "NASA · 着陆器结构、翼展、甲板及机械臂",
+          "url": "https://science.nasa.gov/mission/insight/spacecraft/"
+        },
+        {
+          "title": "NASA/JPL · 防风隔热罩安装的实际影像",
+          "url": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+        },
+        {
+          "title": "NASA/JPL · SEIS 地面影像 PIA23177",
+          "url": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
+        },
+        {
+          "title": "PDS Geosciences Node · SEIS 波形、台站元数据和目录",
+          "url": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm"
+        },
+        {
+          "title": "EarthScope · S0173a 的 QuakeML 到时记录",
+          "url": "https://service.earthscope.org/irisws/mars-event/1/query?eventid=mqs2019jzqa&includearrivals=true"
+        },
+        {
+          "title": "EarthScope · XB.ELYSE 02 的 StationXML 通道方向与仪器响应",
+          "url": "https://service.earthscope.org/fdsnws/station/1/query?net=XB&sta=ELYSE&loc=02&cha=BHU,BHV,BHW&starttime=2019-05-23T02:21:00&endtime=2019-05-23T02:29:00&level=response&format=xml"
+        },
+        {
+          "title": "NASA · 任务年表与终止",
+          "url": "https://science.nasa.gov/mission/insight/"
+        },
+        {
+          "title": "NASA/JPL · 地面平台与一对 RISE 中增益喇叭天线",
+          "url": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+        },
+        {
+          "title": "NASA · 对照用的原始三维外观模型",
+          "url": "https://science.nasa.gov/resource/insight-lander-3d-model/"
         }
       ],
       "classification": "研究示意模型，非制造CAD"

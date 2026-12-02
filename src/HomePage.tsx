@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import './observatory-home.css'
 import './field-home.css'
-import ObservatoryCover from './ObservatoryCover'
+import BennuEdition from './BennuEdition'
 import './observatory-cover.css'
 import { assetUrl } from './assetUrl'
 import { mediaItems } from './media'
@@ -205,7 +205,7 @@ export default function HomePage({
     .filter((m) => !!m)
   return (
     <div className="home-v16 journal17 observatory-home">
-      <ObservatoryCover />
+      <BennuEdition />
       <nav className="home16-paths" aria-label="选择研究入口">
         {paths.map(({ title, description, href, image, Icon }) => (
           <a href={href} key={href}>

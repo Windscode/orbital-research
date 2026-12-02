@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dawn",
+    "name": "Dawn",
+    "display": "黎明号",
+    "span": 19.7,
+    "measure": "两翼端点之间",
+    "feature": "每侧五块太阳翼面板沿一条轴线展开。",
+    "source": "NASA · Dawn Spacecraft",
+    "url": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+  },
+  {
+    "id": "osiris-rex",
+    "name": "OSIRIS-REx",
+    "display": "贝努取样探测器",
+    "span": 6.2,
+    "measure": "双翼平展的整星宽度",
+    "feature": "双翼平展用于比较标称宽度。采样接触时，探测器曾把太阳翼抬成 Y 形。",
+    "source": "NASA · 样品返回资料包，第 13 页",
+    "url": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
+  },
+  {
+    "id": "lucy",
+    "name": "Lucy",
+    "display": "露西号",
+    "span": 15.82,
+    "measure": "标称展开总宽",
+    "feature": "两侧为扇折圆翼。这里采用设计展开宽度，其中一翼在飞行中展开超过 98%，锁定状态另见型号档案。",
+    "source": "NASA · Lucy Spacecraft",
+    "url": "https://science.nasa.gov/mission/lucy/spacecraft/"
+  },
+  {
+    "id": "insight",
+    "name": "InSight",
+    "display": "洞察号",
+    "span": 6,
+    "measure": "地面构型的双翼展开宽度",
+    "feature": "圆形太阳翼位于着陆平台两侧，地震仪与防风罩部署在平台以外。",
+    "source": "NASA · InSight Spacecraft",
+    "url": "https://science.nasa.gov/mission/insight/spacecraft/"
+  }
+]
