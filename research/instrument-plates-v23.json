@@ -11,7 +11,7 @@
       "caption": "NACA 0012 翼型，来流马赫数 0.80，迎角 1.25°。色带给出局部马赫数，粗白线标出声速边界，深色细线沿求解器输出的速度方向绘制。",
       "credit": "本站运行 SU2 开源项目的官方 Quick Start 教学算例并绘图。",
       "sources": [
-        {"label": "SU2 入门算例", "url": "https://su2code.github.io/docs/Quick-Start/"},
+        {"label": "SU2 官方翼型算例", "url": "https://su2code.github.io/docs_v7/Quick-Start/"},
         {"label": "v8.6.0 配置", "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/QuickStart/inv_NACA0012.cfg", "sha256": "4622a9c53537f781935044c204a5a68e00d90f0a4ececa090a691663f280eefc"},
         {"label": "v8.6.0 计算网格", "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/QuickStart/mesh_NACA0012_inv.su2", "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"}
       ],
