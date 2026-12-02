@@ -693,3 +693,7 @@
     transition: none;
   }
 }
+
+.orbital-loading { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:#101e2d; color:#a6cbd4; min-height:220px; }
+.orbital-loading .orbit-profile { width:clamp(90px,12vw,145px); height:auto; opacity:.7; }
+.orbital-loading span { color:#d1dee6; font-size:13px; }
