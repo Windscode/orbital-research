@@ -18,6 +18,7 @@ import { assetUrl } from './assetUrl'
 import { resourceAccess } from './resourceAccess'
 import { isApplicationEvidence } from './UsageEvidence'
 import marks from '../research/software-marks.json'
+import { items as instrumentPlates, plateAddress } from './instrumentPlates'
 
 const markIndex = new Map(marks.map((m) => [m.id, m]))
 const labels = {
@@ -28,17 +29,13 @@ const labels = {
   data: '公开数据',
   standard: '工程规范',
 }
-function Mark({ r }: { r: Resource }) {
+function Mark({ r, read }: { r: Resource; read: () => void }) {
   const mark = markIndex.get(r.id)
   if (mark)
     return (
-      <a
-        className={'sw-logo sw-logo-' + r.id}
-        href={mark.page}
-        target="_blank"
-        rel="noreferrer"
-        title={mark.owner + ' · 标识来源'}
-        aria-label={'访问' + r.title + '的标识来源'}
+      <button
+        type="button" className={'sw-logo sw-logo-' + r.id}
+        onClick={read} title={r.title} aria-label={'打开' + r.title + '档案'}
       >
         <img
           src={assetUrl('/images/software-marks/' + r.id + '.webp')}
@@ -47,7 +44,7 @@ function Mark({ r }: { r: Resource }) {
           width="76"
           height="38"
         />
-      </a>
+      </button>
     )
   const access = resourceAccess(r)
   const Glyph =
@@ -91,16 +88,18 @@ export function SoftwareRecord({
 }) {
   const [open, setOpen] = useState(false)
   const evidence = r.usageEvidence?.find(isApplicationEvidence)
+  const plate = instrumentPlates.find(p=>p.resourceIds.includes(r.id))
   const access = resourceAccess(r)
   return (
     <article className={'sw-record' + (open ? ' is-open' : '')}>
       <div className="sw-record-line">
-        <Mark r={r} />
+        <Mark r={r} read={read} />
         <div className="sw-record-title">
           <button type="button" onClick={read}>
             {r.title}
           </button>
-          <span>{r.workflow?.slice(0, 2).join(' / ') || r.category}</span>
+          <span>{r.summary}</span>
+          {plate && <a className="sw-case-output" href={plateAddress(plate.id,false)} onClick={()=>requestAnimationFrame(()=>document.querySelector('.tool-gallery')?.scrollIntoView({block:'start'}))}>图版 · {plate.title}</a>}
         </div>
         <span className={'sw-access sw-access-' + access}>
           <i />
@@ -157,6 +156,7 @@ export function SoftwareRecord({
             <button onClick={read}>
               {r.starterWorkflow?.length ? '打开步骤与资料' : '打开完整档案'}
             </button>
+            {markIndex.has(r.id) && <a href={markIndex.get(r.id)!.page} target="_blank" rel="noreferrer">标识来源</a>}
             <a href={r.docsUrl} target="_blank" rel="noreferrer">
               官方文档 <ExternalLink size={12} />
             </a>

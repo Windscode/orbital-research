@@ -83,7 +83,7 @@ function ProjectOverview() {
       <div><p className="pc-dateline">个人研究项目 · C++20 / Unreal Engine 5</p><h1>Aerospace<wbr/>SimUE</h1>
         <h2>地面试验、星载设备仿真与遥测回放</h2>
         <p>AerospaceSimUE 在 C++ 中计算装配的质量、电和热，在 Unreal 编辑器中检查几何、比较材料输入、回放设备记录。工程手记收录了地面钢板拉伸、摆架称重和板卡热响应。每个案例给出试件、观测通道和对应记录，可以沿一条曲线追到数据文件里的那一行。</p>
-        <div className="pc-leading-links"><a href={projectHref('bearing-test')}>读钢板承压试验<ArrowRight size={16}/></a>
+        <div className="pc-leading-links"><button className="pc-read-index" onClick={()=>document.querySelector<HTMLInputElement>('.pc-journal-search input')?.focus()}>查阅工程手记</button><a href={projectHref('bearing-test')}>钢板承压试验</a>
           <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
       </div><ProjectCasePlate/>
     </section>

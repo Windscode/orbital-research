@@ -19,7 +19,10 @@ import {
 } from './graphLayout'
 import type { Relation } from './graphLayout'
 import AtlasChart from './AtlasChart'
+import ConceptSky from './ConceptSky'
 import './knowledge-atlas.css'
+import './concept-sky.css'
+import { assetUrl } from './assetUrl'
 
 type Props = {
   graph: KnowledgeGraphData
@@ -103,6 +106,7 @@ export default function KnowledgeMap({
     (p) => p.a + '/' + p.b === params.get('pair'),
   )
   const list = params.get('display') === 'list'
+  const chord = params.get('display') === 'chord'
   const prereqs = useMemo(
     () => readingOrder(lessons, selected?.id || ''),
     [selected, lessons],
@@ -125,7 +129,7 @@ export default function KnowledgeMap({
       ? graph.edges.filter((e) => scopeIds.has(e.from) && scopeIds.has(e.to))
       : activePair
         ? activePair.edges
-        : allPairs.flatMap((p) => p.edges)
+        : chord ? allPairs.flatMap((p) => p.edges) : graph.edges
   const pairEdges =
     activePair?.edges.filter(
       (e) => relation === 'all' || e.type === relation,
@@ -257,10 +261,10 @@ export default function KnowledgeMap({
           )}
         </div>
         <div className="ka-view-toggle" role="group" aria-label="图谱显示方式">
-          <button aria-pressed={!list} onClick={() => visit({ display: null })}>
-            <Network size={15} />
-            图谱
+          <button aria-pressed={!list && !chord} onClick={() => visit({ display: null })}>
+            <Compass size={15} /> 概念星图
           </button>
+          <button aria-pressed={chord} onClick={() => visit({ display: 'chord' })}><Network size={15}/> 学科弦图</button>
           <button
             aria-pressed={list}
             onClick={() => visit({ display: 'list' })}
@@ -289,6 +293,10 @@ export default function KnowledgeMap({
                 ))}
               </div>
             </div>
+          ) : !chord ? (
+            <ConceptSky graph={graph} domain={domain?.id} selected={selected} pathNodes={routeNodes}
+              pair={activePair && activePair.a + '/' + activePair.b} relation={relation} completed={completed}
+              onNode={chooseNode} onDomain={chooseDomain} onRead={id => {const l=byLesson.get(id);if(l)onRead(l)}}/>
           ) : (
             <AtlasChart
               graph={graph}
@@ -478,14 +486,16 @@ export default function KnowledgeMap({
             </>
           ) : (
             <>
+              {!chord && <button className="sky-field-entry" onClick={()=>chooseNode('event-time-reconstruction')}>
+                <img src={assetUrl('/images/editorial-v23/goldstone-dss14.webp')} alt="金石深空站的 DSS-14 天线 · NASA/JPL-Caltech"/>
+                <span>从一条无线电记录读起</span><strong>事件与接收时刻</strong>
+              </button>}
               <div className="ka-kicker">
                 <Network size={15} />
                 学科分布
               </div>
               <h2>学科索引</h2>
-              <p>
-                色弧进入学科，外缘刻度进入具体笔记。选择弧间的连线可对读两个领域的关系依据。
-              </p>
+              <p>{chord ? '点选色弧查看学科，点选弦线查阅跨学科关系。' : '每颗星对应一篇笔记。选中一个概念，可以沿连线查看先修、耦合和验证关系。'}</p>
               <div
                 className="ka-domain-index"
                 role="group"
@@ -529,7 +539,7 @@ export default function KnowledgeMap({
           )}
         </aside>
       </div>
-      <div className="ka-route-shelf">
+      <div className="ka-route-shelf" id="atlas-routes">
         <Compass size={21} />
         <div>
           <h2>学习路线</h2>

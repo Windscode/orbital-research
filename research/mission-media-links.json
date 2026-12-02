@@ -18,5 +18,13 @@
   "soho-recovery": {
     "title": "SOHO 恢复档案",
     "href": "#/research?view=soho"
+  },
+  "hera": {
+    "title": "Hera 任务沿革",
+    "href": "#/intelligence?view=missions&mission=hera"
+  },
+  "deep-space-network": {
+    "title": "深空通信与旅行者光行时",
+    "href": "#/lab?experiment=light-time"
   }
 }

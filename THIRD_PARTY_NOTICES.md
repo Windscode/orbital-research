@@ -275,3 +275,8 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 软件索引从项目官网、文档或项目维护的仓库取用 18 个标识。页面用于辨认对应的软件，逐项列明权利主体、原始图像与取得时的文件摘要。[标识来源](research/software-marks.json)
 
 工具页的转接环为本站用于展示网格操作的教学几何。可下载 Gmsh 的 `.geo` 几何描述和 `.msh` 原生网格，核对四面体单元与节点。首页太阳的不同颜色为本站对归档灰度影像的显示映射，原始计数和归档出处保留在 SOHO 专题。[Gmsh 项目](https://gmsh.info/) · [EIT 原始文件](https://lasco-www.nrl.navy.mil/lz/level_05/981013/c4/)
+
+## 知识库、任务情报与工程输出图版
+
+- 哈勃释放照片来自 NASA，金石 DSS-14 天线照片来自 NASA/JPL-Caltech。Hera 地面试验照片由 Max Alexander 为 ESA 拍摄，双星全幅来自 ESA 的 Hera AFC。哈勃照片和暗室照片在目录缩略图中裁切显示，影像图鉴可查全幅与署名。[图版及权利记录](research/media-editorial-v23.json)
+- SU2 图版来自本站运行的官方教学算例。MRO 星下轨迹依据 JPL Horizons 状态、NAIF 坐标变换和 USGS MOLA 地形绘制。珠江口图版使用 GDAL 读取 USGS Landsat 7 的近红外、红和绿波段。每幅图附绘制过程、坐标或单位、原始来源与使用说明。[工程输出清单](research/instrument-plates-v23.json)

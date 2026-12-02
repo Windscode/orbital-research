@@ -72,7 +72,7 @@ export default function StudyIndex({
           <span className="study-overline">ORBITAL / RESEARCH</span>
           <h1>研究专题</h1>
           <p>
-            按资料形态查找专题，或输入仪器、任务、文件格式。切换到“资料与结果”可先比较每项研究使用的输入和能检查的输出。
+            从任务日志、仪器原始数据、试验记录和计算模型查阅专题。
           </p>
           <button
             className="study-all-material"
@@ -105,6 +105,7 @@ export default function StudyIndex({
         </div>
       </header>
       <div className="study-index-controls">
+        <label className="mobile-facet">类型<select aria-label="选择研究类型" value={filter} onChange={e=>update(e.target.value,query)}>{groups.map(f=><option key={f}>{f}</option>)}</select></label>
         <div role="group" aria-label="筛选研究类型">
           {groups.map((f) => (
             <button

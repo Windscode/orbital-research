@@ -1,126 +1,9 @@
 import { useId, useState } from 'react'
-import { Antenna, BookOpen, CalendarDays, ScanLine } from 'lucide-react'
+import { Antenna, CalendarDays } from 'lucide-react'
 import type { Briefing } from './types'
-import { assetUrl } from './assetUrl'
 import { intelligenceSources, sourceRoles } from './intelligenceLibrary'
-import bulletin from '../research/mission-bulletins-v20.json'
 
 export const dateOf = (b: Briefing) => b.publishedOn || b.date
-const sourceOf = (key: string) =>
-  bulletin.sources[key as keyof typeof bulletin.sources]
-const channels = [
-  {
-    id: 'pair',
-    label: '双幅对照',
-    note: '左为可见光，右为热红外。右图用伪彩色显示热辐射差异。',
-  },
-  {
-    id: 'afc',
-    label: 'AFC 可见光',
-    note: '可见光记录表面反射的阳光。观察大星体左侧的明亮区域，以及小卫星的受光边缘。',
-  },
-  {
-    id: 'tiri',
-    label: 'TIRI 热红外',
-    note: '热红外图里，小卫星的阴影侧仍有信号。发布图没有温度色标，颜色只能作相对比较。',
-  },
-]
-export function ObservationFront({
-  briefings,
-  onRead,
-}: {
-  briefings: Briefing[]
-  onRead: (b: Briefing) => void
-}) {
-  const mission = bulletin.missions.find((m) => m.id === 'hera')
-  const image = mission?.image,
-    brief = briefings.find((b) => b.id === mission?.briefing)
-  const [channel, setChannel] = useState(0)
-  if (!image || !brief || !mission) return null
-  const source = sourceOf(image.source)
-  const active = channels[channel]
-  return (
-    <section className="id-front" aria-label="Hera 观测影像">
-      <figure className="id-front-plate">
-        <div className="id-instrument-head">
-          <span>
-            <ScanLine size={15} /> HERA / AFC + TIRI
-          </span>
-          <time dateTime="2026-11-09">2026.11.09</time>
-        </div>
-        <div
-          className={'id-instrument-frame channel-' + active.id}
-          aria-live="polite"
-        >
-          <div className="id-instrument-window">
-            <img
-              src={assetUrl(image.src)}
-              width={image.width}
-              height={image.height}
-              alt={
-                channel === 0
-                  ? image.alt
-                  : active.label + '通道中所见的 Didymos 和 Dimorphos'
-              }
-            />
-          </div>
-        </div>
-        <div
-          className="id-instrument-controls"
-          role="group"
-          aria-label="切换观测波段"
-        >
-          {channels.map((c, i) => (
-            <button
-              type="button"
-              key={c.id}
-              onClick={() => setChannel(i)}
-              aria-pressed={channel === i}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-        <figcaption>
-          <span aria-live="polite">{active.note}</span>
-          <a href={source.url} target="_blank" rel="noreferrer">
-            图像 © {image.credit}
-          </a>
-        </figcaption>
-      </figure>
-      <div className="id-front-story">
-        <div className="id-section-label">
-          <i /> 任务观察 <span>/ 行星成像</span>
-        </div>
-        <h2>
-          Hera 镜头下的
-          <br />
-          双小行星
-        </h2>
-        <p>
-          同一对小行星，两台仪器在相隔 11 秒的时间里各拍下一帧。Dimorphos
-          在阳光下显出的轮廓，和热红外图里并不相同。
-        </p>
-        <dl>
-          <div>
-            <dt>成像日期</dt>
-            <dd>11 月 9 日</dd>
-          </div>
-          <div>
-            <dt>任务通报</dt>
-            <dd>11 月 25 日</dd>
-          </div>
-        </dl>
-        <div className="id-front-actions">
-          <button onClick={() => onRead(brief)}>
-            <BookOpen size={16} /> 阅读观测记录
-          </button>
-          <a href="#/intelligence?view=missions&mission=hera">任务沿革</a>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 export function ArchiveCalendar({
   briefings,
@@ -269,10 +152,14 @@ export function SourceFlow({
   type,
   role,
   choose,
+  matches,
+  open,
 }: {
   type: string
   role: string
   choose: (type: string, role: string) => void
+  matches: {id:string;name:string}[]
+  open: (id:string)=>void
 }) {
   const label = useId()
   const resolve = (key: string) => sourceRoles[key] || key
@@ -299,6 +186,7 @@ export function SourceFlow({
             {type === '全部' && !role ? '个已编目来源' : '个来源符合图中选择'}
           </span>
         </div>
+        {matches.length>0 && <div className="flow-examples"><span>匹配来源选读</span>{matches.slice(0,2).map(s=><button key={s.id} onClick={()=>open(s.id)}>{s.name}</button>)}</div>}
         <button
           className="id-flow-reset"
           disabled={type === '全部' && !role}

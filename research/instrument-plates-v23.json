@@ -1,0 +1,65 @@
+{
+  "reviewedOn": "2026-12-02",
+  "plates": [
+    {
+      "id": "su2-mach",
+      "resourceIds": ["su2"],
+      "image": "images/instruments/su2-mach.webp",
+      "pixels": [1440, 900],
+      "sha256": "c169593dd7dae1be2e61cb628476396bf4334aa97bf25e86e2ab46567314ef8d",
+      "title": "翼型跨声速流场",
+      "caption": "NACA 0012 翼型，来流马赫数 0.80，迎角 1.25°。色带给出局部马赫数，粗白线标出声速边界，深色细线沿求解器输出的速度方向绘制。",
+      "credit": "本站运行 SU2 开源项目的官方 Quick Start 教学算例并绘图。",
+      "sources": [
+        {"label": "SU2 入门算例", "url": "https://su2code.github.io/docs/Quick-Start/"},
+        {"label": "v8.6.0 配置", "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/QuickStart/inv_NACA0012.cfg", "sha256": "4622a9c53537f781935044c204a5a68e00d90f0a4ececa090a691663f280eefc"},
+        {"label": "v8.6.0 计算网格", "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/QuickStart/mesh_NACA0012_inv.su2", "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"}
+      ],
+      "method": "SU2_CFD 8.6.0 读取官方配置与网格，二维定常 Euler 方程，JST 空间离散。以 3 个线程计算，密度均方根残差的十进对数在 Inner_Iter=170 时达到 −8.0093。读取 VTK 输出的 5,233 个节点及 10,216 个三角单元，最大节点马赫数 1.38391。色带在单元内按重心坐标插值，流线以局部速度比值积分。翼型边界取自流体网格边界。",
+      "units": "马赫数为局部速度与声速之比，无量纲。",
+      "rights": "本站原创的数值后处理图。SU2 软件使用 GNU LGPL 2.1 或后续版本。",
+      "rightsUrl": "https://su2code.github.io/download.html"
+    },
+    {
+      "id": "mro-groundtrack",
+      "resourceIds": ["spice", "jpl-horizons"],
+      "image": "images/instruments/mro-groundtrack.webp",
+      "pixels": [1440, 900],
+      "sha256": "a37e81e323a8d8872b7c4c2d58759510c4a326c9079ef7cc378b2a26c51f8c37",
+      "title": "火星轨道器的星下轨迹",
+      "caption": "2024 年 1 月 1 日 TDB，火星勘测轨道器每 5 分钟一组状态。左图朝向东经 0°、北纬 14°，右图从北极俯视。橙线为前两小时，点为原采样时刻。",
+      "credit": "轨道数据 NASA/JPL-Caltech（Horizons）；坐标转换 NASA/JPL NAIF；地形 USGS Astrogeology、NASA/GSFC（MGS/MOLA）。本站重投影与配色。",
+      "sources": [
+        {"label": "在线星历、请求参数与归档", "url": "https://ssd.jpl.nasa.gov/horizons/manual.html", "localData": "data/mro-2024/states.json", "sha256": "f6d2c7d7561fd952a7dfb23aaa9272ea6ec89ca9616ed666dec11b0c3b9ebc1f"},
+        {"label": "NAIF 行星定向核", "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc", "sha256": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1"},
+        {"label": "SPICE pxform", "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/pxform_c.html"},
+        {"label": "MOLA 全球地形与权利说明", "url": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_global_color_shaded_relief_463m"},
+        {"label": "USGS 地形浏览图", "url": "https://astrogeology.usgs.gov/ckan/dataset/0c30e797-b7d7-4d06-87c2-d3b01abcd797/resource/c384f456-8182-4e40-94de-727b74dab4ec/download/mars_mgs_colorhillshade_mola_1024.jpg", "sha256": "3adfdc18e8e352157c2616fa973c741e117016d4206d09fc7aa4a0362ad4494c"}
+      ],
+      "method": "289 组火星中心 ICRF 几何状态，截止 1 月 2 日 00:00 TDB。使用 CSPICE N0067 与 SpiceyPy 8.4.0，历元按 JDTDB 计算，逐行调用 pxform('J2000','IAU_MARS',et) 与 reclat 获得星心纬度和东经。相邻方向间作球面插值绘线，底图从 MOLA 浏览图重投影并压缩色阶以衬托轨迹。两幅图均为正射投影，表面颜色属于制图设色。",
+      "units": "几何状态的位置单位为 km；经纬度单位为度。采样间隔为 300 s。",
+      "rights": "轨道叠图由本站绘制；USGS 原始地形产品的 Access Constraints 为 Public domain，Use Constraints 为 None。",
+      "rightsUrl": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_global_color_shaded_relief_463m"
+    },
+    {
+      "id": "landsat-delta",
+      "resourceIds": ["gdal"],
+      "image": "images/instruments/landsat-delta.webp",
+      "pixels": [1440, 900],
+      "sha256": "2a21c67e807fbd73eacb19747c77eb56a246fa96e33a238c5d19f64af6cf011c",
+      "title": "珠江口的近红外河网",
+      "caption": "2006 年 12 月 20 日的 Landsat 7 ETM+，以波段 4、3、2 合成为红、绿、蓝通道。近红外反射较高的植被偏红，暗色水面与沿扫描方向的缺测带可以从形状上分辨。",
+      "credit": "Landsat 7 数据由 U.S. Geological Survey 提供。本站使用 Rasterio/GDAL 裁取原始窗口并制作红外合成。",
+      "sources": [
+        {"label": "单景数据和波段文件", "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LE07_L2SP_122044_20061220_02_T1"},
+        {"label": "USGS Collection 2 地表反射率", "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance"},
+        {"label": "USGS Landsat 7 任务与扫描线校正器", "url": "https://www.usgs.gov/landsat-missions/landsat-7"},
+        {"label": "GDAL 栅格裁切", "url": "https://gdal.org/en/stable/programs/gdal_translate.html"}
+      ],
+      "method": "GDAL 3.12.2（Rasterio 1.5.2），场景 LE07_L2SP_122044_20061220_20200913_02_T1，UTM 49N。零起始列 3000、行 4490 裁取原分辨率 1440×900 样本。QA_PIXEL 的填值位与波段 DN=0 判为缺测，余 1,207,334 个有效像元和 88,666 个缺测像元。反射率按 DN×0.0000275−0.2 还原，每通道独立采用第 1.5 与 98.5 百分位，归一后作 asinh(2.3x)/asinh(2.3) 拉伸。缺测保留深色。近红外原始 TIF 的 SHA-256 为 a02ebc9cd7cfcded913dd0ae8c1c1f2c5ce19a5610ff1a4016126ebb0fa993e5。",
+      "units": "地表反射率无量纲；原生像元 30×30 m，地面窗口 43.2×27.0 km。",
+      "rights": "USGS Landsat 原始数据与据其生成的影像属于公有领域。",
+      "rightsUrl": "https://www.usgs.gov/latest-landsat-newsletter/latest-landsat-december-2024"
+    }
+  ]
+}

@@ -19,5 +19,6 @@ import './data-study.css';
 import './design-v16.css';
 import './journal.css';
 import './orbital-shell.css';
+import './station-shell.css';
 import {MediaProvider} from './VisualMedia';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><LoadBoundary><MediaProvider><App /></MediaProvider></LoadBoundary></React.StrictMode>);

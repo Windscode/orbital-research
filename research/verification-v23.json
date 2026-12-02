@@ -1,0 +1,19 @@
+{
+  "version": "23.0.0",
+  "releasedOn": "2026-12-03",
+  "baselineCommit": "63b4740",
+  "browser": "Microsoft Edge",
+  "viewport": { "width": 390, "height": 844, "deviceScaleFactor": 1 },
+  "measurement": "对应入口相对初始浏览器视口顶部的距离，单位为 CSS 像素。选读和软件文档在打开相应条目后测量。",
+  "observations": [
+    { "view": "知识图谱", "object": "选中轨道确定后的阅读入口", "before": 959, "after": 244 },
+    { "view": "知识库", "object": "笔记检索框", "before": 850, "after": 368 },
+    { "view": "知识库", "object": "目录第一篇题名", "before": 915, "after": 480 },
+    { "view": "软件目录", "object": "软件检索框", "before": 853, "after": 494 },
+    { "view": "软件目录", "object": "NASA GMAT 题名", "before": 910, "after": 627 },
+    { "view": "软件档案", "object": "GMAT 的官方文档", "before": 3167, "after": 296 }
+  ],
+  "reviewedSections": ["home","research","knowledge","knowledge?view=graph","resources","intelligence","intelligence?view=sources","vehicles","lab","project","images"],
+  "widths": [320,390,768,1024,1440],
+  "screenshots": ["docs/screenshots/v23-workspaces.jpg","docs/screenshots/v23-graph.jpg","docs/screenshots/v23-graph-mobile.jpg"]
+}

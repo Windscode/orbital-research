@@ -168,7 +168,7 @@ for(const filename of mediaFiles){
    const archive=['实拍影像','官方示意'].includes(row.kind);
    if(archive){
     assert.ok(row.vehicleIds?.length>0||row.missionIds?.length>0,'Archive image requires a vehicle or mission association');
-    if(row.missionIds) for(const id of row.missionIds) assert.ok(Object.hasOwn(missionLinks,id)&&/^#\/(?:research\?view=|resources\?task=)/.test(missionLinks[id].href),'Unknown mission association: '+id);
+    if(row.missionIds) for(const id of row.missionIds) assert.ok(Object.hasOwn(missionLinks,id)&&/^#\/(?:research\?view=|resources\?task=|intelligence\?view=missions&mission=|lab\?experiment=)/.test(missionLinks[id].href),'Unknown mission association: '+id);
     https(row.sourceUrl,'sourceUrl');https(row.assetUrl,'assetUrl');https(row.rightsUrl,'rightsUrl');
     assert.equal(row.fit,'contain','Reviewed archive images preserve the full frame');
    } else if(row.kind==='观测数据图'){

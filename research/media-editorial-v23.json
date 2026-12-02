@@ -1,0 +1,137 @@
+[
+  {
+    "id": "hubble-release",
+    "title": "第五次维修访问后，哈勃重新自由飞行",
+    "date": "2009-05-19",
+    "credit": "NASA",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/hubbles-final-release-over-earth-2009/",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/servicing-missions/sm4/STScI-01EVVGKMPMHDMK28W6VHFAB2FN.png",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "NASA 新闻与科教影像，按原机构标注署名。",
+    "caption": "亚特兰蒂斯号乘组结束五次舱外作业后释放哈勃。照片保留了当时的地球边缘和望远镜飞行构型。",
+    "alt": "哈勃空间望远镜悬在黑色太空中，下方的裸地、云层和蓝色大气边缘弯向画面右侧。",
+    "lessonIds": [
+      "verification-uncertainty",
+      "flight-configuration"
+    ],
+    "src": "/images/editorial-v23/hubble-release.webp",
+    "originalSize": [
+      3156,
+      2327
+    ],
+    "width": 1600,
+    "height": 1180,
+    "originalSha256": "5391be7d9a33a6dbdccf2cf02586cb7bc7d92c9289eb25cd06830b0c46859c39",
+    "sha256": "33fadda03c9688f55e54c7d1383d76bf6fb23ddaeae38e0dbfe2cd28125a02e5",
+    "handling": "保留全幅比例，缩小并转为 WebP。",
+    "verifiedOn": "2026-12-02",
+    "kind": "实拍影像",
+    "studyHref": "#/vehicles?read=vehicle%2Fhubble",
+    "fit": "contain",
+    "vehicleIds": [
+      "hubble"
+    ]
+  },
+  {
+    "id": "hera-maxwell",
+    "title": "Maxwell 试验室中的 Hera",
+    "date": "2024",
+    "publishedOn": "2026-07-07",
+    "credit": "© ESA / Max Alexander",
+    "sourceUrl": "https://www.esa.int/media/hera-spacecraft-during-ground-testing",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2026/07/hera_spacecraft_during_ground_testing/27367283-1-eng-GB/Hera_spacecraft_during_ground_testing.jpg",
+    "rightsUrl": "https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos",
+    "licenseNote": "ESA Standard Licence，科教与编辑用途，摄影 Max Alexander。",
+    "caption": "Hera 在荷兰 ESTEC 的 Maxwell 电磁兼容试验室。蓝色锥体吸收射频反射，右方直径 1.13 米的高增益天线用于对地通信，左方为载荷平台。",
+    "alt": "蓝色吸波锥围绕黑色 Hera 星体，前方是镶金边的圆形天线，技术人员在左下检查载荷面。",
+    "lessonIds": [
+      "communications-link",
+      "systems-engineering"
+    ],
+    "briefingId": "hera-dsm-2026",
+    "src": "/images/editorial-v23/hera-maxwell.webp",
+    "originalSize": [
+      2500,
+      1667
+    ],
+    "width": 1600,
+    "height": 1067,
+    "originalSha256": "463c180ae878e7740734a4478863250d1b01ff2db07f4f0907c9fe2e1c3536af",
+    "sha256": "2f61d6adf37c558dc4fa4cb9225b31eba5412aed9f3fd7a71827dc3ea3dd2eb0",
+    "handling": "保留全幅比例，缩小并转为 WebP。",
+    "verifiedOn": "2026-12-02",
+    "kind": "实拍影像",
+    "studyHref": "#/intelligence?view=missions&mission=hera",
+    "fit": "contain",
+    "missionIds": [
+      "hera"
+    ]
+  },
+  {
+    "id": "hera-didymos",
+    "title": "Hera 的 AFC 拍到双小行星",
+    "date": "2026-11-07",
+    "publishedOn": "2026-11-25",
+    "credit": "© ESA",
+    "sourceUrl": "https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible",
+    "assetUrl": "https://media.esa.int/global/public/common/misc/2026/11/hera-afc-dimorphos-crater-261107.png",
+    "rightsUrl": "https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos",
+    "licenseNote": "ESA 发布并署名。按 ESA 影像科教与编辑使用规则展示。",
+    "caption": "从约 29 千米处拍摄的可见光影像，原始采样尺度约为每像素 2.7 米。左上方是 Dimorphos，较大的 Didymos 上可见赤道附近的隆起。",
+    "alt": "黑色太空中，小卫星 Dimorphos 位于左上；较大的 Didymos 居中，受光的凹凸地形勾出赤道附近的山脊。",
+    "lessonIds": [
+      "data-provenance"
+    ],
+    "briefingId": "hera-dsm-2026",
+    "src": "/images/editorial-v23/hera-didymos.webp",
+    "originalSize": [
+      1020,
+      1020
+    ],
+    "width": 1020,
+    "height": 1020,
+    "originalSha256": "cd2472be2fa0e5699c4996e8c620240b0a6f27cf4526717467542ad18b96980e",
+    "sha256": "103c8ab3eeeefe0cbaa3fc640813da7c6770b0db3cd6666a5b828d6ca53c580e",
+    "handling": "原幅、原网格，灰度像元无损 WebP。",
+    "verifiedOn": "2026-12-02",
+    "kind": "观测数据图",
+    "studyHref": "#/intelligence?view=missions&mission=hera",
+    "fit": "contain",
+    "missionIds": [
+      "hera"
+    ]
+  },
+  {
+    "id": "goldstone-dss14",
+    "title": "日落时的金石 DSS-14 深空天线",
+    "publishedOn": "2024-07-10",
+    "credit": "NASA / JPL-Caltech",
+    "sourceUrl": "https://www.jpl.nasa.gov/images/pia26150-the-goldstone-solar-system-radar-at-sunset/",
+    "assetUrl": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/E2__PIA26150_photolab-2024-06-11-225322_-_B0012546.jpg",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "JPL 任务图像 PIA26150。按 JPL 影像使用条款标注摄影来源。",
+    "caption": "金石站 70 米天线 DSS-14 既属于深空网，也承担太阳系雷达观测。照片展示地面站设施，旅行者专题的光行时取自 JPL Horizons。",
+    "alt": "加州莫哈韦荒漠的山脊前，70 米碟形天线斜指天空，左侧有一线落日。",
+    "lessonIds": [
+      "communications-link",
+      "frames-and-time"
+    ],
+    "src": "/images/editorial-v23/goldstone-dss14.webp",
+    "originalSize": [
+      4000,
+      3000
+    ],
+    "width": 1360,
+    "height": 1020,
+    "originalSha256": "0d272e3761cfe0951259f24624d3b969a695a94ed4d255313d4b24345da5fe55",
+    "sha256": "d3e80fa31e4a7e0fe1c920775d08f9b0081ff481c4ff1490a288a5bbfde2533b",
+    "handling": "保留全幅比例，缩小并转为 WebP。",
+    "verifiedOn": "2026-12-02",
+    "kind": "实拍影像",
+    "studyHref": "#/lab?experiment=light-time",
+    "fit": "contain",
+    "missionIds": [
+      "deep-space-network"
+    ]
+  }
+]

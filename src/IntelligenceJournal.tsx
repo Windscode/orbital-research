@@ -1,6 +1,7 @@
 import { Bookmark, Database, FileSearch, Search, Archive } from 'lucide-react'
 import { useMemo } from 'react'
-import { ArchiveCalendar, dateOf, ObservationFront } from './IntelligencePlates'
+import { ArchiveCalendar, dateOf } from './IntelligencePlates'
+import JournalFront from './JournalFront'
 import { briefingMissions, missionHref } from './MissionBulletinLog'
 import { matchIntelligenceSource } from './intelligenceLibrary'
 import { matchesResearchTerms } from './researchSearch'
@@ -58,7 +59,7 @@ export default function IntelligenceJournal({
   const clear = () => update({ category: '全部', period: '', q: '' })
   return (
     <>
-      <ObservationFront briefings={briefings} onRead={onRead} />
+      {!filtered && <JournalFront briefings={briefings} onRead={onRead} />}
       <div className="id-archive-layout">
         <section className="id-journal" aria-labelledby="id-journal-title">
           <header className="id-archive-head">
@@ -113,6 +114,9 @@ export default function IntelligenceJournal({
               <button onClick={clear}>清除筛选</button>
             </div>
           )}
+          <details className="edition-dates"><summary>按年月查阅 <span>{period || '全部日期'}</span></summary>
+            <ArchiveCalendar briefings={matches} period={period} choose={s=>update({period:s})}/>
+          </details>
           <div className="id-dispatches">
             {entries.map((b, i) => {
               const source = matchIntelligenceSource(b.source.url),

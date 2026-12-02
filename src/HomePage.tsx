@@ -22,25 +22,25 @@ const paths = [
     title: '知识星图',
     description: '追踪先修、耦合与验证关系',
     href: '#/knowledge?view=graph',
-    Icon: BookOpen,
+    image: '/images/editorial-v23/goldstone-dss14.webp', Icon: BookOpen,
   },
   {
     title: '软件与数据',
     description: '查询输入、输出和使用实例',
     href: '#/resources',
-    Icon: Layers3,
+    image: '/images/instruments/su2-mach.webp', Icon: Layers3,
   },
   {
     title: '飞行器档案',
     description: '查构型，拆解三维部件',
     href: '#/vehicles',
-    Icon: Box,
+    image:'/images/editorial-v23/hubble-release.webp', Icon: Box,
   },
   {
     title: '情报来源',
     description: '任务机构、研究论文与数据发布',
     href: '#/intelligence?view=sources',
-    Icon: Database,
+    image:'/images/editorial-v23/hera-maxwell.webp', Icon: Database,
   },
 ]
 
@@ -207,9 +207,9 @@ export default function HomePage({
     <div className="home-v16 journal17 observatory-home">
       <ObservatoryCover />
       <nav className="home16-paths" aria-label="选择研究入口">
-        {paths.map(({ title, description, href, Icon }) => (
+        {paths.map(({ title, description, href, image, Icon }) => (
           <a href={href} key={href}>
-            <Icon size={22} strokeWidth={1.4} />
+            <div className="home-route-photo"><img src={assetUrl(image)} alt="" width="130" height="80" loading="lazy"/><Icon size={14}/></div>
             <div>
               <strong>{title}</strong>
               <span>{description}</span>

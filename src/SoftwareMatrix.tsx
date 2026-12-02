@@ -15,6 +15,14 @@ const shortNames = {
   data: '数据',
   standard: '规范',
 }
+const domainColors = ['#447da1','#927699','#488e8b','#b67a50','#799447']
+export function SoftwareSpectrum({resources,category,choose}:{resources:Resource[];category:string;choose:(category:string)=>void}) {
+  const counts=countSoftwareMatrix(resources).map(row=>row.reduce((sum,n)=>sum+n,0))
+  return <section className="sw-spectrum" aria-label="按收录条数查看工程领域">
+    <div className="sw-spectrum-line" aria-hidden="true">{categories.map((c,i)=>counts[i]>0 && <i key={c} style={{flex:counts[i],background:domainColors[i],opacity:category==='全部'||c===category?1:.22}}/>)}</div>
+    <div className="sw-spectrum-key" role="group" aria-label="按领域查看工具">{categories.map((c,i)=><button key={c} disabled={!counts[i]} onClick={()=>choose(c===category?'全部':c)} aria-pressed={c===category} aria-label={c+'，收录 '+counts[i]+' 项'}><i style={{background:domainColors[i]}}/>{c}<small>{counts[i]}</small></button>)}</div>
+  </section>
+}
 export default function SoftwareMatrix({
   resources,
   filters,

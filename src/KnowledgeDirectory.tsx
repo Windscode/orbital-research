@@ -6,19 +6,27 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
-  Layers3,
+  Filter,
   Network,
   Search,
   X,
 } from 'lucide-react'
 import type { KnowledgeGraphData, Lesson } from './types'
 import { rankResearchSearch, searchExcerpt } from './researchSearch'
-import { domainInk } from './graphLayout'
+import { lessonImages } from './media'
 import { assetUrl } from './assetUrl'
 import './knowledge-directory.css'
+import './reading-room.css'
 
 const KnowledgeMap = lazy(() => import('./KnowledgeMap'))
 const plates = [
+  {
+    lesson: 'verification-uncertainty', label: '在轨维修', instrument: 'HST / STS-125',
+    date: '2009.05.19', title: '哈勃维修之后', body: '亚特兰蒂斯号乘组在五次舱外作业后释放哈勃。照片记录了自由飞行的构型，判断新装仪器工作得怎样，还要回到在轨调试和定标记录。',
+    asset: '哈勃飞行档案', href: '#/vehicles?read=vehicle%2Fhubble',
+    image: '/images/editorial-v23/hubble-release.webp', alt: '地球边缘上空，哈勃空间望远镜重新自由飞行',
+    credit: 'NASA · STS-125 乘组',
+  },
   {
     lesson: 'space-environment',
     label: '太阳观测',
@@ -101,10 +109,11 @@ function ReadingPlate({
     note = lessons.find((l) => l.id === p.lesson)
   return (
     <section className="k22-folio" aria-label="实物与方法笔记">
+      <header className="room-folio-label"><span>本期图版</span><span>{String(active+1).padStart(2,'0')} / {String(plates.length).padStart(2,'0')}</span></header>
       <div className="k22-feature">
         <figure>
           <img
-            src={assetUrl('/data/' + p.image)}
+            src={assetUrl(p.image.startsWith('/') ? p.image : '/data/' + p.image)}
             alt={p.alt}
             fetchPriority="high"
           />
@@ -135,7 +144,7 @@ function ReadingPlate({
             aria-pressed={i === active}
             onClick={() => setActive(i)}
           >
-            <img src={assetUrl('/data/' + v.image)} alt="" loading="lazy" />
+            <img src={assetUrl(v.image.startsWith('/') ? v.image : '/data/' + v.image)} alt="" loading="lazy" />
             <span>
               <small>{v.label}</small>
               <b>{v.instrument}</b>
@@ -230,10 +239,10 @@ export default function KnowledgeDirectory({
     libraryRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
   return (
-    <div className="k22-directory content-wrap">
+    <div className={'k22-directory content-wrap '+ (graphMode ? 'atlas-edition' : 'library-edition')}>
       <header className="k22-header">
         <div>
-          <span>{graphMode ? 'KNOWLEDGE ATLAS' : 'FIELD LIBRARY'}</span>
+          <span>{graphMode ? 'ORBITAL  /  CONCEPT ATLAS' : 'ORBITAL  /  FIELD LIBRARY'}</span>
           <h1>{graphMode ? '知识图谱' : '知识与方法'}</h1>
         </div>
         <div className="k22-tabnav" role="navigation" aria-label="知识浏览方式">
@@ -260,7 +269,7 @@ export default function KnowledgeDirectory({
           />
         </Suspense>
       ) : (
-        <>
+        <div className={'room-spread'+(!q && field==='全部' && page===1?'':' room-filtered')}>
           {!q && field === '全部' && page === 1 && (
             <ReadingPlate lessons={lessons} onRead={onRead} />
           )}
@@ -269,36 +278,6 @@ export default function KnowledgeDirectory({
             ref={libraryRef}
             aria-label="方法笔记索引"
           >
-            <aside className="k22-shelves">
-              <h2>
-                <Layers3 size={17} />
-                学科目录
-              </h2>
-              <div role="group" aria-label="按研究领域筛选笔记">
-                <button
-                  className="k22-all"
-                  aria-pressed={field === '全部'}
-                  onClick={() => update('全部', q)}
-                >
-                  全部笔记 <span>{lessons.length}</span>
-                </button>
-                {graph.domains.map((d) => (
-                  <button
-                    key={d.id}
-                    aria-pressed={field === d.label}
-                    onClick={() => update(d.label, q)}
-                  >
-                    <i style={{ background: domainInk[d.id] }} />
-                    {d.label}
-                    <span>{counts[d.id]}</span>
-                  </button>
-                ))}
-              </div>
-              <a className="k22-map-link" href={graphHref}>
-                <Network size={17} />
-                {field === '全部' ? '查看学科关系' : '查看领域关系'}
-              </a>
-            </aside>
             <div className="k22-index">
               <div className="k22-index-head">
                 <div>
@@ -323,12 +302,20 @@ export default function KnowledgeDirectory({
                   )}
                 </label>
               </div>
+              <div className="room-filter">
+                <label><Filter size={14}/><select aria-label="按研究领域筛选笔记" value={field} onChange={e=>update(e.target.value,q)}>
+                  <option value="全部">全部学科 · {lessons.length}</option>
+                  {graph.domains.map(d=><option key={d.id} value={d.label}>{d.label} · {counts[d.id]}</option>)}
+                </select></label>
+                <a href={graphHref}><Network size={15}/>{field==='全部'?'在星图中浏览':'查看领域关系'}</a>
+              </div>
               {results
                 .slice((page - 1) * pageSize, page * pageSize)
                 .map((row) => {
                   const item = row.item
+                  const thumb = lessonImages(item.id).find(m=>m.kind!=='生成概念')
                   return (
-                    <article key={item.id}>
+                    <article key={item.id} className="room-note">
                       <div>
                         <div className="k22-note-meta">
                           <span>{item.category}</span>
@@ -350,6 +337,7 @@ export default function KnowledgeDirectory({
                         </h3>
                         <p>{q ? searchExcerpt(row, q) : item.summary}</p>
                       </div>
+                      {thumb && <button className="room-thumb" tabIndex={-1} aria-label={'阅读'+item.title} onClick={()=>onRead(item)}><img src={thumb.src} alt={thumb.alt} style={{objectPosition:thumb.focus}} loading="lazy"/></button>}
                       <button
                         className="k22-save"
                         aria-label={
@@ -402,7 +390,7 @@ export default function KnowledgeDirectory({
               )}
             </div>
           </section>
-        </>
+        </div>
       )}
       <details className="k22-records">
         <summary>

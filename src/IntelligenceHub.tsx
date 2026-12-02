@@ -17,6 +17,7 @@ import IntelligenceJournal from './IntelligenceJournal'
 import { SourceFlow } from './IntelligencePlates'
 import { useIntelligenceDeskRoute } from './intelligenceDeskRoute'
 import './intelligence-desk.css'
+import './journal-spread.css'
 import {
   intelligenceSources,
   matchesSource,
@@ -200,8 +201,8 @@ export default function IntelligenceHub({
     <div className="intelligence-hub-v9 id-desk">
       <header className="id-mast">
         <div>
-          <span>RESEARCH INTELLIGENCE</span>
-          <h1>研究情报</h1>
+          <span>ORBITAL  /  MISSION JOURNAL</span>
+          <h1>{tab==='sources'?'情报来源库':tab==='missions'?'任务沿革':tab==='maintenance'?'情报资料维护':'研究情报'}</h1>
         </div>
         <div className="id-edition">
           <span>档案更新</span>
@@ -251,6 +252,7 @@ export default function IntelligenceHub({
       ) : tab === 'sources' ? (
         <>
           <SourceFlow
+            matches={filtered} open={select}
             type={sourceType}
             role={role}
             choose={(type, role) => update({ type, role, source: '' })}

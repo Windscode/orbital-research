@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowDown,
   ChevronDown,
   Search,
   SlidersHorizontal,
@@ -19,11 +18,11 @@ import {
 import type { DirectoryFilters } from './toolDirectoryRoute'
 import type { Resource } from './types'
 import { taskDirectoryHash } from './toolDirectoryRoute'
-import SoftwareMeshBench from './SoftwareMeshBench'
-import SoftwareMatrix from './SoftwareMatrix'
+import InstrumentGallery from './InstrumentGallery'
+import SoftwareMatrix, {SoftwareSpectrum} from './SoftwareMatrix'
 import { SoftwareRecord } from './SoftwareRegister'
-import { assetUrl } from './assetUrl'
 import './software-atlas.css'
+import './instrument-room.css'
 
 const pageSize = 18
 const taskIds = toolTasks.map((task) => task.id)
@@ -248,10 +247,6 @@ export default function ResourceDirectory({
   const taskResources = selectedTask
     ? resources.filter((r) => selectedTask.tools.includes(r.id))
     : resources
-  const gmsh = resources.find((r) => r.id === 'gmsh')
-  const directTools = ['gmat', 'openmdao', 'su2', 'paraview']
-    .map((id) => resources.find((r) => r.id === id))
-    .filter((r): r is Resource => !!r)
   function jumpToList() {
     listRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
     searchRef.current?.focus({ preventScroll: true })
@@ -266,49 +261,8 @@ export default function ResourceDirectory({
         className={'sw-header' + (selectedTask ? ' sw-header-compact' : '')}
       >
         <div className="sw-overview">
+          <div className="sw-mast-title"><span>ORBITAL  /  ENGINEERING CATALOGUE</span><h1>{selectedTask ? selectedTask.title : '工程软件与数据'}</h1></div>
           {navigation}
-          <h1>{selectedTask ? selectedTask.title : '工程软件与数据'}</h1>
-          {!selectedTask && (
-            <>
-              <p>
-                从任务轨道、飞行仿真到载荷分析，查找工程软件和数据产品，比较模型输入、许可与机构应用记录。
-              </p>
-              <div className="sw-shortcuts">
-                <span>软件速查</span>
-                <div>
-                  {directTools.map((r) => (
-                    <button
-                      type="button"
-                      key={r.id}
-                      title={r.title}
-                      aria-label={'打开' + r.title + '档案'}
-                      onClick={() => onRead(r)}
-                    >
-                      <img
-                        src={assetUrl(
-                          '/images/software-marks/' + r.id + '.webp',
-                        )}
-                        alt=""
-                      />
-                      <span>
-                        {r.id === 'gmat'
-                          ? 'GMAT'
-                          : r.id === 'su2'
-                            ? 'SU2'
-                            : r.id === 'openmdao'
-                              ? 'OpenMDAO'
-                              : 'ParaView'}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <button className="sw-browse" onClick={jumpToList}>
-                检索目录 <span>{resources.length}</span>
-                <ArrowDown size={15} />
-              </button>
-            </>
-          )}
           {selectedTask && (
             <div className="sw-task-heading-tools">
               <label>
@@ -337,16 +291,15 @@ export default function ResourceDirectory({
             </div>
           )}
         </div>
-        {!selectedTask && gmsh && (
-          <SoftwareMeshBench openTool={() => onRead(gmsh)} />
-        )}
+
       </header>
       <ToolSelectionGuide
         selected={task}
         resources={resources}
         onRead={onRead}
       />
-      <div className="sw-catalog">
+      <div className={'sw-catalog instrument-room'+(selectedTask?' task-room':'')}>
+        {!selectedTask && <InstrumentGallery resources={resources} onRead={onRead}/>}
         <button
           className="sw-rail-toggle"
           type="button"
@@ -426,6 +379,7 @@ export default function ResourceDirectory({
               </button>
             </div>
           </header>
+          <SoftwareSpectrum resources={taskResources} category={filters.category} choose={value=>filter('category',value)}/>
           {filtersOpen && (
             <div className="sw-selectors">
               <label>
