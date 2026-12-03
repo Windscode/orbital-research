@@ -21,6 +21,7 @@ import type { Relation } from './graphLayout'
 import AtlasChart from './AtlasChart'
 import ConceptSky from './ConceptSky'
 import './knowledge-atlas.css'
+import './research-plates.css'
 import './concept-sky.css'
 import { assetUrl } from './assetUrl'
 
@@ -351,6 +352,7 @@ export default function KnowledgeMap({
               </div>
               <h2>{lesson.title}</h2>
               <p>{lesson.summary}</p>
+              {['radio-occultation','catalogue-crossmatch'].includes(lesson.id)&&<div className="ka-evidence"><a href={lesson.id==='radio-occultation'?'#/research?view=rings&radius=107000&field=tau':'#/resources?bench=gaia-archive'}><img src={assetUrl(lesson.id==='radio-occultation'?'/images/saturn-v25/jewel-small.webp':'/images/software-v25/m67-field.webp')} alt=""/><span><small>查读这篇笔记的原件</small><strong>{lesson.id==='radio-occultation'?'两路掩星曲线':'M67 的运动矢量'}</strong></span><em>↗</em></a></div>}
               <button className="ka-read" onClick={() => onRead(lesson)}>
                 <BookOpen size={16} />
                 阅读完整笔记
@@ -490,6 +492,7 @@ export default function KnowledgeMap({
                 <img src={assetUrl('/images/editorial-v23/goldstone-dss14.webp')} alt="金石深空站的 DSS-14 天线 · NASA/JPL-Caltech"/>
                 <span>从一条无线电记录读起</span><strong>事件与接收时刻</strong>
               </button>}
+              {!chord&&<nav className="ka-evidence" aria-label="从观测资料进入知识路径">{[{id:'saturn-receiver',title:'从天线到环缝',note:'卡西尼 RSS',img:'/images/saturn-v25/sweep.webp'},{id:'m67-catalogues',title:'从天区到源编号',note:'Gaia DR3 / DR4',img:'/images/software-v25/m67-field.webp'}].map(p=><a key={p.id} href={atlasAddress({path:p.id,domain:null,node:null,pair:null})}><img src={assetUrl(p.img)} alt=""/><span><small>{p.note}</small><strong>{p.title}</strong></span><em>↗</em></a>)}</nav>}
               <div className="ka-kicker">
                 <Network size={15} />
                 学科分布

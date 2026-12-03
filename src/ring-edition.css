@@ -1,0 +1,556 @@
+.ring-contact .ring-archive-link {
+  color: #c4d4d8;
+  font-size: 12px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.ring-contact .ring-archive-link:hover {
+  text-decoration: underline;
+}
+.issue-shelf,
+.ring-issue,
+.issue-loading {
+  --print: #172332;
+  --mute: #52606b;
+  --coral: #b4532e;
+  --signal-font: 'Space Grotesk', 'DM Sans', sans-serif;
+}
+.home-v16.journal17.observatory-home > nav.issue-shelf {
+  margin: 0 auto;
+  max-width: 1510px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px clamp(18px, 3.5vw, 62px) 0;
+  border: 0;
+  background: transparent;
+}
+.issue-shelf > span {
+  font-weight: 650;
+  font-size: 13px;
+  color: #42515c;
+  margin-right: 8px;
+}
+.issue-shelf a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  padding: 5px 11px;
+  text-decoration: none;
+  color: #4d606c;
+  font-size: 14px;
+}
+.issue-shelf a[aria-current='page'] {
+  background: #e5e8e2;
+  color: #253b40;
+  border-color: #b5c1bc;
+}
+.home-v16.journal17.observatory-home > section.ring-issue {
+  margin: 0 auto;
+  padding: 20px clamp(18px, 3.5vw, 62px) 18px;
+  max-width: 1510px;
+  width: 100%;
+  background: transparent;
+  color: var(--print);
+}
+.ring-mast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 0 20px;
+}
+.ring-byline,
+.receiver-tag,
+.ring-photo-id,
+.receiver-radius,
+.ring-plate-bottom small,
+.ring-contact > span,
+.ring-instrument-link small {
+  font: 600 12px/1.45 var(--signal-font);
+  letter-spacing: 0.09em;
+}
+.ring-byline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #556773;
+}
+.ring-byline span {
+  height: 3px;
+  width: 25px;
+  background: #bd5b34;
+}
+.ring-byline i {
+  font-style: normal;
+  color: #9aadaf;
+}
+.ring-issue .ring-mast h1 {
+  color: #142638;
+  font:
+    700 clamp(51px, 6vw, 91px) / 1.07 'DM Sans',
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: -0.07em;
+  margin: 6px 0 0;
+}
+.ring-mast h1 span {
+  color: #9b452c;
+  font:
+    500 0.9em/1 'STSong',
+    'Songti SC',
+    'SimSun',
+    'Noto Serif CJK SC',
+    serif;
+  letter-spacing: -0.08em;
+  margin-left: 0.09em;
+}
+.ring-mast > p {
+  max-width: 365px;
+  margin: 0 0 4px !important;
+  color: #4b5c65 !important;
+  line-height: 1.68 !important;
+  font-size: 16px;
+}
+.ring-spread {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(315px, 0.9fr);
+  grid-template-areas: 'plate radio' 'contact link';
+  border: 1px solid #273947;
+  background: #162330;
+  color: #eff3ed;
+}
+.ring-photo {
+  margin: 0;
+  grid-area: plate;
+  min-width: 0;
+  min-height: 370px;
+  position: relative;
+  isolation: isolate;
+  background: #030507;
+  overflow: hidden;
+}
+.ring-photo > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  display: block;
+  animation: ring-print-in 0.38s ease-out;
+}
+.ring-photo .photo-0 {
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+.ring-photo:after {
+  pointer-events: none;
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    #02040b68,
+    transparent 16%,
+    transparent 64%,
+    #02050bcc 100%
+  );
+}
+.ring-photo-id,
+.ring-plate-bottom {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+.ring-photo-id {
+  top: 16px;
+  color: #ddd9cb;
+}
+.ring-photo-id span {
+  letter-spacing: 0.12em;
+}
+.ring-plate-bottom {
+  bottom: 19px;
+  align-items: end;
+}
+.ring-plate-bottom div {
+  display: grid;
+  gap: 3px;
+}
+.ring-plate-bottom small {
+  color: #c1c8c5;
+  font-size: 11px;
+  letter-spacing: 0.035em;
+}
+.ring-plate-bottom strong {
+  font:
+    500 clamp(20px, 2.1vw, 34px) / 1.25 'Songti SC',
+    'SimSun',
+    serif;
+  color: #fff4de;
+}
+.ring-plate-bottom > a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d3d0c68a;
+  border-radius: 50%;
+  color: white;
+  background: #08131877;
+}
+.issue-receiver {
+  grid-area: radio;
+  padding: clamp(18px, 2vw, 33px);
+  border-left: 1px solid #4d5961;
+  background: #192936;
+}
+.receiver-tag {
+  color: #e7ad87;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ring-issue .issue-receiver h2 {
+  font:
+    600 clamp(25px, 2.3vw, 36px) / 1.28 'DM Sans',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #f3eee4;
+  margin: 10px 0 2px;
+  letter-spacing: -0.05em;
+}
+.ring-issue .issue-receiver > p {
+  font: 500 13px/1.5 var(--signal-font);
+  color: #b7c7cd;
+  margin: 3px 0 13px;
+}
+.issue-receiver > p span {
+  padding: 0 4px;
+}
+.receiver-radius {
+  color: #bdccd2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #405463;
+  padding: 10px 0 2px;
+  letter-spacing: 0.02em;
+}
+.receiver-radius strong {
+  color: #ffcc9d;
+  font: 500 clamp(25px, 2.9vw, 42px) / 1 var(--signal-font);
+  letter-spacing: -0.05em;
+}
+.receiver-radius em,
+.receiver-output em {
+  font-size: 0.45em;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.receiver-spark {
+  width: 100%;
+  height: clamp(54px, 5vw, 87px);
+  display: block;
+  margin-bottom: 3px;
+}
+.receiver-output {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.receiver-output small {
+  font-size: 12px;
+  color: #b9c9ce;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.receiver-output i {
+  width: 12px;
+  height: 2px;
+  background: #ffb17b;
+}
+.receiver-output div + div i {
+  background: #6dd3d1;
+}
+.receiver-output strong {
+  display: block;
+  font: 550 clamp(22px, 2vw, 30px) / 1.2 var(--signal-font);
+  color: #f4eee2;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.receiver-bookmarks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0 13px;
+}
+.receiver-bookmarks button {
+  color: #c5d0d3;
+  border: 1px solid #4f636e;
+  background: transparent;
+  border-radius: 3px;
+  font-size: 13px;
+  padding: 2px 6px;
+  min-height: 25px;
+}
+.receiver-bookmarks button[aria-pressed='true'] {
+  color: #ffe0c0;
+  border-color: #ce9c72;
+  background: #35434a;
+}
+.ring-issue .ring-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0ab79;
+  color: #182530;
+  border-radius: 3px;
+  font-size: 15px;
+  padding: 8px 13px;
+  text-decoration: none;
+  font-weight: 650;
+}
+.ring-contact,
+.ring-instrument-link {
+  min-width: 0;
+  border-top: 1px solid #42535c;
+  display: flex;
+  align-items: center;
+}
+.ring-contact {
+  grid-area: contact;
+  gap: clamp(7px, 1.4vw, 22px);
+  padding: 8px 16px;
+  background: #101d27;
+}
+.ring-contact > span {
+  color: #c2cfd2;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.ring-contact button {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px 3px 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #1a2a35;
+  color: #d0dcde;
+}
+.ring-contact button[aria-pressed='true'] {
+  border-color: #e3b288;
+  color: #ffe0bb;
+}
+.ring-contact img {
+  width: 40px;
+  height: 26px;
+  object-fit: cover;
+  background: #05090c;
+}
+.ring-contact strong {
+  font-weight: 550;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ring-instrument-link {
+  grid-area: link;
+  gap: 10px;
+  text-decoration: none;
+  background: #233541;
+  padding: 4px 18px;
+}
+.ring-instrument-link img {
+  width: 62px;
+  height: 43px;
+  object-fit: contain;
+}
+.ring-instrument-link span {
+  display: grid;
+  gap: 2px;
+}
+.ring-instrument-link b {
+  color: #f2e7cf;
+  font-size: 14px;
+}
+.ring-instrument-link small {
+  color: #afc2c8;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+@keyframes ring-print-in {
+  from {
+    opacity: 0.64;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  .ring-spread {
+    grid-template-columns: minmax(0, 1.2fr) minmax(275px, 0.9fr);
+  }
+  .ring-contact {
+    gap: 5px;
+    padding: 7px;
+  }
+  .ring-contact img {
+    width: 29px;
+  }
+  .ring-mast > p {
+    max-width: 280px;
+  }
+}
+@media (max-width: 700px) {
+  .home-v16.journal17.observatory-home > nav.issue-shelf {
+    gap: 3px;
+    padding: 9px 13px 0;
+  }
+  .issue-shelf > span {
+    margin-right: 3px;
+    font-size: 12px;
+  }
+  .issue-shelf a {
+    font-size: 13px;
+    padding: 4px 8px;
+  }
+  .home-v16.journal17.observatory-home > section.ring-issue {
+    padding: 14px 12px 11px;
+  }
+  .ring-mast {
+    display: block;
+    padding: 0 2px 12px;
+  }
+  .ring-issue .ring-mast h1 {
+    font-size: clamp(42px, 10.8vw, 67px);
+  }
+  .ring-mast > p {
+    max-width: 100%;
+    font-size: 14px !important;
+    margin: 7px 0 0 !important;
+    line-height: 1.5 !important;
+  }
+  .ring-spread {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'plate' 'contact' 'radio' 'link';
+  }
+  .ring-photo {
+    min-height: 0;
+    height: clamp(200px, 54vw, 330px);
+  }
+  .ring-photo-id {
+    left: 12px;
+    right: 12px;
+    top: 9px;
+    font-size: 11px;
+  }
+  .ring-plate-bottom {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+  }
+  .ring-plate-bottom small {
+    font-size: 10px;
+  }
+  .ring-plate-bottom strong {
+    font-size: 21px;
+  }
+  .ring-contact {
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  .ring-contact img {
+    width: 26px;
+    height: 19px;
+  }
+  .ring-contact strong {
+    font-size: 12px;
+  }
+  .ring-contact > span {
+    font-size: 12px;
+  }
+  .issue-receiver {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    border: 0;
+    border-top: 1px solid #4e626c;
+    padding: 12px;
+  }
+  .receiver-tag {
+    grid-column: 1;
+    font-size: 10px;
+  }
+  .ring-issue .issue-receiver h2 {
+    font-size: 22px;
+    margin: 2px 0;
+    grid-column: 1;
+  }
+  .ring-issue .issue-receiver > p {
+    font-size: 11px;
+    margin: 0;
+    grid-column: 1;
+  }
+  .receiver-radius {
+    grid-column: 2;
+    grid-row: 1/3;
+    display: grid;
+    align-self: end;
+    border: 0;
+    padding: 0;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .receiver-radius strong {
+    font-size: 27px;
+  }
+  .receiver-spark {
+    grid-column: 1/3;
+    height: 51px;
+    margin: 3px 0;
+  }
+  .receiver-output {
+    grid-column: 1/3;
+  }
+  .receiver-output strong {
+    font-size: 22px;
+  }
+  .receiver-output small {
+    font-size: 12px;
+  }
+  .receiver-bookmarks {
+    grid-column: 1/3;
+    margin: 8px 0;
+  }
+  .ring-open {
+    grid-column: 1/3;
+    justify-content: center;
+  }
+  .ring-instrument-link {
+    padding: 3px 12px;
+  }
+  .ring-instrument-link span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ring-instrument-link img {
+    height: 32px;
+    width: 46px;
+  }
+}

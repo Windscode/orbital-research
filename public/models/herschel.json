@@ -1,0 +1,147 @@
+{
+  "vehicleId": "herschel",
+  "name": "Herschel 赫歇尔空间天文台",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "herschel",
+    "configuration": "远红外观测构型 · 开放式主镜、副镜三脚架与下方低温仪器舱",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "按主副镜口径比绘制反射面，分开真空外壳、液氦箱、固定遮阳板与三套焦面模块。"
+    ],
+    "features": [
+      {
+        "title": "服务舱",
+        "detail": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
+        "partId": "bus",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "title": "低温杜瓦瓶外壳",
+        "detail": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
+        "partId": "cryostat",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "title": "液氦储箱",
+        "detail": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
+        "partId": "helium-tank",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+      },
+      {
+        "title": "十二瓣钎焊的碳化硅主镜",
+        "detail": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
+        "partId": "primary",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+      },
+      {
+        "title": "副镜与三支支撑杆",
+        "detail": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
+        "partId": "secondary",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "title": "固定遮阳板与太阳电池",
+        "detail": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
+        "partId": "sunshade",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+      },
+      {
+        "title": "PACS、SPIRE 与 HIFI 焦面组件",
+        "detail": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
+        "partId": "instruments",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      }
+    ],
+    "uncertainties": [
+      "主副镜口径遵循任务论文，主镜背部加强筋和各仪器安装盒的尺寸属展示示意。",
+      "3.5 m 指主镜的物理直径，3.28 m 为望远镜有效口径；对实际成像分辨率还需读取对应波段与观测模式的波束资料。"
+    ],
+    "sources": [
+      {
+        "title": "Pilbratt 等 · 赫歇尔在轨性能、望远镜与杜瓦瓶",
+        "url": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "title": "ESA · 十二块碳化硅花瓣钎焊成单体主镜",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+      },
+      {
+        "title": "ESA · 赫歇尔任务、三台仪器与发射",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+      },
+      {
+        "title": "ESA · 液氦耗尽与观测结束",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+      },
+      {
+        "title": "ESA · Herschel Science Archive，观测编号与产品",
+        "url": "https://archives.esac.esa.int/hsa/whsa/"
+      },
+      {
+        "title": "NASA / IPAC · Herschel 公众数据与仪器文档",
+        "url": "https://irsa.ipac.caltech.edu/Missions/herschel.html"
+      },
+      {
+        "title": "赫歇尔主镜的地面装配 · ESA / A. Le Floc’h",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror"
+      },
+      {
+        "title": "ESA 原始三维外观 · 赫歇尔空间天文台",
+        "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "服务舱",
+      "description": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
+      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cryostat",
+      "name": "低温杜瓦瓶外壳",
+      "description": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
+      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "helium-tank",
+      "name": "液氦储箱",
+      "description": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "primary",
+      "name": "十二瓣钎焊的碳化硅主镜",
+      "description": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "secondary",
+      "name": "副镜与三支支撑杆",
+      "description": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
+      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "sunshade",
+      "name": "固定遮阳板与太阳电池",
+      "description": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "instruments",
+      "name": "PACS、SPIRE 与 HIFI 焦面组件",
+      "description": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
+      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+      "evidence": "公开结构"
+    }
+  ]
+}

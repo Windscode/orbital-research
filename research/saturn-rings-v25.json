@@ -1,0 +1,472 @@
+{
+  "id": "cassini-rss-rev007-egress",
+  "title": "卡西尼号穿环电波",
+  "observationDate": "2005-05-03",
+  "verifiedOn": "2026-12-03",
+  "mission": "Cassini–Huygens",
+  "instrument": "Radio Science Subsystem (RSS)",
+  "datasetId": "CO-SR-RSS-4/5-OCC-V2.0",
+  "volumeId": "CORSS_8001",
+  "revolution": 7,
+  "stage": "EGRESS",
+  "station": "DSS-43 · Canberra",
+  "citation": "Marouf, E. (2018). Cassini Orbiter Saturn RSS Ring Radio Occultations 2.0. NASA Planetary Data System.",
+  "summary": "2005 年 5 月 3 日，卡西尼号把三种波长的连续无线电信号穿过土星环送回地球。这里取堪培拉 DSS-43 同时接收的 X 和 S 波段。沿出掩段由内向外移动时，横轴跟着无线电与环平面的交点走。",
+  "geometry": {
+    "radiusColumn": 1,
+    "longitudeColumn": 4,
+    "elevationColumn": 13,
+    "longitudeFrame": "J2000",
+    "elevationDeg": [
+      -23.5716,
+      -23.5703
+    ],
+    "radiusNote": "半径从土星中心量到无线电射线穿过环平面的位置，单位为千米。保留原表第 1 列的半径。若要把窄环边和别次掩星相叠，可从原表第 2、3 列分别取极轴模型与轨迹计时的加性修正。",
+    "angleNote": "射线离开环后指向地球接收站的方向与环平面约成 −23.57°。负号表示当时地球位于环面以南。",
+    "timeNote": "原表第 12、11、10 列依次给出探测器发射、光线离开环平面、地球接收的时刻，均从 2005 年第 123 日 UTC 零时起算。掩星位置应与环平面时刻配对。"
+  },
+  "samples": {
+    "path": "/data/saturn-rings-v25/samples.json",
+    "extractor": "/data/saturn-rings-v25/extract.py",
+    "columns": [
+      "radiusKm",
+      "tauX",
+      "tauS",
+      "powerX",
+      "powerS",
+      "thresholdX",
+      "thresholdS"
+    ],
+    "rows": 7129,
+    "stepKm": 10,
+    "minKm": 73700,
+    "maxKm": 144980,
+    "nativeStepKm": 2.5,
+    "resolutionKm": 10,
+    "method": "取两条原表都有、半径恰为 10 千米整数倍的记录，逐条核对两波段的观测几何和三个时刻。曲线取用原表已有值。",
+    "resolutionNote": "PDS 的 10 千米指归档剖面保留的最短空间波长。原表每 2.5 千米取样。网页每 10 千米取一点，靠近窄缝或陡边时，应下载密集原表检查峰形。",
+    "missingNote": "本次选用的两个产品未指定数值列的缺测代号。两份原表的 13 个字段均能逐行读为有限数，归一功率均大于零。负光学厚度和超过噪声门限的回波都保留。",
+    "sha256": "823dea936cfbda7cbfc1ba6302e8e33877c9fbecd47dbf418a3f89732a075c37"
+  },
+  "quantities": [
+    {
+      "id": "power",
+      "title": "接收功率",
+      "sourceColumn": 6,
+      "unit": "1",
+      "detail": "环遮挡后的重建信号功率除以无环时的参考功率。0.14 表示沿该条视线保留了参考功率的 14%。自由空间参考值为 1，弱噪声和基线漂移可使归一值稍高于 1。"
+    },
+    {
+      "id": "tau",
+      "title": "法向光学厚度",
+      "sourceColumn": 7,
+      "unit": "1",
+      "detail": "原表先用接收功率计算沿视线的衰减，再以环张角换算到垂直穿环的方向，便于比较不同几何条件。零附近读数反映接近自由空间的透射。",
+      "formula": "τₙ = −ln(P) × sin(|B|)"
+    },
+    {
+      "id": "threshold",
+      "title": "热噪声门限",
+      "sourceColumn": 9,
+      "unit": "1",
+      "detail": "在此光学厚度，直接信号的幅度降至约一个测量噪声区间，信噪比约为 1。与当地门限相当或更高的值表明信号接近噪声底，只宜判断强衰减。原标签的约 70% 置信区间只计热噪声。"
+    }
+  ],
+  "baseline": {
+    "minKm": 142000,
+    "maxKm": 144000,
+    "nativeRowsPerBand": 801,
+    "quantity": "法向光学厚度",
+    "method": "取 F 环主要结构以外、半径 142,000 至 144,000 千米的原表记录，包含两端。用中位数表示本段中心，以到中位数的绝对距离的中位数衡量离散程度。",
+    "note": "这段近自由空间记录可用于估计本次观测的零点起伏。该统计量也包含校准和指向漂移的影响，只代表所选区间。",
+    "x": {
+      "median": -0.001534397,
+      "mad": 0.003148456,
+      "min": -0.01300569,
+      "max": 0.007411676
+    },
+    "s": {
+      "median": 0.0008043132,
+      "mad": 0.0029873852,
+      "min": -0.01203074,
+      "max": 0.01394278
+    }
+  },
+  "regions": [
+    {
+      "id": "c",
+      "title": "C 环",
+      "minKm": 74491,
+      "maxKm": 91975
+    },
+    {
+      "id": "b",
+      "title": "B 环",
+      "minKm": 91975,
+      "maxKm": 117570
+    },
+    {
+      "id": "division",
+      "title": "卡西尼环缝",
+      "minKm": 117500,
+      "maxKm": 122050
+    },
+    {
+      "id": "a",
+      "title": "A 环",
+      "minKm": 122050,
+      "maxKm": 136770
+    },
+    {
+      "id": "laplace",
+      "title": "拉普拉斯环缝",
+      "minKm": 119845,
+      "maxKm": 120086
+    },
+    {
+      "id": "encke",
+      "title": "恩克环缝",
+      "minKm": 133423,
+      "maxKm": 133745
+    },
+    {
+      "id": "keeler",
+      "title": "基勒环缝",
+      "minKm": 136487,
+      "maxKm": 136522
+    },
+    {
+      "id": "f",
+      "title": "F 环",
+      "minKm": 139826,
+      "maxKm": 140612
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "c-transmission",
+      "radiusKm": 80000,
+      "title": "电波穿过 C 环",
+      "area": "C 环",
+      "body": "X 波段留下约 64% 的功率，S 波段留下约 79%。两种波长穿过同一处稀薄环区，在各自的归一曲线上留下不同的衰减。",
+      "x": {
+        "tau": 0.1764463,
+        "power": 0.6432417,
+        "threshold": 5.057652,
+        "belowNoiseFloor": false
+      },
+      "ringTimeUtc": "2005-05-03T07:22:22.523Z",
+      "earthTimeUtc": "2005-05-03T08:40:25.688Z",
+      "spacecraftTimeUtc": "2005-05-03T07:22:21.573Z",
+      "ringLongitudeDeg": 55.293573,
+      "observedElevationDeg": -23.571443,
+      "s": {
+        "tau": 0.09505206,
+        "power": 0.7884438,
+        "threshold": 3.796169,
+        "belowNoiseFloor": false
+      }
+    },
+    {
+      "id": "b-noise",
+      "radiusKm": 107000,
+      "title": "B 环中心的噪声底",
+      "area": "B 环 B3 区",
+      "body": "这里两个波段的重建光学厚度都超过当地热噪声门限。原表仍列出数值，这个位置能可靠辨认的是强衰减。",
+      "x": {
+        "tau": 5.337517,
+        "power": 1.596584e-06,
+        "threshold": 5.039747,
+        "belowNoiseFloor": true
+      },
+      "ringTimeUtc": "2005-05-03T07:56:22.308Z",
+      "earthTimeUtc": "2005-05-03T09:14:25.665Z",
+      "spacecraftTimeUtc": "2005-05-03T07:56:21.336Z",
+      "ringLongitudeDeg": 59.252791,
+      "observedElevationDeg": -23.570965,
+      "s": {
+        "tau": 3.906355,
+        "power": 5.721429e-05,
+        "threshold": 3.814203,
+        "belowNoiseFloor": true
+      }
+    },
+    {
+      "id": "laplace-baseline",
+      "radiusKm": 120000,
+      "title": "拉普拉斯环缝里的零点",
+      "area": "卡西尼环缝",
+      "body": "在拉普拉斯环缝内，两个波段的功率都略高于自由空间归一值 1，对应的光学厚度稍为负数。往外移动几十千米便会读到嵌在缝中的窄环结构。",
+      "x": {
+        "tau": -0.004530775,
+        "power": 1.011395,
+        "threshold": 5.031219,
+        "belowNoiseFloor": false
+      },
+      "ringTimeUtc": "2005-05-03T08:12:47.039Z",
+      "earthTimeUtc": "2005-05-03T09:30:50.489Z",
+      "spacecraftTimeUtc": "2005-05-03T08:12:46.057Z",
+      "ringLongitudeDeg": 60.526594,
+      "observedElevationDeg": -23.570734,
+      "s": {
+        "tau": -0.008933917,
+        "power": 1.022593,
+        "threshold": 3.81757,
+        "belowNoiseFloor": false
+      }
+    },
+    {
+      "id": "a-attenuation",
+      "radiusKm": 125000,
+      "title": "A 环里的透射",
+      "area": "A 环",
+      "body": "在这一条斜穿环面的视线上，X 波段保留约 14% 的参考功率，S 波段保留约 13%。换算为法向光学厚度后，两条曲线在这一点分别约为 0.79 和 0.82。",
+      "x": {
+        "tau": 0.7856057,
+        "power": 0.1402111,
+        "threshold": 5.029653,
+        "belowNoiseFloor": false
+      },
+      "ringTimeUtc": "2005-05-03T08:19:06.940Z",
+      "earthTimeUtc": "2005-05-03T09:37:10.425Z",
+      "spacecraftTimeUtc": "2005-05-03T08:19:05.955Z",
+      "ringLongitudeDeg": 60.947236,
+      "observedElevationDeg": -23.570645,
+      "s": {
+        "tau": 0.8230048,
+        "power": 0.1276923,
+        "threshold": 3.818332,
+        "belowNoiseFloor": false
+      }
+    },
+    {
+      "id": "encke-gap",
+      "radiusKm": 133600,
+      "title": "跨过恩克环缝",
+      "area": "A 环内的恩克环缝",
+      "body": "移出 A 环较致密的部分，两个波段的功率在环缝内均接近参考值 1。小卫星潘在缝内运行。把视图放宽便能辨认两侧 A 环的衰减。",
+      "x": {
+        "tau": 9.435302e-05,
+        "power": 0.9997641,
+        "threshold": 5.029323,
+        "belowNoiseFloor": false
+      },
+      "ringTimeUtc": "2005-05-03T08:30:02.235Z",
+      "earthTimeUtc": "2005-05-03T09:48:05.781Z",
+      "spacecraftTimeUtc": "2005-05-03T08:30:01.244Z",
+      "ringLongitudeDeg": 61.598878,
+      "observedElevationDeg": -23.570492,
+      "s": {
+        "tau": -0.0005967285,
+        "power": 1.001493,
+        "threshold": 3.819263,
+        "belowNoiseFloor": false
+      }
+    },
+    {
+      "id": "outside",
+      "radiusKm": 142000,
+      "title": "F 环以外的参考段",
+      "area": "主环外侧",
+      "body": "向外越过 F 环后，微小起伏仍会绕着零点摆动。对照 142,000 至 144,000 千米区间的中位数，可以估计这次观测的基线偏移。",
+      "x": {
+        "tau": 0.001600982,
+        "power": 0.9960043,
+        "threshold": 5.030531,
+        "belowNoiseFloor": false
+      },
+      "ringTimeUtc": "2005-05-03T08:40:44.861Z",
+      "earthTimeUtc": "2005-05-03T09:58:48.468Z",
+      "spacecraftTimeUtc": "2005-05-03T08:40:43.865Z",
+      "ringLongitudeDeg": 62.161366,
+      "observedElevationDeg": -23.570341,
+      "s": {
+        "tau": 0.002777577,
+        "power": 0.9930779,
+        "threshold": 3.819969,
+        "belowNoiseFloor": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "卡西尼号 RSS 掩星数据集 2.0",
+      "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=CO-SR-RSS-4%2F5-OCC-V2.0",
+      "detail": "归档范围、衍射重建的空间分辨率定义及版本引文。"
+    },
+    {
+      "title": "PDS 环与卫星系统节点的掩星入口",
+      "url": "https://pds-rings.seti.org/ringocc/",
+      "detail": "按任务和仪器查找同类剖面，可继续选择其他轨次、入掩方向或波段。"
+    },
+    {
+      "title": "土星环与环缝半径表",
+      "url": "https://pds-rings.seti.org/saturn/saturn_rings_table.html",
+      "detail": "命名环、环缝的边界和关联论文。B 环外缘的位置会变，环区标签给的是参考范围。"
+    },
+    {
+      "title": "这次无线电掩星的任务解读",
+      "url": "https://science.nasa.gov/resource/radio-occultation-unraveling-saturns-rings/",
+      "detail": "同次实验还发射 Ka 波段。任务团队结合三频衰减和散射模型讨论颗粒尺寸分布。对两条剖面的直接观察可以比较透射随波长的变化。"
+    },
+    {
+      "title": "RSS 环剖面的处理说明（PDF）",
+      "url": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/document/archived_rss_ring_profiles_2018.pdf",
+      "detail": "研究团队给出衍射修正、标定和时序约定。阅读原表时可与对应的产品标签对照。"
+    },
+    {
+      "title": "CORSS_8001 卷校验表",
+      "url": "https://pds-rings.seti.org/holdings/checksums-volumes/CORSS_8xxx/CORSS_8001_md5.txt",
+      "detail": "PDS 发布的逐文件 MD5。本站另记 SHA-256，下载后可复核是否与归档字节相同。"
+    }
+  ],
+  "media": {
+    "hero": "saturn-jewel-v25",
+    "portrait": "saturn-portrait-v25",
+    "backlit": "saturn-backlight-v25",
+    "illuminated": "saturn-ring-sunlit-v25",
+    "unilluminated": "saturn-ring-unlit-v25"
+  },
+  "bands": [
+    {
+      "id": "x",
+      "label": "X",
+      "wavelengthCm": 3.5574,
+      "nativeRows": 28888,
+      "nativeStepKm": 2.5,
+      "resolutionKm": 10,
+      "minKm": 72770.0,
+      "maxKm": 144987.5,
+      "minDetectableTau": 0.0007163,
+      "maxDetectableTau": 5.05839942,
+      "thresholdRange": [
+        5.029172,
+        5.058399
+      ],
+      "ringUtc": [
+        "2005-05-03T07:13:14.265Z",
+        "2005-05-03T08:44:34.083Z"
+      ],
+      "earthUtc": [
+        "2005-05-03T08:31:17.379Z",
+        "2005-05-03T10:02:37.711Z"
+      ],
+      "transmitUtc": [
+        "2005-05-03T07:13:13.322Z",
+        "2005-05-03T08:44:33.085Z"
+      ],
+      "table": {
+        "name": "RSS_2005_123_X43_E_TAU_10KM.TAB",
+        "path": "/data/saturn-rings-v25/RSS_2005_123_X43_E_TAU_10KM.TAB",
+        "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_X43_E/RSS_2005_123_X43_E_TAU_10KM.TAB",
+        "bytes": 5199840,
+        "md5": "94401a72c56c5ba5c733c17ae6825be3",
+        "sha256": "0a1a39498833bb4fa9583a4db178c99c757948acb91ea6dda834919c9dd4c9a4"
+      },
+      "labelFile": {
+        "name": "RSS_2005_123_X43_E_TAU_10KM.LBL",
+        "path": "/data/saturn-rings-v25/RSS_2005_123_X43_E_TAU_10KM.LBL",
+        "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_X43_E/RSS_2005_123_X43_E_TAU_10KM.LBL",
+        "bytes": 19033,
+        "md5": "1e0a076cb4bb567a0ea3bd0ab9b4673d",
+        "sha256": "4e602d89ee43eeeebe89b299c29210bb901e5c772e3ab8d07894abb838aeb91d"
+      }
+    },
+    {
+      "id": "s",
+      "label": "S",
+      "wavelengthCm": 13.044,
+      "nativeRows": 28519,
+      "nativeStepKm": 2.5,
+      "resolutionKm": 10,
+      "minKm": 73692.5,
+      "maxKm": 144987.5,
+      "minDetectableTau": 0.00336887,
+      "maxDetectableTau": 3.82016839,
+      "thresholdRange": [
+        3.788913,
+        3.820168
+      ],
+      "ringUtc": [
+        "2005-05-03T07:14:24.354Z",
+        "2005-05-03T08:44:34.083Z"
+      ],
+      "earthUtc": [
+        "2005-05-03T08:32:27.475Z",
+        "2005-05-03T10:02:37.711Z"
+      ],
+      "transmitUtc": [
+        "2005-05-03T07:14:23.410Z",
+        "2005-05-03T08:44:33.085Z"
+      ],
+      "table": {
+        "name": "RSS_2005_123_S43_E_TAU_10KM.TAB",
+        "path": "/data/saturn-rings-v25/RSS_2005_123_S43_E_TAU_10KM.TAB",
+        "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_S43_E/RSS_2005_123_S43_E_TAU_10KM.TAB",
+        "bytes": 5133420,
+        "md5": "a63225ab0b30b6e4d57e1fc52e08a974",
+        "sha256": "08c09b72fd333d2b14afc24a0434f8abc4a570045deea4fb1cf7448f9e7a212d"
+      },
+      "labelFile": {
+        "name": "RSS_2005_123_S43_E_TAU_10KM.LBL",
+        "path": "/data/saturn-rings-v25/RSS_2005_123_S43_E_TAU_10KM.LBL",
+        "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_S43_E/RSS_2005_123_S43_E_TAU_10KM.LBL",
+        "bytes": 17998,
+        "md5": "45383eaeda49772e577e770809fbce4c",
+        "sha256": "6bf10195df94537e8a2eb5657a06f5c7ed534e652452d0c7090c9ba70d64a4ac"
+      }
+    }
+  ],
+  "downloads": [
+    {
+      "title": "X 波段原始剖面",
+      "name": "RSS_2005_123_X43_E_TAU_10KM.TAB",
+      "path": "/data/saturn-rings-v25/RSS_2005_123_X43_E_TAU_10KM.TAB",
+      "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_X43_E/RSS_2005_123_X43_E_TAU_10KM.TAB",
+      "bytes": 5199840,
+      "md5": "94401a72c56c5ba5c733c17ae6825be3",
+      "sha256": "0a1a39498833bb4fa9583a4db178c99c757948acb91ea6dda834919c9dd4c9a4"
+    },
+    {
+      "title": "X 波段 PDS 标签",
+      "name": "RSS_2005_123_X43_E_TAU_10KM.LBL",
+      "path": "/data/saturn-rings-v25/RSS_2005_123_X43_E_TAU_10KM.LBL",
+      "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_X43_E/RSS_2005_123_X43_E_TAU_10KM.LBL",
+      "bytes": 19033,
+      "md5": "1e0a076cb4bb567a0ea3bd0ab9b4673d",
+      "sha256": "4e602d89ee43eeeebe89b299c29210bb901e5c772e3ab8d07894abb838aeb91d"
+    },
+    {
+      "title": "S 波段原始剖面",
+      "name": "RSS_2005_123_S43_E_TAU_10KM.TAB",
+      "path": "/data/saturn-rings-v25/RSS_2005_123_S43_E_TAU_10KM.TAB",
+      "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_S43_E/RSS_2005_123_S43_E_TAU_10KM.TAB",
+      "bytes": 5133420,
+      "md5": "a63225ab0b30b6e4d57e1fc52e08a974",
+      "sha256": "08c09b72fd333d2b14afc24a0434f8abc4a570045deea4fb1cf7448f9e7a212d"
+    },
+    {
+      "title": "S 波段 PDS 标签",
+      "name": "RSS_2005_123_S43_E_TAU_10KM.LBL",
+      "path": "/data/saturn-rings-v25/RSS_2005_123_S43_E_TAU_10KM.LBL",
+      "sourceUrl": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_S43_E/RSS_2005_123_S43_E_TAU_10KM.LBL",
+      "bytes": 17998,
+      "md5": "45383eaeda49772e577e770809fbce4c",
+      "sha256": "6bf10195df94537e8a2eb5657a06f5c7ed534e652452d0c7090c9ba70d64a4ac"
+    },
+    {
+      "title": "网页对读数据",
+      "path": "/data/saturn-rings-v25/samples.json",
+      "name": "samples.json",
+      "bytes": 482667,
+      "sha256": "823dea936cfbda7cbfc1ba6302e8e33877c9fbecd47dbf418a3f89732a075c37"
+    },
+    {
+      "title": "重建网页数据的 Python 脚本",
+      "path": "/data/saturn-rings-v25/extract.py",
+      "name": "extract.py",
+      "bytes": 2019,
+      "sha256": "4c1cffb3389b413bb3c5328201b91cb9447d77855d280444cd9e2e9b4e2b6584"
+    }
+  ]
+}

@@ -21,5 +21,6 @@ import './journal.css';
 import './orbital-shell.css';
 import './station-shell.css';
 import './edition-shell.css';
-import {MediaProvider} from './VisualMedia';
+import './signal-shell.css';
+import {MediaProvider} from './MediaContext';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><LoadBoundary><MediaProvider><App /></MediaProvider></LoadBoundary></React.StrictMode>);

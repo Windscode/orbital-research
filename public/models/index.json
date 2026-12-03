@@ -1,6 +1,6 @@
 {
-  "generatedOn": "2026-12-02",
-  "count": 63,
+  "generatedOn": "2026-12-03",
+  "count": 69,
   "models": [
     {
       "id": "falcon-9",
@@ -2685,6 +2685,366 @@
         {
           "title": "NASA · 对照用的原始三维外观模型",
           "url": "https://science.nasa.gov/resource/insight-lander-3d-model/"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "huygens",
+      "name": "Huygens 惠更斯号",
+      "kind": "lander",
+      "file": "/models/huygens.glb",
+      "preview": "/models/huygens.webp",
+      "record": "/models/huygens.json",
+      "bytes": 1037520,
+      "groups": [
+        "front-shield",
+        "back-cover",
+        "descent-module",
+        "instrument-deck",
+        "disr",
+        "fore-inlets",
+        "relay"
+      ],
+      "sources": [
+        {
+          "title": "ESA · 入大气组件与下降舱",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+        },
+        {
+          "title": "NASA NSSDCA · 下降舱直径、外形与任务",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/huygens.html"
+        },
+        {
+          "title": "ESA / DASA · 下降舱前穹面、三种开口与导流片实物",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
+        },
+        {
+          "title": "Jones、Giovagnoli · 惠更斯探测器系统设计与装配图",
+          "url": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+        },
+        {
+          "title": "ESA · 下降舱自旋反向的风洞研究",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_landing_spin_mystery_solved"
+        },
+        {
+          "title": "PDS 大气节点 · DISR 原始、处理结果与仪器文档",
+          "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+        },
+        {
+          "title": "惠更斯下降舱与前防热罩 · ESA",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
+        },
+        {
+          "title": "惠更斯实验平台的背面 · DASA / ESA",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+        },
+        {
+          "title": "惠更斯着陆点的碎块 · NASA / JPL / ESA / University of Arizona",
+          "url": "https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/"
+        },
+        {
+          "title": "ESA 原始三维外观 · 惠更斯进入组件",
+          "url": "https://scifleet.esa.int/downloads/huygens/huygens.obj"
+        },
+        {
+          "title": "ESA 原始三维外观 · 惠更斯下降舱",
+          "url": "https://scifleet.esa.int/downloads/huygens_in/huygens_in.obj"
+        },
+        {
+          "title": "ESA 原始三维外观 · 惠更斯稳定伞",
+          "url": "https://scifleet.esa.int/downloads/huygens_pc/huygens_pc.obj"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "mars-express",
+      "name": "Mars Express 火星快车",
+      "kind": "probe",
+      "file": "/models/mars-express.glb",
+      "preview": "/models/mars-express.webp",
+      "record": "/models/mars-express.json",
+      "bytes": 214944,
+      "groups": [
+        "bus",
+        "solar",
+        "hga",
+        "marsis-dipole",
+        "marsis-monopole",
+        "hrsc"
+      ],
+      "sources": [
+        {
+          "title": "ESA · 火星快车机体、面积和通信天线规格",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+        },
+        {
+          "title": "ESA · MARSIS 天线部署报告",
+          "url": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+        },
+        {
+          "title": "MARSIS 团队 · 雷达天线轴及接收模式文档",
+          "url": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
+        },
+        {
+          "title": "DLR · 九线阵立体相机的成像顺序",
+          "url": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+        },
+        {
+          "title": "PDS 地学节点 · MARSIS 雷达数据、产品读法及格式",
+          "url": "https://pds-geosciences.wustl.edu/missions/mars_express/marsis.htm"
+        },
+        {
+          "title": "NASA PDS · MEX-M-MARSIS-3-RDR-SS-V2.0",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=MEX-M-MARSIS-3-RDR-SS-V2.0"
+        },
+        {
+          "title": "NASA PDS · HRSC 仪器记录",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Aesa%3Apsa%3Acontext%3Ainstrument%3Amex.hrsc"
+        },
+        {
+          "title": "ESA 火星快车运行团队 · 仪器与对地通信的指向",
+          "url": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+        },
+        {
+          "title": "MARSIS 展开后的三根雷达天线 · ESA",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2005/05/MARSIS_fully_deployed"
+        },
+        {
+          "title": "ESA 原始三维外观 · 火星快车",
+          "url": "https://scifleet.esa.int/downloads/mars_express/mars_express.obj"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "venus-express",
+      "name": "Venus Express 金星快车",
+      "kind": "probe",
+      "file": "/models/venus-express.glb",
+      "preview": "/models/venus-express.webp",
+      "record": "/models/venus-express.json",
+      "bytes": 379300,
+      "groups": [
+        "bus",
+        "solar",
+        "hga-1",
+        "hga-2",
+        "radiators",
+        "vmc",
+        "virtis"
+      ],
+      "sources": [
+        {
+          "title": "ESA · 金星快车平台、热控和双天线",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+        },
+        {
+          "title": "ESA · 金星快车公报规格表与光伏输出",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/venus-express/the-spacecraft"
+        },
+        {
+          "title": "ESA 运行中心 · 金星快车的翼展、入轨与任务结束",
+          "url": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations"
+        },
+        {
+          "title": "H. Svedhem 等 · 金星快车任务论文与平台总图",
+          "url": "https://doi.org/10.1029/2008JE003290"
+        },
+        {
+          "title": "Markiewicz 等 · VMC 研制论文（DLR 文库）",
+          "url": "https://elib.dlr.de/51323/"
+        },
+        {
+          "title": "ESA 行星科学档案 · VMC 三级定标图像的索引标签",
+          "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VMC/VEX-V-VMC-3-RDR-V3.0/INDEX/INDEX.LBL"
+        },
+        {
+          "title": "ESA 行星科学档案 · VIRTIS-M 定标说明",
+          "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+        },
+        {
+          "title": "ESA 行星科学档案 · VIRTIS 第二次延长期产品索引",
+          "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/INDEX/INDEX.LBL"
+        },
+        {
+          "title": "金星快车的双翼观测构型 · ESA - AOES Medialab",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2006/04/Artist_s_impression_of_Venus_Express_spacecraft"
+        },
+        {
+          "title": "ESA 原始三维外观 · 金星快车",
+          "url": "https://scifleet.esa.int/downloads/venus_express/venus_express.obj"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "gaia",
+      "name": "Gaia 盖亚空间天体测量台",
+      "kind": "telescope",
+      "file": "/models/gaia.glb",
+      "preview": "/models/gaia.webp",
+      "record": "/models/gaia.json",
+      "bytes": 592948,
+      "groups": [
+        "sunshield",
+        "bus",
+        "thermal-tent",
+        "optical-bench",
+        "telescopes",
+        "focal-plane"
+      ],
+      "sources": [
+        {
+          "title": "Gaia Collaboration、Prusti 等 · 任务论文与焦面布局图",
+          "url": "https://arxiv.org/abs/1609.04153"
+        },
+        {
+          "title": "ESA / DPAC · 焦面器件数、位置与卫星拆解图",
+          "url": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+        },
+        {
+          "title": "ESA · 十二片折叠遮阳翼及地面展开试验",
+          "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+        },
+        {
+          "title": "ESA · 盖亚服务舱与相控阵通信系统",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
+        },
+        {
+          "title": "盖亚遮阳屏的框架装配 · ESA Gaia 项目组 · Daniel Escolar 的库鲁装配记录",
+          "url": "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/"
+        },
+        {
+          "title": "ESA · 盖亚科学观测结束",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia"
+        },
+        {
+          "title": "ESA / DPAC · Gaia 第四次数据发布",
+          "url": "https://www.cosmos.esa.int/web/gaia/data-release-4"
+        },
+        {
+          "title": "AIP Gaia Archive · 已发布星表与字段文档",
+          "url": "https://gaia.aip.de/files/cms/data/catalogues/"
+        },
+        {
+          "title": "ESA 原始三维外观 · 盖亚天体测量卫星",
+          "url": "https://scifleet.esa.int/downloads/gaia/gaia.obj"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "planck",
+      "name": "Planck 普朗克空间天文台",
+      "kind": "telescope",
+      "file": "/models/planck.glb",
+      "preview": "/models/planck.webp",
+      "record": "/models/planck.json",
+      "bytes": 793268,
+      "groups": [
+        "bus",
+        "vg1",
+        "vg2",
+        "vg3",
+        "baffle",
+        "reflectors",
+        "focal-plane"
+      ],
+      "sources": [
+        {
+          "title": "ESA · 普朗克的光学组件、遮光筒和辐射散热屏",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+        },
+        {
+          "title": "ESA 运行中心 · 普朗克低频与高频仪器及温级",
+          "url": "https://www.esa.int/Enabling_Support/Operations/Planck_operations"
+        },
+        {
+          "title": "Tauber 等 · 普朗克望远镜的光学设计与波束测量",
+          "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+        },
+        {
+          "title": "Bersanelli 等 · LFI 馈源、辐射计与焦面",
+          "url": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+        },
+        {
+          "title": "Planck Collaboration · 数据说明书，光学系统与观测",
+          "url": "https://wiki.cosmos.esa.int/planckpla2015/images/9/94/P28_Explanatory_Supplement_v28Jan13.pdf#page=11"
+        },
+        {
+          "title": "ESA · HFI、LFI 分别结束观测与最后指令",
+          "url": "https://www.esa.int/Newsroom/Press_Releases/Last_command_sent_to_ESA_s_Planck_space_telescope"
+        },
+        {
+          "title": "ESA · Planck Legacy Archive，全天图与波束产品",
+          "url": "https://pla.esac.esa.int/pla/"
+        },
+        {
+          "title": "NASA / IPAC · Planck 全天图和数据发布说明",
+          "url": "https://irsa.ipac.caltech.edu/Missions/planck.html"
+        },
+        {
+          "title": "普朗克主反射镜外侧的遮光罩 · ESA / S. Corvaja, 2009",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
+        },
+        {
+          "title": "ESA 原始三维外观 · 普朗克空间天文台",
+          "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+        }
+      ],
+      "classification": "研究示意模型，非制造CAD"
+    },
+    {
+      "id": "herschel",
+      "name": "Herschel 赫歇尔空间天文台",
+      "kind": "telescope",
+      "file": "/models/herschel.glb",
+      "preview": "/models/herschel.webp",
+      "record": "/models/herschel.json",
+      "bytes": 372616,
+      "groups": [
+        "bus",
+        "cryostat",
+        "helium-tank",
+        "primary",
+        "secondary",
+        "sunshade",
+        "instruments"
+      ],
+      "sources": [
+        {
+          "title": "Pilbratt 等 · 赫歇尔在轨性能、望远镜与杜瓦瓶",
+          "url": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+        },
+        {
+          "title": "ESA · 十二块碳化硅花瓣钎焊成单体主镜",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+        },
+        {
+          "title": "ESA · 赫歇尔任务、三台仪器与发射",
+          "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+        },
+        {
+          "title": "ESA · 液氦耗尽与观测结束",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+        },
+        {
+          "title": "ESA · Herschel Science Archive，观测编号与产品",
+          "url": "https://archives.esac.esa.int/hsa/whsa/"
+        },
+        {
+          "title": "NASA / IPAC · Herschel 公众数据与仪器文档",
+          "url": "https://irsa.ipac.caltech.edu/Missions/herschel.html"
+        },
+        {
+          "title": "赫歇尔主镜的地面装配 · ESA / A. Le Floc’h",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror"
+        },
+        {
+          "title": "ESA 原始三维外观 · 赫歇尔空间天文台",
+          "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
         }
       ],
       "classification": "研究示意模型，非制造CAD"

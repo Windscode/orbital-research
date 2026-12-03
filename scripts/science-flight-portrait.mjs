@@ -8,6 +8,12 @@ const viewpoints = {
   kepler: [1.12, 1.23, 2.54],
   lucy: [0.54, 2.1, 1.35],
   insight: [0.68, 1.68, 2.03],
+  huygens: [1.62, 1.25, 2.22],
+  'mars-express': [1.82, 1.48, 0.9],
+  'venus-express': [-1.29, 1.26, 2.02],
+  gaia: [2.05, 1.55, 1.55],
+  planck: [0.7, 1.4, 2.43],
+  herschel: [1.6, 1.06, 2.05],
 }
 
 // Drawing from the exported mesh keeps the thumbnail, internal assemblies
@@ -16,9 +22,38 @@ const viewpoints = {
 export async function writeScienceFlightPortrait(built, id, filename) {
   const view = viewpoints[id]
   if (!view) return false
+  const image = await rasterPortrait(built, built.meshes, view, 1120, 896)
+  // At a true 40 m radar span the Mars Express bus occupies very few pixels.
+  // Huygens, by contrast, completely conceals its landing module before entry.
+  const detail = {
+    'mars-express': {
+      label: 'ORBITER',
+      groups: ['bus', 'solar', 'hga', 'hrsc'],
+      view: [-1.1, 1.15, 2.1],
+    },
+    huygens: {
+      label: 'DESCENT MODULE',
+      groups: ['descent-module', 'disr', 'fore-inlets', 'relay', 'instrument-deck'],
+      view: [1.6, 0.94, 1.5],
+    },
+  }[id]
+  const output = sharp(image).resize(800, 640)
+  if (detail) {
+    const meshes = built.meshes.filter((mesh) => detail.groups.includes(mesh.userData.partId))
+    const closeup = await rasterPortrait(built, meshes, detail.view, 246, 138)
+    const label = Buffer.from(
+      `<svg width="248" height="163" xmlns="http://www.w3.org/2000/svg"><rect x=".5" y=".5" width="247" height="162" rx="2" fill="#101d2d" stroke="#5b6f79"/><path d="M11 143h13" stroke="#d8b57a"/><text x="31" y="148" fill="#d8c6ae" font-family="Consolas,monospace" font-size="13" letter-spacing=".9">${detail.label}</text></svg>`,
+    )
+    output.composite([
+      { input: label, left: 25, top: 18 },
+      { input: closeup, left: 26, top: 19 },
+    ])
+  }
+  await output.webp({ quality: 91 }).toFile(filename)
+  return true
+}
 
-  const width = 1120,
-    height = 896
+async function rasterPortrait(built, selectedMeshes, view, width, height) {
   const eye = new THREE.Vector3(...view).normalize()
   const horizontal = new THREE.Vector3(0, 1, 0).cross(eye).normalize()
   const vertical = eye.clone().cross(horizontal).normalize()
@@ -32,7 +67,7 @@ export async function writeScienceFlightPortrait(built, id, filename) {
     yminmax = [Infinity, -Infinity]
   built.root.updateMatrixWorld(true)
 
-  const meshes = built.meshes
+  const meshes = selectedMeshes
     .filter((m) => m.userData.layer !== 'internal')
     .map((mesh) => {
       const geometry = mesh.geometry,
@@ -104,7 +139,8 @@ export async function writeScienceFlightPortrait(built, id, filename) {
         )
         .normalize()
       if (normal.dot(eye) < 0) normal.negate()
-      const diffuse = 0.42 + 0.75 * Math.max(0, normal.dot(key)) + 0.19 * Math.max(0, normal.dot(fill))
+      const diffuse =
+        0.42 + 0.75 * Math.max(0, normal.dot(key)) + 0.19 * Math.max(0, normal.dot(fill))
       const spec = 0.13 * Math.max(0, normal.dot(halfVector)) ** 18 * mesh.material.metalness
       const edge = 0.16 * Math.max(0, normal.dot(rim)) * (1 - Math.max(0, normal.dot(eye))) ** 2
       shade.copy(mesh.material.color).multiplyScalar(diffuse)
@@ -134,9 +170,7 @@ export async function writeScienceFlightPortrait(built, id, filename) {
         }
     }
   }
-  await sharp(rgb, { raw: { width, height, channels: 3 } })
-    .resize(800, 640)
-    .webp({ quality: 91 })
-    .toFile(filename)
-  return true
+  return sharp(rgb, { raw: { width, height, channels: 3 } })
+    .png()
+    .toBuffer()
 }

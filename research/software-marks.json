@@ -159,5 +159,40 @@
     "page": "https://rebound.hanno-rein.de/",
     "original": "https://raw.githubusercontent.com/hannorein/rebound/c3d71243c9ef71cd25063a9186e13a03f4c28b92/docs/img/favicon.ico",
     "sourceSha256": "b5d6745ae4263dd06c3f905b239519e535c4b6b151d666e5fd8c6551230ec68e"
+  },
+  {
+    "id": "stilts",
+    "owner": "Mark B. Taylor / University of Bristol",
+    "page": "https://www.star.bristol.ac.uk/mbt/stilts/",
+    "original": "https://www.star.bristol.ac.uk/mbt/stilts/stilts4.png",
+    "sourceSha256": "b8d840fa46c6683afe8b247c14f09ba6af93e74b6f8cffaad79dc61952cd8797"
+  },
+  {
+    "id": "llnl-visit",
+    "owner": "VisIt · Lawrence Livermore National Laboratory",
+    "page": "https://visit-dav.github.io/visit-website/",
+    "original": "https://visit-dav.github.io/visit-website/assets/img/touch-icon-192x192.png",
+    "sourceSha256": "4cdb05ecbf8cd35c17786dffc2bbd4d2967faadcc85736d3b417e3aad8183409"
+  },
+  {
+    "id": "rms-opus",
+    "owner": "PDS Ring-Moon Systems Node · OPUS",
+    "page": "https://opus.pds-rings.seti.org/opus/",
+    "original": "https://opus.pds-rings.seti.org/static_media/img/favicon.ico",
+    "sourceSha256": "d063ea51c41ac1f92cd9f5599c4c873e254866a5e6361321a93c511cfb37c4c5"
+  },
+  {
+    "id": "gaia-archive",
+    "owner": "ESA · Gaia Archive",
+    "page": "https://gea.esac.esa.int/archive/",
+    "original": "https://gea.esac.esa.int/archive/images/favicon.ico",
+    "sourceSha256": "9b31f5bb2c3705ac9831616f67c66dc6f06e9b8ddf5d230472503584cccb155d"
+  },
+  {
+    "id": "cds-aladin",
+    "owner": "CDS Strasbourg · Aladin",
+    "page": "https://github.com/cds-astro/aladin-lite",
+    "original": "https://raw.githubusercontent.com/cds-astro/aladin-lite/60c5cf414d6d56a10b406761e62e8c2ce9f2a760/aladin-logo.png",
+    "sourceSha256": "e8c89be70322ae1732e5d608138730d414397f761f509dcabf215304ab49c131"
   }
 ]

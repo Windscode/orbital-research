@@ -1894,5 +1894,89 @@
         ]
       }
     ]
+  },
+  {
+    "id": "gaia-dr4-release",
+    "title": "Gaia DR4 发布后，怎样找回 DR3 里的同一颗星",
+    "category": "空间天文",
+    "date": "2026-12-02",
+    "publishedOn": "2026-12-02",
+    "eventDate": "2026-12-02",
+    "verifiedOn": "2026-12-03",
+    "dateNote": "数据发布于 12 月 2 日。本站于 12 月 3 日核对 AIP 的跨版表结构，教学样本仍使用可复现的 DR3 查询。",
+    "summary": "Gaia 的第四次发布覆盖 66 个月观测。对已有样本，第一步是到邻近源表找回旧版源标识，并保留匹配距离和候选标志。",
+    "analysis": "ESA 与 AIP 的发布资料列出本次观测覆盖 2014 年 7 月 25 日至 2020 年 1 月 20 日。研究者面对的是一次重新处理的目录。资料链需要记录用哪一版挑选了源、在哪一版读了物理量，以及两版之间采用什么关联。",
+    "implication": "从本站的 M67 DR3 样本任选一个十进制源编号，依据 dr3_source_id 到 gaiadr4.dr3_neighbourhood 检索。逐个保存候选的 DR4 编号、角距离、G 波段差和标志，然后用新编号访问新表。本站示例中的 514 个入圈源是冻结的 DR3 样本按 1 mas/yr 圈选所得。",
+    "source": {
+      "title": "ESA · Gaia 第四次数据发布",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    "additionalSources": [
+      {
+        "title": "AIP · DR4 采集时段与观测内容",
+        "url": "https://www.aip.de/en/news/gaia-dr4/"
+      },
+      {
+        "title": "Gaia@AIP · DR4 与 DR3 的邻近源表字段",
+        "url": "https://gaia.aip.de/metadata/gaiadr4/dr3_neighbourhood/"
+      },
+      {
+        "title": "NASA/IPAC IRSA · Gaia 各版归档与数据说明",
+        "url": "https://irsa.ipac.caltech.edu/Missions/gaia.html"
+      }
+    ],
+    "sourceIds": [
+      "esa-news",
+      "gaia-aip"
+    ],
+    "relatedResources": [
+      "gaia-archive",
+      "cds-aladin",
+      "stilts"
+    ],
+    "tags": [
+      "盖亚",
+      "Gaia",
+      "DR4",
+      "DR3",
+      "跨版匹配",
+      "天体测量"
+    ],
+    "technicalNotes": [
+      {
+        "title": "先看编号属于哪一份目录",
+        "detail": "AIP 把当前发布标作 source_id，把前一版标作 dr3_source_id。二者均为长整数。用于演示的笔记本、网页和 CSV 导入工具应保住全部有效数字，否则一次类型转换就可能改变查询对象。",
+        "sources": [
+          {
+            "title": "Gaia@AIP · DR4 与 DR3 的邻近源表字段",
+            "url": "https://gaia.aip.de/metadata/gaiadr4/dr3_neighbourhood/"
+          }
+        ]
+      },
+      {
+        "title": "为候选保存三类证据",
+        "detail": "角距离 angular_distance 以 mas 给出，G 波段亮度差以 mag 给出。proper_motion_propagation 记录是否对 DR4 的位置做过自行传播，probable_match 记录该关联是否很可能属于同一个天体。保留每个候选的行，便于重做选择。",
+        "sources": [
+          {
+            "title": "Gaia@AIP · DR4 与 DR3 的邻近源表字段",
+            "url": "https://gaia.aip.de/metadata/gaiadr4/dr3_neighbourhood/"
+          }
+        ]
+      },
+      {
+        "title": "学习样本与新发布如何对读",
+        "detail": "本站天球图保留 DR3 在 M67 小天区的 756 个源。11 个源缺少自行，留在天球图并在自行筛选中单独计数。换到新发布后应先重新统计有解与缺失的条数，再解释样本规模变化。",
+        "sources": [
+          {
+            "title": "NASA/IPAC IRSA · Gaia 各版归档与数据说明",
+            "url": "https://irsa.ipac.caltech.edu/Missions/gaia.html"
+          },
+          {
+            "title": "AIP · DR4 采集时段与观测内容",
+            "url": "https://www.aip.de/en/news/gaia-dr4/"
+          }
+        ]
+      }
+    ]
   }
 ]

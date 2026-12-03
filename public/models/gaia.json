@@ -1,0 +1,138 @@
+{
+  "vehicleId": "gaia",
+  "name": "Gaia 盖亚空间天体测量台",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "gaia",
+    "configuration": "科学扫描期 · 遮阳裙展开、双视场共享焦面",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "将十二片遮阳框、开孔热罩、共用光学台、两面主镜和分用途的 106 块探测器分别建模。"
+    ],
+    "features": [
+      {
+        "title": "十二折遮阳裙",
+        "detail": "地面照片可逐片看到展开支架。圆裙挡住直射阳光，朝阳的一侧也承载部分光伏片；余下的光伏片在服务舱底部。",
+        "partId": "sunshield",
+        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+      },
+      {
+        "title": "服务舱与相控阵下行天线",
+        "detail": "底部的相控阵负责传回科学数据，平台还承担姿态、时钟、电子设备与供能功能。天线无需通过一面摆动的抛物面来指向地球。",
+        "partId": "bus",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
+      },
+      {
+        "title": "带两个入光开口的隔热罩",
+        "detail": "热罩隔离望远镜与外界热扰动。两个开口绕自旋轴相隔 106.5°，允许同时测量天空中相距较远的恒星。",
+        "partId": "thermal-tent",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "碳化硅环形光学台",
+        "detail": "两架望远镜的镜组装在共同的六边形碳化硅光学台上。温度与几何稳定性直接关系到跨两个视场的角度测量。",
+        "partId": "optical-bench",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "两架共享焦面的望远镜",
+        "detail": "转动模型可对比两面狭长主镜的指向。光路经过多次反射后合并，焦面的下游科学 CCD 可由两架望远镜共同使用。",
+        "partId": "telescopes",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "106 块 CCD 拼接焦面",
+        "detail": "14 块天区映射器、62 块天体测量 CCD、蓝红各 7 块、速度光谱 12 块，另有 2 块波前与 2 块基本角监测器。器件用途决定星表中有哪些测量。",
+        "partId": "focal-plane",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      }
+    ],
+    "uncertainties": [
+      "焦面按用途与行列展示，模块间距和每片 CCD 的真实像元结构省略。光学台与镜片支承为示意。",
+      "公开的 106.5° 基本角为标称值。真实解算需要随时间变化的基本角校正与卫星扫描姿态。"
+    ],
+    "sources": [
+      {
+        "title": "Gaia Collaboration、Prusti 等 · 任务论文与焦面布局图",
+        "url": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "ESA / DPAC · 焦面器件数、位置与卫星拆解图",
+        "url": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "ESA · 十二片折叠遮阳翼及地面展开试验",
+        "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+      },
+      {
+        "title": "ESA · 盖亚服务舱与相控阵通信系统",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
+      },
+      {
+        "title": "盖亚遮阳屏的框架装配 · ESA Gaia 项目组 · Daniel Escolar 的库鲁装配记录",
+        "url": "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/"
+      },
+      {
+        "title": "ESA · 盖亚科学观测结束",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia"
+      },
+      {
+        "title": "ESA / DPAC · Gaia 第四次数据发布",
+        "url": "https://www.cosmos.esa.int/web/gaia/data-release-4"
+      },
+      {
+        "title": "AIP Gaia Archive · 已发布星表与字段文档",
+        "url": "https://gaia.aip.de/files/cms/data/catalogues/"
+      },
+      {
+        "title": "ESA 原始三维外观 · 盖亚天体测量卫星",
+        "url": "https://scifleet.esa.int/downloads/gaia/gaia.obj"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "sunshield",
+      "name": "十二折遮阳裙",
+      "description": "地面照片可逐片看到展开支架。圆裙挡住直射阳光，朝阳的一侧也承载部分光伏片；余下的光伏片在服务舱底部。",
+      "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "bus",
+      "name": "服务舱与相控阵下行天线",
+      "description": "底部的相控阵负责传回科学数据，平台还承担姿态、时钟、电子设备与供能功能。天线无需通过一面摆动的抛物面来指向地球。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "thermal-tent",
+      "name": "带两个入光开口的隔热罩",
+      "description": "热罩隔离望远镜与外界热扰动。两个开口绕自旋轴相隔 106.5°，允许同时测量天空中相距较远的恒星。",
+      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "optical-bench",
+      "name": "碳化硅环形光学台",
+      "description": "两架望远镜的镜组装在共同的六边形碳化硅光学台上。温度与几何稳定性直接关系到跨两个视场的角度测量。",
+      "sourceUrl": "https://arxiv.org/abs/1609.04153",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "telescopes",
+      "name": "两架共享焦面的望远镜",
+      "description": "转动模型可对比两面狭长主镜的指向。光路经过多次反射后合并，焦面的下游科学 CCD 可由两架望远镜共同使用。",
+      "sourceUrl": "https://arxiv.org/abs/1609.04153",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "focal-plane",
+      "name": "106 块 CCD 拼接焦面",
+      "description": "14 块天区映射器、62 块天体测量 CCD、蓝红各 7 块、速度光谱 12 块，另有 2 块波前与 2 块基本角监测器。器件用途决定星表中有哪些测量。",
+      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "evidence": "公开结构"
+    }
+  ]
+}

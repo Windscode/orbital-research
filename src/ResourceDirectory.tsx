@@ -18,11 +18,13 @@ import {
 import type { DirectoryFilters } from './toolDirectoryRoute'
 import type { Resource } from './types'
 import { taskDirectoryHash } from './toolDirectoryRoute'
+import {assetUrl} from './assetUrl'
 import InstrumentGallery from './InstrumentGallery'
 import SoftwareMatrix, {SoftwareSpectrum} from './SoftwareMatrix'
 import {fieldNoteFor} from './softwareFieldData'
 import { SoftwareRecord } from './SoftwareRegister'
 import './software-atlas.css'
+import './research-plates.css'
 import './instrument-room.css'
 
 const pageSize = 18
@@ -296,6 +298,7 @@ export default function ResourceDirectory({
         </div>
 
       </header>
+      {!selectedTask&&<nav className="sw-specimens" aria-label="按工程样本进入软件实例"><div><small>FILE READER</small><h2>从原文件开始</h2></div><a href="#/resources?bench=jpl-vicar"><img src={assetUrl('/data/software-v25/iss-iof.webp')} alt=""/><span><small>VICAR　/　行星影像</small><strong>读卡西尼的相机底片</strong></span><b>↗</b></a><a href="#/resources?bench=gaia-archive"><img src={assetUrl('/images/software-v25/m67-field.webp')} alt=""/><span><small>Gaia Archive　/　星表</small><strong>在 M67 选一组恒星</strong></span><b>↗</b></a><a href="#/resources?bench=pynastran"><img src={assetUrl('/images/software-marks/pynastran.webp')} alt=""/><span><small>pyNastran　/　结构输入</small><strong>从壳单元读出质量</strong></span><b>↗</b></a></nav>}
       <ToolSelectionGuide
         selected={task}
         resources={resources}

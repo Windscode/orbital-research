@@ -97,5 +97,5 @@ for (const plate of json('research/media-editorial-v23.json')) {
   assert.match(plate.studyHref, /^#\//)
 }
 console.log(
-  'PASS concept atlas: 63 connected notes, stable projected coordinates, five label layouts and zoom anchoring. Seven research plates checked against their native file digests.',
+  'PASS concept atlas: all connected notes, stable projected coordinates, five label layouts and zoom anchoring. Seven research plates checked against their native file digests.',
 )

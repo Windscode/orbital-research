@@ -1,9 +1,15 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {readdir,readFile,writeFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);
 const read=async name=>JSON.parse(await readFile(new URL(`research/${name}.json`,root),'utf8'));
 const briefings=await read('briefings');
 const payload={briefings:briefings.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(({id,title,date})=>({id,title,date}))};
 await writeFile(new URL('research/home-bootstrap.json',root),JSON.stringify(payload,null,2)+'\n');
+const galleryIds=['tess-ground-test','voyager-simulator-1977','viking-lander-components'];
+const lists=await readdir(new URL('research/',root));
+const media=(await Promise.all(lists.filter(f=>/^media-.*\.json$/.test(f)).map(f=>read(f.slice(0,-5))))).filter(Array.isArray).flat();
+const gallery=galleryIds.map(id=>media.find(m=>m.id===id));
+if(gallery.includes(undefined))throw new Error('Missing homepage photograph');
+await writeFile(new URL('research/home-photographs.json',root),JSON.stringify(gallery,null,2)+'\n');
 const film=await read('bennu-contact-v24');
 const cover={cover:film.cover,count:film.frames.length,strip:film.stages.map(stage=>({index:stage.firstFrame,title:stage.label,thumbnail:film.frames[stage.firstFrame].thumbnail}))};
 await writeFile(new URL('research/cover-bootstrap.json',root),JSON.stringify(cover,null,2)+'\n');

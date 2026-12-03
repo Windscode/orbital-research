@@ -3,9 +3,10 @@ import bootstrap from '../research/home-bootstrap.json';
 import type {Briefing,KnowledgeGraphData,Lesson,ResearchDossier,ResearchWorkflow,Resource,Vehicle} from './types';
 import type {IntelligenceSource} from './intelligenceLibrary';
 import {cachedResource} from './cachedResource';
-export interface ResearchCatalog {lessons:Lesson[];resources:Resource[];vehicles:Vehicle[];briefings:Briefing[];graph:KnowledgeGraphData;workflows:ResearchWorkflow[];dossiers:ResearchDossier[];intelligenceSources:IntelligenceSource[];collectionEntries:{id:string;title:string;summary:string;searchText:string;label:string;page:string}[]}
+import type {ResearchMedia} from './media';
+export interface ResearchCatalog {mediaItems:ResearchMedia[];lessons:Lesson[];resources:Resource[];vehicles:Vehicle[];briefings:Briefing[];graph:KnowledgeGraphData;workflows:ResearchWorkflow[];dossiers:ResearchDossier[];intelligenceSources:IntelligenceSource[];collectionEntries:{id:string;title:string;summary:string;searchText:string;label:string;page:string}[]}
 export const homeHeadlines=bootstrap.briefings;
-export const homeCatalog:ResearchCatalog={lessons:[],resources:[],vehicles:[],briefings:[],graph:{domains:[],nodes:[],edges:[],paths:[]},workflows:[],dossiers:[],intelligenceSources:[],collectionEntries:[]};
+export const homeCatalog:ResearchCatalog={mediaItems:[],lessons:[],resources:[],vehicles:[],briefings:[],graph:{domains:[],nodes:[],edges:[],paths:[]},workflows:[],dossiers:[],intelligenceSources:[],collectionEntries:[]};
 const catalogResource=cachedResource(()=>import('./catalogData').then(module=>module.catalog));
 export const loadResearchCatalog=catalogResource.load;
 export function useResearchCatalog(needed:boolean){

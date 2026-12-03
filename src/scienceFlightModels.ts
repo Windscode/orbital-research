@@ -30,7 +30,7 @@ function surface(c: Context, group: Group, polygons: Vertex[][], color: string, 
   return mesh
 }
 
-function rectangularPanel(
+export function rectangularPanel(
   c: Context,
   group: Group,
   x: number,

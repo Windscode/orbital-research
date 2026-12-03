@@ -1,0 +1,163 @@
+{
+  "vehicleId": "huygens",
+  "name": "Huygens 惠更斯号",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "huygens",
+    "configuration": "入大气前装配 · 含可抛离背罩、前盾及独立下降舱",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "分开前盾、背罩和下降平台，并将五组电池、侧视 DISR、腹部开口及两支中继天线分别画出。"
+    ],
+    "features": [
+      {
+        "title": "前防热罩",
+        "detail": "宽底锥罩先承受进入大气时的热流；脱落后，探头才直接暴露在下降气流中。盾的宽缘可与装配照片核对。",
+        "partId": "front-shield",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+      },
+      {
+        "title": "背罩与伞舱开口",
+        "detail": "背罩与前盾共同包住下降舱。引导伞牵开背罩，主伞开始工作；稍后才抛掉前防热罩。",
+        "partId": "back-cover",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "title": "下降舱与周向导流叶片",
+        "detail": "圆弧形前体和锥形后体围住实验平台；周圈 36 片倾斜叶片参与决定伞下降段的转动。实际转向还受伸出物影响。",
+        "partId": "descent-module",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "title": "实验平台与五组电池",
+        "detail": "平台底面装有五组银色电池及长条形电源调节与分配单元。地面试验照片中的三个红色小盖保护传感器，模型绘出飞行时开放的感测端。",
+        "partId": "instrument-deck",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+      },
+      {
+        "title": "DISR 成像与光谱传感头",
+        "detail": "侧面的相机分别朝水平、中等与较陡俯角取像。低空照明灯为近地表光谱测量提供已知光源。",
+        "partId": "disr",
+        "sourceUrl": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+      },
+      {
+        "title": "底部实验开口",
+        "detail": "前穹面为气相色谱质谱仪 GCMS、气溶胶采集与热解器 ACP、表面科学组件 SSP 提供采样或接触通道。每个开口的截面为识别示意。",
+        "partId": "fore-inlets",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
+      },
+      {
+        "title": "两支上行中继天线",
+        "detail": "装配图可见两个朝上的辐射单元。它们将下降测量传给卡西尼，地面接收的科学影像属于这条中继链。",
+        "partId": "relay",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
+      }
+    ],
+    "uncertainties": [
+      "模型止于下降舱本体。三段伞具、吊绳形状和真实大气中的摆动可在 ESA 分离构型资料中对照。",
+      "盾壳曲线和仪器窗口相对位置为按照片重建的示意，未使用飞行件制造图；底部材料色不用于温度或成分判断。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 入大气组件与下降舱",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+      },
+      {
+        "title": "NASA NSSDCA · 下降舱直径、外形与任务",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/huygens.html"
+      },
+      {
+        "title": "ESA / DASA · 下降舱前穹面、三种开口与导流片实物",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
+      },
+      {
+        "title": "Jones、Giovagnoli · 惠更斯探测器系统设计与装配图",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "title": "ESA · 下降舱自旋反向的风洞研究",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_landing_spin_mystery_solved"
+      },
+      {
+        "title": "PDS 大气节点 · DISR 原始、处理结果与仪器文档",
+        "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+      },
+      {
+        "title": "惠更斯下降舱与前防热罩 · ESA",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
+      },
+      {
+        "title": "惠更斯实验平台的背面 · DASA / ESA",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+      },
+      {
+        "title": "惠更斯着陆点的碎块 · NASA / JPL / ESA / University of Arizona",
+        "url": "https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/"
+      },
+      {
+        "title": "ESA 原始三维外观 · 惠更斯进入组件",
+        "url": "https://scifleet.esa.int/downloads/huygens/huygens.obj"
+      },
+      {
+        "title": "ESA 原始三维外观 · 惠更斯下降舱",
+        "url": "https://scifleet.esa.int/downloads/huygens_in/huygens_in.obj"
+      },
+      {
+        "title": "ESA 原始三维外观 · 惠更斯稳定伞",
+        "url": "https://scifleet.esa.int/downloads/huygens_pc/huygens_pc.obj"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "front-shield",
+      "name": "前防热罩",
+      "description": "宽底锥罩先承受进入大气时的热流；脱落后，探头才直接暴露在下降气流中。盾的宽缘可与装配照片核对。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "back-cover",
+      "name": "背罩与伞舱开口",
+      "description": "背罩与前盾共同包住下降舱。引导伞牵开背罩，主伞开始工作；稍后才抛掉前防热罩。",
+      "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "descent-module",
+      "name": "下降舱与周向导流叶片",
+      "description": "圆弧形前体和锥形后体围住实验平台；周圈 36 片倾斜叶片参与决定伞下降段的转动。实际转向还受伸出物影响。",
+      "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "instrument-deck",
+      "name": "实验平台与五组电池",
+      "description": "平台底面装有五组银色电池及长条形电源调节与分配单元。地面试验照片中的三个红色小盖保护传感器，模型绘出飞行时开放的感测端。",
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "disr",
+      "name": "DISR 成像与光谱传感头",
+      "description": "侧面的相机分别朝水平、中等与较陡俯角取像。低空照明灯为近地表光谱测量提供已知光源。",
+      "sourceUrl": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "fore-inlets",
+      "name": "底部实验开口",
+      "description": "前穹面为气相色谱质谱仪 GCMS、气溶胶采集与热解器 ACP、表面科学组件 SSP 提供采样或接触通道。每个开口的截面为识别示意。",
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "relay",
+      "name": "两支上行中继天线",
+      "description": "装配图可见两个朝上的辐射单元。它们将下降测量传给卡西尼，地面接收的科学影像属于这条中继链。",
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration",
+      "evidence": "公开结构"
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 {
   "briefings": [
     {
+      "id": "gaia-dr4-release",
+      "title": "Gaia DR4 发布后，怎样找回 DR3 里的同一颗星",
+      "date": "2026-12-02"
+    },
+    {
       "id": "hera-dsm-2026",
       "title": "Hera 近看双小行星：可见光图像与热红外图相隔 11 秒",
       "date": "2026-11-25"
@@ -9,11 +14,6 @@
       "id": "bepicolombo-rehearsal-2026",
       "title": "BepiColombo 已入水星轨道，首圈周期从预计 58 小时变为 75 小时",
       "date": "2026-11-23"
-    },
-    {
-      "id": "voyager-one-light-day",
-      "title": "旅行者 1 号抵达一光日，地球收到了什么？",
-      "date": "2026-11-19"
     }
   ]
 }

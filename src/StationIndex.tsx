@@ -56,8 +56,8 @@ const destinations = [
     title: '飞行器档案',
     href: 'vehicles',
     icon: Orbit,
-    photo: '/images/editorial-v23/hubble-release.webp',
-    caption: '哈勃在轨构型 / NASA',
+    photo: '/images/model-turns-v25/cassini-face.webp',
+    caption: '卡西尼组合体 / NASA 原模投影',
   },
   {
     title: '影像图鉴',

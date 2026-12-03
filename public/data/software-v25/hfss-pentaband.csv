@@ -1,0 +1,6 @@
+band,simulated_realized_gain_dbi,measured_realized_gain_dbi,simulated_minus_measured_db
+L,5.05,3.06,1.99
+X,8.21,7.03,1.18
+K-band1,7.33,5.83,1.50
+K-band2,7.97,7.08,0.89
+Ka,8.56,7.18,1.38

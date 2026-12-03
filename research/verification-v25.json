@@ -1,0 +1,98 @@
+{
+  "version": "25.0.0",
+  "releasedOn": "2026-12-03",
+  "baselineCommit": "b435f9cb7ab49d24ef6c94368fbbf185345201a9",
+  "browser": "Microsoft Edge with WebGL",
+  "layout": {
+    "widths": [
+      360,
+      768,
+      1024,
+      1280,
+      1760
+    ],
+    "routes": [
+      "home",
+      "vehicles",
+      "vehicles?exhibit=index&pose=insight&comparePose=insight-stowed",
+      "resources",
+      "knowledge",
+      "knowledge?view=graph",
+      "intelligence",
+      "intelligence?view=sources",
+      "research",
+      "research?view=rings",
+      "lab",
+      "project",
+      "images",
+      "images?collection=esa"
+    ],
+    "checks": 70,
+    "horizontalOverflow": 0
+  },
+  "interactions": {
+    "desktop": 1440,
+    "mobile": 390,
+    "verified": [
+      "home",
+      "rings cursor, persistence, local thresholds, 161-row CSV and photograph switch",
+      "vehicles",
+      "vehicles?exhibit=index&source=esa&find=ariel",
+      "turntable paired rotation, magnification, restored configuration, ESA assets",
+      "vehicles?exhibit=external&object=huygens",
+      "vehicles?model=huygens&part=front-shield",
+      "WebGL native mesh, wireframe and Huygens instrument deck",
+      "resources",
+      "resources?bench=gaia-archive",
+      "full precision source ID, circle cuts, two native camera quantities and row/column",
+      "knowledge?view=graph",
+      "knowledge?view=graph&node=radio-occultation",
+      "intelligence",
+      "project",
+      "research",
+      "knowledge",
+      "intelligence?view=sources",
+      "lab",
+      "images",
+      "vehicles?exhibit=scale",
+      "home?edition=bennu",
+      "home?edition=soho",
+      "images?collection=saturn",
+      "Saturn collection with five primary photographs",
+      "home"
+    ],
+    "missingSameOriginAssets": 0,
+    "browserExceptions": 0
+  },
+  "site": {
+    "knowledgeNotes": 65,
+    "knowledgeEdges": 237,
+    "learningPaths": 23,
+    "tools": 123,
+    "softwareCases": 27,
+    "briefings": 37,
+    "intelligenceSources": 73,
+    "structuredVehicles": 69,
+    "nasaOriginals": 73,
+    "esaLinkedConfigurations": 44,
+    "missionGroups": 139,
+    "mediaLibrary": 92
+  },
+  "sourceChecks": [
+    "NASA frozen revision, original byte size, GLB header, Git object identity, and SHA-256 of all 29 additions",
+    "Six new source-linked structural models with 40 detachable assemblies; eight cited engineering images and 44 individual ESA model renderings",
+    "Five primary Cassini images; 57,407 PDS table records; 7,129 paired ring samples, radius and sensitivity limits",
+    "3,072 DN and I/F pixel pairs; 756 Gaia DR3 identifiers; independent STILTS selection of 514 members of the stated motion cut",
+    "97 six-component design-ephemeris states; five measured antenna gains and extrema of 5,233 mesh nodes",
+    "Gaia DR4 publication and six field names, types and units from the released crossmatch metadata"
+  ],
+  "initialScripts": {
+    "bytes": 342719,
+    "gzipBytes": 112260,
+    "limit": 450000
+  },
+  "screenshots": [
+    "docs/screenshots/v25-observatory.jpg",
+    "docs/screenshots/v25-mobile.jpg"
+  ]
+}

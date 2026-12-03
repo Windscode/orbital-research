@@ -3,6 +3,9 @@ import { History, LibraryBig } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 
 const plates = {
+  ring: {name:'B 环深处的两路接收信号',kind:'卡西尼 · 无线电科学',href:'#/research?view=rings&radius=107000&field=tau',img:'/images/saturn-v25/jewel-small.webp'},
+  star: {name:'圈选 M67 的共同自行',kind:'Gaia DR3 · 目录数据',href:'#/resources?bench=gaia-archive',img:'/images/software-v25/m67-field.webp'},
+  frame: {name:'读一帧土星的原始与标定像元',kind:'VICAR · 影像样本',href:'#/resources?bench=jpl-vicar',img:'/data/software-v25/iss-iof.webp'},
   pixels: {
     name: '采样头触地前的一帧',
     kind: '观测原件 · SamCam',
@@ -24,7 +27,7 @@ const plates = {
   model: {
     name: '两组太阳翼并排有多宽',
     kind: '型号档案 · 尺度对照',
-    href: '#/vehicles',
+    href: '#/vehicles?exhibit=scale',
     img: '/models/dawn.webp',
   },
   mars: {
@@ -65,15 +68,15 @@ const plates = {
   },
 } as const
 const related: Record<string, (keyof typeof plates)[]> = {
-  home: ['model', 'mesh'],
+  home: ['ring', 'frame'],
   vehicles: ['pixels', 'hera'],
   resources: ['project', 'mars'],
   lab: ['mars', 'graph'],
   research: ['mesh', 'lens'],
-  knowledge: ['earth', 'mesh'],
-  intelligence: ['structure', 'pixels'],
+  knowledge: ['star', 'ring'],
+  intelligence: ['star', 'structure'],
   project: ['mesh', 'graph'],
-  images: ['pixels', 'hera'],
+  images: ['frame', 'ring'],
 }
 type Visit = { href: string; title: string }
 const key = 'orbital-tab-reading'

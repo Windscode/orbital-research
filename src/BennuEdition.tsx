@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Aperture, Box, Film, Images, Sun } from 'lucide-react'
+import { Box, Film, Images } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import { currentExposure, exposureHref } from './bennuData'
 import film from '../research/cover-bootstrap.json'
@@ -29,17 +29,6 @@ export default function BennuEdition() {
   }
   return (
     <>
-      <nav className="issue-index" aria-label="选择首页观测专题">
-        <strong>航天仿真研究手记</strong>
-        <div>
-          <a href="#/home" aria-current={!solar ? 'page' : undefined}>
-            <Aperture size={15} /> 贝努取样
-          </a>
-          <a href="#/home?edition=soho" aria-current={solar ? 'page' : undefined}>
-            <Sun size={15} /> 太阳日冕
-          </a>
-        </div>
-      </nav>
       {solar ? (
         <ObservatoryCover />
       ) : (
@@ -119,7 +108,7 @@ export default function BennuEdition() {
                 history.back()
                 return
               }
-              history.replaceState(history.state, '', '#/home')
+              history.replaceState(history.state, '', '#/home?edition=bennu')
               setHash(location.hash)
             }}
           />

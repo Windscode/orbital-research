@@ -1,0 +1,515 @@
+.rss-station {
+  max-width: 1530px;
+  margin: auto;
+  padding: clamp(20px, 3.4vw, 52px);
+  color: #222a38;
+  font-family: var(--sans, Inter, 'Microsoft YaHei', sans-serif);
+}
+.rss-station * {
+  box-sizing: border-box;
+}
+.rss-station h1,
+.rss-station h2,
+.rss-station h3,
+.rss-station p,
+.rss-station figure {
+  margin: 0;
+}
+.rss-page-head,
+.rss-notebook,
+.rss-sources {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  gap: clamp(24px, 5vw, 86px);
+}
+.rss-page-head {
+  margin-bottom: 25px;
+}
+.rss-page-head small,
+.rss-notebook > div > small,
+.rss-sources header small,
+.rss-comment > small {
+  font:
+    600 11px/1.4 'IBM Plex Mono',
+    Consolas,
+    monospace;
+  letter-spacing: 0.14em;
+  color: #935039;
+}
+.rss-page-head h1 {
+  font-size: clamp(32px, 4.5vw, 72px);
+  line-height: 1.2;
+  letter-spacing: -0.07em;
+  margin-top: 5px;
+}
+.rss-page-head > p,
+.rss-notebook p,
+.rss-sources p,
+.rss-comment p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #53606a;
+}
+.rss-console {
+  background: #15212e;
+  color: #f4f1e5;
+  border: 1px solid #23313b;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.rss-titlebar,
+.rss-toolbar,
+.rss-titlebar span,
+.rss-cursor,
+.rss-strip,
+.rss-light-switch,
+.rss-source-links,
+.rss-sources button,
+.rss-notebook figcaption,
+.rss-notebook figcaption a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rss-titlebar {
+  padding: 13px 22px;
+  color: #aebcc6;
+  border-bottom: 1px solid #394751;
+  font:
+    12px/1.3 Consolas,
+    monospace;
+}
+.rss-titlebar b {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f4efe4;
+}
+.rss-titlebar small {
+  margin-left: auto;
+}
+.rss-titlebar svg {
+  color: #ffb585;
+}
+.rss-console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 245px;
+}
+.rss-graph {
+  min-width: 0;
+  padding: 19px 22px 14px;
+}
+.rss-toolbar {
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.rss-tabs,
+.rss-light-switch {
+  display: inline-flex;
+  border: 1px solid #54616c;
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+}
+.rss-tabs button,
+.rss-light-switch button,
+.rss-toolbar select {
+  font: inherit;
+  font-size: 13px;
+  color: #d4dee1;
+  border: 0;
+  padding: 7px 10px;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.rss-tabs button[aria-pressed='true'] {
+  background: #e8e5d8;
+  color: #182637;
+}
+.rss-toolbar select {
+  background: #25333f;
+  border: 1px solid #57646d;
+}
+.rss-axis-title,
+.rss-chart-note {
+  display: block;
+  font-size: 11px;
+  color: #b3c2c7;
+  margin: 17px 0 8px;
+}
+.rss-chart-note {
+  margin: 7px 0 0;
+}
+.rss-plot-area {
+  height: clamp(160px, 19vw, 270px);
+  position: relative;
+  padding-left: 30px;
+}
+.rss-plot-area svg {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.rss-yaxis {
+  position: absolute;
+  inset: 0 auto 0 0;
+  color: #aabcc5;
+  font:
+    11px Consolas,
+    monospace;
+  width: 24px;
+}
+.rss-yaxis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+.rss-xaxis {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 30px;
+  color: #b2c1c9;
+  font:
+    11px Consolas,
+    monospace;
+}
+.rss-cursor {
+  margin-top: 15px;
+  font-size: 12px;
+  gap: 9px;
+}
+.rss-cursor svg {
+  color: #f9b58b;
+}
+.rss-cursor input {
+  flex: 1;
+  min-width: 44px;
+  accent-color: #ecad87;
+}
+.rss-cursor output {
+  font-family: Consolas, monospace;
+  white-space: nowrap;
+}
+.rss-readout {
+  border-left: 1px solid #44505b;
+  padding: 20px;
+  background: #202d3a;
+}
+.rss-readout > small,
+.rss-readout p,
+.rss-strip span {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #bcc6cb;
+}
+.rss-readout h2 {
+  color: #fff4dd;
+  font:
+    500 clamp(24px, 2.5vw, 41px) / 1.3 'IBM Plex Mono',
+    Consolas,
+    monospace;
+  letter-spacing: -0.07em;
+}
+.rss-readout em {
+  font-size: 0.43em;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.rss-readout-bands {
+  display: grid;
+  gap: 8px;
+  margin-top: 15px;
+}
+.rss-readout-bands button {
+  border: 1px solid #56616b;
+  background: transparent;
+  border-radius: 4px;
+  text-align: left;
+  padding: 9px;
+  color: #e5e9e9;
+  cursor: pointer;
+}
+.rss-readout-bands button[aria-pressed='true'] {
+  border-color: #bfb69f;
+  background: #303d49;
+}
+.rss-readout-bands span,
+.rss-readout-bands small,
+.rss-readout-bands strong {
+  display: block;
+  font:
+    11px/1.55 Consolas,
+    'Microsoft YaHei',
+    monospace;
+}
+.rss-readout-bands span i {
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  background: #ffad79;
+  vertical-align: middle;
+}
+.rss-readout-bands button:nth-child(2) i {
+  background: #73dcda;
+}
+.rss-readout-bands b {
+  font:
+    500 27px/1.3 Consolas,
+    monospace;
+}
+.rss-readout-bands small {
+  color: #bdc9d2;
+}
+.rss-readout-bands strong {
+  color: #ffd395;
+}
+.rss-strip {
+  border-top: 1px solid #44505b;
+  padding: 12px 22px;
+}
+.rss-strip > div {
+  height: 18px;
+  position: relative;
+  flex: 1;
+}
+.rss-strip img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.rss-strip i {
+  height: 150%;
+  width: 2px;
+  position: absolute;
+  top: -25%;
+  background: white;
+  box-shadow: 0 0 2px #222;
+}
+.rss-explore {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3vw;
+  padding: 26px 0;
+  border-bottom: 1px solid #aeb5b2;
+}
+.rss-marks h2,
+.rss-notebook h2,
+.rss-sources h2 {
+  font-size: clamp(23px, 2.4vw, 39px);
+  letter-spacing: -0.055em;
+}
+.rss-marks > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 13px;
+}
+.rss-marks button,
+.rss-sources button {
+  border: 1px solid #b8b8a9;
+  border-radius: 3px;
+  background: #f6f3e9;
+  text-align: left;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: #26313d;
+}
+.rss-marks button[aria-pressed='true'] {
+  background: #253341;
+  color: #fff;
+}
+.rss-marks button strong,
+.rss-marks button small {
+  display: block;
+}
+.rss-marks button small {
+  font:
+    11px/1.7 Consolas,
+    monospace;
+}
+.rss-comment h3 {
+  font-size: 21px;
+  margin: 5px 0;
+}
+.rss-comment dl {
+  display: flex;
+  gap: 18px;
+  margin: 9px 0 0;
+  font-size: 11px;
+}
+.rss-comment dd {
+  margin: 3px 0;
+  font:
+    13px Consolas,
+    monospace;
+}
+.rss-notebook {
+  align-items: center;
+  padding: 32px 0;
+  border-bottom: 1px solid #aeb5b2;
+  grid-template-columns: 0.8fr 1.5fr;
+}
+.rss-notebook p {
+  margin: 10px 0;
+}
+.rss-light-switch {
+  border-color: #a5a69e;
+}
+.rss-light-switch button {
+  color: #293440;
+}
+.rss-light-switch button[aria-pressed='true'] {
+  background: #2a3a49;
+  color: white;
+}
+.rss-notebook figure {
+  min-width: 0;
+  background: #15212e;
+}
+.rss-notebook img {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 18vw, 280px);
+  object-fit: contain;
+}
+.rss-notebook figcaption {
+  padding: 8px 12px;
+  flex-wrap: wrap;
+  color: #ccd4d7;
+  font:
+    11px/1.5 Consolas,
+    monospace;
+  justify-content: space-between;
+}
+.rss-notebook figcaption a {
+  color: #fff;
+}
+.rss-sources {
+  align-items: start;
+  padding: 34px 0;
+  grid-template-columns: 0.7fr 1.5fr;
+}
+.rss-sources p + p {
+  margin: 8px 0 12px;
+}
+.rss-file-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 12px 0;
+  gap: 4px 14px;
+}
+.rss-file-grid a {
+  border-bottom: 1px solid #c7cac0;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #253f4c;
+}
+.rss-file-grid small {
+  display: block;
+  overflow-wrap: anywhere;
+  font:
+    10px/1.5 Consolas,
+    monospace;
+  color: #5c686d;
+}
+.rss-source-links {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.rss-source-links a {
+  color: #395467;
+}
+.rss-station :focus-visible {
+  outline: 3px solid #db7e44;
+  outline-offset: 2px;
+}
+@media (max-width: 850px) {
+  .rss-console-grid {
+    grid-template-columns: minmax(0, 1fr) 190px;
+  }
+  .rss-graph,
+  .rss-readout {
+    padding: 14px;
+  }
+  .rss-page-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .rss-sources {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .rss-station {
+    padding: 17px 13px;
+  }
+  .rss-console-grid,
+  .rss-explore,
+  .rss-notebook {
+    grid-template-columns: 1fr;
+  }
+  .rss-titlebar {
+    padding: 10px;
+    font-size: 10px;
+    gap: 6px;
+  }
+  .rss-titlebar small {
+    display: none;
+  }
+  .rss-readout {
+    border: 0;
+    border-top: 1px solid #44505b;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3px;
+  }
+  .rss-readout-bands {
+    grid-column: 1/-1;
+    grid-template-columns: 1fr 1fr;
+    margin: 3px 0;
+  }
+  .rss-readout h2 {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  .rss-graph {
+    padding: 12px;
+  }
+  .rss-toolbar {
+    gap: 4px;
+  }
+  .rss-toolbar select,
+  .rss-tabs button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .rss-cursor,
+  .rss-strip {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .rss-strip {
+    padding: 8px;
+  }
+  .rss-explore,
+  .rss-notebook {
+    gap: 15px;
+    padding: 20px 0;
+  }
+  .rss-notebook img {
+    height: 160px;
+  }
+  .rss-sources {
+    padding: 19px 0;
+  }
+  .rss-file-grid {
+    gap: 3px 8px;
+  }
+}

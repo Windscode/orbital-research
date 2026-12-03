@@ -8,6 +8,8 @@
 /public/images/bennu-v24/*.fits binary
 /public/images/bennu-v24/*.xml -text -whitespace
 /public/data/software-cases/** -text -whitespace
+/public/data/software-v25/** -text -whitespace
+/public/data/saturn-rings-v25/** -text -whitespace
 
 # Frozen scientific files: preserve bytes for published SHA-256 checks.
 /public/data/mro-2024/* -text -whitespace

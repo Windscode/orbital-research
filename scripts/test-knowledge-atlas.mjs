@@ -76,5 +76,5 @@ for (const width of [294, 364, 451, 680]) {
   }
 }
 console.log(
-  'PASS knowledge atlas: all cross-discipline edge memberships, 63 notes, 8 domain sectors, four chart widths, individual concept neighborhoods and margin label separation.',
+  'PASS knowledge atlas: all cross-discipline edge memberships, complete lesson coverage, all domain sectors, four chart widths, individual concept neighborhoods and margin label separation.',
 )

@@ -6280,5 +6280,798 @@
       "需要几何光线、理想衍射场还是观测探测器采样？",
       "是否有和观测同时段的波前信息以及源光谱？"
     ]
+  },
+  {
+    "id": "rms-opus",
+    "title": "PDS RMS OPUS · 行星观测检索",
+    "category": "数据与环境",
+    "kind": "公开数据",
+    "summary": "从单次观测的永久编号查到原片、标定副本、相机设置和几何表。适合在多个外行星任务之间筛选有可比条件的资料。",
+    "details": "OPUS 给同一次观测分配一个检索标识，它可以同时关联相机原始文件、经校准的产品、整卷索引和预览。目录中的中心目标、时间与滤镜帮助缩小候选，最终使用的单位、处理版本和像元位置需继续读相应产品的标签。一次查询命中土星时，视场内可能还包含环和卫星。",
+    "tags": [
+      "PDS",
+      "Cassini",
+      "OPUS ID",
+      "行星环",
+      "档案"
+    ],
+    "language": "浏览器 · HTTP / JSON / CSV",
+    "license": "PDS Ring-Moon Systems Node 提供公开检索与文件索引。数据集、任务影像、软件的署名与使用条件需分别查看归档说明。",
+    "accessModel": "data",
+    "url": "https://opus.pds-rings.seti.org/opus/",
+    "docsUrl": "https://tools.pds-rings.seti.org/opus/apiguide.pdf",
+    "sourceTitle": "NASA PDS Ring-Moon Systems Node · OPUS",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "观测定位",
+      "产品辨认",
+      "文件追溯"
+    ],
+    "inputs": "任务、相机、目标、起止 UTC、滤镜、几何范围或一个 OPUS ID。检索参数可提交给网页与 HTTP API。",
+    "outputs": "逐观测的元数据与产品清单。JSON 提供原片、标定文件、标签与整卷几何表的下载地址，表单也可导出检索结果。",
+    "limitations": "检索元数据里的 Reflectivity 描述观测类别。原始文件仍为相机 DN，数值单位要以所下载的具体产品为准。",
+    "alternatives": [
+      "nasa-pds",
+      "jpl-vicar",
+      "spice"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "PDS Ring-Moon Systems Node / Cassini ISS",
+        "context": "RMS 将土星阶段 ISS 原片和增强几何资料编入 OPUS，并提供同一曝光的标定文件入口。",
+        "sourceUrl": "https://pds-rings.seti.org/cassini/iss/access.html",
+        "evidenceType": "官方任务资料"
+      }
+    ],
+    "starterWorkflow": [
+      "检索 co-iss-w1866600688。本站保存 metadata 和 files 两个端点的完整响应，前者按观测字段分组，后者按产品用途分组。",
+      "在 metadata 的 General Constraints 读开始和结束 UTC，再到 files 响应的 coiss_raw、coiss_calib 各取 IMG 与 LBL。记下卷号 COISS_2111 和 W1866600688，手动核对两份 LBL 中的快门与滤镜。",
+      "同一 OPUS ID 下也列有覆盖整个卷的环几何汇总表。下载前区分单帧文件和卷级表，再按产品名定位表行。对照图版可直接检查行列号与两份原件。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "OPUS API 字段及响应示例",
+        "url": "https://tools.pds-rings.seti.org/opus/apiguide.pdf"
+      },
+      {
+        "title": "这次曝光的元数据",
+        "url": "https://opus.pds-rings.seti.org/opus/api/metadata/co-iss-w1866600688.json"
+      },
+      {
+        "title": "同一编号的全部原件",
+        "url": "https://opus.pds-rings.seti.org/opus/api/files/co-iss-w1866600688.json"
+      },
+      {
+        "title": "RMS 定标版本与适用说明",
+        "url": "https://pds-rings.seti.org/cassini/iss/calibration.html"
+      }
+    ],
+    "starterWorkflowStatus": "本站实取两个 API 响应及对应四个相机文件，逐一校验字节。",
+    "selectionQuestions": [
+      "需要定位单次曝光还是查找整卷几何附表？",
+      "选出的文件包含标定历史与原单位吗？"
+    ]
+  },
+  {
+    "id": "jpl-vicar",
+    "title": "JPL VICAR · 行星相机影像",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "summary": "读取行星相机的附加头、二进制前缀、像元和处理历史。用同一幅曝光解释探测器计数如何对应到归档的标定产品。",
+    "details": "VICAR 文件把记录长度、数据型别、字节序、二进制头行数和每行前缀写进内置 ASCII 标签。JPL 的成像处理任务借这些结构传递仪器配置和加工历史。Cassini 的 CISSCAL 在输出里附加处理记录，能查到平场、增益、快门和辐射单位。读取这类文件时应把几何网格与数值标度分开检查。",
+    "tags": [
+      "VICAR",
+      "Cassini ISS",
+      "CISSCAL",
+      "行前缀",
+      "I/F"
+    ],
+    "language": "原生任务程序 · VICAR 标签和像元",
+    "license": "公开 VICAR 仓库列出 Apache License 2.0 与 Caltech 的再分发条款，各构建单元可有独立依赖。CISSCAL 的版本和定标数据由 Cassini 仪器团队另行发布。",
+    "accessModel": "open",
+    "url": "https://github.com/NASA-AMMOS/VICAR",
+    "docsUrl": "https://planetarydata.jpl.nasa.gov/img/w10n/cassini/pds4/bundles/cassini_iss_saturn/document/iss-data-user-guide.pdf",
+    "sourceTitle": "NASA/JPL MIPL · VICAR 与 ISS 数据用户指南",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "标签审读",
+      "相机定标",
+      "像元对齐"
+    ],
+    "inputs": "仪器归档的 VICAR 文件、内置文本标签、二进制头、逐行前缀和任务标定产品。原始与校准平面可有不同数据型别。",
+    "outputs": "带系统标签和处理历史的影像产品。数值可以是探测器计数、辐亮度或无量纲 I/F，取决于任务程序和处理阶段。",
+    "limitations": "本例记录的是特定处理版本 CISSCAL 4.0beta、阶段 10。读取 I/F 不能直接求表面反照率，几何照明、相位和散射性质还会改变亮度。",
+    "alternatives": [
+      "rms-opus",
+      "usgs-isis",
+      "pds4-tools"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "JPL Multimission Image Processing Laboratory",
+        "context": "JPL 影像处理团队公开了基于 VICAR 的 VISOR 程序组。MER、Phoenix、MSL、InSight 和 Mars 2020 的团队用它处理地表影像和地形模型。本文的土星像元另取自 Cassini ISS。",
+        "sourceUrl": "https://www.hou.usra.edu/meetings/planetdata2023/pdf/7076.pdf",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "下载 W1866600688_1.IMG 与同名 _CALIB.IMG。原片 BYTE，内置头 3144 字节，后跟一条 1048 字节记录，每行有 24 字节前缀。标定平面是小端 32 位浮点数。",
+      "先读 LBLSIZE，再读 NLB、NBB、RECSIZE 和 REALFMT。标定文件的文本头与二进制头各占 4096 字节。按 8192 起读 1024 行，将第 512 行第 512 列与原片同一位置对齐。",
+      "外置 LBL 把 ^IMAGE 指向第 2 条记录并声明 1025 条，实际文件大小是 1026 × 4096。内置头的 NLB=1 对应额外一条二进制头，读完整个平面后刚好到文件末尾。单按外标读会混入非像元。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "ISS 用户指南与 VICAR 标签",
+        "url": "https://planetarydata.jpl.nasa.gov/img/w10n/cassini/pds4/bundles/cassini_iss_saturn/document/iss-data-user-guide.pdf"
+      },
+      {
+        "title": "RMS 的 ISS 处理软件说明",
+        "url": "https://pds-rings.seti.org/cassini/iss/software.html"
+      },
+      {
+        "title": "仪器团队校准说明",
+        "url": "https://pds-rings.seti.org/cassini/iss/calibration.html"
+      },
+      {
+        "title": "VICAR 发行仓库的许可",
+        "url": "https://github.com/NASA-AMMOS/VICAR/blob/master/LICENSE"
+      }
+    ],
+    "starterWorkflowStatus": "本站逐字节解码两份任务文件，保留原始外标签以及可重建显示图的程序。",
+    "selectionQuestions": [
+      "要处理原始检测器 DN，还是已定标的 I/F？",
+      "程序是否识别二进制头和每行前缀？"
+    ]
+  },
+  {
+    "id": "naif-webgeocalc",
+    "title": "NAIF WebGeocalc · 观测几何",
+    "category": "轨道与任务",
+    "kind": "工程软件",
+    "summary": "在浏览器里进行时标转换、视线与表面交点、几何事件搜索。计算结果可以与本地 SPICE 流程按相同内核逐项比较。",
+    "details": "WebGeocalc 依赖服务端的内核集合。参考系、观测者、目标中心、光行时修正共同决定输出语义。任务档案集合与培训内核可能覆盖不同时间，重做旧练习最好保存所选集合、输入、输出时标和计算类型。",
+    "tags": [
+      "SPICE",
+      "UTC",
+      "TDB",
+      "SCLK",
+      "Cassini"
+    ],
+    "language": "网页表单 · SPICE 计算服务",
+    "license": "NAIF 与 ESA 公开运行的 SPICE 服务。服务器所加载的任务核及其时间覆盖依安装实例而定，内核仍按各任务说明引用。",
+    "accessModel": "open",
+    "url": "https://naif.jpl.nasa.gov/naif/webgeocalc.html",
+    "docsUrl": "https://naif.jpl.nasa.gov/naif/lessons_wgc_r5.html",
+    "sourceTitle": "NAIF / JPL · WebGeocalc 实作手册",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "选择内核",
+      "时标转换",
+      "几何复核"
+    ],
+    "inputs": "在服务器选择 SPICE 核集，指定相机、观测者、目标、参考系与历元，按所求几何量选择形状及像差修正。",
+    "outputs": "可下载的几何量表、事件时段或时间转换结果。各字段的时标、观测者与参考系由该次表单决定。",
+    "limitations": "此例核对指定历史时刻的时标。要把相机角点投影到表面，还需要仪器视场、姿态、轨迹与目标形状等资料。",
+    "alternatives": [
+      "spice",
+      "jpl-horizons",
+      "rms-opus"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "Venus Express 掩星研究团队",
+        "context": "研究者使用 WebGeocalc 提取金星快车的实际轨道参数，用于验证太阳掩星观测时空覆盖的计算。",
+        "sourceUrl": "https://academic.oup.com/rasti/article/2/1/324/7209920",
+        "evidenceType": "机构公开应用记录"
+      },
+      {
+        "organization": "NASA NAIF",
+        "context": "NAIF 将 Cassini 探测器的 Phoebe 遥感和航天器时钟作为 WebGeocalc 具名复现实例，逐步公开内核与预期输出。",
+        "sourceUrl": "https://naif.jpl.nasa.gov/naif/lessons_wgc_r5.html",
+        "evidenceType": "官方软件实作"
+      }
+    ],
+    "starterWorkflow": [
+      "按 NAIF 的 Cassini Remote Sensing 教程选用指定的 CASSINI 教学内核，在 Time Conversion 输入 2004-06-11 19:32:00 UTC。",
+      "先输出 TDB seconds past J2000，再将输出选为 Spacecraft Clock、时钟 ID 设为 −82。把两个结果与输入字段和内核集一起保存。",
+      "把输入从 UTC 改为 TDB 时应重新输入相应的 TDB 日历时刻。比较不足一秒的差别之前，先检查内核清单与显示格式是否截断了亚秒。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "服务与部署实例",
+        "url": "https://naif.jpl.nasa.gov/naif/webgeocalc.html"
+      },
+      {
+        "title": "Cassini 时刻与参考结果",
+        "url": "https://naif.jpl.nasa.gov/naif/lessons_wgc_r5.html"
+      },
+      {
+        "title": "WebGeocalc 操作和覆盖范围",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/Tutorials/pdf/individual_docs/36_webgeocalc.pdf"
+      }
+    ],
+    "starterWorkflowStatus": "读数来自 NAIF 公布的带答案练习。",
+    "selectionQuestions": [
+      "需要同时刻的几何量还是光行时修正后的观测量？",
+      "内核覆盖了快门打开到关闭的整个区间吗？"
+    ]
+  },
+  {
+    "id": "jpl-monte",
+    "title": "JPL MONTE · 深空导航",
+    "category": "飞行动力学",
+    "kind": "工程软件",
+    "summary": "把轨迹、跟踪测量、数值积分和参数估计放入同一套动力学模型。可沿着 NESC 公开交换案例检查跨软件传递的是哪些状态。",
+    "details": "Cassini 导航组曾在运行期间并行比对旧系统与 MONTE。导航人员关心的是统一模型下的跟踪残差、解的稳定性和运行流程。单独的空间位置核是交换产品之一，MONTE 中的可估参数、观测权和协方差还需要另行管理。",
+    "tags": [
+      "MONTE",
+      "SPK",
+      "JPL",
+      "土卫二",
+      "定轨"
+    ],
+    "language": "Python 接口 · 轨道、跟踪量与 SPK",
+    "license": "Caltech 专有。JPL 可按政府、科研、教学或商业用途授权，须经 JPL 软件发布流程取得。公开 MonteCop 接口的 Apache 2.0 许可只涵盖该仓库发布的材料。",
+    "accessModel": "restricted",
+    "url": "https://montepy.jpl.nasa.gov/",
+    "docsUrl": "https://nescacademy.nasa.gov/FMAnalysisTool",
+    "sourceTitle": "NASA/JPL Mission Design and Navigation · MONTE",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "轨迹交付",
+      "段目录检查",
+      "历元对读"
+    ],
+    "inputs": "力模型、积分时间线、飞行与测量模型、跟踪数据和估计设置。独立使用输出时可直接接收发布的 SPICE 位置核。",
+    "outputs": "估计或设计所得的状态时间序列、残差和任务交付产品。导出为 SPK 的文件保存状态与插值约定，其他结果需另行交付。",
+    "limitations": "这个文件是轨道设计研究的交换样本。中心距计算还没有引入表面地形，文件也没有记录原优化器的约束、目标函数或测量权重。",
+    "alternatives": [
+      "nasa-copernicus",
+      "gmat",
+      "spice"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "JPL Cassini Navigation",
+        "context": "导航团队记录了从 2008 年起，在飞行中逐步替换旧轨道导航软件并与旧解并行对照的实践。",
+        "sourceUrl": "https://science.nasa.gov/missions/cassini/insiders-cassini-the-cassini-navigation-transition-in-ops-experience/",
+        "evidenceType": "官方任务资料"
+      },
+      {
+        "organization": "NASA Engineering and Safety Center",
+        "context": "NESC 用明确标记的设计用例测试 MONTE、Copernicus 与 GMAT 的数据交换。",
+        "sourceUrl": "https://nescacademy.nasa.gov/FMAnalysisTool",
+        "evidenceType": "官方案例"
+      }
+    ],
+    "starterWorkflow": [
+      "取 NASA NESC 的 Enceladus_NRHO.bsp，原件 55,296 字节。用 CSPICE 枚举 SPK 段，核对目标 −303、中心为土卫二 602、参考系 J2000。",
+      "以 SPK 的两个端点和等分的 95 个内点调用 spkgeo，保留 ET 秒、三轴位置与速度。比较时关闭恒星像差与光行时修正，使用几何状态。",
+      "用三轴位置的范数独立算中心距。SPK 段指明 type 9，保存 467 个不等时刻的状态，指定七阶插值。改用别的中心体或把 ET 当 UTC 会得到另一种数量。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "Cassini 运行迁移记录",
+        "url": "https://science.nasa.gov/missions/cassini/insiders-cassini-the-cassini-navigation-transition-in-ops-experience/"
+      },
+      {
+        "title": "NESC 三种工具的授权与接口",
+        "url": "https://nescacademy.nasa.gov/FMAnalysisTool"
+      },
+      {
+        "title": "土卫二 SPK 固定版本",
+        "url": "https://github.com/nasa-jpl/MonteCop/tree/93f326aba471f34d5314fc2abbbfa9d26fb7b01f/monteCop_UseCases/Task3.5_EnceladusOrbiter/useCase3.5.1_NRHO"
+      },
+      {
+        "title": "NAIF SPK 段与插值类型",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html"
+      }
+    ],
+    "starterWorkflowStatus": "本站用 SpiceyPy 8.4.0 调用 CSPICE N0067 从原件实际取样。",
+    "selectionQuestions": [
+      "交付的是供复算的完整动力学配置，还是一件状态产品？",
+      "参考中心、时间尺度和协方差基准是否一起给出？"
+    ]
+  },
+  {
+    "id": "nasa-copernicus",
+    "title": "NASA Copernicus · 多段轨道设计",
+    "category": "轨道与任务",
+    "kind": "工程软件",
+    "summary": "用关联的轨道段表达边界条件、切换点与轨迹设计变量。原始任务设计、供其他工具展示的星历和高保真重新优化是不同的交付阶段。",
+    "details": "NASA 的跨工具工程评估有两种很容易混淆的操作。将 BSP 挂到静态轨道段上可以看见原轨迹，要恢复可调整的边界，还需要重新建立节点和连续性条件。土卫二的设计用例把圆型限制性三体问题中的方案送入另一套力模型，后续修正有自己的输入和约束。",
+    "tags": [
+      "Copernicus",
+      "NESC",
+      "轨道段",
+      "IDECK",
+      "SPK"
+    ],
+    "language": "图形化任务段 · IDECK / SPK",
+    "license": "NASA 软件目录通过美国政府用途许可向符合条件的机构授权。NESC 另行公开交换用例、输入和辅助工具，个人可独立读取其中的公共文件。",
+    "accessModel": "restricted",
+    "url": "https://software.nasa.gov/software/MSC-26673-1",
+    "docsUrl": "https://nescacademy.nasa.gov/FMAnalysisTool",
+    "sourceTitle": "NASA Johnson Space Center · Copernicus",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "阶段定义",
+      "星历交换",
+      "工程交叉检查"
+    ],
+    "inputs": "多段任务定义、每段状态和历元、力模型、边界条件与目标。跨工具工作流可接收 IDECK 或依附 SPK 的显示段。",
+    "outputs": "可继续编辑的任务设计、约束结果、分段轨迹和交换星历。判断移交能否继续优化，需要检查原始段与约束的保留程度。",
+    "limitations": "公开星历可以核验可视化的坐标和时间。评估重构轨道的最优性，需要进一步取得可调整轨道段、目标函数、连续性残差和力模型配置。",
+    "alternatives": [
+      "jpl-monte",
+      "gmat",
+      "esa-godot"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "NASA JSC / NESC",
+        "context": "NESC 发布五组 MonteCop 用例，并分别说明仅做图与重新构造可优化轨道的步骤。",
+        "sourceUrl": "https://nescacademy.nasa.gov/FMAnalysisTool",
+        "evidenceType": "官方案例"
+      }
+    ],
+    "starterWorkflow": [
+      "采用 NESC 的土卫二近直线晕轨道用例和所附 BSP。记录目标、中心、参考系与覆盖时间，再下载本站以同一核生成的 97 行几何状态。",
+      "用相同的 ET 取首端、中点、末端，比较坐标分量和速度，最后再比较三维距离。复核显示用段时不要启动重新优化。",
+      "一个圆弧的投影即使外观吻合，也可能掩盖一轴符号翻转。保留首端带符号的三轴量，并检查首末两个查询的 ET 差为 83,747.520 s。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "NASA 软件获取条件",
+        "url": "https://software.nasa.gov/software/MSC-26673-1"
+      },
+      {
+        "title": "NESC 用例及适用阶段",
+        "url": "https://nescacademy.nasa.gov/FMAnalysisTool"
+      },
+      {
+        "title": "土卫二公开模型输入",
+        "url": "https://github.com/nasa-jpl/MonteCop/tree/93f326aba471f34d5314fc2abbbfa9d26fb7b01f/monteCop_UseCases/Task3.5_EnceladusOrbiter/useCase3.5.1_NRHO"
+      },
+      {
+        "title": "NESC 技术报告",
+        "url": "https://ntrs.nasa.gov/citations/20230006507"
+      }
+    ],
+    "starterWorkflowStatus": "NESC 提供设计背景，本站逐点读取其已发布的 BSP。",
+    "selectionQuestions": [
+      "目的是复核交付绘图，还是在新模型里重新优化？",
+      "两种软件在分段边界采用了哪一侧的状态？"
+    ]
+  },
+  {
+    "id": "gaia-archive",
+    "title": "ESA Gaia Archive · 天体测量星表",
+    "category": "数据与环境",
+    "kind": "公开数据",
+    "summary": "把同行论文中的一个天区重新查成逐源星表。每颗源可带参考历元、位置、视差、自行、测光与解算质量，不同字段的有效样本数可能不同。",
+    "details": "Gaia DR3 的赤经和赤纬在 ICRS 中给出，参考历元为 J2016.0。pmra 已包含赤纬余弦因子，单位是毫角秒每年。一颗源即使有 G 星等，也可能缺自行或颜色。天区图若直接删除所有带空值的行，会把跟这张图无关的测量列也变成筛选条件。",
+    "tags": [
+      "Gaia DR3",
+      "M67",
+      "ADQL",
+      "ICRS",
+      "参考历元"
+    ],
+    "language": "ADQL · TAP / CSV / VOTable",
+    "license": "Gaia 公开发布的数据可在 ESA 归档及伙伴中心检索，使用须按相应发布版说明致谢 ESA、Gaia 与 DPAC，并引用数据论文。",
+    "accessModel": "data",
+    "url": "https://gea.esac.esa.int/archive/",
+    "docsUrl": "https://gea.esac.esa.int/archive/documentation/GDR3/",
+    "sourceTitle": "ESA Gaia / DPAC · NASA/IPAC IRSA",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "星表检索",
+      "数据质量",
+      "天体测量"
+    ],
+    "inputs": "指定发布版、ICRS 天区、亮度或质量条件，将 ADQL 发给 TAP 服务。跨表关联前应核对表名、发布版与关联键。",
+    "outputs": "按 source_id 标识的天体测量、测光与质量标志。TAP 可导出 CSV 或 VOTable，列的覆盖率随测量解与筛选条件变化。",
+    "limitations": "圈选结果依赖亮度限值、天区和自行半径。估计成员概率还需考虑误差协方差、视差和前景背景星分布。论文使用的 DR2 与这里的 DR3 应分别记录。",
+    "alternatives": [
+      "cds-aladin",
+      "stilts",
+      "astropy-fits"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "ESA / Gaia DPAC",
+        "context": "Gaia 项目公布 DR3 数据模型、测量定义和使用说明，IRSA 提供可查询的同版归档。",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR3/",
+        "evidenceType": "官方任务资料"
+      },
+      {
+        "organization": "Gao 2018 · The Astrophysical Journal",
+        "context": "作者用 Gaia DR2 的位置与自行研究 M67 成员，并给出用于本例参照的星团自行中心。",
+        "sourceUrl": "https://doi.org/10.3847/1538-4357/aae8dd",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "在 IRSA TAP 对 gaia_dr3_source 提交所附 ADQL。以 (132.825°, +11.800°) 为中心取 0.2° 圆锥，限定 G < 18，保留十列，按 source_id 排序。ESA 服务的对应表名是 gaiadr3.gaia_source。",
+      "先保留全部行，然后逐图检查所需列。取文献 DR2 星团平均自行的近似值 (−10.94, −2.95) mas/yr，在 DR3 自行平面试三种圆形选区，用 source_id 对应同一颗源。",
+      "首行编号 604895948360165888 的 G 为 16.246227，pmra 为 −10.902、pmdec 为 −2.866 mas/yr，应落入三个选区。用 64 位整数或字符串读取编号，以免相邻编号在导入时合并。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "Gaia DR3 字段与发布说明",
+        "url": "https://gea.esac.esa.int/archive/documentation/GDR3/"
+      },
+      {
+        "title": "IRSA 实际服务与数据出处",
+        "url": "https://irsa.ipac.caltech.edu/Missions/gaia.html"
+      },
+      {
+        "title": "十列所用物理量",
+        "url": "https://irsa.ipac.caltech.edu/data/Gaia/dr3/gaia_dr3_source_colDescriptions.html"
+      },
+      {
+        "title": "M67 自行中心来源 · DR2",
+        "url": "https://doi.org/10.3847/1538-4357/aae8dd"
+      }
+    ],
+    "starterWorkflowStatus": "本站通过 IRSA 的公开 TAP 服务取得完整原表，再独立核对每个选区。",
+    "selectionQuestions": [
+      "需要天区的所有源，还是只要具备五参数解的源？",
+      "所用坐标与自行位于哪个发布版和参考历元？"
+    ]
+  },
+  {
+    "id": "cds-aladin",
+    "title": "CDS Aladin Lite · 交互式巡天图",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "summary": "在浏览器里叠加分层巡天影像、点源星表与观测覆盖图。可逐源点选，辨认天区边界、星表列和图像背景之间的关系。",
+    "details": "HiPS 按视野加载多个分辨率的天区图块，VOTable 则保存记录和物理列。把两者作为不同图层后，同一颗源可在不同底图之间追踪。赤经、赤纬最好带 IVOA 的坐标字段标记和角度单位，这样查看器可以可靠识别位置。",
+    "tags": [
+      "Aladin Lite",
+      "HiPS",
+      "VOTable",
+      "ICRS",
+      "ESA Sky"
+    ],
+    "language": "JavaScript / WebAssembly · HiPS / VOTable",
+    "license": "Aladin Lite 按项目发布的 LGPL-3.0-or-later 使用。叠加的巡天图像和目录由各自发布机构授权，需单独保留出处。",
+    "accessModel": "open",
+    "url": "https://cds-astro.github.io/aladin-lite/",
+    "docsUrl": "https://cds-astro.github.io/aladin-lite/Catalog.js.html",
+    "sourceTitle": "Centre de données astronomiques de Strasbourg · Aladin Lite",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "天区叠加",
+      "天文可视化",
+      "逐源检查"
+    ],
+    "inputs": "HiPS 巡天图、含天球经纬度的 VOTable 点源目录、MOC 覆盖图，以及视野的坐标系、中心与角宽。",
+    "outputs": "可交互的多图层天图、选中源的原始元数据及点击位置。需要 FITS 的像元测量时，另从归档取带 WCS 的科学产品。",
+    "limitations": "巡天底图的显示色与 BP−RP 的数值独立。底图观测历元也可能与 Gaia J2016.0 不同，精确配准还需传播自行和核对底图天体测量。",
+    "alternatives": [
+      "gaia-archive",
+      "stilts",
+      "irsa-euclid"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "ESA ESASky / CDS",
+        "context": "ESA 的 ESASky 团队在系统论文中说明了如何选择 Aladin Lite 并将它接入归档网站，叠加不同任务的观测。",
+        "sourceUrl": "https://doi.org/10.1088/1538-3873/129/972/028001",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "取本站 STILTS 生成的 m67-motion-1.vot。确认赤经、赤纬的 UCD 分别为 pos.eq.ra;meta.main、pos.eq.dec;meta.main，单位均为 deg，source_id 为 long。",
+      "用 A.catalogFromURL 读取同源托管的 VOTable 并将目录加入视图。在 ICRS 定位到 (132.825°, +11.8°)，给视场留足约 0.4° 的圆锥直径。点选源后再切换巡天底图。",
+      "视场中心、目录中的角度单位、表内行数分别核对。缩放前后同一源的记录号要一致，暗源在某张底图中不明显时仍应能从目录读出其位置。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "当前 API 与许可说明",
+        "url": "https://cds-astro.github.io/aladin-lite/"
+      },
+      {
+        "title": "目录读入实现",
+        "url": "https://cds-astro.github.io/aladin-lite/Catalog.js.html"
+      },
+      {
+        "title": "ESA 团队关于 Aladin Lite 集成的论文",
+        "url": "https://doi.org/10.1088/1538-3873/129/972/028001"
+      },
+      {
+        "title": "源代码的许可文本",
+        "url": "https://github.com/cds-astro/aladin-lite/blob/master/LICENSE"
+      }
+    ],
+    "starterWorkflowStatus": "公开 API 工作流，所附 VOTable 已实际生成并核过行数、坐标与列标记。",
+    "selectionQuestions": [
+      "需要点源表、图像像元，还是观测覆盖多边形？",
+      "星表的坐标列能否自动识别？"
+    ]
+  },
+  {
+    "id": "stilts",
+    "title": "STILTS · 星表处理与交叉匹配",
+    "category": "数据与环境",
+    "kind": "开源项目",
+    "summary": "用命令行对星表筛选、追加列、串接、转换和空间交叉匹配。结果能保留字段类型和物理语义，便于科学工作流批量重做。",
+    "details": "tpipe 对每行执行表达式，tmatch2 将两个表按角距离或多个维度关联。前者只改变选取，后者可能产生多个候选。IGAPS 项目发布论文记录了以 STILTS 将三个波段观测按 1 角秒的搜索上限配对。本例用 tpipe 检查一张表，便于逐行追溯。",
+    "tags": [
+      "STILTS",
+      "交叉匹配",
+      "VOTable",
+      "FITS",
+      "tpipe"
+    ],
+    "language": "Java 命令行 · CSV / VOTable / FITS",
+    "license": "STILTS 工具集为 GPL 软件，底层 STIL 表格读写库为 LGPL。发布站提供可直接运行的 JAR，并列出要求的 Java 版本。",
+    "accessModel": "open",
+    "url": "https://www.star.bristol.ac.uk/mbt/stilts/",
+    "docsUrl": "https://www.star.bristol.ac.uk/mbt/stilts/sun256/tpipe.html",
+    "sourceTitle": "Mark B. Taylor · University of Bristol",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "表格筛选",
+      "科学交换格式",
+      "批处理"
+    ],
+    "inputs": "CSV、VOTable、FITS 二进制表或数据库表，配列名、匹配方式、坐标单位和空值规则。",
+    "outputs": "筛选或关联后的表、统计计数及按需保存的中间结果。VOTable 可带 64 位 ID、角度单位与识别主坐标的 UCD 标记。",
+    "limitations": "这个圆形阈值是可复算的几何选择。需要知道星团成员概率时，应另外建立背景样本、测量误差和判别模型。",
+    "alternatives": [
+      "gaia-archive",
+      "cds-aladin",
+      "astropy-fits"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "IGAPS · IPHAS 与 UVEX 巡天",
+        "context": "作者说明用 STILTS 对三个波段的观测做天球位置关联，并讨论重复探测与后续星表合并。",
+        "sourceUrl": "https://doi.org/10.1051/0004-6361/201937333",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "准备本站保存的 IRSA 原始 CSV 和 STILTS 3.5-6。列名 pmra、pmdec 与原表相同，11 行缺少可用的两轴自行。",
+      "运行 stilts tpipe in=gaia-m67-dr3.csv ifmt=csv \"cmd=select hypot(pmra+10.94,pmdec+2.95)<=1.0\" omode=count。输出文件时改用 ofmt=votable 和 out=m67-motion-1.vot，并用 colmeta 给 ra、dec 加上坐标语义与 deg 单位。",
+      "将 radius 改为 0.5 再数应得 459，改成 2 应得 538。重新读出 VOTable，按原 CSV 的字符串编号做集合比较，仅核行数无法发现 ID 舍入问题。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "STILTS 下载与许可",
+        "url": "https://www.star.bristol.ac.uk/mbt/stilts/"
+      },
+      {
+        "title": "tpipe 操作手册",
+        "url": "https://www.star.bristol.ac.uk/mbt/stilts/sun256/tpipe.html"
+      },
+      {
+        "title": "tmatch2 与候选关联",
+        "url": "https://www.star.bristol.ac.uk/mbt/stilts/sun256/tmatch2.html"
+      },
+      {
+        "title": "IGAPS 实际匹配做法",
+        "url": "https://doi.org/10.1051/0004-6361/201937333"
+      }
+    ],
+    "starterWorkflowStatus": "本站用作者发布的 STILTS 3.5-6 实跑并保存带字段语义的原生 VOTable。",
+    "selectionQuestions": [
+      "是以距离筛单表，还是为两张表寻找对应源？",
+      "多个匹配候选和缺失量要如何保留下来？"
+    ]
+  },
+  {
+    "id": "llnl-visit",
+    "title": "LLNL VisIt · 科学网格可视化",
+    "category": "多物理场",
+    "kind": "开源项目",
+    "summary": "打开大型数值计算的原生网格，按节点、单元和时间步提取剖线。适合检查自适应网格、守恒场和从求解器导出的物理量。",
+    "details": "网格的标量可以存在节点上，也可以存在单元中心。VisIt 分别提供 Node Pick、Zone Pick 和沿线采样，对原生节点挑值与沿剖线插值得到的峰值应分别解释。Castro 的 AMR 使用者可以用 Boxlib3D 插件开 plt00000/Header，同时保留粗细层的对应关系。",
+    "tags": [
+      "VisIt",
+      "VTK",
+      "AMR",
+      "PointData",
+      "Mach"
+    ],
+    "language": "C++ / Python · VTK / AMR plotfile",
+    "license": "VisIt 按 BSD-3-Clause 许可发布。各格式插件和底层读写库有各自的许可与构建选项。",
+    "accessModel": "open",
+    "url": "https://visit-dav.github.io/visit-website/",
+    "docsUrl": "https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/using_visit/Quantitative/Lineout.html",
+    "sourceTitle": "LLNL VisIt 与 Castro 开发组",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "网格后处理",
+      "点查询",
+      "剖线"
+    ],
+    "inputs": "VTK 非结构网格、AMR plotfile 或其他受支持格式，包含坐标、拓扑、节点或单元场，可附多个时间步。",
+    "outputs": "原生节点或单元采样、剖线曲线、等值面、时间序列与渲染。导出的数值保留变量名、采样位置和所属时间步后才可对比。",
+    "limitations": "这份二维无黏 Euler 算例可核实场变量、编号和插值处理。壁面摩擦与热流需要其他物理模型和输出字段。",
+    "alternatives": [
+      "paraview",
+      "su2",
+      "openfoam"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "LBNL / MAESTRO 天体物理研究团队",
+        "context": "白矮星点燃模拟的作者记录了采用 VisIt 可视化计算场，并列出可视化工作的合作方。",
+        "sourceUrl": "https://ccse.lbl.gov/Publications/nonaka/SCIDAC2011.pdf",
+        "evidenceType": "机构公开应用记录"
+      },
+      {
+        "organization": "Castro / AMReX 开发组",
+        "context": "研究代码手册解释如何用 VisIt 打开 Castro 的自适应网格输出，并指出 Header 文件的选择。",
+        "sourceUrl": "https://amrex-astro.github.io/Castro/docs/visualization.html",
+        "evidenceType": "研究软件手册"
+      }
+    ],
+    "starterWorkflow": [
+      "解压本站 SU2 v8.6.0 官方 QuickStart 生成的 VTU。它用 Little Endian、UInt64 长度头保存 5,233 个节点和 10,216 个三角单元。Mach 属于 PointData。",
+      "在 VisIt 载入 VTU，添加 Mach 的 Pseudocolor 图，先用 MinMax Query 读全域极值，再切换 Node Pick 核对相应原生节点。比较不同剖线时保留端点坐标、单位和采样点数。",
+      "先核对 Mach 位于点数据组，再比较极值。若界面显示从 1 开始的序号，需要先确认编号约定。保留 VTU 的原始浮点精度再做独立检查。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "VisIt 发行与文档",
+        "url": "https://visit-dav.github.io/visit-website/"
+      },
+      {
+        "title": "剖线采样与曲线文件",
+        "url": "https://visit-sphinx-github-user-manual.readthedocs.io/en/develop/using_visit/Quantitative/Lineout.html"
+      },
+      {
+        "title": "Castro 原生输出的读法",
+        "url": "https://amrex-astro.github.io/Castro/docs/visualization.html"
+      },
+      {
+        "title": "源码许可",
+        "url": "https://github.com/visit-dav/visit/blob/develop/LICENSE"
+      }
+    ],
+    "starterWorkflowStatus": "本站直接解包 VTU 的 Float32 节点场，复核两个极值与其原始索引。",
+    "selectionQuestions": [
+      "变量储存在节点上还是单元中心？",
+      "读的是自适应网格层级，还是已经重采样的显示切片？"
+    ]
+  },
+  {
+    "id": "airbus-thermica",
+    "title": "Airbus SYSTEMA Thermica · 航天热辐射",
+    "category": "多物理场",
+    "kind": "工程软件",
+    "summary": "用三维热辐射几何、表面光学性质和任务姿态计算表面间辐射交换与外热流。Thermisol 接收节点参数和载荷求温度历程。",
+    "details": "热数学模型交付经常跨越两个软件。几何表面编号、热节点编号和导热耦合是三套需要映射的对象。Lunar Outpost 公布了从 Thermica 经 STEP-TAS 与 ESA 转换器迁入 Thermal Desktop 的实例，转换后工程师仍手工恢复材料属性与接口。",
+    "tags": [
+      "Thermica",
+      "Thermisol",
+      "STEP-TAS",
+      "热模型",
+      "热光属性"
+    ],
+    "language": "SYSTEMA 图形环境 · STEP-TAS / SYSSET",
+    "license": "Airbus Defence and Space 提供商业许可与用户支持。产品手册及工程交流论文公开，项目完整热模型与求解权限取决于授权。",
+    "accessModel": "commercial",
+    "url": "https://www.airbus.com/en/products-services/space/space-customer-support/systema/thermica-suite",
+    "docsUrl": "https://mediaassets.airbus.com/pm_38_782_782400-eqouvgv29k.pdf",
+    "sourceTitle": "Airbus SYSTEMA · Lunar Outpost / Dawn Aerospace",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "辐射几何",
+      "系统热控",
+      "模型交换"
+    ],
+    "inputs": "SYSTEMA 任务配置、三维表面、热节点、材料与表面热光属性，配姿态、轨道环境和热边界。交换时可使用 STEP-TAS。",
+    "outputs": "节点描述、表面间的辐射交换量和外部热流。结合求解器 Thermisol 及热容、导热连接、内部功耗后可求节点温度时程。",
+    "limitations": "论文可用于审查移交流程。复算具体温度和评估热试验符合性，仍需项目授权的材料、接口、时序和试验数据。",
+    "alternatives": [
+      "thermal-desktop",
+      "esatan",
+      "nasa-gfssp"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "Lunar Outpost / Dawn Aerospace",
+        "context": "团队在 ESA ESTEC 热工程会上报告了 Thermica 和 Thermal Desktop 的跨软件热模型交付。",
+        "sourceUrl": "https://indico.esa.int/event/520/contributions/9880/",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "对照工程论文的 Thermica 原始模型、STEP-TAS 交换步骤和 Thermal Desktop 导入流程。记录源模型中的面到节点映射、材料热容、表面热光属性和导热连接。",
+      "分三步核查转换。先按表面编号核对面积、朝向和节点归属，再比导热连接及辐射交换关系，最后才在一致的边界温度和载荷下比较结果。分别标出由转换器迁移和手工恢复的项。",
+      "聚合节点前后分别求总热容，检查外露面的面积总和，并按相同在轨时刻读取热流 W。导热连接 W/K 与时变功率 W 应当分列核对。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "Airbus Thermica 与求解器分工",
+        "url": "https://www.airbus.com/en/products-services/space/space-customer-support/systema/thermica-suite"
+      },
+      {
+        "title": "原厂用户手册",
+        "url": "https://mediaassets.airbus.com/pm_38_782_782400-eqouvgv29k.pdf"
+      },
+      {
+        "title": "ESTEC 会议记录及论文附件",
+        "url": "https://indico.esa.int/event/520/contributions/9880/"
+      }
+    ],
+    "starterWorkflowStatus": "公开工程论文与 Airbus 原厂用户手册对读，本站给出移交复核方法。",
+    "selectionQuestions": [
+      "交付物要保留几何面、热节点还是温度曲线？",
+      "哪些材料或接口参数需要在接收端重新建立？"
+    ]
+  },
+  {
+    "id": "ansys-hfss",
+    "title": "Ansys HFSS · 航天射频与天线",
+    "category": "多物理场",
+    "kind": "工程软件",
+    "summary": "用全波电磁求解器计算端口散射参数、方向图和实现增益。可用发表的天线原型对照仿真与暗室测量，并检查二者的物理量定义。",
+    "details": "端口回波、端口隔离和远场增益分别回答不同问题。自适应网格收敛时，相邻两次计算的 S 参数变化变小，制作公差、连接器损耗和暗室测量条件仍可能影响原型。对比文献曲线时，需选相同频段、极化、切面与增益定义。",
+    "tags": [
+      "HFSS",
+      "CubeSat",
+      "远场增益",
+      "S 参数",
+      "Touchstone"
+    ],
+    "language": "Ansys Electronics Desktop · Touchstone / 远场表",
+    "license": "Ansys 商业授权产品。厂商公开产品说明和部分帮助，实际求解、计算资源和许可范围按所用版本确定。",
+    "accessModel": "commercial",
+    "url": "https://ansys.synopsys.com/products/electronics/ansys-hfss",
+    "docsUrl": "https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/Subsystems/HFSS/Content/HFSS/SettingAdaptiveAnalysisParametersforHFSS.htm",
+    "sourceTitle": "Ansys · Florida International University",
+    "verifiedOn": "2026-12-03",
+    "workflow": [
+      "电磁求解",
+      "暗室量测",
+      "结果比对"
+    ],
+    "inputs": "带介质和导体属性的三维几何、端口与参考面、边界条件、扫频范围及目标网格收敛量。",
+    "outputs": "按端口对和频率给出的散射矩阵，可导出 Touchstone，另可保存近场、远场方向图、辐射效率与实现增益。",
+    "limitations": "公开论文可复核这五组已发表读数。独立复算辐射图或评估整星链路，还需要原始模型、材料损耗、馈电与安装状态。",
+    "alternatives": [
+      "mathworks-satcom",
+      "comsol-multiphysics",
+      "ansys-stk"
+    ],
+    "usageEvidence": [
+      {
+        "organization": "Florida International University",
+        "context": "Uddin 与 Alwan 使用 HFSS 设计多频段 CubeSat 天线，并公布其原型和暗室测量。",
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245614/",
+        "evidenceType": "机构公开应用记录"
+      }
+    ],
+    "starterWorkflow": [
+      "取 Uddin 与 Alwan 2024 年公开论文图 14 及正文中的五组 realized gain。下载本文转录 CSV，每行保留作者的频段名称、仿真 dBi 和实测 dBi。",
+      "逐行用仿真值减实测值，再核对图 14 的切面和测量设置。回到图 12 查看原型与暗室布置，分开填写制造与测量的不确定因素。端口的 S 参数可另用 Touchstone 比较。",
+      "逐行确认减数使用 realized gain。两个 dBi 量之差写成 dB。HFSS 的 Maximum Delta S 是相邻自适应迭代的变化量，不能代替暗室测量的误差条。"
+    ],
+    "starterWorkflowSources": [
+      {
+        "title": "HFSS 产品与许可入口",
+        "url": "https://ansys.synopsys.com/products/electronics/ansys-hfss"
+      },
+      {
+        "title": "自适应迭代中 Maximum Delta S 的定义",
+        "url": "https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/Subsystems/HFSS/Content/HFSS/SettingAdaptiveAnalysisParametersforHFSS.htm"
+      },
+      {
+        "title": "原型与暗室测量 · 图 12 与图 14",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245614/"
+      }
+    ],
+    "starterWorkflowStatus": "本站转录论文的已发表读数并重新计算五组差值。",
+    "selectionQuestions": [
+      "比较的是匹配、隔离，还是含失配损耗的实现增益？",
+      "仿真和测量是否取同一极化与切面？"
+    ]
   }
 ]

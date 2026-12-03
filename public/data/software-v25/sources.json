@@ -1,0 +1,202 @@
+{
+  "retrievedOn": "2026-12-03",
+  "upstream": {
+    "W1866600688_1.IMG": {
+      "url": "https://opus.pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2111/data/1866491385_1866605022/W1866600688_1.IMG",
+      "credit": "NASA / JPL-Caltech / Space Science Institute · NASA PDS Ring-Moon Systems Node",
+      "role": "相机原始归档 · 原始 DN"
+    },
+    "W1866600688_1.LBL": {
+      "url": "https://opus.pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2111/data/1866491385_1866605022/W1866600688_1.LBL",
+      "credit": "NASA / JPL-Caltech / Space Science Institute · NASA PDS Ring-Moon Systems Node",
+      "role": "相机原始归档 · 原始 DN"
+    },
+    "W1866600688_1_CALIB.IMG": {
+      "url": "https://opus.pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2111/data/1866491385_1866605022/W1866600688_1_CALIB.IMG",
+      "credit": "NASA / JPL-Caltech / Space Science Institute · NASA PDS Ring-Moon Systems Node",
+      "role": "CISSCAL 标定归档 · 校准 I/F"
+    },
+    "W1866600688_1_CALIB.LBL": {
+      "url": "https://opus.pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2111/data/1866491385_1866605022/W1866600688_1_CALIB.LBL",
+      "credit": "NASA / JPL-Caltech / Space Science Institute · NASA PDS Ring-Moon Systems Node",
+      "role": "CISSCAL 标定归档 · 校准 I/F"
+    },
+    "opus-metadata.json": {
+      "url": "https://opus.pds-rings.seti.org/opus/api/metadata/co-iss-w1866600688.json",
+      "credit": "NASA / JPL-Caltech / Space Science Institute · NASA PDS Ring-Moon Systems Node",
+      "role": "OPUS 单次曝光的原始 HTTP 响应"
+    },
+    "opus-files.json": {
+      "url": "https://opus.pds-rings.seti.org/opus/api/files/co-iss-w1866600688.json",
+      "credit": "NASA / JPL-Caltech / Space Science Institute · NASA PDS Ring-Moon Systems Node",
+      "role": "OPUS 产品家族与上游原下载地址"
+    },
+    "gaia-m67-dr3.csv": {
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cparallax%2Cparallax_error%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cbp_rp%2Cruwe+FROM+gaia_dr3_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C132.825%2C11.8%2C0.20%29%29+AND+phot_g_mean_mag%3C18+ORDER+BY+source_id",
+      "credit": "ESA / Gaia / DPAC · NASA/IPAC Infrared Science Archive",
+      "role": "Gaia DR3 的 IRSA TAP 原始 HTTP 响应，保留空单元和 source_id 原十进制字符串"
+    },
+    "Enceladus_NRHO.bsp": {
+      "url": "https://raw.githubusercontent.com/nasa-jpl/MonteCop/93f326aba471f34d5314fc2abbbfa9d26fb7b01f/monteCop_UseCases/Task3.5_EnceladusOrbiter/useCase3.5.1_NRHO/Enceladus_NRHO.bsp",
+      "credit": "NASA/JPL · NASA Engineering and Safety Center · MonteCop, Apache-2.0",
+      "role": "已发表的轨道设计用例，固定至 Git 提交 93f326aba471f34d5314fc2abbbfa9d26fb7b01f"
+    },
+    "MonteCop-LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/nasa-jpl/MonteCop/93f326aba471f34d5314fc2abbbfa9d26fb7b01f/LICENSE",
+      "credit": "NASA/JPL · MonteCop",
+      "role": "原项目 Apache-2.0 许可原件"
+    }
+  },
+  "datasets": [
+    {
+      "name": "Cassini ISS / WAC · 土星亮边",
+      "kind": "任务实测影像",
+      "upstream": [
+        "opus-metadata.json",
+        "opus-files.json",
+        "W1866600688_1.IMG",
+        "W1866600688_1.LBL",
+        "W1866600688_1_CALIB.IMG",
+        "W1866600688_1_CALIB.LBL"
+      ],
+      "outputs": [
+        "cassini-frame.json",
+        "iss-dn.webp",
+        "iss-iof.webp"
+      ],
+      "reproduce": "python read_observations.py --images",
+      "software": [
+        "Python 3.9+ 标准库",
+        "Pillow · 仅显示图需要"
+      ],
+      "manual": "https://opus.pds-rings.seti.org/holdings/documents/COISS_0xxx/VICAR-File-Format.pdf",
+      "method": "逐行按 VICAR 的 LBLSIZE、NLB、NBB、RECSIZE 循址。原文件 8 位 DN，标定文件为小端 Float32 I/F。行列号以 1 开始。网页读数取自原始平面，WEBP 使用另行说明的亮度伸缩。",
+      "discrepancy": "校准外标签指定 1025 条记录，图像指向第 2 条。实际原件有 1026 条 4096 字节记录。内置标签与文件长度一致，在文本头、二进制头之后，像元从字节 8192 开始。"
+    },
+    {
+      "name": "Gaia DR3 · M67 天区",
+      "kind": "任务科学星表",
+      "upstream": [
+        "gaia-m67-dr3.csv"
+      ],
+      "outputs": [
+        "gaia-field.json",
+        "m67-motion-1.vot"
+      ],
+      "query": "m67.adql",
+      "reproduce": "python read_observations.py",
+      "nativeCommand": "stilts tpipe in=gaia-m67-dr3.csv ifmt=csv \"cmd=select hypot(pmra+10.94,pmdec+2.95)<=1.0\" \"cmd=colmeta -ucd 'pos.eq.ra;meta.main' -units deg ra\" \"cmd=colmeta -ucd 'pos.eq.dec;meta.main' -units deg dec\" \"cmd=colmeta -ucd 'meta.id;meta.main' source_id\" ofmt=votable out=m67-motion-1.vot",
+      "nativeSoftware": "STILTS 3.5-6 / STIL 4.3-6",
+      "nativeToolSource": "https://www.star.bristol.ac.uk/mbt/stilts/",
+      "toolSha256": "6b7888844c94cf630814616ff816ee9ec15a4a3a165a25dc6ad087feb1bc9fab",
+      "astronomy": "https://doi.org/10.3847/1538-4357/aae8dd",
+      "archive": "https://irsa.ipac.caltech.edu/Missions/gaia.html",
+      "caveat": "查询限定 DR3、G < 18、天区半径 0.2°。自行圆心取论文 DR2 的结果并四舍五入。几何选区本身没有成员概率或质量阈值。VOTable 头部由 STIL 写入当前生成时间，重跑时可按列与记录复核。"
+    },
+    {
+      "name": "NESC MonteCop · 土卫二轨道设计",
+      "kind": "公开任务设计样本",
+      "upstream": [
+        "Enceladus_NRHO.bsp",
+        "MonteCop-LICENSE.txt"
+      ],
+      "outputs": [
+        "enceladus-geometric.csv"
+      ],
+      "reproduce": "python read_transfer.py",
+      "nativeSoftware": "SpiceyPy 8.4.0 / CSPICE N0067",
+      "study": "https://nescacademy.nasa.gov/FMAnalysisTool",
+      "format": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html",
+      "convention": "目标 −303，相对土卫二 602，J2000 惯性轴，几何状态，覆盖首末 ET（过 J2000 的 TDB 秒）等分取 97 点。位置 km，速度 km/s。内核仅代表方案研究。"
+    },
+    {
+      "name": "HFSS · 已发表 CubeSat 原型暗室比较",
+      "kind": "作者测量与论文转录",
+      "upstream": [],
+      "outputs": [
+        "hfss-pentaband.csv"
+      ],
+      "paper": "https://doi.org/10.1038/s41598-024-66632-7",
+      "credit": "Md Nazim Uddin 与 Elias A. Alwan，Scientific Reports 14, 16146 (2024), CC BY 4.0",
+      "method": "取正文图 14 附近逐频段给出的 realized gain 仿真与暗室读数。仿真相对实测的差，以两列 dBi 相减后表示为 dB。本站重新整理频段与十个已发表数字。"
+    }
+  ],
+  "files": {
+    "cassini-frame.json": {
+      "bytes": 47497,
+      "sha256": "866663d65cae06821ad75b73653cc4d48521406cc58f1c2372dbc2aa740d1e58"
+    },
+    "enceladus-geometric.csv": {
+      "bytes": 13063,
+      "sha256": "7946bc28a78665e57d0ecd1ecedfca7bc507470543e389e7385703492c36108b"
+    },
+    "Enceladus_NRHO.bsp": {
+      "bytes": 55296,
+      "sha256": "219eb74f8bbc9115e32d2c4ee1bafe0e2af3120807a2668112d7b6aed655df08"
+    },
+    "gaia-field.json": {
+      "bytes": 139417,
+      "sha256": "58f7cb2af7ff1d66f19849e76adcd7f40641c82bc0bd0cf7951099101a8830ea"
+    },
+    "gaia-m67-dr3.csv": {
+      "bytes": 78064,
+      "sha256": "914a45af4be8bbb4f6ec3f32811e0671210293a9ac3d84e5709043052d921c3a"
+    },
+    "hfss-pentaband.csv": {
+      "bytes": 186,
+      "sha256": "eedc258b70569e9639eb14536a81d80b6b86b7b996df2e0b25f933efdb86bf2e"
+    },
+    "iss-dn.webp": {
+      "bytes": 205820,
+      "sha256": "9087173f28feb6f258f1156c6b91c6f0e2d288cad928853cb6224f19c190d0e7"
+    },
+    "iss-iof.webp": {
+      "bytes": 255790,
+      "sha256": "09df046089f90a76fd820032f26c48c7cee2efbc29860c3431cd76ef2115406e"
+    },
+    "m67-motion-1.vot": {
+      "bytes": 134492,
+      "sha256": "d0f90323f185f16abc4ea6baf12d662838a6c560de980f4bb00acd62bd53818f"
+    },
+    "m67.adql": {
+      "bytes": 223,
+      "sha256": "e46fe1336b4c9b9946db0ecdb36b1a7da0cc80ca3099f055ed2a0b79c603a3ba"
+    },
+    "MonteCop-LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "opus-files.json": {
+      "bytes": 8225,
+      "sha256": "e5b28f8d34ed9c68752833232c1a791dde5356513a8b5a8add922713c8756f6b"
+    },
+    "opus-metadata.json": {
+      "bytes": 15224,
+      "sha256": "b647044644c748e322721f7aa33db756d636fc24e2af5b3ed4beb4c404bc8762"
+    },
+    "read_observations.py": {
+      "bytes": 6599,
+      "sha256": "c5151139414839250de4d66eacc557073cc9201b52e8e8c85b3f56b731eb1553"
+    },
+    "read_transfer.py": {
+      "bytes": 1344,
+      "sha256": "a9a26f8b168cc807da49e410cafac3a5b85e19f80372cde30c47e87e8129b456"
+    },
+    "W1866600688_1.IMG": {
+      "bytes": 1077344,
+      "sha256": "9b3e2163eb569adc15b1ac98b6983437dcc1ef499e8b99b734ef5b8cd1824b33"
+    },
+    "W1866600688_1.LBL": {
+      "bytes": 3696,
+      "sha256": "d9ac1d338f5c5577541b960328de867d8f34c8c237926af8ea3c2040dacd211a"
+    },
+    "W1866600688_1_CALIB.IMG": {
+      "bytes": 4202496,
+      "sha256": "69ab67a2eae28069f32d8b1a331fb62b3f196f2b66723231f076ab7983f7d0d1"
+    },
+    "W1866600688_1_CALIB.LBL": {
+      "bytes": 3739,
+      "sha256": "4432764133fc02f385bd9af6d07472a2131c384a3997712c730af68911d94d83"
+    }
+  }
+}

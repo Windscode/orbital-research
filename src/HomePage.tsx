@@ -11,11 +11,12 @@ import {
 } from 'lucide-react'
 import './observatory-home.css'
 import './field-home.css'
-import BennuEdition from './BennuEdition'
+import ObservingIssue from './ObservingIssue'
 import './observatory-cover.css'
 import { assetUrl } from './assetUrl'
-import { mediaItems } from './media'
-import { useMediaViewer } from './VisualMedia'
+import homePhotos from '../research/home-photographs.json'
+import type {ResearchMedia} from './media'
+import { useMediaViewer } from './MediaContext'
 
 const paths = [
   {
@@ -196,16 +197,10 @@ export default function HomePage({
   onSearch: () => void
 }) {
   const openMedia = useMediaViewer()
-  const gallery = [
-    'tess-ground-test',
-    'voyager-simulator-1977',
-    'viking-lander-components',
-  ]
-    .map((id) => mediaItems.find((m) => m.id === id))
-    .filter((m) => !!m)
+  const gallery=(homePhotos as ResearchMedia[]).map(m=>({...m,src:assetUrl(m.src)}))
   return (
     <div className="home-v16 journal17 observatory-home">
-      <BennuEdition />
+      <ObservingIssue />
       <nav className="home16-paths" aria-label="选择研究入口">
         {paths.map(({ title, description, href, image, Icon }) => (
           <a href={href} key={href}>

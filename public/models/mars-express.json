@@ -1,0 +1,142 @@
+{
+  "vehicleId": "mars-express",
+  "name": "Mars Express 火星快车",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "mars-express",
+    "configuration": "火星轨道科学观测 · 两根偶极臂与单极接收臂全部展开",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "保留两根长臂的实际长度、单极子、独立的通信天线和九行推扫相机。"
+    ],
+    "features": [
+      {
+        "title": "遥感平台",
+        "detail": "铝蜂窝夹层机体支承相机、天线与两翼。取景时机身对准火星，回传时又需把固定天线转向地球。",
+        "partId": "bus",
+        "sourceUrl": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+      },
+      {
+        "title": "两翼光伏阵列",
+        "detail": "该平台的硅电池翼总面积为 11.42 m²，ESA 给出远日点输出仍超过 500 W。阴影段依靠蓄电池。",
+        "partId": "solar",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "title": "对地通信反射面",
+        "detail": "1.6 m 反射面装在机身侧面。长杆负责科学雷达测量，圆盘把已存入机载存储器的结果送往地球。",
+        "partId": "hga",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "title": "MARSIS 两根 20 m 偶极臂",
+        "detail": "两支长臂沿相反方向展开。图中保留真实臂长与平台边长的比例，细杆直径为屏幕辨识略有放大。",
+        "partId": "marsis-dipole",
+        "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+      },
+      {
+        "title": "7 m 单极接收臂",
+        "detail": "第三支杆件垂直于两根偶极臂，沿星下轴向机背伸出。单极天线在此轴线上有方向性零点，接收偏离星下点的返波，为排查地形杂波提供独立观测。",
+        "partId": "marsis-monopole",
+        "sourceUrl": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
+      },
+      {
+        "title": "HRSC 立体推扫相机",
+        "detail": "同一地物先后穿过前视、正下视与后视等不同线阵。拆开机身可见九条探测线；成图时需把它们按各自成像时刻配准。",
+        "partId": "hrsc",
+        "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+      }
+    ],
+    "uncertainties": [
+      "杆件半径和几何接头为有限屏幕分辨率下的识别示意，杆端可因视角而重叠。",
+      "太阳翼展示为平展姿态，每次观测的入射角、光照与机体指向需要对应时刻的姿态档案。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 火星快车机体、面积和通信天线规格",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "title": "ESA · MARSIS 天线部署报告",
+        "url": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+      },
+      {
+        "title": "MARSIS 团队 · 雷达天线轴及接收模式文档",
+        "url": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
+      },
+      {
+        "title": "DLR · 九线阵立体相机的成像顺序",
+        "url": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+      },
+      {
+        "title": "PDS 地学节点 · MARSIS 雷达数据、产品读法及格式",
+        "url": "https://pds-geosciences.wustl.edu/missions/mars_express/marsis.htm"
+      },
+      {
+        "title": "NASA PDS · MEX-M-MARSIS-3-RDR-SS-V2.0",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=MEX-M-MARSIS-3-RDR-SS-V2.0"
+      },
+      {
+        "title": "NASA PDS · HRSC 仪器记录",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Aesa%3Apsa%3Acontext%3Ainstrument%3Amex.hrsc"
+      },
+      {
+        "title": "ESA 火星快车运行团队 · 仪器与对地通信的指向",
+        "url": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+      },
+      {
+        "title": "MARSIS 展开后的三根雷达天线 · ESA",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2005/05/MARSIS_fully_deployed"
+      },
+      {
+        "title": "ESA 原始三维外观 · 火星快车",
+        "url": "https://scifleet.esa.int/downloads/mars_express/mars_express.obj"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "遥感平台",
+      "description": "铝蜂窝夹层机体支承相机、天线与两翼。取景时机身对准火星，回传时又需把固定天线转向地球。",
+      "sourceUrl": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "两翼光伏阵列",
+      "description": "该平台的硅电池翼总面积为 11.42 m²，ESA 给出远日点输出仍超过 500 W。阴影段依靠蓄电池。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga",
+      "name": "对地通信反射面",
+      "description": "1.6 m 反射面装在机身侧面。长杆负责科学雷达测量，圆盘把已存入机载存储器的结果送往地球。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "marsis-dipole",
+      "name": "MARSIS 两根 20 m 偶极臂",
+      "description": "两支长臂沿相反方向展开。图中保留真实臂长与平台边长的比例，细杆直径为屏幕辨识略有放大。",
+      "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "marsis-monopole",
+      "name": "7 m 单极接收臂",
+      "description": "第三支杆件垂直于两根偶极臂，沿星下轴向机背伸出。单极天线在此轴线上有方向性零点，接收偏离星下点的返波，为排查地形杂波提供独立观测。",
+      "sourceUrl": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hrsc",
+      "name": "HRSC 立体推扫相机",
+      "description": "同一地物先后穿过前视、正下视与后视等不同线阵。拆开机身可见九条探测线；成图时需把它们按各自成像时刻配准。",
+      "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works",
+      "evidence": "公开结构"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import {buildTess} from './tessModel';
 import {buildScienceFlight} from './scienceFlightModels';
+import {buildEuropeanScience} from './europeanScienceModels';
 import * as THREE from 'three';
 import type { Vehicle, VehicleModel } from './types';
 import {buildRocketModel} from './rocketModels';
@@ -76,7 +77,7 @@ export function buildVehicleModel(vehicle:Vehicle, clip:THREE.Plane):BuiltModel 
 
   const id=vehicle.id.toLowerCase(),kind=model.kind;
   const context={vehicle,model,available,group,mesh,box,cylinder,sphere,rod,ring,electronics,engine,solar,antenna,detailRod,face,loft,SILVER,DARK,GOLD,BLUE,GREEN};
-  const reviewed=buildScienceFlight(context)||buildTess(context)||buildRocketModel(context)||buildSpacecraftModel(context)||buildSurfaceModel(context);
+  const reviewed=buildEuropeanScience(context)||buildScienceFlight(context)||buildTess(context)||buildRocketModel(context)||buildSpacecraftModel(context)||buildSurfaceModel(context);
   if(reviewed){
     // Individual, source-reviewed configurations are built in separate modules.
   }else if(id==='tiros-1'){

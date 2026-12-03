@@ -1,3 +1,5 @@
+import BearingPreview from './BearingPreview'
+import './bearing-preview.css'
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { assetUrl } from './assetUrl'
@@ -59,6 +61,7 @@ export default function ProjectCasePlate() {
           <p>{item.caption}</p>
         </div>
       </a>
+      {index===0&&<BearingPreview/>}
     </div>
   )
 }

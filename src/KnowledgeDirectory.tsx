@@ -20,6 +20,8 @@ import './reading-room.css'
 
 const KnowledgeMap = lazy(() => import('./KnowledgeMap'))
 const plates = [
+  {lesson:'radio-occultation',label:'无线电掩星',instrument:'CASSINI / RSS',date:'2005.05.03',title:'B 环深处还能收到什么？',body:'土星环受光面的亮带在无线电剖面里可以非常暗。107,000 km 处，卡西尼的两路信号都触及当地门限。',asset:'去 B 环中心读数',href:'#/research?view=rings&radius=107000&field=tau',image:'/images/saturn-v25/sweep.webp',alt:'卡西尼相机从受光面拍下的土星主环，光学照片摄于 2008 年',credit:'NASA / JPL / Space Science Institute · ISS 2008.11.26'},
+  {lesson:'catalogue-crossmatch',label:'星表匹配',instrument:'GAIA / DR3',date:'J2016.0',title:'M67 的恒星怎样运动',body:'这幅投影来自 756 条实际星表记录。橙点落在同一个自行圈内，改变圈的半径，入选天体也随之变化。',asset:'检查双图与源编号',href:'#/resources?bench=gaia-archive',image:'/images/software-v25/m67-field.webp',alt:'M67 选区的样本天球投影，自行落在给定圈内的源为橙色',credit:'ESA / Gaia / DPAC · NASA/IPAC IRSA · 本站绘图'},
   {
     lesson: 'verification-uncertainty', label: '在轨维修', instrument: 'HST / STS-125',
     date: '2009.05.19', title: '哈勃维修之后', body: '亚特兰蒂斯号乘组在五次舱外作业后释放哈勃。照片记录了自由飞行的构型，判断新装仪器工作得怎样，还要回到在轨调试和定标记录。',

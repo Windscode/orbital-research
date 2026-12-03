@@ -1,4 +1,5 @@
 export const studies=[
+ {id:'saturn-rings',group:'公开数据',field:'行星环 · 无线电科学',title:'穿过土星环的电波',question:'在 B 环中心，两个波段分别在何处触及噪声门限？',input:'2005 年卡西尼 RSS 第 7 圈出掩，DSS-43 地球接收站，X 与 S 波段逐半径原始剖面',output:'对齐双频读数，沿环缝放大，下载所选区段并核查 PDS 标签',files:'PDS3 · TAB / LBL · CSV · Python',keywords:'Saturn Cassini DSS-43 掩星 环缝 RSS 光学厚度 土星环 卡西尼',href:'#/research?view=rings',accent:'copper'},
  {"id": "soho-recovery", "group": "任务与系统", "field": "太阳观测台 · 飞行记录", "title": "SOHO 失联以后", "question": "从找到雷达回波到重新拍到太阳，地面逐次取得了哪些证据？", "input": "恢复事件表、调查结论、两张载荷舱热模型图和五份 EIT 原始曝光", "output": "逐日查明证据与疑点，识别曝光时间和三个全零像元块", "files": "飞行日记 · FITS · Python", "keywords": "EIT LASCO CELIAS SOHO 太阳 雷达 遥测 构型 热分析", "href": "#/research?view=soho", "accent": "teal"},
  {"id": "ctim-telemetry", "group": "公开数据", "field": "太阳辐照度 · 遥测", "title": "CTIM 的包字典与太阳辐照度", "question": "地面试验里的二进制包怎样解码？在轨产品又怎样报告日地距离？", "input": "LASP 地面样本、XTCE 字典和 2022 年 8 月的日产品", "output": "按包头与字段检查原始记录，在同一科学产品内比较两种距离定义", "files": "CCSDS 包 · XTCE · 科学产品", "keywords": "CTIM 辐照度 数据包 解码 1 AU", "href": "#/resources?task=telemetry-packets", "accent": "teal"},
  {"id": "voyager-plasma", "group": "公开数据", "field": "星际空间 · 等离子体波", "title": "旅行者一号听到了什么频率？", "question": "原始频谱上最亮的频带，和论文采用的谱线频率有何区别？", "input": "PDS 宽带仪的 2013 年 4 月 9 日记录、爱荷华大学的密度目录", "output": "对照频谱、航天器干扰和作者标注，检查模型上的电场天线", "files": "CDF · 频谱 · 三维构型", "keywords": "Voyager 1 PWS plasma density 等离子体 频谱 旅行者", "href": "#/vehicles?read=vehicle%2Fvoyager-1", "accent": "teal"},
@@ -37,7 +38,7 @@ export const studies=[
 ];
 export const materialGroups = [
  {id:'records',label:'飞行日志与调查报告',items:['soho-recovery','mission-desk','apollo-descent','hubble-service','clipper','terra-product','swift-xrt']},
- {id:'observations',label:'仪器文件与台站观测',items:['soho-recovery','ctim-telemetry','voyager-plasma','tess','laser-ranging','space-weather','mars-seis','viking-camera','terra-product','rosetta-philae','lunar-frames','voyager-light-time','landsat7','swift-xrt','hubble-service','galileo','mro']},
+ {id:'observations',label:'仪器文件与台站观测',items:['saturn-rings','soho-recovery','ctim-telemetry','voyager-plasma','tess','laser-ranging','space-weather','mars-seis','viking-camera','terra-product','rosetta-philae','lunar-frames','voyager-light-time','landsat7','swift-xrt','hubble-service','galileo','mro']},
  {id:'bench',label:'地面试验与工程归档',items:['bearing-test','ctim-telemetry','swing-inertia','project-recordings','project-board-probes','naca','hubble-service']},
  {id:'models',label:'计算模型与数值基准',items:['soho-recovery','thermal-cycle','thermal','radiation','mass','wls','gci','modes','apollo','integrators','estimation','lunar-frames','voyager-light-time','mro','bearing-test']},
 ]

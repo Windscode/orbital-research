@@ -6,6 +6,7 @@ import type { Vehicle } from './types'
 import FleetExhibit from './FleetExhibit'
 import './fleet-scale.css'
 
+const MissionIndex = lazy(() => import('./MissionIndex'))
 const AgencyRoom = lazy(() => import('./AgencyModelRoom'))
 type Props = {
   vehicles: Vehicle[]
@@ -26,7 +27,7 @@ function readScale() {
     values.every((id) => specimens.some((s) => s.id === id))
       ? [values[0], values[1]]
       : initialPair
-  return { single: p.get('exhibit') === 'single', external: p.get('exhibit') === 'external', pair }
+  return { index:p.get('exhibit')==='index'||(!p.has('exhibit')&&!['pair','family','era','region','q','media'].some(k=>p.has(k))), single: p.get('exhibit') === 'single', external: p.get('exhibit') === 'external', pair }
 }
 function deckRoute(single: boolean, pair: Pair) {
   const p = new URLSearchParams(location.hash.split('?')[1])
@@ -34,8 +35,8 @@ function deckRoute(single: boolean, pair: Pair) {
   p.delete('model')
   p.delete('part')
   p.delete('object')
-  if (single) p.set('exhibit', 'single')
-  else p.delete('exhibit')
+  for(const param of ['find','source','field','pose','comparePose']) p.delete(param)
+  p.set('exhibit', single ? 'single' : 'scale')
   if (pair.join(',') !== initialPair.join(',')) p.set('pair', pair.join(','))
   else p.delete('pair')
   return '#/vehicles' + (p.size ? '?' + p : '')
@@ -66,10 +67,11 @@ export default function FleetScale(props: Props) {
     <div className="hangar">
       <nav className="hangar-switch" aria-label="选择飞行器陈列方式">
         <div>
+          <a href="#/vehicles?exhibit=index" aria-current={route.index?'page':undefined}>型号总目</a>
           {!props.filtered && (
             <a
               href={deckRoute(false, route.pair)}
-              aria-current={!single && !route.external ? 'page' : undefined}
+              aria-current={!single && !route.external && !route.index ? 'page' : undefined}
             >
               <Ruler size={16} />
               同尺陈列
@@ -86,7 +88,7 @@ export default function FleetScale(props: Props) {
             机构原模
           </a>
         </div>
-        {!route.external && (
+        {!route.external && !route.index && (
           <button
             onClick={() => {
               const field = document.querySelector<HTMLInputElement>('.atlas-controls input')
@@ -98,7 +100,7 @@ export default function FleetScale(props: Props) {
           </button>
         )}
       </nav>
-      {route.external ? (
+      {route.index ? <Suspense fallback={<p role="status">正在打开飞行器图鉴…</p>}><MissionIndex vehicles={props.vehicles} onRead={props.onRead} onModel={props.onModel}/></Suspense> : route.external ? (
         <Suspense fallback={<p role="status">正在打开机构模型馆藏…</p>}>
           <AgencyRoom vehicles={props.vehicles} onModel={props.onModel} />
         </Suspense>

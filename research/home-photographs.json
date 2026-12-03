@@ -1,0 +1,56 @@
+[
+  {
+    "id": "tess-ground-test",
+    "title": "TESS · 太阳翼地面展开试验",
+    "src": "/data/tess-photometry/tess-deployment.webp",
+    "alt": "TESS 在洁净室中向两侧展开太阳翼，机身包覆银色隔热材料",
+    "caption": "2018 年 2 月 21 日，肯尼迪航天中心在地面验证两翼展开。照片中的隔热覆盖和支撑工装属于测试环境，难以据此辨认飞行时的镜面和内部设备。",
+    "credit": "NASA / Leif Heimbold",
+    "kind": "实拍影像",
+    "vehicleIds": [
+      "tess"
+    ],
+    "sourceUrl": "https://images.nasa.gov/details/KSC-20180221-PH_LCH01_0114",
+    "assetUrl": "https://images-assets.nasa.gov/image/KSC-20180221-PH_LCH01_0114/KSC-20180221-PH_LCH01_0114~orig.JPG",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "NASA 发布的地面试验照片。保留作者署名，本地 WebP 为整幅缩放版本。",
+    "verifiedOn": "2026-12-02",
+    "fit": "contain"
+  },
+  {
+    "id": "voyager-simulator-1977",
+    "title": "旅行者 · JPL 空间环境试验",
+    "src": "/data/voyager-pws/voyager-testing.webp",
+    "alt": "旅行者探测器悬在 JPL 空间模拟室内，抛物面天线位于机身上方",
+    "caption": "1977 年 4 月 27 日，一艘旅行者探测器在 JPL 的空间模拟室中接受试验。NASA 图注未区分两艘姊妹船，图中构型也处于地面试验状态。",
+    "credit": "NASA / JPL-Caltech",
+    "kind": "实拍影像",
+    "vehicleIds": [
+      "voyager-1"
+    ],
+    "sourceUrl": "https://science.nasa.gov/image-detail/pia21737/",
+    "assetUrl": "https://science.nasa.gov/wp-content/uploads/2024/04/pia21737.jpg",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "NASA/JPL-Caltech 任务影像 PIA21737，本地 WebP 为整幅缩放版。",
+    "verifiedOn": "2026-12-02",
+    "fit": "contain"
+  },
+  {
+    "id": "viking-lander-components",
+    "title": "Viking Lander · 官方系统标注图",
+    "vehicleIds": [
+      "viking-1-lander"
+    ],
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2020/08/viking_lander_schematic.jpg",
+    "sourceUrl": "https://www.nasa.gov/history/45-years-ago-viking-1-and-2-off-to-mars/",
+    "alt": "Viking着陆器的黑白系统线图，标出三条腿、两台相机、RTG、天线与采样臂",
+    "caption": "NASA 历史文章配发的 Viking 着陆器系统图，能够核对三腿、双扫描相机、采样臂、双 RTG 防风罩及通信天线的分工。图中三台末端下降发动机具有多喷嘴结构；图示位置可用于认识构型，不能直接量取制造尺寸。",
+    "credit": "NASA",
+    "kind": "官方示意",
+    "src": "/images/archive/viking-lander-components.jpg",
+    "licenseNote": "NASA 官方媒体，按 Images and Media Usage Guidelines 用于个人研究与资料介绍；保留 NASA 署名及来源链接，不暗示机构背书。文件采用来源提供的完整画面，未裁切、生成补画或提升标称分辨率。",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verifiedOn": "2026-10-26",
+    "fit": "contain"
+  }
+]

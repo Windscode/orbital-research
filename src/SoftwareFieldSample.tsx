@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { FileText } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import type { SoftwareFieldNote } from './softwareFieldData'
+
+const NativeFileInstrument = lazy(() => import('./NativeFileInstruments'))
 
 function PanelReadout({ raw }: { raw: string }) {
   const [thickness, setThickness] = useState<number>()
@@ -150,6 +152,7 @@ export default function FieldSample({ note }: { note: SoftwareFieldNote }) {
       })
     return () => controller.abort()
   }, [file])
+  if (['jpl-vicar','rms-opus','gaia-archive','cds-aladin','stilts'].includes(note.id)) return <Suspense fallback={<p role="status">正在打开样本…</p>}><NativeFileInstrument id={note.id}/></Suspense>
   if (!file) return null
   return (
     <section className="native-sample" aria-label="原文件检视">

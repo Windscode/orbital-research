@@ -1,0 +1,155 @@
+{
+  "vehicleId": "venus-express",
+  "name": "Venus Express 金星快车",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "venus-express",
+    "configuration": "金星科学运行构型 · 带散热条的双翼及互成侧向的两面高增益天线",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "把两只不同尺寸的通信天线、冷面、四路 VMC 和两路 VIRTIS 接口从同系列平台中独立出来。"
+    ],
+    "features": [
+      {
+        "title": "金色多层隔热包覆的平台",
+        "detail": "沿用 Express 系列的机体方案，因太阳热流而更换外覆层。仪器观测方向、冷面和通信面共同约束姿态。",
+        "partId": "bus",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "title": "带散热间隔的砷化镓电池翼",
+        "detail": "两翼的电池之间留有铝条散热。ESA 说明铝条约占整个翼面的一半，通电电池面积与翼面的外部轮廓面积须分别理解。",
+        "partId": "solar",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "title": "主高增益天线",
+        "detail": "1.3 m 固定反射面承担大部分对地传输。它在模型中与侧面较小的天线分别可选。",
+        "partId": "hga-1",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "title": "辅助高增益天线",
+        "detail": "直径 0.30 m，装在另一侧面。ESA 的使用说明给出对地距离小于 0.78 AU 的近距通信情形。",
+        "partId": "hga-2",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "title": "冷面辐射散热板",
+        "detail": "仪器红外探测器对热环境敏感。任务扩大了散热面积，并安排机体姿态以避开冷面的日照。图中只标散热区域。",
+        "partId": "radiators",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "title": "VMC 四通道相机",
+        "detail": "四套小型光学通道把不同波长投到同一 CCD 的四个区域。紫外侧重云顶对比，近红外通道帮助比较不同高度或夜侧。",
+        "partId": "vmc",
+        "sourceUrl": "https://elib.dlr.de/51323/"
+      },
+      {
+        "title": "VIRTIS 成像与高分辨光谱通道",
+        "detail": "VIRTIS-M 获取空间位置与波长组成的数据立方；VIRTIS-H 提供高光谱分辨测量。读取 M 通道定标说明时应同时看像素掩膜与观测几何。",
+        "partId": "virtis",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+      }
+    ],
+    "uncertainties": [
+      "平台外廓取 ESA 规格表，任务论文给出的近方形机身为约 1.7 × 1.7 × 1.4 m；本文保留两种出处，不据以确定设备安装公差。",
+      "按公开总面积、翼展与热控方式示意翼面。铝条分区、片数、仪器坐标与散热片边界未由制造图恢复。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 金星快车平台、热控和双天线",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "title": "ESA · 金星快车公报规格表与光伏输出",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/venus-express/the-spacecraft"
+      },
+      {
+        "title": "ESA 运行中心 · 金星快车的翼展、入轨与任务结束",
+        "url": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations"
+      },
+      {
+        "title": "H. Svedhem 等 · 金星快车任务论文与平台总图",
+        "url": "https://doi.org/10.1029/2008JE003290"
+      },
+      {
+        "title": "Markiewicz 等 · VMC 研制论文（DLR 文库）",
+        "url": "https://elib.dlr.de/51323/"
+      },
+      {
+        "title": "ESA 行星科学档案 · VMC 三级定标图像的索引标签",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VMC/VEX-V-VMC-3-RDR-V3.0/INDEX/INDEX.LBL"
+      },
+      {
+        "title": "ESA 行星科学档案 · VIRTIS-M 定标说明",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+      },
+      {
+        "title": "ESA 行星科学档案 · VIRTIS 第二次延长期产品索引",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/INDEX/INDEX.LBL"
+      },
+      {
+        "title": "金星快车的双翼观测构型 · ESA - AOES Medialab",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2006/04/Artist_s_impression_of_Venus_Express_spacecraft"
+      },
+      {
+        "title": "ESA 原始三维外观 · 金星快车",
+        "url": "https://scifleet.esa.int/downloads/venus_express/venus_express.obj"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "金色多层隔热包覆的平台",
+      "description": "沿用 Express 系列的机体方案，因太阳热流而更换外覆层。仪器观测方向、冷面和通信面共同约束姿态。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "带散热间隔的砷化镓电池翼",
+      "description": "两翼的电池之间留有铝条散热。ESA 说明铝条约占整个翼面的一半，通电电池面积与翼面的外部轮廓面积须分别理解。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga-1",
+      "name": "主高增益天线",
+      "description": "1.3 m 固定反射面承担大部分对地传输。它在模型中与侧面较小的天线分别可选。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga-2",
+      "name": "辅助高增益天线",
+      "description": "直径 0.30 m，装在另一侧面。ESA 的使用说明给出对地距离小于 0.78 AU 的近距通信情形。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "radiators",
+      "name": "冷面辐射散热板",
+      "description": "仪器红外探测器对热环境敏感。任务扩大了散热面积，并安排机体姿态以避开冷面的日照。图中只标散热区域。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vmc",
+      "name": "VMC 四通道相机",
+      "description": "四套小型光学通道把不同波长投到同一 CCD 的四个区域。紫外侧重云顶对比，近红外通道帮助比较不同高度或夜侧。",
+      "sourceUrl": "https://elib.dlr.de/51323/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "virtis",
+      "name": "VIRTIS 成像与高分辨光谱通道",
+      "description": "VIRTIS-M 获取空间位置与波长组成的数据立方；VIRTIS-H 提供高光谱分辨测量。读取 M 通道定标说明时应同时看像素掩膜与观测几何。",
+      "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13",
+      "evidence": "公开结构"
+    }
+  ]
+}

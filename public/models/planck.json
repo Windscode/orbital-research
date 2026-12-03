@@ -1,0 +1,155 @@
+{
+  "vehicleId": "planck",
+  "name": "Planck 普朗克空间天文台",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "planck",
+    "configuration": "L2 科学观测构型 · 偏置双反射面、三层 V 形屏、双仪器冷端",
+    "reviewedOn": "2026-12-03",
+    "changes": [
+      "单列三个被动辐射屏，并将镜筒缺口、离轴双镜与 LFI 馈源组分开显示。"
+    ],
+    "features": [
+      {
+        "title": "温端服务舱与太阳阵列",
+        "detail": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+        "partId": "bus",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "第一层 V 形辐射屏",
+        "detail": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
+        "partId": "vg1",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "第二层 V 形辐射屏",
+        "detail": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
+        "partId": "vg2",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "第三层 V 形辐射屏",
+        "detail": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
+        "partId": "vg3",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "非对称遮光筒",
+        "detail": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
+        "partId": "baffle",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
+      },
+      {
+        "title": "离轴主镜与副镜",
+        "detail": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
+        "partId": "reflectors",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+      },
+      {
+        "title": "LFI 馈源与 HFI 冷端",
+        "detail": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
+        "partId": "focal-plane",
+        "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+      }
+    ],
+    "uncertainties": [
+      "反射器的展示面为光学轮廓示意，屏片倾角、冷却管路与馈源的实际波段位置未按工程图测绘。",
+      "热屏的颜色与黑白照片的视觉对比不能换算为温度。HFI 探测器总成用整体冷端示意。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 普朗克的光学组件、遮光筒和辐射散热屏",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "ESA 运行中心 · 普朗克低频与高频仪器及温级",
+        "url": "https://www.esa.int/Enabling_Support/Operations/Planck_operations"
+      },
+      {
+        "title": "Tauber 等 · 普朗克望远镜的光学设计与波束测量",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+      },
+      {
+        "title": "Bersanelli 等 · LFI 馈源、辐射计与焦面",
+        "url": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+      },
+      {
+        "title": "Planck Collaboration · 数据说明书，光学系统与观测",
+        "url": "https://wiki.cosmos.esa.int/planckpla2015/images/9/94/P28_Explanatory_Supplement_v28Jan13.pdf#page=11"
+      },
+      {
+        "title": "ESA · HFI、LFI 分别结束观测与最后指令",
+        "url": "https://www.esa.int/Newsroom/Press_Releases/Last_command_sent_to_ESA_s_Planck_space_telescope"
+      },
+      {
+        "title": "ESA · Planck Legacy Archive，全天图与波束产品",
+        "url": "https://pla.esac.esa.int/pla/"
+      },
+      {
+        "title": "NASA / IPAC · Planck 全天图和数据发布说明",
+        "url": "https://irsa.ipac.caltech.edu/Missions/planck.html"
+      },
+      {
+        "title": "普朗克主反射镜外侧的遮光罩 · ESA / S. Corvaja, 2009",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
+      },
+      {
+        "title": "ESA 原始三维外观 · 普朗克空间天文台",
+        "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "温端服务舱与太阳阵列",
+      "description": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vg1",
+      "name": "第一层 V 形辐射屏",
+      "description": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vg2",
+      "name": "第二层 V 形辐射屏",
+      "description": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vg3",
+      "name": "第三层 V 形辐射屏",
+      "description": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "baffle",
+      "name": "非对称遮光筒",
+      "description": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "reflectors",
+      "name": "离轴主镜与副镜",
+      "description": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "focal-plane",
+      "name": "LFI 馈源与 HFI 冷端",
+      "description": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
+      "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5",
+      "evidence": "公开结构"
+    }
+  ]
+}

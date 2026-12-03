@@ -1,0 +1,344 @@
+.sf-instrument {
+  margin: 16px 0;
+  background: #192633;
+  color: #ecf0eb;
+  border: 1px solid #2e414e;
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 0;
+}
+.sf-instrument * {
+  box-sizing: border-box;
+}
+.sf-instrument > header,
+.sf-instrument > header span,
+.sf-toggle,
+.sf-field-label,
+.sf-star-toolbar,
+.sf-star-record,
+.sf-star-record nav,
+.sf-star-record nav label,
+.sf-footer > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sf-instrument > header {
+  justify-content: space-between;
+  font:
+    11px/1.5 Consolas,
+    monospace;
+  padding: 9px 15px;
+  border-bottom: 1px solid #42515c;
+  letter-spacing: 0.06em;
+  color: #b9cbd3;
+}
+.sf-instrument > header span {
+  color: #efc293;
+}
+.sf-camera-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.1fr);
+  gap: 18px;
+  padding: 16px;
+}
+.sf-frame {
+  width: 100%;
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0 !important;
+  border: 1px solid #5b666c !important;
+  background: #050809 !important;
+  cursor: crosshair !important;
+  overflow: hidden;
+}
+.sf-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.sf-frame i,
+.sf-frame em {
+  position: absolute;
+  background: #a7e7db;
+  pointer-events: none;
+  box-shadow: 0 0 2px #29383d;
+}
+.sf-frame i {
+  height: 1px;
+  left: 0;
+  right: 0;
+}
+.sf-frame em {
+  width: 1px;
+  top: 0;
+  bottom: 0;
+}
+.sf-frame span {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  background: #15232de6;
+  color: #f0eae0;
+  font:
+    10px/1.5 Consolas,
+    monospace;
+  padding: 2px 5px;
+}
+.sf-controls h3,
+.sf-star-toolbar h3 {
+  color: #fff5e2 !important;
+  font-size: clamp(18px, 1.7vw, 25px);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.sf-controls p,
+.sf-star-toolbar p,
+.sf-footer p {
+  color: #c5d1d5 !important;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 5px 0 8px;
+}
+.sf-toggle button,
+.sf-star-record nav button,
+.sf-field-label select,
+.sf-cut select,
+.sf-star-record input {
+  border: 1px solid #576b76;
+  background: #283b47;
+  color: #ecf1ea;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 5px 8px;
+  border-radius: 3px;
+}
+.sf-toggle button[aria-pressed='true'] {
+  background: #e9dcc5;
+  color: #1d2a37;
+  border-color: #e9dcc5;
+}
+.sf-dials {
+  display: grid;
+  grid-template-columns: 0.8fr 1.25fr;
+  gap: 8px;
+  border-top: 1px solid #4e5a63;
+  border-bottom: 1px solid #4e5a63;
+  margin: 10px 0;
+  padding: 9px 0;
+}
+.sf-dials small,
+.sf-dials strong,
+.sf-star-record strong,
+.sf-star-record small,
+.sf-star-record span {
+  display: block;
+}
+.sf-dials small,
+.sf-profile small,
+.sf-star-record small,
+.sf-star-values dt,
+.sf-star-panels figure > small {
+  font-size: 11px;
+  color: #bdced5;
+}
+.sf-dials strong {
+  font:
+    500 clamp(16px, 1.8vw, 27px) Consolas,
+    monospace;
+  color: #ffe2bf;
+}
+.sf-dials strong em {
+  font-size: 11px;
+  font-style: normal;
+}
+.sf-field-label {
+  font-size: 12px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  color: #d5dedf;
+}
+.sf-field-label input {
+  flex: 1;
+  min-width: 40px;
+  accent-color: #e8ad83;
+}
+.sf-field-label output {
+  font-family: Consolas, monospace;
+}
+.sf-profile {
+  margin-top: 10px;
+}
+.sf-profile svg {
+  width: 100%;
+  height: 62px;
+  display: block;
+}
+.sf-footer {
+  padding: 10px 15px;
+  border-top: 1px solid #41535e;
+}
+.sf-footer p {
+  margin: 0 0 5px;
+}
+.sf-footer details {
+  font-size: 12px;
+  margin: 5px 0;
+  color: #ebd5b6;
+}
+.sf-footer details p {
+  margin-top: 5px;
+}
+.sf-footer > a {
+  font-size: 10px;
+  color: #b1dce1;
+  flex-wrap: wrap;
+}
+.sf-star-toolbar,
+.sf-star-record {
+  justify-content: space-between;
+  padding: 13px 16px;
+}
+.sf-cut {
+  flex: none;
+}
+.sf-cut label {
+  font-size: 11px;
+  color: #c6d3d5;
+}
+.sf-cut output {
+  display: block;
+  text-align: right;
+  font:
+    24px/1.5 Consolas,
+    monospace;
+  color: #ffcf9f;
+}
+.sf-star-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #41505d;
+  border-block: 1px solid #41505d;
+}
+.sf-star-panels figure {
+  margin: 0;
+  padding: 10px 13px 7px;
+  background: #15212d;
+  min-width: 0;
+}
+.sf-star-panels figcaption {
+  font-size: 13px;
+  font-weight: 600;
+}
+.sf-star-panels figcaption small {
+  display: block;
+  font:
+    10px/1.4 Consolas,
+    monospace;
+  color: #bac9ce;
+}
+.sf-star-panels svg {
+  display: block;
+  width: 100%;
+  max-height: 264px;
+  cursor: crosshair;
+}
+.sf-star-panels figure > small {
+  font-size: 10px;
+}
+.sf-star-record strong {
+  font:
+    500 clamp(15px, 1.8vw, 25px) Consolas,
+    monospace;
+  color: #ffdbad;
+}
+.sf-star-record span {
+  color: #83cfc6;
+  font-size: 11px;
+}
+.sf-star-record nav {
+  font-size: 12px;
+  gap: 3px;
+}
+.sf-star-record nav label {
+  gap: 3px;
+}
+.sf-star-record nav button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.sf-star-record nav input {
+  width: 61px;
+}
+.sf-star-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0 16px;
+  margin: 0 0 12px;
+  gap: 8px;
+}
+.sf-star-values dd {
+  margin: 3px 0;
+  color: #f1eee1;
+  font:
+    13px/1.3 Consolas,
+    monospace;
+}
+.sf-instrument :focus-visible {
+  outline: 2px solid #f8bb91;
+  outline-offset: 2px;
+}
+@media (max-width: 770px) {
+  .sf-camera-body {
+    gap: 10px;
+    padding: 10px;
+  }
+  .sf-star-record,
+  .sf-star-toolbar {
+    gap: 8px;
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+  .sf-star-values {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sf-star-toolbar > div:first-child {
+    flex: 1;
+    min-width: 175px;
+  }
+}
+@media (max-width: 540px) {
+  .sf-camera-body {
+    grid-template-columns: 1fr;
+  }
+  .sf-frame {
+    width: 100%;
+    max-width: 360px;
+    margin: auto;
+  }
+  .sf-star-panels figure {
+    padding: 8px 4px;
+  }
+  .sf-star-panels figcaption {
+    font-size: 11px;
+  }
+  .sf-cut label,
+  .sf-cut output {
+    display: inline-block;
+  }
+  .sf-cut output {
+    font-size: 18px;
+    margin-left: 7px;
+  }
+  .sf-field-label {
+    margin-block: 8px;
+  }
+  .sf-profile svg {
+    height: 58px;
+  }
+}

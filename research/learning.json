@@ -4606,5 +4606,145 @@
         "url": "https://lasco-www.nrl.navy.mil/lz/level_05/981013/c4/"
       }
     ]
+  },
+  {
+    "id": "radio-occultation",
+    "title": "土星环掩星的接收功率与噪声门限",
+    "category": "航天器系统",
+    "level": "进阶",
+    "readTime": 9,
+    "summary": "沿卡西尼第 7 圈的一段地球无线电接收记录，辨认环缝、热噪声门限和有效分辨率。",
+    "bodyHeadings": [
+      "一根天线收到了什么",
+      "半径和三个时刻",
+      "透明环缝的基线",
+      "B 环中心还能读出什么",
+      "用原文件复查"
+    ],
+    "body": [
+      "2005 年 5 月 3 日，卡西尼从地球方向看逐渐移出土星环。这里选同一座堪培拉 DSS-43 天线收到的 X、S 两个波段。相邻曲线各点与环面的交点半径相同，接收几何相同。两路信号的波长约为 3.56 cm 和 13.04 cm，因此可以逐点比较环对两个波段的衰减。",
+      "每行同时保留探测器发射、波束穿过环面和地球接收三个时刻。在 107,000 km 处，射线于 07:56:22.308 UTC 穿过 B 环，09:14:25.665 UTC 才抵达接收站。将光学照片与掩星事件对齐，应先弄清每份时间戳对应的物理位置，再比较不同观测的环面经度与照明。",
+      "在 120,000 km 附近的拉普拉斯缝，两个波段的功率都略高于无遮挡基线。归一化和噪声允许这种波动，裁到 100% 会抹去原始记录的特征。移到 A 环 125,000 km 处，功率分别约为基线的 14.02% 与 12.77%。同一次观测内就能找到两种不同的透射状态。",
+      "在 B 环 107,000 km 处，X 波段列出的正入射光学厚度为 5.337517，当地门限为 5.039747。S 波段的两个值是 3.906355 和 3.814203。两路重建值都已越过门限，此处能可靠辨别强衰减。直接拿这两项相除去推断颗粒尺寸，会把噪声底的变化也当作环的性质。",
+      "原表每 2.5 km 给一行，处理产品标称径向分辨率为 10 km。本站每 10 km 抽一个共同半径，原表仍可下载。观察窄缝时先放大图的横轴，再看原始半径间隔和处理分辨率。比较两次掩星的同一条环边，还要核对极轴和径向计时修正。"
+    ],
+    "formula": "接收功率以同一波段无遮挡信号为基线。原表的 TAU 是换算到正入射方向的光学厚度。",
+    "pitfall": "噪声门限随位置和波段变化。用一个全局上限统一裁切，会丢失穿过稠密环带时的有效性信息。",
+    "exercise": "在观测台依次选 B 环中心、拉普拉斯缝和 A 环。记录两路功率、光学厚度与当地门限，再下载窄缝两侧的 CSV，比较峰宽和有效分辨率。",
+    "sources": [
+      {
+        "title": "NASA PDS · 卡西尼 RSS 径向剖面与产品说明",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=CO-SR-RSS-4%2F5-OCC-V2.0"
+      },
+      {
+        "title": "PDS Ring-Moon Systems Node · RSS 原始表的列、采样与质量说明",
+        "url": "https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/document/archived_rss_ring_profiles_2018.pdf"
+      },
+      {
+        "title": "NASA / JPL · 2005 年 5 月 3 日的土星环无线电实验",
+        "url": "https://science.nasa.gov/resource/radio-occultation-unraveling-saturns-rings/"
+      }
+    ],
+    "prerequisites": [
+      "communications-link",
+      "frames-and-time"
+    ],
+    "related": [
+      "data-provenance",
+      "event-time-reconstruction"
+    ],
+    "objectives": [
+      "把三个时刻配到物理事件",
+      "依据当地噪声门限解释光学厚度",
+      "区分径向采样间隔和有效分辨率"
+    ],
+    "applications": [
+      "检查行星环掩星产品质量",
+      "给窄缝特征配对"
+    ],
+    "steps": [
+      {
+        "title": "配对产品",
+        "detail": "核对圈次、出掩方向、地球站号与接收波段。"
+      },
+      {
+        "title": "指定半径",
+        "detail": "在同一半径读两个波段的相对功率与门限。"
+      },
+      {
+        "title": "复查原件",
+        "detail": "下载原表及相邻 PDS 标签，核对半径、时间列与分辨率。"
+      }
+    ]
+  },
+  {
+    "id": "catalogue-crossmatch",
+    "title": "同一颗星在两份 Gaia 星表里怎样对应",
+    "category": "工程方法",
+    "level": "进阶",
+    "readTime": 8,
+    "summary": "从 M67 的 756 条 DR3 记录入手，区分天区截取、自行圈选和跨发布匹配。",
+    "bodyHeadings": [
+      "先固定样本的边界",
+      "天区相近和运动相近",
+      "保留缺测和标识符",
+      "下一版有哪些候选",
+      "怎样交付一张可以复查的表"
+    ],
+    "body": [
+      "本站样本取 ICRS 赤经 132.825°、赤纬 +11.800° 周围 0.2°，保留 G 星等小于 18 的 DR3 源，共 756 条。赤经差在天球小视场中要乘中心赤纬的余弦，才能和赤纬差使用相同角尺度。天球图把北放在上、东放在左，亮星用较大的点表示。",
+      "自行图的横坐标是沿赤经的自行分量，Gaia 的 pmra 已含 cos δ。把圆心设为 (−10.94, −2.95) mas/yr，半径从 0.5 增至 1 和 2 mas/yr 时，入圈源依次有 459、514 和 538 个。圈外的星仍在同一片天区。判定成员还要看视差、误差、观测质量和场星分布。",
+      "有 11 个源缺少自行解。在天球位置图里仍保留它们，自行图里跳过它们。含空值的测量用 0 填充会虚构一个运动方向。Gaia 的 source_id 为长整数，转入网页时保存为十进制字符串，避免普通浮点数舍入后把两颗星配成一颗。",
+      "DR4 的 dr3_neighbourhood 表逐个列出邻近源。source_id 指 DR4，dr3_source_id 指前一版。angular_distance 的单位是毫角秒，magnitude_difference 的单位是星等。先保留同一个旧编号下的全部候选，再读 probable_match 和是否对 DR4 位置施加自行传播的标志。源编号应与发布版本一同记录。",
+      "适合交付的表同时存下查询中心、锥半径、星等上限、参考历元、查询文本和归档版本。给跨版本结果另加两侧标识符、距离、亮度差和标志。重复一遍相同筛选时要能找回同一批编号，才能判断新旧结果的差别来自资料更新、自行边界变化还是空值处理。"
+    ],
+    "formula": "pmra = μα*，单位为 mas/yr。网页圈选使用 pmra 与 pmdec 在自行平面中距给定圆心的距离。",
+    "pitfall": "只保存查询后显示的编号，或把自行圆内的源直接称为星团成员，都会丢失选择与解释所需的证据。",
+    "exercise": "在 M67 双图中改变自行半径，选择一个圈外源和一个缺测源。记下 DR3 长整型编号，打开 DR4 邻近表检查旧版编号、角距离与候选标志分别对应哪列。",
+    "sources": [
+      {
+        "title": "NASA/IPAC IRSA · Gaia 各版归档与数据说明",
+        "url": "https://irsa.ipac.caltech.edu/Missions/gaia.html"
+      },
+      {
+        "title": "Gaia@AIP · DR4 与 DR3 的邻近源表字段",
+        "url": "https://gaia.aip.de/metadata/gaiadr4/dr3_neighbourhood/"
+      },
+      {
+        "title": "Gao · M67 的运动学成员研究",
+        "url": "https://doi.org/10.3847/1538-4357/aae8dd"
+      }
+    ],
+    "prerequisites": [
+      "frames-and-time",
+      "data-provenance"
+    ],
+    "related": [
+      "observability",
+      "aperture-photometry",
+      "verification-uncertainty"
+    ],
+    "objectives": [
+      "解释自行图的两个分量和空值",
+      "在不同发布中保留源编号与匹配证据"
+    ],
+    "applications": [
+      "星团候选体筛查",
+      "更新测光或天体测量样本"
+    ],
+    "steps": [
+      {
+        "title": "截取天区",
+        "detail": "写明中心、半径、星等上限和发布版本，保存原始响应。"
+      },
+      {
+        "title": "核对选择",
+        "detail": "记录有自行解的样本数，对三种半径核对入圈 ID。"
+      },
+      {
+        "title": "迁移版本",
+        "detail": "用邻近表关联前后源编号，保留候选、距离和匹配标志。"
+      }
+    ]
   }
 ]

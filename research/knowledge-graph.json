@@ -427,6 +427,18 @@
       "label": "飞行构型复核",
       "domain": "methods",
       "level": 3
+    },
+    {
+      "id": "radio-occultation",
+      "label": "无线电掩星",
+      "domain": "systems",
+      "level": 2
+    },
+    {
+      "id": "catalogue-crossmatch",
+      "label": "星表交叉匹配",
+      "domain": "methods",
+      "level": 2
     }
   ],
   "edges": [
@@ -1803,6 +1815,54 @@
       "to": "flight-configuration",
       "type": "validation",
       "reason": "原始事件表与值班日记可相互检查记录精度。"
+    },
+    {
+      "from": "communications-link",
+      "to": "radio-occultation",
+      "type": "prerequisite",
+      "reason": "接收基线和热噪声决定高光学厚度区域的可测范围。"
+    },
+    {
+      "from": "frames-and-time",
+      "to": "radio-occultation",
+      "type": "prerequisite",
+      "reason": "区分波束穿环和地球接收的历元。"
+    },
+    {
+      "from": "radio-occultation",
+      "to": "event-time-reconstruction",
+      "type": "validation",
+      "reason": "以同一原表三个时间列复查环区与地面接收记录。"
+    },
+    {
+      "from": "radio-occultation",
+      "to": "data-provenance",
+      "type": "validation",
+      "reason": "用原始标签检查径向抽样和有效分辨率。"
+    },
+    {
+      "from": "frames-and-time",
+      "to": "catalogue-crossmatch",
+      "type": "prerequisite",
+      "reason": "先统一参考历元、坐标架和自行分量。"
+    },
+    {
+      "from": "data-provenance",
+      "to": "catalogue-crossmatch",
+      "type": "prerequisite",
+      "reason": "源标识符须连同目录发布版本和查询条件保存。"
+    },
+    {
+      "from": "catalogue-crossmatch",
+      "to": "aperture-photometry",
+      "type": "coupling",
+      "reason": "质心附近的场星可在星表中核对，决定孔径内可能的污染源。"
+    },
+    {
+      "from": "catalogue-crossmatch",
+      "to": "observability",
+      "type": "validation",
+      "reason": "缺少自行解的源仍有天球位置，筛查时分别计数。"
     }
   ],
   "paths": [
@@ -2112,6 +2172,26 @@
         "systems-engineering",
         "data-provenance",
         "flight-configuration"
+      ]
+    },
+    {
+      "id": "saturn-receiver",
+      "title": "从地面接收到环缝",
+      "description": "识别接收时刻与射频基线，再用卡西尼的双频数据检查稠密环带。",
+      "nodeIds": [
+        "frames-and-time",
+        "communications-link",
+        "radio-occultation"
+      ]
+    },
+    {
+      "id": "m67-catalogues",
+      "title": "从选天区到跨版查星",
+      "description": "依据历元、样本筛选与邻近表字段，把同一片天区的记录对读。",
+      "nodeIds": [
+        "frames-and-time",
+        "data-provenance",
+        "catalogue-crossmatch"
       ]
     }
   ]

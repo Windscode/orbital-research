@@ -36,7 +36,7 @@ export default function AgencyModelRoom({
       [o.name, o.original].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )
   const record = list.find((o) => o.id === choice) || list[0]
-  const local = vehicles.find((v) => v.id === record?.id)
+  const local = vehicles.find((v) => v.id === record?.id) || vehicles.find((v) => v.id === record?.missionId)
   return (
     <section className="agency-room">
       <header className="agency-mast">
@@ -123,7 +123,7 @@ export default function AgencyModelRoom({
                   className="agency-stage"
                   aria-label={'旋转查看' + record.name + '原模'}
                 >
-                  <img src={assetUrl(record.preview)} alt={record.name + '的 NASA 馆藏模型投影'} />
+                  <img src={assetUrl(record.preview)} alt={record.name + '的三维模型投影'} />
                   <span>
                     <Box size={16} />
                     打开三维原件
@@ -136,7 +136,7 @@ export default function AgencyModelRoom({
                 {record.group}　/　GLB {(record.bytes / 1e6).toFixed(2)} MB
               </span>
               <h2>{record.name}</h2>
-              <p>{record.original}</p>
+              <p>{record.original}　·　{record.previewKind || '该构型官方预览'}</p>
               <div className="agency-counts">
                 <span>
                   <b>{record.meshes}</b> 网格定义
@@ -170,7 +170,7 @@ export default function AgencyModelRoom({
                   原件与使用说明 <ChevronDown size={13} />
                 </summary>
                 <p>
-                  馆藏投影和模型来自 NASA-3D-Resources 的同一次归档。GLB
+                  模型取自 NASA-3D-Resources 的固定版本，投影来源标在型号下方。GLB
                   保存原发布方的网格与材质。页面会将整机居中以便旋转，内部的网格命名及分组依原文件；显示大小不代表实际尺寸。
                 </p>
                 <a href={agencyCollection.rights} target="_blank" rel="noreferrer">

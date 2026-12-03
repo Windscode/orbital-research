@@ -1,0 +1,218 @@
+[
+  {
+    "id": "europe-huygens-shell",
+    "title": "惠更斯下降舱与前防热罩",
+    "src": "/images/european-v25/huygens-shell.webp",
+    "alt": "前防热罩的宽边围住中央下降舱，顶面有两支深色天线。",
+    "caption": "背罩尚未盖合，能同时辨认前防热罩的外圈与下降舱上的两支中继天线。ESA 档号 97.03.001-005。",
+    "credit": "ESA",
+    "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/1998/01/huygens_final_configuration/9092966-5-eng-GB/Huygens_final_configuration.jpg?dl",
+    "kind": "实拍影像",
+    "licenseNote": "ESA Standard Licence。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_ESA_website",
+    "vehicleIds": [
+      "huygens"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      768,
+      512
+    ],
+    "width": 768,
+    "height": 512,
+    "sourceSha256": "a48528b63ebb221bbf1954d37df4a5b71767eed1365e48c2d2178c15d0352201",
+    "sha256": "a85b892998bfa6ec8125e57054ff7046ab2114b6b2a09c27f5fa688f970ceaa5",
+    "studyHref": "#/vehicles?read=vehicle%2Fhuygens"
+  },
+  {
+    "id": "europe-huygens-deck",
+    "title": "惠更斯实验平台的背面",
+    "src": "/images/european-v25/huygens-deck.webp",
+    "alt": "测试中的实验平台露出银色箱体及带保护盖的仪器接口。",
+    "caption": "电磁兼容试验期间露出的五只银色电池箱位于平台下侧。图中红色部件是地面试验保护盖，三维模型使用飞行状态的敞开入口。",
+    "credit": "DASA / ESA",
+    "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/1998/01/huygens_main_experiment_platform/9092409-5-eng-GB/Huygens_main_experiment_platform.jpg?dl",
+    "kind": "实拍影像",
+    "licenseNote": "ESA Standard Licence。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_ESA_website",
+    "vehicleIds": [
+      "huygens"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      512,
+      768
+    ],
+    "width": 512,
+    "height": 768,
+    "sourceSha256": "8dce41c368c98fc960f2823dad8f8a24eeb1829144b165ef4f7ff482e1e57882",
+    "sha256": "bf9b91869f26e33598986d6df210cabda9a07bf586d8e328875f421c6a1036d6",
+    "studyHref": "#/vehicles?read=vehicle%2Fhuygens"
+  },
+  {
+    "id": "europe-titan-ground",
+    "title": "惠更斯着陆点的碎块",
+    "src": "/images/european-v25/titan-ground.webp",
+    "alt": "近处的圆钝碎块和细粒在橙褐色地面上延伸到远处。",
+    "caption": "2005 年 1 月 14 日，DISR 在土卫六表面拍下底图，团队用同步光谱为影像着色。中下方靠左和中心的碎块宽约 15 厘米和 4 厘米，距探测器约 85 厘米。",
+    "credit": "NASA / JPL / ESA / University of Arizona",
+    "sourceUrl": "https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/",
+    "assetUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia07/pia07232/PIA07232.jpg?w=546&h=693&fit=clip",
+    "kind": "实拍影像",
+    "licenseNote": "NASA / JPL 图片使用说明。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "vehicleIds": [
+      "huygens"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      546,
+      693
+    ],
+    "width": 546,
+    "height": 693,
+    "sourceSha256": "08f32d800801d555fd722796b3eba05c712e8c0ae53bdf59fdf4395ad3087911",
+    "sha256": "59cbf9d26ffabaf2682319e5e928a42a3659bd6e4bf8caf2d0d39830704f3957",
+    "studyHref": "#/vehicles?read=vehicle%2Fhuygens"
+  },
+  {
+    "id": "europe-mars-radar",
+    "title": "MARSIS 展开后的三根雷达天线",
+    "src": "/images/european-v25/mars-radar.webp",
+    "alt": "ESA 绘制的火星快车轨道器展开双翼，纤细的雷达天线从星体延伸。",
+    "caption": "数字图像展示两根 20 米偶极振子与第三根单极振子。可以同时看到雷达、电池翼与对地通信抛物面的大致相对位置。",
+    "credit": "ESA",
+    "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2005/05/MARSIS_fully_deployed",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2005/05/marsis_fully_deployed/10323070-2-eng-GB/MARSIS_fully_deployed.tif?dl",
+    "kind": "官方示意",
+    "licenseNote": "CC BY-SA 3.0 IGO。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "vehicleIds": [
+      "mars-express"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      720,
+      576
+    ],
+    "width": 720,
+    "height": 576,
+    "sourceSha256": "f78faa9facd02d842c6fe0c267695e610a1d56bd443dbb13d4c1bdd651a6037d",
+    "sha256": "e6f14b26c52bd3490adc3661815bf26628a4a1e3cdc44cfb24d6e7a41d6708f3",
+    "studyHref": "#/vehicles?read=vehicle%2Fmars-express"
+  },
+  {
+    "id": "europe-gaia-frames",
+    "title": "盖亚遮阳屏的框架装配",
+    "src": "/images/european-v25/gaia-frames.webp",
+    "alt": "地面人员支起围绕盖亚服务舱的碳纤维遮阳屏框架。",
+    "caption": "盖亚机械工程师在库鲁的装配记录。12 个框架被分成四组，每组三框。热控毯铺设前，团队先测量已展开框架的平面度。",
+    "credit": "ESA Gaia 项目组 · Daniel Escolar 的库鲁装配记录",
+    "sourceUrl": "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/",
+    "assetUrl": "https://blogs.esa.int/gaia/files/2013/10/Installing-the-sunshield-quarters.jpg",
+    "kind": "实拍影像",
+    "licenseNote": "ESA 编辑及教育使用说明。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_ESA_website",
+    "vehicleIds": [
+      "gaia"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      595,
+      821
+    ],
+    "width": 595,
+    "height": 821,
+    "sourceSha256": "47b439591cdcfc265f5ad6108030108c8c2bfe98321d4990b3be7e0f5a9a7298",
+    "sha256": "c6db3988b7d83f6364e8f420c10c96980e31ee32a43b283d0b5e1c7b6af92e2f",
+    "studyHref": "#/vehicles?read=vehicle%2Fgaia"
+  },
+  {
+    "id": "europe-herschel-main",
+    "title": "赫歇尔主镜的地面装配",
+    "src": "/images/european-v25/herschel-main.webp",
+    "alt": "洁净室中的圆形望远镜主镜和支撑组件。",
+    "caption": "摄于 2008 年 4 月 16 日的地面装配。直径 3.5 米的主镜由十二瓣碳化硅经钎焊联成一体，随后整体抛光镀铝。",
+    "credit": "ESA / A. Le Floc’h",
+    "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2009/02/herschel_telescope_mirror/10120908-2-eng-GB/Herschel_telescope_mirror.jpg?dl",
+    "kind": "实拍影像",
+    "licenseNote": "ESA Standard Licence。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_ESA_website",
+    "vehicleIds": [
+      "herschel"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      4288,
+      2848
+    ],
+    "width": 1600,
+    "height": 1063,
+    "sourceSha256": "7a6b21f8e6db01bbc8c25cf52174a8bb8a08ba45125d5f10f053cccc5cf8ea53",
+    "sha256": "2cb56f5b114f58d4ad25740c1d320274acbc987eece511c4650fb54a9fc2333e",
+    "studyHref": "#/vehicles?read=vehicle%2Fherschel"
+  },
+  {
+    "id": "europe-planck-baffle",
+    "title": "普朗克主反射镜外侧的遮光罩",
+    "src": "/images/european-v25/planck-baffle.webp",
+    "alt": "洁净室中的普朗克望远镜，倾斜的镜面伸入深色遮光罩。",
+    "caption": "2009 年 2 月底，普朗克在库鲁 S1B 洁净室内接受飞行前准备。黑色外罩遮蔽杂散光，同时向冷空间辐射热量。",
+    "credit": "ESA / S. Corvaja, 2009",
+    "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2009/03/the_planck_primary_mirror_surrounded_by_the_baffle/10119802-2-eng-GB/The_Planck_primary_mirror_surrounded_by_the_baffle.jpg?dl",
+    "kind": "实拍影像",
+    "licenseNote": "ESA Standard Licence。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_ESA_website",
+    "vehicleIds": [
+      "planck"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      3500,
+      2325
+    ],
+    "width": 1600,
+    "height": 1063,
+    "sourceSha256": "b96ce6b663c8d8b2306e26d2bf47c9ab4c981263da25ffed1e21e8b46f3f5b3e",
+    "sha256": "b30e6885eb2dcc3045f9e64bf0120547f827f16a387975ae6a30ad75a86d9e9b",
+    "studyHref": "#/vehicles?read=vehicle%2Fplanck"
+  },
+  {
+    "id": "europe-venus-flight",
+    "title": "金星快车的双翼观测构型",
+    "src": "/images/european-v25/venus-flight.webp",
+    "alt": "ESA 任务概念图中，两片蓝色电池翼伸出金色机身。",
+    "caption": "面向金星的热环境改变了快车平台的表面覆盖和电池翼。任务机构的构想图记录了双翼与金色多层隔热覆盖的外观。",
+    "credit": "ESA - AOES Medialab",
+    "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2006/04/Artist_s_impression_of_Venus_Express_spacecraft",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2006/04/artist_s_impression_of_venus_express_spacecraft/9972174-2-eng-GB/Artist_s_impression_of_Venus_Express_spacecraft.tif?dl",
+    "kind": "官方示意",
+    "licenseNote": "ESA Standard Licence。网页保留完整构图，按原比例缩放并转为 WebP。",
+    "verifiedOn": "2026-12-03",
+    "rightsUrl": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_ESA_website",
+    "vehicleIds": [
+      "venus-express"
+    ],
+    "fit": "contain",
+    "sourcePixels": [
+      720,
+      576
+    ],
+    "width": 720,
+    "height": 576,
+    "sourceSha256": "a8e666d50284cf7d5e3fbcf1f47f624ea45c411481856a5cac97a20910d5fa52",
+    "sha256": "d686a1eeab96816f2455c6e950a56e9caa254178280b709b7c377dc050aa9f63",
+    "studyHref": "#/vehicles?read=vehicle%2Fvenus-express"
+  }
+]

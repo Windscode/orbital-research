@@ -290,4 +290,11 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 
 - 44 份 GLB 和相应发布方预览取自 NASA 3D Resources 的同一份仓库快照。每份原件均保留上游文件内容，馆藏记录列出目录、快照版本、Git 对象标识与 SHA-256。按原件说明及 NASA 媒体指引使用，NASA 及各任务标识的权利归属各自权利人。[NASA 3D Resources](https://science.nasa.gov/3d-resources/) · [取用的固定版本](research/nasa-model-collection-v24.json) · [NASA 媒体指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 - 浏览器的 glTF 读取器与轨道控制取自 Three.js，压缩网格由该发行包随附的 Google Draco 解码器读取。[Three.js MIT 许可全文](public/licenses/three.txt) · [Draco 许可全文及附注](public/licenses/draco.txt)
-- 面板输入、复算程序和软件实算结果随各实例提供。GNSS 定位文件由 rnx2rtkp 2.4.2 读取 RTKLIB 发布的观测与导航样本生成，SU2 原生流场与残差来自教学算例的实际运行。各文件的生成环境、上游版本、示例和适用范围见实例条目。[16 份工程实例](research/software-field-notes-v24.json)
+- 面板输入、复算程序和软件实算结果随各实例提供。GNSS 定位文件由 rnx2rtkp 2.4.2 读取 RTKLIB 发布的观测与导航样本生成，SU2 原生流场与残差来自教学算例的实际运行。各文件的生成环境、上游版本、示例和适用范围见实例条目。[工程实例](research/software-field-notes-v24.json)
+
+## 土星环、欧洲科学飞行器与星表
+
+- 土星实拍按各图原始署名标出 NASA、JPL、SSI 和参与团队。页面上的色带与曲线来自同一次 RSS 出掩的 PDS 表列，摄影资料附各自独立的日期和拍摄几何。[卡西尼实拍及使用条件](research/media-saturn-v25.json) · [PDS 掩星文件、校验和与说明](research/saturn-rings-v25.json)
+- 欧洲科学飞行器的真实照片、结构示意图附 ESA、NASA/JPL 等原出版方署名及对应条款。ESA Science Fleet 的 44 幅逐构型出版图保留透明外观，本站模型索引记录原图与缩略图的摘要，并提供 ESA 原模型下载目录。[任务图版与使用条件](research/media-european-v25.json) · [ESA 原件和图像来源](research/esa-flight-collection-v25.json)
+- 新增 29 份 NASA GLB 保留出版网格及材质。九组转台序列以及分别标注为本站渲染的预览使用同一份文件生成。展示中各构型独立适配画幅。[NASA 发布版本与校验摘要](research/nasa-missions-v25.json) · [NASA 媒体指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- 卡西尼 ISS 图片及仪器标签来自 PDS Ring-Moon Systems Node。Gaia DR3 观测由 ESA / Gaia / DPAC 发布、NASA/IPAC IRSA 归档，M67 图版为本站按该样本投影。DR4 注释来自 Gaia@AIP 发布表。工程软件标识及已发表的试验结果按各维护方、作者注明出处。[科学样本、归档版本与许可证](public/data/software-v25/sources.json) · [DR4 字段来源](research/gaia-release-v25.json)

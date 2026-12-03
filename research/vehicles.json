@@ -16713,5 +16713,1994 @@
       },
       "disclaimer": "以翼展、圆翼及甲板直径约束展示比例。地面仪器布局、线缆和工作臂取示意姿态。"
     }
+  },
+  {
+    "id": "huygens",
+    "name": "Huygens 惠更斯号",
+    "organization": "欧洲空间局（ESA）",
+    "type": "土卫六大气探测与着陆舱",
+    "status": "2005 年 1 月 14 日着陆土卫六",
+    "year": 1997,
+    "country": "欧洲",
+    "family": "着陆与巡视器",
+    "mission": "测量土卫六大气随高度的变化，在穿过云雾时成像，并在地面近距离观察表层。",
+    "summary": "装配照片中最宽的圆是前防热罩，真正落到地表的下降舱只有它约一半宽。拆下背罩和前盾，分别寻找朝向卡西尼的两支天线、侧面的 DISR 传感头和朝下的采样口。",
+    "verifiedOn": "2026-12-03",
+    "dimensions": [
+      {
+        "label": "进入组件外径",
+        "value": "2.7 m",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+      },
+      {
+        "label": "下降舱直径",
+        "value": "1.3 m",
+        "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/huygens.html"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "实验平台下方",
+        "value": "5 组电池",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+      },
+      {
+        "parameter": "下降自旋叶片",
+        "value": "36 片",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "parameter": "下降过程的伞序",
+        "value": "引导伞、主伞、稳定伞",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+      }
+    ],
+    "history": [
+      "1997 年 10 月随卡西尼发射，2004 年 12 月 25 日与母船分离。",
+      "2005 年 1 月 14 日进入土卫六大气，背罩脱离、前盾抛离后，下降舱在伞下测量，数据经飞越的卡西尼转发。"
+    ],
+    "systems": [
+      {
+        "name": "前防热罩",
+        "function": "宽底锥罩先承受进入大气时的热流；脱落后，探头才直接暴露在下降气流中。盾的宽缘可与装配照片核对。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+      },
+      {
+        "name": "背罩与伞舱开口",
+        "function": "背罩与前盾共同包住下降舱。引导伞牵开背罩，主伞开始工作；稍后才抛掉前防热罩。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "name": "下降舱与周向导流叶片",
+        "function": "圆弧形前体和锥形后体围住实验平台；周圈 36 片倾斜叶片参与决定伞下降段的转动。实际转向还受伸出物影响。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "name": "实验平台与五组电池",
+        "function": "平台底面装有五组银色电池及长条形电源调节与分配单元。地面试验照片中的三个红色小盖保护传感器，模型绘出飞行时开放的感测端。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+      },
+      {
+        "name": "DISR 成像与光谱传感头",
+        "function": "侧面的相机分别朝水平、中等与较陡俯角取像。低空照明灯为近地表光谱测量提供已知光源。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+      },
+      {
+        "name": "底部实验开口",
+        "function": "前穹面为气相色谱质谱仪 GCMS、气溶胶采集与热解器 ACP、表面科学组件 SSP 提供采样或接触通道。每个开口的截面为识别示意。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
+      },
+      {
+        "name": "两支上行中继天线",
+        "function": "装配图可见两个朝上的辐射单元。它们将下降测量传给卡西尼，地面接收的科学影像属于这条中继链。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "进入组件与下降舱的迎风面积",
+        "method": "将公开直径 2.7 m 和 1.3 m 分别换成圆面积，两者比值约 4.31。可用顶视图隐去外盾，检查两种外廓的差异。",
+        "assumptions": "只比较垂直观看的圆形投影。",
+        "uncertainty": "面积比不能直接代入两个阶段的阻力比，姿态、形状和气流条件都在改变。",
+        "stage": "derived"
+      },
+      {
+        "parameter": "地表石块的近景尺度",
+        "method": "打开 PIA07232。图注给出前景两块石块宽约 15 cm 和 4 cm，在距相机约 85 cm 处。先找出这两个参照物，再判断背景颗粒的尺度。",
+        "assumptions": "使用同一着陆后影像，保持原始画幅。",
+        "uncertainty": "透视使不同距离的厘米每像素不同。画面颜色经过反射光谱校正，不能从屏幕色值直接读地表成分。",
+        "stage": "proposal"
+      }
+    ],
+    "limitations": [
+      "模型止于下降舱本体。三段伞具、吊绳形状和真实大气中的摆动可在 ESA 分离构型资料中对照。",
+      "盾壳曲线和仪器窗口相对位置为按照片重建的示意，未使用飞行件制造图；底部材料色不用于温度或成分判断。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 入大气组件与下降舱",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+      },
+      {
+        "title": "NASA NSSDCA · 下降舱直径、外形与任务",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/huygens.html"
+      },
+      {
+        "title": "ESA / DASA · 下降舱前穹面、三种开口与导流片实物",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
+      },
+      {
+        "title": "Jones、Giovagnoli · 惠更斯探测器系统设计与装配图",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "title": "ESA · 下降舱自旋反向的风洞研究",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_landing_spin_mystery_solved"
+      },
+      {
+        "title": "PDS 大气节点 · DISR 原始、处理结果与仪器文档",
+        "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+      },
+      {
+        "title": "惠更斯下降舱与前防热罩 · ESA",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
+      },
+      {
+        "title": "惠更斯实验平台的背面 · DASA / ESA",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+      },
+      {
+        "title": "惠更斯着陆点的碎块 · NASA / JPL / ESA / University of Arizona",
+        "url": "https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/"
+      },
+      {
+        "title": "ESA 原始三维外观 · 惠更斯进入组件",
+        "url": "https://scifleet.esa.int/downloads/huygens/huygens.obj"
+      },
+      {
+        "title": "ESA 原始三维外观 · 惠更斯下降舱",
+        "url": "https://scifleet.esa.int/downloads/huygens_in/huygens_in.obj"
+      },
+      {
+        "title": "ESA 原始三维外观 · 惠更斯稳定伞",
+        "url": "https://scifleet.esa.int/downloads/huygens_pc/huygens_pc.obj"
+      }
+    ],
+    "dataProducts": [
+      {
+        "name": "DISR 实验档案",
+        "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html",
+        "description": "从实验说明进入数据卷，区分下降影像、地表帧与光谱数据。"
+      },
+      {
+        "name": "PIA07232 地表影像",
+        "url": "https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/",
+        "description": "对照原图说明中的石块尺度与观察距离，核对表面纹理。"
+      },
+      {
+        "name": "下降舱实物总装",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration",
+        "description": "在背罩安装前的照片中对照外盾、下降舱与中继天线。"
+      },
+      {
+        "name": "ESA 原始三维外观 · 惠更斯进入组件",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，61,076 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/huygens/huygens.obj"
+      },
+      {
+        "name": "ESA 原始三维外观 · 惠更斯下降舱",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，4,771,233 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/huygens_in/huygens_in.obj"
+      },
+      {
+        "name": "ESA 原始三维外观 · 惠更斯稳定伞",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，4,874,543 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/huygens_pc/huygens_pc.obj"
+      }
+    ],
+    "studyQuestions": [
+      "为何进大气时最宽的部件没有出现在土卫六地面？",
+      "即便知道三十六片叶片的倾斜方向，为什么仍有可能预测错实际自旋方向？"
+    ],
+    "model": {
+      "kind": "lander",
+      "height": 1.3,
+      "diameter": 2.7,
+      "solarPanels": 0,
+      "color": "#c09861",
+      "parts": [
+        {
+          "id": "front-shield",
+          "name": "前防热罩",
+          "description": "宽底锥罩先承受进入大气时的热流；脱落后，探头才直接暴露在下降气流中。盾的宽缘可与装配照片核对。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "back-cover",
+          "name": "背罩与伞舱开口",
+          "description": "背罩与前盾共同包住下降舱。引导伞牵开背罩，主伞开始工作；稍后才抛掉前防热罩。",
+          "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "descent-module",
+          "name": "下降舱与周向导流叶片",
+          "description": "圆弧形前体和锥形后体围住实验平台；周圈 36 片倾斜叶片参与决定伞下降段的转动。实际转向还受伸出物影响。",
+          "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "instrument-deck",
+          "name": "实验平台与五组电池",
+          "description": "平台底面装有五组银色电池及长条形电源调节与分配单元。地面试验照片中的三个红色小盖保护传感器，模型绘出飞行时开放的感测端。",
+          "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "disr",
+          "name": "DISR 成像与光谱传感头",
+          "description": "侧面的相机分别朝水平、中等与较陡俯角取像。低空照明灯为近地表光谱测量提供已知光源。",
+          "sourceUrl": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "fore-inlets",
+          "name": "底部实验开口",
+          "description": "前穹面为气相色谱质谱仪 GCMS、气溶胶采集与热解器 ACP、表面科学组件 SSP 提供采样或接触通道。每个开口的截面为识别示意。",
+          "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "relay",
+          "name": "两支上行中继天线",
+          "description": "装配图可见两个朝上的辐射单元。它们将下降测量传给卡西尼，地面接收的科学影像属于这条中继链。",
+          "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration",
+          "evidence": "公开结构"
+        }
+      ],
+      "review": {
+        "id": "huygens",
+        "configuration": "入大气前装配 · 含可抛离背罩、前盾及独立下降舱",
+        "reviewedOn": "2026-12-03",
+        "changes": [
+          "分开前盾、背罩和下降平台，并将五组电池、侧视 DISR、腹部开口及两支中继天线分别画出。"
+        ],
+        "features": [
+          {
+            "title": "前防热罩",
+            "detail": "宽底锥罩先承受进入大气时的热流；脱落后，探头才直接暴露在下降气流中。盾的宽缘可与装配照片核对。",
+            "partId": "front-shield",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+          },
+          {
+            "title": "背罩与伞舱开口",
+            "detail": "背罩与前盾共同包住下降舱。引导伞牵开背罩，主伞开始工作；稍后才抛掉前防热罩。",
+            "partId": "back-cover",
+            "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+          },
+          {
+            "title": "下降舱与周向导流叶片",
+            "detail": "圆弧形前体和锥形后体围住实验平台；周圈 36 片倾斜叶片参与决定伞下降段的转动。实际转向还受伸出物影响。",
+            "partId": "descent-module",
+            "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+          },
+          {
+            "title": "实验平台与五组电池",
+            "detail": "平台底面装有五组银色电池及长条形电源调节与分配单元。地面试验照片中的三个红色小盖保护传感器，模型绘出飞行时开放的感测端。",
+            "partId": "instrument-deck",
+            "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+          },
+          {
+            "title": "DISR 成像与光谱传感头",
+            "detail": "侧面的相机分别朝水平、中等与较陡俯角取像。低空照明灯为近地表光谱测量提供已知光源。",
+            "partId": "disr",
+            "sourceUrl": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+          },
+          {
+            "title": "底部实验开口",
+            "detail": "前穹面为气相色谱质谱仪 GCMS、气溶胶采集与热解器 ACP、表面科学组件 SSP 提供采样或接触通道。每个开口的截面为识别示意。",
+            "partId": "fore-inlets",
+            "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
+          },
+          {
+            "title": "两支上行中继天线",
+            "detail": "装配图可见两个朝上的辐射单元。它们将下降测量传给卡西尼，地面接收的科学影像属于这条中继链。",
+            "partId": "relay",
+            "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
+          }
+        ],
+        "uncertainties": [
+          "模型止于下降舱本体。三段伞具、吊绳形状和真实大气中的摆动可在 ESA 分离构型资料中对照。",
+          "盾壳曲线和仪器窗口相对位置为按照片重建的示意，未使用飞行件制造图；底部材料色不用于温度或成分判断。"
+        ],
+        "sources": [
+          {
+            "title": "ESA · 入大气组件与下降舱",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+          },
+          {
+            "title": "NASA NSSDCA · 下降舱直径、外形与任务",
+            "url": "https://nssdc.gsfc.nasa.gov/planetary/huygens.html"
+          },
+          {
+            "title": "ESA / DASA · 下降舱前穹面、三种开口与导流片实物",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
+          },
+          {
+            "title": "Jones、Giovagnoli · 惠更斯探测器系统设计与装配图",
+            "url": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+          },
+          {
+            "title": "ESA · 下降舱自旋反向的风洞研究",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_landing_spin_mystery_solved"
+          },
+          {
+            "title": "PDS 大气节点 · DISR 原始、处理结果与仪器文档",
+            "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+          },
+          {
+            "title": "惠更斯下降舱与前防热罩 · ESA",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
+          },
+          {
+            "title": "惠更斯实验平台的背面 · DASA / ESA",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
+          },
+          {
+            "title": "惠更斯着陆点的碎块 · NASA / JPL / ESA / University of Arizona",
+            "url": "https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/"
+          },
+          {
+            "title": "ESA 原始三维外观 · 惠更斯进入组件",
+            "url": "https://scifleet.esa.int/downloads/huygens/huygens.obj"
+          },
+          {
+            "title": "ESA 原始三维外观 · 惠更斯下降舱",
+            "url": "https://scifleet.esa.int/downloads/huygens_in/huygens_in.obj"
+          },
+          {
+            "title": "ESA 原始三维外观 · 惠更斯稳定伞",
+            "url": "https://scifleet.esa.int/downloads/huygens_pc/huygens_pc.obj"
+          }
+        ]
+      },
+      "disclaimer": "两处公开直径约束了壳体宽度。部件厚度、曲面和布线空间采用教育示意。"
+    }
+  },
+  {
+    "id": "mars-express",
+    "name": "Mars Express 火星快车",
+    "organization": "欧洲空间局（ESA）",
+    "type": "火星轨道遥感器",
+    "status": "2005 年 MARSIS 三支天线完成展开后的观测构型",
+    "year": 2003,
+    "country": "欧洲",
+    "family": "深空探测器",
+    "mission": "从火星轨道拍摄可重建立体地形的线阵影像，以低频雷达探测表面及地下回波。",
+    "summary": "最抢眼的细杆属于 MARSIS 雷达。两根 20 m 长臂横过整台航天器，另一根较短的杆件辅助识别侧向回波。传回图像用的是机身另一面直径 1.6 m 的圆盘。",
+    "verifiedOn": "2026-12-03",
+    "dimensions": [
+      {
+        "label": "平台边长",
+        "value": "1.5 × 1.8 × 1.4 m",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "label": "对地高增益天线口径",
+        "value": "1.6 m",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "label": "MARSIS 展开杆长",
+        "value": "20 m + 20 m，另有 7 m 单极子",
+        "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "太阳阵列总面积",
+        "value": "11.42 m²",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "parameter": "HRSC 主相机线阵",
+        "value": "5 条全色、4 条彩色",
+        "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+      },
+      {
+        "parameter": "机载固态存储容量",
+        "value": "12 Gbit（约 1.5 GB）",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      }
+    ],
+    "history": [
+      "2003 年 6 月 2 日发射，12 月 25 日进入火星轨道。",
+      "2005 年展开 MARSIS 的两根偶极臂与单极臂。此前拍摄的装配照片和在轨早期构型均没有这些伸展细杆。"
+    ],
+    "systems": [
+      {
+        "name": "遥感平台",
+        "function": "铝蜂窝夹层机体支承相机、天线与两翼。取景时机身对准火星，回传时又需把固定天线转向地球。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+      },
+      {
+        "name": "两翼光伏阵列",
+        "function": "该平台的硅电池翼总面积为 11.42 m²，ESA 给出远日点输出仍超过 500 W。阴影段依靠蓄电池。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "name": "对地通信反射面",
+        "function": "1.6 m 反射面装在机身侧面。长杆负责科学雷达测量，圆盘把已存入机载存储器的结果送往地球。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "name": "MARSIS 两根 20 m 偶极臂",
+        "function": "两支长臂沿相反方向展开。图中保留真实臂长与平台边长的比例，细杆直径为屏幕辨识略有放大。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+      },
+      {
+        "name": "7 m 单极接收臂",
+        "function": "第三支杆件垂直于两根偶极臂，沿星下轴向机背伸出。单极天线在此轴线上有方向性零点，接收偏离星下点的返波，为排查地形杂波提供独立观测。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
+      },
+      {
+        "name": "HRSC 立体推扫相机",
+        "function": "同一地物先后穿过前视、正下视与后视等不同线阵。拆开机身可见九条探测线；成图时需把它们按各自成像时刻配准。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "地下回波的时差能告诉我们多深",
+        "method": "先选同一条雷达剖面的地表与地下回波。以假设的 10 µs 双程延迟举例，真空传播约对应 1.50 km，均匀介质相对介电常数取 4 时约为 0.75 km。",
+        "assumptions": "使用垂直传播的单层理想介质；示例时差并非某次轨道的实测。",
+        "uncertainty": "未知的介电常数、表面侧向回波和电离层延迟都会改变解读，需结合轨道几何与杂波模拟。",
+        "stage": "derived"
+      },
+      {
+        "parameter": "把同一处地形在三张线阵图中配准",
+        "method": "读取 HRSC 观测的通道名、逐行时标与观测几何；选同一坑缘，在前视、正视、后视图中寻找对应纹理，再对照已有高程产品。",
+        "assumptions": "从同一次过境的相同地表范围取样。",
+        "uncertainty": "九行中的彩色、测光和立体通道任务不同，不宜把九幅亮度图均当作同一视角的曝光。",
+        "stage": "proposal"
+      }
+    ],
+    "limitations": [
+      "杆件半径和几何接头为有限屏幕分辨率下的识别示意，杆端可因视角而重叠。",
+      "太阳翼展示为平展姿态，每次观测的入射角、光照与机体指向需要对应时刻的姿态档案。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 火星快车机体、面积和通信天线规格",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "title": "ESA · MARSIS 天线部署报告",
+        "url": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+      },
+      {
+        "title": "MARSIS 团队 · 雷达天线轴及接收模式文档",
+        "url": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
+      },
+      {
+        "title": "DLR · 九线阵立体相机的成像顺序",
+        "url": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+      },
+      {
+        "title": "PDS 地学节点 · MARSIS 雷达数据、产品读法及格式",
+        "url": "https://pds-geosciences.wustl.edu/missions/mars_express/marsis.htm"
+      },
+      {
+        "title": "NASA PDS · MEX-M-MARSIS-3-RDR-SS-V2.0",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=MEX-M-MARSIS-3-RDR-SS-V2.0"
+      },
+      {
+        "title": "NASA PDS · HRSC 仪器记录",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Aesa%3Apsa%3Acontext%3Ainstrument%3Amex.hrsc"
+      },
+      {
+        "title": "ESA 火星快车运行团队 · 仪器与对地通信的指向",
+        "url": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+      },
+      {
+        "title": "MARSIS 展开后的三根雷达天线 · ESA",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2005/05/MARSIS_fully_deployed"
+      },
+      {
+        "title": "ESA 原始三维外观 · 火星快车",
+        "url": "https://scifleet.esa.int/downloads/mars_express/mars_express.obj"
+      }
+    ],
+    "dataProducts": [
+      {
+        "name": "MARSIS 地下探测 RDR",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=MEX-M-MARSIS-3-RDR-SS-V2.0",
+        "description": "产品集给出观测模式和数据说明，可定位雷达回波与随附几何。"
+      },
+      {
+        "name": "MARSIS 分类与索引",
+        "url": "https://pds-geosciences.wustl.edu/missions/mars_express/marsis.htm",
+        "description": "按地下探测或电离层探测模式找到相应数据与阅读文档。"
+      },
+      {
+        "name": "HRSC 推扫仪器档案",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Aesa%3Apsa%3Acontext%3Ainstrument%3Amex.hrsc",
+        "description": "核对各线阵的光谱和视角，再决定用哪些通道恢复地形。"
+      },
+      {
+        "name": "ESA 原始三维外观 · 火星快车",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，3,128,910 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/mars_express/mars_express.obj"
+      }
+    ],
+    "studyQuestions": [
+      "看向火星和向地球发射数据时，哪一项设备要求机体改变指向？",
+      "剖面上的第二条亮线是否可能来自地表另一处山坡？"
+    ],
+    "model": {
+      "kind": "probe",
+      "height": 1.4,
+      "diameter": 1.8,
+      "solarPanels": 2,
+      "color": "#9ca5ad",
+      "parts": [
+        {
+          "id": "bus",
+          "name": "遥感平台",
+          "description": "铝蜂窝夹层机体支承相机、天线与两翼。取景时机身对准火星，回传时又需把固定天线转向地球。",
+          "sourceUrl": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "solar",
+          "name": "两翼光伏阵列",
+          "description": "该平台的硅电池翼总面积为 11.42 m²，ESA 给出远日点输出仍超过 500 W。阴影段依靠蓄电池。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "hga",
+          "name": "对地通信反射面",
+          "description": "1.6 m 反射面装在机身侧面。长杆负责科学雷达测量，圆盘把已存入机载存储器的结果送往地球。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "marsis-dipole",
+          "name": "MARSIS 两根 20 m 偶极臂",
+          "description": "两支长臂沿相反方向展开。图中保留真实臂长与平台边长的比例，细杆直径为屏幕辨识略有放大。",
+          "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "marsis-monopole",
+          "name": "7 m 单极接收臂",
+          "description": "第三支杆件垂直于两根偶极臂，沿星下轴向机背伸出。单极天线在此轴线上有方向性零点，接收偏离星下点的返波，为排查地形杂波提供独立观测。",
+          "sourceUrl": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "hrsc",
+          "name": "HRSC 立体推扫相机",
+          "description": "同一地物先后穿过前视、正下视与后视等不同线阵。拆开机身可见九条探测线；成图时需把它们按各自成像时刻配准。",
+          "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works",
+          "evidence": "公开结构"
+        }
+      ],
+      "review": {
+        "id": "mars-express",
+        "configuration": "火星轨道科学观测 · 两根偶极臂与单极接收臂全部展开",
+        "reviewedOn": "2026-12-03",
+        "changes": [
+          "保留两根长臂的实际长度、单极子、独立的通信天线和九行推扫相机。"
+        ],
+        "features": [
+          {
+            "title": "遥感平台",
+            "detail": "铝蜂窝夹层机体支承相机、天线与两翼。取景时机身对准火星，回传时又需把固定天线转向地球。",
+            "partId": "bus",
+            "sourceUrl": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+          },
+          {
+            "title": "两翼光伏阵列",
+            "detail": "该平台的硅电池翼总面积为 11.42 m²，ESA 给出远日点输出仍超过 500 W。阴影段依靠蓄电池。",
+            "partId": "solar",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+          },
+          {
+            "title": "对地通信反射面",
+            "detail": "1.6 m 反射面装在机身侧面。长杆负责科学雷达测量，圆盘把已存入机载存储器的结果送往地球。",
+            "partId": "hga",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+          },
+          {
+            "title": "MARSIS 两根 20 m 偶极臂",
+            "detail": "两支长臂沿相反方向展开。图中保留真实臂长与平台边长的比例，细杆直径为屏幕辨识略有放大。",
+            "partId": "marsis-dipole",
+            "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+          },
+          {
+            "title": "7 m 单极接收臂",
+            "detail": "第三支杆件垂直于两根偶极臂，沿星下轴向机背伸出。单极天线在此轴线上有方向性零点，接收偏离星下点的返波，为排查地形杂波提供独立观测。",
+            "partId": "marsis-monopole",
+            "sourceUrl": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
+          },
+          {
+            "title": "HRSC 立体推扫相机",
+            "detail": "同一地物先后穿过前视、正下视与后视等不同线阵。拆开机身可见九条探测线；成图时需把它们按各自成像时刻配准。",
+            "partId": "hrsc",
+            "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+          }
+        ],
+        "uncertainties": [
+          "杆件半径和几何接头为有限屏幕分辨率下的识别示意，杆端可因视角而重叠。",
+          "太阳翼展示为平展姿态，每次观测的入射角、光照与机体指向需要对应时刻的姿态档案。"
+        ],
+        "sources": [
+          {
+            "title": "ESA · 火星快车机体、面积和通信天线规格",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+          },
+          {
+            "title": "ESA · MARSIS 天线部署报告",
+            "url": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+          },
+          {
+            "title": "MARSIS 团队 · 雷达天线轴及接收模式文档",
+            "url": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
+          },
+          {
+            "title": "DLR · 九线阵立体相机的成像顺序",
+            "url": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+          },
+          {
+            "title": "PDS 地学节点 · MARSIS 雷达数据、产品读法及格式",
+            "url": "https://pds-geosciences.wustl.edu/missions/mars_express/marsis.htm"
+          },
+          {
+            "title": "NASA PDS · MEX-M-MARSIS-3-RDR-SS-V2.0",
+            "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=MEX-M-MARSIS-3-RDR-SS-V2.0"
+          },
+          {
+            "title": "NASA PDS · HRSC 仪器记录",
+            "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Aesa%3Apsa%3Acontext%3Ainstrument%3Amex.hrsc"
+          },
+          {
+            "title": "ESA 火星快车运行团队 · 仪器与对地通信的指向",
+            "url": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+          },
+          {
+            "title": "MARSIS 展开后的三根雷达天线 · ESA",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/2005/05/MARSIS_fully_deployed"
+          },
+          {
+            "title": "ESA 原始三维外观 · 火星快车",
+            "url": "https://scifleet.esa.int/downloads/mars_express/mars_express.obj"
+          }
+        ]
+      },
+      "disclaimer": "平台尺寸、雷达各杆长度和对地通信口径分别按公开指标建模，姿态采用静态示意。"
+    }
+  },
+  {
+    "id": "venus-express",
+    "name": "Venus Express 金星快车",
+    "organization": "欧洲空间局（ESA）",
+    "type": "金星大气、多光谱轨道探测器",
+    "status": "2006 年入轨，2014 年任务结束",
+    "year": 2005,
+    "country": "欧洲",
+    "family": "深空探测器",
+    "mission": "从极轨观测金星云层运动、热辐射与大气垂直结构，研究云顶和云下层的变化。",
+    "summary": "金星快车沿用了火星快车平台，却换成耐热的太阳翼，翼面混排电池与散热铝条。两只不同口径的通信天线装在不同面上，给冷面避开太阳留出了余地。",
+    "verifiedOn": "2026-12-03",
+    "dimensions": [
+      {
+        "label": "总线外廓（ESA 规格表）",
+        "value": "1.5 × 1.8 × 1.4 m",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "label": "太阳翼展开翼展",
+        "value": "约 8 m",
+        "sourceUrl": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations"
+      },
+      {
+        "label": "两面高增益天线",
+        "value": "直径 1.3 m、0.30 m",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "太阳阵列总面积",
+        "value": "5.7 m²",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/venus-express/the-spacecraft"
+      },
+      {
+        "parameter": "公开标称发电量",
+        "value": "地球附近 800 W，金星附近 1100 W",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/venus-express/the-spacecraft"
+      },
+      {
+        "parameter": "VMC 通道中心（仪器团队规格）",
+        "value": "365、513、965、1000 nm",
+        "sourceUrl": "https://elib.dlr.de/51323/"
+      }
+    ],
+    "history": [
+      "2005 年 11 月 9 日发射，2006 年 4 月 11 日进入金星轨道。",
+      "2014 年执行低空大气制动实验，任务于同年结束。轨道变化会影响影像涵盖范围及局部太阳时。"
+    ],
+    "systems": [
+      {
+        "name": "金色多层隔热包覆的平台",
+        "function": "沿用 Express 系列的机体方案，因太阳热流而更换外覆层。仪器观测方向、冷面和通信面共同约束姿态。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "name": "带散热间隔的砷化镓电池翼",
+        "function": "两翼的电池之间留有铝条散热。ESA 说明铝条约占整个翼面的一半，通电电池面积与翼面的外部轮廓面积须分别理解。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "name": "主高增益天线",
+        "function": "1.3 m 固定反射面承担大部分对地传输。它在模型中与侧面较小的天线分别可选。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "name": "辅助高增益天线",
+        "function": "直径 0.30 m，装在另一侧面。ESA 的使用说明给出对地距离小于 0.78 AU 的近距通信情形。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "name": "冷面辐射散热板",
+        "function": "仪器红外探测器对热环境敏感。任务扩大了散热面积，并安排机体姿态以避开冷面的日照。图中只标散热区域。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "name": "VMC 四通道相机",
+        "function": "四套小型光学通道把不同波长投到同一 CCD 的四个区域。紫外侧重云顶对比，近红外通道帮助比较不同高度或夜侧。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://elib.dlr.de/51323/"
+      },
+      {
+        "name": "VIRTIS 成像与高分辨光谱通道",
+        "function": "VIRTIS-M 获取空间位置与波长组成的数据立方；VIRTIS-H 提供高光谱分辨测量。读取 M 通道定标说明时应同时看像素掩膜与观测几何。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "主、副天线口径差多少",
+        "method": "相同方向观察时，用两面反射器的标称直径比较，(1.3 / 0.30)² 约为 18.8。切换部件观察截面积差异。",
+        "assumptions": "比较圆形投影面积，两个反射面都从正面看。",
+        "uncertainty": "增益还涉及工作频率、照明效率和馈源，对地链路还要计入距离与指向。面积比不等于实测数据率。",
+        "stage": "derived"
+      },
+      {
+        "parameter": "从同一次观测提取四通道云图",
+        "method": "先读 VMC 三级产品标签，确认图像是否已校正及如何分割子图。分通道施加无效像素掩膜后再比较紫外与可见纹理。",
+        "assumptions": "选有相应照明几何与有效曝光的同一组产品。",
+        "uncertainty": "四幅子图不完全共视，边缘畸变和层高差需配准；夜侧与日侧亮度也有不同来源。",
+        "stage": "proposal"
+      }
+    ],
+    "limitations": [
+      "平台外廓取 ESA 规格表，任务论文给出的近方形机身为约 1.7 × 1.7 × 1.4 m；本文保留两种出处，不据以确定设备安装公差。",
+      "按公开总面积、翼展与热控方式示意翼面。铝条分区、片数、仪器坐标与散热片边界未由制造图恢复。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 金星快车平台、热控和双天线",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+      },
+      {
+        "title": "ESA · 金星快车公报规格表与光伏输出",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/venus-express/the-spacecraft"
+      },
+      {
+        "title": "ESA 运行中心 · 金星快车的翼展、入轨与任务结束",
+        "url": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations"
+      },
+      {
+        "title": "H. Svedhem 等 · 金星快车任务论文与平台总图",
+        "url": "https://doi.org/10.1029/2008JE003290"
+      },
+      {
+        "title": "Markiewicz 等 · VMC 研制论文（DLR 文库）",
+        "url": "https://elib.dlr.de/51323/"
+      },
+      {
+        "title": "ESA 行星科学档案 · VMC 三级定标图像的索引标签",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VMC/VEX-V-VMC-3-RDR-V3.0/INDEX/INDEX.LBL"
+      },
+      {
+        "title": "ESA 行星科学档案 · VIRTIS-M 定标说明",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+      },
+      {
+        "title": "ESA 行星科学档案 · VIRTIS 第二次延长期产品索引",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/INDEX/INDEX.LBL"
+      },
+      {
+        "title": "金星快车的双翼观测构型 · ESA - AOES Medialab",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2006/04/Artist_s_impression_of_Venus_Express_spacecraft"
+      },
+      {
+        "title": "ESA 原始三维外观 · 金星快车",
+        "url": "https://scifleet.esa.int/downloads/venus_express/venus_express.obj"
+      }
+    ],
+    "dataProducts": [
+      {
+        "name": "VMC 三级数据",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VMC/VEX-V-VMC-3-RDR-V3.0/INDEX/INDEX.LBL",
+        "description": "INDEX.LBL 说明逐项记录的字段；同目录下的 INDEX.TAB 给出每个产品的相对路径，可据此读取图像和标签。"
+      },
+      {
+        "name": "VIRTIS 延长期数据",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/INDEX/INDEX.LBL",
+        "description": "第二次延长期 V2.0 的索引标签列出产品记录格式。用同目录 INDEX.TAB、几何和定标说明区分 M 立方与 H 光谱。"
+      },
+      {
+        "name": "VIRTIS-M 定标说明",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13",
+        "description": "查阅探测器响应、坏像元与定标处理的适用范围。"
+      },
+      {
+        "name": "ESA 原始三维外观 · 金星快车",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，15,116,323 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/venus_express/venus_express.obj"
+      }
+    ],
+    "studyQuestions": [
+      "为什么金星快车沿用了火星快车的平台，却要增加一只小通信天线？",
+      "VMC 同时取得四个波段，为什么仍要进行子图配准？"
+    ],
+    "model": {
+      "kind": "probe",
+      "height": 1.4,
+      "diameter": 1.8,
+      "solarPanels": 2,
+      "color": "#c9ac76",
+      "parts": [
+        {
+          "id": "bus",
+          "name": "金色多层隔热包覆的平台",
+          "description": "沿用 Express 系列的机体方案，因太阳热流而更换外覆层。仪器观测方向、冷面和通信面共同约束姿态。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "solar",
+          "name": "带散热间隔的砷化镓电池翼",
+          "description": "两翼的电池之间留有铝条散热。ESA 说明铝条约占整个翼面的一半，通电电池面积与翼面的外部轮廓面积须分别理解。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "hga-1",
+          "name": "主高增益天线",
+          "description": "1.3 m 固定反射面承担大部分对地传输。它在模型中与侧面较小的天线分别可选。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "hga-2",
+          "name": "辅助高增益天线",
+          "description": "直径 0.30 m，装在另一侧面。ESA 的使用说明给出对地距离小于 0.78 AU 的近距通信情形。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "radiators",
+          "name": "冷面辐射散热板",
+          "description": "仪器红外探测器对热环境敏感。任务扩大了散热面积，并安排机体姿态以避开冷面的日照。图中只标散热区域。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "vmc",
+          "name": "VMC 四通道相机",
+          "description": "四套小型光学通道把不同波长投到同一 CCD 的四个区域。紫外侧重云顶对比，近红外通道帮助比较不同高度或夜侧。",
+          "sourceUrl": "https://elib.dlr.de/51323/",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "virtis",
+          "name": "VIRTIS 成像与高分辨光谱通道",
+          "description": "VIRTIS-M 获取空间位置与波长组成的数据立方；VIRTIS-H 提供高光谱分辨测量。读取 M 通道定标说明时应同时看像素掩膜与观测几何。",
+          "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13",
+          "evidence": "公开结构"
+        }
+      ],
+      "review": {
+        "id": "venus-express",
+        "configuration": "金星科学运行构型 · 带散热条的双翼及互成侧向的两面高增益天线",
+        "reviewedOn": "2026-12-03",
+        "changes": [
+          "把两只不同尺寸的通信天线、冷面、四路 VMC 和两路 VIRTIS 接口从同系列平台中独立出来。"
+        ],
+        "features": [
+          {
+            "title": "金色多层隔热包覆的平台",
+            "detail": "沿用 Express 系列的机体方案，因太阳热流而更换外覆层。仪器观测方向、冷面和通信面共同约束姿态。",
+            "partId": "bus",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+          },
+          {
+            "title": "带散热间隔的砷化镓电池翼",
+            "detail": "两翼的电池之间留有铝条散热。ESA 说明铝条约占整个翼面的一半，通电电池面积与翼面的外部轮廓面积须分别理解。",
+            "partId": "solar",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+          },
+          {
+            "title": "主高增益天线",
+            "detail": "1.3 m 固定反射面承担大部分对地传输。它在模型中与侧面较小的天线分别可选。",
+            "partId": "hga-1",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+          },
+          {
+            "title": "辅助高增益天线",
+            "detail": "直径 0.30 m，装在另一侧面。ESA 的使用说明给出对地距离小于 0.78 AU 的近距通信情形。",
+            "partId": "hga-2",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+          },
+          {
+            "title": "冷面辐射散热板",
+            "detail": "仪器红外探测器对热环境敏感。任务扩大了散热面积，并安排机体姿态以避开冷面的日照。图中只标散热区域。",
+            "partId": "radiators",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+          },
+          {
+            "title": "VMC 四通道相机",
+            "detail": "四套小型光学通道把不同波长投到同一 CCD 的四个区域。紫外侧重云顶对比，近红外通道帮助比较不同高度或夜侧。",
+            "partId": "vmc",
+            "sourceUrl": "https://elib.dlr.de/51323/"
+          },
+          {
+            "title": "VIRTIS 成像与高分辨光谱通道",
+            "detail": "VIRTIS-M 获取空间位置与波长组成的数据立方；VIRTIS-H 提供高光谱分辨测量。读取 M 通道定标说明时应同时看像素掩膜与观测几何。",
+            "partId": "virtis",
+            "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+          }
+        ],
+        "uncertainties": [
+          "平台外廓取 ESA 规格表，任务论文给出的近方形机身为约 1.7 × 1.7 × 1.4 m；本文保留两种出处，不据以确定设备安装公差。",
+          "按公开总面积、翼展与热控方式示意翼面。铝条分区、片数、仪器坐标与散热片边界未由制造图恢复。"
+        ],
+        "sources": [
+          {
+            "title": "ESA · 金星快车平台、热控和双天线",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+          },
+          {
+            "title": "ESA · 金星快车公报规格表与光伏输出",
+            "url": "https://www.esa.int/articles/about-us/directorates/science/venus-express/the-spacecraft"
+          },
+          {
+            "title": "ESA 运行中心 · 金星快车的翼展、入轨与任务结束",
+            "url": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations"
+          },
+          {
+            "title": "H. Svedhem 等 · 金星快车任务论文与平台总图",
+            "url": "https://doi.org/10.1029/2008JE003290"
+          },
+          {
+            "title": "Markiewicz 等 · VMC 研制论文（DLR 文库）",
+            "url": "https://elib.dlr.de/51323/"
+          },
+          {
+            "title": "ESA 行星科学档案 · VMC 三级定标图像的索引标签",
+            "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VMC/VEX-V-VMC-3-RDR-V3.0/INDEX/INDEX.LBL"
+          },
+          {
+            "title": "ESA 行星科学档案 · VIRTIS-M 定标说明",
+            "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+          },
+          {
+            "title": "ESA 行星科学档案 · VIRTIS 第二次延长期产品索引",
+            "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/INDEX/INDEX.LBL"
+          },
+          {
+            "title": "金星快车的双翼观测构型 · ESA - AOES Medialab",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/2006/04/Artist_s_impression_of_Venus_Express_spacecraft"
+          },
+          {
+            "title": "ESA 原始三维外观 · 金星快车",
+            "url": "https://scifleet.esa.int/downloads/venus_express/venus_express.obj"
+          }
+        ]
+      },
+      "disclaimer": "两只反射面和总翼展受公开尺寸约束，翼面分区与载荷安装细节使用功能性布局。"
+    }
+  },
+  {
+    "id": "gaia",
+    "name": "Gaia 盖亚空间天体测量台",
+    "organization": "欧洲空间局（ESA）",
+    "type": "双视场扫描天体测量卫星",
+    "status": "科学观测在 2025 年结束 · DR4 于 2026 年 12 月发布",
+    "year": 2013,
+    "country": "欧洲",
+    "family": "空间天文",
+    "mission": "同时扫描两片相距 106.5° 的天空，把多年重复测量转为恒星位置、视差、自行和相关光谱产品。",
+    "summary": "圆裙保护两架反射望远镜的几何稳定性。机身有两个独立入口，两束星光最终落在同一片焦面上。拆下热罩可检查双视线的张角，进一步选中焦面，可数出 106 块 CCD。",
+    "verifiedOn": "2026-12-03",
+    "dimensions": [
+      {
+        "label": "遮阳裙展开直径",
+        "value": "约 10 m",
+        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+      },
+      {
+        "label": "两视线的标称基本角",
+        "value": "106.5°",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "label": "单个主镜尺度",
+        "value": "1.45 × 0.50 m",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "焦平面 CCD",
+        "value": "106 块，包括天体测量 62 块",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "parameter": "科学扫描标称自旋周期",
+        "value": "约 6 小时",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "parameter": "光度与径向速度通道",
+        "value": "BP 7、RP 7、RVS 12 块 CCD",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      }
+    ],
+    "history": [
+      "2013 年 12 月 19 日发射，随后在日地 L2 附近展开扫描。",
+      "2025 年 1 月 15 日结束科学观测。星表需要在地面反复解算；2026 年 12 月 2 日发布的 DR4 属于数据处理里程碑。"
+    ],
+    "systems": [
+      {
+        "name": "十二折遮阳裙",
+        "function": "地面照片可逐片看到展开支架。圆裙挡住直射阳光，朝阳的一侧也承载部分光伏片；余下的光伏片在服务舱底部。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+      },
+      {
+        "name": "服务舱与相控阵下行天线",
+        "function": "底部的相控阵负责传回科学数据，平台还承担姿态、时钟、电子设备与供能功能。天线无需通过一面摆动的抛物面来指向地球。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
+      },
+      {
+        "name": "带两个入光开口的隔热罩",
+        "function": "热罩隔离望远镜与外界热扰动。两个开口绕自旋轴相隔 106.5°，允许同时测量天空中相距较远的恒星。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "name": "碳化硅环形光学台",
+        "function": "两架望远镜的镜组装在共同的六边形碳化硅光学台上。温度与几何稳定性直接关系到跨两个视场的角度测量。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "name": "两架共享焦面的望远镜",
+        "function": "转动模型可对比两面狭长主镜的指向。光路经过多次反射后合并，焦面的下游科学 CCD 可由两架望远镜共同使用。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "name": "106 块 CCD 拼接焦面",
+        "function": "14 块天区映射器、62 块天体测量 CCD、蓝红各 7 块、速度光谱 12 块，另有 2 块波前与 2 块基本角监测器。器件用途决定星表中有哪些测量。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "同一恒星两次过境会相隔多久",
+        "method": "以 6 h 均匀自旋和 106.5° 基本角计算，两道视线先后扫过同一方向的名义间隔约 106.5 min；反向间隔约 253.5 min。",
+        "assumptions": "忽略进动与微小的自旋扰动，并假定星体落在两次有效扫描范围内。",
+        "uncertainty": "这些值帮助理解时间采样。实际源的过境时刻、缺测和窗口分配需在时域产品中核对。",
+        "stage": "derived"
+      },
+      {
+        "parameter": "选出可用于测距的星表样本",
+        "method": "先选定数据发布版，在字段文档中核对 parallax 和 parallax_error 的单位与零点处理；结合解算质量按误差和天区筛选，保留筛选条件。",
+        "assumptions": "采用同一发布版与同一种天体测量解。",
+        "uncertainty": "低信噪比或负视差仍可能是有效的统计测量，直接对每个视差取倒数会带来偏差。",
+        "stage": "proposal"
+      }
+    ],
+    "limitations": [
+      "焦面按用途与行列展示，模块间距和每片 CCD 的真实像元结构省略。光学台与镜片支承为示意。",
+      "公开的 106.5° 基本角为标称值。真实解算需要随时间变化的基本角校正与卫星扫描姿态。"
+    ],
+    "sources": [
+      {
+        "title": "Gaia Collaboration、Prusti 等 · 任务论文与焦面布局图",
+        "url": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "ESA / DPAC · 焦面器件数、位置与卫星拆解图",
+        "url": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "ESA · 十二片折叠遮阳翼及地面展开试验",
+        "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+      },
+      {
+        "title": "ESA · 盖亚服务舱与相控阵通信系统",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
+      },
+      {
+        "title": "盖亚遮阳屏的框架装配 · ESA Gaia 项目组 · Daniel Escolar 的库鲁装配记录",
+        "url": "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/"
+      },
+      {
+        "title": "ESA · 盖亚科学观测结束",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia"
+      },
+      {
+        "title": "ESA / DPAC · Gaia 第四次数据发布",
+        "url": "https://www.cosmos.esa.int/web/gaia/data-release-4"
+      },
+      {
+        "title": "AIP Gaia Archive · 已发布星表与字段文档",
+        "url": "https://gaia.aip.de/files/cms/data/catalogues/"
+      },
+      {
+        "title": "ESA 原始三维外观 · 盖亚天体测量卫星",
+        "url": "https://scifleet.esa.int/downloads/gaia/gaia.obj"
+      }
+    ],
+    "dataProducts": [
+      {
+        "name": "Gaia DR4 发布说明",
+        "url": "https://www.cosmos.esa.int/web/gaia/data-release-4",
+        "description": "核对本次发布包含的产品、数据覆盖、已知问题及可用镜像。"
+      },
+      {
+        "name": "AIP Gaia Archive",
+        "url": "https://gaia.aip.de/files/cms/data/catalogues/",
+        "description": "按发布版本找到星表、列描述及查询入口，保留用于比较的坐标与历元。"
+      },
+      {
+        "name": "焦面与光路原图",
+        "url": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+        "description": "对照焦面图分辨参与寻星、测角、颜色与径向速度的器件。"
+      },
+      {
+        "name": "ESA 原始三维外观 · 盖亚天体测量卫星",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，4,222,205 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/gaia/gaia.obj"
+      }
+    ],
+    "studyQuestions": [
+      "为什么自旋一圈内同一恒星的两次观测间隔并不总是半个周期？",
+      "同一块焦面上，哪些器件直接输出科学数据，哪些器件测量光学系统本身？"
+    ],
+    "model": {
+      "kind": "telescope",
+      "height": 3,
+      "diameter": 10,
+      "solarPanels": 6,
+      "color": "#c0a76f",
+      "parts": [
+        {
+          "id": "sunshield",
+          "name": "十二折遮阳裙",
+          "description": "地面照片可逐片看到展开支架。圆裙挡住直射阳光，朝阳的一侧也承载部分光伏片；余下的光伏片在服务舱底部。",
+          "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "bus",
+          "name": "服务舱与相控阵下行天线",
+          "description": "底部的相控阵负责传回科学数据，平台还承担姿态、时钟、电子设备与供能功能。天线无需通过一面摆动的抛物面来指向地球。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "thermal-tent",
+          "name": "带两个入光开口的隔热罩",
+          "description": "热罩隔离望远镜与外界热扰动。两个开口绕自旋轴相隔 106.5°，允许同时测量天空中相距较远的恒星。",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "optical-bench",
+          "name": "碳化硅环形光学台",
+          "description": "两架望远镜的镜组装在共同的六边形碳化硅光学台上。温度与几何稳定性直接关系到跨两个视场的角度测量。",
+          "sourceUrl": "https://arxiv.org/abs/1609.04153",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "telescopes",
+          "name": "两架共享焦面的望远镜",
+          "description": "转动模型可对比两面狭长主镜的指向。光路经过多次反射后合并，焦面的下游科学 CCD 可由两架望远镜共同使用。",
+          "sourceUrl": "https://arxiv.org/abs/1609.04153",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "focal-plane",
+          "name": "106 块 CCD 拼接焦面",
+          "description": "14 块天区映射器、62 块天体测量 CCD、蓝红各 7 块、速度光谱 12 块，另有 2 块波前与 2 块基本角监测器。器件用途决定星表中有哪些测量。",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+          "evidence": "公开结构"
+        }
+      ],
+      "review": {
+        "id": "gaia",
+        "configuration": "科学扫描期 · 遮阳裙展开、双视场共享焦面",
+        "reviewedOn": "2026-12-03",
+        "changes": [
+          "将十二片遮阳框、开孔热罩、共用光学台、两面主镜和分用途的 106 块探测器分别建模。"
+        ],
+        "features": [
+          {
+            "title": "十二折遮阳裙",
+            "detail": "地面照片可逐片看到展开支架。圆裙挡住直射阳光，朝阳的一侧也承载部分光伏片；余下的光伏片在服务舱底部。",
+            "partId": "sunshield",
+            "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+          },
+          {
+            "title": "服务舱与相控阵下行天线",
+            "detail": "底部的相控阵负责传回科学数据，平台还承担姿态、时钟、电子设备与供能功能。天线无需通过一面摆动的抛物面来指向地球。",
+            "partId": "bus",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
+          },
+          {
+            "title": "带两个入光开口的隔热罩",
+            "detail": "热罩隔离望远镜与外界热扰动。两个开口绕自旋轴相隔 106.5°，允许同时测量天空中相距较远的恒星。",
+            "partId": "thermal-tent",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+          },
+          {
+            "title": "碳化硅环形光学台",
+            "detail": "两架望远镜的镜组装在共同的六边形碳化硅光学台上。温度与几何稳定性直接关系到跨两个视场的角度测量。",
+            "partId": "optical-bench",
+            "sourceUrl": "https://arxiv.org/abs/1609.04153"
+          },
+          {
+            "title": "两架共享焦面的望远镜",
+            "detail": "转动模型可对比两面狭长主镜的指向。光路经过多次反射后合并，焦面的下游科学 CCD 可由两架望远镜共同使用。",
+            "partId": "telescopes",
+            "sourceUrl": "https://arxiv.org/abs/1609.04153"
+          },
+          {
+            "title": "106 块 CCD 拼接焦面",
+            "detail": "14 块天区映射器、62 块天体测量 CCD、蓝红各 7 块、速度光谱 12 块，另有 2 块波前与 2 块基本角监测器。器件用途决定星表中有哪些测量。",
+            "partId": "focal-plane",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+          }
+        ],
+        "uncertainties": [
+          "焦面按用途与行列展示，模块间距和每片 CCD 的真实像元结构省略。光学台与镜片支承为示意。",
+          "公开的 106.5° 基本角为标称值。真实解算需要随时间变化的基本角校正与卫星扫描姿态。"
+        ],
+        "sources": [
+          {
+            "title": "Gaia Collaboration、Prusti 等 · 任务论文与焦面布局图",
+            "url": "https://arxiv.org/abs/1609.04153"
+          },
+          {
+            "title": "ESA / DPAC · 焦面器件数、位置与卫星拆解图",
+            "url": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+          },
+          {
+            "title": "ESA · 十二片折叠遮阳翼及地面展开试验",
+            "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+          },
+          {
+            "title": "ESA · 盖亚服务舱与相控阵通信系统",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
+          },
+          {
+            "title": "盖亚遮阳屏的框架装配 · ESA Gaia 项目组 · Daniel Escolar 的库鲁装配记录",
+            "url": "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/"
+          },
+          {
+            "title": "ESA · 盖亚科学观测结束",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia"
+          },
+          {
+            "title": "ESA / DPAC · Gaia 第四次数据发布",
+            "url": "https://www.cosmos.esa.int/web/gaia/data-release-4"
+          },
+          {
+            "title": "AIP Gaia Archive · 已发布星表与字段文档",
+            "url": "https://gaia.aip.de/files/cms/data/catalogues/"
+          },
+          {
+            "title": "ESA 原始三维外观 · 盖亚天体测量卫星",
+            "url": "https://scifleet.esa.int/downloads/gaia/gaia.obj"
+          }
+        ]
+      },
+      "disclaimer": "模型保留基本角、遮阳框数量和 106 块 CCD 的功能分区；各反射面的面形与实际扫描时序另见团队资料。"
+    }
+  },
+  {
+    "id": "planck",
+    "name": "Planck 普朗克空间天文台",
+    "organization": "欧洲空间局（ESA）",
+    "type": "宇宙微波背景巡天卫星",
+    "status": "2009–2013 年观测 · 2013 年 10 月 23 日发送最后指令",
+    "year": 2009,
+    "country": "欧洲",
+    "family": "空间天文",
+    "mission": "对宇宙微波背景与银河系前景作多频全天测量，留下具有频率、角尺度与掩膜定义的天空地图。",
+    "summary": "同一次任务里，低频接收机工作在约 20 K，高频探测器低至 0.1 K。拆开镜筒与底舱之间三片分开的散热屏，就能沿热量离开载荷的方向找到两个焦面仪器。",
+    "verifiedOn": "2026-12-03",
+    "dimensions": [
+      {
+        "label": "望远镜沿视线的投影口径",
+        "value": "约 1.5 m",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+      },
+      {
+        "label": "被动 V 形辐射屏",
+        "value": "3 层",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "LFI 中心频率",
+        "value": "30、44、70 GHz",
+        "sourceUrl": "https://www.esa.int/Enabling_Support/Operations/Planck_operations"
+      },
+      {
+        "parameter": "HFI 中心频率",
+        "value": "100、143、217、353、545、857 GHz",
+        "sourceUrl": "https://www.esa.int/Enabling_Support/Operations/Planck_operations"
+      },
+      {
+        "parameter": "LFI 馈源与辐射计",
+        "value": "11 只馈源、22 路偏振辐射计",
+        "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+      }
+    ],
+    "history": [
+      "2009 年 5 月 14 日与赫歇尔同箭发射，各自前往日地 L2 附近。",
+      "HFI 于 2012 年 1 月结束巡天；LFI 持续科学观测至 2013 年 10 月 3 日。两个仪器最后一批数据的覆盖时间不同。"
+    ],
+    "systems": [
+      {
+        "name": "温端服务舱与太阳阵列",
+        "function": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "name": "第一层 V 形辐射屏",
+        "function": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "name": "第二层 V 形辐射屏",
+        "function": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "name": "第三层 V 形辐射屏",
+        "function": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "name": "非对称遮光筒",
+        "function": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
+      },
+      {
+        "name": "离轴主镜与副镜",
+        "function": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+      },
+      {
+        "name": "LFI 馈源与 HFI 冷端",
+        "function": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "比较两个频段中的银河面",
+        "method": "在 PLA 或 IRSA 选同版、同天空区域的频率图，读取 BUNIT、波束宽度、HEALPix 的 NSIDE 与像素排序。把两图平滑到同一分辨率后，只在双方有效的像素上比较。",
+        "assumptions": "使用相同投影、掩膜和经说明的频率单位换算。",
+        "uncertainty": "不同频段的前景成分及其频谱响应不同；未处理单位、波束和零点的色差没有直接物理含义。",
+        "stage": "proposal"
+      },
+      {
+        "parameter": "能否用条纹判断真实天空结构",
+        "method": "从同一频段取相互独立的半任务或数据子集，分别查看和图与差图。出现在差图的条纹可用于定位扫描相关噪声。",
+        "assumptions": "两张图以相同单位、相同像素排序和共同掩膜读出。",
+        "uncertainty": "两半不完全独立，残余系统误差和有限天空覆盖也可能留下条纹。",
+        "stage": "proposal"
+      }
+    ],
+    "limitations": [
+      "反射器的展示面为光学轮廓示意，屏片倾角、冷却管路与馈源的实际波段位置未按工程图测绘。",
+      "热屏的颜色与黑白照片的视觉对比不能换算为温度。HFI 探测器总成用整体冷端示意。"
+    ],
+    "sources": [
+      {
+        "title": "ESA · 普朗克的光学组件、遮光筒和辐射散热屏",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "ESA 运行中心 · 普朗克低频与高频仪器及温级",
+        "url": "https://www.esa.int/Enabling_Support/Operations/Planck_operations"
+      },
+      {
+        "title": "Tauber 等 · 普朗克望远镜的光学设计与波束测量",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+      },
+      {
+        "title": "Bersanelli 等 · LFI 馈源、辐射计与焦面",
+        "url": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+      },
+      {
+        "title": "Planck Collaboration · 数据说明书，光学系统与观测",
+        "url": "https://wiki.cosmos.esa.int/planckpla2015/images/9/94/P28_Explanatory_Supplement_v28Jan13.pdf#page=11"
+      },
+      {
+        "title": "ESA · HFI、LFI 分别结束观测与最后指令",
+        "url": "https://www.esa.int/Newsroom/Press_Releases/Last_command_sent_to_ESA_s_Planck_space_telescope"
+      },
+      {
+        "title": "ESA · Planck Legacy Archive，全天图与波束产品",
+        "url": "https://pla.esac.esa.int/pla/"
+      },
+      {
+        "title": "NASA / IPAC · Planck 全天图和数据发布说明",
+        "url": "https://irsa.ipac.caltech.edu/Missions/planck.html"
+      },
+      {
+        "title": "普朗克主反射镜外侧的遮光罩 · ESA / S. Corvaja, 2009",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
+      },
+      {
+        "title": "ESA 原始三维外观 · 普朗克空间天文台",
+        "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+      }
+    ],
+    "dataProducts": [
+      {
+        "name": "Planck Legacy Archive",
+        "url": "https://pla.esac.esa.int/pla/",
+        "description": "同一档案提供频率全天图、掩膜与波束。图像的有效范围与零点需用产品说明解释。"
+      },
+      {
+        "name": "IPAC Planck 任务档案",
+        "url": "https://irsa.ipac.caltech.edu/Missions/planck.html",
+        "description": "从发布表定位 LFI 和 HFI 产品，查阅巡天次数、格式及覆盖说明。"
+      },
+      {
+        "name": "ESA 原始三维外观 · 普朗克空间天文台",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，819,067 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+      }
+    ],
+    "studyQuestions": [
+      "从热端到冷端有哪些级别通过辐射散热，哪些需要主动制冷？",
+      "同一块天空在 70 与 857 GHz 图上颜色相近，是否足以说明强度相同？"
+    ],
+    "model": {
+      "kind": "telescope",
+      "height": 4.2,
+      "diameter": 4.2,
+      "solarPanels": 1,
+      "color": "#8d9c96",
+      "parts": [
+        {
+          "id": "bus",
+          "name": "温端服务舱与太阳阵列",
+          "description": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+          "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "vg1",
+          "name": "第一层 V 形辐射屏",
+          "description": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
+          "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "vg2",
+          "name": "第二层 V 形辐射屏",
+          "description": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
+          "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "vg3",
+          "name": "第三层 V 形辐射屏",
+          "description": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
+          "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "baffle",
+          "name": "非对称遮光筒",
+          "description": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
+          "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "reflectors",
+          "name": "离轴主镜与副镜",
+          "description": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
+          "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "focal-plane",
+          "name": "LFI 馈源与 HFI 冷端",
+          "description": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
+          "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5",
+          "evidence": "公开结构"
+        }
+      ],
+      "review": {
+        "id": "planck",
+        "configuration": "L2 科学观测构型 · 偏置双反射面、三层 V 形屏、双仪器冷端",
+        "reviewedOn": "2026-12-03",
+        "changes": [
+          "单列三个被动辐射屏，并将镜筒缺口、离轴双镜与 LFI 馈源组分开显示。"
+        ],
+        "features": [
+          {
+            "title": "温端服务舱与太阳阵列",
+            "detail": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+            "partId": "bus",
+            "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+          },
+          {
+            "title": "第一层 V 形辐射屏",
+            "detail": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
+            "partId": "vg1",
+            "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+          },
+          {
+            "title": "第二层 V 形辐射屏",
+            "detail": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
+            "partId": "vg2",
+            "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+          },
+          {
+            "title": "第三层 V 形辐射屏",
+            "detail": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
+            "partId": "vg3",
+            "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+          },
+          {
+            "title": "非对称遮光筒",
+            "detail": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
+            "partId": "baffle",
+            "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
+          },
+          {
+            "title": "离轴主镜与副镜",
+            "detail": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
+            "partId": "reflectors",
+            "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+          },
+          {
+            "title": "LFI 馈源与 HFI 冷端",
+            "detail": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
+            "partId": "focal-plane",
+            "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+          }
+        ],
+        "uncertainties": [
+          "反射器的展示面为光学轮廓示意，屏片倾角、冷却管路与馈源的实际波段位置未按工程图测绘。",
+          "热屏的颜色与黑白照片的视觉对比不能换算为温度。HFI 探测器总成用整体冷端示意。"
+        ],
+        "sources": [
+          {
+            "title": "ESA · 普朗克的光学组件、遮光筒和辐射散热屏",
+            "url": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+          },
+          {
+            "title": "ESA 运行中心 · 普朗克低频与高频仪器及温级",
+            "url": "https://www.esa.int/Enabling_Support/Operations/Planck_operations"
+          },
+          {
+            "title": "Tauber 等 · 普朗克望远镜的光学设计与波束测量",
+            "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+          },
+          {
+            "title": "Bersanelli 等 · LFI 馈源、辐射计与焦面",
+            "url": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
+          },
+          {
+            "title": "Planck Collaboration · 数据说明书，光学系统与观测",
+            "url": "https://wiki.cosmos.esa.int/planckpla2015/images/9/94/P28_Explanatory_Supplement_v28Jan13.pdf#page=11"
+          },
+          {
+            "title": "ESA · HFI、LFI 分别结束观测与最后指令",
+            "url": "https://www.esa.int/Newsroom/Press_Releases/Last_command_sent_to_ESA_s_Planck_space_telescope"
+          },
+          {
+            "title": "ESA · Planck Legacy Archive，全天图与波束产品",
+            "url": "https://pla.esac.esa.int/pla/"
+          },
+          {
+            "title": "NASA / IPAC · Planck 全天图和数据发布说明",
+            "url": "https://irsa.ipac.caltech.edu/Missions/planck.html"
+          },
+          {
+            "title": "普朗克主反射镜外侧的遮光罩 · ESA / S. Corvaja, 2009",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
+          },
+          {
+            "title": "ESA 原始三维外观 · 普朗克空间天文台",
+            "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+          }
+        ]
+      },
+      "disclaimer": "展示层间关系与馈源数量。镜面为近似光学面，无法用该几何作波束或杂散光验证。"
+    }
+  },
+  {
+    "id": "herschel",
+    "name": "Herschel 赫歇尔空间天文台",
+    "organization": "欧洲空间局（ESA）",
+    "type": "远红外与亚毫米空间天文台",
+    "status": "2009–2013 年观测 · 2013 年 4 月 29 日液氦耗尽",
+    "year": 2009,
+    "country": "欧洲",
+    "family": "空间天文",
+    "mission": "借助低温远红外仪器观测恒星形成区、星际尘埃与遥远星系，将照片和光谱作为不同类型的数据归档。",
+    "summary": "3.5 m 主镜从正面看是一面连续的镜子。转到背面才能理解它如何由十二块碳化硅花瓣钎焊成一体。沿副镜三脚架向下看，可沿主镜中心孔找到低温仪器舱。",
+    "verifiedOn": "2026-12-03",
+    "dimensions": [
+      {
+        "label": "主镜物理直径",
+        "value": "3.5 m",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "label": "有效望远镜口径",
+        "value": "3.28 m",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "label": "副镜直径",
+        "value": "约 30.8 cm",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "光学构型",
+        "value": "经典卡塞格林式，主、副两镜",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "parameter": "主镜基体",
+        "value": "12 块碳化硅花瓣钎焊连接",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+      },
+      {
+        "parameter": "焦面仪器",
+        "value": "PACS、SPIRE、HIFI",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+      }
+    ],
+    "history": [
+      "2009 年 5 月 14 日与普朗克同箭发射，随后分离独立运行。",
+      "2013 年 4 月 29 日，低温系统耗尽液氦，科学观测结束。任务档案仍保留观测编号、仪器模式和不同处理层级的数据。"
+    ],
+    "systems": [
+      {
+        "name": "服务舱",
+        "function": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "name": "低温杜瓦瓶外壳",
+        "function": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "name": "液氦储箱",
+        "function": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+      },
+      {
+        "name": "十二瓣钎焊的碳化硅主镜",
+        "function": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+      },
+      {
+        "name": "副镜与三支支撑杆",
+        "function": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "name": "固定遮阳板与太阳电池",
+        "function": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+      },
+      {
+        "name": "PACS、SPIRE 与 HIFI 焦面组件",
+        "function": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "用 SPIRE 250 µm 估计角尺度",
+        "method": "以任务论文的 3.28 m 有效口径、250 µm 波长做圆孔瑞利尺度估算，1.22λ/D 约为 19.2 角秒。再去对应仪器产品中查同波段的实测波束。",
+        "assumptions": "近似为单色、圆形、衍射极限孔径。",
+        "uncertainty": "瑞利判据与实测波束半高全宽是不同定义。扫描、宽波段与数据处理都会影响图中点源。",
+        "stage": "derived"
+      },
+      {
+        "parameter": "识别同一目标的图像与谱线",
+        "method": "在 Herschel Science Archive 以目标与 OBSID 查找观测，记录仪器、模式与处理等级。成像产品读天球坐标轴，异频谱线产品另读频率或速度轴及参考系。",
+        "assumptions": "选择相同目标与已说明的孔径、波束和覆盖范围。",
+        "uncertainty": "不同仪器的光束大小、定标方式与单位不同，不能把图像亮度和谱峰值直接比较。",
+        "stage": "proposal"
+      }
+    ],
+    "limitations": [
+      "主副镜口径遵循任务论文，主镜背部加强筋和各仪器安装盒的尺寸属展示示意。",
+      "3.5 m 指主镜的物理直径，3.28 m 为望远镜有效口径；对实际成像分辨率还需读取对应波段与观测模式的波束资料。"
+    ],
+    "sources": [
+      {
+        "title": "Pilbratt 等 · 赫歇尔在轨性能、望远镜与杜瓦瓶",
+        "url": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+      },
+      {
+        "title": "ESA · 十二块碳化硅花瓣钎焊成单体主镜",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+      },
+      {
+        "title": "ESA · 赫歇尔任务、三台仪器与发射",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+      },
+      {
+        "title": "ESA · 液氦耗尽与观测结束",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+      },
+      {
+        "title": "ESA · Herschel Science Archive，观测编号与产品",
+        "url": "https://archives.esac.esa.int/hsa/whsa/"
+      },
+      {
+        "title": "NASA / IPAC · Herschel 公众数据与仪器文档",
+        "url": "https://irsa.ipac.caltech.edu/Missions/herschel.html"
+      },
+      {
+        "title": "赫歇尔主镜的地面装配 · ESA / A. Le Floc’h",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror"
+      },
+      {
+        "title": "ESA 原始三维外观 · 赫歇尔空间天文台",
+        "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
+      }
+    ],
+    "dataProducts": [
+      {
+        "name": "Herschel Science Archive",
+        "url": "https://archives.esac.esa.int/hsa/whsa/",
+        "description": "按观测编号检索仪器、观测模式和各处理层级的科学产品。"
+      },
+      {
+        "name": "NASA / IPAC Herschel",
+        "url": "https://irsa.ipac.caltech.edu/Missions/herschel.html",
+        "description": "选取 PACS、SPIRE 或 HIFI 的数据说明，核对测光、光谱或高层产品的含义。"
+      },
+      {
+        "name": "主镜实物照片",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror",
+        "description": "放大查看连续主镜表面、副镜支架和冷端载荷附近的布置。"
+      },
+      {
+        "name": "ESA 原始三维外观 · 赫歇尔空间天文台",
+        "description": "ESA Science Satellite Fleet 发布的 OBJ，734,825 字节。从 ESA 官网取得，用于对照本站按部件重建的构型。",
+        "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
+      }
+    ],
+    "studyQuestions": [
+      "制造时分成十二块的主镜为何在科学数据中按一面连续口径处理？",
+      "在 SPIRE 图上估算角分辨率时，应先查 3.5 m 还是 3.28 m？"
+    ],
+    "model": {
+      "kind": "telescope",
+      "height": 7.4,
+      "diameter": 4,
+      "solarPanels": 1,
+      "color": "#a9b5bc",
+      "parts": [
+        {
+          "id": "bus",
+          "name": "服务舱",
+          "description": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
+          "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "cryostat",
+          "name": "低温杜瓦瓶外壳",
+          "description": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
+          "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "helium-tank",
+          "name": "液氦储箱",
+          "description": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "primary",
+          "name": "十二瓣钎焊的碳化硅主镜",
+          "description": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "secondary",
+          "name": "副镜与三支支撑杆",
+          "description": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
+          "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "sunshade",
+          "name": "固定遮阳板与太阳电池",
+          "description": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
+          "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations",
+          "evidence": "公开结构"
+        },
+        {
+          "id": "instruments",
+          "name": "PACS、SPIRE 与 HIFI 焦面组件",
+          "description": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
+          "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+          "evidence": "公开结构"
+        }
+      ],
+      "review": {
+        "id": "herschel",
+        "configuration": "远红外观测构型 · 开放式主镜、副镜三脚架与下方低温仪器舱",
+        "reviewedOn": "2026-12-03",
+        "changes": [
+          "按主副镜口径比绘制反射面，分开真空外壳、液氦箱、固定遮阳板与三套焦面模块。"
+        ],
+        "features": [
+          {
+            "title": "服务舱",
+            "detail": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
+            "partId": "bus",
+            "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+          },
+          {
+            "title": "低温杜瓦瓶外壳",
+            "detail": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
+            "partId": "cryostat",
+            "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+          },
+          {
+            "title": "液氦储箱",
+            "detail": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
+            "partId": "helium-tank",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+          },
+          {
+            "title": "十二瓣钎焊的碳化硅主镜",
+            "detail": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
+            "partId": "primary",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+          },
+          {
+            "title": "副镜与三支支撑杆",
+            "detail": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
+            "partId": "secondary",
+            "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+          },
+          {
+            "title": "固定遮阳板与太阳电池",
+            "detail": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
+            "partId": "sunshade",
+            "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+          },
+          {
+            "title": "PACS、SPIRE 与 HIFI 焦面组件",
+            "detail": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
+            "partId": "instruments",
+            "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+          }
+        ],
+        "uncertainties": [
+          "主副镜口径遵循任务论文，主镜背部加强筋和各仪器安装盒的尺寸属展示示意。",
+          "3.5 m 指主镜的物理直径，3.28 m 为望远镜有效口径；对实际成像分辨率还需读取对应波段与观测模式的波束资料。"
+        ],
+        "sources": [
+          {
+            "title": "Pilbratt 等 · 赫歇尔在轨性能、望远镜与杜瓦瓶",
+            "url": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+          },
+          {
+            "title": "ESA · 十二块碳化硅花瓣钎焊成单体主镜",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
+          },
+          {
+            "title": "ESA · 赫歇尔任务、三台仪器与发射",
+            "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+          },
+          {
+            "title": "ESA · 液氦耗尽与观测结束",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+          },
+          {
+            "title": "ESA · Herschel Science Archive，观测编号与产品",
+            "url": "https://archives.esac.esa.int/hsa/whsa/"
+          },
+          {
+            "title": "NASA / IPAC · Herschel 公众数据与仪器文档",
+            "url": "https://irsa.ipac.caltech.edu/Missions/herschel.html"
+          },
+          {
+            "title": "赫歇尔主镜的地面装配 · ESA / A. Le Floc’h",
+            "url": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror"
+          },
+          {
+            "title": "ESA 原始三维外观 · 赫歇尔空间天文台",
+            "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
+          }
+        ]
+      },
+      "disclaimer": "两面反射镜以公开直径约束比例，光学面形、杜瓦瓶内结构、仪器盒和隔热材料为近似。"
+    }
   }
 ]

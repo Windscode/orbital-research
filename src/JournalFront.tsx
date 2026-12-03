@@ -5,6 +5,7 @@ import { assetUrl } from './assetUrl'
 import { dateOf } from './IntelligencePlates'
 import archive from '../research/media-editorial-v23.json'
 import bulletin from '../research/mission-bulletins-v20.json'
+import './research-plates.css'
 
 const stages = [
   {

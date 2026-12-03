@@ -2927,5 +2927,87 @@
       "method": "page-read",
       "note": "已核对第 8 卷第 1、2 期 OSIRIS-REx 栏目的样本状态、图 1 编号与原图。"
     }
+  },
+  {
+    "id": "gaia-aip",
+    "name": "Gaia@AIP · 发布星表与表结构",
+    "url": "https://gaia.aip.de/",
+    "type": "软件与数据",
+    "region": [
+      "德国",
+      "欧洲"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "Gaia",
+      "星表",
+      "天体测量",
+      "数据发布"
+    ],
+    "evidenceRole": "index",
+    "description": "波茨坦莱布尼茨天体物理研究所维护的 Gaia 数据服务，保存不同发布的表、字段单位和查询入口。",
+    "whatToLookFor": [
+      "各发布的主表、邻近匹配和误差列",
+      "字段名称、单位与跨版匹配说明"
+    ],
+    "queryExamples": [
+      "site:gaia.aip.de/metadata/gaiadr4/ dr3_neighbourhood",
+      "site:gaia.aip.de gaiadr3 gaia_source"
+    ],
+    "checks": [
+      "确认表前缀与数据发布年份",
+      "区分字段元数据、查询结果和天体身份认定"
+    ],
+    "cadence": "每次正式发布后复核主表和跨版表。",
+    "reviewedOn": "2026-12-03",
+    "accessNote": "表目录和六个跨版字段可公开查阅。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已读取门户及 DR4 的 dr3_neighbourhood 表字段、类型和单位。"
+    }
+  },
+  {
+    "id": "rms-pds",
+    "name": "PDS Ring-Moon Systems Node · 行星环与卫星观测",
+    "url": "https://pds-rings.seti.org/",
+    "type": "软件与数据",
+    "region": [
+      "美国",
+      "国际"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "卡西尼",
+      "行星环",
+      "无线电掩星",
+      "OPUS"
+    ],
+    "evidenceRole": "index",
+    "description": "PDS 的行星环与卫星系统节点，提供观测索引、几何索引、卷目录、原始标签与逐卷校验和。",
+    "whatToLookFor": [
+      "同一观测的原始与标定产品",
+      "仪器卷说明、掩星水准、剖面质量与校验和"
+    ],
+    "queryExamples": [
+      "site:pds-rings.seti.org CORSS_8001 RSS",
+      "site:opus.pds-rings.seti.org co-iss-w1866600688"
+    ],
+    "checks": [
+      "保留卷号、圈次、站号和处理版本",
+      "依据单份文件的内标与外标检查格式"
+    ],
+    "cadence": "收录新任务产品或归档重处理后。",
+    "reviewedOn": "2026-12-03",
+    "accessNote": "公开的站点、卷归档和 OPUS 查询分别提供不同粒度的数据。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "复核第 7 圈出掩的两套表格与标签，以及卡西尼广角相机的归档产品。"
+    }
   }
 ]

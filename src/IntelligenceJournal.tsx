@@ -1,6 +1,7 @@
 import { Bookmark, Database, FileSearch, Search, Archive } from 'lucide-react'
 import { useMemo } from 'react'
 import { ArchiveCalendar, dateOf } from './IntelligencePlates'
+import {assetUrl} from './assetUrl'
 import JournalFront from './JournalFront'
 import { briefingMissions, missionHref } from './MissionBulletinLog'
 import { matchIntelligenceSource } from './intelligenceLibrary'
@@ -59,6 +60,7 @@ export default function IntelligenceJournal({
   const clear = () => update({ category: '全部', period: '', q: '' })
   return (
     <>
+      {!filtered && <a className="journal-release" href="#/intelligence?read=briefing%2Fgaia-dr4-release"><img src={assetUrl('/images/software-v25/m67-field.webp')} alt="M67 的 DR3 源位置图"/><span><small>2026.12.02　/　GAIA DR4</small><strong>新星表发布，怎样找回旧编号？</strong></span><span>邻近源表 · 6 个字段</span><em>↗</em></a>}
       {!filtered && <JournalFront briefings={briefings} onRead={onRead} />}
       <div className="id-archive-layout">
         <section className="id-journal" aria-labelledby="id-journal-title">

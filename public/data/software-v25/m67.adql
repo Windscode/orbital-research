@@ -1,0 +1,5 @@
+SELECT source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag,bp_rp,ruwe
+FROM gaia_dr3_source
+WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',132.825,11.8,0.20))
+  AND phot_g_mean_mag<18
+ORDER BY source_id

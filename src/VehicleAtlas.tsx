@@ -45,7 +45,10 @@ export default function VehicleAtlas({vehicles,onRead,onModel,saved,toggle}:{veh
   }
   function compare(id:string){setComparison(prev=>prev.includes(id)?prev.filter(p=>p!==id):prev.length<3?[...prev,id]:prev);}
   function openArt(v:Vehicle,images:ResearchMedia[]){if(photos&&images.length)openPhoto(images[0],images);else if(v.model)onModel(v);else onRead(v);}
-  if(new URLSearchParams(location.hash.split('?')[1]).get('exhibit')==='external')return <FleetScale filtered={false} vehicles={vehicles} total={vehicles.length} region={defaults.region} onModel={onModel} onRead={onRead}/>;
+  const routeParams=new URLSearchParams(location.hash.split('?')[1]);
+  const mode=routeParams.get('exhibit');
+  const indexed=mode==='index'||(!mode&&!['pair','family','era','region','q','media'].some(k=>routeParams.has(k)));
+  if(indexed||mode==='external')return <FleetScale filtered={false} vehicles={vehicles} total={vehicles.length} region={defaults.region} onModel={onModel} onRead={onRead}/>;
   return <><FleetScale filtered={family!==defaults.family||era!==defaults.era||region!==defaults.region||!!q||photos} vehicles={filtered.map(entry=>entry.v)} total={vehicles.length} region={region} onModel={onModel} onRead={onRead}/>
 
   <div className="atlas-filters"><div className="filter-chips">{families.map(f=><button key={f} className={family===f?'selected':''} aria-pressed={family===f} onClick={()=>set({family:f})}>{f}</button>)}</div><div className="atlas-controls"><label className="mobile-facet fleet-family"><select aria-label="飞行器任务类型" value={family} onChange={e=>set({family:e.target.value})}>{families.map(f=><option key={f} value={f}>{f==="全部"?"全部类型":f}</option>)}</select></label><label><Filter size={13}/><select aria-label="飞行器年代筛选" value={era} onChange={e=>set({era:e.target.value})}>{eras.map(e=><option key={e}>{e}</option>)}</select></label><select aria-label="飞行器地区筛选" value={region} onChange={e=>set({region:e.target.value})}>{countries.map(c=><option key={c}>{c}</option>)}</select><label className="inline-search"><Search size={15}/><input aria-label="搜索飞行器" value={q} onChange={e=>set({q:e.target.value},true)} placeholder="型号、仪器、任务或机构…"/></label></div></div>

@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-02",
+  "checkedOn": "2026-12-03",
   "entries": [
     {
       "id": "nasa-news",
@@ -571,6 +571,24 @@
       "title": "ARES | Astromaterials Newsletter | Volume 8 No. 2 | October 2026",
       "outcome": "opened",
       "checkedAt": "2026-12-02T18:07:08+00:00"
+    },
+    {
+      "id": "gaia-aip",
+      "url": "https://gaia.aip.de/",
+      "code": 200,
+      "final": "https://gaia.aip.de/",
+      "title": "Gaia@AIP",
+      "outcome": "opened",
+      "checkedAt": "2026-12-03T03:56:17+00:00"
+    },
+    {
+      "id": "rms-pds",
+      "url": "https://pds-rings.seti.org/",
+      "code": 200,
+      "final": "https://pds-rings.seti.org/",
+      "title": "Ring-Moon Systems Node Home",
+      "outcome": "opened",
+      "checkedAt": "2026-12-03T03:56:15+00:00"
     }
   ]
 }

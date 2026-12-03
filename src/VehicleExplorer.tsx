@@ -12,24 +12,30 @@ import './rosetta-model.css';
 
 const modes:{id:ModelMode;label:string;icon:typeof Box}[]=[{id:'solid',label:'外观',icon:Box},{id:'cutaway',label:'剖切',icon:Scissors},{id:'xray',label:'透明外壳',icon:Eye},{id:'internal',label:'移除外壳',icon:Layers3},{id:'wire',label:'线框',icon:SlidersHorizontal}];
 const views:{id:ViewPreset;label:string}[]=[{id:'iso',label:'轴测方向'},{id:'front',label:'前视 +Z'},{id:'right',label:'侧视 +X'},{id:'top',label:'顶视 +Y'},{id:'rear',label:'后视 −Z'}];
+const huygensShells=['front-shield','back-cover'];
+function revealHuygens(id?:string) {
+  if(!id||huygensShells.includes(id))return [];
+  return id==='instrument-deck'?[...huygensShells,'descent-module','relay','disr']:[...huygensShells];
+}
 
 export default function VehicleExplorer({vehicle,onRead,initialPart,onPartChange}:{vehicle:Vehicle;onRead:()=>void;initialPart?:string;onPartChange?:(id?:string)=>void}){
   const host=useRef<HTMLDivElement>(null);
   const selectedOnOpen=vehicle.model?.parts.some(part=>part.id===initialPart)?initialPart:undefined;
-  const [view,setView]=useState<ModelViewState>(()=>({...initialModelView,selected:selectedOnOpen??''})),[ortho,setOrtho]=useState(false),[tab,setTab]=useState<'parts'|'research'>('parts'),[query,setQuery]=useState('');
+  const isHuygens=vehicle.id==='huygens';
+  const [view,setView]=useState<ModelViewState>(()=>({...initialModelView,selected:selectedOnOpen??'',hidden:isHuygens?revealHuygens(selectedOnOpen):[],grid:!(isHuygens&&selectedOnOpen==='instrument-deck')})),[ortho,setOrtho]=useState(false),[tab,setTab]=useState<'parts'|'research'>('parts'),[query,setQuery]=useState('');
   const [released,setReleased]=useState(false);
   const isRosetta=vehicle.id==='rosetta', afterRelease=isRosetta&&released;
   const sceneView=useMemo(()=>afterRelease?{...view,hidden:[...view.hidden,'philae']}:view,[afterRelease,view]);
   const openImage=useMediaViewer();
   const patch=(value:Partial<ModelViewState>)=>setView(old=>({...old,...value}));
-  const choose=(id:string)=>{onPartChange?.(id);patch({selected:id,hidden:view.hidden.filter(item=>item!==id)});setTab('parts');};
-  useEffect(()=>{if(selectedOnOpen)setView(previous=>({...previous,selected:selectedOnOpen}));},[selectedOnOpen]);
+  const choose=(id:string)=>{onPartChange?.(id);patch({selected:id,hidden:isHuygens&&id?revealHuygens(id):view.hidden.filter(item=>item!==id)});setTab('parts');};
+  useEffect(()=>{if(selectedOnOpen)setView(previous=>previous.selected===selectedOnOpen?previous:{...previous,selected:selectedOnOpen,hidden:isHuygens?revealHuygens(selectedOnOpen):previous.hidden});},[selectedOnOpen,isHuygens]);
   const scene=useVehicleScene(host,vehicle,sceneView,choose);
   useEffect(()=>{
     if(!scene.ready)return;
-    if(selectedOnOpen)scene.api.current.preset('iso',selectedOnOpen);
+    if(selectedOnOpen)scene.api.current.preset(isHuygens&&selectedOnOpen==='instrument-deck'?'bottom':'iso',selectedOnOpen);
     else if(isRosetta)scene.api.current.preset('rear-quarter');
-  },[isRosetta,selectedOnOpen,scene.ready,scene.api]);
+  },[isHuygens,isRosetta,selectedOnOpen,scene.ready,scene.api]);
   const model=vehicle.model!,review=model.review,selected=model.parts.find(p=>p.id===view.selected);
   const selectedFeatures=review?.features.filter(feature=>feature.partId===view.selected)||[];
   const carriedParts=afterRelease?scene.parts.filter(id=>id!=='philae'):scene.parts;
@@ -47,7 +53,15 @@ export default function VehicleExplorer({vehicle,onRead,initialPart,onPartChange
     requestAnimationFrame(()=>scene.api.current.preset('rear-quarter','body'));
   }
   const departure=isRosetta?vehicleImages('rosetta').find(image=>image.id==='rosetta-philae-descent'):undefined;
-  const activeConfiguration=isRosetta?(afterRelease?'分离后 · 母船安装面露出':'分离前 · 菲莱随船、支腿收拢'):review?.configuration;
+  const coreVisible=isHuygens&&huygensShells.every(id=>view.hidden.includes(id));
+  const experimentVisible=coreVisible&&view.hidden.includes('descent-module');
+  const activeConfiguration=isRosetta?(afterRelease?'分离后 · 母船安装面露出':'分离前 · 菲莱随船、支腿收拢'):coreVisible?(experimentVisible?'地面实验台 · 下降舱外壳移除':'土卫六下降段 · 背罩与前盾均已抛离'):review?.configuration;
+  function inspectHuygens(id:'front-shield'|'descent-module'|'instrument-deck') {
+    setView(old=>({...old,selected:id,hidden:revealHuygens(id),mode:'solid',explode:0,explodeOnly:undefined,isolated:false,rotate:false,grid:id!=='instrument-deck'}));
+    onPartChange?.(id);setTab('parts');setQuery('');
+    requestAnimationFrame(()=>scene.api.current.preset(id==='instrument-deck'?'bottom':'iso',id==='front-shield'?undefined:id));
+  }
+  const huygensPhoto=isHuygens?vehicleImages('huygens').find(photo=>photo.id===(experimentVisible?'europe-huygens-deck':coreVisible?'europe-titan-ground':'europe-huygens-shell')):undefined;
   function inspectHubble(part:'instruments'|'wfc3'|'cos') {
     onPartChange?.(part);const optical = part==='instruments';
     const visible = optical ? ['instruments','wfc3'] : ['aft-shroud','wfc3','cos','avionics'];
@@ -61,6 +75,16 @@ export default function VehicleExplorer({vehicle,onRead,initialPart,onPartChange
   return <div className="model-explorer model-explorer-v8">
     <div className="model-main">
       <div className="model-meta"><span><i className="status-dot"/> 构型研究 / 3D</span><span>{vehicle.year} · {carriedParts.length} 部件组</span></div>
+      {isHuygens&&<div className="rosetta-model-config">
+        <div role="group" aria-label="惠更斯装配与实验平台">
+          <strong>土卫六 · 2005.01.14</strong>
+          <button type="button" disabled={!scene.ready} aria-pressed={!coreVisible} onClick={()=>inspectHuygens('front-shield')}>进入大气前</button>
+          <button type="button" disabled={!scene.ready} aria-pressed={coreVisible&&!experimentVisible} onClick={()=>inspectHuygens('descent-module')}>抛罩后下降舱</button>
+          <button type="button" disabled={!scene.ready} aria-pressed={experimentVisible} onClick={()=>inspectHuygens('instrument-deck')}>打开实验平台</button>
+        </div>
+        <p>{experimentVisible?'从底部观察实验平台，可辨认五组电池、长条形配电单元和三处传感器开口。实物照片摄于地面测试，红色保护盖当时尚未拆下。':coreVisible?'背罩先脱离，前盾随后抛开。留在伞下的是直径 1.3 m 的下降舱。':'直径 2.7 m 的前防热罩与背罩包住科学仪器。切换至下降段可看见当时随探测器落下的部分。'}</p>
+        {huygensPhoto&&<button type="button" className="rosetta-release-photo" onClick={()=>openImage(huygensPhoto,vehicleImages('huygens'))}><img src={huygensPhoto.src} alt="" loading="lazy"/>{experimentVisible?'平台底面实拍':coreVisible?'DISR 地表影像':'发射前总装照片'}<ArrowUpRight size={12} aria-hidden="true"/></button>}
+      </div>}
       {isRosetta&&<div className="rosetta-model-config">
         <div role="group" aria-label="罗塞塔在菲莱分离前后的构型">
           <strong>2014.11.12</strong>

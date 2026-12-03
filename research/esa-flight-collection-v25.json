@@ -1,0 +1,1180 @@
+{
+  "source": "https://scifleet.esa.int/",
+  "manifest": "https://scifleet.esa.int/data/satellites.json",
+  "terms": "https://www.esa.int/Services/Terms_and_conditions",
+  "reviewedOn": "2026-12-03",
+  "credit": "European Space Agency / ESAC · ESA Science Satellite Fleet",
+  "scope": "收录 ESA 发布的飞行器、组合体和分离构型。一个任务可占多条。格式和字节数来自发布端的下载记录。",
+  "entries": [
+    {
+      "id": "ariel",
+      "name": "Ariel 系外行星大气望远镜",
+      "original": "ARIEL",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "MB",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/ariel/ariel.obj",
+      "directory": "https://scifleet.esa.int/downloads/ariel/",
+      "viewer": "https://scifleet.esa.int/model/ariel/",
+      "bytes": 11811499,
+      "preview": "/images/esa-fleet-v25/ariel.webp",
+      "previewSource": "https://scifleet.esa.int/assets/ariel.png",
+      "previewSourcePixels": [
+        1024,
+        512
+      ],
+      "previewSourceSha256": "f34c30be76b3665da3162a1e78a809b9bf8e38fe3dd4f96b2996c35734889ca4",
+      "previewSha256": "3f1de008a243b56636392320db2d575b2559bc8ebe295ad8e4c37352b8ab9823"
+    },
+    {
+      "id": "smile",
+      "name": "SMILE 微笑卫星",
+      "original": "SMILE",
+      "group": "日地空间",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "MB",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/smile/smile.obj",
+      "directory": "https://scifleet.esa.int/downloads/smile/",
+      "viewer": "https://scifleet.esa.int/model/smile/",
+      "bytes": 4755730,
+      "preview": "/images/esa-fleet-v25/smile.webp",
+      "previewSource": "https://scifleet.esa.int/assets/smile.png",
+      "previewSourcePixels": [
+        1024,
+        512
+      ],
+      "previewSourceSha256": "8c2e66854958bae68c9271ac459c439015f031edef8f804421543bcf87f40b76",
+      "previewSha256": "acabfc2a90f7568361cb3bca9b4b4ad18310a521a12c93d4efc174f2bc3571ed"
+    },
+    {
+      "id": "plato",
+      "name": "PLATO 系外行星巡天望远镜",
+      "original": "PLATO",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "MB",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/plato/plato.obj",
+      "directory": "https://scifleet.esa.int/downloads/plato/",
+      "viewer": "https://scifleet.esa.int/model/plato/",
+      "bytes": 6095028,
+      "preview": "/images/esa-fleet-v25/plato.webp",
+      "previewSource": "https://scifleet.esa.int/assets/plato.png",
+      "previewSourcePixels": [
+        1024,
+        512
+      ],
+      "previewSourceSha256": "5d943f34b6c93eca5b734d1d3e59cd514d907ecdb01cf5a7c519b24035ccd242",
+      "previewSha256": "a0de364e0e25b507c6d136e345f0867995fa29d9ab45422f1b0c8f1835111914"
+    },
+    {
+      "id": "comet_interceptor",
+      "name": "彗星拦截者",
+      "original": "Comet Interceptor",
+      "group": "行星与小天体",
+      "kind": "组合构型",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "MB",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/comet_interceptor/comet_interceptor.obj",
+      "directory": "https://scifleet.esa.int/downloads/comet_interceptor/",
+      "viewer": "https://scifleet.esa.int/model/comet_interceptor/",
+      "bytes": 18706795,
+      "preview": "/images/esa-fleet-v25/comet_interceptor.webp",
+      "previewSource": "https://scifleet.esa.int/assets/comet_interceptor.png",
+      "previewSourcePixels": [
+        1024,
+        512
+      ],
+      "previewSourceSha256": "2590fdd412c4a7f135b0a492b5f0ebc11b8279799fca9a39d6a415111530ac50",
+      "previewSha256": "d27c254a3c59e986bc31d41ce496f1b2dfb5f858b9c9f4a1361543152e2ce206"
+    },
+    {
+      "id": "bepi_mcs",
+      "name": "BepiColombo 巡航组合体",
+      "original": "BepiColombo",
+      "group": "行星与小天体",
+      "kind": "组合构型",
+      "parent": null,
+      "formats": [
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/bepi_mcs/bepi_mcs.obj",
+      "directory": "https://scifleet.esa.int/downloads/bepi_mcs/",
+      "viewer": "https://scifleet.esa.int/model/bepi_mcs/",
+      "bytes": 21035739,
+      "localVehicle": "bepicolombo",
+      "preview": "/images/esa-fleet-v25/bepi_mcs.webp",
+      "previewSource": "https://scifleet.esa.int/assets/bepi_mcs.feae51fa.png",
+      "previewSourcePixels": [
+        903,
+        657
+      ],
+      "previewSourceSha256": "feae51fa8f5b20e4ca6302ac08af48822bcd8cd062dd84f38837cfae57e51f47",
+      "previewSha256": "8e40b95b8b3160ad8a41802e519275451e481555d7313d4132807e450961d7dc"
+    },
+    {
+      "id": "bepi_mmo",
+      "name": "澪号水星磁层轨道器",
+      "original": "Mercury Magnetospheric Orbiter",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "bepi_mcs",
+      "formats": [
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/bepi_mmo/bepi_mmo.obj",
+      "directory": "https://scifleet.esa.int/downloads/bepi_mmo/",
+      "viewer": "https://scifleet.esa.int/model/bepi_mmo/",
+      "bytes": 3101493,
+      "preview": "/images/esa-fleet-v25/bepi_mmo.webp",
+      "previewSource": "https://scifleet.esa.int/assets/bepi_mmo.70530208.png",
+      "previewSourcePixels": [
+        1405,
+        198
+      ],
+      "previewSourceSha256": "705302081382a694dc6c4f5da8e0526bba7ca0bddca1d877d0220948624cb62c",
+      "previewSha256": "906bbb5e23acc2a230d67f540f7d5d721d3add6fa315c450798ac7c8a1f9b80c"
+    },
+    {
+      "id": "bepi_mpo",
+      "name": "水星行星轨道器",
+      "original": "Mercury Planetary Orbiter",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "bepi_mcs",
+      "formats": [
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/bepi_mpo/bepi_mpo.obj",
+      "directory": "https://scifleet.esa.int/downloads/bepi_mpo/",
+      "viewer": "https://scifleet.esa.int/model/bepi_mpo/",
+      "bytes": 3781194,
+      "preview": "/images/esa-fleet-v25/bepi_mpo.webp",
+      "previewSource": "https://scifleet.esa.int/assets/bepi_mpo.c8b86a0a.png",
+      "previewSourcePixels": [
+        377,
+        664
+      ],
+      "previewSourceSha256": "c8b86a0a9aeb91495d00d00d12b700f2c34c700f9c97ea4e9fad34dc241ef343",
+      "previewSha256": "30f6f88a78a60ef846ae2f507d0814aabf99ce9743f6703149b4beec8eaf9d87"
+    },
+    {
+      "id": "bepi_mtm",
+      "name": "水星转移模块",
+      "original": "Mercury Transport Module",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "bepi_mcs",
+      "formats": [
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/bepi_mtm/bepi_mtm.obj",
+      "directory": "https://scifleet.esa.int/downloads/bepi_mtm/",
+      "viewer": "https://scifleet.esa.int/model/bepi_mtm/",
+      "bytes": 3219523,
+      "preview": "/images/esa-fleet-v25/bepi_mtm.webp",
+      "previewSource": "https://scifleet.esa.int/assets/bepi_mtm.68ef31ef.png",
+      "previewSourcePixels": [
+        1412,
+        166
+      ],
+      "previewSourceSha256": "68ef31efa6a5ffd107336ecd68df69c36669ac0f6ff007e413f5b62ff7290183",
+      "previewSha256": "e6dc3e274239f9d27b5a8e0a637d2d7815792f24591bf086ba443288462f2a59"
+    },
+    {
+      "id": "cassini",
+      "name": "卡西尼轨道器",
+      "original": "Cassini",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "cassini_huygens",
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ",
+        "3D_PRINT"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/cassini/cassini.obj",
+      "directory": "https://scifleet.esa.int/downloads/cassini/",
+      "viewer": "https://scifleet.esa.int/model/cassini/",
+      "bytes": 1815270,
+      "localVehicle": "cassini",
+      "preview": "/images/esa-fleet-v25/cassini.webp",
+      "previewSource": "https://scifleet.esa.int/assets/cassini.96099312.png",
+      "previewSourcePixels": [
+        411,
+        713
+      ],
+      "previewSourceSha256": "9609931236cda3cdf094b068aaa4a648e78a8309a11d4ab7d2ae831ef4666c75",
+      "previewSha256": "5e8c098497a781e551d57c376781dcea813187857c28b282ad3454950643d07a"
+    },
+    {
+      "id": "cassini_huygens",
+      "name": "卡西尼—惠更斯组合体",
+      "original": "Cassini-Huygens",
+      "group": "行星与小天体",
+      "kind": "组合构型",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/cassini_huygens/cassini_huygens.obj",
+      "directory": "https://scifleet.esa.int/downloads/cassini_huygens/",
+      "viewer": "https://scifleet.esa.int/model/cassini_huygens/",
+      "bytes": 1873417,
+      "localVehicle": "cassini",
+      "preview": "/images/esa-fleet-v25/cassini_huygens.webp",
+      "previewSource": "https://scifleet.esa.int/assets/cassini_huygens.ca02b532.png",
+      "previewSourcePixels": [
+        952,
+        1313
+      ],
+      "previewSourceSha256": "ca02b532c2ef1f5954220bbc51390886835e35d27b694d2a0feb5b083efb8559",
+      "previewSha256": "85f259f5323c41f6278cc2bae4a87cde58ca58a15cc04f4e9e47cdac193f7ec5"
+    },
+    {
+      "id": "cheops",
+      "name": "CHEOPS 系外行星望远镜",
+      "original": "Cheops",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "FBX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/cheops/cheops.obj",
+      "directory": "https://scifleet.esa.int/downloads/cheops/",
+      "viewer": "https://scifleet.esa.int/model/cheops/",
+      "bytes": 544495,
+      "preview": "/images/esa-fleet-v25/cheops.webp",
+      "previewSource": "https://scifleet.esa.int/assets/cheops.d4de879f.png",
+      "previewSourcePixels": [
+        355,
+        404
+      ],
+      "previewSourceSha256": "d4de879fbb0abc08cd02378b495971c596264bb6ef463f369c84a13a64c38c6f",
+      "previewSha256": "736202e2f9ea445b74d59f60a3309865ff09129bbfea5d6930e1a7d0f28fe1a7"
+    },
+    {
+      "id": "cluster",
+      "name": "Cluster 星簇探测器",
+      "original": "Cluster",
+      "group": "日地空间",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/cluster/cluster.obj",
+      "directory": "https://scifleet.esa.int/downloads/cluster/",
+      "viewer": "https://scifleet.esa.int/model/cluster/",
+      "bytes": 4743276,
+      "preview": "/images/esa-fleet-v25/cluster.webp",
+      "previewSource": "https://scifleet.esa.int/assets/cluster.091835b1.png",
+      "previewSourcePixels": [
+        2906,
+        772
+      ],
+      "previewSourceSha256": "091835b14cee47836c2d33492205c96639f27431f538b3d62a327b19897044f1",
+      "previewSha256": "395f2b1f4a4a2421e0f40ab2359cc674cde9f921a1f8a0784b97ecbd3c42cf4e"
+    },
+    {
+      "id": "double_star",
+      "name": "地球空间双星计划",
+      "original": "Double Star",
+      "group": "日地空间",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/double_star/double_star.obj",
+      "directory": "https://scifleet.esa.int/downloads/double_star/",
+      "viewer": "https://scifleet.esa.int/model/double_star/",
+      "bytes": 1098854,
+      "preview": "/images/esa-fleet-v25/double_star.webp",
+      "previewSource": "https://scifleet.esa.int/assets/double_star.018fe4d9.png",
+      "previewSourcePixels": [
+        988,
+        547
+      ],
+      "previewSourceSha256": "018fe4d9fbd06849575f008b76757a280e8e764194bb3f6930855453e6bed952",
+      "previewSha256": "4d2d1d59451bd93ad4c7f9c0453f6a2b5499a833634fad745fafbace0d11cafb"
+    },
+    {
+      "id": "edm",
+      "name": "火星进入与下降验证舱",
+      "original": "Entry & Descent Module 2016",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "tgo_edm",
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/edm/edm.obj",
+      "directory": "https://scifleet.esa.int/downloads/edm/",
+      "viewer": "https://scifleet.esa.int/model/edm/",
+      "bytes": 35031,
+      "preview": "/images/esa-fleet-v25/edm.webp",
+      "previewSource": "https://scifleet.esa.int/assets/edm.8c17fd76.png",
+      "previewSourcePixels": [
+        647,
+        299
+      ],
+      "previewSourceSha256": "8c17fd76fee371c464e0a6bfcdb5ae4ae873c7091188762f1890124079a39414",
+      "previewSha256": "c19a4d08feadba4cf26d62bc5bd60699347bbe3dcd7b2b25a063c562f4cd5ecf"
+    },
+    {
+      "id": "euclid",
+      "name": "欧几里得空间望远镜",
+      "original": "Euclid",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/euclid/euclid.obj",
+      "directory": "https://scifleet.esa.int/downloads/euclid/",
+      "viewer": "https://scifleet.esa.int/model/euclid/",
+      "bytes": 13593589,
+      "localVehicle": "euclid",
+      "preview": "/images/esa-fleet-v25/euclid.webp",
+      "previewSource": "https://scifleet.esa.int/assets/euclid.e7389a0f.png",
+      "previewSourcePixels": [
+        525,
+        837
+      ],
+      "previewSourceSha256": "e7389a0f3e3f1c400ae0da27a856e09b5b4f40b8b502b86e577c63eaf6b9445e",
+      "previewSha256": "0ed5b61d0c70714116483ab6739ad48749cba672cf80b26cdee1ee6aa552da20"
+    },
+    {
+      "id": "exomars_rsp",
+      "name": "ExoMars 火星车与地面平台方案",
+      "original": "Exomars RSP",
+      "group": "行星与小天体",
+      "kind": "组合构型",
+      "parent": null,
+      "formats": [
+        "COSMOGRAPHIA",
+        "FBX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/exomars_rsp/exomars_rsp.obj",
+      "directory": "https://scifleet.esa.int/downloads/exomars_rsp/",
+      "viewer": "https://scifleet.esa.int/model/exomars_rsp/",
+      "bytes": 11031101,
+      "preview": "/images/esa-fleet-v25/exomars_rsp.webp",
+      "previewSource": "https://scifleet.esa.int/assets/exomars_rsp.b36c1341.png",
+      "previewSourcePixels": [
+        1000,
+        640
+      ],
+      "previewSourceSha256": "b36c13413a7798bae197dea437f9e2e38bf4a6f9d68a01f1418ad99f538d200a",
+      "previewSha256": "8de26508c58999174d9c99d53a47ee862a3a53863b72359b49e2dfad1ca92b59"
+    },
+    {
+      "id": "gaia",
+      "name": "盖亚天体测量卫星",
+      "original": "Gaia",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "FBX",
+        "MAX",
+        "COSMOGRAPHIA",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/gaia/gaia.obj",
+      "directory": "https://scifleet.esa.int/downloads/gaia/",
+      "viewer": "https://scifleet.esa.int/model/gaia/",
+      "bytes": 4222205,
+      "localVehicle": "gaia",
+      "preview": "/images/esa-fleet-v25/gaia.webp",
+      "previewSource": "https://scifleet.esa.int/assets/gaia.73c2a91d.png",
+      "previewSourcePixels": [
+        854,
+        427
+      ],
+      "previewSourceSha256": "73c2a91dbaa067677ea66f1b75803030ec1301e220cbe15deb8ebe78ad2396d1",
+      "previewSha256": "40f455c3ab5624a0a2b94cf6f97edb46ad678c203c421610067852cdb636beb5"
+    },
+    {
+      "id": "giotto",
+      "name": "乔托彗星探测器",
+      "original": "Giotto",
+      "group": "行星与小天体",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/giotto/giotto.obj",
+      "directory": "https://scifleet.esa.int/downloads/giotto/",
+      "viewer": "https://scifleet.esa.int/model/giotto/",
+      "bytes": 622668,
+      "preview": "/images/esa-fleet-v25/giotto.webp",
+      "previewSource": "https://scifleet.esa.int/assets/giotto.e2ae6391.png",
+      "previewSourcePixels": [
+        410,
+        673
+      ],
+      "previewSourceSha256": "e2ae6391a5e2f4add743d5bff5186319e526a8905f8fd6b206055772e13aef7c",
+      "previewSha256": "15a9b8768793bd9d9155d8a7ee830c31b700555da2538e9ba9ab3b16bb4cf137"
+    },
+    {
+      "id": "herschel",
+      "name": "赫歇尔空间天文台",
+      "original": "Herschel",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/herschel/herschel.obj",
+      "directory": "https://scifleet.esa.int/downloads/herschel/",
+      "viewer": "https://scifleet.esa.int/model/herschel/",
+      "bytes": 734825,
+      "localVehicle": "herschel",
+      "preview": "/images/esa-fleet-v25/herschel.webp",
+      "previewSource": "https://scifleet.esa.int/assets/herschel.1518e82a.png",
+      "previewSourcePixels": [
+        427,
+        837
+      ],
+      "previewSourceSha256": "1518e82ae105fe4d3e89417a993383d75ef1466563e8102db38c51ae021088da",
+      "previewSha256": "4e385d8daf8de3fecb1e5df09841d4e0520ff3856b9c805f8eb020870ff4ed55"
+    },
+    {
+      "id": "huygens",
+      "name": "惠更斯进入组件",
+      "original": "Huygens Entry Assembly",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "cassini_huygens",
+      "formats": [
+        "BLEND",
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/huygens/huygens.obj",
+      "directory": "https://scifleet.esa.int/downloads/huygens/",
+      "viewer": "https://scifleet.esa.int/model/huygens/",
+      "bytes": 61076,
+      "localVehicle": "huygens",
+      "preview": "/images/esa-fleet-v25/huygens.webp",
+      "previewSource": "https://scifleet.esa.int/assets/huygens.67fd0b30.png",
+      "previewSourcePixels": [
+        599,
+        246
+      ],
+      "previewSourceSha256": "67fd0b306053b6c68be358f389789de429058203d1011515b97fa6367565e7b5",
+      "previewSha256": "49a5e7f0c686041ec4f15b7a53b2a10da7acabe345afb72d0aff865d48b407e1"
+    },
+    {
+      "id": "huygens_in",
+      "name": "惠更斯下降舱",
+      "original": "Huygens Descent Module",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "cassini_huygens",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "MAX",
+        "COSMOGRAPHIA"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/huygens_in/huygens_in.obj",
+      "directory": "https://scifleet.esa.int/downloads/huygens_in/",
+      "viewer": "https://scifleet.esa.int/model/huygens_in/",
+      "bytes": 4771233,
+      "localVehicle": "huygens",
+      "preview": "/images/esa-fleet-v25/huygens_in.webp",
+      "previewSource": "https://scifleet.esa.int/assets/huygens_in.cf793e0d.png",
+      "previewSourcePixels": [
+        1000,
+        640
+      ],
+      "previewSourceSha256": "cf793e0da8939b2b28c08432932a88d70179b47143544eaad89ee8fd82261b88",
+      "previewSha256": "63ffa609587d71485f0339d3093eb70b58654b4d20a80e6c788993120d88fc40"
+    },
+    {
+      "id": "huygens_pc",
+      "name": "惠更斯稳定伞",
+      "original": "Huygens Stabilizer Parachute",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "cassini_huygens",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "MAX",
+        "COSMOGRAPHIA"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/huygens_pc/huygens_pc.obj",
+      "directory": "https://scifleet.esa.int/downloads/huygens_pc/",
+      "viewer": "https://scifleet.esa.int/model/huygens_pc/",
+      "bytes": 4874543,
+      "localVehicle": "huygens",
+      "preview": "/images/esa-fleet-v25/huygens_pc.webp",
+      "previewSource": "https://scifleet.esa.int/assets/huygens_pc.6bb055fc.png",
+      "previewSourcePixels": [
+        1000,
+        640
+      ],
+      "previewSourceSha256": "6bb055fc01d3a5c94b0ee1070effe8d15af17634715a81fc62cdab9b09003e74",
+      "previewSha256": "5b029486814f97b7fa1c897ad05d2b4aab39785e41e2ad2e4978bcd3e1a44faf"
+    },
+    {
+      "id": "integral",
+      "name": "INTEGRAL 伽马射线天文台",
+      "original": "Integral",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "FBX",
+        "MAX",
+        "COSMOGRAPHIA",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/integral/integral.obj",
+      "directory": "https://scifleet.esa.int/downloads/integral/",
+      "viewer": "https://scifleet.esa.int/model/integral/",
+      "bytes": 4412589,
+      "preview": "/images/esa-fleet-v25/integral.webp",
+      "previewSource": "https://scifleet.esa.int/assets/integral.e44b30fc.png",
+      "previewSourcePixels": [
+        1200,
+        718
+      ],
+      "previewSourceSha256": "e44b30fc6576dbd7a96b0008c23b99a99bc282584f8b25856b3d7cbda8ed16d8",
+      "previewSha256": "fd416c5191466bacc7ee4093c4a77fd4ac090a1f4f8e41cfdb739cc79a23653a"
+    },
+    {
+      "id": "iso",
+      "name": "ISO 红外空间天文台",
+      "original": "Iso",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/iso/iso.obj",
+      "directory": "https://scifleet.esa.int/downloads/iso/",
+      "viewer": "https://scifleet.esa.int/model/iso/",
+      "bytes": 978963,
+      "preview": "/images/esa-fleet-v25/iso.webp",
+      "previewSource": "https://scifleet.esa.int/assets/iso.82c80273.png",
+      "previewSourcePixels": [
+        421,
+        873
+      ],
+      "previewSourceSha256": "82c80273efa1b98dd0fb0133653bc3e8b99902e28169f5210d12ea9bf7429dcd",
+      "previewSha256": "3bd6919558c0d448d2d2190374de76db48667156326d313d5664332ec42c2064"
+    },
+    {
+      "id": "juice",
+      "name": "木星冰卫星探测器",
+      "original": "Juice",
+      "group": "行星与小天体",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "FBX",
+        "COSMOGRAPHIA",
+        "MAX",
+        "OBJ",
+        "STL"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/juice/juice.obj",
+      "directory": "https://scifleet.esa.int/downloads/juice/",
+      "viewer": "https://scifleet.esa.int/model/juice/",
+      "bytes": 2654558,
+      "localVehicle": "juice",
+      "preview": "/images/esa-fleet-v25/juice.webp",
+      "previewSource": "https://scifleet.esa.int/assets/juice.5813ff2c.png",
+      "previewSourcePixels": [
+        2167,
+        657
+      ],
+      "previewSourceSha256": "5813ff2c48b132cbce799562448ae30357d85265602a594ac1ab2e1a9aae9309",
+      "previewSha256": "a3d8123de3af92f91eda2839507dddd91bf64ee99154cfbae8a6c3e8e48b0513"
+    },
+    {
+      "id": "lisa_pathfinder",
+      "name": "LISA 探路者",
+      "original": "Lisa pathfinder",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/lisa_pathfinder/lisa_pathfinder.obj",
+      "directory": "https://scifleet.esa.int/downloads/lisa_pathfinder/",
+      "viewer": "https://scifleet.esa.int/model/lisa_pathfinder/",
+      "bytes": 850893,
+      "preview": "/images/esa-fleet-v25/lisa_pathfinder.webp",
+      "previewSource": "https://scifleet.esa.int/assets/lisa_pathfinder.f62b2136.png",
+      "previewSourcePixels": [
+        460,
+        361
+      ],
+      "previewSourceSha256": "f62b2136ec16f159bf3d9bc6a4144fc3fca1eb25e6cc60428a35369273795b29",
+      "previewSha256": "9add8ff5f43e6fbbfee5690915c0edf4147be9bb3017974ee50617220624e1a6"
+    },
+    {
+      "id": "mars_express",
+      "name": "火星快车",
+      "original": "Mars Express",
+      "group": "行星与小天体",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/mars_express/mars_express.obj",
+      "directory": "https://scifleet.esa.int/downloads/mars_express/",
+      "viewer": "https://scifleet.esa.int/model/mars_express/",
+      "bytes": 3128910,
+      "localVehicle": "mars-express",
+      "preview": "/images/esa-fleet-v25/mars_express.webp",
+      "previewSource": "https://scifleet.esa.int/assets/mars_express.9bafc99c.png",
+      "previewSourcePixels": [
+        1527,
+        640
+      ],
+      "previewSourceSha256": "9bafc99c6c9600cc66bbe0f90a730271eb0665bd93eb0f0230428c8305603865",
+      "previewSha256": "5c24aa9e9ab3757620a5d3ad5ed3de81d382193160bc286f808da7fd4e82b9d3"
+    },
+    {
+      "id": "philae",
+      "name": "菲莱着陆器",
+      "original": "Philae",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "rosetta",
+      "formats": [
+        "BLEND",
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/philae/philae.obj",
+      "directory": "https://scifleet.esa.int/downloads/philae/",
+      "viewer": "https://scifleet.esa.int/model/philae/",
+      "bytes": 4295395,
+      "preview": "/images/esa-fleet-v25/philae.webp",
+      "previewSource": "https://scifleet.esa.int/assets/philae.653f68c7.png",
+      "previewSourcePixels": [
+        936,
+        505
+      ],
+      "previewSourceSha256": "653f68c78fb4d5136bcf0ce5ac995701d165795160c6be53696933f1ff730df9",
+      "previewSha256": "1840d6479cf9dbe1294cc9f4c702e4932feece4d2c8fd34e89e4c1d5b2b1d653"
+    },
+    {
+      "id": "planck",
+      "name": "普朗克空间天文台",
+      "original": "Planck",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/planck/planck.obj",
+      "directory": "https://scifleet.esa.int/downloads/planck/",
+      "viewer": "https://scifleet.esa.int/model/planck/",
+      "bytes": 819067,
+      "localVehicle": "planck",
+      "preview": "/images/esa-fleet-v25/planck.webp",
+      "previewSource": "https://scifleet.esa.int/assets/planck.375d4a0e.png",
+      "previewSourcePixels": [
+        525,
+        640
+      ],
+      "previewSourceSha256": "375d4a0e10cf2bdbbdbd9b6248a7fde3bfe4af3f0e3fc8a6f6cbbeb978fe05b3",
+      "previewSha256": "80c644521455a34f2db14f2b79d791e5217da7c90e6b54632a84661145092dac"
+    },
+    {
+      "id": "proba_2",
+      "name": "Proba-2 技术验证卫星",
+      "original": "Proba-2",
+      "group": "日地空间",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "FBX",
+        "MAX",
+        "COSMOGRAPHIA",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/proba_2/proba_2.obj",
+      "directory": "https://scifleet.esa.int/downloads/proba_2/",
+      "viewer": "https://scifleet.esa.int/model/proba_2/",
+      "bytes": 2766739,
+      "preview": "/images/esa-fleet-v25/proba_2.webp",
+      "previewSource": "https://scifleet.esa.int/assets/proba_2.0595423e.png",
+      "previewSourcePixels": [
+        1000,
+        640
+      ],
+      "previewSourceSha256": "0595423e870375d0cd09dd94f339f52ecfd9b9598b584c21794d9e949dbb311a",
+      "previewSha256": "7d03acbc9df6e7b09400647a78856fa018db442850223aef0d7db372976da818"
+    },
+    {
+      "id": "proba_3",
+      "name": "Proba-3 双星组合",
+      "original": "Proba-3",
+      "group": "日地空间",
+      "kind": "组合构型",
+      "parent": null,
+      "formats": [
+        "FBX",
+        "MAX",
+        "COSMOGRAPHIA",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/proba_3/proba_3.obj",
+      "directory": "https://scifleet.esa.int/downloads/proba_3/",
+      "viewer": "https://scifleet.esa.int/model/proba_3/",
+      "bytes": 7478804,
+      "preview": "/images/esa-fleet-v25/proba_3.webp",
+      "previewSource": "https://scifleet.esa.int/assets/proba_3.4aa0359a.png",
+      "previewSourcePixels": [
+        1000,
+        367
+      ],
+      "previewSourceSha256": "4aa0359ab8c74e451e29d303275d722206b480d467371a2b3a9e857db0dd06e0",
+      "previewSha256": "fb2f7a94b1d3eea4e51decfc0377e52fb3fa2699a5099be87a16384e52f26d2c"
+    },
+    {
+      "id": "proba_3_csc",
+      "name": "Proba-3 日冕仪卫星",
+      "original": "Proba 3 CSC",
+      "group": "日地空间",
+      "kind": "分离构型或部件",
+      "parent": "proba_3",
+      "formats": [
+        "FBX",
+        "MAX",
+        "COSMOGRAPHIA",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/proba_3_csc/proba_3_csc.obj",
+      "directory": "https://scifleet.esa.int/downloads/proba_3_csc/",
+      "viewer": "https://scifleet.esa.int/model/proba_3_csc/",
+      "bytes": 6022122,
+      "preview": "/images/esa-fleet-v25/proba_3_csc.webp",
+      "previewSource": "https://scifleet.esa.int/assets/proba_3_csc.9335cf6e.png",
+      "previewSourcePixels": [
+        787,
+        640
+      ],
+      "previewSourceSha256": "9335cf6e36a3620c1d02a12634e370abc612a24ae939a4e6aa936d9e412c6141",
+      "previewSha256": "cc579a8fcd83fae3dcbf84aabe32e64e01757e461550f6defb5d20bc44624802"
+    },
+    {
+      "id": "proba_3_osc",
+      "name": "Proba-3 遮光卫星",
+      "original": "Proba 3 OSC",
+      "group": "日地空间",
+      "kind": "分离构型或部件",
+      "parent": "proba_3",
+      "formats": [
+        "FBX",
+        "MAX",
+        "COSMOGRAPHIA",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/proba_3_osc/proba_3_osc.obj",
+      "directory": "https://scifleet.esa.int/downloads/proba_3_osc/",
+      "viewer": "https://scifleet.esa.int/model/proba_3_osc/",
+      "bytes": 1302478,
+      "preview": "/images/esa-fleet-v25/proba_3_osc.webp",
+      "previewSource": "https://scifleet.esa.int/assets/proba_3_osc.707f24a2.png",
+      "previewSourcePixels": [
+        687,
+        640
+      ],
+      "previewSourceSha256": "707f24a241cd9b4402a518701992eb8469ef4b4c1651eaa58f4837ff78d87716",
+      "previewSha256": "85f897e06b620dcdd3b6187291f8812c7ad9ada1621ea75906c80e093206f675"
+    },
+    {
+      "id": "rosetta",
+      "name": "罗塞塔与菲莱组合体",
+      "original": "Rosetta",
+      "group": "行星与小天体",
+      "kind": "组合构型",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ",
+        "3D_PRINT"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/rosetta/rosetta.obj",
+      "directory": "https://scifleet.esa.int/downloads/rosetta/",
+      "viewer": "https://scifleet.esa.int/model/rosetta/",
+      "bytes": 9483984,
+      "localVehicle": "rosetta",
+      "preview": "/images/esa-fleet-v25/rosetta.webp",
+      "previewSource": "https://scifleet.esa.int/assets/rosetta.c34b8610.png",
+      "previewSourcePixels": [
+        1724,
+        345
+      ],
+      "previewSourceSha256": "c34b8610b39cb531179a84c6c386c4d92e9d4100d80e56bdbcb37ffc62658f97",
+      "previewSha256": "711580be61290573f6083bbb7ead24550c77a683424fc20dc5ea361221de1b76"
+    },
+    {
+      "id": "rosetta_sc",
+      "name": "罗塞塔母船",
+      "original": "Rosetta S/C",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "rosetta",
+      "formats": [
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/rosetta_sc/rosetta_sc.obj",
+      "directory": "https://scifleet.esa.int/downloads/rosetta_sc/",
+      "viewer": "https://scifleet.esa.int/model/rosetta_sc/",
+      "bytes": 5429651,
+      "localVehicle": "rosetta",
+      "preview": "/images/esa-fleet-v25/rosetta_sc.webp",
+      "previewSource": "https://scifleet.esa.int/assets/rosetta_sc.2543bc1b.png",
+      "previewSourcePixels": [
+        1416,
+        411
+      ],
+      "previewSourceSha256": "2543bc1b58beb16802b2749d974a496bbcc843a926ac70d723fd9b400d129984",
+      "previewSha256": "fa56d08184f689402c46625700de140c58927df37e08ea32d762d2f25f76f281"
+    },
+    {
+      "id": "schiaparelli",
+      "name": "斯基亚帕雷利着陆验证器",
+      "original": "Schiaparelli",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "tgo_edm",
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/schiaparelli/schiaparelli.obj",
+      "directory": "https://scifleet.esa.int/downloads/schiaparelli/",
+      "viewer": "https://scifleet.esa.int/model/schiaparelli/",
+      "bytes": 564713,
+      "preview": "/images/esa-fleet-v25/schiaparelli.webp",
+      "previewSource": "https://scifleet.esa.int/assets/schiaparelli.8a6bc984.png",
+      "previewSourcePixels": [
+        584,
+        386
+      ],
+      "previewSourceSha256": "8a6bc984b6f137e8d459f1b9e4fdb6bc2ff96852667c0b07d2b525aba335e437",
+      "previewSha256": "96fd196c4441b2b1baef201237c3e5c2292087441f2d69936676adbe62729d6e"
+    },
+    {
+      "id": "smart_1",
+      "name": "SMART-1 月球探测器",
+      "original": "Smart-1",
+      "group": "行星与小天体",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/smart_1/smart_1.obj",
+      "directory": "https://scifleet.esa.int/downloads/smart_1/",
+      "viewer": "https://scifleet.esa.int/model/smart_1/",
+      "bytes": 3536313,
+      "preview": "/images/esa-fleet-v25/smart_1.webp",
+      "previewSource": "https://scifleet.esa.int/assets/smart_1.4a3c3b38.png",
+      "previewSourcePixels": [
+        1396,
+        361
+      ],
+      "previewSourceSha256": "4a3c3b38ff651b19cb4552621a7872d5685f6e6b3beb6de64e451db81c3d8d6e",
+      "previewSha256": "94c20d4b011be8402f45f06c45b0c576b377d272c5feb45931e8898ee7a890cb"
+    },
+    {
+      "id": "soho",
+      "name": "SOHO 日地天文台",
+      "original": "Soho",
+      "group": "日地空间",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ",
+        "3D_PRINT"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/soho/soho.obj",
+      "directory": "https://scifleet.esa.int/downloads/soho/",
+      "viewer": "https://scifleet.esa.int/model/soho/",
+      "bytes": 1808952,
+      "preview": "/images/esa-fleet-v25/soho.webp",
+      "previewSource": "https://scifleet.esa.int/assets/soho.4c1e87a5.png",
+      "previewSourcePixels": [
+        1182,
+        575
+      ],
+      "previewSourceSha256": "4c1e87a5447dbef0f90c2cdef5a42ffcb6678605b2bd2396d139318a737ec1b4",
+      "previewSha256": "6ced0ef601aaef7b60aef3380cc9f350789800f89957c9b17abe84cfa5ca42fa"
+    },
+    {
+      "id": "solar_orbiter",
+      "name": "太阳轨道器",
+      "original": "Solar Orbiter",
+      "group": "日地空间",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MB",
+        "OBJ",
+        "STL"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/solar_orbiter/solar_orbiter.obj",
+      "directory": "https://scifleet.esa.int/downloads/solar_orbiter/",
+      "viewer": "https://scifleet.esa.int/model/solar_orbiter/",
+      "bytes": 1171970,
+      "preview": "/images/esa-fleet-v25/solar_orbiter.webp",
+      "previewSource": "https://scifleet.esa.int/assets/solar_orbiter.c38a870a.png",
+      "previewSourcePixels": [
+        1823,
+        542
+      ],
+      "previewSourceSha256": "c38a870ae91bc6622e765720b7f94d23a6efff95b2ae38c7e8984b4980c6573f",
+      "previewSha256": "95347f891acc848ae31709c21be23b62d54280e1ba9a4a11c176f0d8228c753d"
+    },
+    {
+      "id": "tgo_edm",
+      "name": "ExoMars 微量气体轨道器与着陆器",
+      "original": "ExoMars TGO",
+      "group": "行星与小天体",
+      "kind": "组合构型",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "COSMOGRAPHIA",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/tgo_edm/tgo_edm.obj",
+      "directory": "https://scifleet.esa.int/downloads/tgo_edm/",
+      "viewer": "https://scifleet.esa.int/model/tgo_edm/",
+      "bytes": 1946051,
+      "preview": "/images/esa-fleet-v25/tgo_edm.webp",
+      "previewSource": "https://scifleet.esa.int/assets/tgo_edm.eccf7bb6.png",
+      "previewSourcePixels": [
+        1200,
+        560
+      ],
+      "previewSourceSha256": "eccf7bb676c94d9092827647131a51c5d3c899ab3a1e119f923f10f71a479dff",
+      "previewSha256": "dfd0106b1f84d1df6211d3181ce3e9c3e4e8989d9c5367cf2a33c3c5ecbe1bae"
+    },
+    {
+      "id": "trace_gas_orbiter",
+      "name": "微量气体轨道器",
+      "original": "Trace Gas Orbiter",
+      "group": "行星与小天体",
+      "kind": "分离构型或部件",
+      "parent": "tgo_edm",
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/trace_gas_orbiter/trace_gas_orbiter.obj",
+      "directory": "https://scifleet.esa.int/downloads/trace_gas_orbiter/",
+      "viewer": "https://scifleet.esa.int/model/trace_gas_orbiter/",
+      "bytes": 1901857,
+      "preview": "/images/esa-fleet-v25/trace_gas_orbiter.webp",
+      "previewSource": "https://scifleet.esa.int/assets/trace_gas_orbiter.e419913f.png",
+      "previewSourcePixels": [
+        888,
+        584
+      ],
+      "previewSourceSha256": "e419913f8c72d50242fa2e63bd7943347b289b532fb583c0495876a7e1bb873e",
+      "previewSha256": "bbcce35466ee1238398ff14d54da72246a992cd0d1029d00ef4f1ec3e4925cca"
+    },
+    {
+      "id": "ulysses",
+      "name": "尤利西斯太阳探测器",
+      "original": "Ulysses",
+      "group": "日地空间",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/ulysses/ulysses.obj",
+      "directory": "https://scifleet.esa.int/downloads/ulysses/",
+      "viewer": "https://scifleet.esa.int/model/ulysses/",
+      "bytes": 424967,
+      "preview": "/images/esa-fleet-v25/ulysses.webp",
+      "previewSource": "https://scifleet.esa.int/assets/ulysses.5e4bcee2.png",
+      "previewSourcePixels": [
+        1199,
+        1001
+      ],
+      "previewSourceSha256": "5e4bcee2a85788ad663c78ea253bbe4619d4ca1c18a1dd7a10c09f8ea4e9bc68",
+      "previewSha256": "f8d41818fde825c6b3131a1e550635f451e38900abb0337e24e0e34866a1c4b8"
+    },
+    {
+      "id": "venus_express",
+      "name": "金星快车",
+      "original": "Venus Express",
+      "group": "行星与小天体",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "BLEND",
+        "FBX",
+        "MAX",
+        "OBJ"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/venus_express/venus_express.obj",
+      "directory": "https://scifleet.esa.int/downloads/venus_express/",
+      "viewer": "https://scifleet.esa.int/model/venus_express/",
+      "bytes": 15116323,
+      "localVehicle": "venus-express",
+      "preview": "/images/esa-fleet-v25/venus_express.webp",
+      "previewSource": "https://scifleet.esa.int/assets/venus_express.f51e57ae.png",
+      "previewSourcePixels": [
+        952,
+        427
+      ],
+      "previewSourceSha256": "f51e57ae94d05a00bcd281b984eeb3a7a4ed9e208befdf3addbe4c98238c4c32",
+      "previewSha256": "0ac960ea881d931686b5b6b1da2e0929e963991322fcf2bba42ae34c95db6c06"
+    },
+    {
+      "id": "xmm_newton",
+      "name": "XMM-牛顿 X 射线天文台",
+      "original": "XMM-newton",
+      "group": "空间天文",
+      "kind": "飞行器",
+      "parent": null,
+      "formats": [
+        "FBX",
+        "MAX",
+        "COSMOGRAPHIA",
+        "OBJ",
+        "STL"
+      ],
+      "obj": "https://scifleet.esa.int/downloads/xmm_newton/xmm_newton.obj",
+      "directory": "https://scifleet.esa.int/downloads/xmm_newton/",
+      "viewer": "https://scifleet.esa.int/model/xmm_newton/",
+      "bytes": 1653858,
+      "preview": "/images/esa-fleet-v25/xmm_newton.webp",
+      "previewSource": "https://scifleet.esa.int/assets/xmm_newton.49baba6b.png",
+      "previewSourcePixels": [
+        952,
+        295
+      ],
+      "previewSourceSha256": "49baba6bc752c0e5b233cba857d1d210972e87ead5adbd1cd1ecffcec196519b",
+      "previewSha256": "ef229bf9998f64ea88625f27e9c70758afeb49b3d051a626fd48cf8ce55a5b3a"
+    }
+  ],
+  "previewCredit": "ESA / ESAC · ESA Science Satellite Fleet。各条预览由机构针对该构型发布的渲染图按原比例转为 WebP，保留原画幅。"
+}

@@ -14,6 +14,8 @@ export interface AgencyObject {
   blob: string
   previewBlob: string
   local?: string
+  missionId?: string
+  previewKind?: string
 }
 export interface AgencyCollection {
   revision: string
@@ -23,6 +25,7 @@ export interface AgencyCollection {
   entries: AgencyObject[]
 }
 import collection from '../research/nasa-model-collection-v24.json'
-export const agencyCollection: AgencyCollection = collection
+import additions from '../research/nasa-missions-v25.json'
+export const agencyCollection: AgencyCollection = { ...collection, entries: [...collection.entries, ...additions.entries] }
 export const objectAddress = (id: string) =>
   '#/vehicles?exhibit=external&object=' + encodeURIComponent(id)
