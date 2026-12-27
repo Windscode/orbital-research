@@ -1,21 +1,35 @@
 import type { ArticleProps } from './ReaderArticle'
 import SourceLinks from './SourceLinks'
 import type { Resource } from './types'
-import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, BookOpen, ExternalLink } from 'lucide-react'
 import DataStudyLink from './DataStudyLink'
 import WorkedExampleLinks from './WorkedExampleLinks'
 import UsageEvidence from './UsageEvidence'
 import ToolReview from './ToolReview'
 import { comparisons } from './softwareComparisons'
-import { FieldNoteEntry } from './SoftwareFieldDesk'
+import { fieldHref, fieldNoteFor } from './softwareFieldIndex'
+import './software-field.css'
+
+function FieldNoteEntry({ id }: { id: string }) {
+  const note = fieldNoteFor(id)
+  return note ? (
+    <a className="field-entry" href={fieldHref(id)}>
+      <BookOpen size={17} />
+      <span>
+        <small>工程实例</small>
+        <strong>{note.caseTitle}</strong>
+      </span>
+    </a>
+  ) : null
+}
 export function ResourceExtras({
   resource,
   resources,
   onRead,
 }: {
   resource: Resource
-  resources: Resource[]
-  onRead: (r: Resource) => void
+  resources: Pick<Resource, 'id' | 'title'>[]
+  onRead: (r: Pick<Resource, 'id'>) => void
 }) {
   return (
     <>
@@ -116,7 +130,7 @@ export default function ResourceArticle({
   setDetail,
 }: ArticleProps) {
   if (detail.kind !== 'resource') return null
-  const { resources } = data
+  const resources = Object.values(data.references).filter(r => r.kind === 'resource')
   const comparison = comparisons.find(c=>c.tools.includes(detail.item.id))
   return (
     <>

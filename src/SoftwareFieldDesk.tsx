@@ -3,7 +3,7 @@ import { BookOpen, CheckCheck, Download, ExternalLink, FileInput, Wrench } from 
 import { assetUrl } from './assetUrl'
 import { fieldHref, fieldNotes, type SoftwareFieldNote } from './softwareFieldData'
 import { items as plates, plateAddress } from './instrumentPlates'
-import type { Resource } from './types'
+import type { BenchTool } from './directoryData'
 import FieldSample from './SoftwareFieldSample'
 import './software-field.css'
 import './field/desk.css'
@@ -19,18 +19,6 @@ function currentStep(): Step {
   const s = new URLSearchParams(location.hash.split('?')[1]).get('step')
   return tabs.find((t) => t.id === s)?.id || 'input'
 }
-export function FieldNoteEntry({ id }: { id: string }) {
-  const note = fieldNotes.find((n) => n.id === id)
-  return note ? (
-    <a className="field-entry" href={fieldHref(id)}>
-      <BookOpen size={17} />
-      <span>
-        <small>工程实例</small>
-        <strong>{note.caseTitle}</strong>
-      </span>
-    </a>
-  ) : null
-}
 export default function SoftwareFieldDesk({
   id,
   resources,
@@ -38,9 +26,9 @@ export default function SoftwareFieldDesk({
   onRead,
 }: {
   id: string
-  resources: Resource[]
+  resources: BenchTool[]
   navigation: React.ReactNode
-  onRead: (r: Resource) => void
+  onRead: (r: BenchTool) => void
 }) {
   const note = fieldNotes.find((x) => x.id === id) || fieldNotes[0]
   const [step, setStep] = useState<Step>(currentStep)

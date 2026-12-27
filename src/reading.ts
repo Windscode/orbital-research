@@ -43,6 +43,12 @@ export function researchHash(page:string,detail:ReaderTarget|null,context=''){
   if(detail)params.set('read',detail.kind==='about'?'about':`${detail.kind}/${detail.item.id}`);
   return `#/${page}${params.size?'?'+params.toString():''}`;
 }
+// Keep the full context for browser history only. Sharing an article must not
+// reveal the reader's search, filters or the experiment they opened it from.
+const articlePages={lesson:'knowledge',resource:'resources',vehicle:'vehicles',briefing:'intelligence',about:'home'};
+export function sharedArticleHash(detail:ReaderTarget){
+  return researchHash(articlePages[detail.kind],detail);
+}
 export function findResearchDetail(hash:string,data:{lessons:Lesson[];resources:Resource[];vehicles:Vehicle[];briefings:Briefing[]}):Detail|null{
   const {read}=parseResearchHash(hash);if(read==='about')return {kind:'about'};
   const [kind,id,...extra]=read.split('/');if(extra.length)return null;

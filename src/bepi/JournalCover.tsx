@@ -1,4 +1,5 @@
 import {ArrowUpRight,Box,MoveRight} from 'lucide-react'
+import ProgressivePlate from '../ProgressivePlate'
 import {assetUrl} from '../assetUrl'
 
 export const sequences=[
@@ -21,6 +22,7 @@ export const sequences=[
 
 export default function JournalCover({sequence,choose}:{sequence:string|null;choose:(s:string)=>void}){
   const scene=sequences.find(row=>row.id===sequence)??sequences[4]
+  const base=assetUrl('/images/plates/'+scene.plate)
   const model='#/vehicles?model=bepicolombo&assembly='+scene.plate
   return <section aria-label="贝皮科伦坡号分离记录" className="mission-register">
    <header>
@@ -36,7 +38,10 @@ export default function JournalCover({sequence,choose}:{sequence:string|null;cho
    </div>
    <figure>
      <a href={model} aria-label={'打开三维模型，'+scene.label}>
-       <img src={assetUrl('/images/plates/'+scene.plate+'.webp')} fetchPriority="high" alt={scene.alt} width="1536" height="1024"/>
+       <ProgressivePlate src={base+'.webp'} preview={base+'-192.webp'}
+         srcSet={base+'-672.webp 672w, '+base+'.webp 1536w'}
+         sizes="(max-width: 800px) 95vw, (max-width: 1600px) 55vw, 880px"
+         alt={scene.alt} width={1536} height={1024} fallback="仍可打开三维模型"/>
        <span><Box size={16}/>三维查看</span>
      </a>
      <figcaption><strong>{scene.label}</strong><a href="#/research?view=bepi">构型示意 · 复核尺寸 <ArrowUpRight size={14}/></a></figcaption>

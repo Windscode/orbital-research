@@ -1,14 +1,16 @@
 // Keep the base page mounted when opening a reader or doing a full-text search.
 export const catalogRoutes = {
   none: [],
-  knowledge: ['lessons', 'graph', 'references', 'workflows'],
-  tools: ['resources', 'workflows'],
+  knowledge: ['lessonIndex', 'references', 'workflows'],
+  knowledgeGraph: ['lessonIndex', 'graph', 'references', 'workflows'],
+  tools: ['toolIndex', 'workflows'],
+  bench: ['benchTools', 'workflows'],
   plan: ['workflows', 'routeLinks'],
   routes: ['dossiers', 'workflows', 'routeLinks'],
   vehicles: [],
   intelligence: ['briefings'],
-  lesson: ['lessons', 'mediaItems', 'references', 'workflows', 'dossiers'],
-  resource: ['resources', 'references', 'workflows', 'dossiers'],
+  lesson: ['mediaItems', 'references', 'workflows', 'dossiers'],
+  resource: ['references', 'workflows', 'dossiers'],
   vehicle: ['references', 'workflows', 'dossiers'],
   briefing: ['briefings', 'references', 'dossiers'],
 } as const
@@ -34,12 +36,13 @@ export function pageCatalog(
   params: URLSearchParams,
   workflows?: readonly { id: string }[],
 ): CatalogRoute {
-  if (page === 'knowledge' || page === 'intelligence') return page
+  if (page === 'knowledge') return params.get('view') === 'graph' ? 'knowledgeGraph' : 'knowledge'
+  if (page === 'intelligence') return page
   if (page === 'resources') {
+    if (params.get('bench')) return 'bench'
     const id = params.get('plan')
     // An invalid plan URL falls back to the complete tools directory.
     return id &&
-      !params.get('bench') &&
       (!workflows || workflows.some((w) => w.id === id))
       ? 'plan'
       : 'tools'

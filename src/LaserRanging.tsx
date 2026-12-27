@@ -84,6 +84,7 @@ export default function LaserRanging() {
     </section>
     {station.id === 'simosato' ? <PulseWindow key={point.seconds} point={point} shots={data.full.shots}/> :
       <section className="slr-pulse-invite"><div><small>日本 · 下里测站</small><h3>从一个标准点追到单发回波</h3><p>下里的五个窗口分别收录 2、4、18、29 和 36 次回波。打开第三个窗口，可直接对照同一发射时刻的全速率记录和标准点。</p></div><button onClick={() => select('simosato',2,true)}>检查这 18 次回波 <ArrowDownRight size={16}/></button></section>}
+    <aside className="lab-observation-note"><div><small>保留当前标准点　/　{station.name} · {index+1}</small><h2>换一份轨道预报，距离会差多少？</h2><p>以 {clockTime(point.seconds,3)} UTC 为发射时刻，沿两条传播路径分别解算往返光时，查对流层和反射器的改正量。</p></div><a href={'#/research?view=slr-forecast&station='+station.id+'&point='+(index+1)}>核对预报 <ArrowUpRight size={15}/></a></aside>
     <StationComparison data={data} open={(id,i) => select(id,i,true)}/>
     <aside className="lab-observation-note"><div><small>LAGEOS-1 · 光学结构</small><h2>一束光如何返回测站？</h2><p>取球面上一枚 38.1 mm 的棱镜，改变光源方位，沿三个背面跟踪同一束光。</p></div><a href="#/lab?experiment=corner-cube">跟踪光路 <ArrowUpRight size={15}/></a></aside>
     <StationPositionCase/>

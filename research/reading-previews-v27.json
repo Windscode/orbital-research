@@ -1,8 +1,28 @@
 {
+  "change-3.webp": {
+    "source": "/images/fleet-v26/change-3.webp",
+    "input": "8a1dbf98e4e6f5cd63fdf0ed1a9d65d144c135da8ccadc9a46626424f5bdf788",
+    "output": "6d09e29d197476acd0d2d32dac7f98a25d8051edfc5d645af12581ad6fa3867e"
+  },
   "tianwen-1.webp": {
     "source": "/images/fleet-v26/tianwen-1.webp",
     "input": "87c8e01ff6b4af48d99214b48355d0f38891742912b9fbf756b9dce6b16dfce4",
     "output": "f4d692cb35a3c9583fe1bb1063df0c0c0019c98865ca180e43a853fc6235eb78"
+  },
+  "m1495619099lr-site.webp": {
+    "source": "/data/eclipse/m1495619099lr-site.png",
+    "input": "723fee8f3281601fb24c5c4bc9ede7e44e3854a77d0cd09a7b15a8164a290449",
+    "output": "93156e6c415f0645b14d220e64ae80d64dccd3caf5c0c734c033b78e18258d89"
+  },
+  "kepler.webp": {
+    "source": "/images/fleet-v26/kepler.webp",
+    "input": "cdcda1333479740783916daea6bd3d7d13b845de7032574b6d34efd13e600f66",
+    "output": "b992912429faf68cd5de38adb33ddc6ce1e919cbdd3de3092be7d5fdfc99ff2d"
+  },
+  "lageos-1.webp": {
+    "source": "/images/fleet-v26/lageos-1.webp",
+    "input": "52f7df4029534a47649d3aa9381087ec7b5b2ce88a97ffb8866a4551bc159eb6",
+    "output": "001b70e56c799b485a883f8db79eb74c2d77825801166643732e253d1f7e5a34"
   },
   "iss.webp": {
     "source": "/images/fleet-v26/iss.webp",
@@ -148,11 +168,6 @@
     "source": "/images/fleet-v26/tess.webp",
     "input": "82988b2c6c16f7696f589fdc36119e3e152d878331cbad71b63ed3ef2951e169",
     "output": "c4bcb98fc5b1cee3eb02374603492a6a27888c1a00bbdc0cb8d541380c4d0bb2"
-  },
-  "lageos-1.webp": {
-    "source": "/images/fleet-v26/lageos-1.webp",
-    "input": "52f7df4029534a47649d3aa9381087ec7b5b2ce88a97ffb8866a4551bc159eb6",
-    "output": "001b70e56c799b485a883f8db79eb74c2d77825801166643732e253d1f7e5a34"
   },
   "rig.webp": {
     "source": "/data/project-swing/rig.webp",

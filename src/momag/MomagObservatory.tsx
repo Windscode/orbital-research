@@ -6,9 +6,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  ChevronDown,
   RotateCcw,
 } from 'lucide-react'
 import { usePublicData } from '../usePublicData'
+import { cachedResource } from '../cachedResource'
 import { onAddress } from '../research/routes'
 import { event } from './source'
 import {
@@ -33,6 +35,24 @@ import { Evidence, Timing, Sources } from './Evidence'
 import './momag.css'
 
 type Controls = { view: View; change: (v: Partial<View>) => void }
+
+// Keep the optional SPICE code and table out of the initial two-station plot.
+const flightModule = cachedResource(() => import('../maven/FlightCheck'))
+function FlightModule({ data, view, change }: Controls & { data: EventData }) {
+  const { data: module, error, retry } = usePublicData(flightModule)
+  if (!module || !view.frame)
+    return (
+      <div role="status" className="mm-flight-status">
+        {error ? (
+          <button onClick={retry}>几何计算模块未能加载，点此重试</button>
+        ) : (
+          '正在读取几何计算模块…'
+        )}
+      </div>
+    )
+  const FlightCheck = module.default
+  return <FlightCheck data={data} index={view.index} frame={view.frame} change={change} />
+}
 
 function StationLine({
   name,
@@ -204,6 +224,21 @@ function Measurements({ data, view, change }: Controls & { data: EventData }) {
         stats={fits}
         model={reference}
       />
+      <section className="mm-flight">
+        <button
+          type="button"
+          aria-expanded={!!view.frame}
+          aria-controls="mm-flight-view"
+          onClick={() => change({ frame: view.frame ? undefined : 'sc' })}
+        >
+          <ChevronDown />
+          机身转动会影响磁场方位吗？
+          <span>MAVEN　/　SPICE</span>
+        </button>
+        <div id="mm-flight-view" hidden={!view.frame}>
+          {view.frame && <FlightModule data={data} view={view} change={change} />}
+        </div>
+      </section>
       <Timing windows={windows} view={view} change={change} />
       <Sources data={data} />
     </>
@@ -263,7 +298,7 @@ export function MomagObservatory() {
           研究专题
         </a>
         <span>TIANWEN-1　/　MAVEN</span>
-        <button onClick={() => change(readView(''))}>
+        <button onClick={() => change({ ...readView(''), frame: undefined })}>
           <RotateCcw />
           复位
         </button>

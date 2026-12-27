@@ -1,0 +1,877 @@
+.hi-page {
+  --hi-ink: #153247;
+  --hi-secondary: #455f6f;
+  --hi-night: #0d2130;
+  --hi-faint: #c1d3dd;
+  --hi-orange: #ffb372;
+  --hi-rust: #963e16;
+  --hi-border: #c3d1d8;
+  --hi-gap: clamp(17px, 2.2vw, 29px);
+  width: min(1250px, calc(100% - clamp(40px, 8vw, 144px)));
+  margin: 0 auto 66px;
+  color: var(--hi-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+.hi-page * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.hi-page :is(h1, h2, h3, figure, p, dl, dd, dt) {
+  margin: 0;
+}
+.hi-page :is(h1, h2, h3) {
+  line-height: 1.35;
+  font-weight: 670;
+}
+.hi-page h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: -0.017em;
+  margin: 6px 0;
+}
+.hi-page h2 {
+  font-size: clamp(20px, 2vw, 25px);
+  letter-spacing: -0.015em;
+}
+.hi-page h3 {
+  font-size: 17px;
+}
+.hi-page p {
+  color: var(--hi-secondary);
+  line-height: 1.8;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.hi-page :is(button, summary, input, a) {
+  color: inherit;
+  font-variant-numeric: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.hi-page :is(button, summary, a, input):focus-visible {
+  outline: 3px solid #e78343;
+  outline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+.hi-page a {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.hi-page a:hover {
+  color: var(--hi-rust);
+}
+.hi-page :is(button, header a, .hi-download a, .hi-section-title a, summary) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  min-height: 37px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.hi-page button {
+  padding: 6px 14px;
+  background: #fff;
+  border: 1px solid var(--hi-border);
+  border-radius: 4px;
+}
+.hi-page button:hover {
+  border-color: #b45b26;
+}
+.hi-page .lucide {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.hi-page button[aria-pressed='true'],
+.hi-page :is(.hi-header, .hi-download) button {
+  background: #183c51;
+  color: white;
+  border-color: #183c51;
+}
+.hi-page button[aria-pressed='true']:hover,
+.hi-page :is(.hi-header, .hi-download) button:hover {
+  background: #26516a;
+  border-color: #26516a;
+}
+.hi-page
+  :is(
+    .hi-header,
+    .hi-header > div:last-child,
+    .hi-date,
+    .hi-date > div,
+    .hi-legend,
+    .hi-sky-caption,
+    .hi-scan-head,
+    .hi-slider label,
+    .hi-picks,
+    .hi-result,
+    .hi-tape > div + div,
+    .hi-section-title,
+    .hi-download
+  ) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hi-header {
+  padding: clamp(20px, 2.7vw, 34px) 0 22px;
+  flex-wrap: wrap;
+}
+.hi-header small {
+  color: var(--hi-rust);
+  font-size: 13px;
+  font-weight: 660;
+  letter-spacing: 0.045em;
+}
+.hi-header > div:last-child {
+  flex: none;
+}
+.hi-link {
+  width: 100%;
+  padding: 8px;
+  margin: 0 0 10px;
+}
+.hi-date {
+  border-block: 1px solid var(--hi-border);
+  margin-bottom: 14px;
+  padding: 12px 0;
+  scroll-margin-top: 85px;
+}
+.hi-date > strong {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--hi-secondary);
+}
+.hi-date > div {
+  flex: 1;
+  max-width: 540px;
+}
+.hi-date > div button {
+  flex: 1;
+  min-height: 42px;
+  white-space: nowrap;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+.hi-date button small {
+  font-size: 13px;
+  opacity: 0.88;
+  font-weight: 500;
+}
+.hi-date .hi-reset {
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 4px;
+}
+.hi-date .hi-reset:hover {
+  color: var(--hi-rust);
+  border-color: transparent;
+}
+.hi-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(342px, 1fr);
+  align-items: stretch;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.hi-sky {
+  display: flex;
+  flex-direction: column;
+  color: #f2f7f9;
+  background: var(--hi-night);
+  padding: var(--hi-gap) 0 19px;
+}
+.hi-sky-caption,
+.hi-legend,
+.hi-sky figcaption {
+  padding-inline: var(--hi-gap);
+}
+.hi-sky-caption span,
+.hi-legend span,
+.hi-sky figcaption {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--hi-faint);
+}
+.hi-sky .hi-legend {
+  margin: 15px 0 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.hi-legend > span {
+  margin-left: auto;
+}
+.hi-legend b {
+  color: white;
+  font-size: 17px;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+.hi-page .hi-observer {
+  font-size: 13px;
+  border-color: #3c586a;
+  background: transparent;
+  color: #cadde7;
+  padding: 5px 13px;
+  gap: 10px;
+}
+.hi-observer.hi-spacecraft {
+  --hi-col: #ffb372;
+}
+.hi-observer.hi-mars {
+  --hi-col: #99d7ee;
+}
+.hi-observer i {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--hi-col);
+  border-radius: 50%;
+  flex: none;
+}
+.hi-spacecraft i {
+  transform: rotate(45deg);
+  border-radius: 0;
+}
+.hi-page .hi-sky .hi-observer:is([aria-pressed='true'], :hover) {
+  border-color: var(--hi-col);
+  background: #1d3749;
+  color: white;
+}
+.hi-sky .hi-observer[aria-pressed='true'] i {
+  background: var(--hi-col);
+}
+.hi-frame {
+  position: relative;
+  isolation: isolate;
+  margin: auto 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #152f40, transparent 75%);
+  border-block: 1px solid #2b4457;
+}
+.hi-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hi-frame span {
+  position: absolute;
+  color: #c6dce6;
+  font-size: clamp(11px, 1vw, 13px);
+  line-height: 1.1;
+}
+.hi-frame .hi-east {
+  right: 14.8%;
+  top: 20.6%;
+  transform: translateY(-50%);
+}
+.hi-frame .hi-north {
+  left: 93.8%;
+  bottom: 93.3%;
+  transform: translateX(-50%);
+}
+.hi-frame .hi-ruler {
+  left: 4.8%;
+  bottom: 10.2%;
+}
+.hi-sky figcaption {
+  margin-top: 13px;
+}
+.hi-scan {
+  padding: var(--hi-gap);
+  background: #fcfdfd;
+  border: 1px solid var(--hi-border);
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+}
+.hi-scan-head > span {
+  font-size: 13px;
+  color: var(--hi-secondary);
+}
+.hi-scan-head h2 {
+  font-size: 19px;
+}
+.hi-scan .hi-result {
+  justify-content: flex-start;
+  gap: clamp(18px, 3.7vw, 50px);
+}
+.hi-result span {
+  display: block;
+  font-size: 13px;
+  color: var(--hi-secondary);
+}
+.hi-result strong {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(27px, 2.6vw, 35px);
+  font-weight: 625;
+  line-height: 1.28;
+}
+.hi-result > div:first-child strong {
+  color: var(--hi-rust);
+}
+.hi-result strong small {
+  font-size: 14px;
+  font-weight: 530;
+}
+.hi-tape {
+  padding-inline: 6px;
+}
+.hi-tape > div:first-child {
+  position: relative;
+  height: 25px;
+  background: #e9eff1;
+  border: 1px solid #a3b4be;
+}
+.hi-tape i {
+  display: block;
+  height: 100%;
+  background: #d8783b;
+  border-right: 2px solid #72360f;
+}
+.hi-tape > div:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), #869eaa 0 10%);
+}
+.hi-tape > div + div {
+  margin: 3px -6px 0;
+  color: var(--hi-secondary);
+  font-size: 12px;
+}
+.hi-tape > div + div span {
+  width: 12px;
+  text-align: center;
+}
+.hi-page .hi-scan p {
+  font-size: 13px;
+  margin-top: -7px;
+}
+.hi-slider label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.hi-slider output {
+  color: var(--hi-rust);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.hi-slider input {
+  width: 100%;
+  height: 24px;
+  display: block;
+  accent-color: #ac4e1a;
+  margin: 4px 0 9px;
+}
+.hi-page .hi-picks {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.hi-picks button {
+  flex: 1 1 auto;
+  font-size: 13px;
+  padding: 5px;
+  white-space: nowrap;
+}
+.hi-dl {
+  border-top: 1px solid var(--hi-border);
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.hi-dl dt {
+  color: var(--hi-secondary);
+  font-size: 12px;
+}
+.hi-dl dd {
+  font-weight: 610;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.hi-clock,
+.hi-baseline,
+.hi-facts,
+.hi-reading {
+  display: grid;
+  gap: var(--hi-gap);
+  align-items: center;
+}
+.hi-clock {
+  grid-template-columns: minmax(290px, 0.82fr) 1.2fr;
+  background: #edf3f6;
+  padding: 20px var(--hi-gap);
+  margin: 12px 0 0;
+  border-radius: 5px;
+}
+.hi-page :is(.hi-clock, .hi-facts, .hi-baseline) h3 {
+  margin-bottom: 7px;
+}
+.hi-reading {
+  grid-template-columns: auto 1fr;
+  border-bottom: 1px solid var(--hi-border);
+  padding: 22px 0;
+}
+.hi-reading h3 {
+  color: var(--hi-rust);
+}
+.hi-page p b {
+  color: var(--hi-ink);
+}
+.hi-baseline {
+  grid-template-columns: minmax(270px, 0.84fr) 1.3fr;
+  margin: 28px 0;
+  align-items: start;
+}
+.hi-geometry {
+  padding-right: var(--hi-gap);
+  border-right: 1px solid var(--hi-border);
+}
+.hi-geometry svg {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 4px auto 7px;
+}
+.hi-page table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+  font-size: 14px;
+}
+.hi-page :is(th, td) {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--hi-border);
+  white-space: nowrap;
+}
+.hi-page th {
+  font-weight: 600;
+}
+.hi-page tr > :first-child {
+  text-align: left;
+}
+.hi-page :is(th, td) small {
+  font-weight: 480;
+  color: var(--hi-secondary);
+  font-size: 13px;
+}
+.hi-page tbody small {
+  display: block;
+}
+.hi-page thead th {
+  color: var(--hi-secondary);
+  font-size: 13px;
+}
+.hi-page .hi-position {
+  margin: 10px 0;
+}
+.hi-position tr:last-child {
+  background: #ebf2f5;
+}
+.hi-checks {
+  border-top: 1px solid var(--hi-border);
+  padding-top: 23px;
+}
+.hi-checks .hi-section-title {
+  flex-wrap: wrap;
+}
+.hi-checks .hi-section-title a {
+  color: var(--hi-rust);
+}
+.hi-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  margin: 25px 0 26px;
+}
+.hi-page .hi-table-title {
+  margin-bottom: 6px;
+}
+.hi-table-wrap {
+  padding: 9px 0 12px;
+}
+.hi-audit .hi-picked {
+  background: #ebf1f4;
+}
+.hi-audit button {
+  padding: 4px 10px;
+  gap: 6px;
+  font-size: 15px;
+}
+.hi-page .hi-audit button small {
+  color: inherit;
+}
+.hi-page .hi-audit td {
+  font-size: 16px;
+  font-weight: 600;
+}
+.hi-page .hi-arc {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid #c7743b;
+  background: #fbf3e9;
+}
+.hi-note {
+  border-bottom: 1px solid var(--hi-border);
+}
+.hi-checks .hi-note:first-of-type {
+  border-top: 1px solid var(--hi-border);
+  margin-top: 20px;
+}
+.hi-drift > div {
+  display: grid;
+  grid-template-columns: minmax(230px, 305px) 1fr;
+  align-items: center;
+  gap: var(--hi-gap);
+}
+.hi-drift figure {
+  padding: 12px;
+  border-radius: 4px;
+  background: #eaf1f4;
+}
+.hi-drift figure svg {
+  display: block;
+  width: 100%;
+  max-width: 275px;
+  margin: 0 auto;
+}
+.hi-drift figcaption {
+  text-align: center;
+  font-size: 13px;
+  color: var(--hi-secondary);
+}
+.hi-page .hi-drift h3 {
+  margin-bottom: 7px;
+}
+.hi-drift section button {
+  margin-top: 10px;
+}
+@media (max-width: 740px) {
+  .hi-drift > div {
+    grid-template-columns: 1fr;
+  }
+}
+.hi-note summary {
+  width: 100%;
+  justify-content: space-between;
+  list-style: none;
+  padding: 14px 0;
+  font-size: 15px;
+}
+.hi-note summary::-webkit-details-marker {
+  display: none;
+}
+.hi-note summary:hover {
+  color: var(--hi-rust);
+}
+.hi-note[open] summary svg {
+  transform: rotate(180deg);
+}
+.hi-note > div {
+  padding-bottom: 15px;
+}
+.hi-page .hi-note p + p {
+  margin-top: 10px;
+}
+.hi-note a {
+  color: var(--hi-rust);
+}
+.hi-options label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.hi-options select {
+  font: inherit;
+  color: var(--hi-ink);
+  background: white;
+  border: 1px solid #688698;
+  border-radius: 4px;
+  padding: 7px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.hi-options select:focus-visible {
+  outline: 3px solid #db6828;
+  outline-offset: 3px;
+}
+.hi-options-measure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin: 17px 0;
+}
+.hi-page .hi-options-measure svg {
+  width: min(100%, 252px);
+  height: auto;
+}
+.hi-options-measure > div {
+  flex: 1 0 min(330px, 100%);
+}
+.hi-options-measure h3 {
+  font-size: 17px;
+  color: var(--hi-rust);
+  margin-block-end: 6px;
+}
+.hi-options code {
+  font-size: 12px;
+  color: var(--hi-ink);
+  padding: 2px 4px;
+  background: #ecf2f5;
+  overflow-wrap: anywhere;
+}
+.hi-page .hi-download {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px 24px;
+}
+.hi-page .hi-download a:last-child {
+  margin-left: auto;
+}
+.hi-page .hi-wait {
+  padding-block: 50px;
+}
+@media (max-width: 1050px) {
+  .hi-work {
+    grid-template-columns: 1.16fr minmax(328px, 1fr);
+  }
+  .hi-page .hi-observer {
+    padding-inline: 10px;
+  }
+  .hi-scan {
+    gap: 11px;
+  }
+  .hi-scan .hi-result {
+    gap: 20px;
+  }
+  .hi-sky .hi-legend span {
+    margin-left: 0;
+  }
+}
+@media (max-width: 815px) {
+  .hi-page {
+    width: calc(100% - 36px);
+    max-width: 685px;
+  }
+  .hi-work,
+  .hi-clock,
+  .hi-baseline,
+  .hi-facts,
+  .hi-reading {
+    grid-template-columns: 1fr;
+  }
+  .hi-reading {
+    gap: 8px;
+  }
+  .hi-scan {
+    border-radius: 0 0 7px 7px;
+    border-left: 1px solid var(--hi-border);
+    gap: 14px;
+  }
+  .hi-sky .hi-legend span {
+    margin-left: auto;
+  }
+  .hi-scan .hi-result {
+    gap: 25px;
+    justify-content: space-between;
+    padding-right: 10%;
+  }
+  .hi-picks button {
+    padding: 6px;
+  }
+  .hi-geometry {
+    padding: 0 0 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--hi-border);
+  }
+  .hi-geometry svg {
+    max-width: 365px;
+  }
+  .hi-date > div button {
+    padding-inline: 7px;
+  }
+  .hi-date > div {
+    gap: 6px;
+  }
+  .hi-page .hi-download a:last-child {
+    margin-left: 0;
+  }
+}
+@media (max-width: 620px) {
+  .hi-page {
+    --hi-gap: 15px;
+    width: calc(100% - 28px);
+  }
+  .hi-page h1 {
+    font-size: 25px;
+  }
+  .hi-header {
+    padding-bottom: 12px;
+  }
+  .hi-header > div:last-child {
+    flex-direction: row-reverse;
+  }
+  .hi-date {
+    flex-wrap: wrap;
+    row-gap: 3px !important;
+    padding: 4px 0 10px;
+  }
+  .hi-page .hi-date > div {
+    order: 3;
+    flex: 1 1 100%;
+    gap: 6px;
+  }
+  .hi-date > div button {
+    font-size: 15px;
+  }
+  .hi-page :is(th, td) {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+  .hi-page .hi-audit td {
+    font-size: 14px;
+  }
+  .hi-page :is(th, td) small,
+  .hi-page thead th {
+    font-size: 12px;
+  }
+  .hi-page thead th small {
+    display: block;
+  }
+  .hi-audit button {
+    flex-direction: column;
+    gap: 0;
+    padding-inline: 6px;
+  }
+  .hi-section-title a {
+    min-height: 24px;
+  }
+  .hi-facts {
+    margin-block: 16px 21px;
+  }
+  .hi-download {
+    column-gap: 14px;
+  }
+}
+@media (max-width: 445px) {
+  .hi-page {
+    --hi-gap: 13px;
+    width: calc(100% - 24px);
+  }
+  .hi-page h1 {
+    font-size: 23px;
+  }
+  .hi-page .hi-date > div button {
+    flex-direction: column;
+    gap: 0;
+    padding: 4px;
+  }
+  .hi-sky .hi-legend {
+    margin: 10px 0;
+    gap: 7px;
+  }
+  .hi-sky .hi-legend button {
+    flex: 1;
+    min-height: 35px;
+  }
+  .hi-sky .hi-legend span {
+    margin: 0;
+    flex-basis: 100%;
+  }
+  .hi-sky .hi-legend span b {
+    font-size: 15px;
+  }
+  .hi-scan .hi-result {
+    padding-right: 0;
+    justify-content: flex-start;
+    gap: 13%;
+  }
+  .hi-result strong {
+    font-size: 25px;
+  }
+  .hi-scan-head h2 {
+    font-size: 17px;
+  }
+  .hi-result strong small,
+  .hi-scan-head span {
+    font-size: 12px;
+  }
+  .hi-page .hi-picks {
+    gap: 4px;
+  }
+  .hi-page .hi-picks button {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  .hi-slider label {
+    font-size: 13px;
+  }
+  .hi-slider output {
+    font-size: 14px;
+  }
+  .hi-dl dd {
+    font-size: 14px;
+  }
+  .hi-page :is(th, td) {
+    padding: 7px 2px;
+    font-size: 12px;
+  }
+  .hi-page .hi-audit td {
+    font-size: 13px;
+  }
+  .hi-page .hi-audit :is(th, td) small {
+    font-size: 11px;
+  }
+  .hi-page .hi-audit th {
+    font-size: 11px;
+  }
+  .hi-page .hi-audit button {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  .hi-page .hi-download {
+    gap: 8px 12px;
+  }
+  .hi-page .hi-download :is(button, a) {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .hi-page {
+    --hi-gap: 11px;
+  }
+  .hi-page .hi-result {
+    gap: 8%;
+  }
+  .hi-dl dd {
+    font-size: 13px;
+  }
+  .hi-page .hi-audit td {
+    font-size: 12px;
+  }
+  .hi-page .hi-audit :is(th, td) small {
+    font-size: 10.5px;
+  }
+  .hi-note summary {
+    font-size: 14px;
+  }
+}

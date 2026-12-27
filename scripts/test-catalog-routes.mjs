@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { build } from 'vite'
 import { loadTypeScript } from './load-typescript.mjs'
+import { checkDirectoryProjections } from './check-directory-projections.mjs'
 
 const { pageCatalog, readerCatalog, requestedProfile, catalogRoutes, fleetRoom } = loadTypeScript('src/catalogRoutes.ts')
 const { missionIndex } = loadTypeScript('src/missionIndexData.ts')
@@ -23,8 +24,10 @@ const pages = [
   ['vehicles?media=photos', 'none', ['VehicleAtlas','VehicleDirectory']],
   ['intelligence', 'intelligence', ['IntelligenceHub']],
   ['knowledge', 'knowledge', ['KnowledgeDirectory','StudyArchive','ReadingWorkspace']],
-  ['resources', 'tools', ['ResearchHub']],
-  ['resources?bench=gaia-archive', 'tools', ['ResearchHub']],
+  ['knowledge?view=graph&display=chord', 'knowledgeGraph', ['KnowledgeDirectory','StudyArchive','ReadingWorkspace','KnowledgeMap']],
+  ['resources', 'tools', ['ResearchHub','ResourceDirectory']],
+  ['resources?view=compare&compare=freeflyer,ansys-odtk', 'tools', ['ResearchHub','ResourceDirectory','SoftwareComparison']],
+  ['resources?bench=gaia-archive', 'bench', ['ResearchHub','SoftwareFieldDesk']],
   ['resources?plan=ground-replay', 'plan', ['ResearchHub']],
   ['research?view=routes', 'routes', ['ResearchWorkspace','ResearchDossiers']],
   ['research?topic=thermal-power-coupling', 'routes', ['ResearchWorkspace','ResearchDossiers']],
@@ -59,13 +62,16 @@ const records = {}
 for (const [kind, file] of Object.entries(kinds)) {
   records[kind] = await readData(file)
   assert.equal(readerCatalog(new URLSearchParams('model=x&read='+kind+'%2Fexample')), kind)
-  if(kind!=='vehicle')assert.ok(catalogRoutes[kind].includes(kind+'s'))
+  if(kind==='briefing')assert.ok(catalogRoutes[kind].includes('briefings'))
   assert.ok(catalogRoutes[kind].includes('references'))
 }
 assert.equal('search' in catalogRoutes,false,'Search must not hydrate full catalog slices')
 
 // Exercise the real Vite transform without writing a build or touching the dev server.
-const virtual = ['references','fleet','route-links','directory','fleet-terms','search-headings','search-text','profiles']
+const virtual = [
+  'references','fleet','route-links','directory','fleet-terms','search-headings','search-text','profiles',
+  'lesson-index','lesson-terms','lesson-pages','tool-index','tool-terms','tool-pages','field-index','bench-tools',
+]
 const {output} = await build({
   logLevel:'silent',
   build:{write:false,manifest:false,copyPublicDir:false,rollupOptions:{
@@ -87,7 +93,18 @@ for (const [kind, items] of Object.entries(records)) {
   }
 }
 assert.equal(Object.keys(references).length,count)
-const headings=await index('search-headings'),text=await index('search-text')
+await checkDirectoryProjections({records, index, output})
+const headings=await index('search-headings')
+const searchPages=output.filter(item=>item.facadeModuleId?.startsWith('\0virtual:orbital-search-body-'))
+assert.ok(searchPages.length>1,'Full text must be loaded in independent pages')
+const text={}
+for(const page of searchPages){
+  const records=await index(page.facadeModuleId.slice('\0virtual:orbital-'.length))
+  for(const [id,body] of Object.entries(records)){
+    assert.ok(!Object.hasOwn(text,id),'Duplicate paged text: '+id)
+    text[id]=body
+  }
+}
 const rowsById=new Map(headings.map(row=>[row.id,row]))
 assert.equal(rowsById.size,headings.length)
 assert.deepEqual(Object.keys(text).sort(),[...rowsById.keys()].sort())
@@ -151,7 +168,7 @@ assert.ok(Buffer.byteLength(JSON.stringify(directory)) < Buffer.byteLength(JSON.
 const workflows = await readData('workflows')
 assert.equal(pageCatalog('resources',new URLSearchParams('plan=unknown'),workflows),'tools')
 assert.equal(pageCatalog('resources',new URLSearchParams({plan:workflows[0].id}),workflows),'plan')
-assert.equal(pageCatalog('resources',new URLSearchParams({plan:workflows[0].id,bench:'gaia-archive'}),workflows),'tools')
+assert.equal(pageCatalog('resources',new URLSearchParams({plan:workflows[0].id,bench:'gaia-archive'}),workflows),'bench')
 const plans = [...workflows, ...(await readData('research-dossiers-v10')).dossiers]
 records.briefing.sort((a,b)=>b.date.localeCompare(a.date))
 const fields = {
@@ -178,7 +195,9 @@ if (flag !== -1) {
     return key
   }
   const chunks = {
-    lessons:'research/learning.json', resources:'research/library.json', vehicles:'virtual:orbital-profiles',
+    lessons:'virtual:orbital-lesson-pages', resources:'virtual:orbital-tool-pages', vehicles:'virtual:orbital-profiles',
+    lessonIndex:'virtual:orbital-lesson-index', toolIndex:'virtual:orbital-tool-index', benchTools:'virtual:orbital-bench-tools',
+    lessonTerms:'virtual:orbital-lesson-terms', toolTerms:'virtual:orbital-tool-terms',
     briefings:'research/briefings.json', graph:'research/knowledge-graph.json', workflows:'research/workflows.json',
     dossiers:'research/research-dossiers-v10.json', references:'virtual:orbital-references',
     routeLinks:'virtual:orbital-route-links', searchUI:named('SearchPanel'),searchText:'virtual:orbital-search-text', mediaItems:named('media'),
@@ -194,11 +213,12 @@ if (flag !== -1) {
     assert.ok(manifest[key]?.isDynamicEntry && !initial.has(key),'Expected deferred '+key)
   }
   assert.ok(!manifest['research/vehicles.json'],'No page may fetch all unabridged aircraft records')
+  assert.ok(!manifest['research/learning.json']&&!manifest['research/library.json'],'No reader should load an entire lesson or tool catalog')
   assert.equal(manifest[chunks.vehicles].dynamicImports?.length,records.vehicle.length)
   const quickSearch = closure([chunks.searchUI])
   for (const key of Object.values(chunks).filter(key=>key!==chunks.searchUI)) assert.ok(!quickSearch.has(key),'Loaded with search headings: '+key)
   const fullText = Object.keys(kinds).map(kind=>kind+'s')
-  const requiredText = {knowledge:'lessons', intelligence:'briefings', tools:'resources', vehicles:'vehicles'}
+  const requiredText = {intelligence:'briefings'}
   const seen = new Set()
   console.log('Static JS for each route and its data, excluding startup and subsequent dynamic imports')
   for (const [href,route,components] of pages) {
@@ -211,6 +231,14 @@ if (flag !== -1) {
       assert.equal(loaded.has(chunks[part]),part===requiredText[route],href+' '+part)
     }
     assert.ok(!loaded.has(chunks.searchUI) && !loaded.has(chunks.searchText),href+' must not load global search')
+    assert.ok(!loaded.has(chunks.lessonTerms) && !loaded.has(chunks.toolTerms),href+' defer local full text')
+    assert.ok(![...loaded].some(k=>/^virtual:orbital-(lesson|tool)-page-/.test(k)),href+' defer article pages')
+    assert.equal(loaded.has(chunks.graph),route==='knowledgeGraph',href+' graph data')
+    assert.equal(loaded.has(chunks.lessonIndex),route==='knowledge'||route==='knowledgeGraph',href+' lesson cards')
+    assert.equal(loaded.has(chunks.toolIndex),route==='tools',href+' tool cards')
+    assert.equal(loaded.has(chunks.benchTools),route==='bench',href+' example lookup')
+    if (route==='knowledge'||route==='knowledgeGraph') assert.ok(!loaded.has(chunks.mediaItems),'No photo archive for thumbnails')
+    if (route==='tools'||route==='plan') assert.ok(!loaded.has(named('SoftwareFieldDesk')),'No case archive for directory/plan')
     let bytes=0, compressed=0
     for (const key of loaded) if (!initial.has(key)) {
       const file = await readFile(join(base,manifest[key].file))
@@ -223,6 +251,8 @@ if (flag !== -1) {
       }
       assert.ok(bytes<280000,'Directory and comparison controls must stay under 280 kB before search/photo data')
     }
+    if(href==='knowledge')assert.ok(bytes<175000&&compressed<70000,'Knowledge directory budget')
+    if(href==='resources')assert.ok(bytes<350000&&compressed<145000,'Software directory budget')
     console.log(`${href}  JS +${bytes} B, gzip +${compressed} B`)
   }
 }

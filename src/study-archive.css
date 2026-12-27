@@ -1,0 +1,109 @@
+/* Both the library and the dark atlas contain this disclosure. */
+.k22-records .study-overview,
+.k22-records .study-archive {
+  margin: 14px 0 0;
+  gap: 16px;
+  padding: clamp(12px, 2vw, 22px);
+  color: #172f45;
+  background: #fff;
+  border: 1px solid #ced9e2;
+  border-radius: 4px;
+}
+.k22-records .study-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.k22-records .study-overview-heading {
+  align-items: flex-start;
+  gap: 12px;
+}
+.k22-records .study-overview-heading > svg {color: #315775}
+.k22-records .study-overview-heading strong {color: #172f45; font-weight: 650}
+.k22-records .study-overview-heading p,
+.k22-records .study-archive > span,
+.k22-records .study-overview-progress :is(small, span),
+.k22-records .study-import-panel :is(p, span, small, li, details) {
+  color: #435a70;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.k22-records .study-overview-heading p {margin: 4px 0 0}
+.k22-records .study-overview-heading b {color: #172f45}
+.k22-records .study-overview-progress {width: auto; min-width: 0}
+.k22-records .study-overview-progress > b,
+.k22-records .study-import-counts b {
+  color: #153852;
+  font: 600 23px/1.4 var(--mono);
+}
+.k22-records .study-meter i {background: #cb521d}
+.k22-records :is(.study-overview, .study-archive) > .text-link,
+.k22-records .study-file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #164d74;
+  font: 600 14px/1.5 var(--text);
+  cursor: pointer;
+}
+.k22-records .text-link:hover {text-decoration: underline; text-underline-offset: 4px}
+.k22-records .study-archive {background: #f3f6f9; gap: 6px 16px}
+.k22-records .study-import-panel {
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid #c7d4df;
+  background: transparent;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.k22-records .study-import-panel h3 {color: #172f45; font: 600 16px/1.5 var(--text)}
+.k22-records .study-import-panel .icon-button {color: #244864; min-width: 42px; min-height: 42px}
+.k22-records .study-file-label {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 8px 14px;
+  border: 1px solid #86a0b7;
+  border-radius: 4px;
+  background: #fff;
+}
+.k22-records .study-file-label input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.k22-records .study-file-label:focus-within,
+.k22-records :is(button, .study-note-feedback):focus-visible {
+  outline: 2px solid #ac3d0a;
+  outline-offset: 3px;
+}
+.k22-records .study-import-preview {margin-top: 10px}
+.k22-records .study-import-preview > strong {color: #243f58; font-size: 14px}
+.k22-records .study-import-counts {gap: 10px 24px; padding: 12px 0; flex-wrap: wrap}
+.k22-records .study-import-counts b {margin: 0}
+.k22-records .study-import-preview .button {
+  display: flex;
+  margin-top: 10px;
+  padding: 10px 13px;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  gap: 6px;
+}
+.k22-records .study-import-panel .study-import-error {color: #9f3519}
+@media (max-width: 810px) {
+  .k22-records .study-overview {grid-template-columns: minmax(0, 1fr) auto; gap: 12px 8px}
+  .k22-records .study-overview-heading {grid-column: 1 / -1}
+  .k22-records .study-overview-heading > svg {display: none}
+  .k22-records .study-archive > span {width: 100%}
+  .k22-records .study-import-preview li {display: block}
+  .k22-records .study-import-preview li small {display: block; white-space: normal}
+}
+@media (max-width: 390px) {
+  .k22-records > summary span {display: block; margin: 5px 0 0}
+  .k22-records .study-overview {grid-template-columns: minmax(0, 1fr); gap: 9px}
+  .k22-records .study-overview > .text-link {justify-self: start; margin-left: 0}
+}

@@ -18,6 +18,7 @@ export async function writeScienceFlightPortrait(built, id, filename) {
   // Huygens, by contrast, completely conceals its landing module before entry.
   const detail = {
     'viking-1-lander': {label:'VL1  /  STEREO   822 mm',groups:['cameras'],view:[-1.28,.48,3.75]},
+    'maven': {label:'MAG  +Y   /   2 CORES',groups:['mag-core'],view:[-0.15,1.14,3.2],internal:true},
     'tianwen-1': {label:'TW-1   /   MOMAG',groups:['fluxgates'],view:[-.85,.23,3]},
     'mir': {"label":"MIR   /   TM-24","groups":["docking","tm24"],"view":[2.33,-1.67,3.25]},
     'herschel': {"label":"SPIRE   /   350 µm   ·   88","groups":["pmw"],"view":[0.56,0.73,3.65],"internal":true},
@@ -25,6 +26,7 @@ export async function writeScienceFlightPortrait(built, id, filename) {
     'soyuz': {"label":"MS-18   /   KURS","groups":["docking","kurs","body"],"view":[0.84,3.8,0.61]},
     'vostok-1': {"label":"3KA   /   VZOR","groups":["crew","vzor","heatshield"],"view":[-1.55,1.09,2.38]},
     'mercury': {"label":"MA-6   /   RETROPACK","groups":["heatshield","propulsion"],"view":[0.27,-3.33,0.82]},
+    'change-3': {'label':'LUT   /   OPTICS','groups':['lut-mirror','lut-optics','lut-ccd'],'view':[3.41,1.04,1.61],'internal':false},
     'change-6': {label:'NILS   /   127° ESA',groups:['nils-selector','nils-tof'],view:[3,.06,.13],internal:true},
     iss: {label:'IDA 2   /   SOFT CAPTURE',groups:['docking'],view:[1.15,3.83,1.1],prefix:'IDA2-'},
     'zhurong': {label:'NaTeCam   /   270 mm',groups:['instruments'],view:[.67,1.15,2.64]},

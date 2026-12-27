@@ -76,7 +76,7 @@ const connections: Record<string, Journey> = {
   'gaia-scan': {
     image: 'gaia',
     follow: [
-      ['tess', '从扫过焦面的单次记录转到一颗星的连续光变。'],
+      ['change3', '把恒星作为位置基准，检查另一台望远镜的转台指向。'],
       ['wls', '把测量误差带入解算，对照权重和系统偏置的作用。'],
     ],
   },
@@ -94,10 +94,27 @@ const connections: Record<string, Journey> = {
       ['submm', '将不同望远镜的图像平滑到相同角分辨率，再比较亮度。'],
     ],
   },
+  change3: {
+    image: 'change-3',
+    follow: [
+      ['lunar-eclipse', '同为月面观测，换一个站址计算太阳的直射光与曝光能量。'],
+      ['hiric', '转到火星轨道，检查相机相对背景恒星跟踪彗星时的像移。'],
+    ],
+  },
+  hiric: {
+    image: 'tianwen-1',
+    follow: [
+      [
+        'lucy-flyby',
+        '比较近距离快速飞越与远距离视差，看看曝光时刻怎样影响交会位置。',
+      ],
+      ['momag', '用天问一号的同类记录追踪火星磁场，区分探测器位置和仪器指向。'],
+    ],
+  },
   'pluto-lorri': {
     image: 'new-horizons',
     follow: [
-      ['lucy-flyby', '把圆盘换成不规则双星，检验两处亮峰能否分开。'],
+      ['hiric', '换到另一架高分辨率相机，沿背景星检查彗星的预期像移。'],
       ['webb', '用点扩散图试验波长和镜面相位怎样改变分辨能力。'],
     ],
   },
@@ -143,10 +160,23 @@ const connections: Record<string, Journey> = {
       ['mro', '只用二体近似传播轨道，检查测线会偏到哪里。'],
     ],
   },
+  'lunar-eclipse': {
+    image: '/data/eclipse/m1495619099lr-site.png',
+    follow: [
+      [
+        'thermal-cycle',
+        '把日照切换带回外热流模型，观察温度峰值和太阳复现相差多久。',
+      ],
+      ['webb', '从入射光能走到星像，比较改变测光孔后能收到多少光。'],
+    ],
+  },
   'lro-orbit': {
     image: 'lro',
     follow: [
-      ['thermal-cycle', '把每次入影变成外热流切换，检查温度回落比遮挡晚多久。'],
+      [
+        'lunar-eclipse',
+        '换到固定月面站，分辨太阳边缘露出和恢复全部照度的时间。',
+      ],
       ['relay-buffer', '把地球不可见的时间换成数据积压量。'],
     ],
   },
@@ -229,10 +259,17 @@ const connections: Record<string, Journey> = {
       ['modes', '移动载荷位置，检查截断的高阶模态会遗漏什么。'],
     ],
   },
+  'k2-drift': {
+    image: 'kepler',
+    follow: [
+      ['gaia-scan', '从固定像元转到扫描测量，检查同一颗星的观测历元。'],
+      ['tess', '在 TESS 的像元上重新画一个孔径，看看邻星会怎样改变光变。'],
+    ],
+  },
   tess: {
     image: 'tess',
     follow: [
-      ['gaia-scan', '从固定像元转到扫描测量，检查同一颗星的观测历元。'],
+      ['k2-drift', '放宽对照星孔径，再看两颗星的像移还会不会同向。'],
       ['swift-xrt', '换到 X 射线计数，对照不同能段和时间间隔的光变。'],
     ],
   },
@@ -243,11 +280,24 @@ const connections: Record<string, Journey> = {
       ['lunar-frames', '把反射器放到月面地图，检查同一目标的像元坐标。'],
     ],
   },
+  'slr-forecast': {
+    image: 'lageos-1',
+    follow: [
+      [
+        'laser-ranging',
+        '退回测站的原始记录，检查一个标准点由哪些单发回波组成。',
+      ],
+      ['wls', '把预报残差与测距的固定偏置分开，检查拟合后还能辨认出什么。'],
+    ],
+  },
   'laser-ranging': {
     image: 'lageos-1',
     follow: [
       ['corner-cube', '沿着角反射器里的三段反射追踪回波方向。'],
-      ['wls', '给测距加入固定偏置，检查拟合残差如何变化。'],
+      [
+        'slr-forecast',
+        '用测站记录的发射时刻算出一条预报距离，检查换一份预报会差多少。',
+      ],
     ],
   },
   'swing-inertia': {

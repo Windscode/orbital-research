@@ -1,6 +1,6 @@
 import { accessLabels, resourceAccess } from './resourceAccess'
 import { directoryCategories } from './toolDirectoryRoute'
-import type { Resource } from './types'
+import type { ToolCard } from './directoryData'
 
 export const matrixAccess = [
   'open',
@@ -11,7 +11,7 @@ export const matrixAccess = [
   'standard',
 ] as const satisfies ReadonlyArray<keyof typeof accessLabels>
 export const matrixDomains = directoryCategories.slice(1)
-export function countSoftwareMatrix(resources: Resource[]) {
+export function countSoftwareMatrix(resources: ToolCard[]) {
   const counts = matrixDomains.map(() => matrixAccess.map((): number => 0))
   for (const resource of resources) {
     const row = matrixDomains.indexOf(resource.category)

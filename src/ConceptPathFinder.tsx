@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { ArrowRight, ArrowUpDown, BookOpen, Check, Compass, CornerDownRight } from 'lucide-react'
-import type { KnowledgeGraphData, Lesson } from './types'
+import type { KnowledgeGraphData } from './types'
+import type { LessonCard } from './directoryData'
 import { conceptNetwork, traceConcepts, type PathMode } from './conceptPaths'
 import { domainInk, relationInk, relationNames } from './graphLayout'
 import './concept-paths.css'
@@ -9,9 +10,9 @@ export type PathSelection = { from?:string|null; to?:string|null; walk?:string|n
 type Props = {
   graph: KnowledgeGraphData
   params:URLSearchParams
-  byLesson:Map<string,Lesson>
+  byLesson:Map<string,LessonCard>
   completed:string[]
-  onRead:(l:Lesson)=>void
+  onRead:(l:LessonCard)=>void
   onPick:(s:PathSelection)=>void
   onNode:(id:string)=>void
 }

@@ -3298,5 +3298,136 @@
     "matchPrefixes": [
       "/news"
     ]
+  },
+  {
+    "id": "ustc-momag",
+    "name": "中国科学技术大学 · 天问一号磁强计团队",
+    "url": "https://space.ustc.edu.cn/dreams/tw1_momag/",
+    "type": "机构与任务",
+    "region": [
+      "中国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "火星",
+      "天问一号",
+      "MOMAG",
+      "磁场定标",
+      "空间天气"
+    ],
+    "evidenceRole": "official",
+    "description": "从仪器组查找在轨性能、零偏修正与磁场数据使用条件，追溯论文图表中三轴分量的处理背景。",
+    "whatToLookFor": [
+      "磁场分量的参考系、频率和校准方法",
+      "署名要求与新的联合观测研究"
+    ],
+    "queryExamples": [
+      "site:space.ustc.edu.cn MOMAG Tianwen-1 calibration",
+      "天问一号 磁强计 零偏校准 王育明"
+    ],
+    "checks": [
+      "区分团队定标数据、任务产品和论文逐图附表",
+      "跨星比较前核对两端时标、坐标轴及缺测标记"
+    ],
+    "cadence": "发布新校准方法或观测论文时（建议）",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "已读仪器组页面及其在轨定标、引用要求。2021 年 12 月 23 日的时间序列另取论文附表。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已读仪器组页面及其在轨定标、引用要求。2021 年 12 月 23 日的时间序列另取论文附表。"
+    }
+  },
+  {
+    "id": "figshare-public",
+    "name": "Figshare · 公开数据与代码的版本记录",
+    "url": "https://api.figshare.com/v2/articles",
+    "type": "软件与数据",
+    "region": [
+      "国际"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "科学数据",
+      "论文附件",
+      "版本控制",
+      "数据许可",
+      "Figshare"
+    ],
+    "evidenceRole": "release",
+    "description": "用公开接口查询归档日期、版本号、文件标识和校验值，再按具体数据集的许可与说明复查附件。",
+    "whatToLookFor": [
+      "版本 DOI、论文关联、每版实际发布的文件",
+      "文件大小、发布者校验值、许可与署名"
+    ],
+    "queryExamples": [
+      "site:figshare.com RoPeR_CH1 Tianwen-1",
+      "site:docs.figshare.com article versions files"
+    ],
+    "checks": [
+      "把元数据所列文件与压缩包目录逐项对应",
+      "分别核对论文首发、数据首发、更新与访问限制",
+      "先验证校验值，仅读取所需数据和源文本"
+    ],
+    "cadence": "采用新数据包或论文附件更新时（建议）",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "已核对 v2 公开接口与文档，读取第 29946872 项第 1 版的元数据和归档内容。此链接打开 JSON。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已核对 v2 公开接口与文档，读取第 29946872 项第 1 版的元数据和归档内容。此链接打开 JSON。"
+    },
+    "matchPrefixes": [
+      "https://figshare.com/articles/",
+      "https://springernature.figshare.com/articles/",
+      "https://ndownloader.figshare.com/"
+    ]
+  },
+  {
+    "id": "mast-archive",
+    "name": "STScI · MAST 空间天文档案",
+    "url": "https://archive.stsci.edu/",
+    "type": "软件与数据",
+    "region": [
+      "美国"
+    ],
+    "language": [
+      "英文"
+    ],
+    "topics": [
+      "天文数据",
+      "Kepler",
+      "K2",
+      "TESS",
+      "FITS",
+      "工程遥测"
+    ],
+    "evidenceRole": "release",
+    "description": "从任务档案查找目标像元、光变曲线、工程遥测与档案手册，核对共同观测窗口内不同处理层级的记录。",
+    "whatToLookFor": [
+      "任务数据版本、长短采样、质量位和时标约定",
+      "公开的辅助工程量、文件布局及测量单位"
+    ],
+    "queryExamples": [
+      "site:archive.stsci.edu K2 ancillary engineering reaction wheel",
+      "site:archive.stsci.edu K2 bulk downloads target pixel"
+    ],
+    "checks": [
+      "按任务和版本确认质量位含义及已知问题",
+      "保留原始时间戳与采样编号，检查缺测和时间修正",
+      "区分工程测量时刻、测光采样窗口与遥测报告周期"
+    ],
+    "cadence": "任务发布新产品、重处理公告或手册修订时（建议）",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "已读档案入口、K2 下载页、KSCI-19150-001 和飞行手册。第 5 季实测另核对目标像元、光变及轮速文件。",
+    "status": "active",
+    "verification": {
+      "method": "page-read",
+      "note": "已读档案入口、K2 下载页、KSCI-19150-001 和飞行手册。第 5 季实测另核对目标像元、光变及轮速文件。"
+    }
   }
 ]

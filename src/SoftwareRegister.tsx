@@ -14,12 +14,12 @@ import {
   ArrowUpRight,
   ExternalLink,
 } from 'lucide-react'
-import type { Resource } from './types'
+import type { ToolCard } from './directoryData'
 import { assetUrl } from './assetUrl'
 import { resourceAccess } from './resourceAccess'
 import { isApplicationEvidence } from './UsageEvidence'
 import marks from '../research/software-marks.json'
-import {fieldHref, fieldNoteFor} from './softwareFieldData'
+import {fieldHref, fieldNoteFor} from './softwareFieldIndex'
 import { items as instrumentPlates, plateAddress } from './instrumentPlates'
 
 const markIndex = new Map(marks.map((m) => [m.id, m]))
@@ -31,7 +31,7 @@ const labels = {
   data: '公开数据',
   standard: '工程规范',
 }
-function Mark({ r, read }: { r: Resource; read: () => void }) {
+function Mark({ r, read }: { r: ToolCard; read: () => void }) {
   const mark = markIndex.get(r.id)
   if (mark)
     return (
@@ -79,7 +79,7 @@ export function SoftwareRecord({
   compare,
   applications,
 }: {
-  resource: Resource
+  resource: ToolCard
   read: () => void
   saved: boolean
   toggle: () => void
@@ -167,9 +167,9 @@ export function SoftwareRecord({
               ))}
           </dl>
           <div className="sw-more-line">
-            {example && <a href={fieldHref(r.id)}>查看工程实例{example.files?.length ? '与 ' + example.files.length + ' 份附件' : ''}</a>}
+            {example && <a href={fieldHref(r.id)}>查看工程实例{example.fileCount ? '与 ' + example.fileCount + ' 份附件' : ''}</a>}
             <button onClick={read}>
-              {r.starterWorkflow?.length ? '打开步骤与资料' : '打开完整档案'}
+              {r.hasSteps ? '打开步骤与资料' : '打开完整档案'}
             </button>
             {markIndex.has(r.id) && <a href={markIndex.get(r.id)!.page} target="_blank" rel="noreferrer">标识来源</a>}
             <a href={r.docsUrl} target="_blank" rel="noreferrer">

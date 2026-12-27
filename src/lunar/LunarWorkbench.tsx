@@ -94,6 +94,7 @@ function Analysis({panel,params,events,refData,change,player}:GraphProps&{change
       <p>飞行器看到的太阳和地球分处不同方向。从探测器看，目标中心与月心的夹角减去月球视半径，就是图上的角余量。角余量变负，目标中心落到月缘后方。两条曲线的过零时刻不同。</p>
       <p>实际天体有宽度。按基准球计算，太阳边缘在 <strong>{clockText(orbit,reference.sun.full[1],1)}</strong> UTC 露出，直到 {clockText(orbit,reference.sun.any[1],1)} 才全部可见。地球中心露出时，某座地面站还可能位于背面。要判断链路可用性，还需站址、地球自转、天线指向和链路余量。</p>
       <a href="#/knowledge?read=lesson%2Flunar-limb">阅读遮挡计算笔记 <ArrowUpRight size={16}/></a>
+      <a href="#/project?section=lunar-eclipse">移到月面观察地球掩日 <ArrowUpRight size={16}/></a>
     </div>
     <div className="pass-adjust">
       <label>月缘半径偏移 <output><Delta value={params.offset}/> km</output>

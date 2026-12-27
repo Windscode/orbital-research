@@ -25,25 +25,28 @@ export function StudyProgress({
   onExport: () => void
 }) {
   return (
-    <section className="study-overview">
+    <section className="study-overview" aria-labelledby="study-backup-title">
       <div className="study-overview-heading">
         <BookOpen size={21} strokeWidth={1.4} />
         <div>
-          <strong>学习记录</strong>
-          <p>保存已读状态与个人笔记，可导出备份或从本地文件恢复。</p>
+          <strong id="study-backup-title">全站学习记录</strong>
+          <p id="study-backup-scope">
+            导出的 JSON 包含 <b>{notes} 条个人笔记原文</b>、全站已读状态和研究方案进度，请妥善保管。
+            未保存的草稿、阅读队列和阅读足迹不在备份中。
+          </p>
         </div>
       </div>
       <div className="study-overview-progress">
+        <span>知识库已读</span>
         <b>
           {completed}
-          <small> / {total}</small>
+          <small> / {total} 篇</small>
         </b>
-        <span>篇已读 · {notes} 条个人笔记</span>
-        <div className="study-meter">
+        <div className="study-meter" aria-hidden="true">
           <i style={{ width: `${total ? (completed / total) * 100 : 0}%` }} />
         </div>
       </div>
-      <button className="text-link" onClick={onExport}>
+      <button className="text-link" onClick={onExport} aria-describedby="study-backup-scope">
         <ArrowDownToLine size={15} />
         导出学习记录
       </button>

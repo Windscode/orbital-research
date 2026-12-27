@@ -18,6 +18,7 @@ type Props = ArchiveLinks & {
 
 const variants = [
   earthFrames,
+  [['lro-ghost-region', '危海 · 4.16 km'], ['lro-ghost-site', '着陆区 · 1.04 km']],
   [['odyssey-final-triptych', '俯看火星'], ['odyssey-arsia-limb', '侧看云层']],
   [['moonfall-field-test', '野外试验'], ['moonfall-mockup', '全尺寸模型']],
   [['ladee-thermal-vacuum', '热真空试验'], ['ladee-fairing', '整流罩安装']],

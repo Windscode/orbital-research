@@ -11,81 +11,25 @@ import {
   Search,
   X,
 } from 'lucide-react'
-import type { KnowledgeGraphData, Lesson } from './types'
+import type { KnowledgeGraphData } from './types'
+import type { LessonCard, LessonDirectory } from './directoryData'
+import { directoryThumbnail } from './directoryData'
+import { plates, plateImage } from './lessonPlates'
+import { cachedResource } from './cachedResource'
+import { useOptionalResource } from './useOptionalResource'
 import { rankResearchSearch, searchExcerpt } from './researchSearch'
-import { lessonImages } from './media'
 import { assetUrl } from './assetUrl'
 import './knowledge-directory.css'
 import './reading-room.css'
 
 const KnowledgeMap = lazy(() => import('./KnowledgeMap'))
-const plates = [
-  {lesson:'radio-occultation',label:'无线电掩星',instrument:'CASSINI / RSS',date:'2005.05.03',title:'B 环深处还能收到什么？',body:'土星环受光面的亮带在无线电剖面里可以非常暗。107,000 km 处，卡西尼的两路信号都触及当地门限。',asset:'去 B 环中心读数',href:'#/research?view=rings&radius=107000&field=tau',image:'/images/saturn-v25/sweep.webp',alt:'卡西尼相机从受光面拍下的土星主环，光学照片摄于 2008 年',credit:'NASA / JPL / Space Science Institute · ISS 2008.11.26'},
-  {lesson:'catalogue-crossmatch',label:'星表匹配',instrument:'GAIA / DR3',date:'J2016.0',title:'M67 的恒星怎样运动',body:'这幅投影来自 756 条实际星表记录。橙点落在同一个自行圈内，改变圈的半径，入选天体也随之变化。',asset:'检查双图与源编号',href:'#/resources?bench=gaia-archive',image:'/images/software-v25/m67-field.webp',alt:'M67 选区的样本天球投影，自行落在给定圈内的源为橙色',credit:'ESA / Gaia / DPAC · NASA/IPAC IRSA · 本站绘图'},
-  {
-    lesson: 'verification-uncertainty', label: '在轨维修', instrument: 'HST / STS-125',
-    date: '2009.05.19', title: '哈勃维修之后', body: '亚特兰蒂斯号乘组在五次舱外作业后释放哈勃。照片记录了自由飞行的构型，判断新装仪器工作得怎样，还要回到在轨调试和定标记录。',
-    asset: '哈勃飞行档案', href: '#/vehicles?read=vehicle%2Fhubble',
-    image: '/images/editorial-v23/hubble-release.webp', alt: '地球边缘上空，哈勃空间望远镜重新自由飞行',
-    credit: 'NASA · STS-125 乘组',
-  },
-  {
-    lesson: 'space-environment',
-    label: '太阳观测',
-    instrument: 'SDO / AIA',
-    date: '2024.05.14',
-    title: '同一场耀斑，两种观测',
-    body: '太阳右缘的亮区出现在 SDO 的极紫外影像里。要给耀斑定级，还要读 GOES 的全日面软 X 射线辐照度。',
-    asset: '查阅 GOES 与 GFZ 观测',
-    href: '#/research?view=space-weather',
-    image: 'space-weather/sdo-may14-flare.webp',
-    alt: 'SDO 多波段合成的太阳全日面，右缘有亮斑',
-    credit: 'NASA / SDO · 极紫外多波段合成',
-  },
-  {
-    lesson: 'earth-observation-quality',
-    label: '地球观测',
-    instrument: 'LANDSAT 7 / ETM+',
-    date: '2006.12.20',
-    title: '珠江口影像里的斜条纹',
-    body: '轨迹中线两侧的缺测条带逐渐变宽。放大到原网格，质量位能帮你分辨没有扫描到的像元与真正的水面。',
-    asset: '检查 GeoTIFF 原网格',
-    href: '#/research?view=data&case=landsat7',
-    image: 'landsat7-delta/scene.webp',
-    alt: '珠江三角洲的多光谱合成图，边缘可见条带',
-    credit: 'USGS / Landsat 7 · 本站合成',
-  },
-  {
-    lesson: 'flight-configuration',
-    label: '飞行复验',
-    instrument: 'SOHO / EIT',
-    date: '1998.10.13',
-    title: '相机重新拍到太阳之后',
-    body: '恢复成像当晚，171 Å 通道的原始图像里有三个全零块。查验曝光、数据传输和辐射定标，每一步需要不同的记录。',
-    asset: '打开 EIT 原始曝光',
-    href: '#/research?view=soho&stage=image&frame=42089365',
-    image: 'soho-recovery/42089365.webp',
-    alt: 'SOHO 恢复运行后 EIT 171 埃曝光中的太阳',
-    credit: 'SOHO（ESA / NASA）· EIT / NRL 归档',
-  },
-  {
-    lesson: 'systems-engineering',
-    label: '工程验收',
-    instrument: 'AcubeSAT / OBC',
-    date: '板卡记录',
-    title: '同一块板上的十一处测点',
-    body: '先在铜层和焊盘上找出仿真测点，再比较三代运行归档。两个时刻的温度读数相同，仍需另查区间记录才知道其间的热量收支。',
-    asset: '比较三代运行归档',
-    href: '#/project?section=recording-comparison',
-    image: 'project-board-thermal/probe-layout.webp',
-    alt: 'AcubeSAT 星载计算机板的走线和位置标注',
-    credit: 'SpaceDot / AcubeSAT · 本站叠加仿真测点',
-  },
-]
+const corpus = cachedResource(async () => (await import('virtual:orbital-lesson-terms')).default)
 type Props = {
-  lessons: Lesson[]
+  lessons: LessonCard[]
+  domains: LessonDirectory['domains']
+  edgeCount: number
   graph: KnowledgeGraphData
-  onRead: (l: Lesson) => void
+  onRead: (l: LessonCard) => void
   saved: string[]
   toggle: (id: string) => void
   completed: string[]
@@ -103,8 +47,8 @@ function ReadingPlate({
   lessons,
   onRead,
 }: {
-  lessons: Lesson[]
-  onRead: (l: Lesson) => void
+  lessons: LessonCard[]
+  onRead: (l: LessonCard) => void
 }) {
   const [active, setActive] = useState(0),
     p = plates[active],
@@ -115,7 +59,7 @@ function ReadingPlate({
       <div className="k22-feature">
         <figure>
           <img
-            src={assetUrl(p.image.startsWith('/') ? p.image : '/data/' + p.image)}
+            src={assetUrl(plateImage(p.image))}
             alt={p.alt}
             fetchPriority="high"
           />
@@ -146,7 +90,7 @@ function ReadingPlate({
             aria-pressed={i === active}
             onClick={() => setActive(i)}
           >
-            <img src={assetUrl(v.image.startsWith('/') ? v.image : '/data/' + v.image)} alt="" loading="lazy" />
+            <img src={assetUrl(directoryThumbnail(plateImage(v.image)))} alt="" loading="lazy" />
             <span>
               <small>{v.label}</small>
               <b>{v.instrument}</b>
@@ -159,6 +103,8 @@ function ReadingPlate({
 }
 export default function KnowledgeDirectory({
   lessons,
+  domains,
+  edgeCount,
   graph,
   onRead,
   saved,
@@ -173,13 +119,14 @@ export default function KnowledgeDirectory({
     return () => window.removeEventListener('hashchange', read)
   }, [])
   const field =
-      graph.domains.find(
+      domains.find(
         (d) => d.label === (params.get('field') || params.get('libraryField')),
       )?.label || '全部',
     q = params.get('q') || params.get('libraryQuery') || ''
   const graphMode = params.get('view') === 'graph',
     libraryRef = useRef<HTMLElement>(null)
-  const fieldObj = graph.domains.find((d) => d.label === field)
+  const fieldObj = domains.find((d) => d.label === field)
+  const text = useOptionalResource(corpus, !graphMode && !!q.trim())
   const graphHref =
     '#/knowledge?view=graph' +
     (fieldObj
@@ -200,16 +147,11 @@ export default function KnowledgeDirectory({
         id: item.id,
         title: item.title,
         summary: item.summary,
-        searchText: [
-          item.category,
-          ...item.body,
-          ...(item.bodyHeadings || []),
-          item.formula || '',
-        ].join(' '),
+        searchText: text.data?.[item.id] ?? '',
         label: item.category,
         item,
       })),
-    [lessons],
+    [lessons, text.data],
   )
   const results = useMemo(
     () =>
@@ -229,12 +171,12 @@ export default function KnowledgeDirectory({
   const counts = useMemo(
     () =>
       Object.fromEntries(
-        graph.domains.map((d) => [
+        domains.map((d) => [
           d.id,
           lessons.filter((l) => l.category === d.label).length,
         ]),
       ),
-    [graph, lessons],
+    [domains, lessons],
   )
   function turnPage(n: number) {
     update(field, q, n)
@@ -257,7 +199,7 @@ export default function KnowledgeDirectory({
           </a>
           <a href={graphHref} aria-current={graphMode ? 'page' : undefined}>
             <Network size={17} />
-            知识图谱 <span>{graph.edges.length} 条关系</span>
+            知识图谱 <span>{edgeCount} 条关系</span>
           </a>
         </div>
       </header>
@@ -284,7 +226,7 @@ export default function KnowledgeDirectory({
               <div className="k22-index-head">
                 <div>
                   <h2>{field === '全部' ? '方法笔记' : field}</h2>
-                  <span role="status">{results.length} 篇</span>
+                  <span role="status">{text.loading ? '检索中…' : text.failed ? '检索中断' : results.length + ' 篇'}</span>
                 </div>
                 <label>
                   <Search size={16} />
@@ -307,15 +249,21 @@ export default function KnowledgeDirectory({
               <div className="room-filter">
                 <label><Filter size={14}/><select aria-label="按研究领域筛选笔记" value={field} onChange={e=>update(e.target.value,q)}>
                   <option value="全部">全部学科 · {lessons.length}</option>
-                  {graph.domains.map(d=><option key={d.id} value={d.label}>{d.label} · {counts[d.id]}</option>)}
+                  {domains.map(d=><option key={d.id} value={d.label}>{d.label} · {counts[d.id]}</option>)}
                 </select></label>
                 <a href={graphHref}><Network size={15}/>{field==='全部'?'在星图中浏览':'查看领域关系'}</a>
               </div>
-              {results
+              {text.failed && (
+                <div className="k22-empty" role="alert">
+                  <p>暂时无法读取正文索引。可重试，或清除搜索浏览目录。</p>
+                  <button onClick={text.retry}>重试检索</button>
+                </div>
+              )}
+              {text.data || !q.trim() ? results
                 .slice((page - 1) * pageSize, page * pageSize)
                 .map((row) => {
                   const item = row.item
-                  const thumb = lessonImages(item.id).find(m=>m.kind!=='生成概念')
+                  const thumb = item.image
                   return (
                     <article key={item.id} className="room-note">
                       <div>
@@ -339,7 +287,7 @@ export default function KnowledgeDirectory({
                         </h3>
                         <p>{q ? searchExcerpt(row, q) : item.summary}</p>
                       </div>
-                      {thumb && <button className="room-thumb" tabIndex={-1} aria-label={'阅读'+item.title} onClick={()=>onRead(item)}><img src={thumb.src} alt={thumb.alt} style={{objectPosition:thumb.focus}} loading="lazy"/></button>}
+                      {thumb && <button className="room-thumb" tabIndex={-1} aria-label={'阅读'+item.title} onClick={()=>onRead(item)}><img src={assetUrl(directoryThumbnail(thumb.src))} alt={thumb.alt} style={{objectPosition:thumb.focus}} loading="lazy"/></button>}
                       <button
                         className="k22-save"
                         aria-label={
@@ -358,8 +306,8 @@ export default function KnowledgeDirectory({
                       </button>
                     </article>
                   )
-                })}
-              {!results.length && (
+                }) : null}
+              {!text.loading && !text.failed && !results.length && (
                 <div className="k22-empty">
                   <p>当前领域没有匹配的笔记。</p>
                   <button onClick={() => update('全部', '')}>
@@ -367,7 +315,7 @@ export default function KnowledgeDirectory({
                   </button>
                 </div>
               )}
-              {totalPages > 1 && (
+              {!text.loading && !text.failed && totalPages > 1 && (
                 <nav className="k22-pages" aria-label="笔记目录翻页">
                   <span>
                     第 {(page - 1) * pageSize + 1}–
@@ -396,7 +344,7 @@ export default function KnowledgeDirectory({
       )}
       <details className="k22-records">
         <summary>
-          学习记录与备份 <span>{completed.length} 篇已读</span>
+          学习记录与备份 <span>知识库已读 {completed.length} 篇</span>
         </summary>
         {children}
       </details>

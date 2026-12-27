@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ChevronRight, Expand, ScanSearch, X } from 'lucide-react'
 import type { ResearchMedia } from '../media'
 import { assetUrl } from '../assetUrl'
+import ProgressivePlate from '../ProgressivePlate'
 import { guideFor } from './guide'
 import './guide.css'
 
@@ -24,7 +25,8 @@ export default function GuidedFrame({ item, open }: { item: ResearchMedia; open:
   }}>
     <div className="plate-board">
       <button className="plate-image" onClick={open} aria-label={'放大查看：' + item.title}>
-        <img key={item.id} src={item.src} alt={item.alt} fetchPriority="high" decoding="async"
+        <ProgressivePlate src={item.src} alt={item.alt} fallback="可用放大按钮查看原片"
+          preview={item.thumbnail ? assetUrl(item.thumbnail) : undefined}
           srcSet={item.screen ? assetUrl(item.screen) + ' 960w, ' + item.src + ' ' + item.width + 'w' : undefined}
           sizes={item.screen ? '(max-width: 860px) 100vw, (max-width: 1650px) 55vw, 900px' : undefined} />
         <span><Expand size={16}/>放大</span>

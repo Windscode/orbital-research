@@ -1,17 +1,17 @@
 import {lazy, Suspense} from 'react';
 import {ArrowUpRight} from 'lucide-react';
-import type {Resource} from './types';
+import type {ToolCard} from './directoryData';
 import {isApplicationEvidence} from './UsageEvidence';
 import tasks from '../research/tool-tasks-v16.json';
 import './tool-selection-guide.css';
-import {fieldHref} from './softwareFieldData';
+import {fieldHref} from './softwareFieldIndex';
 
 const CtimTelemetryStudy=lazy(()=>import('./CtimTelemetryStudy'));
 const LunarFrameStudy=lazy(()=>import('./LunarFrameStudy'));
 const MarsSeisStudy=lazy(()=>import('./MarsSeisStudy'));
 export const toolTasks=tasks;
 const caseTools:Record<string,string[]>={'lro-terrain':['moon-data-cn'],'mars-ir':['jmars'],'relay-delivery':['nasa-ion','ansys-stk'],mission:['ansys-stk','freeflyer'],od:['ansys-odtk','freeflyer'],ground:['yamcs','openmct'],software:['trick'],aero:['fun3d'],thermal:['thermal-desktop']};
-export default function ToolSelectionGuide({selected,resources,onRead}:{selected:string;resources:Resource[];onRead:(r:Resource)=>void}) {
+export default function ToolSelectionGuide({selected,resources,onRead}:{selected:string;resources:ToolCard[];onRead:(r:ToolCard)=>void}) {
   const task=toolTasks.find(t=>t.id===selected);
   const applications=(caseTools[selected]??[]).flatMap(id=>{
     const r=resources.find(item=>item.id===id),e=r?.usageEvidence?.find(isApplicationEvidence);

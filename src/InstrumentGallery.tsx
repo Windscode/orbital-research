@@ -3,15 +3,15 @@ import { BookOpen, ChevronDown, Focus, Image as Picture, X } from 'lucide-react'
 import { items, names, mesh, plateAddress } from './instrumentPlates'
 import { assetUrl } from './assetUrl'
 import SoftwareMeshBench from './SoftwareMeshBench'
-import type { Resource } from './types'
+import { directoryThumbnail, type ToolCard } from './directoryData'
 
 const getPlate = () => new URLSearchParams(location.hash.split('?')[1]).get('plate') || ''
 export default function InstrumentGallery({
   resources,
   onRead,
 }: {
-  resources: Resource[]
-  onRead: (r: Resource) => void
+  resources: ToolCard[]
+  onRead: (r: ToolCard) => void
 }) {
   const [choice, setChoice] = useState(getPlate)
   const i = Math.max(
@@ -28,6 +28,7 @@ export default function InstrumentGallery({
       const id = getPlate()
       setChoice(id)
       setOpen(items.some((p) => p.id === id))
+      if (!id) setLens(false)
     }
     addEventListener('hashchange', restore)
     return () => removeEventListener('hashchange', restore)
@@ -40,8 +41,10 @@ export default function InstrumentGallery({
     location.hash = plateAddress(id)
     setChoice(id)
     setOpen(!!id)
+    setLens(false)
   }
   const src = assetUrl('/' + active.image)
+  const preview = assetUrl(directoryThumbnail('/' + active.image))
   return (
     <section className={'tool-gallery' + (open ? ' gallery-open' : '')} aria-label="工程输出图集">
       <header className="tool-gallery-header">
@@ -56,7 +59,7 @@ export default function InstrumentGallery({
           onClick={() => choose(active.id)}
           aria-label={'打开大图：' + active.title}
         >
-          <img src={src} alt="" width="180" height="112" />
+          <img src={preview} alt="" width="180" height="112" />
           <span>
             <small>{names[i]} / 工程图版</small>
             <strong>{active.title}</strong>
@@ -73,7 +76,7 @@ export default function InstrumentGallery({
             aria-pressed={j === i}
             onClick={() => choose(p.id)}
           >
-            <img src={assetUrl('/' + p.image)} width="180" height="96" alt="" />
+            <img src={assetUrl(directoryThumbnail('/' + p.image))} width="180" height="96" alt="" />
             <span>{names[j]}</span>
           </button>
         ))}
@@ -143,7 +146,10 @@ export default function InstrumentGallery({
               }))
             }}
           >
-            <img src={src} alt={active.caption} width="1440" height="900" />
+            <picture>
+              {!open && <source media="(max-width: 760px)" srcSet={preview} />}
+              <img src={src} alt={active.caption} width="1440" height="900" loading={open ? 'eager' : 'lazy'} />
+            </picture>
             {lens && (
               <>
                 <span

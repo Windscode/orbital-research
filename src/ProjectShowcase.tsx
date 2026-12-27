@@ -1,5 +1,6 @@
 import ProjectCasePlate from './ProjectCasePlate';
 import ProjectLead from './project/ProjectLead';
+import opticsReview from '../research/project-optics-review-v28.json';
 import currentReview from '../research/project-public-review-v26.json';
 import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
@@ -11,6 +12,7 @@ import {assetUrl} from './assetUrl';
 import './project-casebook.css';
 import './project-bearing.css';
 
+const LunarEclipse=lazy(()=>import('./eclipse/LunarEclipse'));
 const ArchitectureStudy=lazy(()=>import('./project/Architecture'));
 const ReceptionBench=lazy(()=>import('./relay/ReceptionBench'));
 const ThermalMemoryCase = lazy(()=>import('./ProjectEngineeringCases').then(module=>({default:module.ThermalMemoryCase})));
@@ -28,6 +30,7 @@ const SwingStudy = lazy(()=>import('./ProjectSwingStudy'));
 const groups = [
   {label:'项目概况',icon:NotebookPen,sections:[{id:'overview',label:'项目概况'}]},
   {label:'工程记录',icon:BookOpen,sections:[
+    {id:'lunar-eclipse',label:'月面日食与曝光'},
     {id:'reception',label:'地面接收对照'},
     {id:'bearing-test',label:'钢板孔壁承压'},
     {id:'swing-inertia',label:'摆架惯量试验'},
@@ -60,6 +63,7 @@ function subscribe(notify:()=>void) {
 
 const getProjectHash=()=>location.hash;
 const otherCases=[
+  {id:'lunar-eclipse',date:opticsReview.reviewedOn,title:'月球上的日食',text:'在蓝色幽灵号着陆点复算地球掩日。改变指向、光阑和采样次数，检查同一次曝光能接收多少直射光。'},
   {id:'reception',date:'2026-12-26',title:'八条记录，为什么只有七条收齐？',text:'在合成的地形剖面上改变天线高度，沿同一条采样记录核对入队、发送和地面实收时刻。'},
   {id:'bearing-test',date:'2026-12-01',title:'同一块钢板，两次经过 120 kN',
     text:'沿 4,695 对实测读数找到峰前与峰后的同载荷位移，查看 218 段散斑测量在哪个阶段失去了跟踪。'},
@@ -144,7 +148,7 @@ export default function ProjectShowcase() {
       const {siteCorrections:conductorEdits,presentationRecommendations:editorialNotes,...conductorRecord}=conductors;
       const {siteCorrections:materialEdits,...materialRecord}=materials;
       const record={
-        format:'orbital-project-notes',version:7,reviewedAt:currentReview.reviewedOn,
+        format:'orbital-project-notes',version:8,reviewedAt:opticsReview.reviewedOn,opticsReview,
         currentReview,historicalBearingStudy:review,bearingHistories,bearingOptics,swingReview,swingMeasurements,recordingReview,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
         overview:{title:report.title,scope:currentReview.scope,archive:report.overview},
         architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,scenarios:report.scenarios,
@@ -153,7 +157,7 @@ export default function ProjectShowcase() {
       };
       const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
       const link=document.createElement('a');
-      link.href=url;link.download='AerospaceSimUE-notes-'+currentReview.reviewedOn+'.json';
+      link.href=url;link.download='AerospaceSimUE-notes-'+opticsReview.reviewedOn+'.json';
       document.body.append(link);link.click();link.remove();
       window.setTimeout(()=>URL.revokeObjectURL(url),1000);
       setNotice('已导出本期案例和历次工程记录。');
@@ -168,6 +172,7 @@ export default function ProjectShowcase() {
     switch(section) {
       case 'overview':return <ProjectOverview/>;
       case 'architecture-study':return <ArchitectureStudy stage={parameters.get('stage')||'geometry'}/>;
+      case 'lunar-eclipse':return <LunarEclipse hash={hash}/>;
       case 'reception':return <ReceptionBench key={hash} params={parameters} project/>;
       case 'bearing-test':return <BearingStudy params={parameters}/>;
       case 'swing-inertia':return <SwingStudy params={parameters}/>;
@@ -198,7 +203,7 @@ export default function ProjectShowcase() {
     <div className="pc-panel" ref={main} tabIndex={-1}>
       <Suspense fallback={<p className="pc-loading" role="status">正在打开工程记录…</p>}>{panel()}</Suspense>
     </div>
-    <footer className="pc-footer"><span>本次实现核对 {currentReview.reviewedOn} · 未运行 UE</span>
+    <footer className="pc-footer"><span>工程核对 {currentReview.reviewedOn} · 光学补核 {opticsReview.reviewedOn} · 未运行 UE</span>
       <span>历史试验的版本与运行日期见各记录</span></footer>
   </div>;
 }

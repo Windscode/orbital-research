@@ -3,6 +3,7 @@ import { cabinCamera, cabinFor } from './cabinPath'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { stepCamera, type CameraKey } from './modelKeyboard'
 import { assembleVehicle } from './modelGeometry'
 import { assemblyFor } from './modelRegistry'
 import {
@@ -78,6 +79,7 @@ export function useVehicleScene(
   const [status, setStatus] = useState(empty)
   const api = useRef({
     fit: noop,
+    keyboard: (_key: CameraKey, _fine: boolean) => {},
     preset: (_preset: ViewPreset, _part?: string) => {},
     projection: (_ortho: boolean) => {},
     snapshot: noop,
@@ -327,6 +329,7 @@ export function useVehicleScene(
     }
     const startDirection = () =>
       new THREE.Vector3(...modelViewpoint(vehicle.id, state.current))
+    let homeDirection = startDirection()
     const fit = (
       direction = camera.position.clone().sub(controls.target),
       target?: string,
@@ -396,18 +399,29 @@ export function useVehicleScene(
         focus = undefined
         fit(undefined, currentTarget())
       },
+      keyboard: (key, fine) => {
+        if (!alive || !available || state.current.cabin) return
+        controls.autoRotate = false
+        if (key === 'Home') {
+          // Reframe the last preset using the current part, aspect and layers.
+          fit(homeDirection.clone(), currentTarget())
+          return
+        }
+        stepCamera(camera, controls, key, fine)
+        controls.update()
+        invalidate()
+      },
       preset: (preset, part) => {
         focus = part ? { part, owner: state.current.selected } : undefined
-        fit(
+        homeDirection =
           preset === 'iso'
             ? startDirection()
             : vehicle.id === 'rosetta' && preset === 'rear-quarter'
               ? part
                 ? new THREE.Vector3(0.55, -0.96, -2.48)
                 : startDirection()
-              : new THREE.Vector3(...viewDirections[preset]),
-          currentTarget(),
-        )
+              : new THREE.Vector3(...viewDirections[preset])
+        fit(homeDirection.clone(), currentTarget())
       },
       projection: (ortho) => {
         const direction = camera.position.clone().sub(controls.target)
@@ -648,7 +662,7 @@ export function useVehicleScene(
     }
     // No perpetual animation loop: idle and off-screen viewers do no work.
     controls.addEventListener('change', schedule)
-    fit(startDirection())
+    fit(homeDirection.clone())
     resize()
     setStatus({
       ready: true,
@@ -694,6 +708,7 @@ export function useVehicleScene(
       canvas.remove()
       api.current = {
         fit: noop,
+        keyboard: noop,
         preset: noop,
         projection: noop,
         snapshot: noop,
@@ -705,6 +720,8 @@ export function useVehicleScene(
     ? status
     : {
         ...empty,
+        // The public manifest remains available without the render bundle.
+        parts: vehicle.model?.parts.map((part) => part.id) ?? [],
         error: failed ? '未能下载三维部件。静态图和部件记录仍可阅读。' : '',
       }
   return { ...current, api, retry: failed ? retry : undefined }

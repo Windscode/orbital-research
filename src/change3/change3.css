@@ -1,0 +1,668 @@
+.ce3-study {
+  --text: #1b3643;
+  --sub: #455f6d;
+  --hair: #c7d4d7;
+  --sea: #0c6268;
+  --rust: #954211;
+  --mono: Consolas, 'SFMono-Regular', monospace;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  width: min(1130px, calc(100% - clamp(32px, 8vw, 144px)));
+  margin: 0 auto 82px;
+}
+.ce3-study,
+.ce3-study * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ce3-study :where(h1, h2, h3, p, dl, dd, dt, figure) {
+  margin: 0;
+}
+.ce3-study :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--sea);
+}
+.ce3-study :is(button, select) {
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 560;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  justify-content: center;
+}
+.ce3-study a {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 580;
+}
+.ce3-study .lucide {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ce3-study :is(a, summary, button, select, input):focus-visible {
+  outline: 3px solid #448fce;
+  outline-offset: 3px;
+  z-index: 2;
+}
+.ce3-study :is(a, summary, .ce3-nav button):hover {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ce3-study button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.ce3-study p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--sub);
+}
+.ce3-study p b {
+  color: var(--text);
+}
+.ce3-study p + p {
+  margin-top: 12px;
+}
+.ce3-study h1 {
+  font-size: clamp(30px, 3.65vw, 51px);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+.ce3-study h2 {
+  font-weight: 650;
+  font-size: clamp(22px, 2.25vw, 28px);
+  line-height: 1.46;
+  letter-spacing: -0.02em;
+}
+.ce3-study h3 {
+  font-size: 20px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.ce3-study small {
+  display: block;
+  color: var(--sea);
+  letter-spacing: 0.065em;
+  font: 600 12px/1.7 var(--mono);
+  margin-bottom: 8px;
+}
+.ce3-study svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--mono);
+}
+.ce3-nav {
+  display: flex;
+  gap: clamp(8px, 1.7vw, 20px);
+  align-items: center;
+  border-bottom: 1px solid var(--hair);
+  padding: 17px 0 14px;
+}
+.ce3-nav a {
+  margin-right: auto;
+}
+.ce3-nav :is(a, button) {
+  min-height: 38px;
+}
+.ce3-nav span {
+  font: 600 12px/1.5 var(--mono);
+  color: var(--sub);
+  letter-spacing: 0.09em;
+}
+.ce3-study > input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 10px auto;
+  font-family: var(--mono);
+}
+.ce3-study > header {
+  padding: clamp(26px, 4vw, 50px) 0 20px;
+}
+.ce3-study > header p {
+  margin-top: 13px;
+  max-width: 750px;
+  font-size: 16px;
+}
+.ce3-tabs {
+  display: flex;
+  gap: clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 21px;
+}
+.ce3-tabs button {
+  font-size: 16px;
+  font-weight: 620;
+  gap: 10px;
+  padding: 12px 2px 13px;
+  position: relative;
+  color: var(--sub);
+}
+.ce3-tabs button span {
+  font: 600 13px var(--mono);
+}
+.ce3-tabs button:is([aria-pressed='true'], :hover) {
+  color: var(--sea);
+}
+.ce3-tabs button[aria-pressed='true']::after {
+  display: block;
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  bottom: -1px;
+  background: var(--sea);
+}
+.ce3-wait {
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+  color: var(--sea);
+}
+.ce3-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: #f3f6f5;
+}
+.ce3-plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #0c2232;
+  color: #cbe2ea;
+}
+.ce3-plate svg {
+  margin: auto;
+  max-width: 535px;
+}
+.ce3-legend,
+.ce3-plate-foot {
+  padding: 13px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ce3-legend {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #2b4457;
+}
+.ce3-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ce3-legend i {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #74e9dd;
+  border-radius: 50%;
+  display: inline-block;
+}
+.ce3-legend span:nth-child(2) i {
+  width: 8px;
+  height: 8px;
+  background: #ffc483;
+  transform: rotate(45deg);
+  border: 0;
+  border-radius: 0;
+}
+.ce3-legend span:last-child {
+  margin-left: auto;
+  color: #a2bbc6;
+}
+.ce3-plate-foot {
+  border-top: 1px solid #2b4457;
+  color: #bfd4dd;
+}
+.ce3-axis {
+  font-size: 18px;
+  color: #adc9d4;
+}
+.ce3-target {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ce3-target:hover rect {
+  stroke: #a5e9e6;
+}
+.ce3-phot .ce3-target:hover rect {
+  fill: #2a485b;
+}
+.ce3-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 3.5vw, 48px);
+}
+.ce3-choose {
+  display: flex;
+  background: #e6edec;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 5px;
+  margin-top: 18px;
+}
+.ce3-choose button {
+  flex: 1;
+  min-height: 41px;
+  padding: 6px;
+  border-radius: 3px;
+  line-height: 1.4;
+}
+.ce3-choose button:hover:not([aria-pressed='true']) {
+  background: #fff;
+}
+.ce3-choose button[aria-pressed='true'],
+.ce3-step button:not(:disabled):hover {
+  background: var(--sea);
+  color: #fff;
+}
+.ce3-index {
+  background: none;
+  gap: 7px;
+  padding: 0;
+  margin-top: 13px;
+}
+.ce3-index button {
+  border: 1px solid var(--hair);
+  font-family: var(--mono);
+}
+.ce3-index button[aria-pressed='true'] {
+  border-color: var(--sea);
+}
+.ce3-total {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 22px 0 18px;
+}
+.ce3-total b {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font: 500 clamp(34px, 4.3vw, 51px) / 1 var(--mono);
+  letter-spacing: -0.055em;
+  color: var(--sea);
+}
+.ce3-total b span {
+  font-size: 0.62em;
+  padding-left: 3px;
+}
+.ce3-total > span {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.ce3-console table {
+  border-collapse: collapse;
+  font: 15px/1.5 var(--mono);
+  width: 100%;
+}
+.ce3-console :is(th, td) {
+  text-align: right;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.ce3-console th:first-child {
+  text-align: left;
+}
+.ce3-console thead th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+  padding-top: 0;
+}
+.ce3-console tbody th {
+  font-size: 14px;
+}
+.ce3-console tbody tr:last-child {
+  color: var(--rust);
+}
+.ce3-console .ce3-note {
+  padding-top: 17px;
+  font-size: 14px;
+}
+.ce3-details,
+.ce3-drift,
+.ce3-evidence {
+  margin: clamp(28px, 4vw, 50px) 0;
+}
+.ce3-details {
+  display: grid;
+  grid-template-columns: 0.91fr 1.08fr 1fr;
+  gap: 4.5%;
+}
+.ce3-chip {
+  max-width: 212px;
+  margin: 10px auto 0;
+}
+.ce3-details a {
+  margin-top: 15px;
+}
+.ce3-readings {
+  display: grid;
+  gap: 6px;
+  margin: 15px 0;
+}
+.ce3-readings div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: baseline;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--hair);
+}
+.ce3-readings dt {
+  font-size: 14px;
+  color: var(--sub);
+}
+.ce3-readings dd {
+  font: 600 16px/1.5 var(--mono);
+}
+.ce3-math {
+  border-block: 1px solid var(--hair);
+}
+.ce3-math summary {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 17px 0;
+  cursor: pointer;
+}
+.ce3-math p {
+  max-width: 790px;
+}
+.ce3-math p:last-child {
+  padding-bottom: 22px;
+}
+.ce3-step {
+  display: grid;
+  grid-template-columns: 42px 1fr 42px;
+  gap: 5px;
+  align-items: stretch;
+}
+.ce3-step button,
+.ce3-step select {
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  min-height: 42px;
+}
+.ce3-step select {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  font-family: var(--mono);
+  background: #fff;
+}
+.ce3-eq {
+  color: var(--rust);
+  font: 500 16px/1.65 var(--mono);
+}
+.ce3-drift,
+.ce3-source {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+}
+.ce3-drift h2,
+.ce3-evidence h2 {
+  margin-bottom: 15px;
+}
+.ce3-window {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.65;
+  font-size: 15px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ce3-window b {
+  color: var(--sea);
+  font: 600 18px/1.5 var(--mono);
+}
+.ce3-drift-box .ce3-choose {
+  margin: 6px 0 17px;
+}
+.ce3-drift-box svg {
+  max-width: 400px;
+  margin: 0 auto 10px;
+}
+.ce3-drift-box p {
+  font-size: 14px;
+}
+.ce3-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.ce3-links a,
+.ce3-next a {
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.ce3-source p a {
+  display: inline;
+}
+.ce3-files,
+.ce3-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.ce3-files {
+  margin: 15px 0 8px;
+}
+.ce3-files a {
+  min-height: 38px;
+}
+.ce3-source code {
+  font: 12px/1.7 var(--mono);
+  color: var(--sub);
+}
+.ce3-next {
+  justify-content: space-between;
+  border-top: 1px solid var(--hair);
+  margin-top: 30px;
+  padding-top: 12px;
+}
+.ce3-next a {
+  border: 0;
+}
+@media (max-width: 965px) {
+  .ce3-console {
+    padding: 23px 18px;
+  }
+  .ce3-choose button {
+    padding: 6px 3px;
+  }
+  .ce3-console table {
+    font-size: 14px;
+  }
+  .ce3-step {
+    grid-template-columns: 38px 1fr 38px;
+  }
+  .ce3-step select {
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 790px) {
+  .ce3-grid,
+  .ce3-details,
+  .ce3-drift,
+  .ce3-source {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .ce3-grid {
+    gap: 0;
+  }
+  .ce3-study {
+    max-width: 650px;
+  }
+  .ce3-console {
+    padding: 24px 6vw;
+  }
+  .ce3-details > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36%;
+    column-gap: 15px;
+    align-items: start;
+    align-content: start;
+  }
+  .ce3-chip {
+    grid-row: 1/4;
+    grid-column: 2;
+    align-self: center;
+  }
+  .ce3-details > div:first-child p {
+    align-self: start;
+  }
+  .ce3-study p {
+    line-height: 1.75;
+  }
+  .ce3-nav span {
+    display: none;
+  }
+  .ce3-step select {
+    font-size: 16px;
+  }
+  .ce3-details h3 {
+    margin-bottom: 7px;
+  }
+}
+@media (max-width: 480px) {
+  .ce3-legend,
+  .ce3-plate-foot {
+    font-size: 12px;
+    padding: 11px 13px;
+  }
+  .ce3-legend {
+    gap: 9px;
+  }
+  .ce3-study > header p {
+    font-size: 15px;
+  }
+  .ce3-study > header {
+    padding-bottom: 13px;
+  }
+  .ce3-tabs {
+    margin-bottom: 14px;
+  }
+  .ce3-tabs button {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .ce3-nav :is(a, button) {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .ce3-console {
+    padding: 22px 13px;
+  }
+  .ce3-console h2 {
+    font-size: 20px;
+  }
+  .ce3-choose {
+    margin-top: 13px;
+  }
+  .ce3-choose button {
+    font-size: 13px;
+  }
+  .ce3-index {
+    gap: 4px;
+  }
+  .ce3-total {
+    padding: 19px 0;
+  }
+  .ce3-total > span {
+    font-size: 12px;
+  }
+  .ce3-console table {
+    font-size: 13px;
+  }
+  .ce3-console tbody th,
+  .ce3-console thead th {
+    font-size: 12px;
+  }
+  .ce3-step {
+    grid-template-columns: 34px 1fr 34px;
+    gap: 4px;
+  }
+  .ce3-step select {
+    font-size: 13px;
+    padding: 4px 1px;
+  }
+  .ce3-details > div:first-child {
+    display: block;
+  }
+  .ce3-chip {
+    max-width: 225px;
+  }
+  .ce3-eq {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .ce3-study {
+    width: calc(100% - 24px);
+  }
+  .ce3-legend span:last-child {
+    display: none;
+  }
+  .ce3-study h1 {
+    font-size: 25px;
+  }
+  .ce3-console {
+    padding: 19px 9px;
+  }
+  .ce3-total {
+    gap: 9px;
+  }
+  .ce3-total b {
+    font-size: 32px;
+  }
+  .ce3-choose {
+    gap: 2px;
+    padding: 3px;
+  }
+  .ce3-index {
+    padding: 0;
+    gap: 3px;
+  }
+  .ce3-index button {
+    padding-inline: 0;
+  }
+  .ce3-choose button {
+    font-size: 12.5px;
+  }
+  .ce3-step select {
+    font-size: 12.5px;
+  }
+  .ce3-console table {
+    font-size: 12.5px;
+  }
+  .ce3-console :is(th, td) {
+    letter-spacing: -0.02em;
+  }
+  .ce3-tabs button {
+    font-size: 14px;
+  }
+}

@@ -89,6 +89,87 @@ export const guides: Guide[] = [
     },
   },
   {
+    id: 'pointing',
+    title: '望远镜看向哪里',
+    question: '星在动，还是镜头在动？',
+    stages: [
+      [
+        'change3',
+        '读一帧月面星图',
+        '选第 3 号星。用图心作约束，对照转台直算。只拟合一个共同偏转时，还有哪些差异留在视场边缘？',
+      ],
+      [
+        'hiric',
+        '把观察者移到火星轨道',
+        '比较火星中心与轨道器的视线，再把两段运动的起点对齐。两地视差会全部变成拖影吗？',
+      ],
+      [
+        'gaia-scan',
+        '让恒星走过两片视场',
+        '找到同一颗星前后两次过境，比较实测间隔和按自转速率推算的时间。',
+      ],
+    ],
+    conclusion:
+      '先确定观察者与坐标系，再核对指向和曝光时间。一个固定偏差可以移动整幅星图，曝光期间的相对运动才会沿着轨迹摊开星光。',
+    next: {
+      name: '回到嫦娥三号，试试像移对测光的影响',
+      href: '#/research?view=change3&lab=light&run=14',
+    },
+  },
+  {
+    id: 'photometry',
+    title: '日面、星像与孔径',
+    question: '能看见目标，为什么没有收到预计的光？',
+    stages: [
+      [
+        'lunar-eclipse',
+        '从月面看日出',
+        '在 08:55 对照日面面积和两个波段的直射光，试着把光轴偏向还在阴影中的一侧。',
+      ],
+      [
+        'webb',
+        '让一点星光成像',
+        '换成韦伯的点源。保持测光孔半径不变，换波长再换波前，分别比较孔内的能量。',
+      ],
+      [
+        'k2-drift',
+        '从像元反查姿态',
+        '用两颗邻星检查滚转。先比较任务孔径和 7 × 7 窗口，再查飞轮卸载时缺测的两帧。',
+      ],
+    ],
+    conclusion:
+      '视线几何改变可见的光源面积，光学系统重新分配亮度，取样窗口决定计入哪些像元。三者都能让同一目标看上去变暗。',
+    next: { name: '在 TESS 图像里重画孔径', href: '#/research?view=tess' },
+  },
+  {
+    id: 'ranging',
+    title: '从一枚棱镜到一条预报',
+    question: '同一发激光回波，为什么能算出两个不同的测距残差？',
+    stages: [
+      [
+        'corner-cube',
+        '先让光回到来处',
+        '把入射点移向边缘。检查三次反射是否都发生，出射线与入射线平行时，确认两条线是否重合。',
+      ],
+      [
+        'laser-ranging',
+        '追到第 3 个标准点',
+        '读下里站的发射时刻和往返时间。核对选入的 18 发回波如何分布，再比较发射、反射和接收三个事件。',
+      ],
+      [
+        'slr-forecast',
+        '只替换轨道预报',
+        '固定下里第 3 点，核对 H5 中五个标识。比较两份预报的残差，再看去掉斜率后还剩多少散布。',
+      ],
+    ],
+    conclusion:
+      '换预报时实测光时不变，两列残差之差来自计算距离。单发散布、固定偏置和轨道预报误差要分开估计。',
+    next: {
+      name: '用五条合成观测估计测距偏置',
+      href: '#/knowledge?read=lesson%2Forbit-determination',
+    },
+  },
+  {
     id: 'response',
     title: '仪器改变了什么',
     question: '同一份记录，换一种校正，结论会差多少？',
@@ -285,6 +366,9 @@ export function guideHref(id: string) {
 }
 export function readingHref(id: string) {
   const direct: Record<string, string> = {
+    'laser-ranging': '#/lab?experiment=laser-ranging&station=simosato&point=3',
+    'slr-forecast': '#/research?view=slr-forecast&station=simosato&point=3',
+    change3: '#/research?view=change3&point=3',
     roper: '#/research?view=roper&sol=94',
     'iss-power': '#/research?view=iss-power&channel=1B',
     'viking-stereo': '#/research?view=viking-stereo&pair=trenches',

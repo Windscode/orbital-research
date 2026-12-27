@@ -3294,5 +3294,323 @@
         ]
       }
     ]
+  },
+  {
+    "id": "tianwen-momag-turn",
+    "title": "天问一号与 MAVEN 的记录里，165 秒和 244 秒分别指什么？",
+    "category": "空间环境",
+    "date": "2026-08-19",
+    "publishedOn": "2026-08-19",
+    "eventDate": "2021-12-23",
+    "eventDateNote": "天问一号在 12 月 23 日 23:07:45 UTC 记录到上游磁场转向。论文中的氧离子羽流来自同年 11 月 16 日的另一次观测。",
+    "verifiedOn": "2026-12-27",
+    "dateNote": "《自然·通讯》于 8 月 19 日在线发表论文。武汉大学于 8 月 27 日刊出团队解读。",
+    "summary": "太阳风中的磁场突然转向，火星附近的磁场多久才能跟上？天问一号和 MAVEN 的联合观测给出约 165 秒的调整时间下限。若再引入稳态参照，才有办法估计何时第一次对齐。",
+    "analysis": "天问一号在上游记录转向，MAVEN 在火星感应磁层内记录响应。约到 23:10:30，随着 MAVEN 高度下降，是否计入地壳磁场开始明显改变模拟结果。此时已过去 165 秒，观测仍不足以确定调整何时结束。研究团队暂略去地壳场影响，用经验模型的方向作参照，估计方位差第一次回落过零约在 23:11:49，距上游转向约 244 秒。",
+    "implication": "复查两星数据时，先分别保留时间戳和磁场分量，再选参考系和配对规则。把“至少持续多久”“第一次与模型对齐”和“此后能否稳定”分列，能看出哪些结论依赖模拟。本站提供的两种配对方式可用来检验这个判据对时间差有多敏感。",
+    "source": {
+      "title": "林仁桐等 · 火星感应磁层对行星际磁场转向的响应",
+      "url": "https://www.nature.com/articles/s41467-026-76861-1"
+    },
+    "additionalSources": [
+      {
+        "title": "武汉大学 · 为什么只能给出调整时间下限",
+        "url": "https://news.whu.edu.cn/info/1015/501507.htm"
+      },
+      {
+        "title": "PMC · 论文全文和 Source Data 索引",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494003/"
+      },
+      {
+        "title": "中国科学技术大学 · 天问一号 MOMAG 定标和使用说明",
+        "url": "https://space.ustc.edu.cn/dreams/tw1_momag/"
+      }
+    ],
+    "sourceIds": [
+      "crossref",
+      "zenodo",
+      "ustc-momag"
+    ],
+    "relatedResources": [
+      "spdf-cdaweb",
+      "nasa-pds",
+      "stilts"
+    ],
+    "tags": [
+      "天问一号",
+      "MOMAG",
+      "MAVEN",
+      "火星",
+      "感应磁层",
+      "行星际磁场",
+      "地壳磁场",
+      "空间天气"
+    ],
+    "technicalNotes": [
+      {
+        "title": "哪两行夹住了过零点",
+        "detail": "打开附表 Figure_2e.csv，从表头下一行起计 1。经验模型一列在第 590、591 行从 +4.002° 变到 −3.342°，对应 23:11:48.486 和 23:11:49.487 UTC。本站检查相邻有效行从正变到非正的区间，跳过缺测与 ±180° 折返。取后一行报到整秒，复现论文的 244 秒。",
+        "sources": [
+          {
+            "title": "Nature Communications · 图 1、2 原表 ZIP，约 1.1 MB",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13494003.1/41467_2026_76861_MOESM3_ESM.zip"
+          },
+          {
+            "title": "林仁桐等 · 火星感应磁层对行星际磁场转向的响应",
+            "url": "https://www.nature.com/articles/s41467-026-76861-1"
+          }
+        ]
+      },
+      {
+        "title": "换了参照，答案为什么变了",
+        "detail": "改用无地壳场的混合模拟，过零落在第 593、594 行之间，约为 247 秒。含地壳场的模拟在这段记录内没有相应的回落过零。244 秒和 247 秒来自两套假设，不能把两者的差当作仪器测量误差。",
+        "sources": [
+          {
+            "title": "林仁桐等 · 火星感应磁层对行星际磁场转向的响应",
+            "url": "https://www.nature.com/articles/s41467-026-76861-1"
+          },
+          {
+            "title": "RHybrid · MAVEN 沿轨有、无地壳场模拟数据登记",
+            "url": "https://api.datacite.org/dois/10.5281/zenodo.19247602"
+          }
+        ]
+      },
+      {
+        "title": "另加 11 秒的依据",
+        "detail": "论文式（3）比较两段传播时间。取火星半径 3390 km，把 2.13 和 0.36 个火星半径分别除以 339 和 123 km/s，再取前者减后者，约为 11.38 秒。按论文的整秒修正，两个估计变为约 255 秒和 258 秒。速度取自更早的时段，使用时假定太阳风环境变化不大。",
+        "sources": [
+          {
+            "title": "PMC · 论文全文和 Source Data 索引",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494003/"
+          },
+          {
+            "title": "Crossref · 磁场研究的正式出版日期与卷号",
+            "url": "https://api.crossref.org/works/10.1038/s41467-026-76861-1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhurong-roper-bandpass",
+    "title": "祝融号同一段雷达回波，换一组滤波参数会差多少？",
+    "category": "数据处理",
+    "date": "2026-04-29",
+    "publishedOn": "2026-04-29",
+    "eventDate": "2022-03-05",
+    "eventDateNote": "选取祝融号第 288 个火星日的一条低频雷达记录。该段产品的 UTC 起止时刻都在 2022 年 3 月 5 日。",
+    "verifiedOn": "2026-12-27",
+    "dateNote": "《Scientific Data》论文于 3 月 13 日上线。这里以 4 月 29 日公开的第 1 版数据和代码为复算对象。",
+    "summary": "祝融号低频雷达论文和随附代码写了两组不同的带通滤波参数。本站固定同一段测线、同一套算法，只改四个频率拐点。在 200–600 纳秒的回波中，两组结果的相对均方根差约为 6.33%。",
+    "analysis": "正文列出 15、50、70、95 MHz，归档配置换成同一单位后为 20、50、80、100 MHz。后者把通带上边界从 70 MHz 推到 80 MHz，同时改变了两侧的过渡带。对第 288 个火星日的 88 道有效回波，这个差别足以改变局部波形。只看处理后的剖面，难以判断亮带变化究竟来自地下结构还是处理参数。",
+    "implication": "比较两条测线前，先在同一批数据上逐项替换滤波、时零和背景扣除参数。保留原记录号、采样位置和增益前的读数。这样才有条件把处理带来的差异和实际地质变化分开讨论。",
+    "source": {
+      "title": "Li、Xu · 祝融号低频雷达数据与代码第 1 版",
+      "url": "https://springernature.figshare.com/articles/dataset/RoPeR_CH1_Codes/29946872/1"
+    },
+    "additionalSources": [
+      {
+        "title": "Li 等 · 祝融号低频雷达的处理流程，图 3、5、6",
+        "url": "https://www.nature.com/articles/s41597-026-07034-4"
+      },
+      {
+        "title": "Figshare · 第 1 版的文件号、字节数和校验值",
+        "url": "https://api.figshare.com/v2/articles/29946872/versions/1"
+      },
+      {
+        "title": "DataCite · 数据版本、许可及配套论文关系",
+        "url": "https://api.datacite.org/dois/10.6084/m9.figshare.29946872"
+      }
+    ],
+    "sourceIds": [
+      "crossref",
+      "figshare-public"
+    ],
+    "relatedResources": [
+      "pds4-tools",
+      "paraview"
+    ],
+    "tags": [
+      "天问一号",
+      "祝融号",
+      "RoPeR",
+      "低频雷达",
+      "火星",
+      "带通滤波",
+      "2C",
+      "Figshare"
+    ],
+    "technicalNotes": [
+      {
+        "title": "第 65 条记录为什么留空",
+        "detail": "第 288 个火星日的 2C 文件有 90 条记录，每条 48,069 字节。第 1、65 条的第 14 字节为 0xCC，按归档读入程序属于自检。第 64、66 条有效记录的三维位置相距约 0.516 m，超过名义 0.25 m 道距。复查剖面时要留出这段空隙。",
+        "sources": [
+          {
+            "title": "Figshare · 第 1 版的文件号、字节数和校验值",
+            "url": "https://api.figshare.com/v2/articles/29946872/versions/1"
+          },
+          {
+            "title": "GRAS、Li 与 Xu · 2C、2CL 与处理代码，RAR 约 254 MB",
+            "url": "https://ndownloader.figshare.com/files/61215385"
+          },
+          {
+            "title": "Remote Sensing · 火星车雷达产品 2B 到 2C 的处理",
+            "url": "https://www.mdpi.com/2072-4292/15/4/966"
+          }
+        ]
+      },
+      {
+        "title": "6.33% 怎样算出",
+        "detail": "取 2C 的实部，每道 6000 点，先对齐、按道归一并扣除直流与 30 道局部均值。本站对两组拐点使用同一对称余弦过渡窗。把 200–600 ns 内的差值均方根除以正文参数所得的均方根，得 6.329%。这项对照隔离了拐点的影响，未照搬原程序的全部步骤。",
+        "sources": [
+          {
+            "title": "PMC · 低频雷达论文全文 XML，方法和时间零点",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13125483.1/PMC13125483.1.xml"
+          },
+          {
+            "title": "GRAS、Li 与 Xu · 2C、2CL 与处理代码，RAR 约 254 MB",
+            "url": "https://ndownloader.figshare.com/files/61215385"
+          },
+          {
+            "title": "Crossref · 雷达论文正式出版日期和卷号",
+            "url": "https://api.crossref.org/works/10.1038/s41597-026-07034-4"
+          }
+        ]
+      },
+      {
+        "title": "一个样点能折算多深",
+        "detail": "取原记录 64，把对齐后的样点从 0 编号。索引 199 比时零索引 85 晚 114 点，每点 2.5 ns，共 285 ns。假设垂直往返、介质均匀且相对介电常数为 4.4，可折算为约 20.37 m，每点约 0.179 m。这个间距不能直接用作可分辨的地层厚度。",
+        "sources": [
+          {
+            "title": "Li 等 · 祝融号低频雷达的处理流程，图 3、5、6",
+            "url": "https://www.nature.com/articles/s41597-026-07034-4"
+          },
+          {
+            "title": "Remote Sensing · 火星车雷达产品 2B 到 2C 的处理",
+            "url": "https://www.mdpi.com/2072-4292/15/4/966"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kepler-k2-roll-c05",
+    "title": "开普勒只剩两只反作用轮后，多久修正一次指向？",
+    "category": "任务档案与数据处理",
+    "date": "2020-09-24",
+    "publishedOn": "2020-09-24",
+    "eventDate": "2015-05-18",
+    "eventDateNote": "选取工程遥测手册图 2 中 2015 年 5 月 18 日的卸载窗口。整季统计另用 K2 第 5 季的全部长采样记录。",
+    "verifiedOn": "2026-12-27",
+    "dateNote": "发布日期取 NASA Ames 工程遥测手册封面。这里复查历史飞行记录，所用 K2 飞行手册为 2020 年 8 月 24 日第 3 版。",
+    "summary": "JPL 的双轮方案预计每 12 小时修正一次滚转漂移。第 5 季的实际记录里，带确定喷气标志的相邻窗口合并后，最常见的组首间隔约为 5.885 小时。轮组卸载另有标志，记录的典型间隔约为 47.08 小时。",
+    "analysis": "开普勒以两只轮控制 Y、Z 轴，沿近黄道的天区观测以减小太阳辐射压力产生的滚转力矩。飞行手册写明，每 12 个长采样后自主判断是否需要修正。本站复算 3,663 个长采样窗口，把连续带确定喷气位的窗口合成 185 组。排除跨越未采集区间的两段，余下 182 段中，105 段相隔 12 个长采样，56 段相隔 24 个。",
+    "implication": "研究指向控制时先保留带质量标志的记录。打开号码为 108605 的长采样窗口，校准像元虽缺失，仍能查看 442 条滚转误差遥测和卸载前后的轮速。把是否喷气、是否卸载、有没有可用星像分开判断，就能避免因测光筛选漏掉一次控制事件。",
+    "source": {
+      "title": "NASA Ames · 工程遥测手册图 2 的两次轮组卸载",
+      "url": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19150-001.pdf#page=19"
+    },
+    "additionalSources": [
+      {
+        "title": "NASA JPL · 两轮指向方案与预计修正周期",
+        "url": "https://science.jpl.nasa.gov/projects/k2/"
+      },
+      {
+        "title": "K2 手册 · 第 2.1.2 节的自主判断与喷气时长",
+        "url": "https://archive.stsci.edu/k2/manuals/k2_handbook.pdf#page=13"
+      },
+      {
+        "title": "MAST · K2 目标像元和光变文件下载",
+        "url": "https://archive.stsci.edu/missions-and-data/k2/k2-bulk-downloads"
+      },
+      {
+        "title": "NASA Ames · 如何利用太阳辐射压力平衡开普勒",
+        "url": "https://science.nasa.gov/resource/keplers-second-light-how-k2-will-work/"
+      }
+    ],
+    "sourceIds": [
+      "nasa-science",
+      "mast-archive"
+    ],
+    "relatedResources": [
+      "astropy-fits",
+      "lightkurve",
+      "basilisk"
+    ],
+    "tags": [
+      "开普勒",
+      "Kepler",
+      "K2",
+      "C05",
+      "反作用轮",
+      "滚转",
+      "推力器",
+      "姿态控制",
+      "MAST"
+    ],
+    "technicalNotes": [
+      {
+        "title": "199 个窗口不能当作 199 次点火",
+        "detail": "先在长采样 QUALITY 中按位检查 1048576（确定）和 524288（可能），再读短采样 SAP_QUALITY。199 个确定的长窗口中，有 12 个在对应短采样里只找到可能标志。推力器状态每 16 秒报告一次，典型动作只持续 20–100 毫秒，质量位不足以给出点火时刻。",
+        "sources": [
+          {
+            "title": "MAST · 归档手册表 2-3 的质量掩码",
+            "url": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/k2/_documents/MAST_Kepler_Archive_Manual_2020.pdf#page=18"
+          },
+          {
+            "title": "Kepler 项目组 · 管线的 16 秒推力器报告间隔",
+            "url": "https://keplergo.github.io/KeplerScienceWebsite/k2-pipeline-release-notes.html"
+          },
+          {
+            "title": "K2 手册 · 第 2.1.2 节的自主判断与喷气时长",
+            "url": "https://archive.stsci.edu/k2/manuals/k2_handbook.pdf#page=13"
+          },
+          {
+            "title": "MAST · EPIC 211414081 短采样光变 FITS",
+            "url": "https://archive.stsci.edu/missions/k2/lightcurves/c5/211400000/14000/ktwo211414081-c05_slc.fits"
+          }
+        ]
+      },
+      {
+        "title": "卸载时两只轮的转速绝对值都增加了",
+        "detail": "长采样 108605同时带有确定喷气、非精指向和卸载标志。比较前一长采样最后一条与后一长采样第一条轮速，1 号轮变化约 +1924.23 rpm，3 号轮约 −1699.32 rpm。全季 37 个卸载窗口都有相同的绝对值变化趋势。缺少轮轴方向和转动惯量时，不能由转速差直接算出角动量矢量。",
+        "sources": [
+          {
+            "title": "NASA Ames · 工程遥测手册图 2 的两次轮组卸载",
+            "url": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19150-001.pdf#page=19"
+          },
+          {
+            "title": "MAST · K2 轮速遥测 FITS",
+            "url": "https://archive.stsci.edu/missions/k2/anc-eng/parameter-bundled/ktwo_anc-eng_ReactionWheelSpeeds.fits"
+          },
+          {
+            "title": "MAST · K2 X 轴姿态误差遥测 FITS",
+            "url": "https://archive.stsci.edu/missions/k2/anc-eng/parameter-bundled/ktwo_anc-eng_ADATTERRX.fits"
+          }
+        ]
+      },
+      {
+        "title": "先核目标号，再选质量筛选",
+        "detail": "用 Lightkurve 打开目标像元文件时，可先设 quality_bitmask='none'。第 5 季 DR31 公告把对照星 EPIC 211412252 列入短采样像元校准异常名单，长采样不受该项影响。本站对两星比较长采样像元，短采样质量位只取名单外的 EPIC 211414081。",
+        "sources": [
+          {
+            "title": "Lightkurve · 如何保留带标志的采样窗口",
+            "url": "https://lightkurve.github.io/lightkurve/reference/api/lightkurve.KeplerTargetPixelFile.html"
+          },
+          {
+            "title": "Kepler 项目组 · 第 5 季 DR31 短采样校准问题名单",
+            "url": "https://keplergo.github.io/KeplerScienceWebsite/k2-data-release-notes.html"
+          },
+          {
+            "title": "MAST · EPIC 211414081 长采样目标像元",
+            "url": "https://archive.stsci.edu/missions/k2/target_pixel_files/c5/211400000/14000/ktwo211414081-c05_lpd-targ.fits.gz"
+          },
+          {
+            "title": "MAST · EPIC 211412252 长采样目标像元",
+            "url": "https://archive.stsci.edu/missions/k2/target_pixel_files/c5/211400000/12000/ktwo211412252-c05_lpd-targ.fits.gz"
+          }
+        ]
+      }
+    ]
   }
 ]

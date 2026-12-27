@@ -30,7 +30,12 @@ assert.deepEqual(
   ids.map((id) => id + '.webp').sort(),
 )
 assert.deepEqual(Object.keys(cameras).sort(), ids)
-if (!updates.has('all')) assert.deepEqual(Object.keys(index).sort(), ids)
+// A single new vehicle may be registered explicitly. Missing records for any
+// other vehicle and stale records for withdrawn vehicles must still fail.
+if (!updates.has('all')) {
+  const recorded = new Set([...Object.keys(index), ...updates])
+  assert.deepEqual([...recorded].sort(), ids)
+}
 for (const id of updates) assert.ok(id === 'all' || ids.includes(id))
 for (const id of ids) {
   const file = output + id + '.webp'
@@ -76,5 +81,6 @@ for (const id of ids) {
   if (updates.has('all') || updates.has(id)) index[id] = entry
   assert.deepEqual(index[id], entry, id + ' ' + instructions)
 }
+assert.deepEqual(Object.keys(index).sort(), ids)
 if (updates.size) writeFileSync(manifest, JSON.stringify(index, null, 2) + '\n')
 console.log({ renders: ids.length, bytes, smallestMargin: narrow, renderer })

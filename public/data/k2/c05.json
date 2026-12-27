@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "format": "zlib + packed little-endian arrays (name, type, length, byte shuffle)",
+  "rawSha256": "92811d9534776acc0bd7aa9370e2bff228928862203f76314a72260c4aa25234",
+  "rawBytes": 2810658,
+  "arrays": [
+    [
+      "rollCount",
+      "u2",
+      196,
+      true
+    ],
+    [
+      "rollTime",
+      "f8",
+      86505,
+      true
+    ],
+    [
+      "wheelCount",
+      "u2",
+      3663,
+      true
+    ],
+    [
+      "wheelTime",
+      "f8",
+      26939,
+      true
+    ],
+    [
+      "wheel1",
+      "f8",
+      26939,
+      false
+    ],
+    [
+      "wheel3",
+      "f8",
+      26939,
+      false
+    ],
+    [
+      "roll",
+      "f8",
+      86505,
+      true
+    ],
+    [
+      "time",
+      "f8",
+      3663,
+      true
+    ],
+    [
+      "corr",
+      "f4",
+      3663,
+      true
+    ],
+    [
+      "aQuality",
+      "u4",
+      3663,
+      true
+    ],
+    [
+      "aPixels",
+      "f4",
+      23716,
+      true
+    ],
+    [
+      "aSAP",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "aPDC",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "aCol",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "aRow",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "timeB",
+      "f8",
+      196,
+      true
+    ],
+    [
+      "bQuality",
+      "u4",
+      3663,
+      true
+    ],
+    [
+      "bPixels",
+      "f4",
+      21560,
+      true
+    ],
+    [
+      "bSAP",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "bPDC",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "bCol",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "bRow",
+      "f4",
+      196,
+      true
+    ],
+    [
+      "scQuality",
+      "u4",
+      109890,
+      true
+    ],
+    [
+      "scTime",
+      "f8",
+      5880,
+      true
+    ],
+    [
+      "scSAP",
+      "f4",
+      5880,
+      true
+    ]
+  ],
+  "sources": [
+    {
+      "name": "ktwo_anc-eng_ADATTERRX.fits",
+      "url": "https://archive.stsci.edu/missions/k2/anc-eng/parameter-bundled/ktwo_anc-eng_ADATTERRX.fits",
+      "headerSha256": "76013218ae6f29beac6f63f9f029f5dd711299273da7f8392545e8de9977f72e",
+      "headerBytes": 5760,
+      "range": [
+        464322745,
+        469080629
+      ],
+      "sha256": "fbfbcdc967e65cb3a3554169fd6db222ddbc99572e09b44d28d229b78d11c60a",
+      "bytes": 4757885,
+      "firstRow": 8442127,
+      "rowCount": 86507,
+      "rowBytes": 55,
+      "columns": [
+        "MJD",
+        "UTC",
+        "LC",
+        "SC",
+        "ADATTERRX"
+      ]
+    },
+    {
+      "name": "ktwo_anc-eng_ReactionWheelSpeeds.fits",
+      "url": "https://archive.stsci.edu/missions/k2/anc-eng/parameter-bundled/ktwo_anc-eng_ReactionWheelSpeeds.fits",
+      "headerSha256": "5792744af6ffb60faa1d7ceb4504b5ca297498a01f613dd43a01449841bcfa88",
+      "headerBytes": 5760,
+      "range": [
+        14419310,
+        16547648
+      ],
+      "sha256": "cf2e351c4eed0170e0ad8d1d89fef546c04529bc062f7b634c95127246f19e95",
+      "bytes": 2128339,
+      "firstRow": 182450,
+      "rowCount": 26941,
+      "rowBytes": 79,
+      "columns": [
+        "MJD",
+        "UTC",
+        "LC",
+        "SC",
+        "ADRW1SPD_",
+        "ADRW2SPD_",
+        "ADRW3SPD_",
+        "ADRW4SPD_"
+      ]
+    },
+    {
+      "name": "ktwo211414081-c05_lpd-targ.fits.gz",
+      "url": "https://archive.stsci.edu/missions/k2/target_pixel_files/c5/211400000/14000/ktwo211414081-c05_lpd-targ.fits.gz",
+      "bytes": 8011770,
+      "sha256": "b4e1c3bbb02931ee08e2be9a19e0d3b96f883e475cd89da3d1f78243a5c2ba82",
+      "hduChecksums": [
+        "fTLTgTIQfTIQfTIQ",
+        "WQVcaOTZXOTaaOTY",
+        "3JpFAHoC5HoCAHoC"
+      ]
+    },
+    {
+      "name": "ktwo211414081-c05_llc.fits",
+      "url": "https://archive.stsci.edu/missions/k2/lightcurves/c5/211400000/14000/ktwo211414081-c05_llc.fits",
+      "bytes": 397440,
+      "sha256": "38a75a0742751295db20e1674aa24e28f9efc42bb0c7df417a6c03a47046254a",
+      "hduChecksums": [
+        "X01VY00VX00VX00V",
+        "HaaoKWVmHaZmHWZm",
+        "SaaaUWWYSaaaSWUW"
+      ]
+    },
+    {
+      "name": "ktwo211412252-c05_lpd-targ.fits.gz",
+      "url": "https://archive.stsci.edu/missions/k2/target_pixel_files/c5/211400000/12000/ktwo211412252-c05_lpd-targ.fits.gz",
+      "bytes": 7362974,
+      "sha256": "bf2832a1668b36acd95c742afabb6d2ead1d795ca0bfd68fd260d1e77bf38cb6",
+      "hduChecksums": [
+        "83da93dT83dZ83dZ",
+        "34maA3mX63maA3mW",
+        "CI4GCF1FCF1FCF1F"
+      ]
+    },
+    {
+      "name": "ktwo211412252-c05_llc.fits",
+      "url": "https://archive.stsci.edu/missions/k2/lightcurves/c5/211400000/12000/ktwo211412252-c05_llc.fits",
+      "bytes": 397440,
+      "sha256": "41088707cdfaa1c79cf12b7411cd1127cae700ded030d64fc5582357485556f8",
+      "hduChecksums": [
+        "iMLelLJZiLJbiLJZ",
+        "3hEl5fDi3fDi3fDi",
+        "ZYcfiXZZZXbdfXZZ"
+      ]
+    },
+    {
+      "name": "ktwo211414081-c05_slc.fits",
+      "url": "https://archive.stsci.edu/missions/k2/lightcurves/c5/211400000/14000/ktwo211414081-c05_slc.fits",
+      "bytes": 11018880,
+      "sha256": "ebff6d32a627068c31987a00e6305e51e42604883ad7fa5d0b7c78fe9e29a370",
+      "hduChecksums": [
+        "2DmV2ClS2ClS2ClS",
+        "YKVJbHV9ZHVGaHV9",
+        "NfTePZTcNfTcNZTc"
+      ]
+    }
+  ],
+  "stars": [
+    {
+      "epic": 211414081,
+      "kp": 12.447,
+      "width": 11,
+      "height": 11,
+      "mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "origin": [
+        1081,
+        350
+      ],
+      "sky": [
+        132.95136,
+        11.853301
+      ],
+      "center": [
+        5.601061207779367,
+        4.9578871208694295
+      ],
+      "cdelt": [
+        -0.00110509128908,
+        0.00110509128908
+      ],
+      "pc": [
+        -1.0001084085539882,
+        0.02845340696982634,
+        -0.0284642459252,
+        -0.9990817862148417
+      ],
+      "maxDifference": 0.0144805908203125,
+      "reference": {
+        "radiusDeg": 5.6642786168,
+        "expected": [
+          0.0215091013,
+          -0.0123502678
+        ],
+        "measured": [
+          0.0222327482,
+          -0.0126269914
+        ],
+        "rms": [
+          0.0063173301,
+          0.0039789193
+        ]
+      }
+    },
+    {
+      "epic": 211412252,
+      "kp": 12.617,
+      "width": 11,
+      "height": 10,
+      "mask": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "origin": [
+        1088,
+        376
+      ],
+      "sky": [
+        132.958125,
+        11.82532
+      ],
+      "center": [
+        5.310404021161048,
+        4.109517435223495
+      ],
+      "cdelt": [
+        -0.001105067483658,
+        0.001105067483658
+      ],
+      "pc": [
+        -1.0000499126405784,
+        0.028469778061913198,
+        -0.02849013409023,
+        -0.9991390225385773
+      ],
+      "maxDifference": 0.0098876953125,
+      "reference": {
+        "radiusDeg": 5.6920710077,
+        "expected": [
+          0.0216321508,
+          -0.0123822779
+        ],
+        "measured": [
+          0.0223530446,
+          -0.0126875937
+        ],
+        "rms": [
+          0.0063317948,
+          0.0040808505
+        ]
+      }
+    }
+  ],
+  "flags": {
+    "positive": 199,
+    "possible": 2,
+    "missing": 6,
+    "merged": 185,
+    "unloads": 37,
+    "shortConfirmed": 187,
+    "shortPossibleOnly": 12,
+    "raw": {
+      "1": 14,
+      "11": 4,
+      "12": 101,
+      "23": 7,
+      "24": 49,
+      "35": 2,
+      "36": 8,
+      "48": 9,
+      "84": 1,
+      "95": 1
+    },
+    "intervals": {
+      "12": 105,
+      "24": 56,
+      "36": 10,
+      "48": 9,
+      "84": 1,
+      "96": 1
+    },
+    "dumpIntervals": {
+      "96": 34
+    }
+  },
+  "channel": 13,
+  "release": 31,
+  "boresight": [
+    130.1576478,
+    16.829614
+  ],
+  "timeSlice": 3,
+  "first": 107552,
+  "last": 111214,
+  "shortFirst": 3215020,
+  "start": 108575,
+  "stop": 108770,
+  "lcSeconds": 1765.462885941888,
+  "scSeconds": 58.84876286472961,
+  "startUTC": "2015-04-27T02:18:11.949Z",
+  "endUTC": "2015-07-10T22:39:43.571Z",
+  "maxAlignmentSecs": 0.144763,
+  "maxReplayAlignmentSecs": 0.011231,
+  "bytes": 602809,
+  "sha256": "fecb8826e8d67c026e461c523cde2c3e9aa73d2bc5b52df69813a4bf1ff00036"
+}

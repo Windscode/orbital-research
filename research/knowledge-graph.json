@@ -475,6 +475,30 @@
       "label": "轨道储能缺口",
       "domain": "propulsion",
       "level": 2
+    },
+    {
+      "id": "finite-sun",
+      "label": "日面亮度与曝光",
+      "domain": "systems",
+      "level": 2
+    },
+    {
+      "id": "quality-mask",
+      "label": "质量位与缺测",
+      "domain": "methods",
+      "level": 2
+    },
+    {
+      "id": "angular-motion",
+      "label": "视差与跟踪像移",
+      "domain": "gnc",
+      "level": 2
+    },
+    {
+      "id": "range-residual",
+      "label": "测距预报残差",
+      "domain": "orbits",
+      "level": 2
     }
   ],
   "edges": [
@@ -2085,6 +2109,126 @@
       "to": "uncertainty-quantification",
       "type": "coupling",
       "reason": "轨道阴影时长、退化与负载不确定性共同决定容量余量。"
+    },
+    {
+      "from": "eclipse-illumination",
+      "to": "finite-sun",
+      "type": "prerequisite",
+      "reason": "先判断观察者能看到哪一部分太阳。"
+    },
+    {
+      "from": "numerical-integration",
+      "to": "finite-sun",
+      "type": "prerequisite",
+      "reason": "曝光需要计算随时间变化的功率积分。"
+    },
+    {
+      "from": "finite-sun",
+      "to": "aperture-photometry",
+      "type": "coupling",
+      "reason": "入瞳截光后，焦面的测光窗口还会筛掉部分星光。"
+    },
+    {
+      "from": "finite-sun",
+      "to": "energy-envelope",
+      "type": "validation",
+      "reason": "用有限日面的直射比例替换进出阴影的瞬时开关。"
+    },
+    {
+      "from": "finite-sun",
+      "to": "radiative-view-factors",
+      "type": "coupling",
+      "reason": "两个问题都要对方向分布与可见性做投影积分。"
+    },
+    {
+      "from": "data-provenance",
+      "to": "quality-mask",
+      "type": "prerequisite",
+      "reason": "标志解释取决于科学产品及发布版本。"
+    },
+    {
+      "from": "event-time-reconstruction",
+      "to": "quality-mask",
+      "type": "prerequisite",
+      "reason": "不同采样的时间窗需要重合后才能对读。"
+    },
+    {
+      "from": "quality-mask",
+      "to": "aperture-photometry",
+      "type": "validation",
+      "reason": "保留质量字，区分缺失的光度和真实变暗。"
+    },
+    {
+      "from": "quality-mask",
+      "to": "wheel-authority",
+      "type": "coupling",
+      "reason": "姿态调整和飞轮卸载在工程数据中同时可见。"
+    },
+    {
+      "from": "quality-mask",
+      "to": "fdir",
+      "type": "validation",
+      "reason": "验证故障判断前要先核对数据清洗是否已经删除异常窗口。"
+    },
+    {
+      "from": "frames-and-time",
+      "to": "angular-motion",
+      "type": "prerequisite",
+      "reason": "两套视线必须共享时标和参考面。"
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "angular-motion",
+      "type": "prerequisite",
+      "reason": "基线需要分解为径向和横向分量。"
+    },
+    {
+      "from": "angular-motion",
+      "to": "state-interpolation",
+      "type": "validation",
+      "reason": "用不同步长检验两次曝光之间的轨迹。"
+    },
+    {
+      "from": "angular-motion",
+      "to": "catalogue-crossmatch",
+      "type": "coupling",
+      "reason": "位置误差影响星表配对的搜索半径。"
+    },
+    {
+      "from": "angular-motion",
+      "to": "attitude-kinematics",
+      "type": "coupling",
+      "reason": "将天球运动转到相机焦面时还要考虑镜头指向随时间变化。"
+    },
+    {
+      "from": "laser-epochs",
+      "to": "range-residual",
+      "type": "prerequisite",
+      "reason": "发射、反射和接收时刻决定两段光路。"
+    },
+    {
+      "from": "state-interpolation",
+      "to": "range-residual",
+      "type": "prerequisite",
+      "reason": "预报给出离散位置，卫星反射时刻大多落在节点之间。"
+    },
+    {
+      "from": "range-residual",
+      "to": "orbit-determination",
+      "type": "validation",
+      "reason": "观测减计算是检查轨迹与观测模型的一项输入。"
+    },
+    {
+      "from": "range-residual",
+      "to": "observability",
+      "type": "coupling",
+      "reason": "测站偏差与轨道误差可能投影到相近的观测方向。"
+    },
+    {
+      "from": "range-residual",
+      "to": "verification-uncertainty",
+      "type": "validation",
+      "reason": "改变参考轨迹，检验哪些结论仍然稳定。"
     }
   ],
   "paths": [
@@ -2463,6 +2607,44 @@
         "attitude-control",
         "wheel-authority",
         "fdir"
+      ]
+    },
+    {
+      "id": "disk-to-photometry",
+      "title": "从日面遮挡到接收光能",
+      "description": "选定观察者，恢复日面亮度分布，按通光方向和快门时间积分，再区分焦面孔径中的计数。",
+      "nodeIds": [
+        "frames-and-time",
+        "numerical-integration",
+        "eclipse-illumination",
+        "finite-sun",
+        "aperture-photometry"
+      ]
+    },
+    {
+      "id": "sky-motion",
+      "title": "怎样把星像偏移和姿态记录对上",
+      "description": "算出几何像移，核对曝光窗口与采样编号，检查质量筛选是否删除了所研究的工程事件。",
+      "nodeIds": [
+        "vectors-matrices",
+        "frames-and-time",
+        "angular-motion",
+        "data-provenance",
+        "event-time-reconstruction",
+        "quality-mask",
+        "wheel-authority"
+      ]
+    },
+    {
+      "id": "predicted-light-time",
+      "title": "激光测距的残差来自哪里",
+      "description": "从测站事件时标进入轨道插值，固定一份观测替换预报，再讨论偏差能否由观测区分。",
+      "nodeIds": [
+        "frames-and-time",
+        "laser-epochs",
+        "state-interpolation",
+        "range-residual",
+        "observability"
       ]
     }
   ]

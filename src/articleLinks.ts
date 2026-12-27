@@ -7,6 +7,7 @@ export type ReadingRoute={
  action:string
 }
 export const readingRoutes:ReadingRoute[]=[
+ {id:'lunar-eclipse-test',title:'地球背后露出多少阳光？',records:['finite-sun','lro','lunar-limb','eclipse-illumination','spiceypy','jpl-horizons','aperture-photometry','numerical-integration'],href:'#/project?section=lunar-eclipse',action:'从月心移到蓝色幽灵号着陆点，复算生光和曝光'},
  {id:'limb',title:'飞到月背，何时能重新看见地球？',records:['lro-spice-68','lro','lunar-limb','spiceypy'],href:'#/lab?experiment=lro&t=6000',action:'沿飞行时间轴找出两个出影时刻'},
  {id:'height',title:'同一点的高度为什么有两个数？',records:['lro','frames-and-time','state-interpolation','lroc-quickmap'],href:'#/resources?task=lro-terrain',action:'对齐轨道半径、月球基准面和地形格点'},
  {id:'shadow',title:'入影时刻怎样影响电池余量？',records:['energy-envelope','eclipse-illumination','power-systems','lro-spice-68'],href:'#/lab?experiment=lro&t=2310&plot=power',action:'选取一段轨道，改变负载检查电能收支'},
@@ -31,9 +32,13 @@ export const readingRoutes:ReadingRoute[]=[
  {id:'insight-motion-test',title:'同一段火震换个频带，方向会变吗？',records:['insight','pymseed','frames-and-time','probability-processes'],action:'从三轴计数重建地速，核对着陆区仪器坐标',href:'#/research?view=insight'},
  {id:'mir-power-test',title:'和平号太阳翼怎样从电流算出电量？',records:['mir','power-systems','energy-envelope','eclipse-illumination'],action:'切换接线状态，在实测覆盖内对功率积分',href:'#/research?view=mcsa'},
  {id:'viking-stereo-test',title:'两幅维京一号影像能量出多远的岩石？',records:['viking-1-lander','frames-and-time','data-provenance'],action:'在两张原图上对准同一处地表，改动一列试算距离',href:'#/research?view=viking-stereo'},
- {id:'roper-test',title:'祝融号雷达回波中的一道亮带有多深？',records:['zhurong','mro','data-provenance'],action:'切换滤波频带，估算介电常数对深度的影响',href:'#/research?view=roper'},
+ {id:'roper-test',title:'祝融号雷达回波中的一道亮带有多深？',records:['zhurong-roper-bandpass','zhurong','mro','data-provenance'],action:'切换滤波频带，估算介电常数对深度的影响',href:'#/research?view=roper&sol=288&record=64&sample=199&band=diff'},
  {id:'iss-power-test',title:'换装卷展翼以后，如何统计空间站旧翼的失效电池串？',records:['iss','energy-envelope','power-systems'],action:'核对八个供电通道，对照 1B 旧翼两侧的实测电流',href:'#/research?view=iss-power'},
- {id:'momag-test',title:'两台磁强计怎样对齐一次转向？',records:['tianwen-1','data-provenance','frames-and-time','space-environment'],action:'比较按行号和按时刻配对的磁场转角与过零时刻',href:'#/research?view=momag'},
+ {id:'momag-test',title:'两台磁强计怎样对齐一次转向？',records:['tianwen-momag-turn','tianwen-1','maven','data-provenance','frames-and-time','space-environment'],action:'比较按行号和按时刻配对的磁场转角与过零时刻',href:'#/research?view=momag&row=591'},
+ {id:'slr-forecast-test',title:'测站当时的预报有多准？',records:['range-residual','lageos-1','laser-epochs','state-interpolation','ilrs-edc'],action:'从同一条回波的发射时刻出发，分别代入两份预报',href:'#/research?view=slr-forecast'},
+ {id:'k2-drift-test',title:'两颗星的像移为什么会反向？',records:['quality-mask','kepler-k2-roll-c05','kepler','wheel-authority','aperture-photometry','lightkurve'],action:'换掉对照星的测光孔径，再检查滚转遥测和轮速',href:'#/research?view=k2-drift&lc=108605'},
+ {id:'change3-test',title:'嫦娥三号的平镜指向哪颗星？',records:['change-3','aperture-photometry','attitude-kinematics','frames-and-time','spiceypy'],action:'用五颗星核对单帧指向，再用七颗标准星重算测光零点',href:'#/research?view=change3&point=3'},
+ {id:'hiric-test',title:'在天问一号上追踪 3I/ATLAS',records:['angular-motion','tianwen-1','frames-and-time','state-interpolation','spiceypy','jpl-horizons'],action:'换三个观测时刻，检查火星中心与轨道器视差',href:'#/research?view=hiric'},
  {id:'webb-wavefront',title:'调镜前后，星光在测光孔内集中了多少？',records:['jwst','astropy-fits','aperture-photometry','observability'],href:'#/lab?experiment=webb',action:'改变波长，比较两次在轨波前算出的星像'},
  {id:'pluto-direction',title:'在星场里怎样核对新视野号镜头的朝向？',records:['new-horizons','gaia','frames-and-time','astropy-fits'],href:'#/research?view=pluto&tool=stars',action:'比较九颗恒星的像面位置与两种姿态记录'},
  {id:'hrsc-time',title:'同一座火山过了多久才移到下一条线阵？',records:['mars-express','earth-observation-quality','state-interpolation','spice'],href:'#/research?view=hrsc',action:'把三次飞越的时差、交会角和地形放在一起看'},

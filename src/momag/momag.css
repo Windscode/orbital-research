@@ -484,6 +484,35 @@
   font-size: 14px;
   gap: 14px;
 }
+.mm-flight {
+  border-bottom: 1px solid var(--line);
+}
+.mm-flight > button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 17px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sea);
+  line-height: 1.6;
+  text-align: left;
+}
+.mm-flight > button[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+.mm-flight > button > span {
+  margin-left: auto;
+  font: 12px var(--mono);
+  color: var(--soft);
+}
+.mm-flight-status {
+  padding-block: 15px 32px;
+}
+@media (max-width: 545px) {
+  .mm-flight > button > span {
+    display: none;
+  }
+}
 .mm-timing,
 .mm-sources {
   margin-top: clamp(35px, 5vw, 62px);

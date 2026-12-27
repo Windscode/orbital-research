@@ -85,6 +85,24 @@ export const modelTours:Record<string,Story>={
       {label:'太阳翼框架',state:{selected:'solar'},focus:'solar'},
     ]
   },
+  maven:{
+    reading:['核对 MAVEN 姿态与磁场','#/research?view=momag&frame=py&row=278'],
+    steps:[
+      {label:'从机腹看鸥翼的折角',focus:'solar',state:{selected:'solar',hidden:['lpw','lpw-tip']}},
+      {label:'主探头在 +Y 翼尖',focus:'mag',state:{selected:'mag'}},
+      {label:'移开外罩看双环芯',focus:'mag-core',state:{selected:'mag-core',isolated:true,mode:'internal'}},
+      {label:'另一侧的副探头',focus:'mag-my',state:{selected:'mag-my'}},
+      {label:'两支长杆伸到哪儿',focus:'lpw',state:{selected:'lpw',hidden:['solar','mag','mag-core','mag-my']}},
+      {label:'40 厘米的朗缪尔探针',focus:'lpw-tip',state:{selected:'lpw-tip',isolated:true}},
+      {label:'转动机身对准地球',focus:'antenna',state:{selected:'antenna',hidden:['solar','mag','mag-core','mag-my','lpw','lpw-tip']}},
+      {label:'载荷平台的两个转轴',focus:'app',state:{selected:'app'}},
+      {label:'临边口与天底口',focus:'iuvs',state:{selected:'iuvs'}},
+      {label:'质谱仪的采样入口',focus:'ngims',state:{selected:'ngims'}},
+      {label:'四台飞轮如何布置',focus:'wheels',state:{selected:'wheels',hidden:['body','solar','mag','mag-core','mag-my']}},
+      {label:'承力筒里的肼箱',focus:'tank',state:{selected:'tank',hidden:['body','separation','solar','mag','mag-core','mag-my','lpw','lpw-tip','antenna']}},
+      {label:'火星捕获与环火修轨',focus:'propulsion',state:{selected:'propulsion',hidden:['solar','mag','mag-core','mag-my','lpw','lpw-tip','swea']}},
+    ]
+  },
   'tianwen-1':{
     reading:['对齐天问与 MAVEN 的磁场','#/research?view=momag'],
     steps:[
@@ -115,6 +133,16 @@ export const modelTours:Record<string,Story>={
       {label:'安装板里的蓄热层',focus:'thermal',direction:'bottom',state:{selected:'thermal',spot:'storage',isolated:true,mode:'internal'}},
       {label:'前中轮共用副摇臂',focus:'suspension',state:{selected:'suspension',hidden:['solar','body','thermal','roper','roper-high','frame','instruments','romag','weather','marscode','standard','antenna']}},
       {label:'看轮刺与辐条',focus:'wheels',state:{selected:'wheels',isolated:true}},
+    ],
+  },
+  'change-3':{
+    reading:['对照视场中心与五颗恒星','#/research?view=change3'],
+    steps:[
+      {'label':'玉兔驶离后的空悬梯','focus':'transfer','state':{'selected':'transfer'}},
+      {'label':'十字隔板间的四只贮箱','focus':'tank','state':{'selected':'tank','hidden':['body','pressurant','legs','attitude','payload','transfer','solar','antenna','tcam','instruments','gnc','euv','lut','lut-mirror','lut-optics','lut-ccd']}},
+      {'label':'双轴转镜怎样指星','focus':'lut-mirror','state':{'selected':'lut-mirror','isolated':true}},
+      {'label':'沿两条光线看三次反射','focus':'lut-optics','state':{'selected':'lut-optics','hidden':['body','frame','tank','pressurant','legs','propulsion','attitude','payload','transfer','solar','antenna','tcam','instruments','gnc','euv','lut']}},
+      {'label':'13.312 毫米的感光区','focus':'lut-ccd','state':{'selected':'lut-ccd','isolated':true,'mode':'internal'}},
     ],
   },
   'change-6':{

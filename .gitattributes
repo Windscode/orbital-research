@@ -59,3 +59,10 @@
 /public/data/mcsa/** -text -whitespace
 /public/data/submm/** -text -whitespace
 /public/data/momag/** -text -whitespace
+/public/data/slr-forecast/** -text -whitespace
+/public/data/k2/** -text -whitespace
+/public/data/maven/** -text -whitespace
+/public/data/eclipse/** -text -whitespace
+/public/data/hiric/** -text -whitespace
+/public/data/change3/** -text -whitespace
+/public/images/observations-v28/** -text -whitespace

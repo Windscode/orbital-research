@@ -13,6 +13,10 @@ const interactiveLessons = new Set([
   'laser-epochs',
   'wheel-authority',
   'energy-envelope',
+  'finite-sun',
+  'quality-mask',
+  'angular-motion',
+  'range-residual',
 ])
 const MediaFigure = lazy(() =>
   import('./VisualMedia').then((m) => ({ default: m.MediaFigure })),
@@ -36,8 +40,8 @@ export function LessonExtras({
   position,
 }: {
   lesson: Lesson
-  lessons: Lesson[]
-  onRead: (l: Lesson) => void
+  lessons: Pick<Lesson, 'id' | 'title'>[]
+  onRead: (l: Pick<Lesson, 'id'>) => void
   position: 'before' | 'after'
 }) {
   return position === 'before' ? (
@@ -131,7 +135,8 @@ export default function LessonArticle({
   go,
 }: ArticleProps) {
   if (detail.kind !== 'lesson') return null
-  const { lessons, mediaItems } = data
+  const { mediaItems } = data
+  const lessons = Object.values(data.references).filter(r => r.kind === 'lesson')
   const lessonImages = (id: string) =>
     mediaItems.filter((m) => m.lessonIds?.includes(id))
   return (

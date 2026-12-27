@@ -2,12 +2,17 @@
 
 个人航天仿真研究站。用任务团队公开的观测、轨迹、图纸和实验记录，检验一个工程判断。
 
-[进入研究站](https://windscode.github.io/orbital-research/) · [按问题选专题](https://windscode.github.io/orbital-research/#/research) · [本版验收](docs/V27_ACCEPTANCE.md) · [前一轮实测](docs/V26_ACCEPTANCE.md) · [源码](https://github.com/Windscode/orbital-research) · v27.0.0 · 2026-12-27
+[进入研究站](https://windscode.github.io/orbital-research/) · [按问题选专题](https://windscode.github.io/orbital-research/#/research) · [本版验收](docs/V28_ACCEPTANCE.md) · [第 27 版实测](docs/V27_ACCEPTANCE.md) · [第 26 版实测](docs/V26_ACCEPTANCE.md) · [源码](https://github.com/Windscode/orbital-research) · v28.0.0 · 2026-12-27
 
 ## 从一次测量开始
 
 | 问题 | 在浏览器里试一次 | 数据与方法 |
 | --- | --- | --- |
+| 露出两成日面，仪器能收到两成直射光吗？ | [在蓝色幽灵号着陆点看日食](https://windscode.github.io/orbital-research/#/project?section=lunar-eclipse&band=red)，换波段、光轴及曝光时长。[逐点读着陆区图版](https://windscode.github.io/orbital-research/#/project?section=lunar-eclipse&look=shadow)。 | [几何、测光与积分](docs/LUNAR_ECLIPSE_V28.md) |
+| 月面望远镜怎样定位一颗星？ | [从嫦娥三号的一帧星位出发](https://windscode.github.io/orbital-research/#/research?view=change3&point=3)，换成图心约束。再沿[三维光路](https://windscode.github.io/orbital-research/#/vehicles?model=change-3&part=lut-mirror)查转镜和焦面。 | [指向及测光](docs/CHANGE3_V28.md) |
+| 看见彗星相差几十角秒，为什么拖影几乎一样长？ | [切换火星中心与天问一号](https://windscode.github.io/orbital-research/#/research?view=hiric)，在相同的 30 秒内比较轨迹。用时标错读作对照。 | [三次观测的视差](docs/HIRIC_V28.md) |
+| 飞轮卸载时，工具读出的星光记录里少了什么？ | [调到开普勒 K2 长采样 LC 108605](https://windscode.github.io/orbital-research/#/research?view=k2-drift&lc=108605)，读取轮速和质量位，再改用 Lightkurve 默认筛选。 | [原文件和读取规则](docs/K2_DRIFT.md) |
+| 激光回波残差有几米，能判断是哪一站不准吗？ | [固定日本下里站第 3 点](https://windscode.github.io/orbital-research/#/research?view=slr-forecast&station=simosato&point=3)，先核对 CRD 的预报头，再只换一份 CPF。 | [三站四份预报](docs/SLR_FORECAST_V26.md) |
 | 两颗探测器记录同一次磁场转向，时间戳怎么对齐？ | [比较天问一号和 MAVEN](https://windscode.github.io/orbital-research/#/research?view=momag&row=591)，把最近时间改为同行，观察第一次回落过零落在哪两次采样之间。 | [原表和坐标投影](docs/MOMAG_V27.md) |
 | 一条回波能告诉我们火星地下有多深吗？ | [走完三步](https://windscode.github.io/orbital-research/#/research?guide=depth)，先核对轨道、地形杂波，再在祝融号记录上改变对齐、滤波和相对介电常数。 | [祝融号雷达](docs/ROPER_V27.md) |
 | 空间站添了新翼，旧翼的哪些故障仍影响供电？ | [选中 1B 通道](https://windscode.github.io/orbital-research/#/research?view=iss-power&channel=1B)，数改接的电池串，对照分流电流和对应的三维构型。 | [计数与接线](docs/ISS_POWER_V26.md) |
@@ -22,19 +27,20 @@
 
 这些链接保留了观测、时刻或实验条件。专题内的文件表和复算说明给出输入版本、坐标约定与误差来源。阅读记录和笔记保存在设备上。
 
-[历史专题复核](docs/STUDY_REVIEW_V26.md) · [知识笔记审校](docs/KNOWLEDGE_REVIEW_V26.md) · [研究情报审校](docs/BRIEFING_REVIEW_V26.md) · [既有实验检查](docs/LEGACY_LAB_REVIEW_V26.md) · [资料署名](THIRD_PARTY_NOTICES.md)
+[历史专题复核](docs/STUDY_REVIEW_V26.md) · [基础笔记审校](docs/KNOWLEDGE_REVIEW_V26.md) · [观测笔记审校](docs/KNOWLEDGE_REVIEW_V28.md) · [研究情报审校](docs/BRIEFING_REVIEW_V26.md) · [既有实验检查](docs/LEGACY_LAB_REVIEW_V26.md) · [资料署名](THIRD_PARTY_NOTICES.md)
 
 ## 内容与功能
 
 | 模块 | 当前内容 |
 | --- | --- |
-| 知识库 | 71 篇笔记、71 个图谱节点、268 条关系、27 条学习路线。按问题检索笔记，可从正文定位到图谱 |
+| 研究专题 | 66 份专题与 13 条三步阅读指南。可以按研究问题、资料类型筛选，用阅读队列返回未完成的比较 |
+| 知识库 | 75 篇笔记、75 个图谱节点、288 条关系、30 条学习路线。按问题检索笔记，可从正文定位到图谱 |
 | 工具与数据 | 131 项工程软件、数据服务与开放档案。37 份工程实例，51 项工具标注公开应用依据，另有原生文件、工具对比与输出图版 |
-| 研究情报 | 49 条技术分析，80 个维护来源，覆盖机构、企业、论文、软件数据与专业媒体。支持来源关注、筛选、关联与提案 |
-| 飞行器档案 | 76 型历史与现代任务选编，公开参数、系统说明、参数推断与不确定性 |
-| 三维结构 | 76 件可拆 GLB 配有预览和构型记录，结构特征关联部件与来源。支持正交观察、三向剖切、部件隐藏、隔离、拆分与视图导出。另有 NASA 馆藏原件 73 份与 ESA 官方外部构型文件 44 件。三类资料按任务归并为 143 组 |
-| 影像图鉴 | 105 幅图，包括 80 幅实拍或任务发布图、7 幅官方示意、4 幅观测数据图、12 幅技术图解和 2 幅生成概念图 |
-| 个人项目 | 由时间、几何、热量与接收四个问题进入架构。另有销孔承压试验的双分支曲线、四次求解和光学标距。FloWave 摆架六次振荡与两档实体网格的惯量对照。三代板卡归档的 36 路端点与 22 路区间能量对读、11 个可定位测点。七件材料温度场的六次历史运行、装配输入摘要错配与可下载样本。另有 6 个架构层、7 个流程步骤、9 个技术专题、5 个场景、35 条实现说明、6 组历史验证记录；材料来源与自由伸长计算、完整装配载入、双温场换热、完整液体场和接触专题 |
+| 研究情报 | 52 条技术分析，83 个维护来源，覆盖机构、企业、论文、软件数据与专业媒体。支持来源关注、筛选、关联与提案 |
+| 飞行器档案 | 77 型历史与现代任务选编，公开参数、系统说明、参数推断与不确定性 |
+| 三维结构 | 77 件可拆 GLB 配有预览和构型记录，结构特征关联部件与来源。支持正交观察、三向剖切、部件隐藏、隔离、拆分与视图导出。另有 NASA 馆藏原件 73 份与 ESA 官方外部构型文件 44 件。三类资料按任务归并为 143 组 |
+| 影像图鉴 | 107 幅图，包括 82 幅实拍或任务发布图、7 幅官方示意、4 幅观测数据图、12 幅技术图解和 2 幅生成概念图 |
+| 个人项目 | 由时间、几何、热量与接收四个问题进入架构。月面光学手记从真实站址推算日食，比较两波段直射、双孔交叠与三种曝光采样。另有销孔承压试验的双分支曲线、四次求解和光学标距。FloWave 摆架六次振荡与两档实体网格的惯量对照。三代板卡归档的 36 路端点与 22 路区间能量对读、11 个可定位测点。七件材料温度场的六次历史运行、装配输入摘要错配与可下载样本。另有 6 个架构层、7 个流程步骤、9 个技术专题、5 个场景、35 条实现说明、6 组历史验证记录；材料来源与自由伸长计算、完整装配载入、双温场换热、完整液体场和接触专题 |
 | 交互实验室 | 12 项实验，包括月背遮挡、火星亮温、韦布波前、角锥反射、在轨补加与中继接收。三座 ILRS 测站的 22 个标准点与下里站 89 次单发记录。旅行者 1 号几何距离与接收光行时的 13 组地心星历，另有六种轨道预设、六参数编辑、NASA 地球纹理、三维传播与地面轨迹；霍曼升轨与平面变化预算；一阶 J₂ 漂移示意；Euler / RK4 / Verlet 误差与收敛验证 |
 | 研究方案 | 5 组实施方案、20 项人工检查步骤；关联知识、工具与任务档案 |
 | 任务与系统专题 | SOHO 恢复事件、地面热模型与五份 EIT 文件。Apollo 11 的五次程序告警，逐次对照 NASA 报告、地空通话与 MIT 工程备忘录。Europa Clipper：三个科学问题、九种仪器与无线电科学、四项工程取舍、六个任务节点、三类现有资料；27 项来源及任务图版 |

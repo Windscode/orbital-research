@@ -12,6 +12,38 @@ declare module 'virtual:orbital-profiles' {
   const profiles: ReadonlyMap<string,()=>Promise<import('./types').Vehicle>>
   export default profiles
 }
+declare module 'virtual:orbital-lesson-index' {
+  const index: import('./directoryData').LessonDirectory
+  export default index
+}
+declare module 'virtual:orbital-lesson-terms' {
+  const terms: Record<string, string>
+  export default terms
+}
+declare module 'virtual:orbital-tool-index' {
+  const index: import('./directoryData').ToolCard[]
+  export default index
+}
+declare module 'virtual:orbital-tool-terms' {
+  const terms: Record<string, import('./directoryData').ToolSupplement>
+  export default terms
+}
+declare module 'virtual:orbital-bench-tools' {
+  const tools: import('./directoryData').BenchTool[]
+  export default tools
+}
+declare module 'virtual:orbital-field-index' {
+  const fields: import('./directoryData').FieldCard[]
+  export default fields
+}
+declare module 'virtual:orbital-lesson-pages' {
+  const lessons: ReadonlyMap<string, () => Promise<import('./types').Lesson[]>>
+  export default lessons
+}
+declare module 'virtual:orbital-tool-pages' {
+  const tools: ReadonlyMap<string, () => Promise<import('./types').Resource[]>>
+  export default tools
+}
 declare module 'virtual:orbital-fleet' {
   const fleet: import('./missionIndexData').MissionVehicle[];
   export default fleet;
@@ -33,7 +65,11 @@ declare module 'virtual:orbital-search-headings' {
   const headings: import('./search/documents').SearchHeading[]
   export default headings
 }
+declare module 'virtual:orbital-search-preview' {
+  const preview: import('./search/shards').Preview
+  export default preview
+}
 declare module 'virtual:orbital-search-text' {
-  const terms: Record<string,string>
+  const terms: import('./search/shards').SearchManifest
   export default terms
 }

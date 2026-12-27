@@ -1,9 +1,9 @@
 import type {Lesson} from './types'
 
-export function readingOrder(lessons: Lesson[], target: string) {
+export function readingOrder<T extends Pick<Lesson, 'id' | 'prerequisites'>>(lessons: T[], target: string) {
  const byId = new Map(lessons.map(note => [note.id, note]))
  const seen = new Set([target])
- const order: Lesson[] = []
+ const order: T[] = []
  function visit(id: string) {
    const note = byId.get(id)
    if (!note || seen.has(id)) return

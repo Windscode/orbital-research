@@ -15,6 +15,7 @@ const catalogue: AssemblyLoader[] = [
   [['iss'], () => import('./issModel').then((m) => m.buildIss)],
   [['tiangong'], () => import('./tiangongModel').then((m) => m.buildTiangong)],
   [['tianwen-2'], () => import('./tianwen2Model').then((m) => m.buildTianwen2)],
+  [['maven'], () => import('./maven/mavenModel').then((m) => m.buildMaven)],
   [['mro'], () => import('./mroModel').then((m) => m.buildMro)],
   [
     ['bepicolombo'],
@@ -92,9 +93,10 @@ const catalogue: AssemblyLoader[] = [
     ['zhurong'],
     () => import('./chinaMars/zhurong').then((m) => m.buildZhurong),
   ],
+  [['change-3'], () => import('./change3/lander').then((m) => m.buildChangE3)],
   [['change-6'], () => import('./change6/lander').then((m) => m.buildChange6)],
   [
-    ['change-3', 'change-5', 'chandrayaan-3', 'slim'],
+    ['change-5', 'chandrayaan-3', 'slim'],
     () => import('./surfaceModels').then((m) => m.buildSurfaceModel),
   ],
   [['osiris-rex'], () => import('./asteroids/osiris').then((m) => m.osiris)],

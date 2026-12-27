@@ -14,6 +14,7 @@ import {
   Crosshair,
   Eye,
   EyeOff,
+  Keyboard,
   Layers3,
   Maximize2,
   MousePointer2,
@@ -32,6 +33,7 @@ import {
   type ViewPreset,
 } from './modelView'
 import { useVehicleScene } from './useVehicleScene'
+import { cameraKey } from './modelKeyboard'
 import type { Vehicle } from './types'
 import { useOptionalResource } from './useOptionalResource'
 import { photoIndex, useMediaViewer } from './MediaContext'
@@ -230,6 +232,17 @@ export default function VehicleExplorer({
       )
   }, [selectedOnOpen, isHuygens])
   const scene = useVehicleScene(host, vehicle, sceneView, choose)
+  const canOrbit = scene.ready && !scene.error && !view.cabin
+  function moveCamera(event: React.KeyboardEvent<HTMLDivElement>) {
+    // The host also contains separate, keyboard-operable part markers.
+    if (!canOrbit || event.target !== event.currentTarget) return
+    const key = cameraKey(event.nativeEvent)
+    if (!key) return
+    event.preventDefault()
+    if (key === 'Home' && event.repeat) return
+    if (view.rotate) patch({ rotate: false })
+    scene.api.current.keyboard(key, event.shiftKey)
+  }
   const visibility = layerSettings(sceneView, scene.layers)
   const framed = useRef(false)
   useEffect(() => {
@@ -789,14 +802,23 @@ export default function VehicleExplorer({
           aria-label="三维观察区"
           role="region"
         >
-          <div className="model-canvas" ref={host} />
+          <div
+            className="model-canvas"
+            ref={host}
+            inert={!canOrbit}
+            role={canOrbit ? 'group' : undefined}
+            tabIndex={canOrbit ? 0 : undefined}
+            aria-label={canOrbit ? '模型视角，Shift 加方向键微调' : undefined}
+            aria-describedby={canOrbit ? 'model-camera-hint' : undefined}
+            onKeyDown={canOrbit ? moveCamera : undefined}
+          />
           {(!scene.ready || scene.error) && (
             <div className="model-placeholder">
               <img
                 src={assetUrl('/models/' + vehicle.id + '.webp')}
                 alt={vehicle.name + ' 静态构型'}
               />
-              <p>{scene.error || '正在构建三维部件…'}</p>
+              <p role="status">{scene.error || '正在构建三维部件…'}</p>
               {scene.retry && (
                 <button
                   type="button"
@@ -833,6 +855,19 @@ export default function VehicleExplorer({
                     {item.label}
                   </button>
                 ))}
+                {canOrbit && (
+                  <div className="model-instruction">
+                    <span className="mesh-pointer-hint">
+                      <MousePointer2 size={13} /> 拖动旋转 · 滚轮缩放 · 点击部件
+                    </span>
+                    <span className="mesh-touch-hint">拖动旋转 · 双指缩放 · 轻触部件</span>
+                    <span id="model-camera-hint" title="按住 Shift 加方向键微调，Home 恢复最近的预设镜头">
+                      <Keyboard size={15} /> 方向键旋转
+                      <span className="mesh-fine-step">· Shift 微调</span>
+                      · ± 缩放 · Home 复位
+                    </span>
+                  </div>
+                )}
               </div>
               <div className="model-view-status">
                 <span>
@@ -848,13 +883,10 @@ export default function VehicleExplorer({
                     : ''}
                 </span>
               </div>
-              <div className="model-instruction">
-                <MousePointer2 size={12} /> 拖动旋转 · 滚轮缩放 · 点击部件
-              </div>
             </>
           )}
         </div>
-        {view.cabin ? (
+        {!scene.ready ? null : view.cabin ? (
           <CabinControls
             seated={vehicle.id === 'soyuz'}
             pose={view.cabin}
@@ -1058,7 +1090,7 @@ export default function VehicleExplorer({
         )}
         <div className="model-disclaimer">
           <strong>模型范围</strong>
-          <p>{model.disclaimer} 保存视图仅导出三维画面。</p>
+          <p>{model.disclaimer}{scene.ready && ' 保存视图仅导出三维画面。'}</p>
         </div>
       </div>
       <aside className="model-sidebar">
@@ -1093,7 +1125,7 @@ export default function VehicleExplorer({
                 onChange={(event) => setQuery(event.target.value)}
               />
             </label>
-            {view.hidden.length > 0 && (
+            {scene.ready && view.hidden.length > 0 && (
               <button
                 className="model-unhide"
                 onClick={() => patch({ hidden: [] })}
@@ -1129,7 +1161,7 @@ export default function VehicleExplorer({
                   </button>
                   <button
                     className="model-part-visibility"
-                    disabled={lastPart(part.id)}
+                    disabled={!scene.ready || lastPart(part.id)}
                     title={
                       lastPart(part.id) ? '至少保留一个可见部件' : undefined
                     }
@@ -1156,8 +1188,9 @@ export default function VehicleExplorer({
                 <button
                   className="mesh-return-scene"
                   onClick={() => {
-                    const target =
-                      host.current?.closest<HTMLElement>('.model-viewport')
+                    const target = canOrbit
+                      ? host.current
+                      : host.current?.closest<HTMLElement>('.model-viewport')
                     target?.focus({ preventScroll: true })
                     target?.scrollIntoView({ block: 'start' })
                   }}

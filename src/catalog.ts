@@ -13,6 +13,7 @@ import type {
 } from './types'
 import { cachedResource } from './cachedResource'
 import type { ResearchMedia } from './media'
+import type { BenchTool, LessonDirectory, ToolCard } from './directoryData'
 import {
   catalogRoutes,
   pageCatalog,
@@ -23,6 +24,9 @@ import type { CatalogPart, CatalogRoute } from './catalogRoutes'
 
 export interface ResearchCatalog {
   mediaItems: ResearchMedia[]
+  lessonIndex: LessonDirectory
+  toolIndex: ToolCard[]
+  benchTools: BenchTool[]
   lessons: Lesson[]
   resources: Resource[]
   vehicles: Vehicle[]
@@ -51,6 +55,9 @@ export interface ResearchCatalog {
 export const homeHeadlines = bootstrap.briefings
 export const homeCatalog: ResearchCatalog = {
   mediaItems: [],
+  lessonIndex: { lessons: [], domains: [], edgeCount: 0 },
+  toolIndex: [],
+  benchTools: [],
   lessons: [],
   resources: [],
   vehicles: [],
@@ -70,12 +77,33 @@ export const homeCatalog: ResearchCatalog = {
 
 // Each slice has one in-flight promise, even if a page and dialog all need it.
 const slices = {
-  lessons: cachedResource(async () => ({
-    lessons: (await import('../research/learning.json')).default as Lesson[],
-  })),
-  resources: cachedResource(async () => ({
-    resources: (await import('../research/library.json')).default as Resource[],
-  })),
+  // These slices are exclusive to one view each. Start its lazy components
+  // with the data so waiting for pageStatus doesn't add a network round trip.
+  lessonIndex: cachedResource(async () => {
+    const [cards] = await Promise.all([
+      import('virtual:orbital-lesson-index'),
+      import('./KnowledgeDirectory'),
+      import('./ReadingWorkspace'),
+      import('./StudyArchive'),
+    ])
+    return { lessonIndex: cards.default }
+  }),
+  toolIndex: cachedResource(async () => {
+    const [cards] = await Promise.all([
+      import('virtual:orbital-tool-index'),
+      import('./ResearchHub'),
+      import('./ResourceDirectory'),
+    ])
+    return { toolIndex: cards.default }
+  }),
+  benchTools: cachedResource(async () => {
+    const [tools] = await Promise.all([
+      import('virtual:orbital-bench-tools'),
+      import('./ResearchHub'),
+      import('./SoftwareFieldDesk'),
+    ])
+    return { benchTools: tools.default }
+  }),
   briefings: cachedResource(async () => {
     const { default: records } = await import('../research/briefings.json')
     return {
@@ -84,10 +112,13 @@ const slices = {
         .sort((a, b) => b.date.localeCompare(a.date)) as Briefing[],
     }
   }),
-  graph: cachedResource(async () => ({
-    graph: (await import('../research/knowledge-graph.json'))
-      .default as KnowledgeGraphData,
-  })),
+  graph: cachedResource(async () => {
+    const [data] = await Promise.all([
+      import('../research/knowledge-graph.json'),
+      import('./KnowledgeMap'),
+    ])
+    return { graph: data.default as KnowledgeGraphData }
+  }),
   mediaItems: cachedResource(async () => ({
     mediaItems: (await import('./media')).mediaItems,
   })),
@@ -148,8 +179,18 @@ function useCatalogRequest(
 const profileTable = cachedResource(
   async () => (await import('virtual:orbital-profiles')).default,
 )
-function useProfile(id: string | null, attempt: number) {
-  const [records, setRecords] = useState<ReadonlyMap<string, Vehicle>>(
+const lessonTable = cachedResource(
+  async () => (await import('virtual:orbital-lesson-pages')).default,
+)
+const toolTable = cachedResource(
+  async () => (await import('virtual:orbital-tool-pages')).default,
+)
+function useRecords<T extends { id: string }>(
+  table: { load: () => Promise<ReadonlyMap<string, () => Promise<T | T[]>>> },
+  id: string | null,
+  attempt: number,
+) {
+  const [records, setRecords] = useState<ReadonlyMap<string, T>>(
     () => new Map(),
   )
   const [miss, setMiss] = useState<string>()
@@ -160,14 +201,19 @@ function useProfile(id: string | null, attempt: number) {
     let current = true
     setFailed(undefined)
     async function get(key: string) {
-      const read = (await profileTable.load()).get(key)
+      const read = (await table.load()).get(key)
       if (!read) {
         if (current) setMiss(key)
         return
       }
-      const row = await read()
-      if (row.id !== key) throw new Error('Unexpected vehicle record')
-      if (current) setRecords((previous) => new Map(previous).set(key, row))
+      const result = await read()
+      const rows = Array.isArray(result) ? result : [result]
+      if (!rows.some(row => row.id === key)) throw new Error('Unexpected catalog page')
+      if (current) setRecords(previous => {
+        const next = new Map(previous)
+        for (const row of rows) next.set(row.id, row)
+        return next
+      })
     }
     get(id).catch(() => {
       if (current) setFailed(id)
@@ -175,9 +221,9 @@ function useProfile(id: string | null, attempt: number) {
     return () => {
       current = false
     }
-  }, [id, ready, attempt])
+  }, [table, id, ready, attempt])
   // Keep visited records available for history traversal without fetching the
-  // entire fleet. A stale resolution never replaces the active selection.
+  // entire catalog. A stale resolution never replaces the active selection.
   return {
     records,
     status: ready ? 'ready' : failed === id ? 'error' : 'loading',
@@ -193,25 +239,28 @@ export function useResearchCatalog(page: string, params: URLSearchParams) {
     setLoaded,
     attempt,
   )
+  const kind = readerCatalog(params)
   const readerParts = useCatalogRequest(
-    readerCatalog(params),
+    kind,
     loaded,
     setLoaded,
     attempt,
   )
-  const profile = useProfile(requestedProfile(params), attempt)
-  const readerStatus =
-    readerParts === 'error' || profile.status === 'error'
-      ? 'error'
-      : readerParts === 'ready'
-        ? profile.status
-        : readerParts
+  const id = params.get('read')?.split('/')[1] ?? null
+  const profile = useRecords<Vehicle>(profileTable, requestedProfile(params), attempt)
+  const lesson = useRecords<Lesson>(lessonTable, kind === 'lesson' ? id : null, attempt)
+  const tool = useRecords<Resource>(toolTable, kind === 'resource' ? id : null, attempt)
+  const states = [readerParts, profile.status, lesson.status, tool.status]
+  const readerStatus = states.includes('error') ? 'error'
+    : states.includes('loading') ? 'loading' : 'ready'
   const data: ResearchCatalog = useMemo(
     () =>
       Object.assign({ ...homeCatalog }, ...Object.values(loaded), {
         vehicles: Array.from(profile.records.values()),
+        lessons: Array.from(lesson.records.values()),
+        resources: Array.from(tool.records.values()),
       }),
-    [loaded, profile.records],
+    [loaded, profile.records, lesson.records, tool.records],
   )
   return {
     data,

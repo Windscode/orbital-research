@@ -3174,11 +3174,15 @@
     "category": "数据与环境",
     "kind": "公开数据",
     "summary": "按目标、观测者和时间生成星历表，为任务几何与轨迹重建提供可追踪参考。",
-    "details": "Horizons 是 JPL 的在线星历系统，提供观测表、状态矢量和轨道根数等输出，也提供程序接口。查询必须明确目标编号、中心、历元和时间尺度、参考面、单位以及光行时修正，不能仅保存六列数值。它适合为月球、行星、小天体和已收录航天器建立几何参考，并与本地 SPICE 查询交叉检查。官方明确航天器轨迹可能同时包含历史拟合段和未来预测段，更新并非实时；部分任务长期不更新，历史轨迹还可能与旧版目标天体星历配套。输出小数位数并不代表真实精度，比较自主传播器时应先统一数据源、参考系和修正选项，再将差异归因于动力学。",
+    "details": "Horizons 可返回观测量、几何状态矢量或轨道根数。向量表默认使用 TDB 时标和黄道参考面，观测者表默认采用 UT。以 2025 年 10 月 3 日从火星中心看 3I/ATLAS 为例，把 05:47:00 UTC 的钟面数字当成 TDB 输入，会将时刻提前约 69.18 秒，目标方向相差约 42.41 角秒。同一时刻若直接把几何连线当成计入光行时的方向，则相差约 45.45 角秒。这是两个分别计算的例子。",
     "tags": [
       "星历服务",
       "任务重建",
-      "观测几何"
+      "观测几何",
+      "3I/ATLAS",
+      "UTC",
+      "TDB",
+      "天问一号"
     ],
     "language": "Web · HTTP API · 文本/JSON",
     "license": "公开服务与数据；遵守 JPL API 使用约定及具体数据说明，非软件开源许可",
@@ -3193,7 +3197,7 @@
     ],
     "inputs": "目标与中心编号、起止时刻、步长、参考系/面、时间尺度、单位和修正选项。",
     "outputs": "几何或光行时修正的状态矢量、观测量、轨道根数及来源说明。",
-    "limitations": "航天器数据并非实时遥测，预测与历史段需区分；更新日期和配套天体星历决定可用精度。",
+    "limitations": "状态矢量的小数位数不能说明轨道精度。航天器星历可能包含历史拟合和未来预测，更新并非实时。查询小天体还需核对轨道解编号、拟合资料时段与外推范围。",
     "alternatives": [
       "spice",
       "nasa-pds"
@@ -3214,19 +3218,19 @@
       }
     ],
     "starterWorkflow": [
-      "先选一个自然天体，明确目标/中心编号和 UTC 或 TDB 时间语义。",
-      "请求几何矢量时显式指定参考系、单位和 VEC_CORR=NONE，保留原始响应头。",
-      "用同一时间与数据版本在 SPICE 中查询，逐列比较位置和速度。",
-      "查询航天器时检查数据说明的修订日期及历史/预测覆盖，再决定能否作为研究对照。"
+      "锁定 3I/ATLAS（C/2025 N1）及 2025-10-03 05:47:00 UTC。查看 HiRIC 复算脚本的 --urls 输出，保存请求参数和响应头。",
+      "用 VECTORS 分别请求彗星与火星相对太阳系质心的几何状态。显式设 TIME_TYPE=UT、REF_SYSTEM=ICRF、REF_PLANE=FRAME、VEC_CORR=NONE 和 OUT_UNITS=KM-S。",
+      "从发光时刻的彗星位置减去接收时刻的火星位置，按距离除以光速迭代。对照 OBSERVER 表中火星中心 500@499 的第 1 项赤经、赤纬。",
+      "记录轨道解及资料弧。若换用本地 SPICE，先匹配内核版本、中心、时标和改正选项，再比较数值。"
     ],
     "selectionQuestions": [
       "需要物理几何状态还是考虑光行时后的观测位置？",
       "目标航天器的轨迹更新日期及覆盖区间是否满足用途？",
       "能否缓存查询结果和参数，避免在线更新改变旧研究？"
     ],
-    "verifiedOn": "2026-10-25",
-    "accessedAt": "2026-10-25 05:39:21 UTC",
-    "starterWorkflowStatus": "基于官方文档的研究建议；本站未实测。"
+    "verifiedOn": "2026-12-27",
+    "accessedAt": "2026-12-27 06:44:05 UTC",
+    "starterWorkflowStatus": "已用 Horizons API 1.2 的 JPL#55 解复核 3I/ATLAS 三个时刻的火星中心方向。SPICE 对照限于时标和参考面。"
   },
   {
     "id": "iers-eop",
@@ -5427,10 +5431,12 @@
     "url": "https://github.com/lightkurve/lightkurve",
     "docsUrl": "https://lightkurve.github.io/lightkurve/tutorials/2-creating-light-curves/2-1-cutting-out-tpfs.html",
     "sourceTitle": "Lightkurve Project · 项目与文档",
-    "verifiedOn": "2026-12-02",
+    "verifiedOn": "2026-12-27",
     "tags": [
       "TESS",
       "Kepler",
+      "K2",
+      "质量位",
       "光变",
       "孔径",
       "背景"
@@ -5440,11 +5446,11 @@
       "核查产品",
       "复算观测"
     ],
-    "summary": "对 Kepler、K2 和 TESS 影像划定孔径、提取光变曲线并检查背景。",
-    "details": "官方教程从 TESS 全帧裁片选孔径，展示目标与背景的叠加，再用独立背景区域估计污染。对同一目标，SPOC 目标像元文件的 FLUX 已经扣除背景，重复套用全帧裁片步骤会留下系统性偏差。",
-    "inputs": "TESSCut 天区裁片或 SPOC 目标像元文件，明确各自处理级别。",
-    "outputs": "带时间、单位和所用像元的光变曲线。",
-    "limitations": "在线 MAST 查询可能超时。阈值孔径和去趋势选项必须保存，过强的平滑也会改变真实事件。",
+    "summary": "从 TESS、Kepler 和 K2 的像元提取光变，先检查背景和质量筛选保留了哪些采样。",
+    "details": "TESS 全帧裁片可另选背景区域估计污染。SPOC 目标像元文件的 FLUX 已经扣除背景，再扣一次会压低通量。K2 若要追查姿态修正，先检查质量掩码。第 5 季 EPIC 211414081 有 3663 个长采样行，Lightkurve 2.6.0 默认留下 3446 行。199 个确定喷气标记和其中 37 个卸载标记全部被滤掉，首尾两个可能喷气标记仍在。",
+    "inputs": "TESSCut 天区裁片、SPOC 目标像元，或 K2 同一观测季的目标像元和光变 FITS。",
+    "outputs": "带时标和单位的光变曲线，可按原始编号比对筛选前后的记录。",
+    "limitations": "关闭质量筛选后，K2 像元读取器仍会把缺失时间显示为 BKJD 0，光变读取器会跳过这些行。按 CADENCENO 对齐，勿直接按行号拼接。阈值与去趋势选项也会影响信号。",
     "usageEvidence": [
       {
         "organization": "Lightkurve Project",
@@ -5456,11 +5462,12 @@
     "alternatives": [
       "astropy-fits"
     ],
-    "starterWorkflowStatus": "TESS 归档数据的操作步骤",
+    "starterWorkflowStatus": "已用 Lightkurve 2.6.0 核对 K2 第 5 季五份 FITS 的四种质量掩码。TESS 操作依据官方教程。",
     "starterWorkflow": [
-      "查看任务、扇区和时间范围。",
-      "依产品类型选取像元和背景，保留两张掩码。",
-      "比较提取曲线与管线产物，并记录质量筛选。"
+      "查任务、观测季、产品级别和时间范围。TESS 全帧裁片需保存目标与背景掩码，再与管线产品比较。",
+      "查 K2 工程事件时，用 KeplerTargetPixelFile 读取目标像元，先设 quality_bitmask=\"none\"，再与默认设置比较。",
+      "在 FITS 原表读 CADENCENO、TIME 和 QUALITY。对照光变表的 SAP_QUALITY，确认缺测后才计算间隔。",
+      "用 K2 重放页提供的 k2_drift.py 运行 python k2_drift.py --lightkurve，检查两个目标的长采样和星 A 的短采样。"
     ],
     "starterWorkflowSources": [
       {
@@ -5470,7 +5477,8 @@
     ],
     "selectionQuestions": [
       "输入是预处理的目标产品，还是全帧影像裁片？",
-      "复算是否保留采样编号、时间系统、质量位和孔径？"
+      "复算是否保留采样编号、时间系统、质量位和孔径？",
+      "要清理测光序列，还是要研究会被默认掩码剔除的工程事件？"
     ]
   },
   {

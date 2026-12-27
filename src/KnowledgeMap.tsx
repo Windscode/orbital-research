@@ -10,7 +10,8 @@ import {
   Search,
   X,
 } from 'lucide-react'
-import type { KnowledgeGraphData, Lesson } from './types'
+import type { KnowledgeGraphData } from './types'
+import type { LessonCard } from './directoryData'
 import { readingOrder } from './readingOrder'
 import {
   domainConnections,
@@ -29,8 +30,8 @@ import { assetUrl } from './assetUrl'
 
 type Props = {
   graph: KnowledgeGraphData
-  lessons: Lesson[]
-  onRead: (l: Lesson) => void
+  lessons: LessonCard[]
+  onRead: (l: LessonCard) => void
   completed: string[]
 }
 const paramsNow = () => new URLSearchParams(location.hash.split('?')[1])

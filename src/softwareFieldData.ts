@@ -15,5 +15,5 @@ export interface SoftwareFieldNote {
 }
 import notes from '../research/software-field-notes-v24.json'
 export const fieldNotes: SoftwareFieldNote[] = notes
-export const fieldHref = (id: string) => '#/resources?bench=' + encodeURIComponent(id)
+export { fieldHref } from './toolDirectoryRoute'
 export const fieldNoteFor = (id: string) => fieldNotes.find((n) => n.id === id)

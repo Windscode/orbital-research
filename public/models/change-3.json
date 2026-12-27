@@ -5,85 +5,318 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "change-3",
-    "configuration": "着陆器与顶置玉兔部署示意 · 太阳翼和转移坡道展开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "玉兔已驶离 · 悬梯贴地，月基望远镜舱门开启",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "重建四支腿切角平台，加入顶置巡视器、转移坡道与双太阳翼。",
-      "去除通用长桅杆探测车外形，科学载荷按月面着陆器部署。"
+      "按结构论文重建箱体、十字支撑和对接环，将四只推进剂贮箱与两只气瓶分组。",
+      "保留脚垫、悬梯与监视相机的相对关系。玉兔驶离后，固定座和四连杆仍留在着陆器上。",
+      "把对地观测的极紫外相机和观星的近紫外望远镜分开。入口转镜、镜筒光路和焦面可以逐级拆看。"
     ],
     "features": [
       {
-        "title": "巡视器与转移坡道",
-        "detail": "玉兔通过转移机构从着陆器抵达月面。模型把顶置巡视器与坡道作为独立部件组，便于观察部署路径。",
-        "partId": "payload",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
-      },
-      {
-        "title": "四点月面支撑",
-        "detail": "着陆支腿与平台在模型中分开，可拆分观察接地支撑和下降喷口的相对位置。",
-        "partId": "legs",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
-      },
-      {
-        "title": "下降与分离构型",
-        "detail": "着陆与巡视器释放是不同阶段。模型展示的是便于解释部署的组合，不复原分离过程中的每个机构姿态。",
+        "title": "切角平台与隔热层",
+        "detail": "量箱体时要扣掉两侧附舱。侧板外的隔热层与顶板接缝只表示分区，不用于反推温度。",
         "partId": "body",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+        "sourceUrl": "https://doi.org/10.1360/092014-45"
+      },
+      {
+        "title": "十字隔板与对接环",
+        "detail": "外径 1.91 m、高 0.20 m 的对接环位于箱底。切开的四块隔板把中心的接头和外围侧板连起来。",
+        "partId": "frame",
+        "sourceUrl": "https://doi.org/10.1360/092014-45"
+      },
+      {
+        "title": "四只推进剂贮箱",
+        "detail": "外径按等容球换算，未计壁厚和附件。移去顶板，可以同时看见四只贮箱与十字隔板。",
+        "partId": "tank",
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "title": "增压气瓶",
+        "detail": "35 MPa 为公开的气瓶参数。模型用等容的直筒和半球形封头表达大小，管路只示连接关系。",
+        "partId": "pressurant",
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "title": "四组着陆缓冲机构",
+        "detail": "按 LROC 文献的 4.8 m 支腿直径布置相对脚垫。原文未细分外缘与中心距，这里按中心距解释。",
+        "partId": "legs",
+        "sourceUrl": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
+      },
+      {
+        "title": "变推力主发动机",
+        "detail": "从箱底向上看，发动机伸进隔板中部的开口。喷管出口尺寸与推力随时间的变化没有从影像反推。",
+        "partId": "propulsion",
+        "sourceUrl": "https://doi.org/10.1360/092014-43"
+      },
+      {
+        "title": "姿态与平移推力器",
+        "detail": "外露的小喷口分不同方向安放。这里逐个检查出口轴线是否被挡住，未重建真实力臂、分配逻辑或喷流范围。",
+        "partId": "attitude",
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "title": "玉兔支架与解锁座",
+        "detail": "车轮最初的支承面在高处。载车悬梯移动前，玉兔已经由甲板自行驶上展开的悬梯。",
+        "partId": "payload",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "转移悬梯与四连杆",
+        "detail": "看清悬梯和两侧连杆的铰点。图中是车辆离开后的空梯，梯端高度按水平地面示意，未还原陡坎和脚印。",
+        "partId": "transfer",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "双侧太阳翼",
+        "detail": "翼面切角和铰链便于识别展开空间。两翼倾角、电池片排数为示意，不能从图中估算当时功率。",
+        "partId": "solar",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "对地通信天线",
+        "detail": "天线轴线取月面站看地心的计算方向。地面站与地心有视差，模型也未使用指令、跟踪记录或实际月面倾角。",
+        "partId": "antenna",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "地形地貌相机",
+        "detail": "转台改变方位和俯仰。模型令镜头朝向悬梯一侧，未指定某次拍摄的姿态。",
+        "partId": "tcam",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "降落相机与监视相机",
+        "detail": "机腹朝下的降落相机视场约 45° × 45°。上方两条监视视线落在悬梯上，镜头放置与间隔是示意。",
+        "partId": "instruments",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "测距与避障传感器",
+        "detail": "机腹的传感器与科学相机分组展示。图中窗口数量和姿态只表达对地视线，不是传感器标定。",
+        "partId": "gnc",
+        "sourceUrl": "https://doi.org/10.1360/092014-43"
+      },
+      {
+        "title": "极紫外相机",
+        "detail": "入射极紫外光经球面镜反射进入微通道板探测器。朝向地心的示意轴线与望远镜指向恒星的路径不同。",
+        "partId": "euv",
+        "sourceUrl": "https://doi.org/10.1088/1674-4527/14/12/014"
+      },
+      {
+        "title": "月基望远镜舱与舱门",
+        "detail": "把舱壁和内部镜组分开看，可以理解为什么选择细小目标时需要调整入口的转镜。舱门开度与铰链细节为示意。",
+        "partId": "lut",
+        "sourceUrl": "https://doi.org/10.1086/683850"
+      },
+      {
+        "title": "双轴指向平面镜",
+        "detail": "取 2013 年 12 月 18 日 11:50:52 UTC 论文表列角度，方位 −82 098″、俯仰 95 404″。未套用星场中心反解的偏移。",
+        "partId": "lut-mirror",
+        "sourceUrl": "https://doi.org/10.13203/j.whugis20150162"
+      },
+      {
+        "title": "主镜、副镜与折转镜",
+        "detail": "实机采用里奇–克雷蒂安系统。图中两条光线按示意曲面算出交点和反射方向，颜色用来区分路径。镜距、曲率与实际处方有别。",
+        "partId": "lut-optics",
+        "sourceUrl": "https://arxiv.org/abs/1412.3870"
+      },
+      {
+        "title": "近紫外 CCD 焦面",
+        "detail": "用像元边长除以焦距得到约 4.77″ 每像元，与论文给出的 4.76″ 接近。相同的曝光时长下，不同赤纬的恒星移动量不同。",
+        "partId": "lut-ccd",
+        "sourceUrl": "https://arxiv.org/abs/1412.3870"
       }
     ],
     "uncertainties": [
-      "玉兔在坡道展开时的位置用于说明任务关系，不是某帧真实影像的完整复刻。",
-      "支腿缓冲材料、内部箱体及设备精确安装位置未重建。"
+      "展示采用名义水平姿态，未施加着陆后的微小倾斜。对地天线与极紫外相机指向用同一时刻的地心方向示意，不代表两者当时同时工作。",
+      "翼角、车梯关节、支腿压缩、喷口倾角和设备安装位置均为示意。脚垫中心距对 4.8 m 的解释仍有歧义。",
+      "望远镜的真实非球面参数和准确镜距未公开在所用资料中。图中光线采用能在轴上聚焦的简化镜组，没有模拟折射、像差或探测效率。"
     ],
     "sources": [
       {
-        "title": "国家航天局 · 嫦娥三号两器分离与玉兔部署",
+        "title": "国家航天局 · 嫦娥三号探测器",
+        "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+      },
+      {
+        "title": "国家航天局 · 嫦娥三号着陆器与巡视器分离，玉兔号顺利抵达月面",
         "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+      },
+      {
+        "title": "孙泽洲等 · 嫦娥三号探测器的技术设计与成就",
+        "url": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "柴洪友等 · 嫦娥三号着陆器结构分系统设计与实现",
+        "url": "https://doi.org/10.1360/092014-45"
+      },
+      {
+        "title": "叶培建等 · 中国月球探测器发展历程和经验初探",
+        "url": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "title": "嫦娥三号着陆器动力下降的制导导航与控制",
+        "url": "https://doi.org/10.1360/092014-43"
+      },
+      {
+        "title": "LROC · 从月轨识别着陆器与巡视器，LPSC 2014 摘要 1859",
+        "url": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
+      },
+      {
+        "title": "LROC · 月面探测器坐标与高程表，Chang’e 3 与 Yutu 分列",
+        "url": "https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf"
+      },
+      {
+        "title": "Feng 等 · 月基极紫外相机光学结构与地球等离子体层成像",
+        "url": "https://doi.org/10.1088/1674-4527/14/12/014"
+      },
+      {
+        "title": "Wang 等 · 月基紫外望远镜的光度定标，图 1 与表 1–3",
+        "url": "https://arxiv.org/abs/1412.3870"
+      },
+      {
+        "title": "Qi 等 · 月基紫外望远镜的指向与天文定位",
+        "url": "https://doi.org/10.1086/683850"
+      },
+      {
+        "title": "武汉大学学报 · 嫦娥三号月基光学望远镜的指向计算，表 1–4",
+        "url": "https://doi.org/10.13203/j.whugis20150162"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "着陆器平台",
-      "description": "承载下降系统与月面科学设备。",
+      "name": "切角平台与隔热层",
+      "description": "中心箱体长宽各 2.50 m，高 1.24 m。两侧还要容纳设备舱和散热面。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+      "sourceUrl": "https://doi.org/10.1360/092014-45"
+    },
+    {
+      "id": "frame",
+      "name": "十字隔板与对接环",
+      "description": "四块隔板连到中心接头，在下部给主发动机让出空间。底部对接环连接运载火箭。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/092014-45"
+    },
+    {
+      "id": "tank",
+      "name": "四只推进剂贮箱",
+      "description": "四个象限各有一只 570 L 贮箱。下支点靠近底部承力结构。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+    },
+    {
+      "id": "pressurant",
+      "name": "增压气瓶",
+      "description": "两只 100 L 气瓶储存高压气体，维持推进剂供应所需的压力。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/N092014-00150"
     },
     {
       "id": "legs",
-      "name": "着陆支腿",
-      "description": "承担触地支撑；刚度和阻尼仅可设为工程假设。",
+      "name": "四组着陆缓冲机构",
+      "description": "每组有主支柱、两根辅助支杆和脚垫。支撑范围决定一定倾角下重心投影能否留在四脚之间。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+      "sourceUrl": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
     },
     {
       "id": "propulsion",
-      "name": "下降推进系统",
-      "description": "用于受控下降与落点接近，喷流与地面耦合未建模。",
+      "name": "变推力主发动机",
+      "description": "主发动机推力在 1 500 至 7 500 N 之间调节。喷管固定，转动着陆器才能改变主推力方向。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+      "sourceUrl": "https://doi.org/10.1360/092014-43"
     },
     {
-      "id": "solar",
-      "name": "太阳翼",
-      "description": "为月面作业供电，展开比例简化。",
+      "id": "attitude",
+      "name": "姿态与平移推力器",
+      "description": "28 台小推力器分布在机身周围。下降末段需要兼顾姿态调整与避障平移。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+      "sourceUrl": "https://doi.org/10.1360/N092014-00150"
     },
     {
       "id": "payload",
-      "name": "玉兔部署区",
-      "description": "顶置巡视器与转移坡道的功能区域。",
+      "name": "玉兔支架与解锁座",
+      "description": "着陆后先解除巡视器与支架的连接并断开电缆。甲板上留下固定座。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+      "sourceUrl": "https://doi.org/10.1360/092014-37"
+    },
+    {
+      "id": "transfer",
+      "name": "转移悬梯与四连杆",
+      "description": "缓释电机与巡视器重力共同下放悬梯。悬梯接触月面、贴合地形后，玉兔才驶到月壤上。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/092014-37"
+    },
+    {
+      "id": "solar",
+      "name": "双侧太阳翼",
+      "description": "两侧展开的太阳翼为月面设备供电。比较左右铰链和顶板上固定的受光面。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/092014-37"
+    },
+    {
+      "id": "antenna",
+      "name": "对地通信天线",
+      "description": "天线与极紫外相机都面向地球。前者承担无线电通信，后者接收等离子体层的辐射。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/092014-37"
+    },
+    {
+      "id": "tcam",
+      "name": "地形地貌相机",
+      "description": "架高的转台相机用于观察着陆区地形和巡视器。单次视场标称约 22.9° × 16.9°。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/092014-37"
     },
     {
       "id": "instruments",
-      "name": "四类科学仪器",
-      "description": "开展地形、天文和极紫外观测。",
+      "name": "降落相机与监视相机",
+      "description": "降落相机朝下拍摄接近月面的过程。另设的监视相机让地面对玉兔驶上悬梯的动作作出判断。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+      "sourceUrl": "https://doi.org/10.1360/092014-37"
+    },
+    {
+      "id": "gnc",
+      "name": "测距与避障传感器",
+      "description": "导航系统测量相对月面的高度和速度，结合观察到的地形决定是否需要横向避障。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/092014-43"
+    },
+    {
+      "id": "euv",
+      "name": "极紫外相机",
+      "description": "从月面观测地球等离子体层中氦离子的 30.4 nm 辐射。视场约 14.7°。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1088/1674-4527/14/12/014"
+    },
+    {
+      "id": "lut",
+      "name": "月基望远镜舱与舱门",
+      "description": "望远镜固定在侧舱。打开舱门后，星光通过没有玻璃的通光口照在可转动的平面镜上。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1086/683850"
+    },
+    {
+      "id": "lut-mirror",
+      "name": "双轴指向平面镜",
+      "description": "200 × 166 mm 的平面镜把星光送入固定镜筒。镜面法线与恒星方向之间还差一次反射。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.13203/j.whugis20150162"
+    },
+    {
+      "id": "lut-optics",
+      "name": "主镜、副镜与折转镜",
+      "description": "150 mm 主镜把光送回副镜，平面折转镜再把光线引向侧面的校正镜与探测器。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://arxiv.org/abs/1412.3870"
+    },
+    {
+      "id": "lut-ccd",
+      "name": "近紫外 CCD 焦面",
+      "description": "有效阵列有 1 024 × 1 024 个像元，像元边长 13 μm。整片有效区的边长仅 13.312 mm。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://arxiv.org/abs/1412.3870"
     }
   ]
 }

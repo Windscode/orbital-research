@@ -1,22 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { ArrowUpRight, Bookmark, ChevronDown, Search, X } from 'lucide-react'
-import headings from 'virtual:orbital-search-headings'
 import { assetUrl } from '../assetUrl'
-import { cachedResource } from '../cachedResource'
 import { useOptionalResource } from '../useOptionalResource'
 import { photoIndex, useMediaViewer } from '../MediaContext'
 import SearchResultType from '../SearchResultType'
 import {
-  rankResearchSearch,
+  excerptTerms,
   searchExcerpt,
   highlightedSegments,
 } from '../researchSearch'
 import type { ReaderTarget } from '../reading'
-import type { SearchDocument, SearchHeading } from './documents'
+import type { SearchHeading } from './documents'
+import type { SearchEngine, SearchRow } from './engine'
+import { pageSize as size } from './shards'
+import { useSearch } from './useSearch'
 import '../search-refinement.css'
 
-const size = 24
 const scopes = [
   '全部',
   '公开数据研究',
@@ -36,12 +36,6 @@ const scopes = [
   '研究情报',
   '情报来源',
 ]
-const withText = (contents: Record<string, string>): SearchDocument[] =>
-  headings.map((h) => ({ ...h, searchText: contents[h.id] ?? '' }))
-const directory = withText({})
-const body = cachedResource(async () =>
-  withText((await import('virtual:orbital-search-text')).default),
-)
 type Props = {
   saved: string[]
   savedOnly: boolean
@@ -61,6 +55,65 @@ function Highlight({ value, query }: { value: string; query: string }) {
   )
 }
 
+// Exact postings can settle the rank without downloading the source article.
+// Only fetch a missing passage when its result is near the visible list.
+function Excerpt({
+  row,
+  query,
+  store,
+  onError,
+}: {
+  row: SearchRow
+  query: string
+  store?: SearchEngine
+  onError: () => void
+}) {
+  const node = useRef<HTMLSpanElement>(null)
+  const [loaded, setLoaded] = useState<SearchRow>()
+  const entry = loaded ?? row
+  useEffect(() => {
+    const el = node.current
+    if (!store || !el || entry.searchText || !excerptTerms(entry, query)) return
+    let current = true
+    const read = () =>
+      store.read(row).then(
+        (result) => {
+          if (current) setLoaded(result)
+        },
+        () => {
+          if (current) onError()
+        },
+      )
+    let observer: IntersectionObserver | undefined
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      el.closest('button') === document.activeElement
+    )
+      void read()
+    else {
+      observer = new IntersectionObserver(
+        (items) => {
+          if (current && items.some((item) => item.isIntersecting)) {
+            observer?.disconnect()
+            void read()
+          }
+        },
+        { root: el.closest('.find-list'), rootMargin: '110px 0px' },
+      )
+      observer.observe(el)
+    }
+    return () => {
+      current = false
+      observer?.disconnect()
+    }
+  }, [store, entry, query, row, onError])
+  return (
+    <span ref={node}>
+      <Highlight value={searchExcerpt(entry, query)} query={query} />
+    </span>
+  )
+}
+
 export default function SearchPanel({
   saved,
   savedOnly,
@@ -70,34 +123,25 @@ export default function SearchPanel({
   onBrowse,
 }: Props) {
   const [query, setQuery] = useState('')
+  const [composing, setComposing] = useState(false)
   const [scope, setScope] = useState('全部')
   const [limit, setLimit] = useState(size)
   const [requested, setRequested] = useState<string>()
   const input = useRef<HTMLInputElement>(null)
+  const openWhenReady = useRef(false)
   const group = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const openMedia = useMediaViewer()
   const terms = query.trim()
-  const text = useOptionalResource(body, !!terms)
+  const text = useSearch(terms, scope, limit, composing, saved, savedOnly)
   const photo = useOptionalResource(photoIndex, !!requested)
-  const dataset = text.data || directory
-  const savedSet = useMemo(() => new Set(saved), [saved])
-  const matches = useMemo(
-    () =>
-      rankResearchSearch(
-        savedOnly ? dataset.filter((row) => savedSet.has(row.id)) : dataset,
-        terms,
-      ),
-    [dataset, savedOnly, savedSet, terms],
-  )
-  const counts = new Map<string, number>([['全部', matches.length]])
-  for (const entry of matches)
-    counts.set(entry.label, (counts.get(entry.label) ?? 0) + 1)
+  const { matches, counts, queued } = text
   const options = scopes.filter(
     (k) => k === '全部' || k === scope || counts.has(k),
   )
   const results =
     scope === '全部' ? matches : matches.filter((item) => item.label === scope)
+  const total = counts.get(scope) ?? 0
   const visible = results.slice(0, limit)
   const missingPhoto =
     !!requested &&
@@ -106,6 +150,14 @@ export default function SearchPanel({
   useEffect(() => {
     input.current?.focus({ preventScroll: true })
   }, [])
+  // Preserve Enter during the short typing delay. A newer query, scope,
+  // focus change or failed lookup cancels the pending action.
+  useEffect(() => {
+    if (!openWhenReady.current || text.loading) return
+    openWhenReady.current = false
+    if (!text.failure && results[0] && document.activeElement === input.current)
+      open(results[0])
+  }, [text.loading, text.failure, results[0]])
   useEffect(() => {
     if (!requested || !photo.data) return
     const item = photo.data.find((i) => i.id === requested)
@@ -115,6 +167,7 @@ export default function SearchPanel({
     }
   }, [requested, photo.data, openMedia, onClose])
   function resetResults() {
+    openWhenReady.current = false
     setRequested(undefined)
     setLimit(size)
     if (list.current) list.current.scrollTop = 0
@@ -146,6 +199,7 @@ export default function SearchPanel({
   function move(e: KeyboardEvent, index = -1) {
     if (
       e.nativeEvent.isComposing ||
+      composing ||
       e.keyCode === 229 ||
       e.altKey ||
       e.metaKey ||
@@ -153,7 +207,10 @@ export default function SearchPanel({
     )
       return
     if (index === -1 && e.key === 'Enter') {
-      if (results.length && !text.loading) {
+      if (text.loading) {
+        e.preventDefault()
+        openWhenReady.current = true
+      } else if (results.length) {
         e.preventDefault()
         open(results[0])
       }
@@ -178,7 +235,6 @@ export default function SearchPanel({
       row.scrollIntoView({ block: 'nearest' })
     }
   }
-  const queued = directory.filter((row) => savedSet.has(row.id)).length
   return (
     <>
       <div className="find-input">
@@ -195,6 +251,14 @@ export default function SearchPanel({
           autoComplete="off"
           spellCheck={false}
           onChange={(e) => changeQuery(e.target.value)}
+          onBlur={() => {
+            openWhenReady.current = false
+          }}
+          onCompositionStart={() => setComposing(true)}
+          onCompositionEnd={(e) => {
+            setComposing(false)
+            changeQuery(e.currentTarget.value)
+          }}
           onKeyDown={(e) => move(e)}
         />
         {query && (
@@ -215,7 +279,7 @@ export default function SearchPanel({
       <div className="find-bar">
         <div role="group" aria-label="检索范围">
           <button aria-pressed={!savedOnly} onClick={() => changeMode(false)}>
-            全部内容 <span>{headings.length}</span>
+            全部内容 <span>{text.size}</span>
           </button>
           <button aria-pressed={savedOnly} onClick={() => changeMode(true)}>
             <Bookmark size={14} />
@@ -224,18 +288,30 @@ export default function SearchPanel({
         </div>
         <span role="status" aria-live="polite">
           {text.loading
-            ? '正在检索全文…'
-            : text.failed
-              ? '仅检索标题和摘要'
-              : photo.loading
-                ? '正在打开影像…'
-                : results.length + ' 项结果'}
+            ? composing
+              ? '正在输入…'
+              : terms
+                ? '正在检索全文…'
+                : '正在读取目录…'
+            : text.failure === '目录'
+              ? '仅显示部分目录'
+              : text.failure === '正文'
+                ? '仅检索标题和摘要'
+                : photo.loading
+                  ? '正在打开影像…'
+                  : total + ' 项结果'}
         </span>
       </div>
-      {text.failed && (
+      {text.failure && (
         <div className="find-notice">
-          正文索引加载失败，标题和摘要仍可用。
-          <button onClick={text.retry}>重试全文检索</button>
+          {text.failure === '目录'
+            ? '完整目录加载失败。'
+            : text.failure === '摘录'
+              ? '部分正文摘录加载失败，仍可打开条目。'
+              : '正文索引加载失败，标题和摘要仍可用。'}
+          <button onClick={text.retry}>
+            {text.failure === '正文' ? '重试全文检索' : '重试'}
+          </button>
         </div>
       )}
       {(photo.failed || missingPhoto) && (
@@ -299,29 +375,34 @@ export default function SearchPanel({
                 <strong>
                   <Highlight value={row.title} query={terms} />
                 </strong>
-                <span>
-                  <Highlight value={searchExcerpt(row, terms)} query={terms} />
-                </span>
+                <Excerpt
+                  row={row}
+                  query={terms}
+                  store={text.store}
+                  onError={text.onSnippetError}
+                />
               </span>
               <ArrowUpRight size={17} />
             </button>
           ))}
-          {results.length > limit && (
+          {total > limit && !text.loading && text.failure !== '目录' && (
             <button
               className="find-more"
               data-hit=""
               onClick={() => setLimit((previous) => previous + size)}
               onKeyDown={(e) => move(e, visible.length)}
             >
-              再显示 {Math.min(size, results.length - limit)} 项（还余{' '}
-              {results.length - limit} 项）
+              再显示 {Math.min(size, total - limit)} 项（还余 {total - limit}{' '}
+              项）
               <ChevronDown size={16} />
             </button>
           )}
           {!visible.length && (
             <div className="find-zero">
               {text.loading ? (
-                <p>正在比对技术正文与档案…</p>
+                <p>{terms ? '正在比对技术正文与档案…' : '正在读取完整目录…'}</p>
+              ) : text.failure === '目录' ? (
+                <p>请重试加载目录，或先查看全部类型中的首批条目。</p>
               ) : savedOnly && !queued ? (
                 <>
                   <strong>阅读队列还是空的</strong>

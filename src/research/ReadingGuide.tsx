@@ -11,6 +11,21 @@ type Props = {
   toggle: (id: string) => void
 }
 const artwork: Record<string, [string, string, string]> = {
+  pointing: [
+    '/images/fleet-v26/change-3.webp',
+    '嫦娥三号着陆器及月基望远镜，构型示意。',
+    '轨研 · 嫦娥三号构型重建',
+  ],
+  photometry: [
+    '/images/observations-v28/eclipse.svg',
+    '2025 年 3 月 14 日 08:55 UTC，从危海看去，地球边缘外仅露出约两成日面。',
+    '轨研计算 · LROC / NAIF / LASP',
+  ],
+  ranging: [
+    '/images/fleet-v26/lageos-1.webp',
+    '激光测距卫星 LAGEOS-1 的球壳与角反射器阵列',
+    '轨研 · LAGEOS-1 构型重建',
+  ],
   depth: [
     '/images/fleet-v26/zhurong.webp',
     '祝融号火星车与车体前方的雷达天线',

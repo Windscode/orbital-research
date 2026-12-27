@@ -18,7 +18,7 @@
 .mission-lab .model-canvas{position:relative}
 .mission-lab .model-canvas canvas{display:block;width:100%;height:100%;touch-action:none}
 .mission-lab .model-toolbar>div{flex:0 1 auto;align-items:center}
-.mission-lab .model-instruction{position:absolute;pointer-events:none;display:flex;align-items:center;gap:4px}
+.mission-lab .model-instruction{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px}
 .mission-lab .model-display-options{display:flex;flex-wrap:wrap;row-gap:4px;align-items:center}
 .mission-lab .model-sidebar .model-sidebar-actions .button{padding:8px 11px;min-height:33px}
 .mission-lab .model-sidebar-actions .model-manifest-link{padding:3px 0}
@@ -40,7 +40,15 @@
 .mission-lab .model-viewport .model-view-presets button{background:transparent;color:#b5c6d6;min-width:0;padding:6px 0;font-size:11px;border:0;border-radius:0;text-align:center}
 .mission-lab .model-view-presets button:hover{color:var(--mesh-accent);text-decoration:underline}
 .mission-lab .model-nameplate,.mission-lab .model-viewport .model-view-status{display:none}
-.mission-lab .model-viewport .model-instruction{bottom:13px;right:21px;left:auto;color:#9eb2c9;font-size:11px}
+.mission-lab .model-viewport .model-instruction{color:#adbed3;font:400 12px/1.65 var(--text)}
+.mission-lab .model-instruction > span{display:inline-flex;gap:4px;align-items:center}
+.mission-lab .model-instruction .mesh-touch-hint,
+.mission-lab .model-instruction .mesh-fine-step {display:none}
+.mission-lab .model-canvas[tabindex="0"]{scroll-margin-top:56px}
+.mission-lab .model-canvas:focus-visible{outline:2px solid var(--mesh-accent);outline-offset:-3px}
+.mission-lab .model-canvas:focus-visible ~ .model-view-presets #model-camera-hint{color:var(--mesh-accent)}
+.mission-lab .model-canvas:focus-visible ~ .model-view-presets .mesh-fine-step{display:inline}
+.mission-lab .model-canvas:focus-visible ~ .model-view-presets .mesh-pointer-hint{display:none}
 .mission-lab .model-viewport .model-placeholder{position:absolute;inset:0 0 38px;background:#0b1729;gap:3px}
 .mission-lab .model-viewport .model-placeholder img{height:calc(100% - 55px);width:100%;object-fit:contain}
 .mission-lab .model-placeholder p{color:#c1d0dc}
@@ -97,7 +105,12 @@
  .mission-lab .model-controls-v8 .model-display-options{display:flex;flex-wrap:wrap;gap:2px 12px}
  .mission-lab .model-toolbar{padding:5px 11px}
 }
-@media(max-width:1100px){.mission-lab .model-viewport .model-instruction{display:none}}
+@media(max-width:1100px){.mission-lab .model-instruction .mesh-pointer-hint{display:none}}
+@media(pointer:coarse) and (hover:none){
+  .mission-lab .model-instruction .mesh-pointer-hint,
+  .mission-lab .model-canvas:not(:focus-visible) ~ .model-view-presets #model-camera-hint{display:none}
+  .mission-lab .model-canvas:not(:focus-visible) ~ .model-view-presets .mesh-touch-hint{display:inline-flex}
+}
 @media(max-width:900px){
   .model-explorer.mission-lab{grid-template-columns:1fr}
   .mission-lab .model-sidebar{width:100%;height:auto;position:static;max-height:none;border:0}
@@ -170,6 +183,7 @@
   .mesh-guide,.mesh-phases {padding-bottom:6px}
 }
 @media(max-width:620px) {
+ .mission-lab .model-instruction {width:100%;justify-content:center;margin:0 0 5px}
  .model-modal.modal:has(.mission-lab){width:100%;max-width:100%;border-width:0;height:100dvh;max-height:100dvh;border-radius:0}
  .mission-lab .mesh-tour a {font-size:12px}
  .mesh-phases .mesh-select-compact {flex-basis:124px}

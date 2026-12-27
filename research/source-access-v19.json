@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-26",
+  "checkedOn": "2026-12-27",
   "entries": [
     {
       "id": "nasa-news",
@@ -621,6 +621,30 @@
       "code": 200,
       "final": "https://mcst.gsfc.nasa.gov/news",
       "title": "Latest News | MCST",
+      "outcome": "opened"
+    },
+    {
+      "id": "ustc-momag",
+      "url": "https://space.ustc.edu.cn/dreams/tw1_momag/",
+      "code": 200,
+      "final": "https://space.ustc.edu.cn/dreams/tw1_momag/",
+      "title": "Welcome to Space Physics Division of USTC",
+      "outcome": "opened"
+    },
+    {
+      "id": "figshare-public",
+      "url": "https://api.figshare.com/v2/articles",
+      "code": 200,
+      "final": "https://api.figshare.com/v2/articles",
+      "title": "",
+      "outcome": "api"
+    },
+    {
+      "id": "mast-archive",
+      "url": "https://archive.stsci.edu/",
+      "code": 200,
+      "final": "https://archive.stsci.edu/",
+      "title": "MAST Home | MAST",
       "outcome": "opened"
     }
   ]

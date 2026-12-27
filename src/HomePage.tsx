@@ -9,6 +9,11 @@ const ObservationArchive = lazy(()=>import('./ObservationArchive'))
 type Props = { briefings:{id:string;date:string;title:string}[];onSearch:()=>void;archive:boolean }
 type Feature = [href:string,photo:string,credit:string,tag:string,title:string,detail:string]
 const collections: {title:string; items:Feature[]}[] = [
+  {title:'本期',items:[
+    ['project?section=lunar-eclipse&band=red','/images/observations-v28/eclipse.svg','轨研计算 · LROC / NAIF / LASP','BLUE GHOST  ·  08:55 UTC','在月球上看日食','露出 22.23% 的日面，能收到多少光？从危海着陆点看地球的边缘掠过太阳。'],
+    ['research?view=momag&row=356','/images/observations-v28/momag.svg','轨研绘制 · 天问一号 / MAVEN','TW-1  ×  MAVEN','磁场转向的那一秒','火星两处同时观测，磁针却指向不同方向。用两台磁强计的时间戳重新配对。'],
+    ['research?view=k2-drift&lc=108593','/images/observations-v28/k2.svg','轨研绘制 · NASA / Kepler / MAST','K2  ·  LC 108593','两颗星，两个测光孔径','换一圈像元，比较两颗星的像移方向。再读飞轮转速和相机姿态，查找漂移的来源。'],
+  ]},
   {title:'任务观测',items:[
     ['home?edition=saturn','/images/saturn-v25/jewel.webp','NASA / JPL-Caltech / SSI / Cornell','CASSINI  ·  RSS','穿过土星环的电波','用两个频段的接收功率，辨认 B 环深处的噪声门限。'],
     ['home?edition=soho','/data/soho-recovery/42089368.webp','SOHO / ESA & NASA · EIT 304 Å','SOHO  ·  EIT','失联后的第一批太阳影像','比对五份极紫外曝光，找回日冕和相机留下的空白。'],

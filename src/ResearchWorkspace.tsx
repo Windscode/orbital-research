@@ -13,6 +13,10 @@ import { onAddress, readView } from './research/routes'
 import './research-navigation.css'
 
 const pages = {
+  change3: lazy(() => import('./change3/ChangE3Study')),
+  hiric: lazy(() => import('./hiric/HiRicStudy')),
+  'k2-drift': lazy(() => import('./k2/K2DriftStudy')),
+  'slr-forecast': lazy(() => import('./slrForecast/SlrForecastStudy')),
   momag: lazy(() => import('./momag/MomagObservatory')),
   'iss-power': lazy(() => import('./issPower/IssPowerStudy')),
   roper: lazy(() => import('./roper/RoPeRObservatory')),

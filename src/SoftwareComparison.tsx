@@ -3,12 +3,12 @@ import { ArrowUpRight, Download, Link2, X } from 'lucide-react'
 import { comparisonCsv, comparisonRows } from './softwareComparisons'
 import { matrixDomains } from './softwareMatrixData'
 import { isApplicationEvidence } from './UsageEvidence'
-import { fieldHref, fieldNoteFor } from './softwareFieldData'
+import { fieldHref, fieldNoteFor } from './softwareFieldIndex'
 import SoftwareCasePlate from './SoftwareCasePlate'
-import type { Resource } from './types'
+import type { ToolCard } from './directoryData'
 import './software-comparison.css'
 
-function sources(resource: Resource) {
+function sources(resource: ToolCard) {
   const evidence = resource.usageEvidence ?? []
   const applications = evidence.filter(isApplicationEvidence)
   const platform = evidence.filter((e) => e.evidenceType === '相关软件平台案例')
@@ -30,7 +30,7 @@ function sources(resource: Resource) {
   )
 }
 
-function download(items: Resource[]) {
+function download(items: ToolCard[]) {
   const link = document.createElement('a')
   link.href = URL.createObjectURL(new Blob([comparisonCsv(items)], { type: 'text/csv;charset=utf-8' }))
   link.download = 'orbital-' + items.map((r) => r.id).join('-') + '.csv'
@@ -41,9 +41,9 @@ function download(items: Resource[]) {
 const rows = [...comparisonRows, { name: '应用与依据', value: sources }]
 
 export default function SoftwareComparison({ resources, comparing, onRead, update, close }: {
-  resources: Resource[]
-  comparing: Resource[]
-  onRead: (r: Resource) => void
+  resources: ToolCard[]
+  comparing: ToolCard[]
+  onRead: (r: ToolCard) => void
   update: (next: string[]) => void
   close: () => void
 }) {

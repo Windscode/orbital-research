@@ -59,6 +59,17 @@ const names = [
     "chang'e-5",
     "chang'e 5",
   ],
+  [
+    '嫦娥三号',
+    '嫦娥3号',
+    '嫦娥3',
+    '嫦娥三',
+    'ce3',
+    'ce-3',
+    'change-3',
+    "chang'e-3",
+    "chang'e 3",
+  ],
   ['天问一号', '天问1号', '天问1', 'tw-1', 'tianwen-1', 'tianwen1'],
   ['联盟号', 'soyuz'],
   ['东方一号', '东方1号', 'vostok-1', 'vostok 1'],
@@ -93,6 +104,8 @@ const bounded = new Set([
   'ce-6',
   'ce5',
   'ce-5',
+  'ce3',
+  'ce-3',
   'hst',
   'tess',
   'nils',
@@ -135,6 +148,18 @@ function expandQuery(text: string) {
   }
   return groups
 }
+
+// The static full-text index must normalize and bound terms exactly like
+// the local readers. Keep the vocabulary and matching rules in one place.
+export {
+  fold as foldSearch,
+  expandQuery as searchGroups,
+  contains as containsSearchTerm,
+}
+export const indexedAliases = () => [
+  ...new Set([...aliases.keys(), ...bounded]),
+]
+
 export function matchesResearchTerms(text: string, query: string): boolean {
   const content = fold(text)
   return expandQuery(query).every((group) =>
@@ -186,14 +211,18 @@ export function highlightedSegments(text: string, query: string): string[] {
   return [...output, text.slice(pos)]
 }
 
+export function excerptTerms(entry: SearchableResearch, query: string) {
+  const header = fold(entry.title + ' ' + entry.summary)
+  return expandQuery(query).find(
+    (group) => !group.some((term) => contains(header, term)),
+  )
+}
+
 export function searchExcerpt(
   entry: SearchableResearch,
   query: string,
 ): string {
-  const header = fold(entry.title + ' ' + entry.summary)
-  const first = expandQuery(query).find(
-    (group) => !group.some((term) => contains(header, term)),
-  )
+  const first = excerptTerms(entry, query)
   if (!first) return entry.summary
   const body = entry.searchText
     .normalize('NFKC')
@@ -232,6 +261,7 @@ function indexEntry(entry: SearchableResearch) {
 export function rankResearchSearch<T extends SearchableResearch>(
   entries: T[],
   query: string,
+  bodyMatch?: (entry: T, term: string) => boolean | undefined,
 ): T[] {
   const normalized = fold(query).trim()
   if (!normalized) return entries
@@ -256,7 +286,7 @@ export function rankResearchSearch<T extends SearchableResearch>(
             ? 26
             : contains(summary, t)
               ? 8
-              : contains(body, t) || contains(id, t)
+              : (bodyMatch?.(entry, t) ?? contains(body, t)) || contains(id, t)
                 ? 2
                 : -1
         if (weight > 0) best = Math.max(best, weight * (i === 0 ? 1 : 0.7))

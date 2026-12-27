@@ -5,7 +5,7 @@ import {
   countSoftwareMatrix,
 } from './softwareMatrixData'
 import type { DirectoryFilters } from './toolDirectoryRoute'
-import type { Resource } from './types'
+import type { ToolCard } from './directoryData'
 
 const shortNames = {
   open: '开放',
@@ -18,7 +18,7 @@ const shortNames = {
 const domainColors = ['#285377', '#5488ac', '#3a777e', '#8e735b', '#546b4e']
 
 export function SoftwareSpectrum({ resources, category, choose }: {
-  resources: Resource[]
+  resources: ToolCard[]
   category: string
   choose: (category: string) => void
 }) {
@@ -48,7 +48,7 @@ export function SoftwareSpectrum({ resources, category, choose }: {
 }
 
 export default function SoftwareMatrix({ resources, filters, choose }: {
-  resources: Resource[]
+  resources: ToolCard[]
   filters: DirectoryFilters
   choose: (category: string, access: string) => void
 }) {

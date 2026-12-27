@@ -13,7 +13,14 @@ export const referenceNames = {
 }
 export type Reference = keyof typeof referenceNames
 export type Pairing = 'utc' | 'row'
-export type View = { index: number; reference: Reference; pairing: Pairing; corrected: boolean }
+export type MavenFrame = 'mso' | 'sc' | 'py' | 'my'
+export type View = {
+  index: number
+  reference: Reference
+  pairing: Pairing
+  corrected: boolean
+  frame?: MavenFrame
+}
 export type Triple = [number, number, number]
 export type Station = { time: number; field: Triple | null; angle: number | null }
 export type Row = {
@@ -226,21 +233,24 @@ export const angleText = (v: number | null, d = 1) => (v === null ? '缺测' : v
 export function readView(hash: string): View {
   const p = new URLSearchParams(hash.split('?')[1])
   const row = p.get('row') ?? '',
-    label = p.get('ref')
+    label = p.get('ref'),
+    frame = p.get('frame')
   return {
     index: /^\d{1,4}$/.test(row) ? Math.max(0, Math.min(count - 1, Number(row) - 1)) : 355,
     reference: label === 'cf' || label === 'nocf' ? label : 'empirical',
     pairing: p.get('pair') === 'row' ? 'row' : 'utc',
     corrected: p.get('corr') === '1',
+    ...(frame === 'mso' || frame === 'sc' || frame === 'py' || frame === 'my' ? { frame } : {}),
   }
 }
 export function address(view: View, old = '') {
   const p = new URLSearchParams(old.split('?')[1])
   p.set('view', 'momag')
-  for (const k of ['row', 'pair', 'ref', 'corr']) p.delete(k)
+  for (const k of ['row', 'pair', 'ref', 'corr', 'frame']) p.delete(k)
   if (view.index !== 355) p.set('row', String(view.index + 1))
   if (view.pairing !== 'utc') p.set('pair', 'row')
   if (view.reference !== 'empirical') p.set('ref', view.reference)
   if (view.corrected) p.set('corr', '1')
+  if (view.frame) p.set('frame', view.frame)
   return '#/research?' + p
 }

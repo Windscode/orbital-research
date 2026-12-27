@@ -50,6 +50,7 @@ export default function AtlasChart({
   onNode,
 }: Props) {
   const host = useRef<HTMLDivElement>(null),
+    expandButton = useRef<HTMLButtonElement>(null),
     svg = useRef<SVGSVGElement>(null)
   const [panelWidth, setPanelWidth] = useState(() =>
     Math.min(820, window.innerWidth - 24),
@@ -80,15 +81,25 @@ export default function AtlasChart({
   useEffect(() => {
     if (!expanded || !host.current) return
     const panel = host.current,
-      previous = document.activeElement,
+      trigger = expandButton.current,
       overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    if (!panel.contains(document.activeElement))
+      trigger?.focus({ preventScroll: true })
     const keys = (e: KeyboardEvent) => {
+      // Search and the reader open as native dialogs above the expanded plot.
+      // Leave both dismissal and focus traversal to the topmost dialog.
+      if (
+        (e.key !== 'Escape' && e.key !== 'Tab') ||
+        e.defaultPrevented ||
+        e.isComposing ||
+        document.querySelector('dialog[open]')
+      )
+        return
       if (e.key === 'Escape') {
-        setExpanded(false)
+        if (!e.repeat) setExpanded(false)
         return
       }
-      if (e.key !== 'Tab') return
       const buttons = Array.from(
         panel.querySelectorAll<HTMLElement>(
           'button:not([disabled]),[role="button"][tabindex="0"]',
@@ -96,6 +107,13 @@ export default function AtlasChart({
       )
       const first = buttons[0],
         last = buttons.at(-1)
+      // Selecting a new domain can replace the focused SVG object.
+      if (!panel.contains(document.activeElement)) {
+        e.preventDefault()
+        const target = e.shiftKey ? last : first
+        target?.focus()
+        return
+      }
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault()
         last?.focus()
@@ -109,8 +127,8 @@ export default function AtlasChart({
     return () => {
       document.body.style.overflow = overflow
       window.removeEventListener('keydown', keys)
-      if (previous instanceof HTMLElement)
-        previous.focus({ preventScroll: true })
+      if (trigger?.isConnected && !document.querySelector('dialog[open]'))
+        trigger.focus({ preventScroll: true })
     }
   }, [expanded])
   const base = useMemo(
@@ -571,6 +589,7 @@ export default function AtlasChart({
             <RotateCcw size={14} />
           </button>
           <button
+            ref={expandButton}
             aria-label={expanded ? '收起放大视图' : '扩展图谱视图'}
             aria-pressed={expanded}
             onClick={() => setExpanded(!expanded)}

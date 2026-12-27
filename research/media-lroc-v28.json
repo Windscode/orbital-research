@@ -1,0 +1,60 @@
+[
+  {
+    "id": "lro-ghost-region",
+    "title": "在危海寻找着陆点",
+    "alt": "月球危海的火山地貌，左上方白色箭头标示着陆器，右下方是拉崔尔山。",
+    "caption": "先找左上方的白色箭头，再看它与右下方火山锥的相对位置。切到着陆区，同一处月面会放大约四倍。",
+    "kind": "实拍影像",
+    "credit": "NASA/GSFC/Intuitive Machines · 原图 NASA/GSFC/Arizona State University",
+    "licenseNote": "教育用途。本站保留 LROC 发布图版和原始署名，缩略图为等比例 WebP，读图标注由本站叠加。",
+    "rightsUrl": "https://www.lroc.im-ldi.com/about/terms",
+    "sourceTitle": "Blue Ghost Lunar Lander Seen From Above",
+    "sourceUrl": "https://lroc.im-ldi.com/images/1407",
+    "assetUrl": "https://www.lroc.im-ldi.com/ckeditor_assets/pictures/1491/content_M1495619099LR_mos.str01.320cm.1300p.png",
+    "src": "/data/eclipse/m1495619099lr-region.png",
+    "fit": "contain",
+    "thumbnail": "/images/plates/m1495619099lr-region.webp",
+    "width": 1100,
+    "height": 1100,
+    "instrument": "LRO · LROC NAC",
+    "record": "M1495619099LR · 4.16 km",
+    "capturedOn": "2025-03-03",
+    "publishedOn": "2025-03-07",
+    "captureNote": "LROC 左右窄角相机从 05:30:32.316 至 05:30:59.427 UTC 扫描。图版经过拼接、定向和缩放，北向上。光照与 11 天后的月面日食不同。",
+    "verifiedOn": "2026-12-27",
+    "vehicleIds": [
+      "lro"
+    ],
+    "studyLabel": "对齐两幅月面图版",
+    "studyHref": "#/project?section=lunar-eclipse&look=region"
+  },
+  {
+    "id": "lro-ghost-site",
+    "title": "坑缘的蓝色幽灵号",
+    "alt": "灰色月面上布满撞击坑，图心有很小的亮点和向左延伸的暗区。",
+    "caption": "图心附近，蓝色幽灵号停在直径约 12 米的小坑边。让视线从亮点向左略偏上移动，找出越过坑底的阴影。到逐像元视图，对照拍照时的太阳方位。",
+    "kind": "实拍影像",
+    "credit": "NASA/GSFC/Intuitive Machines · 原图 NASA/GSFC/Arizona State University",
+    "licenseNote": "教育用途。本站保留 LROC 发布图版和原始署名，缩略图为等比例 WebP，读图标注由本站叠加。",
+    "rightsUrl": "https://www.lroc.im-ldi.com/about/terms",
+    "sourceTitle": "Blue Ghost Lunar Lander Seen From Above",
+    "sourceUrl": "https://lroc.im-ldi.com/images/1407",
+    "assetUrl": "https://www.lroc.im-ldi.com/ckeditor_assets/pictures/1492/content_M1495619099LR_mos.str01.1300p_full_80cm.png",
+    "src": "/data/eclipse/m1495619099lr-site.png",
+    "fit": "contain",
+    "thumbnail": "/images/reading-v27/m1495619099lr-site.webp",
+    "width": 1100,
+    "height": 1100,
+    "instrument": "LRO · LROC NAC",
+    "record": "M1495619099LR · 1.04 km",
+    "capturedOn": "2025-03-03",
+    "publishedOn": "2025-03-07",
+    "captureNote": "LROC 左右窄角相机从 05:30:32.316 至 05:30:59.427 UTC 扫描。图版经过拼接、定向和缩放，北向上。光照与 11 天后的月面日食不同。",
+    "verifiedOn": "2026-12-27",
+    "vehicleIds": [
+      "lro"
+    ],
+    "studyLabel": "沿阴影逐点读灰度",
+    "studyHref": "#/project?section=lunar-eclipse&look=shadow"
+  }
+]

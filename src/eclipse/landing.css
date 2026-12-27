@@ -1,0 +1,224 @@
+.le-case .le-field {
+  scroll-margin-top: 80px;
+}
+.le-field .le-photo svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.le-case .le-field .le-plate-switch {
+  padding: 13px;
+  display: flex;
+  gap: 6px;
+}
+.le-case .le-field .le-plate-switch button {
+  color: #c7dae8;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  padding-inline: 4px;
+}
+.le-case .le-field .le-plate-switch button[aria-pressed='true'] {
+  background: #cce2ee;
+  color: #091625;
+}
+.le-case .le-field figure a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #a6e4e1;
+  font-size: 14px;
+  padding: 6px 0;
+}
+.le-case .le-field figure a:hover {
+  text-decoration: underline;
+}
+.le-case .le-pixels {
+  display: block;
+  position: relative;
+  cursor: crosshair;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #101f2f;
+  border: 0;
+  padding: 0;
+}
+.le-case .le-pixels:focus-visible {
+  outline-offset: -3px;
+}
+.le-pixels canvas,
+.le-pixels svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.le-pixels canvas {
+  image-rendering: pixelated;
+}
+.le-map-head,
+.le-scan > div,
+.le-scan label,
+.le-pole label,
+.le-pole > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.le-map-head {
+  padding: 0 16px 10px;
+  font: 14px var(--digits);
+  color: #cce2ee;
+}
+.le-map-head button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  background: none;
+  padding: 3px 0;
+  color: #c6d7e3;
+  min-height: 34px;
+}
+.le-map-head button[aria-pressed='true'] {
+  color: #ffce93;
+}
+.le-scan {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #40596e;
+  font: 14px/1.65 var(--digits);
+  color: #daebf6;
+}
+.le-scan b {
+  font-weight: 600;
+  color: #83e0e9;
+}
+.le-scan small {
+  color: #bcd1e0;
+  font: 13px/1.55 var(--text);
+}
+.le-scan > svg {
+  width: 100%;
+  height: 72px;
+  margin: 7px 0 0;
+  display: block;
+}
+.le-scan .le-step-pixel {
+  margin: 9px 0 0;
+}
+.le-scan label {
+  flex: 1;
+  min-width: 0;
+}
+.le-scan label span {
+  flex: none;
+}
+.le-scan label input[type='range'] {
+  min-width: 0;
+  width: 100%;
+  height: 33px;
+  accent-color: #92dedc;
+}
+.le-scan button {
+  display: grid;
+  place-items: center;
+  color: #dbedff;
+  border-radius: 4px;
+  background: #1c3446;
+  min-width: 36px;
+  min-height: 36px;
+}
+.le-scan button:enabled:hover {
+  background: #314a5c;
+}
+.le-scan .le-scan-presets {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 9px 0;
+}
+.le-scan .le-scan-presets button {
+  font-family: var(--text);
+  font-size: 14px;
+  padding: 5px 11px;
+}
+.le-sun-bearing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 16px 0;
+}
+.le-sun-bearing dt {
+  color: var(--dim);
+  font-size: 14px;
+}
+.le-sun-bearing dd {
+  color: var(--teal);
+  font: 600 clamp(17px, 1.55vw, 24px) / 1.5 var(--digits);
+}
+.le-pole {
+  padding: 18px 0 13px;
+  border: solid var(--line);
+  border-width: 1px 0;
+  margin: 4px 0 14px;
+}
+.le-pole label {
+  flex-wrap: wrap;
+}
+.le-pole input {
+  flex-basis: 100%;
+  width: 100%;
+  height: 30px;
+  accent-color: var(--teal);
+}
+.le-pole b,
+.le-pole strong {
+  font: 600 18px var(--digits);
+}
+.le-pole strong {
+  color: #93451a;
+}
+.le-fit {
+  border-block: 1px solid var(--line);
+  margin-top: 14px;
+}
+.le-fit summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.le-case .le-fit p {
+  font-size: 14px;
+}
+@media (max-width: 440px) {
+  .le-case .le-field .le-plate-switch {
+    padding: 10px;
+  }
+  .le-scan {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .le-scan .le-scan-presets button {
+    padding: 6px 9px;
+  }
+  .le-map-head {
+    font-size: 13px;
+  }
+  .le-scan > div {
+    gap: 6px;
+  }
+  .le-scan .le-step-pixel button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .le-field .le-sun-bearing dt {
+    font-size: 13px;
+  }
+  .le-field .le-sun-bearing dd {
+    font-size: 16px;
+  }
+}

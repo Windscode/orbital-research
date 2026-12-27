@@ -9,8 +9,9 @@ const {readExperiment}=loadTypeScript('src/lab/catalog.ts')
 const {inlineTarget}=loadTypeScript('src/inlineTarget.ts')
 const {modelAddress}=loadTypeScript('src/modelAddress.ts')
 const {missions}=loadTypeScript('src/missionChronology.ts')
-const {findResearchDetail,parseResearchHash,researchHash}=loadTypeScript('src/reading.ts')
+const {findResearchDetail,parseResearchHash,researchHash,sharedArticleHash}=loadTypeScript('src/reading.ts')
 const entries={lessons:data('learning'),vehicles:data('vehicles'),resources:data('library'),briefings:data('briefings')}
+assert.equal(sharedArticleHash({kind:'about'}),'#/home?read=about')
 const refs=new Map()
 for(const [table,items] of Object.entries(entries))for(const item of items){
   const kind=table.slice(0,-1),id=item.id
@@ -18,12 +19,15 @@ for(const [table,items] of Object.entries(entries))for(const item of items){
   const target={kind,item:{id}},ref={kind,id}
   refs.set(id,ref)
   const link=articleHref(ref)
+  assert.equal(sharedArticleHash(target),link)
   assert.equal(findResearchDetail(link,entries).item.id,item.id)
   assert.deepEqual(inlineTarget(link),{type:'read',reader:target})
   // A source page can already hold an instrument, a mission clock or a model.
-  for(const ctx of ['#/lab?experiment=lro&t=6313&plot=terrain','#/intelligence?sequence=capture','#/images?image=lro-earthset','#/resources?view=compare&compare=freeflyer%2Cansys-odtk']){
+  for(const ctx of ['#/knowledge?view=graph&q=local&libraryQuery=private&extra=secret','#/lab?experiment=lro&t=6313&plot=terrain','#/intelligence?sequence=capture','#/images?image=lro-earthset','#/resources?view=compare&compare=freeflyer%2Cansys-odtk']){
     const page=parseResearchHash(ctx).page
     const opened=researchHash(page,target,ctx)
+    assert.equal(sharedArticleHash(findResearchDetail(opened,entries)),link)
+    assert.equal(researchHash(page,null,opened),ctx)
     const overlay=modelAddress(opened,'bepicolombo','heatshield','separated')
     assert.equal(modelAddress(overlay),ctx)
     assert.equal(researchHash(page,target,overlay),opened)

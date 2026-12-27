@@ -3,6 +3,16 @@ import { earthFrames } from './archive'
 // Positions are visual reading aids in the published frame, not a georeferenced dataset.
 type Point = readonly [xPercent: number, yPercent: number, label: string, text: string]
 const guides: Record<string, Point[]> = {
+  'lro-ghost-region': [
+    [24.1, 12.2, '白色箭头下方', '这是危海的着陆点。切换到 1.04 km 图幅，这附近的地面会移到图心。'],
+    [68, 77, '拉崔尔山', '左侧处在阴影中，朝右的一面照亮了。比较附近撞击坑的明暗次序。'],
+    [29.7, 65.9, '撞击坑', '左亮、右暗，和右下方的火山锥相反。看坑壁朝向，判断太阳从哪侧照来。'],
+  ],
+  'lro-ghost-site': [
+    [50, 50, '坑缘上的着陆器', '关掉标注再放大。进入逐像元视图，可以在图心亮点附近查看暗带。'],
+    [53, 14, '北侧撞击坑', '找左侧亮坡和右侧阴影。光从图的右侧照来，靠光源的一侧坑壁反而较暗。'],
+    [91, 83, '东南部的坑群', '对照较小撞击坑，观察坡向怎样改变阴影。直接用阴影长度估高度需要平坦的地面。'],
+  ],
   'lro-earthset': [
     [57, 25, '撒哈拉沙漠', '在彩色和灰度之间切换，留意陆地与云带的边界。广角相机给地球添上了颜色。'],
     [41, 59, '云带', '窄角相机同时拍到了地球上的云纹和月面的起伏。去掉颜色后，细小的纹路依然清晰。'],

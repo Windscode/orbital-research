@@ -1,4 +1,8 @@
 const direct = [
+  'change3',
+  'hiric',
+  'k2-drift',
+  'slr-forecast',
   'momag',
   'iss-power',
   'roper',

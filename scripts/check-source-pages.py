@@ -25,6 +25,16 @@ def check(source):
             final = response.geturl() if response.geturl() == source["url"] else urlunsplit((landed.scheme, landed.netloc, landed.path, "", ""))
             entry.update(code=response.status, final=final, title=heading[:190],
                          outcome="inspect" if interstitial or not heading else "opened")
+            # The Figshare API has no HTML title. Verify the published list
+            # shape and item identity fields instead of trusting HTTP 200.
+            if source["id"] == "figshare-public" and response.status == 200:
+                records = json.loads(markup)
+                if isinstance(records, list) and records and all(
+                    isinstance(r, dict) and isinstance(r.get("id"), int)
+                    and isinstance(r.get("title"), str) and r["title"].strip()
+                    for r in records
+                ):
+                    entry.update(outcome="api")
     except urllib.error.HTTPError as error:
         entry.update(code=error.code, outcome="inspect")
     except (OSError, ValueError, LookupError) as error:

@@ -29,19 +29,55 @@ const featured = [
   'hubble-m100-wfpc-1993',
 ]
 const equipment = new Set([
-  'moonfall-field-test', 'moonfall-mockup', 'lageos-1-reflectors', 'ladee-thermal-vacuum', 'ladee-fairing',
-  'europe-bepi-mtm', 'hera-maxwell', 'goldstone-dss14', 'clipper-array-deployed', 'clipper-arrays-stowed',
-  'webb-lights-out-inspection', 'hubble-sm4-radial-bay', 'hubble-sm4-costar-removal', 'osiris-rex-array-test',
-  'dawn-ground-test', 'juno-ground-test', 'kepler-ground-test', 'lucy-ground-test', 'tess-ground-test',
-  'europe-huygens-shell', 'europe-huygens-deck', 'europe-gaia-frames', 'europe-herschel-main',
-  'europe-planck-baffle', 'voyager-simulator-1977', 'mro-high-bay-2004', 'euclid-modules-2022',
-  'parker-heatshield-installation', 'hayabusa2-ground', 'new-horizons-cleanroom',
-  'voyager1-golden-record-installation', 'voyager2-ground-1977',
+  'moonfall-field-test',
+  'moonfall-mockup',
+  'lageos-1-reflectors',
+  'ladee-thermal-vacuum',
+  'ladee-fairing',
+  'europe-bepi-mtm',
+  'hera-maxwell',
+  'goldstone-dss14',
+  'clipper-array-deployed',
+  'clipper-arrays-stowed',
+  'webb-lights-out-inspection',
+  'hubble-sm4-radial-bay',
+  'hubble-sm4-costar-removal',
+  'osiris-rex-array-test',
+  'dawn-ground-test',
+  'juno-ground-test',
+  'kepler-ground-test',
+  'lucy-ground-test',
+  'tess-ground-test',
+  'europe-huygens-shell',
+  'europe-huygens-deck',
+  'europe-gaia-frames',
+  'europe-herschel-main',
+  'europe-planck-baffle',
+  'voyager-simulator-1977',
+  'mro-high-bay-2004',
+  'euclid-modules-2022',
+  'parker-heatshield-installation',
+  'hayabusa2-ground',
+  'new-horizons-cleanroom',
+  'voyager1-golden-record-installation',
+  'voyager2-ground-1977',
 ])
 const front = [
-  'lro-earthset', 'odyssey-final-triptych', 'moonfall-field-test', 'lageos-1-reflectors',
-  'ladee-thermal-vacuum', 'europe-bepi-mercury', 'lro-tycho-peak', 'moonfall-mockup',
-  'odyssey-arsia-limb', 'europe-bepi-mtm', 'ladee-fairing', 'lro-earthset-gray', 'lro-earthset-shadow',
+  'lro-earthset',
+  'lro-ghost-region',
+  'lro-ghost-site',
+  'odyssey-final-triptych',
+  'moonfall-field-test',
+  'lageos-1-reflectors',
+  'ladee-thermal-vacuum',
+  'europe-bepi-mercury',
+  'lro-tycho-peak',
+  'moonfall-mockup',
+  'odyssey-arsia-limb',
+  'europe-bepi-mtm',
+  'ladee-fairing',
+  'lro-earthset-gray',
+  'lro-earthset-shadow',
 ]
 
 // Curating the gallery must not reorder the existing illustrations in lessons.
@@ -61,15 +97,39 @@ interface Collection {
 
 export const collections: Collection[] = [
   { id: '', label: '全部影像', test: () => true },
-  { id: 'moon', label: '月球探索', test: m => /^(lro-|moonfall-|ladee-|apollo|orion-|chandrayaan3-)/.test(m.id) },
-  { id: 'mars', label: '火星观测', test: m =>
-    /^(odyssey-|viking-1-|viking-12|insight-|zhurong-)/.test(m.id) },
-  { id: 'engineering', label: '工程实拍', test: m => equipment.has(m.id) },
-  { id: 'saturn', label: '土星与环带', test: m => m.id.startsWith('saturn-') && m.id.endsWith('-v25') },
-  { id: 'esa', label: '欧洲科学飞行器', test: m => m.id.startsWith('europe-') },
-  { id: 'bennu', label: '贝努与取样器', test: m => !!(m.vehicleIds?.includes('osiris-rex') ||
-    m.missionIds?.includes('osiris-rex') || m.id.includes('bennu')) },
-  { id: 'featured', label: '馆藏选片', test: m => featured.includes(m.id) },
+  {
+    id: 'moon',
+    label: '月球探索',
+    test: (m) =>
+      /^(lro-|moonfall-|ladee-|apollo|orion-|chandrayaan3-)/.test(m.id),
+  },
+  {
+    id: 'mars',
+    label: '火星观测',
+    test: (m) => /^(odyssey-|viking-1-|viking-12|insight-|zhurong-)/.test(m.id),
+  },
+  { id: 'engineering', label: '工程实拍', test: (m) => equipment.has(m.id) },
+  {
+    id: 'saturn',
+    label: '土星与环带',
+    test: (m) => m.id.startsWith('saturn-') && m.id.endsWith('-v25'),
+  },
+  {
+    id: 'esa',
+    label: '欧洲科学飞行器',
+    test: (m) => m.id.startsWith('europe-'),
+  },
+  {
+    id: 'bennu',
+    label: '贝努与取样器',
+    test: (m) =>
+      !!(
+        m.vehicleIds?.includes('osiris-rex') ||
+        m.missionIds?.includes('osiris-rex') ||
+        m.id.includes('bennu')
+      ),
+  },
+  { id: 'featured', label: '馆藏选片', test: (m) => featured.includes(m.id) },
 ]
 
 export interface ArchiveRoute {
@@ -88,9 +148,15 @@ export function archiveRoute(hash: string): ArchiveRoute {
   const params = paramsOf(hash)
   const kind = params.get('kind')
   return {
-    collection: collections.find(c => c.id === params.get('collection'))?.id || '',
+    collection:
+      collections.find((c) => c.id === params.get('collection'))?.id || '',
     query: params.get('q') || '',
-    kind: kindsList.find(label => label === kind || (kind && kinds[kind as keyof typeof kinds] === label)) || '',
+    kind:
+      kindsList.find(
+        (label) =>
+          label === kind ||
+          (kind && kinds[kind as keyof typeof kinds] === label),
+      ) || '',
     image: params.get('image') || '',
     compare: params.get('view') === 'compare',
   }
@@ -98,12 +164,20 @@ export function archiveRoute(hash: string): ArchiveRoute {
 
 export function archiveHash(hash: string, changes: Partial<ArchiveRoute>) {
   const params = paramsOf(hash)
-  const set = (key: string, value?: string) => value ? params.set(key, value) : params.delete(key)
+  const set = (key: string, value?: string) =>
+    value ? params.set(key, value) : params.delete(key)
   if (changes.collection !== undefined) set('collection', changes.collection)
   if (changes.query !== undefined) set('q', changes.query)
-  if (changes.kind !== undefined) set('kind', Object.keys(kinds).find(k => kinds[k as keyof typeof kinds] === changes.kind))
+  if (changes.kind !== undefined)
+    set(
+      'kind',
+      Object.keys(kinds).find(
+        (k) => kinds[k as keyof typeof kinds] === changes.kind,
+      ),
+    )
   if (changes.image !== undefined) set('image', changes.image)
-  if (changes.compare !== undefined) set('view', changes.compare ? 'compare' : '')
+  if (changes.compare !== undefined)
+    set('view', changes.compare ? 'compare' : '')
   return '#/images' + (params.size ? '?' + params.toString() : '')
 }
 
@@ -123,17 +197,37 @@ const aliases: Record<string, string> = {
 
 export function searchArchive(items: ResearchMedia[], query: string) {
   if (!query.trim()) return items
-  return items.filter(m => matchesResearchTerms([
-    m.id, m.title, m.caption, m.credit, m.alt, m.instrument, m.kind, m.record, m.photojournalId,
-    m.sourceTitle, m.captureNote, m.studyLabel, exposure(m), publication(m),
-    ...(m.vehicleIds || []).flatMap(id => [id, aliases[id]]), ...(m.lessonIds || []), ...(m.missionIds || []),
-  ].join(' '), query))
+  return items.filter((m) =>
+    matchesResearchTerms(
+      [
+        m.id,
+        m.title,
+        m.caption,
+        m.credit,
+        m.alt,
+        m.instrument,
+        m.kind,
+        m.record,
+        m.photojournalId,
+        m.sourceTitle,
+        m.captureNote,
+        m.studyLabel,
+        exposure(m),
+        publication(m),
+        ...(m.vehicleIds || []).flatMap((id) => [id, aliases[id]]),
+        ...(m.lessonIds || []),
+        ...(m.missionIds || []),
+      ].join(' '),
+      query,
+    ),
+  )
 }
 export function selectPhotographs(items: ResearchMedia[], id: string) {
-  const c = collections.find(x => x.id === id)
+  const c = collections.find((x) => x.id === id)
   if (!c?.id) return items
   const found = items.filter(c.test)
-  if (c.id === 'featured') found.sort((a, b) => featured.indexOf(a.id) - featured.indexOf(b.id))
+  if (c.id === 'featured')
+    found.sort((a, b) => featured.indexOf(a.id) - featured.indexOf(b.id))
   return found
 }
 
@@ -141,7 +235,18 @@ export const pageSize = 12
 export function archiveResults(items: ResearchMedia[], route: ArchiveRoute) {
   const current = selectPhotographs(items, route.collection)
   const matched = searchArchive(current, route.query)
-  const results = route.kind ? matched.filter(m => m.kind === route.kind) : matched
-  const index = Math.max(0, results.findIndex(m => m.id === route.image))
-  return { current, matched, results, index, item: results[index] as ResearchMedia | undefined }
+  const results = route.kind
+    ? matched.filter((m) => m.kind === route.kind)
+    : matched
+  const index = Math.max(
+    0,
+    results.findIndex((m) => m.id === route.image),
+  )
+  return {
+    current,
+    matched,
+    results,
+    index,
+    item: results[index] as ResearchMedia | undefined,
+  }
 }

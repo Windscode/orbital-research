@@ -1,0 +1,97 @@
+{
+  "images-saturn-v25-sweep.webp": {
+    "source": "/images/saturn-v25/sweep.webp",
+    "input": "ae40df1f350c2251a57fe90683fb6ebd20283e1a5dbbe5b04fa76c5700968720",
+    "output": "86a6f2dfaa9b7e7b607c82b93e17d027593946c3255b852bb85af9140e5cba55"
+  },
+  "images-software-v25-m67-field.webp": {
+    "source": "/images/software-v25/m67-field.webp",
+    "input": "ce55bf5b98b3a1ab4be7562519df6bd84ecadedd43549c76eea4b7ec8dbe46a1",
+    "output": "f80ac7210493bf8057d13906939f53f00c05fca3123dc9653e71035a2411ff25"
+  },
+  "images-editorial-v23-hubble-release.webp": {
+    "source": "/images/editorial-v23/hubble-release.webp",
+    "input": "33fadda03c9688f55e54c7d1383d76bf6fb23ddaeae38e0dbfe2cd28125a02e5",
+    "output": "8fdf8bb131b22d0f37534d4737bdc612011e420fa0ee91d581be25106144e242"
+  },
+  "data-space-weather-sdo-may14-flare.webp": {
+    "source": "/data/space-weather/sdo-may14-flare.webp",
+    "input": "204a9e2164b743025d0afb05a9937f93298054994d9737def059f379256df14c",
+    "output": "0d5b93cccec55cf874ca9d943a8efade71696ed5e1fed1a481c5896d2e57ec20"
+  },
+  "data-landsat7-delta-scene.webp": {
+    "source": "/data/landsat7-delta/scene.webp",
+    "input": "a33da289861dc6249c8ecef28ac34567885456801fb16c08df619e1044301d5c",
+    "output": "96564cd09ccbffe50a567b98d03c05970284bda3cc10a7843be7143f53aeeeda"
+  },
+  "data-soho-recovery-42089365.webp": {
+    "source": "/data/soho-recovery/42089365.webp",
+    "input": "c5950312c3ea8726b5aed9abe362740c3073cc97522f608f6cb49270c238b631",
+    "output": "876b9123297f0da9efea52ee2f07cf3988940062b13f6bf45d636b55789caf52"
+  },
+  "data-project-board-thermal-probe-layout.webp": {
+    "source": "/data/project-board-thermal/probe-layout.webp",
+    "input": "f7d5889582049cce44527444db623919ebc34441da7592214ef475eb2192e9ec",
+    "output": "edeec3a2921bee072229c75d5b93da8f038236f254fa44561df57fe703e8d0d0"
+  },
+  "images-instruments-mro-groundtrack.webp": {
+    "source": "/images/instruments/mro-groundtrack.webp",
+    "input": "a37e81e323a8d8872b7c4c2d58759510c4a326c9079ef7cc378b2a26c51f8c37",
+    "output": "f8e6ef8a4485e65c3438795f9780336b4af7280300fce2e590f1a5f49d25f3b1"
+  },
+  "images-instruments-su2-mach.webp": {
+    "source": "/images/instruments/su2-mach.webp",
+    "input": "c169593dd7dae1be2e61cb628476396bf4334aa97bf25e86e2ab46567314ef8d",
+    "output": "1a32ffa9016d73a3b4e9961a207fe165791cb3e4a83b3068bb7e455c46c4d3ae"
+  },
+  "data-tool-atlas-optical-ring.webp": {
+    "source": "/data/tool-atlas/optical-ring.webp",
+    "input": "fe1fd432a91fdc20432291d145946bb8d211456f07c5369aeb1a2bf607f4bfca",
+    "output": "0c4ffa0d3b13ab5666187c7167144ca31ef8b9a92a70cebaf4736d0a43dae601"
+  },
+  "images-instruments-landsat-delta.webp": {
+    "source": "/images/instruments/landsat-delta.webp",
+    "input": "2a21c67e807fbd73eacb19747c77eb56a246fa96e33a238c5d19f64af6cf011c",
+    "output": "42ae2c2ad0cde10c32ff32c6163872f8cb0fc11d4882839ef79474a31032c509"
+  },
+  "images-archive-rosetta-philae-leg.webp": {
+    "source": "/images/archive/rosetta-philae-leg.webp",
+    "input": "270309fe7c4e6cf1f76578a544264708d67f4c6a0cdc9a9ad9664ea366a2e9ff",
+    "output": "c8bb2c9cbd8516d9410f2d5df4ea8d7fe675134a324c70d614f074a720032d9e"
+  },
+  "data-mars-seis-pia23177.webp": {
+    "source": "/data/mars-seis/pia23177.webp",
+    "input": "1ec0646513e5854ada415ccc5b4d86d02e1eaaef217ea0a1ccf9571de8b3ef08",
+    "output": "4819fd9dee458004988b7e05d6ac7800ccf7b411ad776eb23c4c896d3d372ef6"
+  },
+  "images-editorial-v23-hera-maxwell.webp": {
+    "source": "/images/editorial-v23/hera-maxwell.webp",
+    "input": "2f61d6adf37c558dc4fa4cb9225b31eba5412aed9f3fd7a71827dc3ea3dd2eb0",
+    "output": "267f00b0e9175cb98e0baa27dfed9743041112a7ba8889095f6c5d7a8666a038"
+  },
+  "images-mission-archive-v26-moonfall-field-test.webp": {
+    "source": "/images/mission-archive-v26/moonfall-field-test.webp",
+    "input": "02fa974ca8e0a9e4c4cb9c687229af84282974c2d19691664f70a7eb7d92537c",
+    "output": "a28853e3bd9a1a6cb196745f5c3fe8d03afc2465336f71ddb6d52bf452e33f2e"
+  },
+  "images-mission-archive-v26-lro-tycho-peak.webp": {
+    "source": "/images/mission-archive-v26/lro-tycho-peak.webp",
+    "input": "fda768d3ec158ba5201be21d14a8f28f72549d7caed7d750d008c59ea344c7fc",
+    "output": "eafa842e668122a8e8291f5212d79cca0c6a4f335f7597138268b91dafb18d97"
+  },
+  "images-archive-apollo11-eagle-orbit.webp": {
+    "source": "/images/archive/apollo11-eagle-orbit.webp",
+    "input": "84bb9b03cad1c26cd42226a81ce8b854e3e2b08247d6a67ef7913a55170ebb78",
+    "output": "3facdb5146d78b1af1d755d5f43f891350350b72017a543aeea24cb6546e2435"
+  },
+  "images-mission-archive-v26-lro-earthset.webp": {
+    "source": "/images/mission-archive-v26/lro-earthset.webp",
+    "input": "9bfd690cb77faef42e7c8c73193b25d5ceb97f40ded1fa25988dd7a9579a4824",
+    "output": "db78cd715c1749a6e8c657b53f47c9228382729bb2d4ba316f08f7f001c7f614"
+  },
+  "data-lageos-slr-lageos-1.webp": {
+    "source": "/data/lageos-slr/lageos-1.webp",
+    "input": "717ae7494ad30b691ad38ac6ac56b228c39a7f1e39dd5626d3a8ef46cf1915c6",
+    "output": "50c3292c198f07c365db589b0c6de980abb5383db131be8838ed84022c5a6920"
+  }
+}

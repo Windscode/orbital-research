@@ -5637,6 +5637,231 @@
     ]
   },
   {
+    "id": "maven",
+    "configuration": "2021-12-23 23:07:54.488 UTC 的环火构型。按结构位置核 v12 和坐标核 v11 复原固定天线、磁强计和转轴位置。用飞行姿态核设置活动平台方向。",
+    "reviewedOn": "2026-12-27",
+    "changes": [
+      "两只翼尖磁强计采用独立安装轴。主探头可移开屏蔽外壳查看双环芯。",
+      "对照仪器图纸区分 LPW 的长伸杆、前置放大器和 40 厘米有效探针。",
+      "把 NGIMS、IUVS 和 STATIC 放在同一副双轴活动平台上。以轨道位置检验紫外开口指向。",
+      "用带缺口的加强板、中心筒、主贮箱和四个飞轮表现敞开式舱体。"
+    ],
+    "features": [
+      {
+        "partId": "body",
+        "title": "方形甲板与四处设备舱",
+        "detail": "沿甲板看，太阳翼和天线都与机身固定。遮光膜用深色褶面表示，开舱时可见中心筒、设备架和飞轮。",
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      },
+      {
+        "partId": "separation",
+        "title": "承力筒与运载器接口",
+        "detail": "分离环外平面中心是结构位置的坐标原点。燃料消耗会移动质心，因此不能把这个点当作轨道质心。",
+        "sourceUrl": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+      },
+      {
+        "partId": "tank",
+        "title": "中央肼箱与氦气瓶",
+        "detail": "主箱容量约 1640 千克。旁边的小瓶和增压管并非另一种推进剂，未按实测液位绘制。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "partId": "avionics",
+        "title": "电池与惯性测量单元",
+        "detail": "分层电源箱、惯性测量单元与线束按功能布置。2026 年调查报告分析了重启后角速率异常的可能性，未确定唯一根因。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "partId": "wheels",
+        "title": "四台反作用飞轮",
+        "detail": "任务综述的总装照可辨认一个敞开的飞轮舱。看四根不同朝向的转轴，模型不计算单轮故障后的控制能力。",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "partId": "propulsion",
+        "title": "捕获、修轨与姿控喷口",
+        "detail": "按调查报告图 3-3 表示环火时使用的 4 台修轨和 8 台姿控推力器。导航论文列出全机 6 台修轨推力器，图中未补画其余两台。",
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      },
+      {
+        "partId": "solar",
+        "title": "固定式鸥翼太阳阵",
+        "detail": "翻到背面看返回导线。回流与正面电池串反向，目的是减小电流在翼尖磁强计附近产生的磁场。",
+        "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf"
+      },
+      {
+        "partId": "antenna",
+        "title": "固定高增益天线",
+        "detail": "参考时刻 +Z 轴与地心几何方向相差约 0.00123°。若计入发射光行时和光行差，角距约 0.01043°。几何对准不能确认当时有下传。",
+        "sourceUrl": "https://science.nasa.gov/mission/maven/"
+      },
+      {
+        "partId": "relay",
+        "title": "低增益天线与 Electra 中继",
+        "detail": "两副低增益天线轴相反。UHF 天线转向机腹，轴线采用视场核。不同频段能否建立链路仍需各自的服务时段和链路预算。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "partId": "mag",
+        "title": "MAG 主探头与屏蔽罩",
+        "detail": "MAG 的 OB 表示 +Y 主探头。臂长取仪器论文的 0.66 米，探头坐标用结构核，复算页按 UTC 查对其秒级磁场产品。",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+      },
+      {
+        "partId": "mag-core",
+        "title": "双环芯与嵌套反馈线圈",
+        "detail": "移开主探头罩，辨认两套相互垂直的环芯、各自的嵌套线圈、隔热支脚与电路板。线圈根数、匝数和板上器件是示意。",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+      },
+      {
+        "partId": "mag-my",
+        "title": "MAG 副探头",
+        "detail": "早期软件把副探头称为 IB，两只实际都在翼尖。姿态板可将主探头向量投到这副坐标轴，不能据此计算两侧环境磁场的差。",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+      },
+      {
+        "partId": "lpw",
+        "title": "LPW 弹性伸杆",
+        "detail": "从机背看，长杆同时偏离三个机体轴。轴线来自坐标核，安装起点由两端 12.68 米的探头中心距约束。",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+      },
+      {
+        "partId": "lpw-tip",
+        "title": "朗缪尔探针与前置放大器",
+        "detail": "沿细杆向外，先后出现导电端件、前置放大器和细长的感应电极。末端直径按真实比例保留。",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+      },
+      {
+        "partId": "swea",
+        "title": "太阳风电子分析仪 SWEA",
+        "detail": "环形入口与 16 个方位分区沿仪器对称轴布置。采用展开构型的名义姿态，不模拟带电粒子在局地电势中的具体轨迹。",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "partId": "swia",
+        "title": "太阳风离子分析仪 SWIA",
+        "detail": "观察仪器侧置的对称轴。前向视场中心和这根轴正交，不能把顶盖的法向当作太阳风来向。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/swia/"
+      },
+      {
+        "partId": "euv",
+        "title": "太阳极紫外监测器 EUV",
+        "detail": "按坐标核给出的实际微小偏转对齐光度计。该单元随 LPW 一起统计，模型单列是为了对比它和长探针的安装位置。",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/ik/"
+      },
+      {
+        "partId": "sep",
+        "title": "太阳高能粒子望远镜 SEP",
+        "detail": "两组前向轴分别朝 +Z 与 ±Y 之间倾斜 45°。它们与外翼 20° 的倾角属于不同安装约束。",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+      },
+      {
+        "partId": "app",
+        "title": "双轴活动载荷平台 APP",
+        "detail": "两转轴交于机体系坐标 [2.5887，0.2034，2.0655] 米。支架姿态由相同时刻的内、外框姿态核合成。",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+      },
+      {
+        "partId": "iuvs",
+        "title": "紫外成像光谱仪 IUVS",
+        "detail": "两开口标称角宽分别为 12.5° × 24° 和 12.5° × 60°。姿态板重算中心轴是否穿过火星盘面，不推断当时实际的扫镜方向。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2014/10/MAVEN_IUVS.pdf"
+      },
+      {
+        "partId": "ngims",
+        "title": "中性气体与离子质谱仪 NGIMS",
+        "detail": "重点看活动平台侧面的采样入口。开放源的名义接受半角为 8°。指向需随轨道位置变化，不能假定始终迎向来流。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/ngims/"
+      },
+      {
+        "partId": "static",
+        "title": "热离子和超热离子成分分析仪 STATIC",
+        "detail": "看平台另一端的环形入口。模型将对称轴和前向方位分开，展示静电分析与飞行时间测量的先后关系。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
+      }
+    ],
+    "uncertainties": [
+      "名义对准矩阵取 SPICE 实际启用的定义。姿态核不记录每一次科学曝光、通信通断或结构微小挠曲。",
+      "位置核只给部分仪器参照点。太阳翼铰链位置、LPW 安装座和设备壳体按测点间距及总装图估计。",
+      "图中 4 台修轨喷口取自任务结束调查报告的轨道运行示意。导航论文列 6 台，未据此推断其余两台的安装方位。",
+      "双环芯平面和嵌套线圈用于解释三轴测量，未按生产线圈匝数、标定系数或实际磁偏置绘制。"
+    ],
+    "sources": [
+      {
+        "title": "NASA Science · MAVEN 使命、时间轴与仪器统计",
+        "url": "https://science.nasa.gov/mission/maven/"
+      },
+      {
+        "title": "LASP · 飞行器总体尺寸、发射质量与电源",
+        "url": "https://lasp.colorado.edu/maven/about/spacecraft/"
+      },
+      {
+        "title": "NASA · MAVEN 发射手册，印刷页 24–26",
+        "url": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "title": "NASA · 主承力结构总装记录，2011 年",
+        "url": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+      },
+      {
+        "title": "Jakosky 等 · MAVEN 任务综述，图 6–10",
+        "url": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "title": "MAVEN Navigation Overview · AAS 16-237，第 2 页",
+        "url": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf"
+      },
+      {
+        "title": "NASA / JPL · 2026 年 7 月异常调查终报，第 1、3、6、7 章",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      },
+      {
+        "title": "LASP · 三套仪器包与设备归属",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/"
+      },
+      {
+        "title": "Connerney 等 · MAVEN 磁场仪器，图 7 与图 10–12",
+        "url": "https://doi.org/10.1007/s11214-015-0169-4"
+      },
+      {
+        "title": "Andersson 等 · LPW 伸杆与探针，图 5",
+        "url": "https://doi.org/10.1007/s11214-015-0194-3"
+      },
+      {
+        "title": "NASA / JPL NAIF · MAVEN 机体、太阳翼与传感器坐标核 v11",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+      },
+      {
+        "title": "NASA / JPL NAIF · 结构位置核 v12 说明，单位为米",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+      },
+      {
+        "title": "NASA / JPL NAIF · 天线和科学仪器视场核目录",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/ik/"
+      },
+      {
+        "title": "NASA PDS · MAVEN SPICE 数据集及姿轨核",
+        "url": "https://doi.org/10.17189/1520434"
+      },
+      {
+        "title": "McClintock 等 · 紫外成像光谱仪，图 7、9 与表 3",
+        "url": "https://lasp.colorado.edu/maven/files/2014/10/MAVEN_IUVS.pdf"
+      },
+      {
+        "title": "LASP · 热离子和超热离子成分分析仪",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
+      },
+      {
+        "title": "LASP · 中性气体与离子质谱仪",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/ngims/"
+      },
+      {
+        "title": "LASP · 太阳风离子分析仪",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/swia/"
+      }
+    ]
+  },
+  {
     "id": "tiangong-2",
     "configuration": "天宫二号 · 空间实验室独立运行，未对接来访飞船",
     "reviewedOn": "2026-12-26",

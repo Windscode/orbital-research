@@ -1,4 +1,4 @@
-import type { Resource } from './types'
+import type { ToolCard } from './directoryData'
 
 export const comparisons = [
   {
@@ -65,7 +65,7 @@ export function apparentSlope(baselineMetres: number) {
   return Math.atan(3 / baselineMetres) * 180 / Math.PI
 }
 
-export const comparisonRows: { name: string; value: (r: Resource) => string }[] = [
+export const comparisonRows: { name: string; value: (r: ToolCard) => string }[] = [
   { name: '工程阶段', value: (r) => r.workflow?.join(' / ') || r.category },
   { name: '输入', value: (r) => r.inputs || '参见原始文档' },
   { name: '输出', value: (r) => r.outputs || '参见原始文档' },
@@ -74,7 +74,7 @@ export const comparisonRows: { name: string; value: (r: Resource) => string }[] 
   { name: '语言与接口', value: (r) => r.language },
 ]
 
-export function comparisonCsv(resources: Resource[]) {
+export function comparisonCsv(resources: ToolCard[]) {
   const rows = [
     ['选型依据', ...resources.map((r) => r.title)],
     ...comparisonRows.map((row) => [row.name, ...resources.map(row.value)]),

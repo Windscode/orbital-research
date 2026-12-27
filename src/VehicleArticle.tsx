@@ -97,7 +97,6 @@ export function VehicleExtras({
       ) : (
         <VehicleMedia vehicle={vehicle} />
       )}
-      <VehicleModelRecord vehicle={vehicle} />
       {vehicle.model && vehicle.id !== 'hubble' && (
         <button className="reader-model-entry" onClick={() => onModel(vehicle)}>
           <span className="reader-model-icon">
@@ -110,6 +109,7 @@ export function VehicleExtras({
           <ArrowUpRight size={22} />
         </button>
       )}
+      <VehicleModelRecord vehicle={vehicle} />
       {!!vehicle.history?.length && (
         <>
           <h2>任务背景与技术脉络</h2>

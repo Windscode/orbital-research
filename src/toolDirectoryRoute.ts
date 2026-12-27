@@ -1,5 +1,7 @@
 import {accessLabels} from './resourceAccess';
 
+export const fieldHref = (id: string) => '#/resources?bench=' + encodeURIComponent(id)
+
 const areaLabels = {all:'全部', mission:'轨道与任务', flight:'飞行动力学', physics:'多物理场', design:'设计与优化', data:'数据与环境'};
 const depthLabels = {all:'全部内容', steps:'含操作步骤', example:'有工程实例', index:'资源索引'};
 export const directoryDefaults = {category:'全部', access:'全部许可', query:'', depth:'全部内容', applications:false};

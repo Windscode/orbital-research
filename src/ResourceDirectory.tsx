@@ -11,7 +11,10 @@ import {
 import ToolSelectionGuide, { toolTasks } from './ToolSelectionGuide'
 import { accessLabels } from './resourceAccess'
 import { comparisons } from './softwareComparisons'
-import { selectSoftware, softwareIndex } from './softwareSelection'
+import { directoryIndex, selectSoftware } from './directorySelection'
+import { fieldNoteFor } from './softwareFieldIndex'
+import { cachedResource } from './cachedResource'
+import { useOptionalResource } from './useOptionalResource'
 import { isApplicationEvidence } from './UsageEvidence'
 import {
   directoryCategories as categories,
@@ -20,7 +23,7 @@ import {
   toolDirectoryHash,
 } from './toolDirectoryRoute'
 import type { DirectoryFilters } from './toolDirectoryRoute'
-import type { Resource } from './types'
+import type { ToolCard } from './directoryData'
 import { taskDirectoryHash } from './toolDirectoryRoute'
 import {assetUrl} from './assetUrl'
 import InstrumentGallery from './InstrumentGallery'
@@ -35,6 +38,7 @@ const SoftwareComparison = lazy(() => import('./SoftwareComparison'))
 
 const pageSize = 18
 const taskIds = toolTasks.map((task) => task.id)
+const corpus = cachedResource(async () => (await import('virtual:orbital-tool-terms')).default)
 
 export default function ResourceDirectory({
   navigation,
@@ -44,8 +48,8 @@ export default function ResourceDirectory({
   toggle,
 }: {
   navigation: React.ReactNode
-  resources: Resource[]
-  onRead: (r: Resource) => void
+  resources: ToolCard[]
+  onRead: (r: ToolCard) => void
   saved: string[]
   toggle: (id: string) => void
 }) {
@@ -156,13 +160,18 @@ export default function ResourceDirectory({
     writeState(defaults, compare, showCompare)
   }
   const selectedTask = toolTasks.find((t) => t.id === task)
-  const index = useMemo(() => softwareIndex(resources, isApplicationEvidence), [resources])
+  const text = useOptionalResource(corpus, !!filters.query.trim())
+  const pending = text.loading || text.failed
+  const index = useMemo(
+    () => directoryIndex(resources, isApplicationEvidence, fieldNoteFor, text.data),
+    [resources, text.data],
+  )
   const { results, matrix, spectrum, examples, applications, taskCount } = useMemo(
     () => selectSoftware(index, filters, selectedTask?.tools), [index, filters, selectedTask],
   )
   const comparing = compare
     .map((id) => resources.find((r) => r.id === id))
-    .filter((r): r is Resource => !!r)
+    .filter((r): r is ToolCard => !!r)
   function toggleCompare(id: string) {
     const next = compare.includes(id)
       ? compare.filter((x) => x !== id)
@@ -281,13 +290,13 @@ export default function ResourceDirectory({
           <section>
             <header>
               <h2>领域与使用条件</h2>
-              <span>{matrix.length} 项</span>
+              <span>{pending ? '…' : matrix.length + ' 项'}</span>
             </header>
-            <SoftwareMatrix
+            {!pending && <SoftwareMatrix
               resources={matrix}
               filters={filters}
               choose={chartFilter}
-            />
+            />}
           </section>
           <section className="sw-task-index">
             <header>
@@ -322,7 +331,7 @@ export default function ResourceDirectory({
           <header>
             <div>
               <h2>{selectedTask ? '本任务的工具' : '软件与数据索引'}</h2>
-              <span aria-live="polite">{results.length} 个匹配资源</span>
+              <span aria-live="polite">{text.loading ? '检索中…' : text.failed ? '检索中断' : results.length + ' 个匹配资源'}</span>
             </div>
             <div className="sw-find">
               <label>
@@ -352,17 +361,17 @@ export default function ResourceDirectory({
               disabled={!examples && filters.depth !== '有工程实例'}
               onClick={() => filter('depth', filters.depth === '有工程实例' ? defaults.depth : '有工程实例')}
             >
-              {filters.depth === '有工程实例' && <Check size={15} />}工程实例 <b>{examples}</b>
+              {filters.depth === '有工程实例' && <Check size={15} />}工程实例 <b>{pending ? '…' : examples}</b>
             </button>
             <button
               aria-pressed={filters.applications}
               disabled={!applications && !filters.applications}
               onClick={() => filter('applications', !filters.applications)}
             >
-              {filters.applications && <Check size={15} />}应用记录 <b>{applications}</b>
+              {filters.applications && <Check size={15} />}应用记录 <b>{pending ? '…' : applications}</b>
             </button>
           </div>
-          <SoftwareSpectrum resources={spectrum} category={filters.category} choose={value=>filter('category',value)}/>
+          {!pending && <SoftwareSpectrum resources={spectrum} category={filters.category} choose={value=>filter('category',value)}/>}
           {filtersOpen && (
             <div className="sw-selectors">
               <label>
@@ -429,8 +438,14 @@ export default function ResourceDirectory({
               <button type="button" onClick={reset}>清除目录筛选</button>
             </div>
           )}
-          <div className="sw-records">
-            {results.slice(0, limit).map((r) => (
+          {text.failed && (
+            <div className="sw-empty" role="alert">
+              <p>暂时无法读取工具与实例全文。可重试，或清除搜索浏览目录。</p>
+              <button onClick={text.retry}>重试检索</button>
+            </div>
+          )}
+          <div className="sw-records" aria-busy={text.loading}>
+            {!pending && results.slice(0, limit).map((r) => (
               <SoftwareRecord
                 key={r.id}
                 resource={r}
@@ -444,7 +459,7 @@ export default function ResourceDirectory({
               />
             ))}
           </div>
-          {results.length === 0 && (
+          {!pending && results.length === 0 && (
             <div className="sw-empty">
               <Search size={22} />
               <p>当前条件下没有匹配资源。</p>
@@ -452,7 +467,7 @@ export default function ResourceDirectory({
               {selectedTask && <a href="#/resources">浏览全部任务</a>}
             </div>
           )}
-          {results.length > limit && (
+          {!pending && results.length > limit && (
             <button
               className="sw-load"
               onClick={() => setLimit(limit + pageSize)}

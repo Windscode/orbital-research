@@ -1,20 +1,24 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { material } from './observation-readings.mjs'
 
 // Offline checks. Source availability and the scope of the manual review are in
-// docs/KNOWLEDGE_REVIEW_V26.md. Never require a publisher to be online for CI.
+// docs/KNOWLEDGE_REVIEW_V26.md and docs/KNOWLEDGE_REVIEW_V28.md. Never require a publisher to be online for CI.
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
 const local = name => read('public/data/' + name)
 const rows = name => local(name).trim().split(/\r?\n/)
 const notes = JSON.parse(read('research/learning.json'))
 const graph = JSON.parse(read('research/knowledge-graph.json'))
-const report = read('docs/KNOWLEDGE_REVIEW_V26.md')
+const original = read('docs/KNOWLEDGE_REVIEW_V26.md')
+const added = read('docs/KNOWLEDGE_REVIEW_V28.md')
+const report = original + '\n' + added
 const byId = new Map(notes.map(n => [n.id, n]))
 const sources = new Set()
 const seen = new Map()
 assert.equal(notes.length, byId.size)
 assert.deepEqual(new Set(byId.keys()), new Set(graph.nodes.map(n => n.id)))
-assert.equal(notes.length, 71, 'The v26 review covers 71 notes')
+assert.equal(notes.filter(l=>original.includes('['+l.id+']')).length, 71, 'The v26 review covers 71 notes')
+assert.equal(notes.filter(l=>added.includes('['+l.id+']')).length, 4, 'Four new observation methods')
 for (const note of notes) {
   const {id, summary, body, bodyHeadings} = note
   assert.equal(body.length, bodyHeadings.length, id)
@@ -257,6 +261,9 @@ printed('laser-epochs', (c * np[2] / 2000).toFixed(6),
 printed('wheel-authority', (6 * Math.sqrt(3)).toFixed(2), (8 / Math.sqrt(3)).toFixed(2), '2012', '2013')
 const dark = sun.center[1] - sun.center[0]
 printed('energy-envelope', (dark * 850 / 3600 / 0.9).toFixed(2), (dark - 600 * 3600 * 0.9 / 850).toFixed(0))
+const {figures, checkProse} = material()
+assert.deepEqual(figures, JSON.parse(read('research/observation-readings-v28.json')))
+checkProse(printed)
 assert.deepEqual(tested, new Set(byId.keys()))
 console.log('PASS knowledge review: %d notes, %d referenced URLs, %d numeric and textual checks.',
   tested.size, sources.size, readings)

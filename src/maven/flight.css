@@ -1,0 +1,237 @@
+.mm-flight #mm-flight-view {
+  padding-top: 8px;
+}
+.mvn-top,
+.mvn-top nav,
+.mvn-links,
+.mvn-proof nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+.mvn-top {
+  justify-content: space-between;
+  margin-block: 5px 12px;
+}
+.mvn-top small {
+  margin: 0 0 4px;
+}
+.mm-page .mvn-top h3 {
+  font-size: clamp(19px, 2.2vw, 24px);
+}
+.mvn-top nav {
+  gap: 6px;
+}
+.mvn-top button,
+.mvn-sample button,
+.mvn-options button {
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  min-height: 38px;
+  border-radius: 4px;
+  color: var(--sea);
+}
+.mvn-sample button:is(:hover, [aria-pressed='true']),
+.mvn-top button:is(:hover, [aria-pressed='true']) {
+  background: var(--sea);
+  color: #fff;
+  border-color: var(--sea);
+}
+.mvn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.13fr;
+  gap: clamp(14px, 3.5vw, 42px);
+  margin: 18px 0;
+}
+.mvn-body {
+  background: var(--night);
+  color: #ebf6f7;
+  border-radius: 7px;
+  display: grid;
+  align-content: space-between;
+  padding: 12px clamp(12px, 1.6vw, 21px) 17px;
+  gap: 14px;
+}
+.mvn-wings {
+  width: min(100%, 415px);
+  display: block;
+  margin: auto;
+}
+.mvn-wings text {
+  font-size: 14px;
+}
+.mvn-options {
+  display: grid;
+  grid-template-columns: 0.78fr 0.78fr 1.05fr 1.05fr;
+  gap: 4px;
+}
+.mvn-options button {
+  font-size: 14px;
+  padding: 6px 2px;
+  border-color: #42606d;
+  color: inherit;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.mvn-options button:is(:hover, [aria-pressed='true']) {
+  color: #082936;
+  background: var(--teal);
+}
+.mvn-grid dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.mvn-grid dl div + div {
+  border-left: 1px solid #89a3af6b;
+}
+.mvn-grid dt {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.mvn-grid dd {
+  font: 600 clamp(15px, 1.55vw, 20px) / 1.6 var(--mono);
+}
+.mvn-body figcaption {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d1e2e7;
+  min-height: 3.4em;
+}
+.mvn-track {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 10px;
+}
+.mvn-profile {
+  max-width: 540px;
+  width: 100%;
+  align-self: center;
+}
+.mvn-profile > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+.mvn-profile b {
+  color: var(--sea);
+  font: 600 16px var(--mono);
+}
+.mvn-profile svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+.mvn-axis {
+  font: 12px var(--mono);
+  fill: var(--soft);
+}
+.mvn-profile input {
+  display: block;
+  width: 89%;
+  height: 32px;
+  padding: 0;
+  margin: 0 0 0 9%;
+  accent-color: var(--sea);
+  cursor: pointer;
+}
+.mvn-track dd {
+  font-size: clamp(14px, 1.3vw, 17px);
+}
+.mm-page .mvn-proof {
+  margin: 18px 0 0;
+}
+.mvn-proof > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 4%;
+  padding: 4px 0 24px;
+}
+.mvn-proof h3 {
+  margin-bottom: 9px;
+}
+.mvn-proof nav {
+  margin-top: 11px;
+}
+.mvn-proof + .mvn-proof {
+  border-top: none;
+  margin: 0;
+}
+.mvn-proof .mvn-aim {
+  margin: 10px 0;
+}
+.mvn-aim div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: baseline;
+  padding-block: 7px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.mvn-aim dd:first-of-type {
+  font: 600 15px var(--mono);
+}
+.mvn-aim dd:last-child {
+  text-align: right;
+  color: var(--sea);
+}
+.mvn-links {
+  padding-block: 10px 16px;
+}
+.mvn-links a,
+.mvn-proof a {
+  min-height: 36px;
+}
+.mvn-links a:first-child {
+  margin-right: auto;
+}
+@media (max-width: 890px) {
+  .mvn-grid,
+  .mvn-proof > div {
+    grid-template-columns: 1fr;
+  }
+  .mvn-body {
+    justify-items: stretch;
+  }
+  .mvn-body figcaption {
+    min-height: 0;
+  }
+  .mvn-grid {
+    margin-block: 14px;
+    gap: 21px;
+  }
+}
+@media (max-width: 480px) {
+  .mvn-wings text {
+    font-size: 15px;
+  }
+  .mvn-options button {
+    font-size: 13px;
+  }
+  .mvn-options {
+    gap: 3px;
+  }
+  .mvn-profile > div {
+    font-size: 14px;
+  }
+  .mvn-profile b {
+    font-size: 15px;
+  }
+  .mvn-axis {
+    font-size: 13px;
+  }
+  .mvn-track dd {
+    letter-spacing: -0.035em;
+  }
+  .mvn-grid dt {
+    font-size: 12.5px;
+  }
+  .mvn-links a:first-child {
+    flex-basis: 100%;
+  }
+}

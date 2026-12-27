@@ -13,15 +13,26 @@ const textual = new Set(
 )
 const forbiddenName =
   /(^|\/)(?:\.(?:env(?:\..*)?|git|vscode|idea|preview|cache)|__pycache__|node_modules|[Tt]est-[Rr]esults|[Ss]aved|[Ii]ntermediate|[Bb]inaries|[Dd]erived[Dd]ata[Cc]ache|[Tt]humbs\.db|\.DS_Store)(?:\/|$)|\.(?:pyo|pyc|pem|pfx|key|private|uproject|uplugin|uasset|umap|pdb|log|bak|orig|dmp|local|env)$/i
+// A quoted prefix in a URL index can be followed by another key starting
+// with a slash. Never let that delimiter close an earlier path segment.
+// Home names with embedded spaces must still be caught.
+const homeDirectory =
+  /(?:^|[\s"'(=])\/(?:Users|home|mnt\/[a-z])\/[^/\s"'<>\x00-\x1f][^/"<>\r\n]*\/|(?:^|[\s"'(=])~\/(?:Documents|Desktop)\//m
+for (const bad of [
+  '/home/research/input',
+  '"/Users/Luna Test/Documents"',
+  '(/mnt/d/source/)',
+  '~/Desktop/sample',
+]) {
+  assert.ok(homeDirectory.test(bad))
+}
+assert.ok(!homeDirectory.test('{"/home/":"group","/home/m":"next"}'))
 const rules = [
   [
     'local drive',
     /(?:^|[\s"'(=])(?:[a-z]:(?:\/|\\+)(?:[^\s'"<>/\\]+[\/\\]|[^\s'"<>/\\]+?\.[a-z]{2,5})|file:\/\/\/)/im,
   ],
-  [
-    'home directory',
-    /(?:^|[\s"'(=])\/(?:Users|home|mnt\/[a-z])\/[^/\s]+\/|(?:^|[\s"'(=])~\/(?:Documents|Desktop)\//m,
-  ],
+  ['home directory', homeDirectory],
   [
     'credential',
     /-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|xox[baprs]-\d{8,}-/,

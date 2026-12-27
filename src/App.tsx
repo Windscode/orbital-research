@@ -44,6 +44,7 @@ import {
   findResearchDetail,
   parseResearchHash,
   researchHash,
+  sharedArticleHash,
   useStudyRecords,
 } from './reading'
 import type { ReaderTarget } from './reading'
@@ -63,6 +64,34 @@ const detailFromLocation = (data: ResearchCatalog = homeCatalog) =>
   findResearchDetail(location.hash, data)
 function navigate(page: string) {
   location.hash = `/${page}`
+}
+
+function focusPageStart(animate = false) {
+  if (document.querySelector('dialog[open]')) return
+  document.getElementById('main-content')?.focus({ preventScroll: true })
+  const smooth =
+    animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' })
+}
+
+function followFooterLink(event: React.MouseEvent<HTMLElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey ||
+    event.shiftKey ||
+    !(event.target instanceof Element)
+  )
+    return
+  const link = event.target.closest<HTMLAnchorElement>('a[href^="#/"]')
+  if (!link || link.target === '_blank') return
+  // Wait for native fragment navigation. The footer remains mounted even on
+  // long pages, so otherwise Tab would immediately jump back to the bottom.
+  requestAnimationFrame(() => {
+    if (location.hash === link.hash) focusPageStart()
+  })
 }
 
 function rememberReadingPlace() {
@@ -226,8 +255,9 @@ export default function App() {
   const modelPart = researchParams.get('part') || undefined
   const catalog = useResearchCatalog(page, researchParams)
   const {
-    lessons,
-    resources,
+    lessonIndex: { lessons, domains, edgeCount },
+    toolIndex,
+    benchTools,
     vehicles,
     briefings,
     workflows,
@@ -366,8 +396,10 @@ export default function App() {
   }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.isComposing) return
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault()
+        if (e.repeat) return
         setMenuOpen(false)
         setSavedOnly(false)
         setSearchOpen((v) => !v)
@@ -517,6 +549,8 @@ export default function App() {
           {pageReady && page === 'knowledge' && (
             <KnowledgeDirectory
               lessons={lessons}
+              domains={domains}
+              edgeCount={edgeCount}
               graph={knowledgeGraph}
               saved={saved}
               toggle={toggleSaved}
@@ -530,7 +564,7 @@ export default function App() {
                 completed={
                   lessons.filter((l) => study.entries[l.id]?.completed).length
                 }
-                notes={lessons.filter((l) => study.entries[l.id]?.note).length}
+                notes={Object.values(study.entries).filter((entry) => entry.note).length}
                 onExport={study.exportRecords}
               />
               <StudyArchive
@@ -548,7 +582,8 @@ export default function App() {
                 workflows={workflows}
                 selectedId={selectedProgram}
                 onSelect={setSelectedProgram}
-                resources={resources}
+                resources={toolIndex}
+                benchTools={benchTools}
                 routeLinks={catalog.data.routeLinks}
                 onRead={setDetail}
                 saved={saved}
@@ -621,12 +656,12 @@ export default function App() {
           readerTitle ||
           (modelVehicle ? modelVehicle.name + ' 三维构型' : null) ||
           (researchParams.has('bench')
-            ? (resources.find((r) => r.id === researchParams.get('bench'))
+            ? (benchTools.find((r) => r.id === researchParams.get('bench'))
                 ?.title || '工程软件') + ' 实例'
             : pageTitle)
         }
       />
-      <footer className="site-footer">
+      <footer className="site-footer" onClick={followFooterLink}>
         <div className="footer-main">
           <Identity />
           <div>
@@ -641,7 +676,7 @@ export default function App() {
           </div>
           <button
             className="back-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => focusPageStart(true)}
           >
             回到顶部 <ArrowUpRight size={14} />
           </button>
@@ -756,7 +791,7 @@ export default function App() {
       )}
       {modelVehicle && (
         <Modal
-          key={modelVehicle.id}
+          key={`model/${modelVehicle.id}`}
           onClose={closeModel}
           label={`${modelVehicle.name} 三维结构`}
           className="model-modal"
@@ -794,7 +829,7 @@ export default function App() {
       {detail &&
         (detail.kind === 'about' || catalog.readerStatus === 'ready') && (
           <Modal
-            key={detail.kind === 'about' ? 'about' : detail.item.id}
+            key={detail.kind === 'about' ? 'about' : `reader/${detail.kind}/${detail.item.id}`}
             onClose={() => setDetail(null)}
             label={detail.kind === 'about' ? '关于本站' : '研究详情'}
             className="reader-modal"
@@ -863,13 +898,12 @@ export default function App() {
                   )
                 }
                 onCopyLink={async () => {
+                  const link = `${location.origin}${location.pathname}${sharedArticleHash(detail)}`
                   try {
-                    await navigator.clipboard.writeText(
-                      `${location.origin}${location.pathname}${researchHash(route(), detail, location.hash)}`,
-                    )
+                    await navigator.clipboard.writeText(link)
                     flash('条目链接已复制')
                   } catch {
-                    flash('无法写入剪贴板，请复制浏览器地址栏')
+                    window.prompt('浏览器未允许写入剪贴板，请手动复制条目链接', link)
                   }
                 }}
               >

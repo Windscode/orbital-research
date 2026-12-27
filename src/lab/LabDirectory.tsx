@@ -156,9 +156,12 @@ export default function LabDirectory() {
       <footer className="lp-foot">
         <h2>从实验回到原始记录</h2>
         <p>
-          对照观测条件与数据字段，查看软件怎样读取同一份轨道核、激光标准点或红外影像。
+          对照观测条件与数据字段，查看软件怎样读取同一份轨道核、激光标准点和红外影像，或用太阳光谱复算一次曝光。
         </p>
         <div>
+          <a href="#/project?section=lunar-eclipse">
+            复算月面日食 <ArrowRight />
+          </a>
           <a href="#/resources?bench=spiceypy">
             读取轨道核 <ArrowRight />
           </a>

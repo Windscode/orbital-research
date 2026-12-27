@@ -8,7 +8,7 @@ const {researchView}=loadTypeScript('src/research/routes.ts')
 const unique=arr=>assert.equal(new Set(arr).size,arr.length)
 const keySet=studies.map(s=>s.id)
 const plain=readFilters('')
-for(const [query,id] of [['祝融号','roper'],['CE6','nils'],['海盗一号','viking-stereo'],['Webb','webb'],['MIR','mir-power'],['International Space Station','iss-power'],['TW-1 磁强计','momag']]){
+for(const [query,id] of [['CE3 LUT','change3'],['3I/ATLAS','hiric'],['蓝色幽灵号','lunar-eclipse'],['K2 飞轮','k2-drift'],['LAGEOS CPF','slr-forecast'],['祝融号','roper'],['CE6','nils'],['海盗一号','viking-stereo'],['Webb','webb'],['MIR','mir-power'],['International Space Station','iss-power'],['TW-1 磁强计','momag']]){
  assert.ok(studyList({...plain,query},[]).some(s=>s.id===id),query)
 }
 assert.equal(studyHash(plain),'#/research')
@@ -65,5 +65,6 @@ for(const g of guides){
  }
 }
 const root=readFileSync('src/research/ReadingGuide.tsx','utf8')
-for(const path of root.matchAll(/'(\/(?:data|images)\/.+?\.webp)'/g))assert.ok(existsSync('public'+path[1]),path[1])
+for(const g of guides)assert.ok(root.includes('  '+g.id+': [' )||root.includes("  '"+g.id+"': ["),'Missing guide artwork '+g.id)
+for(const path of root.matchAll(/'(\/(?:data|images)\/.+?\.(?:webp|svg|png))'/g))assert.ok(existsSync('public'+path[1]),path[1])
 console.log({studies:studies.length,paths,combos,groups:groups.length-1,materials:materialGroups.length})

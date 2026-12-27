@@ -17297,17 +17297,37 @@
     "organization": "国家航天局 / 中国探月工程",
     "type": "月球软着陆器与巡视器部署平台",
     "status": "2013 年 12 月 14 日软着陆 · 15 日玉兔驶抵月面",
-    "summary": "嫦娥三号在月面着陆后，玉兔从平台顶端沿斜梯驶下，着陆器的监视相机拍下了这一过程。用画面复原最初几米的行程，要逐轮判断支承点何时从坡道移到月壤上。",
+    "summary": "玉兔先从甲板驶上展开的悬梯，四连杆再把它连车带梯下放。车轮离开悬梯后，着陆器留在原地。几天后，它侧舱里的一面转镜把五颗恒星的光送进了月基望远镜。",
     "dimensions": [
       {
-        "label": "着陆器包络",
-        "value": "所引官方任务页未给完整三轴尺寸；模型采用归一化展示",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        "label": "箱体长 × 宽 × 高",
+        "value": "2 500 × 2 500 × 1 240 mm，不含外伸舱、支腿与太阳翼",
+        "sourceUrl": "https://doi.org/10.1360/092014-45"
       },
       {
-        "label": "部署结构",
-        "value": "着陆支腿、太阳翼与巡视器转移坡道可在任务图像中识别",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+        "label": "对接环外径 × 高",
+        "value": "1 910 × 200 mm",
+        "sourceUrl": "https://doi.org/10.1360/092014-45"
+      },
+      {
+        "label": "着陆支腿展开尺度",
+        "value": "LROC 给出 4.8 m。模型按对侧脚垫中心距解释，未确认外缘口径",
+        "sourceUrl": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
+      },
+      {
+        "label": "望远镜入口转镜",
+        "value": "200 × 166 mm，双轴驱动",
+        "sourceUrl": "https://arxiv.org/abs/1412.3870"
+      },
+      {
+        "label": "望远镜口径与焦比",
+        "value": "150 mm，f/3.75。由此得焦距 562.5 mm",
+        "sourceUrl": "https://arxiv.org/abs/1412.3870"
+      },
+      {
+        "label": "近紫外成像阵列",
+        "value": "1 024 × 1 024，像元边长 13 μm，视场约 1.36° 见方",
+        "sourceUrl": "https://arxiv.org/abs/1412.3870"
       }
     ],
     "publicData": [
@@ -17330,82 +17350,253 @@
         "parameter": "玉兔驶抵月面",
         "value": "2013-12-15 04:35（北京时间）",
         "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+      },
+      {
+        "parameter": "着陆最后两秒",
+        "value": "北京时间 21:11:18 主发动机关机，21:11:19 脚垫触月",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "parameter": "主发动机推力",
+        "value": "1 500 至 7 500 N，喷管固定",
+        "sourceUrl": "https://doi.org/10.1360/092014-43"
+      },
+      {
+        "parameter": "贮箱与气瓶",
+        "value": "4 × 570 L 推进剂贮箱，2 × 100 L 高压气瓶",
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "parameter": "辅助推力器",
+        "value": "28 台，分担姿态与平移控制",
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "parameter": "着陆器位置",
+        "value": "44.1214° N，340.4883° E，高程 −2 630 m。LROC 多景影像均值，月球平均地球方向与极轴坐标系",
+        "sourceUrl": "https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf"
+      },
+      {
+        "parameter": "望远镜星场样本",
+        "value": "2013-12-18 11:50:52 UTC，表中六点含视场中心和五颗恒星",
+        "sourceUrl": "https://doi.org/10.13203/j.whugis20150162"
+      },
+      {
+        "parameter": "极紫外相机目标",
+        "value": "地球等离子体层 He⁺ 发射的 30.4 nm 辐射",
+        "sourceUrl": "https://doi.org/10.1088/1674-4527/14/12/014"
       }
     ],
     "inference": [
       {
         "parameter": "软着陆与部署切换",
-        "method": "把悬空、首次触地、稳定支撑和巡视器驶离设为离散事件，分别检查速度、接触力和质心移动；支腿与月壤参数用区间扫描，避免用着陆视频唯一拟合弹簧阻尼。",
-        "assumptions": "着陆器与玉兔巡视器分别记质量和状态。巡视器在坡道上和驶离后的接触对象不同。",
+        "method": "把悬空、首次触地、稳定支撑和巡视器驶离设为离散事件，分别检查速度、接触力和质心移动。支腿与月壤参数用区间扫描，避免用着陆视频唯一拟合弹簧阻尼。",
+        "assumptions": "着陆器、悬梯和巡视器分别记录质量与状态。按车轮从甲板接触悬梯、连杆下放、悬梯触地、车轮接触月壤的先后顺序计算支反力。",
         "uncertainty": "公开着陆时序和现场照片没有给出四条支腿各自的压缩量、阻尼或月壤承载参数。",
         "stage": "proposal"
+      },
+      {
+        "parameter": "固定转镜时的恒星漂移",
+        "method": "把恒星方向先后变换到随月球转动的坐标系，求两条方向的夹角。按论文给出的每像元 4.76 角秒折算成像面移动距离。",
+        "assumptions": "固定转镜和机身，以标定观测日期的 UTC 正午代替未列出的开始时刻。采用公开标称比例尺，忽略场畸变。",
+        "uncertainty": "短曝光内的位移和半小时内的总移动量不同。这里未用逐帧图像、镜面动作或恒星像的实测宽度。",
+        "stage": "derived"
       }
     ],
     "limitations": [
-      "月面部署照片既可能由着陆器拍摄，也可能来自巡视器。确定相机安装位置后才能解释视线及遮挡。"
+      "月面部署照片既可能由着陆器拍摄，也可能来自巡视器。确定相机安装位置后才能解释视线及遮挡。",
+      "模型展示玉兔驶离后的空悬梯。支腿压缩量、太阳翼转角、舱门开度与相机间距均未按某张照片反求。",
+      "望远镜指向论文只给出部分计算输入。照表复算的视场中心与论文结果仍相差约 1 134″，不能把中心对齐后的相对残差当成绝对指向精度。"
     ],
     "sources": [
       {
-        "title": "官方任务 / 技术资料 · 嫦娥三号 · 着陆器",
+        "title": "国家航天局 · 嫦娥三号探测器",
         "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
       },
       {
-        "title": "官方历史 / 结构补充 · 嫦娥三号 · 着陆器",
+        "title": "国家航天局 · 嫦娥三号着陆器与巡视器分离，玉兔号顺利抵达月面",
         "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+      },
+      {
+        "title": "孙泽洲等 · 嫦娥三号探测器的技术设计与成就",
+        "url": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "title": "柴洪友等 · 嫦娥三号着陆器结构分系统设计与实现",
+        "url": "https://doi.org/10.1360/092014-45"
+      },
+      {
+        "title": "叶培建等 · 中国月球探测器发展历程和经验初探",
+        "url": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "title": "嫦娥三号着陆器动力下降的制导导航与控制",
+        "url": "https://doi.org/10.1360/092014-43"
+      },
+      {
+        "title": "LROC · 从月轨识别着陆器与巡视器，LPSC 2014 摘要 1859",
+        "url": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
+      },
+      {
+        "title": "LROC · 月面探测器坐标与高程表，Chang’e 3 与 Yutu 分列",
+        "url": "https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf"
+      },
+      {
+        "title": "Feng 等 · 月基极紫外相机光学结构与地球等离子体层成像",
+        "url": "https://doi.org/10.1088/1674-4527/14/12/014"
+      },
+      {
+        "title": "Wang 等 · 月基紫外望远镜的光度定标，图 1 与表 1–3",
+        "url": "https://arxiv.org/abs/1412.3870"
+      },
+      {
+        "title": "Qi 等 · 月基紫外望远镜的指向与天文定位",
+        "url": "https://doi.org/10.1086/683850"
+      },
+      {
+        "title": "武汉大学学报 · 嫦娥三号月基光学望远镜的指向计算，表 1–4",
+        "url": "https://doi.org/10.13203/j.whugis20150162"
+      },
+      {
+        "title": "Høg 等 · Tycho-2 星表，VizieR I/259",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/I/259"
+      },
+      {
+        "title": "国家天文台 · 嫦娥三号科学数据开放说明",
+        "url": "https://nao.cas.cn/news/zh/201504/t20150429_6415210.html"
       }
     ],
-    "verifiedOn": "2026-12-26",
+    "verifiedOn": "2026-12-27",
     "year": 2013,
     "country": "中国",
     "family": "着陆与巡视器",
     "mission": "月面软着陆、科学观测与玉兔部署",
     "history": [
-      "嫦娥三号在2013年12月发射并完成月面软着陆，随后玉兔巡视器通过转移机构驶上月面。任务由轨道飞行转入表面作业，动力学模型也从近似自由飞行转换为带接触约束的系统，这种模式切换是仿真工程中非常值得单独验证的环节。",
-      "着陆器搭载相机、月基光学望远镜与极紫外相机等科学仪器，同时充当巡视器部署平台。着陆成功之后还需要核对太阳照射、转移机构状态和地面环境，才能执行下车动作；平台与巡视器的功能不能合并成一个没有事件边界的几何对象。",
-      "研究可先用三自由度下降模型检查速度与燃料约束，再加入简化六自由度姿态和支腿接触。任务公告能验证着陆与部署事件，不能给出完整传感器误差或接触模型参数；这些未知量应设定范围，并以不同地表坡度场景检验鲁棒性。"
+      "2013 年 12 月 2 日，嫦娥三号发射。12 月 14 日 21:11（北京时间），着陆器在月面软着陆。主发动机停止工作后，着陆器的重量由四条支腿传给月壤，接下来还要承受巡视器移出甲板时的载荷变化。",
+      "检查光照、月面环境与转移机构后，地面指令玉兔驶上悬梯。监视相机传回的画面可用于判断前进和停止的时机。缓释机构将悬梯下放，触地后仍会移动一段，使悬梯贴合月面。12 月 15 日 04:35（北京时间），玉兔驶抵月面。",
+      "研究离台最初几米的行程，要逐轮辨认支承点何时从梯面移到月壤。可以先用三自由度下降模型检查速度与燃料约束，再加入姿态、支腿压缩和车轮接触，比较不同坡度下各脚垫承受的载荷。",
+      "着陆器留在原地，还要拍摄周围地形、观测地球等离子体层并开展天文观测。12 月 18 日的一次曝光留下了视场中心和五颗恒星的像素坐标，可以拿这些读数检查转镜的角度怎样换算成天球上的位置。"
     ],
     "systems": [
       {
-        "name": "着陆器平台",
-        "function": "承载下降系统与月面科学设备。",
+        "name": "切角平台与隔热层",
+        "function": "中心箱体长宽各 2.50 m，高 1.24 m。两侧还要容纳设备舱和散热面。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        "sourceUrl": "https://doi.org/10.1360/092014-45"
       },
       {
-        "name": "着陆支腿",
-        "function": "承担触地支撑；刚度和阻尼仅可设为工程假设。",
+        "name": "十字隔板与对接环",
+        "function": "四块隔板连到中心接头，在下部给主发动机让出空间。底部对接环连接运载火箭。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        "sourceUrl": "https://doi.org/10.1360/092014-45"
       },
       {
-        "name": "下降推进系统",
-        "function": "用于受控下降与落点接近，喷流与地面耦合未建模。",
+        "name": "四只推进剂贮箱",
+        "function": "四个象限各有一只 570 L 贮箱。下支点靠近底部承力结构。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
       },
       {
-        "name": "太阳翼",
-        "function": "为月面作业供电，展开比例简化。",
+        "name": "增压气瓶",
+        "function": "两只 100 L 气瓶储存高压气体，维持推进剂供应所需的压力。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
       },
       {
-        "name": "玉兔部署区",
-        "function": "顶置巡视器与转移坡道的功能区域。",
+        "name": "四组着陆缓冲机构",
+        "function": "每组有主支柱、两根辅助支杆和脚垫。支撑范围决定一定倾角下重心投影能否留在四脚之间。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        "sourceUrl": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
       },
       {
-        "name": "四类科学仪器",
-        "function": "开展地形、天文和极紫外观测。",
+        "name": "变推力主发动机",
+        "function": "主发动机推力在 1 500 至 7 500 N 之间调节。喷管固定，转动着陆器才能改变主推力方向。",
         "evidence": "公开结构",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        "sourceUrl": "https://doi.org/10.1360/092014-43"
+      },
+      {
+        "name": "姿态与平移推力器",
+        "function": "28 台小推力器分布在机身周围。下降末段需要兼顾姿态调整与避障平移。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+      },
+      {
+        "name": "玉兔支架与解锁座",
+        "function": "着陆后先解除巡视器与支架的连接并断开电缆。甲板上留下固定座。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "name": "转移悬梯与四连杆",
+        "function": "缓释电机与巡视器重力共同下放悬梯。悬梯接触月面、贴合地形后，玉兔才驶到月壤上。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "name": "双侧太阳翼",
+        "function": "两侧展开的太阳翼为月面设备供电。比较左右铰链和顶板上固定的受光面。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "name": "对地通信天线",
+        "function": "天线与极紫外相机都面向地球。前者承担无线电通信，后者接收等离子体层的辐射。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "name": "地形地貌相机",
+        "function": "架高的转台相机用于观察着陆区地形和巡视器。单次视场标称约 22.9° × 16.9°。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "name": "降落相机与监视相机",
+        "function": "降落相机朝下拍摄接近月面的过程。另设的监视相机让地面对玉兔驶上悬梯的动作作出判断。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/092014-37"
+      },
+      {
+        "name": "测距与避障传感器",
+        "function": "导航系统测量相对月面的高度和速度，结合观察到的地形决定是否需要横向避障。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1360/092014-43"
+      },
+      {
+        "name": "极紫外相机",
+        "function": "从月面观测地球等离子体层中氦离子的 30.4 nm 辐射。视场约 14.7°。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1088/1674-4527/14/12/014"
+      },
+      {
+        "name": "月基望远镜舱与舱门",
+        "function": "望远镜固定在侧舱。打开舱门后，星光通过没有玻璃的通光口照在可转动的平面镜上。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1086/683850"
+      },
+      {
+        "name": "双轴指向平面镜",
+        "function": "200 × 166 mm 的平面镜把星光送入固定镜筒。镜面法线与恒星方向之间还差一次反射。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.13203/j.whugis20150162"
+      },
+      {
+        "name": "主镜、副镜与折转镜",
+        "function": "150 mm 主镜把光送回副镜，平面折转镜再把光线引向侧面的校正镜与探测器。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://arxiv.org/abs/1412.3870"
+      },
+      {
+        "name": "近紫外 CCD 焦面",
+        "function": "有效阵列有 1 024 × 1 024 个像元，像元边长 13 μm。整片有效区的边长仅 13.312 mm。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://arxiv.org/abs/1412.3870"
       }
     ],
     "model": {
       "kind": "lander",
-      "height": 2.2,
-      "diameter": 3.6,
+      "height": 2.69,
+      "diameter": 6.1,
       "boosters": 0,
       "stages": 1,
       "solarPanels": 2,
@@ -17414,88 +17605,343 @@
       "parts": [
         {
           "id": "body",
-          "name": "着陆器平台",
-          "description": "承载下降系统与月面科学设备。",
+          "name": "切角平台与隔热层",
+          "description": "中心箱体长宽各 2.50 m，高 1.24 m。两侧还要容纳设备舱和散热面。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+          "sourceUrl": "https://doi.org/10.1360/092014-45"
+        },
+        {
+          "id": "frame",
+          "name": "十字隔板与对接环",
+          "description": "四块隔板连到中心接头，在下部给主发动机让出空间。底部对接环连接运载火箭。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/092014-45"
+        },
+        {
+          "id": "tank",
+          "name": "四只推进剂贮箱",
+          "description": "四个象限各有一只 570 L 贮箱。下支点靠近底部承力结构。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+        },
+        {
+          "id": "pressurant",
+          "name": "增压气瓶",
+          "description": "两只 100 L 气瓶储存高压气体，维持推进剂供应所需的压力。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/N092014-00150"
         },
         {
           "id": "legs",
-          "name": "着陆支腿",
-          "description": "承担触地支撑；刚度和阻尼仅可设为工程假设。",
+          "name": "四组着陆缓冲机构",
+          "description": "每组有主支柱、两根辅助支杆和脚垫。支撑范围决定一定倾角下重心投影能否留在四脚之间。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+          "sourceUrl": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
         },
         {
           "id": "propulsion",
-          "name": "下降推进系统",
-          "description": "用于受控下降与落点接近，喷流与地面耦合未建模。",
+          "name": "变推力主发动机",
+          "description": "主发动机推力在 1 500 至 7 500 N 之间调节。喷管固定，转动着陆器才能改变主推力方向。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+          "sourceUrl": "https://doi.org/10.1360/092014-43"
         },
         {
-          "id": "solar",
-          "name": "太阳翼",
-          "description": "为月面作业供电，展开比例简化。",
+          "id": "attitude",
+          "name": "姿态与平移推力器",
+          "description": "28 台小推力器分布在机身周围。下降末段需要兼顾姿态调整与避障平移。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+          "sourceUrl": "https://doi.org/10.1360/N092014-00150"
         },
         {
           "id": "payload",
-          "name": "玉兔部署区",
-          "description": "顶置巡视器与转移坡道的功能区域。",
+          "name": "玉兔支架与解锁座",
+          "description": "着陆后先解除巡视器与支架的连接并断开电缆。甲板上留下固定座。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+          "sourceUrl": "https://doi.org/10.1360/092014-37"
+        },
+        {
+          "id": "transfer",
+          "name": "转移悬梯与四连杆",
+          "description": "缓释电机与巡视器重力共同下放悬梯。悬梯接触月面、贴合地形后，玉兔才驶到月壤上。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/092014-37"
+        },
+        {
+          "id": "solar",
+          "name": "双侧太阳翼",
+          "description": "两侧展开的太阳翼为月面设备供电。比较左右铰链和顶板上固定的受光面。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/092014-37"
+        },
+        {
+          "id": "antenna",
+          "name": "对地通信天线",
+          "description": "天线与极紫外相机都面向地球。前者承担无线电通信，后者接收等离子体层的辐射。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/092014-37"
+        },
+        {
+          "id": "tcam",
+          "name": "地形地貌相机",
+          "description": "架高的转台相机用于观察着陆区地形和巡视器。单次视场标称约 22.9° × 16.9°。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/092014-37"
         },
         {
           "id": "instruments",
-          "name": "四类科学仪器",
-          "description": "开展地形、天文和极紫外观测。",
+          "name": "降落相机与监视相机",
+          "description": "降落相机朝下拍摄接近月面的过程。另设的监视相机让地面对玉兔驶上悬梯的动作作出判断。",
           "evidence": "公开结构",
-          "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+          "sourceUrl": "https://doi.org/10.1360/092014-37"
+        },
+        {
+          "id": "gnc",
+          "name": "测距与避障传感器",
+          "description": "导航系统测量相对月面的高度和速度，结合观察到的地形决定是否需要横向避障。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1360/092014-43"
+        },
+        {
+          "id": "euv",
+          "name": "极紫外相机",
+          "description": "从月面观测地球等离子体层中氦离子的 30.4 nm 辐射。视场约 14.7°。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1088/1674-4527/14/12/014"
+        },
+        {
+          "id": "lut",
+          "name": "月基望远镜舱与舱门",
+          "description": "望远镜固定在侧舱。打开舱门后，星光通过没有玻璃的通光口照在可转动的平面镜上。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1086/683850"
+        },
+        {
+          "id": "lut-mirror",
+          "name": "双轴指向平面镜",
+          "description": "200 × 166 mm 的平面镜把星光送入固定镜筒。镜面法线与恒星方向之间还差一次反射。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.13203/j.whugis20150162"
+        },
+        {
+          "id": "lut-optics",
+          "name": "主镜、副镜与折转镜",
+          "description": "150 mm 主镜把光送回副镜，平面折转镜再把光线引向侧面的校正镜与探测器。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://arxiv.org/abs/1412.3870"
+        },
+        {
+          "id": "lut-ccd",
+          "name": "近紫外 CCD 焦面",
+          "description": "有效阵列有 1 024 × 1 024 个像元，像元边长 13 μm。整片有效区的边长仅 13.312 mm。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://arxiv.org/abs/1412.3870"
         }
       ],
-      "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
+      "disclaimer": "模型以米为单位。箱体、对接环、望远镜口径与感光区采用公开尺寸。整机外廓取决于示意的支腿、悬梯与太阳翼姿态，不能当作飞行器实测包络。",
       "review": {
         "id": "change-3",
-        "configuration": "着陆器与顶置玉兔部署示意 · 太阳翼和转移坡道展开",
-        "reviewedOn": "2026-10-26",
+        "configuration": "玉兔已驶离 · 悬梯贴地，月基望远镜舱门开启",
+        "reviewedOn": "2026-12-27",
         "changes": [
-          "重建四支腿切角平台，加入顶置巡视器、转移坡道与双太阳翼。",
-          "去除通用长桅杆探测车外形，科学载荷按月面着陆器部署。"
+          "按结构论文重建箱体、十字支撑和对接环，将四只推进剂贮箱与两只气瓶分组。",
+          "保留脚垫、悬梯与监视相机的相对关系。玉兔驶离后，固定座和四连杆仍留在着陆器上。",
+          "把对地观测的极紫外相机和观星的近紫外望远镜分开。入口转镜、镜筒光路和焦面可以逐级拆看。"
         ],
         "features": [
           {
-            "title": "巡视器与转移坡道",
-            "detail": "玉兔通过转移机构从着陆器抵达月面。模型把顶置巡视器与坡道作为独立部件组，便于观察部署路径。",
-            "partId": "payload",
-            "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
-          },
-          {
-            "title": "四点月面支撑",
-            "detail": "着陆支腿与平台在模型中分开，可拆分观察接地支撑和下降喷口的相对位置。",
-            "partId": "legs",
-            "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
-          },
-          {
-            "title": "下降与分离构型",
-            "detail": "着陆与巡视器释放是不同阶段。模型展示的是便于解释部署的组合，不复原分离过程中的每个机构姿态。",
+            "title": "切角平台与隔热层",
+            "detail": "量箱体时要扣掉两侧附舱。侧板外的隔热层与顶板接缝只表示分区，不用于反推温度。",
             "partId": "body",
-            "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+            "sourceUrl": "https://doi.org/10.1360/092014-45"
+          },
+          {
+            "title": "十字隔板与对接环",
+            "detail": "外径 1.91 m、高 0.20 m 的对接环位于箱底。切开的四块隔板把中心的接头和外围侧板连起来。",
+            "partId": "frame",
+            "sourceUrl": "https://doi.org/10.1360/092014-45"
+          },
+          {
+            "title": "四只推进剂贮箱",
+            "detail": "外径按等容球换算，未计壁厚和附件。移去顶板，可以同时看见四只贮箱与十字隔板。",
+            "partId": "tank",
+            "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+          },
+          {
+            "title": "增压气瓶",
+            "detail": "35 MPa 为公开的气瓶参数。模型用等容的直筒和半球形封头表达大小，管路只示连接关系。",
+            "partId": "pressurant",
+            "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+          },
+          {
+            "title": "四组着陆缓冲机构",
+            "detail": "按 LROC 文献的 4.8 m 支腿直径布置相对脚垫。原文未细分外缘与中心距，这里按中心距解释。",
+            "partId": "legs",
+            "sourceUrl": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
+          },
+          {
+            "title": "变推力主发动机",
+            "detail": "从箱底向上看，发动机伸进隔板中部的开口。喷管出口尺寸与推力随时间的变化没有从影像反推。",
+            "partId": "propulsion",
+            "sourceUrl": "https://doi.org/10.1360/092014-43"
+          },
+          {
+            "title": "姿态与平移推力器",
+            "detail": "外露的小喷口分不同方向安放。这里逐个检查出口轴线是否被挡住，未重建真实力臂、分配逻辑或喷流范围。",
+            "partId": "attitude",
+            "sourceUrl": "https://doi.org/10.1360/N092014-00150"
+          },
+          {
+            "title": "玉兔支架与解锁座",
+            "detail": "车轮最初的支承面在高处。载车悬梯移动前，玉兔已经由甲板自行驶上展开的悬梯。",
+            "partId": "payload",
+            "sourceUrl": "https://doi.org/10.1360/092014-37"
+          },
+          {
+            "title": "转移悬梯与四连杆",
+            "detail": "看清悬梯和两侧连杆的铰点。图中是车辆离开后的空梯，梯端高度按水平地面示意，未还原陡坎和脚印。",
+            "partId": "transfer",
+            "sourceUrl": "https://doi.org/10.1360/092014-37"
+          },
+          {
+            "title": "双侧太阳翼",
+            "detail": "翼面切角和铰链便于识别展开空间。两翼倾角、电池片排数为示意，不能从图中估算当时功率。",
+            "partId": "solar",
+            "sourceUrl": "https://doi.org/10.1360/092014-37"
+          },
+          {
+            "title": "对地通信天线",
+            "detail": "天线轴线取月面站看地心的计算方向。地面站与地心有视差，模型也未使用指令、跟踪记录或实际月面倾角。",
+            "partId": "antenna",
+            "sourceUrl": "https://doi.org/10.1360/092014-37"
+          },
+          {
+            "title": "地形地貌相机",
+            "detail": "转台改变方位和俯仰。模型令镜头朝向悬梯一侧，未指定某次拍摄的姿态。",
+            "partId": "tcam",
+            "sourceUrl": "https://doi.org/10.1360/092014-37"
+          },
+          {
+            "title": "降落相机与监视相机",
+            "detail": "机腹朝下的降落相机视场约 45° × 45°。上方两条监视视线落在悬梯上，镜头放置与间隔是示意。",
+            "partId": "instruments",
+            "sourceUrl": "https://doi.org/10.1360/092014-37"
+          },
+          {
+            "title": "测距与避障传感器",
+            "detail": "机腹的传感器与科学相机分组展示。图中窗口数量和姿态只表达对地视线，不是传感器标定。",
+            "partId": "gnc",
+            "sourceUrl": "https://doi.org/10.1360/092014-43"
+          },
+          {
+            "title": "极紫外相机",
+            "detail": "入射极紫外光经球面镜反射进入微通道板探测器。朝向地心的示意轴线与望远镜指向恒星的路径不同。",
+            "partId": "euv",
+            "sourceUrl": "https://doi.org/10.1088/1674-4527/14/12/014"
+          },
+          {
+            "title": "月基望远镜舱与舱门",
+            "detail": "把舱壁和内部镜组分开看，可以理解为什么选择细小目标时需要调整入口的转镜。舱门开度与铰链细节为示意。",
+            "partId": "lut",
+            "sourceUrl": "https://doi.org/10.1086/683850"
+          },
+          {
+            "title": "双轴指向平面镜",
+            "detail": "取 2013 年 12 月 18 日 11:50:52 UTC 论文表列角度，方位 −82 098″、俯仰 95 404″。未套用星场中心反解的偏移。",
+            "partId": "lut-mirror",
+            "sourceUrl": "https://doi.org/10.13203/j.whugis20150162"
+          },
+          {
+            "title": "主镜、副镜与折转镜",
+            "detail": "实机采用里奇–克雷蒂安系统。图中两条光线按示意曲面算出交点和反射方向，颜色用来区分路径。镜距、曲率与实际处方有别。",
+            "partId": "lut-optics",
+            "sourceUrl": "https://arxiv.org/abs/1412.3870"
+          },
+          {
+            "title": "近紫外 CCD 焦面",
+            "detail": "用像元边长除以焦距得到约 4.77″ 每像元，与论文给出的 4.76″ 接近。相同的曝光时长下，不同赤纬的恒星移动量不同。",
+            "partId": "lut-ccd",
+            "sourceUrl": "https://arxiv.org/abs/1412.3870"
           }
         ],
         "uncertainties": [
-          "玉兔在坡道展开时的位置用于说明任务关系，不是某帧真实影像的完整复刻。",
-          "支腿缓冲材料、内部箱体及设备精确安装位置未重建。"
+          "展示采用名义水平姿态，未施加着陆后的微小倾斜。对地天线与极紫外相机指向用同一时刻的地心方向示意，不代表两者当时同时工作。",
+          "翼角、车梯关节、支腿压缩、喷口倾角和设备安装位置均为示意。脚垫中心距对 4.8 m 的解释仍有歧义。",
+          "望远镜的真实非球面参数和准确镜距未公开在所用资料中。图中光线采用能在轴上聚焦的简化镜组，没有模拟折射、像差或探测效率。"
         ],
         "sources": [
           {
-            "title": "国家航天局 · 嫦娥三号两器分离与玉兔部署",
+            "title": "国家航天局 · 嫦娥三号探测器",
+            "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+          },
+          {
+            "title": "国家航天局 · 嫦娥三号着陆器与巡视器分离，玉兔号顺利抵达月面",
             "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+          },
+          {
+            "title": "孙泽洲等 · 嫦娥三号探测器的技术设计与成就",
+            "url": "https://doi.org/10.1360/092014-37"
+          },
+          {
+            "title": "柴洪友等 · 嫦娥三号着陆器结构分系统设计与实现",
+            "url": "https://doi.org/10.1360/092014-45"
+          },
+          {
+            "title": "叶培建等 · 中国月球探测器发展历程和经验初探",
+            "url": "https://doi.org/10.1360/N092014-00150"
+          },
+          {
+            "title": "嫦娥三号着陆器动力下降的制导导航与控制",
+            "url": "https://doi.org/10.1360/092014-43"
+          },
+          {
+            "title": "LROC · 从月轨识别着陆器与巡视器，LPSC 2014 摘要 1859",
+            "url": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/1859.pdf"
+          },
+          {
+            "title": "LROC · 月面探测器坐标与高程表，Chang’e 3 与 Yutu 分列",
+            "url": "https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf"
+          },
+          {
+            "title": "Feng 等 · 月基极紫外相机光学结构与地球等离子体层成像",
+            "url": "https://doi.org/10.1088/1674-4527/14/12/014"
+          },
+          {
+            "title": "Wang 等 · 月基紫外望远镜的光度定标，图 1 与表 1–3",
+            "url": "https://arxiv.org/abs/1412.3870"
+          },
+          {
+            "title": "Qi 等 · 月基紫外望远镜的指向与天文定位",
+            "url": "https://doi.org/10.1086/683850"
+          },
+          {
+            "title": "武汉大学学报 · 嫦娥三号月基光学望远镜的指向计算，表 1–4",
+            "url": "https://doi.org/10.13203/j.whugis20150162"
           }
         ]
       }
-    }
+    },
+    "studyQuestions": [
+      "悬梯下放和车轮驶离悬梯时，玉兔的重量分别经哪些部件传到月面？",
+      "着陆器的位置不变，为什么固定转镜后，恒星在半小时内仍会走过几十个像元？",
+      "若用视场中心校正指向，再与五颗恒星比对，还能检验哪些误差？"
+    ],
+    "dataProducts": [
+      {
+        "name": "望远镜星场的六个位置",
+        "description": "对照表 1 的像素和参考方向，按表 2、3 重算，再比较表 4 列出的方向。中心点不计作恒星。",
+        "url": "https://doi.org/10.13203/j.whugis20150162"
+      },
+      {
+        "name": "标准星光度定标",
+        "description": "在表 2、3 里按星名匹配观测和预期 AB 星等。保留同一颗星在不同时间的各次观测，检查两套光谱的零点差异。",
+        "url": "https://arxiv.org/abs/1412.3870"
+      },
+      {
+        "name": "着陆器与玉兔的月面坐标",
+        "description": "可分别查到两个目标在月面影像中的平均位置与不确定度。两点间距不能代替巡视器的实际行驶里程。",
+        "url": "https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf"
+      }
+    ]
   },
   {
     "id": "change-5",
@@ -33207,6 +33653,775 @@
         ]
       },
       "disclaimer": "根据飞行通报、工程论文与等比例展品绘制的触碰方案。坐标用于展示，未按飞行遥测复原姿态、接触几何或舱内布置。"
+    }
+  },
+  {
+    "id": "maven",
+    "name": "MAVEN · 火星大气与挥发物演化探测器",
+    "organization": "NASA / 科罗拉多大学博尔德分校 / 洛克希德·马丁",
+    "type": "火星高层大气与空间环境轨道探测器",
+    "status": "任务结束 · 2025 年 12 月 6 日失联，2026 年 6 月 3 日正式宣布",
+    "summary": "MAVEN 把两只磁强计分装在太阳翼的末端，让探头远离机身。2021 年 12 月 23 日，它在下降途中测到火星局地磁场转向。对照天问一号的太阳风记录与 MAVEN 的姿态，可以检查机身究竟转了多少。",
+    "dimensions": [
+      {
+        "label": "名义展开翼展",
+        "value": "约 11.43 米。另有两支等离子体探针伸至翼尖以外。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/about/spacecraft/"
+      },
+      {
+        "label": "机体与高增益天线",
+        "value": "宽 2.29 米、高 3.47 米，固定天线口径 2 米",
+        "sourceUrl": "https://science.nasa.gov/mission/maven/"
+      },
+      {
+        "label": "承力筒",
+        "value": "外径约 1.3 米，位于两块方形甲板之间",
+        "sourceUrl": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+      },
+      {
+        "label": "磁强计测点",
+        "value": "机体系坐标为 [0，±5.601，2.871] 米，两测点相距 11.202 米",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+      },
+      {
+        "label": "LPW 探头中心距",
+        "value": "12.68 米，两支约 7.1 米的伸杆相夹约 110.9°",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+      },
+      {
+        "label": "活动平台转轴交点",
+        "value": "机体系 [2.5887，0.2034，2.0655] 米，以运载器接口环外平面中心为原点",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+      }
+    ],
+    "publicData": [
+      {
+        "parameter": "发射",
+        "value": "2013-11-18，Atlas V 401 从卡纳维拉尔角发射",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "parameter": "火星捕获",
+        "value": "2014-09-22 02:24 UTC。NASA 任务页所列为美国东部夏令时 9 月 21 日 22:24。",
+        "sourceUrl": "https://science.nasa.gov/mission/maven/"
+      },
+      {
+        "parameter": "发射质量",
+        "value": "约 2454 千克，干质量约 809 千克，科学载荷约 65 千克",
+        "sourceUrl": "https://science.nasa.gov/mission/maven/"
+      },
+      {
+        "parameter": "科学载荷",
+        "value": "三套仪器包共 8 台科学仪器。极紫外监测单元 EUV 随 LPW 统计。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/"
+      },
+      {
+        "parameter": "固定太阳阵",
+        "value": "四块翼板，发电功率随位置等条件约为 1150 至 1700 瓦。两组锂离子电池各 55 安时。",
+        "sourceUrl": "https://lasp.colorado.edu/maven/about/spacecraft/"
+      },
+      {
+        "parameter": "大气溅射",
+        "value": "2025-05-29 介绍利用 SWIA、MAG 和 NGIMS 联合观测识别的高空氩原子溅射。",
+        "sourceUrl": "https://science.nasa.gov/missions/maven/nasas-maven-makes-first-observation-of-atmospheric-sputtering-at-mars/"
+      },
+      {
+        "parameter": "双星观测",
+        "value": "2021-12-23，天问一号测量上游太阳风，MAVEN 在火星感应磁层内测量局地磁场。",
+        "sourceUrl": "https://doi.org/10.1038/s41467-026-76861-1"
+      },
+      {
+        "parameter": "最后联系",
+        "value": "2025-12-06。火星遮挡后，地面站曾短暂收到低增益天线的微弱信号。",
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      },
+      {
+        "parameter": "宣布任务结束",
+        "value": "2026-06-03，此前已在火星轨道工作超过 11 年。",
+        "sourceUrl": "https://www.nasa.gov/news-release/nasa-says-farewell-to-maven-mars-mission-hosts-media-call-today/"
+      },
+      {
+        "parameter": "异常调查",
+        "value": "2026 年 7 月报告认为，飞行计算机重启后惯性测量单元输出错误角速率，可能导致不可恢复的翻滚。遥测不足以唯一确定原因。",
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      }
+    ],
+    "inference": [
+      {
+        "parameter": "将机身姿态固定后，磁场方位还会变化吗？",
+        "method": "逐个匹配论文图 2b 的 782 个 MAVEN 时刻。先用飞行姿态把磁场转回机体，再统一用第 356 条姿态投回火星太阳轨道坐标。固定姿态和实测方位最多差约 0.00268°，观测方位全段跨度约 84.36°。",
+        "assumptions": "统一采用 MSO 的 YZ 平面方位角，比较时保持每条样本的机体磁场分量不变，忽略姿态变化对仪器本身的潜在影响。",
+        "uncertainty": "这是坐标变换的敏感性试验。轨道高度从约 754 千米降至 212 千米，时间演化与空间变化仍难分开。",
+        "stage": "derived"
+      },
+      {
+        "parameter": "低空飞过时，紫外仪的天底口一定朝向盘面吗？",
+        "method": "把活动平台的实测姿态和 IUVS 开口中心轴变换到同一坐标系，用它与火星中心的角距对照火星视半径。第 626 至 627 条之间，天底口中心轴从参考盘面外转到盘面内。",
+        "assumptions": "取半径 3390 千米的火星球面，按同时刻的几何位置计算，忽略航天器内的米级偏移和地形。",
+        "uncertainty": "开口中心轴是固定几何参照。实际视向还取决于扫描镜和曝光记录，不能由这个交点断言仪器在拍摄。",
+        "stage": "derived"
+      }
+    ],
+    "limitations": [
+      "三维模型取 2021 年 12 月 23 日 23:07:54.488 UTC 的太阳翼和载荷平台方位。机身在展示空间的方向可手动旋转。",
+      "11.43 米指太阳翼方向的名义跨度。两只 MAG 的测点坐标、两只 LPW 的探头中心距与全机最长外廓各有不同含义。",
+      "任务结束日期与最后接收信号的日期相隔近半年。调查委员会认为探测器可能仍完整在轨，未把估算的衰减年限当作坠落时刻。"
+    ],
+    "sources": [
+      {
+        "title": "NASA Science · MAVEN 使命、时间轴与仪器统计",
+        "url": "https://science.nasa.gov/mission/maven/"
+      },
+      {
+        "title": "LASP · 飞行器总体尺寸、发射质量与电源",
+        "url": "https://lasp.colorado.edu/maven/about/spacecraft/"
+      },
+      {
+        "title": "NASA · MAVEN 发射手册，印刷页 24–26",
+        "url": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "title": "NASA · 主承力结构总装记录，2011 年",
+        "url": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+      },
+      {
+        "title": "Jakosky 等 · MAVEN 任务综述，图 6–10",
+        "url": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "title": "MAVEN Navigation Overview · AAS 16-237，第 2 页",
+        "url": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf"
+      },
+      {
+        "title": "NASA / JPL · 2026 年 7 月异常调查终报，第 1、3、6、7 章",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      },
+      {
+        "title": "LASP · 三套仪器包与设备归属",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/"
+      },
+      {
+        "title": "Connerney 等 · MAVEN 磁场仪器，图 7 与图 10–12",
+        "url": "https://doi.org/10.1007/s11214-015-0169-4"
+      },
+      {
+        "title": "Andersson 等 · LPW 伸杆与探针，图 5",
+        "url": "https://doi.org/10.1007/s11214-015-0194-3"
+      },
+      {
+        "title": "NASA / JPL NAIF · MAVEN 机体、太阳翼与传感器坐标核 v11",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+      },
+      {
+        "title": "NASA / JPL NAIF · 结构位置核 v12 说明，单位为米",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+      },
+      {
+        "title": "NASA / JPL NAIF · 天线和科学仪器视场核目录",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/ik/"
+      },
+      {
+        "title": "NASA PDS · MAVEN SPICE 数据集及姿轨核",
+        "url": "https://doi.org/10.17189/1520434"
+      },
+      {
+        "title": "McClintock 等 · 紫外成像光谱仪，图 7、9 与表 3",
+        "url": "https://lasp.colorado.edu/maven/files/2014/10/MAVEN_IUVS.pdf"
+      },
+      {
+        "title": "LASP · 热离子和超热离子成分分析仪",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
+      },
+      {
+        "title": "LASP · 中性气体与离子质谱仪",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/ngims/"
+      },
+      {
+        "title": "LASP · 太阳风离子分析仪",
+        "url": "https://lasp.colorado.edu/maven/science/instrument-package/swia/"
+      },
+      {
+        "title": "NASA PDS · MAVEN MAG 数据格式说明，第 34、35、43 页",
+        "url": "https://pds-ppi.igpp.ucla.edu/data/maven-mag-calibrated/document/MAVEN_MAG_SIS_20170512c.pdf"
+      },
+      {
+        "title": "Connerney · MAG L2 火星太阳轨道坐标分量，ss1s 产品",
+        "url": "https://doi.org/10.17189/1414251"
+      },
+      {
+        "title": "Connerney · MAG L2 载荷坐标分量，pl1s 产品",
+        "url": "https://doi.org/10.17189/1414249"
+      },
+      {
+        "title": "林仁桐等 · 天问一号与 MAVEN 的磁场联合观测，图 2",
+        "url": "https://doi.org/10.1038/s41467-026-76861-1"
+      },
+      {
+        "title": "NASA · 三台仪器如何检出氩原子溅射",
+        "url": "https://science.nasa.gov/missions/maven/nasas-maven-makes-first-observation-of-atmospheric-sputtering-at-mars/"
+      },
+      {
+        "title": "NASA · 2026 年 6 月 3 日宣布 MAVEN 任务结束",
+        "url": "https://www.nasa.gov/news-release/nasa-says-farewell-to-maven-mars-mission-hosts-media-call-today/"
+      }
+    ],
+    "verifiedOn": "2026-12-27",
+    "year": 2013,
+    "country": "美国",
+    "family": "深空探测器",
+    "mission": "火星高层大气逃逸、太阳风相互作用及地表通信中继",
+    "history": [
+      "MAVEN 于 2013 年 11 月升空。十个月后，六台主推力器点火约 33 分钟，探测器进入环火轨道。它可以按计划降低近火点，进入密度更大的高层大气。向上折起的外翼有助于飞行器在稀薄气流中保持稳定。",
+      "2021 年 12 月，天问一号和 MAVEN 分居太阳风上游和火星感应磁层内，第一次转向和局地响应可以放在同一条时间轴上比较。另一次跨年度研究结合离子速度、磁场和高空氩的分布，识别出高能粒子碰撞把氩原子从大气中击出的过程。",
+      "2025 年 12 月 6 日，地面站在火星遮挡结束后收到很弱的低增益天线信号，随后失去联系。NASA 于 2026 年 6 月 3 日宣布任务结束。7 月发布的调查报告分析了异常重启、惯性测量单元失效等可能经过，并指出可用遥测不足。"
+    ],
+    "systems": [
+      {
+        "name": "方形甲板与四处设备舱",
+        "function": "两块复合材料蜂窝板围绕中心筒。总装时四个敞口便于装入设备，在轨靠多层隔热毯和散热面控制温度。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      },
+      {
+        "name": "承力筒与运载器接口",
+        "function": "直径约 1.3 米的中心筒承受主要轴向载荷。筒外的加强板把载荷分配给上下甲板。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+      },
+      {
+        "name": "中央肼箱与氦气瓶",
+        "function": "推进剂装在中心筒内的肼箱中。侧舱的高压氦气瓶维持供给压力，图中细管仅标示连接关系。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "name": "电池与惯性测量单元",
+        "function": "两套 55 安时锂离子电池支持阴影段供电。惯性测量单元向姿态控制系统提供角速率。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "name": "四台反作用飞轮",
+        "function": "四只飞轮排成四棱锥形。改变轮速给机身施加控制力矩，积累的角动量由小推力器卸除。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "name": "捕获、修轨与姿控喷口",
+        "function": "六台主推力器共同完成火星捕获。环火后隔离主推进支路，另由修轨和姿控喷口分别改变轨道与卸载飞轮。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+      },
+      {
+        "name": "固定式鸥翼太阳阵",
+        "function": "两块内翼与甲板平行，两块外翼各向天线侧上折 20°。大气深潜时，这种外形有助于保持气动稳定。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf"
+      },
+      {
+        "name": "固定高增益天线",
+        "function": "2 米反射天线固定在机身上。要把主波束移向地球，航天器整体就要跟着转动。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://science.nasa.gov/mission/maven/"
+      },
+      {
+        "name": "低增益天线与 Electra 中继",
+        "function": "前后两副低增益天线承担较宽角域的对地通信。另有独立的 UHF 链路与火星表面设备交换数据。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+      },
+      {
+        "name": "MAG 主探头与屏蔽罩",
+        "function": "+Y 侧翼尖安放主探头，距机体中面 5.601 米。屏蔽罩外覆铜箔和聚酰亚胺胶带，底下是双环芯磁通门。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+      },
+      {
+        "name": "双环芯与嵌套反馈线圈",
+        "function": "每个环芯可测量所在平面的两个分量。两个平面正交，三轴磁强计因此可以只用两个环芯。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+      },
+      {
+        "name": "MAG 副探头",
+        "function": "−Y 侧的副探头与主探头分居机身两侧，结构核给出的两测点间距为 11.202 米。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+      },
+      {
+        "name": "LPW 弹性伸杆",
+        "function": "两支卷带式伸杆各展开约 7.1 米。两杆相夹约 110.9°，使两支探针不易同时进入器体阴影或尾流。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+      },
+      {
+        "name": "朗缪尔探针与前置放大器",
+        "function": "圆柱探针的有效长度 40 厘米、直径 6.35 毫米。扫描偏压可研究电子密度和温度，另一工作方式用于测量等离子体波。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+      },
+      {
+        "name": "太阳风电子分析仪 SWEA",
+        "function": "电子分析仪通过独立伸杆远离机身，降低器体充电对低能电子轨迹的影响。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "name": "太阳风离子分析仪 SWIA",
+        "function": "视场前向沿机体 +Z，测量太阳风和磁鞘离子的速度分布。结合磁强计数据，可估计太阳风电场方向。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/swia/"
+      },
+      {
+        "name": "太阳极紫外监测器 EUV",
+        "function": "三个通道跟踪太阳辐照变化，帮助识别火星高层大气接受的外部能量输入。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/ik/"
+      },
+      {
+        "name": "太阳高能粒子望远镜 SEP",
+        "function": "两组粒子望远镜分装在 +X 端的两个角上。每组都沿相反方向观察高能离子与电子。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+      },
+      {
+        "name": "双轴活动载荷平台 APP",
+        "function": "IUVS、NGIMS 与 STATIC 共用活动平台，能在机身保持对日或对地姿态时另选观测方向。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+      },
+      {
+        "name": "紫外成像光谱仪 IUVS",
+        "function": "临边口和天底口共用一台光谱仪。扫描镜选择入光方向，观测大气分层、极光和行星盘面。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://lasp.colorado.edu/maven/files/2014/10/MAVEN_IUVS.pdf"
+      },
+      {
+        "name": "中性气体与离子质谱仪 NGIMS",
+        "function": "四极杆质谱仪测量中性气体和离子的成分与同位素，质量范围为 2 至 150 道尔顿。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/ngims/"
+      },
+      {
+        "name": "热离子和超热离子成分分析仪 STATIC",
+        "function": "静电分析器与飞行时间段配合，区分低空电离层离子和向外逃逸的高能离子。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
+      }
+    ],
+    "studyQuestions": [
+      "为什么外翼折起 20° 后，两只磁强计测得的量仍能转到同一坐标系？",
+      "把 782 条样本都按同一姿态重算，局地磁场的转向还能用机身转动解释吗？",
+      "高增益天线和太阳阵都固定时，哪些仪器还可独立调整视向？"
+    ],
+    "dataProducts": [
+      {
+        "name": "MAG 秒级磁场 · Sun-State",
+        "description": "ss1s 表把 +Y 主探头的磁场和轨道位置放到火星太阳轨道坐标系。按年、年积日和毫秒查找 2021 年第 357 日的相应记录。",
+        "url": "https://doi.org/10.17189/1414251"
+      },
+      {
+        "name": "MAG 秒级磁场 · Payload",
+        "description": "pl1s 产品的磁场分量在机体系中，但位置分量的 PDS4 标签写明为 J2000。用不同旋转矩阵分别核对两者。",
+        "url": "https://doi.org/10.17189/1414249"
+      },
+      {
+        "name": "MAVEN SPICE 姿轨资料",
+        "description": "轨道位置用 SPK，机体和活动平台姿态用 CK，结构点、标称轴线和开口则由结构位置核、坐标核和视场核共同约束。",
+        "url": "https://doi.org/10.17189/1520434"
+      }
+    ],
+    "model": {
+      "kind": "probe",
+      "height": 3.47,
+      "diameter": 2.29,
+      "boosters": 0,
+      "stages": 1,
+      "solarPanels": 4,
+      "antennas": 4,
+      "color": "#42586d",
+      "parts": [
+        {
+          "id": "body",
+          "name": "方形甲板与四处设备舱",
+          "description": "两块复合材料蜂窝板围绕中心筒。总装时四个敞口便于装入设备，在轨靠多层隔热毯和散热面控制温度。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+        },
+        {
+          "id": "separation",
+          "name": "承力筒与运载器接口",
+          "description": "直径约 1.3 米的中心筒承受主要轴向载荷。筒外的加强板把载荷分配给上下甲板。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+        },
+        {
+          "id": "tank",
+          "name": "中央肼箱与氦气瓶",
+          "description": "推进剂装在中心筒内的肼箱中。侧舱的高压氦气瓶维持供给压力，图中细管仅标示连接关系。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+        },
+        {
+          "id": "avionics",
+          "name": "电池与惯性测量单元",
+          "description": "两套 55 安时锂离子电池支持阴影段供电。惯性测量单元向姿态控制系统提供角速率。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+        },
+        {
+          "id": "wheels",
+          "name": "四台反作用飞轮",
+          "description": "四只飞轮排成四棱锥形。改变轮速给机身施加控制力矩，积累的角动量由小推力器卸除。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+        },
+        {
+          "id": "propulsion",
+          "name": "捕获、修轨与姿控喷口",
+          "description": "六台主推力器共同完成火星捕获。环火后隔离主推进支路，另由修轨和姿控喷口分别改变轨道与卸载飞轮。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+        },
+        {
+          "id": "solar",
+          "name": "固定式鸥翼太阳阵",
+          "description": "两块内翼与甲板平行，两块外翼各向天线侧上折 20°。大气深潜时，这种外形有助于保持气动稳定。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf"
+        },
+        {
+          "id": "antenna",
+          "name": "固定高增益天线",
+          "description": "2 米反射天线固定在机身上。要把主波束移向地球，航天器整体就要跟着转动。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://science.nasa.gov/mission/maven/"
+        },
+        {
+          "id": "relay",
+          "name": "低增益天线与 Electra 中继",
+          "description": "前后两副低增益天线承担较宽角域的对地通信。另有独立的 UHF 链路与火星表面设备交换数据。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+        },
+        {
+          "id": "mag",
+          "name": "MAG 主探头与屏蔽罩",
+          "description": "+Y 侧翼尖安放主探头，距机体中面 5.601 米。屏蔽罩外覆铜箔和聚酰亚胺胶带，底下是双环芯磁通门。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+        },
+        {
+          "id": "mag-core",
+          "name": "双环芯与嵌套反馈线圈",
+          "description": "每个环芯可测量所在平面的两个分量。两个平面正交，三轴磁强计因此可以只用两个环芯。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+        },
+        {
+          "id": "mag-my",
+          "name": "MAG 副探头",
+          "description": "−Y 侧的副探头与主探头分居机身两侧，结构核给出的两测点间距为 11.202 米。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+        },
+        {
+          "id": "lpw",
+          "name": "LPW 弹性伸杆",
+          "description": "两支卷带式伸杆各展开约 7.1 米。两杆相夹约 110.9°，使两支探针不易同时进入器体阴影或尾流。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+        },
+        {
+          "id": "lpw-tip",
+          "name": "朗缪尔探针与前置放大器",
+          "description": "圆柱探针的有效长度 40 厘米、直径 6.35 毫米。扫描偏压可研究电子密度和温度，另一工作方式用于测量等离子体波。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+        },
+        {
+          "id": "swea",
+          "name": "太阳风电子分析仪 SWEA",
+          "description": "电子分析仪通过独立伸杆远离机身，降低器体充电对低能电子轨迹的影响。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+        },
+        {
+          "id": "swia",
+          "name": "太阳风离子分析仪 SWIA",
+          "description": "视场前向沿机体 +Z，测量太阳风和磁鞘离子的速度分布。结合磁强计数据，可估计太阳风电场方向。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/swia/"
+        },
+        {
+          "id": "euv",
+          "name": "太阳极紫外监测器 EUV",
+          "description": "三个通道跟踪太阳辐照变化，帮助识别火星高层大气接受的外部能量输入。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/ik/"
+        },
+        {
+          "id": "sep",
+          "name": "太阳高能粒子望远镜 SEP",
+          "description": "两组粒子望远镜分装在 +X 端的两个角上。每组都沿相反方向观察高能离子与电子。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+        },
+        {
+          "id": "app",
+          "name": "双轴活动载荷平台 APP",
+          "description": "IUVS、NGIMS 与 STATIC 共用活动平台，能在机身保持对日或对地姿态时另选观测方向。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+        },
+        {
+          "id": "iuvs",
+          "name": "紫外成像光谱仪 IUVS",
+          "description": "临边口和天底口共用一台光谱仪。扫描镜选择入光方向，观测大气分层、极光和行星盘面。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://lasp.colorado.edu/maven/files/2014/10/MAVEN_IUVS.pdf"
+        },
+        {
+          "id": "ngims",
+          "name": "中性气体与离子质谱仪 NGIMS",
+          "description": "四极杆质谱仪测量中性气体和离子的成分与同位素，质量范围为 2 至 150 道尔顿。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/ngims/"
+        },
+        {
+          "id": "static",
+          "name": "热离子和超热离子成分分析仪 STATIC",
+          "description": "静电分析器与飞行时间段配合，区分低空电离层离子和向外逃逸的高能离子。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
+        }
+      ],
+      "disclaimer": "模型以米为单位。结构核给出主要参照点，天线支撑、仪器外壳、线圈和舱内布置按论文与工程照片简化。构型用于辨认观测方向，不能替代装配图或飞行遥测。",
+      "review": {
+        "id": "maven",
+        "configuration": "2021-12-23 23:07:54.488 UTC 的环火构型。按结构位置核 v12 和坐标核 v11 复原固定天线、磁强计和转轴位置。用飞行姿态核设置活动平台方向。",
+        "reviewedOn": "2026-12-27",
+        "changes": [
+          "两只翼尖磁强计采用独立安装轴。主探头可移开屏蔽外壳查看双环芯。",
+          "对照仪器图纸区分 LPW 的长伸杆、前置放大器和 40 厘米有效探针。",
+          "把 NGIMS、IUVS 和 STATIC 放在同一副双轴活动平台上。以轨道位置检验紫外开口指向。",
+          "用带缺口的加强板、中心筒、主贮箱和四个飞轮表现敞开式舱体。"
+        ],
+        "features": [
+          {
+            "partId": "body",
+            "title": "方形甲板与四处设备舱",
+            "detail": "沿甲板看，太阳翼和天线都与机身固定。遮光膜用深色褶面表示，开舱时可见中心筒、设备架和飞轮。",
+            "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+          },
+          {
+            "partId": "separation",
+            "title": "承力筒与运载器接口",
+            "detail": "分离环外平面中心是结构位置的坐标原点。燃料消耗会移动质心，因此不能把这个点当作轨道质心。",
+            "sourceUrl": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+          },
+          {
+            "partId": "tank",
+            "title": "中央肼箱与氦气瓶",
+            "detail": "主箱容量约 1640 千克。旁边的小瓶和增压管并非另一种推进剂，未按实测液位绘制。",
+            "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+          },
+          {
+            "partId": "avionics",
+            "title": "电池与惯性测量单元",
+            "detail": "分层电源箱、惯性测量单元与线束按功能布置。2026 年调查报告分析了重启后角速率异常的可能性，未确定唯一根因。",
+            "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+          },
+          {
+            "partId": "wheels",
+            "title": "四台反作用飞轮",
+            "detail": "任务综述的总装照可辨认一个敞开的飞轮舱。看四根不同朝向的转轴，模型不计算单轮故障后的控制能力。",
+            "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+          },
+          {
+            "partId": "propulsion",
+            "title": "捕获、修轨与姿控喷口",
+            "detail": "按调查报告图 3-3 表示环火时使用的 4 台修轨和 8 台姿控推力器。导航论文列出全机 6 台修轨推力器，图中未补画其余两台。",
+            "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+          },
+          {
+            "partId": "solar",
+            "title": "固定式鸥翼太阳阵",
+            "detail": "翻到背面看返回导线。回流与正面电池串反向，目的是减小电流在翼尖磁强计附近产生的磁场。",
+            "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf"
+          },
+          {
+            "partId": "antenna",
+            "title": "固定高增益天线",
+            "detail": "参考时刻 +Z 轴与地心几何方向相差约 0.00123°。若计入发射光行时和光行差，角距约 0.01043°。几何对准不能确认当时有下传。",
+            "sourceUrl": "https://science.nasa.gov/mission/maven/"
+          },
+          {
+            "partId": "relay",
+            "title": "低增益天线与 Electra 中继",
+            "detail": "两副低增益天线轴相反。UHF 天线转向机腹，轴线采用视场核。不同频段能否建立链路仍需各自的服务时段和链路预算。",
+            "sourceUrl": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+          },
+          {
+            "partId": "mag",
+            "title": "MAG 主探头与屏蔽罩",
+            "detail": "MAG 的 OB 表示 +Y 主探头。臂长取仪器论文的 0.66 米，探头坐标用结构核，复算页按 UTC 查对其秒级磁场产品。",
+            "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+          },
+          {
+            "partId": "mag-core",
+            "title": "双环芯与嵌套反馈线圈",
+            "detail": "移开主探头罩，辨认两套相互垂直的环芯、各自的嵌套线圈、隔热支脚与电路板。线圈根数、匝数和板上器件是示意。",
+            "sourceUrl": "https://doi.org/10.1007/s11214-015-0169-4"
+          },
+          {
+            "partId": "mag-my",
+            "title": "MAG 副探头",
+            "detail": "早期软件把副探头称为 IB，两只实际都在翼尖。姿态板可将主探头向量投到这副坐标轴，不能据此计算两侧环境磁场的差。",
+            "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+          },
+          {
+            "partId": "lpw",
+            "title": "LPW 弹性伸杆",
+            "detail": "从机背看，长杆同时偏离三个机体轴。轴线来自坐标核，安装起点由两端 12.68 米的探头中心距约束。",
+            "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+          },
+          {
+            "partId": "lpw-tip",
+            "title": "朗缪尔探针与前置放大器",
+            "detail": "沿细杆向外，先后出现导电端件、前置放大器和细长的感应电极。末端直径按真实比例保留。",
+            "sourceUrl": "https://doi.org/10.1007/s11214-015-0194-3"
+          },
+          {
+            "partId": "swea",
+            "title": "太阳风电子分析仪 SWEA",
+            "detail": "环形入口与 16 个方位分区沿仪器对称轴布置。采用展开构型的名义姿态，不模拟带电粒子在局地电势中的具体轨迹。",
+            "sourceUrl": "https://doi.org/10.1007/s11214-015-0139-x"
+          },
+          {
+            "partId": "swia",
+            "title": "太阳风离子分析仪 SWIA",
+            "detail": "观察仪器侧置的对称轴。前向视场中心和这根轴正交，不能把顶盖的法向当作太阳风来向。",
+            "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/swia/"
+          },
+          {
+            "partId": "euv",
+            "title": "太阳极紫外监测器 EUV",
+            "detail": "按坐标核给出的实际微小偏转对齐光度计。该单元随 LPW 一起统计，模型单列是为了对比它和长探针的安装位置。",
+            "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/ik/"
+          },
+          {
+            "partId": "sep",
+            "title": "太阳高能粒子望远镜 SEP",
+            "detail": "两组前向轴分别朝 +Z 与 ±Y 之间倾斜 45°。它们与外翼 20° 的倾角属于不同安装约束。",
+            "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+          },
+          {
+            "partId": "app",
+            "title": "双轴活动载荷平台 APP",
+            "detail": "两转轴交于机体系坐标 [2.5887，0.2034，2.0655] 米。支架姿态由相同时刻的内、外框姿态核合成。",
+            "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+          },
+          {
+            "partId": "iuvs",
+            "title": "紫外成像光谱仪 IUVS",
+            "detail": "两开口标称角宽分别为 12.5° × 24° 和 12.5° × 60°。姿态板重算中心轴是否穿过火星盘面，不推断当时实际的扫镜方向。",
+            "sourceUrl": "https://lasp.colorado.edu/maven/files/2014/10/MAVEN_IUVS.pdf"
+          },
+          {
+            "partId": "ngims",
+            "title": "中性气体与离子质谱仪 NGIMS",
+            "detail": "重点看活动平台侧面的采样入口。开放源的名义接受半角为 8°。指向需随轨道位置变化，不能假定始终迎向来流。",
+            "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/ngims/"
+          },
+          {
+            "partId": "static",
+            "title": "热离子和超热离子成分分析仪 STATIC",
+            "detail": "看平台另一端的环形入口。模型将对称轴和前向方位分开，展示静电分析与飞行时间测量的先后关系。",
+            "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
+          }
+        ],
+        "uncertainties": [
+          "名义对准矩阵取 SPICE 实际启用的定义。姿态核不记录每一次科学曝光、通信通断或结构微小挠曲。",
+          "位置核只给部分仪器参照点。太阳翼铰链位置、LPW 安装座和设备壳体按测点间距及总装图估计。",
+          "图中 4 台修轨喷口取自任务结束调查报告的轨道运行示意。导航论文列 6 台，未据此推断其余两台的安装方位。",
+          "双环芯平面和嵌套线圈用于解释三轴测量，未按生产线圈匝数、标定系数或实际磁偏置绘制。"
+        ],
+        "sources": [
+          {
+            "title": "NASA Science · MAVEN 使命、时间轴与仪器统计",
+            "url": "https://science.nasa.gov/mission/maven/"
+          },
+          {
+            "title": "LASP · 飞行器总体尺寸、发射质量与电源",
+            "url": "https://lasp.colorado.edu/maven/about/spacecraft/"
+          },
+          {
+            "title": "NASA · MAVEN 发射手册，印刷页 24–26",
+            "url": "https://lasp.colorado.edu/maven/files/2011/02/MAVEN_PressKit_Final.pdf"
+          },
+          {
+            "title": "NASA · 主承力结构总装记录，2011 年",
+            "url": "https://science.nasa.gov/photojournal/primary-structure-for-maven-spacecraft/"
+          },
+          {
+            "title": "Jakosky 等 · MAVEN 任务综述，图 6–10",
+            "url": "https://doi.org/10.1007/s11214-015-0139-x"
+          },
+          {
+            "title": "MAVEN Navigation Overview · AAS 16-237，第 2 页",
+            "url": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf"
+          },
+          {
+            "title": "NASA / JPL · 2026 年 7 月异常调查终报，第 1、3、6、7 章",
+            "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf"
+          },
+          {
+            "title": "LASP · 三套仪器包与设备归属",
+            "url": "https://lasp.colorado.edu/maven/science/instrument-package/"
+          },
+          {
+            "title": "Connerney 等 · MAVEN 磁场仪器，图 7 与图 10–12",
+            "url": "https://doi.org/10.1007/s11214-015-0169-4"
+          },
+          {
+            "title": "Andersson 等 · LPW 伸杆与探针，图 5",
+            "url": "https://doi.org/10.1007/s11214-015-0194-3"
+          },
+          {
+            "title": "NASA / JPL NAIF · MAVEN 机体、太阳翼与传感器坐标核 v11",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/fk/maven_v11.tf"
+          },
+          {
+            "title": "NASA / JPL NAIF · 结构位置核 v12 说明，单位为米",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt"
+          },
+          {
+            "title": "NASA / JPL NAIF · 天线和科学仪器视场核目录",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/ik/"
+          },
+          {
+            "title": "NASA PDS · MAVEN SPICE 数据集及姿轨核",
+            "url": "https://doi.org/10.17189/1520434"
+          },
+          {
+            "title": "McClintock 等 · 紫外成像光谱仪，图 7、9 与表 3",
+            "url": "https://lasp.colorado.edu/maven/files/2014/10/MAVEN_IUVS.pdf"
+          },
+          {
+            "title": "LASP · 热离子和超热离子成分分析仪",
+            "url": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
+          },
+          {
+            "title": "LASP · 中性气体与离子质谱仪",
+            "url": "https://lasp.colorado.edu/maven/science/instrument-package/ngims/"
+          },
+          {
+            "title": "LASP · 太阳风离子分析仪",
+            "url": "https://lasp.colorado.edu/maven/science/instrument-package/swia/"
+          }
+        ]
+      }
     }
   }
 ]
