@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react'
 import { ChevronLeft, ChevronRight, LocateFixed } from 'lucide-react'
 import {
@@ -40,6 +41,7 @@ function Disk({ a, v, change, m }: Props & { m: Mosaic }) {
   )
   useEffect(() => put(canvas.current, out), [out])
   function key(e: KeyboardEvent) {
+    if (!canUseNavigationKey(e)) return
     const step = e.shiftKey ? 15 : 1
     let x = u,
       w = y

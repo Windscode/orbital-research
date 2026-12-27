@@ -103,5 +103,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.06451612903225806 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.06451612903225806,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 124 m。换算时将模型长度乘以 124 再除以 8。",
+    "limit": "采用 124 m 设计约数。公开表中的 124.4 m 属另一种列值，未用于本模型缩放。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "SpaceX · 2026 年 6 月 5 日公开说明书，Starship Overview",
+    "sourceUrl": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf#page=111",
+    "configuration": "Starship V3 · 72 m Super Heavy 与 52 m 飞船 · 设计取整值"
+  }
 }

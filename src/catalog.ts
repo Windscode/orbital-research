@@ -12,6 +12,7 @@ import type {
   Vehicle,
 } from './types'
 import { cachedResource } from './cachedResource'
+import { directoryStyles } from './directoryStyles'
 import type { ResearchMedia } from './media'
 import type { BenchTool, LessonDirectory, ToolCard } from './directoryData'
 import {
@@ -85,6 +86,7 @@ const slices = {
       import('./KnowledgeDirectory'),
       import('./ReadingWorkspace'),
       import('./StudyArchive'),
+      directoryStyles('lessonIndex'),
     ])
     return { lessonIndex: cards.default }
   }),
@@ -93,6 +95,7 @@ const slices = {
       import('virtual:orbital-tool-index'),
       import('./ResearchHub'),
       import('./ResourceDirectory'),
+      directoryStyles('toolIndex'),
     ])
     return { toolIndex: cards.default }
   }),
@@ -101,6 +104,7 @@ const slices = {
       import('virtual:orbital-bench-tools'),
       import('./ResearchHub'),
       import('./SoftwareFieldDesk'),
+      directoryStyles('benchTools'),
     ])
     return { benchTools: tools.default }
   }),
@@ -116,6 +120,7 @@ const slices = {
     const [data] = await Promise.all([
       import('../research/knowledge-graph.json'),
       import('./KnowledgeMap'),
+      directoryStyles('graph'),
     ])
     return { graph: data.default as KnowledgeGraphData }
   }),

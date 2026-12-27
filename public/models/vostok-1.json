@@ -185,5 +185,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.keldysh.ru/papers/2025/prep2025_15.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1.31 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1.31,
+    "basis": "返回舱含热防护层的外径为 2.3 m。",
+    "limit": "设备舱天线伸出舱体。整体包围盒不能代替不含天线的船长。",
+    "builder": "src/crew/vostok.ts",
+    "sourceTitle": "NASA · 切尔托克《火箭与人》第三卷，东方一号实飞参数",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/04/636007main_RocketsPeopleVolume3-ebook.pdf",
+    "configuration": "东方一号 · 3КА № 3，1961 年 4 月 12 日在轨，TDU-1 制动前"
+  }
 }

@@ -1,5 +1,8 @@
 import MissionBulletinLog from './MissionBulletinLog'
-import SourceAccessReview, { AccessLine } from './SourceAccessReview'
+import SourceAccessReview, {
+  AccessLine,
+  SourceEvidence,
+} from './SourceAccessReview'
 import { readSavedList, toggleSavedList } from './savedLists'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -203,7 +206,15 @@ export default function IntelligenceHub({
       <header className="id-mast">
         <div>
           <span>Mission Journal</span>
-          <h1>{tab==='sources'?'情报来源库':tab==='missions'?'任务沿革':tab==='maintenance'?'情报资料维护':'研究情报'}</h1>
+          <h1>
+            {tab === 'sources'
+              ? '情报来源库'
+              : tab === 'missions'
+                ? '任务沿革'
+                : tab === 'maintenance'
+                  ? '情报资料维护'
+                  : '研究情报'}
+          </h1>
         </div>
         <div className="id-edition">
           <span>档案更新</span>
@@ -253,7 +264,8 @@ export default function IntelligenceHub({
       ) : tab === 'sources' ? (
         <>
           <SourceFlow
-            matches={filtered} open={select}
+            matches={filtered}
+            open={select}
             type={sourceType}
             role={role}
             choose={(type, role) => update({ type, role, source: '' })}
@@ -427,7 +439,7 @@ export default function IntelligenceHub({
                     <strong>{selected.cadence}</strong>
                   </div>
                   <div>
-                    <span>本轮核查方式</span>
+                    <span>主入口可读范围</span>
                     <strong>
                       {verificationLabels[selected.verification.method]}
                     </strong>
@@ -437,6 +449,9 @@ export default function IntelligenceHub({
                     <strong>{selected.reviewedOn}</strong>
                   </div>
                 </div>
+                {selected.verification.links && (
+                  <SourceEvidence source={selected} />
+                )}
                 <div className="source-topics">
                   {selected.topics.map((t) => (
                     <button
@@ -489,10 +504,21 @@ export default function IntelligenceHub({
                   </ul>
                 </section>
                 <section className="source-access">
-                  <h3>访问与核查记录</h3>
+                  <h3>
+                    {selected.verification.links
+                      ? '自动巡查记录'
+                      : '访问与核查记录'}
+                  </h3>
                   <AccessLine id={selected.id} />
-                  <p>{selected.accessNote}</p>
-                  <p>{selected.verification.note}</p>
+                  {!selected.verification.links && (
+                    <>
+                      <p>{selected.accessNote}</p>
+                      {selected.accessNote.trim() !==
+                        selected.verification.note.trim() && (
+                        <p>{selected.verification.note}</p>
+                      )}
+                    </>
+                  )}
                 </section>
                 {linked.length > 0 && (
                   <section className="source-linked">

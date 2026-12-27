@@ -100,5 +100,20 @@
       "sourceUrl": "https://jdse.bit.edu.cn/sktcxb/article/doi/10.3724/j.issn.2096-9287.2026.20250127?viewType=HTML",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "两面天线的口径",
+      "unitsPerMetre": 1
+    },
+    "basis": "两面天线的模型半径分别为 2.1 和 0.3，对应约 4.2 m 与 0.6 m 口径。",
+    "limit": "两副天线仅约束口径和 7∶1 比例。展开角、舱体、支臂与太阳翼均为示意。",
+    "builder": "src/lunarMissions.ts",
+    "sourceTitle": "央视新闻客户端 / 京报网 · 两副天线与科学仪器",
+    "sourceUrl": "https://news.bjd.com.cn/2024/03/20/10725955.shtml",
+    "configuration": "嫦娥六号任务阶段 · 环月大椭圆轨道，伞天线展开"
+  }
 }

@@ -189,5 +189,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/Artemis%20II_Preliminary%20Science%20Report.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.44 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.44,
+    "basis": "发射逃逸塔分离后，乘员舱与服务舱组合约 7.9 m。",
+    "limit": "翼端相机和薄壁外形为辨识性示意。翼面转角会改变外包宽度。",
+    "builder": "src/crew/orionService.ts",
+    "sourceTitle": "NASA · Orion By the Numbers（2026）",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf",
+    "configuration": "阿耳忒弥斯 2 号 · Integrity，2026 年 4 月，乘员舱与欧洲服务舱相连，四翼展开"
+  }
 }

@@ -294,5 +294,16 @@
       "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.46 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.46,
+    "basis": "展开遮阳裙外径约 10 m。",
+    "limit": "入瞳和焦面参照公开几何。镜位、折转段和机械厚度有近似。",
+    "builder": "src/gaiaModel.ts",
+    "sourceTitle": "ESA · 十二片折叠遮阳翼及地面展开试验",
+    "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings",
+    "configuration": "科学扫描期 · 双视场、十镜与共用焦面"
+  }
 }

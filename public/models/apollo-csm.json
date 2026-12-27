@@ -151,5 +151,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.6 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.6,
+    "basis": "指令舱底径 12 ft 10 in。指令舱与服务舱使用相同缩放。",
+    "limit": "测底径时避开外突的防热层接缝和附件。内部设备只表示分区。",
+    "builder": "src/crew/columbia.ts",
+    "sourceTitle": "NASA · Apollo 11 Press Kit，1969-07-06，印刷第 86–93 页",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf",
+    "configuration": "阿波罗 11 号 · 哥伦比亚号 CSM-107，1969 年 7 月 20 日月轨分离后，探杆在位"
+  }
 }

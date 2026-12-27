@@ -273,6 +273,7 @@ let ready = true
 const Viewer = compile('VehicleExplorer.tsx')({
   react: hooks,
   './CabinView': cabin,
+  './ModelScaleNote': loadTypeScript('src/ModelScaleNote.tsx'),
   './AssetDownload': noop,
   './assetUrl': { assetUrl: filename => filename },
   './MediaContext': { useMediaViewer: () => noop },
@@ -295,6 +296,14 @@ function tree(id, extra) {
   return nodes
 }
 const canvasProps = nodes => nodes.find(n => n.props.className === 'model-canvas').props
+for (const id of ['iss', 'landsat-1', 'kepler', 'tess']) {
+  const entry = tree(id).find(n => n.props.className === 'model-scale-link')
+  assert.equal(entry.type, 'button')
+  assert.equal(entry.props.type, 'button')
+  assert.equal(typeof entry.props.onClick, 'function')
+  const { modelScale, scaleLabel } = source('modelUnits')
+  assert(entry.props.children.includes(scaleLabel(modelScale(id))))
+}
 const iss = tree('iss', {
   initialPart: 'irosa-2023', initialSpot: 'wing-1b', initialAssembly: 'power-2023',
 })

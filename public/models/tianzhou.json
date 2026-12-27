@@ -132,5 +132,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "翼尖在两侧各距中心 7.45 m，展开宽度 14.9 m。",
+    "limit": "只约束公开的全长、舱径和翼展。货架、支管和仪器安装站位为示意。",
+    "builder": "src/ferryModels.ts",
+    "sourceTitle": "中国载人航天工程 · 天舟一号的尺寸与运输能力",
+    "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html",
+    "configuration": "天舟一号 · 2017 年独立飞行，货物舱在前，推进舱两侧展开太阳翼"
+  }
 }

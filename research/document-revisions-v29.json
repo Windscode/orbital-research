@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ccsds-standards",
+    "previous": "https://ccsds.org/Pubs/502x0b3e1.pdf",
+    "url": "https://ccsds.org/wp-content/uploads/gravity_forms/5-448e85c647331d9cbaf66c096458bdd5/2026/10/502x0b3e2tc11.pdf?gv-iframe=true",
+    "source": "ccsds-publications",
+    "checkedOn": "2026-12-27",
+    "label": "轨道数据消息 · 含 2026 年 9 月技术勘误 1",
+    "scope": "对读文控表和 OCM 表 6-4、6-6。下方保留旧文档的批量访问记录。"
+  }
+]

@@ -18,6 +18,58 @@ function staticDependencies(entryKey) {
   return found
 }
 const initial = staticDependencies(entry)
+const cssFiles = new Set([...initial].flatMap((key) => manifest[key].css || []))
+assert.ok(cssFiles.size, 'Initial route has no CSS')
+let cssBytes = 0,
+  cssGzip = 0
+for (const name of cssFiles) {
+  const css = await readFile(new URL(name, base))
+  cssBytes += css.byteLength
+  cssGzip += gzipSync(css).byteLength
+}
+assert.ok(
+  cssBytes < 235000 && cssGzip < 48000,
+  'Initial CSS exceeds 235 kB or 48 kB gzip: ' + cssBytes + ' / ' + cssGzip,
+)
+// The first paint uses one tiny projection derived from the LRO globe.
+// Large assets remain independently cacheable, including responsive sources.
+const firstMoon = await readFile(new URL('../src/lunar/globe-first.webp', base))
+assert(firstMoon.byteLength <= 2048, 'LRO first paint exceeds 2 KiB')
+const openingCode = (
+  await Promise.all(
+    [...initial].map((k) => readFile(new URL(manifest[k].file, base), 'utf8')),
+  )
+).join('\n')
+assert(
+  openingCode.includes(firstMoon.toString('base64')),
+  'Missing LRO preview',
+)
+for (const width of [688, 1440]) {
+  const name = 'images/lro/globe-' + width + '.webp'
+  const globe = await readFile(new URL(name, base))
+  assert(openingCode.includes(name), 'Missing LRO asset ' + name)
+  assert(!openingCode.includes(globe.subarray(0, 300).toString('base64')))
+}
+// The intelligence landing image only enters the deferred journal.
+const preview = (
+  await readFile(new URL('images/plates/separated-192.webp', base))
+).toString('base64')
+const hubKey = Object.keys(manifest).find(
+  (key) => manifest[key].name === 'IntelligenceHub',
+)
+assert.ok(hubKey)
+let includesPreview = false
+for (const key of staticDependencies(hubKey)) {
+  if (
+    (await readFile(new URL(manifest[key].file, base), 'utf8')).includes(
+      preview,
+    )
+  ) {
+    assert(!initial.has(key), 'Deferred instrument preview in startup JS')
+    includesPreview = true
+  }
+}
+assert.ok(includesPreview, 'Missing Mercury preview')
 for (const route of [
   'src/search/SearchPanel.tsx',
   'virtual:orbital-search-text',
@@ -137,6 +189,8 @@ console.log(
         'Initial script dependency closure excludes full catalogs and deferred routes',
       initialJsBytes: bytes,
       initialGzipBytes: gzipBytes,
+      initialCssBytes: cssBytes,
+      initialCssGzipBytes: cssGzip,
       budgetBytes: 450000,
       initialModules: [...initial],
     },

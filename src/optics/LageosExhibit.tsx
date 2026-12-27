@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useEffect, useMemo, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
 import {
@@ -188,6 +189,7 @@ function Sphere({
     view(viewNames[(index + step + viewNames.length) % viewNames.length])
   }
   function key(e: KeyboardEvent) {
+    if (!canUseNavigationKey(e)) return
     const i = sites.findIndex((s) => s.site === site)
     const map: Record<string, number> = {
       ArrowLeft: i - 1,

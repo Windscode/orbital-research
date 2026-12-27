@@ -82,5 +82,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.nasa.gov/history/sputnik/14.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "实物球径约 58 cm。模型只表达球壳和两对天线的连接。",
+    "limit": "天线按展示长度绘制。按球径缩放不能同时还原两对实物天线。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Sputnik 1 · 人造卫星一号",
+    "sourceUrl": "https://www.nasa.gov/history/sputnik/14.html",
+    "configuration": "在轨展开构型；球壳与四根拖曳天线"
+  }
 }

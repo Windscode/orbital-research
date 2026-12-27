@@ -9,6 +9,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { directoryStyleIndex } from './scripts/directory-style-index'
 
 // The panel preview, headings, postings and body pages share one snapshot.
 // The original JSON files never become static dependencies of the search UI.
@@ -115,6 +116,7 @@ function catalogIndexes(): Plugin {
   let directories: ReturnType<typeof collectDirectories> | undefined
   const modules = [
     'virtual:orbital-directory',
+    'virtual:orbital-journal-cover',
     'virtual:orbital-fleet-terms',
     'virtual:orbital-references',
     'virtual:orbital-fleet',
@@ -156,6 +158,13 @@ function catalogIndexes(): Plugin {
       if (modules.includes(source)) return '\0' + source
     },
     async load(source) {
+      // The first Mercury plate is part of the lazy intelligence view. Its
+      // 192 px thumbnail can paint with the view, without a second round trip.
+      if (source === '\0virtual:orbital-journal-cover') {
+        const file = fileURLToPath(new URL('./public/images/plates/separated-192.webp', import.meta.url))
+        this.addWatchFile(file)
+        return serialize('data:image/webp;base64,' + (await readFile(file)).toString('base64'))
+      }
       const directory = source.startsWith('\0') && directoryId.exec(source.slice(1))?.[1]
       if (directory) {
         const snapshot = await (directories ??= collectDirectories().catch(error => {
@@ -339,7 +348,7 @@ function catalogIndexes(): Plugin {
 }
 export default defineConfig({
   base: './',
-  plugins: [react(), catalogIndexes()],
+  plugins: [react(), catalogIndexes(), directoryStyleIndex()],
   build: { manifest: true },
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
 })

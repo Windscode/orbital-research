@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import {useLayoutEffect,useMemo,useRef,useState} from 'react'
 import type {KeyboardEvent,MouseEvent} from 'react'
 import {ArrowDown,ArrowLeft,ArrowRight,ArrowUp,ChevronDown,Crosshair} from 'lucide-react'
@@ -48,6 +49,7 @@ function Scan({k,data,pick,select,contrast}:{k:Camera}&Experiment){
     set(x+i*n,y+j*n)
   }
   const key=(e:KeyboardEvent)=>{
+    if(!canUseNavigationKey(e))return;
     if(!Object.hasOwn(keys,e.key))return
     e.preventDefault();step(e.key,e.shiftKey?10:1)
   }

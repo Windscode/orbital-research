@@ -1,7 +1,7 @@
 export const dataPath = '/data/change3/lut.json'
 export const tableDigest = '289c5370443ad4bdf11082fd354779c28c3cbb700f596eb450d9f765638501e6'
 export type Pair = [number, number]
-type V = [number, number, number]
+export type V = [number, number, number]
 type Matrix = [V, V, V]
 type Point = {
   input: [number, number, number, number, number, number]
@@ -51,14 +51,19 @@ export type State = {
   set: 'A' | 'B'
   exp: number
   span: number
+  check: 'off' | 'pairs' | 'ratio'
+  pair: string
+  ab: 'on' | 'off'
+  round: 'half' | 'last'
+  tri: number
 }
 export type Controls = { state: State; change: (patch: Partial<State>) => void }
 export const modes = { direct: '转台直算', paper: '论文解算', anchor: '约束图心' } as const
 
 const angle = Math.PI / 180
 const sec = 3600 / angle
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-const cross = (a: V, b: V): V => [
+export const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+export const cross = (a: V, b: V): V => [
   a[1] * b[2] - a[2] * b[1],
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
@@ -66,7 +71,7 @@ const cross = (a: V, b: V): V => [
 const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 const mul = (v: V, s: number): V => [s * v[0], s * v[1], s * v[2]]
 const unit = (v: V) => mul(v, 1 / Math.hypot(...v))
-const vec = ([ra, dec]: Pair): V => [
+export const vec = ([ra, dec]: Pair): V => [
   Math.cos(ra * angle) * Math.cos(dec * angle),
   Math.sin(ra * angle) * Math.cos(dec * angle),
   Math.sin(dec * angle),
@@ -85,9 +90,13 @@ function solve([a, b, c]: Matrix, v: V): V {
 }
 // Classical stellar aberration used by SPICE stelab, reconstructed from
 // the velocity component perpendicular to the uncorrected unit vector.
-function apparent(v: V, velocity: V) {
+export function apparent(v: V, velocity: V) {
   const lateral = mul(add(velocity, mul(v, -dot(v, velocity))), 1 / 299792.458)
   return add(mul(v, Math.sqrt(1 - dot(lateral, lateral))), lateral)
+}
+
+export function toInstrument(f: Field, direction: V): V {
+  return unit(mat(f.meToLut, mat(f.j2000ToMe, direction)))
 }
 
 export function reflected(
@@ -103,7 +112,7 @@ export function reflected(
 const normal = (f: Field, anchor: boolean): V => {
   if (!anchor) return vec([f.azPitchAs[0] / 3600, 90 - f.azPitchAs[1] / 3600])
   const [i, j, ra, dec] = f.points[0].input
-  const centre = unit(mat(f.meToLut, mat(f.j2000ToMe, apparent(vec([ra, dec]), f.velocityKmS))))
+  const centre = toInstrument(f, apparent(vec([ra, dec]), f.velocityKmS))
   return unit(add(centre, reflected(f, i, j)))
 }
 export function mirrorAngles(f: Field, anchor: boolean): Pair {
@@ -249,6 +258,8 @@ export function readState(hash: string): State {
     const v = p.get(key)
     return v !== null && /^\d+$/.test(v) && values.includes(+v) ? +v : fallback
   }
+  const pair = p.get('pair') ?? ''
+  const check = p.get('check')
   return {
     lab: p.get('lab') === 'light' ? 'light' : 'field',
     point: n('point', [0, 1, 2, 3, 4, 5], 3),
@@ -262,6 +273,11 @@ export function readState(hash: string): State {
     set: p.get('set') === 'A' ? 'A' : 'B',
     exp: n('exp', [2, 4, 6, 8, 10], 10),
     span: n('span', [2, 5, 10, 20, 30], 30),
+    check: check === 'pairs' || check === 'ratio' ? check : 'off',
+    pair: /^[1-4][2-5]$/.test(pair) && pair[0] < pair[1] ? pair : '45',
+    ab: p.get('ab') === 'off' ? 'off' : 'on',
+    round: p.get('round') === 'last' ? 'last' : 'half',
+    tri: n('tri', [1, 2, 3, 4], 1),
   }
 }
 export function address(state: State, hash = '') {

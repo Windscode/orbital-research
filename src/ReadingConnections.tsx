@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import type { Continuation } from './research/continuations'
 import { ArrowUpRight, History, LibraryBig } from 'lucide-react'
 import { assetUrl } from './assetUrl'
@@ -96,6 +97,15 @@ const related: Record<string, (keyof typeof plates)[]> = {
 }
 type Visit = { href: string; title: string }
 const key = 'orbital-tab-reading'
+const localRoute = /^#\/(?:home|research|knowledge|intelligence|resources|vehicles|lab|project|images)(?:\?|$)/
+function saveLog(next: Visit[]) {
+  try {
+    if (next.length) sessionStorage.setItem(key, JSON.stringify(next))
+    else sessionStorage.removeItem(key)
+  } catch {
+    /* The current tab can still display its in-memory list. */
+  }
+}
 function readLog(): Visit[] {
   try {
     const data = JSON.parse(sessionStorage.getItem(key) || '[]')
@@ -105,9 +115,7 @@ function readLog(): Visit[] {
             (v) =>
               typeof v?.title === 'string' &&
               typeof v?.href === 'string' &&
-              /^#\/(?:home|research|knowledge|intelligence|resources|vehicles|lab|project|images)(?:\?|$)/.test(
-                v.href,
-              ),
+              localRoute.test(v.href),
           )
           .slice(0, 7)
       : []
@@ -120,7 +128,9 @@ export default function ReadingConnections({
   href,
   title,
   study,
+  capture,
 }: {
+  capture: RefObject<(() => void) | null>
   study?: string
   page: string
   href: string
@@ -148,19 +158,55 @@ export default function ReadingConnections({
   }, [study])
   const suggestions =
     collection && collection.id === study ? collection.links : []
+  const persisted = useRef(visits)
   useEffect(() => {
-    if (!title || !href.startsWith('#/')) return
+    if (visits !== persisted.current) {
+      persisted.current = visits
+      saveLog(visits)
+    }
+  }, [visits])
+  // Instruments replace the address without re-rendering App. Commit the
+  // final position on departure only, never one visit per drag. When Back
+  // fires popstate first, keep its source even if React renders before hashchange.
+  const beforePop = useRef<string | null>(null)
+  useLayoutEffect(() => {
+    function remember(from: string, to: string) {
+      if (from === to || !localRoute.test(to)) return
+      const [page, query] = from.split('?')
+      const [destination, updated] = to.split('?')
+      if (page !== destination) return
+      const a = new URLSearchParams(query)
+      const b = new URLSearchParams(updated)
+      if (['read', 'model', 'bench'].some(k => a.get(k) !== b.get(k))) return
+      setVisits(old => {
+        if (!old.some(v => v.href === from) || old.some(v => v.href === to)) return old
+        return old.map(v => v.href === from ? { ...v, href: to } : v)
+      })
+    }
+    const pop = () => { beforePop.current = href }
+    const change = (event: HashChangeEvent) => {
+      const from = beforePop.current ?? href
+      beforePop.current = null
+      if (event.oldURL) remember(from, new URL(event.oldURL).hash)
+    }
+    // Inline readers and models use pushState, which emits neither event.
+    capture.current = () => remember(href, location.hash)
+    window.addEventListener('popstate', pop)
+    window.addEventListener('hashchange', change)
+    return () => {
+      capture.current = null
+      window.removeEventListener('popstate', pop)
+      window.removeEventListener('hashchange', change)
+    }
+  }, [href, capture])
+  useEffect(() => {
+    if (!title || !localRoute.test(href)) return
     setVisits((old) => {
       if (old[0]?.title === title && old[0]?.href === href) return old
       const next = [
         { title, href },
         ...old.filter((v) => v.title !== title && v.href !== href),
       ].slice(0, 7)
-      try {
-        sessionStorage.setItem(key, JSON.stringify(next))
-      } catch {
-        /* The current tab can still display its in-memory list. */
-      }
       return next
     })
   }, [href, title])
@@ -186,14 +232,7 @@ export default function ReadingConnections({
         </div>
         {tab === 'recent' && visits.length > 0 && (
           <button
-            onClick={() => {
-              setVisits([])
-              try {
-                sessionStorage.removeItem(key)
-              } catch {
-                /* Storage is optional. */
-              }
-            }}
+            onClick={() => setVisits([])}
           >
             清空足迹
           </button>
@@ -230,7 +269,7 @@ export default function ReadingConnections({
               </a>
             ))
           ) : (
-            (related[page] || related.home).map((k) => {
+            (Object.hasOwn(related, page) ? related[page] : related.home).map((k) => {
               const p = plates[k]
               return (
                 <a key={k} href={p.href}>

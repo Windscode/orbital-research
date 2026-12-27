@@ -92,5 +92,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.laspace.ru/en/activities/projects/venera-7/"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "来源可核对近球形钛制耐压舱的结构。",
+    "limit": "未确认完整外包尺寸，耐压舱和隔热层的剖面间距无米制标定。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NPO Lavochkin · Venera 7 制造方项目史",
+    "sourceUrl": "https://www.laspace.ru/en/activities/projects/venera-7/",
+    "configuration": "Venera 7 返回信号用下降舱 · 球形压力容器与隔热外包络"
+  }
 }

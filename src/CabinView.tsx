@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useRef } from 'react'
 import { ArrowLeft, Camera, Move } from 'lucide-react'
 import {
@@ -47,6 +48,7 @@ export function CabinLook({ pose, change, seated }: Props) {
         )
       }}
       onKeyDown={(e) => {
+        if (!canUseNavigationKey(e)) return
         const yaw =
           e.key === 'ArrowRight' ? 10 : e.key === 'ArrowLeft' ? -10 : 0
         const pitch = e.key === 'ArrowUp' ? 8 : e.key === 'ArrowDown' ? -8 : 0

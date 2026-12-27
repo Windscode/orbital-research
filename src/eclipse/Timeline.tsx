@@ -191,7 +191,10 @@ export function Timeline({
             {eventNames[match]}在 {formatTime(times[match], 2)} UTC，当前为
             {eventNames[match]}
             {times[match] > active ? '前' : '后'}{' '}
-            {Math.abs(times[match] - active).toFixed(2)} 秒。
+            {Math.abs(times[match] - active) < 0.005
+              ? '不足 0.01'
+              : Math.abs(times[match] - active).toFixed(2)}{' '}
+            秒。
           </strong>
         )}
         {a
@@ -199,7 +202,9 @@ export function Timeline({
           : '按投影面积读取，假定日面一样亮。'}
         曲线不含光阑。
         {v.mode === 'shutter'
-          ? '橙色标出曝光区间。'
+          ? active - v.shutter / 2 < start || active + v.shutter / 2 > end
+            ? '橙色仅标出曝光区间在图内的部分，积分仍覆盖全程。'
+            : '橙色标出曝光区间。'
           : '可拖动或用方向键逐秒移动。'}
       </p>
     </div>

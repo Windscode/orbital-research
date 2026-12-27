@@ -52,6 +52,8 @@ const studyFor: Record<string, [string, string]> = {
     'research?view=bennu&section=flight&t=5100000',
     '看双翼收成 Y 形',
   ],
+  maven: ['research?view=momag&frame=py&row=278', '换到翼尖磁强计坐标系'],
+  juice: ['research?view=rpwi', '从四个探针还原电场'],
   insight: ['resources?task=mars-seis', '读取火星地震记录'],
   'tiangong-2': ['lab?experiment=refuel', '计算组合体的质心偏移'],
   tianzhou: ['lab?experiment=refuel', '天舟与天宫对接后'],
@@ -66,7 +68,15 @@ function ScalePlate({
   index: number
   axis: number
 }) {
-  const { record: item, width, ratio, start, height, structural } = plate
+  const {
+    record: item,
+    width,
+    ratio,
+    start,
+    height,
+    structural,
+    reference,
+  } = plate
   const key = index ? 'B' : 'A'
   return (
     <div className="ws-plate">
@@ -97,6 +107,17 @@ function ScalePlate({
           <i />
         </div>
       </div>
+      {reference && (
+        <div className="ws-reference" aria-hidden="true">
+          <i
+            data-located={!!reference.located}
+            style={{
+              marginLeft: (reference.start / axis) * 100 + '%',
+              width: (reference.span / axis) * 100 + '%',
+            }}
+          />
+        </div>
+      )}
     </div>
   )
 }
@@ -128,7 +149,7 @@ function ScaleBoard({
     active.current = null
   }
   const pin = () => adjust({ anchor: anchor === null ? pos : null })
-  const snapTo = (p: Plate) =>
+  const snapTo = (p: Pick<Plate, 'start' | 'end'>) =>
     adjust({ anchor: coordinate(p.start), cursor: coordinate(p.end) })
   return (
     <div className="ws-board">
@@ -277,6 +298,36 @@ function ScaleBoard({
           ))}
         </div>
       </div>
+      {plates.some((p) => p.reference) && (
+        <div className="ws-second">
+          {plates.map(
+            ({ record, reference }, i) =>
+              reference && (
+                <button
+                  key={record.id}
+                  onClick={() => snapTo(reference)}
+                  aria-label={'量取' + record.name + '的' + reference.label}
+                  aria-pressed={
+                    anchor === coordinate(reference.start) &&
+                    cursor === coordinate(reference.end)
+                  }
+                >
+                  <span>
+                    {i ? 'B' : 'A'} · {reference.label}
+                  </span>
+                  <b>{reference.span} m</b>
+                </button>
+              ),
+          )}
+          <p>
+            {plates.some((p) => p.reference?.located) &&
+              '青线两点标出探头参考位置。'}
+            {plates.some((p) => p.reference && !p.reference.located) &&
+              '虚线是从左对齐的独立参考尺，端点没有对应到部件。'}
+            选取读数可量全长。
+          </p>
+        </div>
+      )}
       <p id="ws-hint">
         拖动橙线读数，靠近翼端自动吸附。方向键移 0.1 m，按住 Shift 移 0.01
         m。回车固定或撤下定点。
@@ -305,6 +356,13 @@ function WingRecord({
           <span>{r.source}</span>
           <ArrowUpRight />
         </a>
+        {r.alternate && (
+          <a href={r.alternate.url} target="_blank" rel="noreferrer">
+            <strong>{r.alternate.span} m</strong>
+            <span>{r.alternate.source}</span>
+            <ArrowUpRight />
+          </a>
+        )}
         {r.corners && (
           <a href={r.corners.url} target="_blank" rel="noreferrer">
             <strong>{r.corners.span} m</strong>
@@ -316,6 +374,14 @@ function WingRecord({
       <p>
         {r.measure}。{r.feature} {r.corners?.description}
       </p>
+      {plate.reference && (
+        <p className="ws-delta">
+          两个数相差{' '}
+          <strong>{number(100 * plate.reference.difference)} cm</strong>
+          ，相当于图示跨度的{' '}
+          <strong>{fixed(plate.reference.fraction, 2)}%</strong>。
+        </p>
+      )}
       <div className="ws-links">
         <button onClick={() => onModel(r)}>
           <Box />
@@ -491,7 +557,8 @@ export default function FleetScale(actions: VehicleActions) {
           模型朝向与读数精度 <ChevronDown />
         </summary>
         <p>
-          屏幕从左向右对应本站模型的 +X 方向。天宫二号和天舟一号从 +Z
+          屏幕从左向右对应本站模型的 +X 方向。天宫二号、天舟一号和 MAVEN 从 +Z
+          看，火星快车从 −Y
           看，天问二号沿翼面法线方向看，贝皮科伦坡号正对转移模块的翼面，其余从
           +Y
           看。若两翼有夹角，图示为展开构型沿横轴的跨度。不能由这个长度倒推受光面积或发电功率。

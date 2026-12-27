@@ -655,6 +655,79 @@
   font: 12px/1.4 var(--digits);
   color: #b5cce1;
 }
+.le-shutter-plot b {
+  color: #f6bf99;
+  font-weight: 600;
+}
+.le-setup:has(.le-integrals) {
+  row-gap: 11px;
+}
+.le-case .le-replays button {
+  padding-inline: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.le-sampling {
+  border-left: 2px solid #749cb6;
+  padding-left: 9px;
+}
+.le-bench :is(.le-sampling, .le-integral-notes) p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.le-sampling.le-scarce {
+  border-color: var(--orange);
+}
+.le-sampling.le-scarce p {
+  color: #ffccaa;
+}
+.le-case .le-integrals :is(th, td) {
+  padding-block: 4px;
+  white-space: nowrap;
+}
+.le-case .le-integrals :is(th, td):first-child {
+  width: 31%;
+}
+.le-case .le-integrals tr:nth-last-child(2) :is(th, td) {
+  color: #9fe4d4;
+  font-weight: 600;
+}
+.le-case .le-integral-notes {
+  display: flex;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.le-case .le-integral-notes p {
+  flex: 1 0 min(176px, 100%);
+}
+.le-case .le-integral-notes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid #527487;
+  border-radius: 4px;
+  color: #d1edfc;
+  min-height: 35px;
+  font-size: 13px;
+}
+.le-case .le-integral-notes button:hover {
+  background: #264557;
+  color: white;
+}
+@media (max-width: 375px), (min-width: 681px) and (max-width: 800px) {
+  .le-case .le-integrals :is(th, td) {
+    font-size: 12px;
+  }
+  .le-case .le-replays button {
+    font-size: 12px;
+  }
+  .le-shutter-plot div {
+    font-size: 11px;
+  }
+}
 .le-boundary {
   display: flex;
   gap: 5px 18px;

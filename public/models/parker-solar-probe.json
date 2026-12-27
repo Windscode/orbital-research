@@ -5,85 +5,233 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "parker-solar-probe",
-    "configuration": "近近日点的太阳阵收拢示意；热盾面朝太阳",
-    "reviewedOn": "2026-10-26",
+    "configuration": "热盾朝日、四电鞭与尾杆展开。对比近太阳收翼和巡航展翼。",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "突出宽热盾、小型背阴平台与收拢的太阳阵",
-      "将外露场探针、尾部磁场测量臂和受保护设备分开"
+      "按公开总厚度恢复热盾薄边，保留平边、弧段和六处接触点。",
+      "绕两侧根部铰链切换主翼。小翼固定前折，水冷管和电池片随翼面一起运动。",
+      "按对置尖端间距复原电鞭，分出尾杆四个测点、太阳风杯的栅网和两台成像镜筒。"
     ],
     "features": [
       {
-        "title": "热防护罩",
-        "detail": "白色迎日面与背阴平台分离；公开 TPS 约 2.4 m 口径、115 mm 厚。",
+        "title": "约 2.4 m 指什么？",
+        "detail": "NASA 给出热盾的近似直径。公开模型有平边和削角，按导航论文 4.474 m² 投影折算的等面积圆直径约 2.39 m。两条平边的间距更短。",
         "partId": "heatshield",
-        "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+        "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
       },
       {
-        "title": "太阳阵收拢",
-        "detail": "靠近太阳时，大部分太阳阵藏入热盾阴影，不能固定画成完全展开的大双翼。",
+        "title": "收拢后怎样受光？",
+        "detail": "主翼转到背阴侧，小翼保持向前折。近太阳时，日面有可见的角宽，小翼只要从盾沿看到部分日面，就能获得直射光。",
         "partId": "solar",
-        "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+        "sourceUrl": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
       },
       {
-        "title": "外露测量",
-        "detail": "部分测量需要伸出热盾阴影；受保护平台与外露探测端必须分别理解。",
+        "title": "四根电鞭并非正交",
+        "detail": "从迎飞轴量，两组电鞭分别偏转 55° 和 40°。对置尖端的几何间距为 6.95 m，换算电场还要标定电学有效长度。",
         "partId": "instruments",
-        "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+        "sourceUrl": "https://doi.org/10.3847/PSJ/ac0bb9"
+      },
+      {
+        "title": "两个孔的半径相差多少？",
+        "detail": "入口半径 39.90 mm，限束孔半径 10.86 mm，相差 29.04 mm。沿杯轴从入口到收集板相距 50.30 mm。",
+        "partId": "spc-grids",
+        "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
+      },
+      {
+        "title": "镜头朝向何处？",
+        "detail": "WISPR 的内外镜筒分别覆盖 40° 和 58°。扣除 3° 重叠，沿离日角方向覆盖 95°。分析影像时要先确认使用哪一台。",
+        "partId": "wispr",
+        "sourceUrl": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
       }
     ],
     "uncertainties": [
-      "展示收拢关系，不是特定轨道时刻的关节角与阴影求解结果。",
-      "水冷回路、真实热流和仪器耐温参数没有由外形反推。"
+      "近太阳 82° 为遮挡示例，巡航只展示根部展平。两态都没有读取飞行姿态、翼轴遥测或天线指向。",
+      "热盾外形参照 NASA 三维原件，支架、翼根、天线、喷口和机内设备位置有估计。未推定碳泡沫和面板各层厚度。",
+      "太阳风杯栅丝作稀疏示意。镜筒方位来自视场中心，仪器支架与挡光片不支持精确杂散光、粒子传输或热分析。"
     ],
     "sources": [
       {
-        "title": "NASA · Parker 热盾与太阳阵冷却",
+        "title": "NASA · 热盾与太阳翼冷却",
         "url": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+      },
+      {
+        "title": "NASA · 热盾安装与六处接触点",
+        "url": "https://www.nasa.gov/centers-and-facilities/goddard/cutting-edge-heat-shield-installed-on-nasas-parker-solar-probe/"
+      },
+      {
+        "title": "Jones 等 · 导航模型图 4、表 1 与式 6",
+        "url": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
+      },
+      {
+        "title": "APL · 前两圈的水冷散热器与百叶窗",
+        "url": "https://tfaws.nasa.gov/wp-content/uploads/TFAWS19-AT-07.pdf"
+      },
+      {
+        "title": "IEEE Spectrum · 近太阳供电与水冷的设计取舍",
+        "url": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
+      },
+      {
+        "title": "SPASE · 机身、推进与通信设备",
+        "url": "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
+      },
+      {
+        "title": "APL · 高增益天线安装与 V5 遮挡",
+        "url": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V35-N03/35-03-Hahne.pdf"
+      },
+      {
+        "title": "Bale 等 · FIELDS 图 6、7、10、11",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+      },
+      {
+        "title": "Pusack 等 · 机体坐标与电鞭方位，图 1",
+        "url": "https://doi.org/10.3847/PSJ/ac0bb9"
+      },
+      {
+        "title": "Mozer 等 · 电鞭尖端间距与有效长度",
+        "url": "https://doi.org/10.1029/2020JA027980"
+      },
+      {
+        "title": "Case 等 · 太阳风杯图 3 与表 2",
+        "url": "https://arxiv.org/pdf/1912.02581#page=4"
+      },
+      {
+        "title": "SWEAP · 仪器位置与参考系，§1.6.2",
+        "url": "https://sweap.cfa.harvard.edu/sweap_data_user_guide.pdf#page=7"
+      },
+      {
+        "title": "NRL · WISPR 双镜筒、孔径与遮光系统",
+        "url": "https://wispr.nrl.navy.mil/overview/system"
+      },
+      {
+        "title": "NRL · WISPR 用户指南 v5，§1.1",
+        "url": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
+      },
+      {
+        "title": "McComas 等 · ISʘIS 支架与传感器，图 14–16",
+        "url": "https://ntrs.nasa.gov/api/citations/20150010244/downloads/20150010244.pdf#page=18"
+      },
+      {
+        "title": "NASA 3D Resources · 帕克原件，轮廓与相对位置对照",
+        "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Parker%20Solar%20Probe"
       }
     ]
   },
   "parts": [
     {
       "id": "heatshield",
-      "name": "前向隔热盾",
-      "description": "遮挡强太阳辐射并保护主体。",
+      "name": "热防护盾 · TPS",
+      "description": "白色涂层朝向太阳，碳泡沫夹在两块碳碳复合材料面板之间。公开值约 2.4 m、总厚约 115 mm，模型保留侧边削角和弧段。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+      "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+    },
+    {
+      "id": "truss",
+      "name": "六点隔热支架",
+      "description": "盾背仅在六处接触支撑结构，减小向机身导热的路径。支杆的包覆和连接件按公开外形简化。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/centers-and-facilities/goddard/cutting-edge-heat-shield-installed-on-nasas-parker-solar-probe/"
+    },
+    {
+      "id": "radiators",
+      "name": "水冷散热器 · SACS",
+      "description": "翼面吸热，水沿钛板内的窄通道带走热量，再送到盾下的四组散热器。散热片之间的分缝参照 NASA 展示模型。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
     },
     {
       "id": "body",
-      "name": "受保护平台",
-      "description": "容纳主要设备与计算单元。",
+      "name": "六棱柱机身与百叶窗",
+      "description": "舱内设备的废热和百叶窗共同调节温度。前侧和尾部共两组 20 片、三组 10 片，蓄电池另用一组 7 片百叶窗。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+      "sourceUrl": "https://tfaws.nasa.gov/wp-content/uploads/TFAWS19-AT-07.pdf"
     },
     {
       "id": "solar",
-      "name": "太阳电池组件",
-      "description": "提供能源，其暴露和热控受任务约束。",
+      "name": "双段水冷太阳翼",
+      "description": "每侧有一块主翼和固定前折 7.4° 的小翼。切换构型，看主翼转向背日侧后，小翼如何靠近阴影边界。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+      "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
     },
     {
       "id": "instruments",
-      "name": "太阳风与场测量载荷",
-      "description": "直接或遥感测量近太阳环境。",
+      "name": "FIELDS · V1 至 V4 电鞭",
+      "description": "对置两端相距 6.95 m。每根铌合金管长 2 m，直径约 3.18 mm。根部折形罩遮住 0.30 m 钼杆和相邻 8 cm 电鞭。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+    },
+    {
+      "id": "boom",
+      "name": "FIELDS · 尾杆与 V5",
+      "description": "从尾板沿背日方向量起，内外磁通门在 1.90 和 2.72 m 处，V5 在 3.08 m，三轴搜索线圈在 3.50 m。V5 的两根短管接作同一电极。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+    },
+    {
+      "id": "spc",
+      "name": "SWEAP · 太阳风杯",
+      "description": "迎日杯口伸出盾缘，电子盒留在背阴侧。入口半径 39.90 mm，收集板上方 16.90 mm 处另有限束孔，半径仅 10.86 mm。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
+    },
+    {
+      "id": "spc-grids",
+      "name": "调制栅网与四象限收集板",
+      "description": "高压调制栅距收集板 31.00 mm。限束孔后还有接地栅和抑制栅。四块收集板分别读出电流，供估算来流方向。栅丝数量已简化。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
+    },
+    {
+      "id": "span",
+      "name": "SWEAP · 粒子分析器",
+      "description": "SPAN-A 的离子与电子分析器位于迎飞侧，SPAN-B 的电子分析器位于相反一侧。安装角仅示意。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://sweap.cfa.harvard.edu/sweap_data_user_guide.pdf#page=7"
+    },
+    {
+      "id": "wispr",
+      "name": "WISPR · 双镜筒与遮光片",
+      "description": "两台广角相机在迎飞侧向外看。内镜筒从离日角 13.5° 起，外镜筒至 108.5° 止，两路视场重叠 3°。热盾边缘也参与遮光。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
+    },
+    {
+      "id": "isois",
+      "name": "ISʘIS · 高能粒子探头",
+      "description": "迎飞侧尾端的共用支架承载 EPI-Lo 和 EPI-Hi。前者有八个扇区，每区十孔，后者有三支望远镜，两支双端、一支单端。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20150010244/downloads/20150010244.pdf#page=18"
     },
     {
       "id": "antenna",
-      "name": "通信天线",
-      "description": "支持远程数据与指令链路。",
+      "name": "高增益天线与通信组件",
+      "description": "直径 0.60 m 的抛物面反射器用单轴机构转动。这里保留收存姿态，不跟踪地球方向。另两对小天线用于指令和遥测。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+      "sourceUrl": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V35-N03/35-03-Hahne.pdf"
+    },
+    {
+      "id": "propulsion",
+      "name": "贮箱与肼推进器",
+      "description": "中央肼箱给十二台 4.4 N 单组元推进器供液。切到内部可看贮箱，喷口位置按展示件推定，不能用于求控制力矩。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
     },
     {
       "id": "avionics",
-      "name": "自主姿态保护",
-      "description": "帮助维持热盾指向，内部实现仅作功能示意。",
+      "name": "设备托盘与四只反作用轮",
+      "description": "四只反作用轮用于调整指向。设备托盘、轮轴方向和舱内布置只说明功能与占位，缺少飞行件安装尺寸。",
       "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+      "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "约 2.4 m 级热盾，迎日面至背面总厚约 115 mm。按两面间距核对比例。",
+    "limit": "热盾有平边、削角和圆弧，名义直径不能代替任意方向的投影宽度。近日点附近的太阳翼姿态和仪器站位为示意。",
+    "builder": "src/parker/spacecraft.ts",
+    "sourceTitle": "NASA · 热盾与太阳翼冷却",
+    "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/",
+    "configuration": "热盾朝日、四电鞭与尾杆展开。对比近太阳收翼和巡航展翼。"
+  }
 }

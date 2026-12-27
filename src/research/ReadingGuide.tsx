@@ -11,6 +11,21 @@ type Props = {
   toggle: (id: string) => void
 }
 const artwork: Record<string, [string, string, string]> = {
+  vectors: [
+    '/images/fleet-v26/juice.webp',
+    'JUICE 的四个电场探针分布在机身外侧。三维模型示意。',
+    '轨研 · JUICE 抵达木星前的展开构型',
+  ],
+  inverse: [
+    '/images/thermal-inference/branches.svg',
+    '只用合成热控试验第 4 和 6 包的 A 端温度，允许的热导分成两段。',
+    '轨研计算 · 热导与功率的可行范围',
+  ],
+  ephemeris: [
+    '/images/oem-v29/segments.svg',
+    '两段各五个星历样本。第 150 秒星历段 A 可用，第 180 秒两段共用一个端点。',
+    '轨研 · 合成圆轨道的采样和可用区间',
+  ],
   pointing: [
     '/images/fleet-v26/change-3.webp',
     '嫦娥三号着陆器及月基望远镜，构型示意。',

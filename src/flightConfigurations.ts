@@ -1,4 +1,5 @@
 import {mirRemoved} from './crew/mirConfiguration'
+import type {ParkerConfiguration} from './parker/pose'
 
 export type Configuration = {
   key:string
@@ -6,6 +7,7 @@ export type Configuration = {
   caption:string
   removed:string[]
   noseDegrees?:number
+  parkerConfiguration?:ParkerConfiguration
 }
 type RecordSet={modes:Configuration[]; reading:[string,string]}
 
@@ -16,6 +18,12 @@ export const mpoParts=['body','mpo-solar','radiator','antenna','mpo-mag','scienc
 export const wentian=['wentian','wt-airlock','wt-resource','wt-solar','wt-arm']
 export const mengtian=['mengtian','mt-airlock','mt-platform','mt-resource','mt-solar']
 export const flightConfigurations:Record<string, RecordSet>={
+  'parker-solar-probe':{
+    modes:[
+      {key:'encounter',parkerConfiguration:'encounter',label:'近太阳 · 主翼收拢',caption:'主翼向后转 82°，缩进热盾阴影。翼尖小段相对主翼前折 7.4°，能从盾缘看到一部分太阳。82° 用于演示遮挡，未采用飞行遥测。',removed:[]},
+      {key:'cruise',parkerConfiguration:'cruise',label:'巡航 · 向两侧展开',caption:'日距大于 0.7 AU 时，主翼展开到 0°，外段仍前折 7.4°。两幅示意共用同一朝向，省略巡航时绕翼长轴的转动。',removed:[]},
+    ],reading:['读太阳翼工程师的说明','https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun']
+  },
   soyuz:{
     modes:[
       {key:'approach',label:'三舱在轨',caption:'2021 年 4 月 9 日，联盟 MS-18 接近国际空间站。顶端是主动对接探杆，中段是返回舱，下端为仪器推进舱。',removed:[]},

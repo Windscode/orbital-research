@@ -12,6 +12,12 @@ const {missions}=loadTypeScript('src/missionChronology.ts')
 const {findResearchDetail,parseResearchHash,researchHash,sharedArticleHash}=loadTypeScript('src/reading.ts')
 const entries={lessons:data('learning'),vehicles:data('vehicles'),resources:data('library'),briefings:data('briefings')}
 assert.equal(sharedArticleHash({kind:'about'}),'#/home?read=about')
+for (const home of ['', '#/home', '#/']) {
+  const opened=modelAddress(home,'lro')
+  assert.equal(parseResearchHash(opened).page,'home')
+  assert.equal(opened,(home||'#/home')+'?model=lro')
+  assert.equal(modelAddress(opened),home||'#/home')
+}
 const refs=new Map()
 for(const [table,items] of Object.entries(entries))for(const item of items){
   const kind=table.slice(0,-1),id=item.id

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import { FieldCheck } from './FieldCheck'
 import {
   fieldPoints,
   modes,
@@ -275,11 +276,8 @@ function Pixel({
   )
 }
 
-export function FieldStudy({
-  field: f,
-  state: { point, mode },
-  change,
-}: Controls & { field: Field }) {
+export function FieldStudy({ field: f, state, change }: Controls & { field: Field }) {
+  const { point, mode } = state
   const rows = fieldPoints(f, mode)
   const active = rows[point]
   const { row, column, near, result, ref, publishedGap, difference } = active
@@ -429,6 +427,7 @@ export function FieldStudy({
           </p>
         </div>
       </section>
+      <FieldCheck field={f} state={state} change={change} />
       <details className="ce3-math">
         <summary>复算过程与未能解释的偏差</summary>
         <p>

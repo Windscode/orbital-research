@@ -118,5 +118,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.jaxa.jp/projects/pr/model/files/p_h3_2025.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.12698412698412698 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.12698412698412698,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 63 m。换算时将模型长度乘以 63 再除以 8。",
+    "limit": "只适用于长整流罩构型，不对应 57 m 的短罩构型。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "JAXA 宇宙运输技术部门 · H3 ロケット諸元",
+    "sourceUrl": "https://www.rocket.jaxa.jp/rocket/h3/system.html",
+    "configuration": "H3-24L · 两台 LE-9、四枚 SRB-3 与 L 型长罩"
+  }
 }

@@ -356,5 +356,16 @@
       "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.345 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.345,
+    "basis": "五层遮阳板展开包络约 21.2 × 14.2 m，主镜与支撑沿用同一比例。",
+    "limit": "膜片厚度、层间连件与局部间隙经可视化处理。",
+    "builder": "src/webbOptics.ts",
+    "sourceTitle": "NASA · Webb五层遮阳板与公开包络",
+    "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-sunshield/",
+    "configuration": "2022 年 1 月 8 日完成主要展开后的硬件布置。镜面置于标称光学位置，展开锁定、波前配准与科学运行分开记录。"
+  }
 }

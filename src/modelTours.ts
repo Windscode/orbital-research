@@ -17,6 +17,64 @@ const euclidNISP=['nisp','nisp-filters','nisp-grisms','nisp-array']
 const euclidBus=['avionics','tank']
 const ce6SensorSection=['body','legs','solar','propulsion','antenna','stage-2','docking','instruments','drill','drill-core','pcam','minerals','lrpr','dorn','inrri','nils']
 export const modelTours:Record<string,Story>={
+  juice:{
+    reading:['用四只探针重建电场','#/research?view=rpwi'],
+    steps:[
+      {label:'从翼尖到翼尖',state:{selected:'solar',isolated:true}},
+      {label:'近看一块电池板',focus:'solar',state:{selected:'solar',spot:'bank'}},
+      {label:'遮阳的通信天线',focus:'antenna',state:{selected:'antenna',hidden:['rime']}},
+      {label:'冷侧光学平台',focus:'instruments',state:{selected:'instruments',hidden:['rime']}},
+      {label:'JANUS 入光口',focus:'instruments',state:{selected:'instruments',spot:'janus',hidden:['rime']}},
+      {label:'固定两段与活动六段',focus:'rime',state:{selected:'rime',hidden:['solar','langmuir']}},
+      {label:'四只朗缪尔探针',focus:'langmuir',state:{selected:'langmuir',hidden:['solar','rime','mag-boom','rpwi','jmag']}},
+      {label:'三段磁强计臂',focus:'mag-boom',state:{selected:'mag-boom',hidden:['solar','rime']}},
+      {label:'臂上的三只磁强计',focus:'jmag',state:{selected:'jmag'}},
+      {label:'外侧磁通门',focus:'jmag',state:{selected:'jmag',spot:'outboard'}},
+      {label:'电偶极子和搜索线圈',focus:'rpwi',state:{selected:'rpwi'}},
+      {label:'两条标定线圈',focus:'jacs',state:{selected:'jacs',hidden:['antenna','solar','mga','rime','langmuir']}},
+      {label:'中筒内的两只贮箱',focus:'propulsion',state:{selected:'propulsion',mode:'internal',isolated:true}},
+    ],
+  },
+  'parker-solar-probe':{
+    steps:[
+      {label:'热盾迎日面',focus:'heatshield',state:{selected:'heatshield'}},
+      {label:'六点支撑',focus:'truss',state:{selected:'truss',hidden:['heatshield','radiators','instruments','spc','spc-grids']}},
+      {label:'四组水冷散热器',focus:'radiators',state:{selected:'radiators'}},
+      {label:'双翼和盾缘',focus:'solar',state:{selected:'solar'}},
+      {label:'翼尖前折 7.4°',focus:'solar',state:{selected:'solar',spot:'secondary'}},
+      {label:'四根电鞭',focus:'instruments',state:{selected:'instruments'}},
+      {label:'V1 隔热罩',focus:'instruments',state:{selected:'instruments',spot:'v1-root'}},
+      {label:'尾杆与磁强计',focus:'boom',state:{selected:'boom'}},
+      {label:'三轴搜索线圈',focus:'boom',state:{selected:'boom',spot:'scm'}},
+      {label:'盾外太阳风杯',focus:'spc',state:{selected:'spc'}},
+      {label:'杯口与限束孔',focus:'spc',state:{selected:'spc',spot:'cup-mouth'}},
+      {label:'栅网与收集板',focus:'spc-grids',state:{selected:'spc-grids',isolated:true}},
+      {label:'WISPR 双镜筒',focus:'wispr',state:{selected:'wispr'}},
+      {label:'高能粒子探头',focus:'isois',state:{selected:'isois'}},
+    ]
+  },
+  'landsat-1':{
+    reading:['核对平台尺寸与 MSS 波段','#/vehicles?read=vehicle%2Flandsat-1'],
+    steps:[
+      {label:'从翼尖到翼尖',state:{selected:'solar'}},
+      {label:'姿控箱下的开放桁架',focus:'frame',state:{selected:'frame'}},
+      {label:'壳内的四个反作用轮',focus:'avionics',state:{selected:'avionics',mode:'internal',spot:'wheels'}},
+      {label:'仪器环与周向安装格',focus:'body',state:{selected:'body',spot:'ring'}},
+      {label:'一台扫描仪与三台相机',focus:'instruments',state:{selected:'instruments'}},
+    ],
+  },
+  orion:{
+    reading:['对照猎户座构型','#/vehicles?read=vehicle%2Forion'],
+    steps:[
+      {label:'四翼与双轴翼根',focus:'solar',state:{selected:'solar'}},
+      {label:'转接段的光学导航相机',focus:'cameras',state:{selected:'cameras',spot:'opnav'}},
+      {label:'翼端相机朝向飞船',focus:'cameras',state:{selected:'cameras',spot:'wing-1'}},
+      {label:'翼端、舱盖与转接段',focus:'cameras',state:{selected:'cameras',spot:'layout'}},
+      {label:'四个座位与操纵台',focus:'cabin',state:{selected:'cabin',isolated:true}},
+      {label:'服务舱里的贮箱',focus:'tanks',state:{selected:'tanks',mode:'internal'}},
+      {label:'单独看烧蚀热盾',focus:'heatshield',state:{selected:'heatshield',isolated:true}},
+    ],
+  },
   'viking-1-lander':{
     reading:['用双相机测量采样沟与岩脊','#/research?view=viking-stereo'],
     steps:[
@@ -253,7 +311,7 @@ export const modelTours:Record<string,Story>={
       {label:'扫描与圆镜头',state:{selected:'hrsc'},focus:'hrsc'},
       {label:'三板九线阵',state:{selected:'hrsc-ccd',isolated:true,mode:'internal'}},
       {label:'双星敏感器',state:{selected:'adcs',hidden:['solar','marsis-dipole','marsis-monopole']},focus:'adcs'},
-      {label:'双箱与四轮',state:{selected:'tanks',mode:'internal'},focus:'tanks'},
+      {label:'双箱与四轮',state:{selected:'tanks',mode:'internal',hidden:['bus']},focus:'tanks'},
       {label:'主机与八喷口',state:{selected:'propulsion',isolated:true}}
     ]
   },
@@ -261,7 +319,7 @@ export const modelTours:Record<string,Story>={
     reading:['核对遮挡与像元','#/vehicles?read=vehicle%2Feuclid'],
     steps:[
       {label:'主镜偏心孔',state:{selected:'instruments',mode:'internal',hidden:[...euclidBus,...euclidVIS,...euclidNISP,'relays','dichroic']}},
-      {label:'后腔分光',state:{selected:'dichroic',mode:'internal',hidden:[...euclidBus,...euclidFront]}},
+      {label:'后腔分光',focus:'dichroic',state:{selected:'dichroic',mode:'internal',hidden:[...euclidBus,...euclidFront]}},
       {label:'VIS 与导星',state:{selected:'vis',mode:'internal',hidden:[...euclidBus,...euclidFront,...euclidBench,...euclidNISP,'vis-fold','vis-shutter']}},
       {label:'近红外双轮',state:{selected:'nisp',mode:'internal',hidden:[...euclidBus,...euclidFront,...euclidBench,...euclidVIS]}},
       {label:'光栅棱镜与空位',state:{selected:'nisp-grisms',isolated:true}},
@@ -425,8 +483,8 @@ export const modelTours:Record<string,Story>={
       {label:'被动对接',state:{selected:'docking',explodeOnly:'docking',explode:.62}},
       {label:'受方贮箱',state:{selected:'tank',mode:'xray',explodeOnly:'tank',explode:1.01}},
       {label:'进入实验舱',state:{selected:'crew',cabin:cabinStart}},
-      {label:'对地观测',state:{selected:'payload'},direction:'rear'},
-      {label:'天极外罩',state:{selected:'polar',explodeOnly:'polar',explode:.85}},
+      {label:'对地观测',focus:'payload',state:{selected:'payload'},direction:'rear'},
+      {label:'天极外罩',focus:'polar',state:{selected:'polar',explodeOnly:'polar',explode:.85}},
       {label:'1,600 根闪烁棒',state:{selected:'scintillator',isolated:true}}
     ]
   },

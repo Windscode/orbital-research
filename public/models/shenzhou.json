@@ -205,5 +205,16 @@
       "sourceUrl": "https://www.cmse.gov.cn/fxrw/tgyhyszjh/rwjx/201206/t20120624_23243.html",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.57 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.57,
+    "basis": "神舟九号三舱组合按全长 9 m 布置，返回舱沿用同一比例。",
+    "limit": "分离后的返回构型不再具有三舱全长。",
+    "builder": "src/shenzhouModel.ts",
+    "sourceTitle": "国家航天局 · 神舟九号发射、乘组与总体参数",
+    "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794318/content.html",
+    "configuration": "神舟九号 · 2012 年 6 月 24 日手控对接前的三舱总装与 6 月 29 日开伞前的返回舱"
+  }
 }

@@ -1,3 +1,4 @@
+import {canUseNavigationKey} from './navigationKeys';
 import {useEffect, useRef, useState} from 'react';
 import type {KeyboardEvent, PointerEvent} from 'react';
 import {ArrowUpRight, Crosshair, Expand, ScanSearch} from 'lucide-react';
@@ -67,6 +68,7 @@ function RadianceWindow() {
     setPoint({x:bound(Math.floor(side*(e.clientX-rect.left)/rect.width)), y:bound(Math.floor(side*(e.clientY-rect.top)/rect.height))});
   }
   function move(e:KeyboardEvent<HTMLCanvasElement>) {
+    if (!canUseNavigationKey(e)) return
     const offsets:Record<string,[number,number]> = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]};
     const delta = offsets[e.key];
     if (!delta) return;

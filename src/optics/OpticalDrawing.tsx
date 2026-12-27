@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useId, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
 import { Rotate3D } from 'lucide-react'
@@ -320,6 +321,7 @@ export function Entrance({
     update(selectPoint((p.x - 102) / k, (102 - p.y) / k))
   }
   function move(e: KeyboardEvent<SVGSVGElement>) {
+    if (!canUseNavigationKey(e)) return
     const step = e.shiftKey ? 0.1 : 0.5
     const dir: Record<string, Pair> = {
       ArrowLeft: [-step, 0],

@@ -89,5 +89,20 @@
       "evidence": "工程示意",
       "sourceUrl": "https://raumfahrtmissionen.dlr.de/missionen-von-a-bis-z/89-luna-9"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "近球形舱体",
+      "unitsPerMetre": 2
+    },
+    "basis": "近球形舱体的模型直径为 1.16 个单位，可与约 58 cm 的历史记录对照。",
+    "limit": "只比对舱球。花瓣、天线与扫描头没有独立的同尺度证据。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA · Deep Space Chronicle，Luna 9 条目",
+    "sourceUrl": "https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf",
+    "configuration": "月面稳定构型 · 四瓣外壳打开，自动站与下降级分离"
+  }
 }

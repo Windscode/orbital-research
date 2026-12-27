@@ -118,5 +118,16 @@
       "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "发射资料列主结构高度 2.37 m。",
+    "limit": "宽度的单位记录存在差异，模型外框包含设备附件，不提供整器换算。",
+    "builder": "src/lunarMissions.ts",
+    "sourceTitle": "NASA · LADEE 发射资料，第 5、14–16 页",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=5",
+    "configuration": "科学观测阶段 · 贴体太阳电池板与光通信终端"
+  }
 }

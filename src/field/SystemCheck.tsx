@@ -6,7 +6,7 @@ import {solveThermal,thermalDefaults} from '../thermalCycle'
 import {Rig,RangeInput,RigReadings} from './FieldRig'
 
 function BufferCheck(){
- const [capacity,set]=useFieldNumber('capacity',300,0,600,5)
+ const [capacity,set]=useFieldNumber('capacity')
  const {final,minimum,lastBit}=relayFlow(planFrom({...flowDefaults,capacity}))
  return <Rig title="中继占用量" sub="本站连续模型 · 非 ION 日志"
    href={'#/lab?experiment=relay&capacity='+capacity+'&at=720'} action="带入中继实验">
@@ -17,7 +17,7 @@ function BufferCheck(){
  </Rig>
 }
 function AccessCheck(){
- const [mast,set]=useFieldNumber('mast',8,2,60,2)
+ const [mast,set]=useFieldNumber('mast')
  const r=useMemo(()=>groundPass({...baseline,mast}),[mast])
  return <Rig title="从通视到收齐" sub="本站合成过境 · 非 STK 报告"
    href={'#/lab?experiment=relay&case=pass&mast='+mast+'&step=360'} action="对比两次完整过境">
@@ -35,7 +35,7 @@ function AccessCheck(){
  </Rig>
 }
 function HeatCheck(){
- const [cycles,set]=useFieldNumber('cycles',6,1,12)
+ const [cycles,set]=useFieldNumber('cycles')
  const r=useMemo(()=>solveThermal({...thermalDefaults,cycles},30),[cycles])
  const path=(key:'bus'|'radiator')=>r.points.map((v,i)=>(i?'L':'M')+(600*v.time/(cycles*thermalDefaults.period)).toFixed(2)+' '+(330-v[key]).toFixed(3)).join('')
  return <Rig title="圈末温度比较" sub="本站两节点模型 · 非 COMSOL 输出" script="thermal_cycle_reference.py"

@@ -8,5 +8,31 @@
     <meta name="description" content="轨研 ORBITAL：航天仿真研究笔记、工程工具、飞行器档案、交互数值实验与 AerospaceSimUE 项目记录。" />
     <title>轨研 ORBITAL — 航天仿真研究站</title>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body>
+    <div id="root">
+      <style>
+        #entry-note{box-sizing:border-box;max-width:38rem;margin:0 auto;padding:15vh 24px 36px;color:#102237;font:16px/1.75 system-ui,sans-serif}
+        #entry-note b{font-size:22px;letter-spacing:.04em}
+        #entry-note p{margin:10px 0 18px}
+        #entry-note a,#entry-note button{color:inherit;text-underline-offset:4px}
+        #entry-note button{cursor:pointer;background:#112438;color:white;border:none;padding:9px 16px;font:inherit;border-radius:4px;margin:0 15px 10px 0}
+        @media (prefers-reduced-motion:no-preference){#entry-note{animation:entry-appear .2s .5s both}@keyframes entry-appear{from{opacity:0}to{opacity:1}}}
+      </style>
+      <main id="entry-note" lang="zh-CN">
+        <b>轨研 ORBITAL</b>
+        <p>正在打开研究站。如果长时间停在这里，可以重新载入当前地址，或先查阅专题的复算说明。</p>
+        <noscript><p>本站的交互实验需要 JavaScript。下方的复算说明可以直接阅读。</p></noscript>
+        <button type="button" id="entry-reload" hidden>重新载入</button>
+        <a href="https://github.com/Windscode/orbital-research#readme" rel="noreferrer">查阅复算说明</a>
+      </main>
+    </div>
+    <script>
+      {
+        const launch = document.getElementById('entry-reload')
+        launch.hidden = false
+        launch.addEventListener('click', () => location.reload())
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

@@ -252,5 +252,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/ASPERA4/VEX-SUN-ASPERA4-4-SWM-V1.0/DOCUMENT/VEX_ASP_IRF_EAICD_V2_0.PDF#page=12"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.55 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "从一侧太阳翼最外缘量至另一侧约 8 m。",
+    "limit": "阵面转角供观察。天线安装面、反射面轴与无线电波束指向应分别读取。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "ESA 运行中心 · 金星快车的翼展、入轨与任务结束",
+    "sourceUrl": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations",
+    "configuration": "金星快车科学运行构型 · 两面高增益天线、展开的磁强计与双翼"
+  }
 }

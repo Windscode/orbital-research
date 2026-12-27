@@ -6,11 +6,7 @@ export function Param({label,value,set,min,max,step=1,unit}:{label:string;value:
  <input type="range" aria-label={label} aria-valuetext={value+' '+unit} min={min} max={max} step={step} value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/></label>
 }
 
-export function parseParam(params:URLSearchParams,name:string,base:number,min:number,max:number,step=1){
- const raw=params.get(name)
- if(!raw?.trim()||!Number.isFinite(+raw))return base
- return Math.min(max,Math.max(min,min+Math.round((+raw-min)/step)*step))
-}
+export {parseParam} from './address'
 export function BenchActions({href,makeCsv,name,reset}:{href:string;makeCsv:()=>string;name:string;reset:()=>void}){
  const [done,setDone]=useState(''),[manual,setManual]=useState(false)
  const full=new URL(href,location.href).href

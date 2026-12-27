@@ -1,3 +1,4 @@
+import {canUseNavigationKey} from './navigationKeys';
 import {useEffect, useState} from 'react';
 import AssetDownload from './AssetDownload';
 import {assetUrl} from './assetUrl';
@@ -30,6 +31,7 @@ function MapWindow({site,layer,point,setPoint,cell,readCell}:{site:Site;layer:La
         const box=event.currentTarget.getBoundingClientRect();
         select((event.clientX-box.left)*site.size/box.width,(event.clientY-box.top)*site.size/box.height);
       }} onKeyDown={event=>{
+        if(!canUseNavigationKey(event))return;
         const delta:Record<string,number[]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
         const move=delta[event.key];
         if(move){event.preventDefault();select(current.x+move[0],current.y+move[1]);}

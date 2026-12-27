@@ -294,5 +294,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.33 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.33,
+    "basis": "天线直径 2.5 m。三翼按展开参考构型布置。",
+    "limit": "JunoCam 探测器和滤色条额外放大 12 倍，不能套用整机比例。细杆和隔热层亦有简化。",
+    "builder": "src/junoModel.ts",
+    "sourceTitle": "JPL DESCANSO · Juno Telecommunications，第 2 章通信天线",
+    "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Juno_DESCANSO_Post121106H--Compact.pdf#page=37",
+    "configuration": "三翼展开的自旋平台 · 采用静态安装参考轴，主发动机护盖打开以便观察"
+  }
 }

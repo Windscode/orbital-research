@@ -1,0 +1,51 @@
+[
+  {
+    "id": "landsat-1",
+    "name": "Landsat 1",
+    "display": "陆地卫星一号",
+    "span": 4,
+    "measure": "两翼外框，约数",
+    "feature": "USGS 任务资料与 NASA 1977 年报告都给出 4 m。NASA 历史汇表另记 3.4 m，未说明差异来自端点、构型还是汇编。图中采用前两份资料。",
+    "source": "USGS · Landsat 1，太阳翼展开宽度",
+    "url": "https://www.usgs.gov/landsat-missions/landsat-1",
+    "alternate": {
+      "span": 3.4,
+      "source": "NASA · Historical Data Book 表 4-162",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table4.162.htm",
+      "label": "历史表中的展开跨度"
+    }
+  },
+  {
+    "id": "maven",
+    "name": "MAVEN",
+    "display": "火星大气与挥发物演化探测器",
+    "span": 11.43,
+    "measure": "两翼展开总宽度",
+    "feature": "模型用磁强计外罩的外缘约束总长。两探头的结构参考点位于机体 Y 轴正负 5.601 m 处，间距比总长短 22.8 cm。取景时隐藏了伸出翼外的 LPW 探杆。",
+    "source": "LASP · MAVEN 飞行器概览",
+    "url": "https://lasp.colorado.edu/maven/about/spacecraft/",
+    "alternate": {
+      "span": 11.202,
+      "source": "NAIF · MAVEN 结构点 v12",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_struct_v12.cmt",
+      "label": "磁强计参考点间距",
+      "located": true
+    }
+  },
+  {
+    "id": "juice",
+    "name": "JUICE",
+    "display": "木星冰卫星探测器",
+    "span": 27.7,
+    "measure": "主轴两端翼尖之间",
+    "feature": "系统设计论文明确给出翼尖到翼尖的距离，垂直于主轴的跨度为 7.7 m。任务页列的是整器展开包络 16.8 × 27.1 × 13.7 m，未给出相同的端点定义。",
+    "source": "Space Science Reviews · 飞行系统设计 §3.4",
+    "url": "https://link.springer.com/article/10.1007/s11214-026-01289-4",
+    "alternate": {
+      "span": 27.1,
+      "source": "JAXA · JUICE 飞行器概览",
+      "url": "https://juice.stp.isas.jaxa.jp/spacecraft_en/",
+      "label": "概览中的包络长边"
+    }
+  }
+]

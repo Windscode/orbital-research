@@ -358,3 +358,8 @@ GeoTIFF 的浏览器读取使用 geotiff.js 3.0.5（MIT），依赖和版本随�
 
 - 着陆区光照取 [LROC NAC 左](https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062C/DATA/ESM5/2025062/NAC/M1495619099LC.xml)、[右相机 PDS4 标签](https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062C/DATA/ESM5/2025062/NAC/M1495619099RC.xml)的扫描时间。逐点读图展示上述 LROC 发布图中心的 64 × 64 个灰度值，缩略图等比缩放，配准框与阴影示意由本站叠加，教育用途署名同上。不包含完整 PDS 影像条带。
 - 嫦娥三号着陆器按国家航天局、孙泽洲等、柴洪友等、叶培建等、张洪华等的系统、结构、制导资料及 LROC 坐标表独立重建。仪器参考 Feng 等、Wang 等和 Qi 等的论文。近紫外星位与测光的依据为[严韦等（2018）](https://doi.org/10.13203/j.whugis20150162)、[Wang 等](https://arxiv.org/abs/1412.3870)，以 Høg 等（2000）[Tycho-2 I/259](https://cdsarc.cds.unistra.fr/viz-bin/cat/I/259) 和法国斯特拉斯堡 CDS 的 VizieR 服务交叉辨认。使用 NASA/JPL NAIF 公开的 DE421 和 DE440。保留[少量数值与派生解算](docs/CHANGE3_V28.md)，不含二级任务影像、论文原图、整份星表或星历核。
+
+### JUICE 的探针与太阳翼、帕克和陆地卫星一号
+
+- J.-E. Wahlund, J.E.S. Bergman, L. Åhlén 等，[The Radio & Plasma Wave Investigation (RPWI) for the JUpiter ICy moons Explorer (JUICE)](https://doi.org/10.1007/s11214-024-01110-0)，Space Science Reviews 221, 1 (2025)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本站按[表 5–8](https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29)转录机械点、轴向、接线和矩阵，进行换轴、差分、重新作图和独立计算。测量电压与偏差为模拟值。见[实验说明](docs/RPWI_V29.md)。
+- 三型的程序化几何、材质、投影与标注由本站制作。引用的公开尺寸、任务文件及使用范围详见 [JUICE](docs/JUICE_V29.md)、[帕克](docs/PARKER_V29.md)、[陆地卫星一号](docs/LANDSAT_1_V29.md)和[同尺陈列](docs/WING_SCALE_V29.md)。没有将飞行系统论文图版或制造文件并入本站模型。机构发布的教学模型仍按各自源文件的条件使用。

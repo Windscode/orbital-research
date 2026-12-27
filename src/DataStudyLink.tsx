@@ -18,6 +18,8 @@ const links:{study:string;context?:string;lessonIds:string[];resourceIds:string[
  {study:'apollo-descent',lessonIds:['fdir','event-time-reconstruction'],resourceIds:[],vehicleIds:['apollo-lm','apollo-csm'],dossierIds:[]},
  {study:'rosetta-philae',lessonIds:['event-time-reconstruction'],resourceIds:['esa-psa'],vehicleIds:[],dossierIds:[]},
  {study:'lunar-frames',lessonIds:['frames-and-time'],resourceIds:['proj','gdal'],vehicleIds:[],dossierIds:[]},
+ {study:'rpwi',lessonIds:['observability','sensors-navigation','space-environment'],resourceIds:[],vehicleIds:['juice'],dossierIds:[],context:'切换 JUICE 四探针的差分接线，辨别能测到的电场方向。'},
+ {study:'thermal-inference',lessonIds:['observability','thermal-control'],resourceIds:[],vehicleIds:[],dossierIds:[],context:'对照温度与实收记录，检查反演出的热导为什么会出现两段。'},
  {study:'project-board-probes',lessonIds:['thermal-control'],resourceIds:[],vehicleIds:[],dossierIds:[]},
  {study:'landsat7',lessonIds:['earth-observation-quality','data-provenance','fdir'],resourceIds:['gdal','rasterio','earthdata'],vehicleIds:[],dossierIds:[]},
  {study:'swift-xrt',lessonIds:['data-provenance'],resourceIds:['heasarc-swift'],vehicleIds:[],dossierIds:[]},

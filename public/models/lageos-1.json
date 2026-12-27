@@ -130,5 +130,16 @@
       "sourceUrl": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 3.3333333333333335 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 3.3333333333333335,
+    "basis": "以 300 mm 球半径归一化。输入的毫米数除以 300，标称直径 600 mm 对应 2 个坐标单位。",
+    "limit": "球面有凹座与反射器。用标称半径换算，勿以离散网格的某一轴向极值反推球径。",
+    "builder": "src/lageosModel.ts",
+    "sourceTitle": "ILRS · LAGEOS-1 与 2 的轨道和质量对照",
+    "sourceUrl": "https://ilrs.gsfc.nasa.gov/missions/satellite_missions/current_missions/lag1_general.html",
+    "configuration": "在轨测地构型 · 两个半球共 426 枚角反射器"
+  }
 }

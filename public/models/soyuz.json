@@ -215,5 +215,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/image-article/soyuz-ms-18-crew-ship-approaches-space-station/"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.775 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.775,
+    "basis": "三段船体按约 7.2 m 总长布置。",
+    "limit": "对接探杆、天线和展开附件超出船体基准面。",
+    "builder": "src/crew/soyuz.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Soyuz · 联盟飞船",
+    "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft",
+    "configuration": "联盟 MS-18 · 2021 年 4 月 9 日接近国际空间站“晨曦”舱，三名乘员，翼展 10.6 m"
+  }
 }

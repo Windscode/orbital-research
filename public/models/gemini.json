@@ -190,5 +190,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1.23 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1.23,
+    "basis": "轨道构型基准长度 219.03 in，约 5.563 m，从分离面量到头罩接缝。",
+    "limit": "天线伸出接缝。不要将这段基准长度用作发射构型总高。",
+    "builder": "src/crew/gemini.ts",
+    "sourceTitle": "McDonnell · SEDR 300 第二卷，交会和对接构型手册",
+    "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf",
+    "configuration": "Gemini VIII · 1966 年 3 月 16 日，接近阿金纳 5003 目标飞行器，尚未对接"
+  }
 }

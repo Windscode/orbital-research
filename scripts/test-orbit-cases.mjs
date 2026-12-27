@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {createRequire} from 'node:module'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
-import ts from 'typescript'
 import {loadTypeScript} from './load-typescript.mjs'
 
 const {EARTH_MU: mu, EARTH_RADIUS: R, orbitElements} = loadTypeScript('src/orbit.ts')
@@ -307,11 +304,7 @@ test('Non-finite or physically inadmissible inputs reject before calculation', (
 
 
 test('Range controls expose exact preset values for visual and assistive technologies', () => {
-  const ui = ts.transpileModule(readFileSync('src/orbitLabUI.tsx','utf8'), {
-    compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX},
-  })
-  const builtin = createRequire(import.meta.url), uiExports = {}
-  new Function('require','exports',ui.outputText)(builtin, uiExports)
+  const uiExports = loadTypeScript('src/orbitLabUI.tsx')
   for (const value of [35786, synchronousAltitude, criticalInclination, splitSearch(standard).best.angle]) {
     const markup = renderToStaticMarkup(createElement(uiExports.Field, {
       name: 'Test', step: 10, unit: 'km', value, min: 0, max: 80000, onChange: () => {},

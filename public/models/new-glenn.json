@@ -100,5 +100,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.blueorigin.com/new-glenn"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.08163265306122448 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.08163265306122448,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 98 m。换算时将模型长度乘以 98 再除以 8。",
+    "limit": "98 m 为公开整箭包络的约数。只表示所选构型，不适用于改型。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "Blue Origin · New Glenn 构型与一级回收组件",
+    "sourceUrl": "https://www.blueorigin.com/new-glenn",
+    "configuration": "New Glenn 7×2 · NG-2 飞行构型参考 · 七米整流罩"
+  }
 }

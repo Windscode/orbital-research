@@ -114,5 +114,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "单相机公开入瞳直径为 10.5 cm。",
+    "limit": "图中镜口和焦面表示功能区。不能按入瞳直径缩放外壳或推算相机间距。",
+    "builder": "src/tessModel.ts",
+    "sourceTitle": "NASA HEASARC · TESS Telescope Information",
+    "sourceUrl": "https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html",
+    "configuration": "巡天时双翼展开、四相机视线沿长条视场依次排列。"
+  }
 }

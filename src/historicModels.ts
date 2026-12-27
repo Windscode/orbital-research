@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { buildLandsat } from './landsatModel'
 import type { ModelBuilderContext, Point3 } from './modelTypes'
 
 // Keep the historic, individually documented variants together. There is no
@@ -15,9 +16,6 @@ export function historicVehicle(c: ModelBuilderContext) {
     rod,
     ring,
     electronics,
-    engine,
-    solar,
-    antenna,
     detailRod,
     face,
     loft,
@@ -134,37 +132,7 @@ export function historicVehicle(c: ModelBuilderContext) {
     const frame = group('frame', new THREE.Vector3(0, -1.4, 0))
     cylinder(frame, 0.8, 0.055, [0, -0.4, 0], DARK)
   } else if (id === 'landsat-1') {
-    // Nimbus-derived body and two deployed solar wings; nadir instrument face.
-    const body = group('body', new THREE.Vector3(-1.4, 0, 0))
-    box(body, [1.5, 2.2, 1.2], [0, 0.15, 0], SILVER, true)
-    cylinder(body, 0.6, 0.5, [0, 1.5, 0], DARK, 0.45, true)
-    const sol = group('solar', new THREE.Vector3(1.6, 0, 1))
-    for (const side of [-1, 1]) {
-      detailRod(sol, [side * 0.65, 0.6, 0], [side * 1.65, 0.6, 0], 0.035)
-      solar(sol, side * 2.3, 0.6, 2.2, 1.2)
-    }
-    const ins = group('instruments', new THREE.Vector3(0, -1.3, 1.2))
-    box(ins, [0.6, 0.45, 0.7], [-0.35, -1.12, 0], DARK)
-    for (const x of [-0.45, 0, 0.45]) {
-      cylinder(ins, 0.15, 0.35, [x, -1.1, 0.37], GOLD)
-      cylinder(ins, 0.12, 0.035, [x, -1.3, 0.37], '#6688ab')
-    }
-    const ant = group('antenna', new THREE.Vector3(1.2, 1.3, 0))
-    for (const side of [-1, 1])
-      detailRod(ant, [side * 0.6, 1.3, 0], [side * 1.1, 2.05, 0], 0.014)
-    antenna(ant, -0.4, 0.25, 0.8)
-    const prop = group('propulsion', new THREE.Vector3(0, -1.5, 0))
-    for (let i = 0; i < 3; i++) {
-      const a = (i * Math.PI * 2) / 3
-      engine(prop, 0.1, -1.1, Math.cos(a) * 0.5, Math.sin(a) * 0.5)
-    }
-    const av = group('avionics', new THREE.Vector3(1.2, 0.5, 0))
-    electronics(av, 0.6, 6, 0.45)
-    box(av, [0.8, 0.35, 0.6], [0, -0.3, 0], GOLD)
-    const frame = group('frame', new THREE.Vector3(-1, -1, 0))
-    box(frame, [1.3, 0.08, 1.05], [0, -0.8, 0], DARK)
-    for (const x of [-0.6, 0.6])
-      detailRod(frame, [x, -0.8, -0.45], [x, 1.2, 0.45], 0.035)
+    buildLandsat(c)
   } else if (id === 'luna-9') {
     // Landed spherical capsule with four open stabilizing petals, not landing legs.
     const body = group('body', new THREE.Vector3(-1.2, 0, 0))

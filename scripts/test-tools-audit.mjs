@@ -4,6 +4,21 @@ import { readFileSync } from 'node:fs'
 const read = (file) => JSON.parse(readFileSync(new URL('../research/' + file + '.json', import.meta.url), 'utf8'))
 const library = read('library')
 const audit = read('tools-audit-v26')
+const revisions = read('document-revisions-v29')
+const evidence = read('intelligence-sources-v9')
+assert.equal(new Set(revisions.map(r=>r.id)).size,revisions.length)
+for(const update of revisions){
+  const item=library.find(t=>t.id===update.id)
+  const checked=evidence.find(t=>t.id===update.source)
+  assert(checked&&item&&update.previous!==update.url)
+  assert.equal(update.url,item.docsUrl)
+  assert.equal(update.checkedOn,checked.reviewedOn)
+  assert(update.checkedOn>audit.checkedOn&&item.verifiedOn>=update.checkedOn)
+  for(const url of [update.url,update.previous]){
+    checkUrl(url)
+    assert(checked.verification.links.some(l=>l.url===url),url)
+  }
+}
 const statuses = ['verified', 'blocked', 'pending', 'na']
 const applications = new Set(['官方案例', '官方任务资料', '机构公开应用记录'])
 const byId = new Map(audit.records.map((record) => [record.id, record]))
@@ -52,13 +67,16 @@ for (const r of library) {
   const record = byId.get(r.id)
   assert.ok(record, r.id)
   assert.equal(record.homepage.url, r.url, r.id)
-  assert.equal(record.docs.url, r.docsUrl, r.id)
+  const revision=revisions.find(t=>t.id===r.id)
+  // Test the original HTTP inventory against its recorded URL. Later
+  // document readings are checked against their own dated evidence above.
+  assert.equal(record.docs.url, revision?.previous || r.docsUrl, r.id)
   assert.ok(record.note?.trim().length >= 8, r.id)
   for (const field of ['title', 'category', 'kind', 'license', 'language', 'inputs', 'outputs', 'limitations', 'sourceTitle']) {
     assert.ok(r[field]?.trim(), r.id + '.' + field)
   }
   assert.ok(r.workflow?.length && r.usageEvidence?.length, r.id)
-  for (const url of refs(r)) {
+  for (const url of refs(revision ? {...r,docsUrl:revision.previous} : r)) {
     checkUrl(url)
     expected.add(url)
     catalog.add(url)

@@ -1,4 +1,7 @@
 .lunar-cover {
+  --pass-sun:#ffbd74;
+  --pass-earth:#82cde8;
+  --metric-gap:clamp(12px,1.4vw,28px);
   position:relative;
   isolation:isolate;
   color:white;
@@ -69,12 +72,12 @@
   font-family:var(--display);
   font-variant-numeric:tabular-nums;
 }
-.lunar-metrics div:not(:first-child) {padding-left:clamp(21px,2.2vw,42px);border-left:1px solid #ffffff30}
-.lunar-metrics div:not(:last-child) {padding-right:clamp(21px,2.2vw,42px)}
+.lunar-metrics div:not(:first-child) {padding-left:var(--metric-gap);border-left:1px solid #ffffff30}
+.lunar-metrics div:not(:last-child) {padding-right:var(--metric-gap)}
 .lunar-metrics dt {font:400 clamp(13px,1.01vw,15px)/1.25 var(--text);color:#a8b5c5}
-.lunar-metrics dd {margin:8px 0 0; font-size:clamp(23px,2.1vw,32px);line-height:1.15;white-space:nowrap;font-weight:550;}
+.lunar-metrics dd {margin:8px 0 0; font-size:clamp(21px,2vw,32px);line-height:1.15;white-space:nowrap;font-weight:550;}
 .lunar-metrics small {font-size:.55em;color:#c1cbd7;letter-spacing:.02em;font-weight:450}
-.lunar-metrics dd.earth-contact {font-size:clamp(17px,1.53vw,25px);font-weight:550;display:flex;align-items:center;gap:10px;line-height:1.5}
+.lunar-metrics dd.earth-contact {font-size:clamp(17px,1.53vw,25px);font-weight:550;display:flex;align-items:center;gap:7px;line-height:1.5}
 .lunar-metrics .earth-contact i {width:8px;height:8px;border-radius:50%;background:#82d6bb;box-shadow:0 0 0 4px #82d6bb1a;}
 .lunar-metrics .earth-contact i.lost {background:#ed8556;box-shadow:0 0 0 4px #ed855626;}
 .lunar-window {position:relative;display:grid;place-items:center;align-self:stretch;min-width:0;}
@@ -86,6 +89,7 @@
   isolation:isolate;
 }
 .lunar-image {
+  background-size:cover;
   width:100%;height:100%;display:block;user-select:none;
   border-radius:50%;
   box-shadow:0 0 70px 3px #a6c4e410;
@@ -112,24 +116,42 @@
   z-index:3;border:1px solid #3c4753;border-radius:6px;background:#111b27f7;
   color:#dae4ed;padding:20px;font-size:14px;line-height:1.65;
 }
+.pass-legend-text button {position:absolute;right:8px;top:8px;width:36px;height:36px;color:#cedeee;display:grid;place-items:center}
+.pass-legend-text button:hover {color:white}
+.lunar-disc .lunar-retry {position:absolute;left:50%;bottom:18%;transform:translateX(-50%);z-index:2;background:#0a101ce8;color:#fff;font-size:13px;white-space:nowrap;padding:8px 12px;border:1px solid #b8c9d5;border-radius:4px}
 .pass-legend-text p {margin:9px 0 11px}
 .pass-legend-text a {color:#ff9265;display:inline-flex;align-items:center;gap:6px;}
-.cover-player {border-top:1px solid #ffffff26;padding:21px 0 24px}
+.cover-player {border-top:1px solid #ffffff26;padding:18px 0 14px}
+.pass-contacts,.pass-contacts button,.pass-contact span,.pass-contacts>span {display:flex;align-items:center;justify-content:center}
+.pass-contacts {gap:clamp(5px,1vw,22px);margin-top:10px;font:500 13px/1.4 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass-contacts button {gap:12px;color:#edf4fa;border:1px solid transparent;padding:5px 11px;min-height:42px;border-radius:5px}
+.pass-contacts button:is(:hover,:focus-visible,[aria-pressed=true]) {background:#ebf5ff0c;border-color:#8daac363}
+.pass-contact span {gap:7px;color:var(--ink-contact)}
+.pass-contact time {letter-spacing:.035em;font-size:15px}
+.pass-contact.sun {--ink-contact:var(--pass-sun)}
+.pass-contact.earth {--ink-contact:var(--pass-earth)}
+.pass-contacts>span {gap:12px;color:#bbc8d4}
+.pass-contacts>span::before,.pass-contacts>span::after {content:'';height:1px;width:clamp(18px,4.8vw,86px);background:#667686}
+@media(min-width:701px) and (max-width:800px){
+  .pass-contacts>span::before,.pass-contacts>span::after {width:14px}
+  .pass-contacts button {gap:8px;padding-inline:5px}
+}
 @media(max-width:1070px){
   .lunar-spread {grid-template-columns:45fr 55fr;min-height:460px}
   .lunar-text p {font-size:15px}
   .lunar-disc {width:min(86%,405px);}
-  .lunar-metrics div:not(:first-child){padding-left:18px}
-  .lunar-metrics div:not(:last-child){padding-right:18px}
+  .lunar-metrics {--metric-gap:1.35vw}
+  .lunar-metrics dd.earth-contact{font-size:16px}
+  .lunar-metrics dt{font-size:12px}
 }
 @media(min-width:701px) and (max-width:880px) {
   .lunar-spread .lunar-text h1 {font-size:52px;}
   .lunar-spread {grid-template-columns:47fr 53fr;min-height:401px}
   .lunar-text p {font-size:14px}
   .lunar-text {padding-block:36px;}
-  .lunar-metrics dd {font-size:20px}
-  .lunar-metrics div:not(:first-child){padding-left:13px}
-  .lunar-metrics div:not(:last-child){padding-right:13px}
+  .lunar-metrics {--metric-gap:1vw}
+  .lunar-metrics dd {font-size:18px}
+  .lunar-metrics dd.earth-contact{font-size:15px}
   .pass-actions a {min-height:43px;padding-inline:13px;}
   .lunar-disc {width:90%;}
   .lro-mark b{font-size:11px;padding:5px 6px;}
@@ -155,15 +177,24 @@
   .lunar-window button.pass-legend {right:0;bottom:3px;font-size:11px;gap:3px;min-height:32px;}
   .pass-legend-text {bottom:42px}
   .lunar-metrics {order:3;justify-content:center;width:100%;margin-top:8px;}
-  .lunar-metrics div:not(:first-child){padding-left:5vw}
-  .lunar-metrics div:not(:last-child){padding-right:5vw}
+  .lunar-metrics {--metric-gap:clamp(6px,2.65vw,18px)}
   .lunar-metrics dt {font-size:12px}
-  .lunar-metrics dd {font-size:21px;margin-top:5px}
+  .lunar-metrics dd {font-size:clamp(16px,5vw,21px);margin-top:5px}
+  .lunar-metrics dd.earth-contact{font-size:clamp(14px,3.85vw,17px)}
+  .lunar-metrics .earth-contact i{width:6px;height:6px}
+  .pass-contacts {gap:0;margin-top:7px;font-size:12px;justify-content:space-between}
+  .pass-contacts button{flex-direction:column;gap:3px;padding:5px 7px}
+  .pass-contacts>span{gap:2.1vw}
+  .pass-contacts>span::before,.pass-contacts>span::after{width:clamp(4px,calc(50vw - 169px),72px)}
+  .pass-contact time {font-size:13px}
+  .pass-legend-text {font-size:13px;padding:16px}
   .cover-player {padding:15px 0 12px;}
 }
 @media(max-width:365px){
-  .lunar-metrics dd {font-size:18px}
-  .lunar-metrics div:not(:first-child){padding-left:14px}
-  .lunar-metrics div:not(:last-child){padding-right:14px}
+  .lunar-metrics {--metric-gap:2.15vw}
+  .lunar-metrics dd {font-size:16px}
+  .lunar-metrics dt {font-size:11px}
+  .pass-contacts button {padding-inline:3px}
+  .pass-contacts>span::before,.pass-contacts>span::after {display:none}
   .lunar-text p {font-size:13px}
 }

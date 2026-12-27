@@ -14,6 +14,11 @@
     "input": "723fee8f3281601fb24c5c4bc9ede7e44e3854a77d0cd09a7b15a8164a290449",
     "output": "93156e6c415f0645b14d220e64ae80d64dccd3caf5c0c734c033b78e18258d89"
   },
+  "juice.webp": {
+    "source": "/images/fleet-v26/juice.webp",
+    "input": "8539c1ddca36ccc16880775e4231991d6498fed05e2391d3f8c86db6755a77c8",
+    "output": "8e5cbc54b64cc80a24d3eba8176c9af660e1f8aff7a085bd27d4b1e3bbea7ead"
+  },
   "kepler.webp": {
     "source": "/images/fleet-v26/kepler.webp",
     "input": "cdcda1333479740783916daea6bd3d7d13b845de7032574b6d34efd13e600f66",

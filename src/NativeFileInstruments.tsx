@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import type { MouseEvent } from 'react'
 import {
   Aperture,
@@ -9,6 +9,11 @@ import {
 } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import { publicData, usePublicData } from './usePublicData'
+import { updateField, useField, useFieldNumber, useRawDisclosure } from './field/state'
+import { movePixel } from './field/benchAddress'
+import { imageFiles, layouts, pixelOffset, sampleImage } from './field/vicar'
+import { cachedResource } from './cachedResource'
+import { useOptionalResource } from './useOptionalResource'
 import './software-samples-v25.css'
 
 type CameraFrame = {
@@ -23,6 +28,8 @@ type CameraFrame = {
     filters: string[]
     exposureSeconds: number
     recordNote: string
+    encoding: string
+    orientation: string
     rendering: string
     source: string
     credit: string
@@ -54,6 +61,16 @@ const frameFile = publicData<CameraFrame>(
   '/data/software-v25/cassini-frame.json',
 )
 const fieldFile = publicData<SkyField>('/data/software-v25/gaia-field.json')
+const archive = (file: string) => assetUrl('/data/software-v25/' + file)
+const originals = cachedResource(async () => {
+  async function image(key: keyof typeof imageFiles) {
+    const response = await fetch(archive(imageFiles[key]))
+    if (!response.ok) throw new Error(String(response.status))
+    return sampleImage(key, new Uint8Array(await response.arrayBuffer()))
+  }
+  const [dn, iof] = await Promise.all([image('dn'), image('iof')])
+  return { dn, iof }
+})
 export const imageSamples = ['jpl-vicar', 'rms-opus']
 export const skySamples = ['gaia-archive', 'cds-aladin', 'stilts']
 const bounded = (v: number, min: number, max: number) =>
@@ -69,10 +86,66 @@ function Loading({ error, retry }: { error: boolean; retry: () => void }) {
     </p>
   )
 }
+function FileCheck({ frame, row, col, dn, iof }: {
+  frame: CameraFrame; row: number; col: number; dn: number; iof: number
+}) {
+  const disclosure = useRawDisclosure()
+  // A shared URL can open the explanation. Only an explicit reader action
+  // requests the two full images, which are cached for subsequent pixels.
+  const [requested, request] = useState(false)
+  const { data, loading, failed, retry } = useOptionalResource(originals, requested)
+  const raw = data?.dn.pixel(row, col), calibrated = data?.iof.pixel(row, col)
+  const matches = raw?.value === dn && calibrated && Math.abs(calibrated.value - iof) <= 5.01e-10
+  return (
+    <details className="sf-source-check" {...disclosure}>
+      <summary>按文件位置核对读数</summary>
+      <p>{frame.observation.orientation} 以下偏移从文件第 0 字节起算，单位为 B。</p>
+      <dl>
+        <div>
+          <dt>DN · 无符号单字节</dt>
+          <dd>{pixelOffset(layouts.dn, row, col)} B</dd>
+          <dd>3144 + (1 + {row} − 1) × 1048 + 24 + ({col} − 1)</dd>
+        </div>
+        <div>
+          <dt>I/F · 小端 float32</dt>
+          <dd>{pixelOffset(layouts.iof, row, col)} B</dd>
+          <dd>4096 + (1 + {row} − 1) × 4096 + ({col} − 1) × 4</dd>
+        </div>
+      </dl>
+      <p>两份文件的 NLB 都为 1。原片每行有 24 B 前缀，标定片无行前缀，REALFMT 为 RIEEE。</p>
+      <p>{frame.observation.recordNote}</p>
+      <p>{frame.observation.encoding}</p>
+      {raw && calibrated ? (
+        <div className="sf-byte-result" role="status">
+          <strong>{matches ? '当前像元与读数表一致' : '原件与读数表有差异，请核对文件版本'}</strong>
+          <code>DN　{raw.hex} → {raw.value}</code>
+          <code>I/F　{calibrated.hex} → {calibrated.value.toPrecision(11)}</code>
+          <p>字节按文件顺序以十六进制列出。DN 逐值核对，I/F 与九位小数表的容差为 5.01 × 10⁻¹⁰。</p>
+        </div>
+      ) : loading ? (
+        <p role="status">正在读取两份 IMG…</p>
+      ) : (
+        <>
+          {failed && <p role="alert">原件未能读取，或文件头和尺寸不符。上方读数仍来自剖面表。</p>}
+          <button type="button" onClick={failed ? retry : () => request(true)}>
+            {failed ? '重试核对' : '读取两份 IMG 核对'} · 5.28 MB
+          </button>
+        </>
+      )}
+      <div className="sf-file-links">
+        {Object.values(imageFiles).map(file => (
+          <a key={file} href={archive(file)} download>{file}</a>
+        ))}
+      </div>
+    </details>
+  )
+}
+
 function CameraInstrument({ frame }: { frame: CameraFrame }) {
-  const [record, pickRow] = useState(512),
-    [col, pickCol] = useState(512),
-    [kind, setKind] = useState<'dn' | 'iof'>('iof')
+  const [record, pickRow] = useFieldNumber('row'),
+    [col, pickCol] = useFieldNumber('col'),
+    kind = useField('mode')
+  const instructions = useId()
   const selected = frame.profiles.find((p) => p.row === record)!,
     obs = frame.observation,
     values = selected[kind]
@@ -92,25 +165,27 @@ function CameraInstrument({ frame }: { frame: CameraFrame }) {
     [values, range, frame.width],
   )
   function pickPixel(e: MouseEvent<HTMLButtonElement>) {
-    const rect = e.currentTarget.getBoundingClientRect()
-    if (e.detail === 0) return
+    if (e.detail === 0) {
+      updateField({ mode: kind === 'dn' ? 'iof' : 'dn' })
+      return
+    }
+    const rect = e.currentTarget.querySelector('img')!.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
     const y = bounded(
       Math.floor(((e.clientY - rect.top) / rect.height) * frame.height) + 1,
       1,
       frame.height,
     )
-    pickCol(
-      bounded(
+    updateField({
+      col: bounded(
         Math.floor(((e.clientX - rect.left) / rect.width) * frame.width) + 1,
         1,
         frame.width,
       ),
-    )
-    pickRow(
-      frame.profiles.reduce((a, b) =>
+      row: frame.profiles.reduce((a, b) =>
         Math.abs(a.row - y) <= Math.abs(b.row - y) ? a : b,
       ).row,
-    )
+    })
   }
   return (
     <section className="sf-instrument" aria-label="卡西尼原始与标定影像检视">
@@ -125,7 +200,16 @@ function CameraInstrument({ frame }: { frame: CameraFrame }) {
           <button
             className="sf-frame"
             onClick={pickPixel}
-            aria-label="从三条取样行中选取最邻近像元"
+            onKeyDown={e => {
+              if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+              const move = movePixel(e.key, record, col, frame.profiles.map(p => p.row), frame.width)
+              if (!move) return
+              e.preventDefault()
+              updateField(move)
+            }}
+            aria-describedby={instructions}
+            aria-label={'从三条取样行中选取最邻近像元，当前第 ' + record + ' 行第 ' + col +
+              ' 列，' + values[col - 1].toFixed(kind === 'dn' ? 0 : 9) + ' ' + unit}
           >
             <img
               src={assetUrl(
@@ -155,7 +239,7 @@ function CameraInstrument({ frame }: { frame: CameraFrame }) {
               <button
                 key={k}
                 aria-pressed={kind === k}
-                onClick={() => setKind(k)}
+                onClick={() => updateField({ mode: k })}
               >
                 {k === 'dn' ? '未标定 DN' : '标定 I/F'}
               </button>
@@ -171,7 +255,7 @@ function CameraInstrument({ frame }: { frame: CameraFrame }) {
             <div>
               <small>辐亮度因子</small>
               <strong>
-                {selected.iof[col - 1].toFixed(6)} <em>I/F</em>
+                {selected.iof[col - 1].toFixed(9)} <em>I/F</em>
               </strong>
             </div>
           </div>
@@ -199,6 +283,7 @@ function CameraInstrument({ frame }: { frame: CameraFrame }) {
               min="1"
               max={frame.width}
               value={col}
+              aria-valuetext={'第 ' + col + ' 列，' + selected.dn[col - 1] + ' DN，' + selected.iof[col - 1].toFixed(9) + ' I/F'}
               onChange={(e) => pickCol(Number(e.target.value))}
             />
           </label>
@@ -235,11 +320,10 @@ function CameraInstrument({ frame }: { frame: CameraFrame }) {
         </div>
       </div>
       <div className="sf-footer">
-        <p>{obs.rendering} 点选画面会吸附到有剖面数据的三行之一。</p>
-        <details>
-          <summary>标定文件中的二进制头</summary>
-          <p>{obs.recordNote}</p>
-        </details>
+        <p>{obs.rendering} 行列从 1 开始。点选画面会吸附到有剖面数据的三行之一。</p>
+        <p id={instructions}>画面聚焦后，用左右键逐列移动，上下键换行，Home / End 到首末列，回车切换 DN 和 I/F。</p>
+        <p>I/F 按剖面表保留九位小数。小数位数不能用来推断测量精度。</p>
+        <FileCheck frame={frame} row={record} col={col} dn={selected.dn[col - 1]} iof={selected.iof[col - 1]}/>
         <a href={obs.source} target="_blank" rel="noreferrer">
           {obs.credit} <ExternalLink size={12} />
         </a>
@@ -270,13 +354,15 @@ function fieldPosition(
   ]
 }
 function SkyInstrument({ field }: { field: SkyField }) {
-  const [cut, setCut] = useState(1),
-    [index, setIndex] = useState(() =>
-      field.stars.reduce(
-        (best, s, i) => (s.g < field.stars[best].g ? i : best),
-        0,
-      ),
-    )
+  const disclosure = useRawDisclosure()
+  const [cut, setCut] = useFieldNumber('cut'),
+    [record, setRecord] = useFieldNumber('record')
+  const [draft, setDraft] = useState<string>()
+  const index = record - 1
+  const setIndex = (i: number) => {
+    setDraft(undefined)
+    setRecord(i + 1)
+  }
   const star = field.stars[index],
     points = useMemo(
       () =>
@@ -308,7 +394,7 @@ function SkyInstrument({ field }: { field: SkyField }) {
     let nearest = -1,
       d = Infinity
     points[panel].forEach((p, i) => {
-      if (!p || p.some((v) => v < 0 || v > fieldSize)) return
+      if (!p || p.some((v) => v < 14 || v > fieldSize - 14)) return
       const a = Math.hypot(pos.x - p[0], pos.y - p[1])
       if (a < d) {
         d = a
@@ -470,13 +556,22 @@ function SkyInstrument({ field }: { field: SkyField }) {
               aria-label="星表记录序号"
               min="1"
               max={field.stars.length}
-              value={index + 1}
+              step="1"
+              value={draft ?? record}
+              aria-invalid={draft !== undefined}
+              onFocus={e => e.currentTarget.select()}
+              onBlur={() => setDraft(undefined)}
+              onKeyDown={e => {
+                if (draft !== undefined && (e.key === 'Enter' || e.key === 'Escape')) {
+                  e.preventDefault()
+                  setDraft(undefined)
+                }
+              }}
               onChange={(e) => {
-                const n = e.target.valueAsNumber
-                if (Number.isFinite(n))
-                  setIndex(
-                    bounded(Math.round(n) - 1, 0, field.stars.length - 1),
-                  )
+                const raw = e.currentTarget.value
+                const n = Number(raw)
+                if (/^[1-9]\d*$/.test(raw) && n <= field.stars.length) setIndex(n - 1)
+                else setDraft(raw)
               }}
             />
           </label>
@@ -488,6 +583,9 @@ function SkyInstrument({ field }: { field: SkyField }) {
           </button>
         </nav>
       </div>
+      {draft !== undefined && <p className="sf-record-hint" role="status">
+        请输入 1 至 {field.stars.length} 的整数。读数与链接仍保留第 {record} 条。
+      </p>}
       <dl className="sf-star-values">
         {[
           ['G 星等', value(star.g, 3) + ' mag'],
@@ -509,6 +607,15 @@ function SkyInstrument({ field }: { field: SkyField }) {
           {field.selection} 这片天区有 {field.missingMotion}{' '}
           个源缺少自行，仍可在天球图中查阅。
         </p>
+        <details className="sf-source-check" {...disclosure}>
+          <summary>按 CSV 行号核对星表</summary>
+          <p>第 {record} 条天体记录在 CSV 第 {record + 1} 行，首行为字段名。ICRS 赤经、赤纬以度为单位，两个自行分量以 mas/yr 为单位。</p>
+          <code>source_id = {star.id}</code>
+          <p>用文本格式读取首列，保留完整编号。圈选半径改变入选数量，记录顺序保持原样。</p>
+          <div className="sf-file-links">
+            <a href={archive('gaia-m67-dr3.csv')} download>gaia-m67-dr3.csv</a>
+          </div>
+        </details>
         <a href={field.source} target="_blank" rel="noreferrer">
           {field.attribution} <ExternalLink size={12} />
         </a>

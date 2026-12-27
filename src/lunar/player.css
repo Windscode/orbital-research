@@ -29,14 +29,17 @@
 .pass-time time {font:500 18px/1.2 var(--display);color:white;letter-spacing:.035em;}
 .pass-player .pass-ruler {height:50px;position:relative;margin:0 13px;}
 .pass-line,.pass-progress,.pass-occultation {height:2px;background:#57616d;position:absolute;top:18px;left:0;right:0;}
-.pass-occultation {background:#9aaebf;right:auto;}
+.pass-occultation {right:auto;pointer-events:none}
+.sun-band {top:24px;background:var(--pass-sun,#ffbd74)}
+.earth-band {top:28px;background:var(--pass-earth,#82cde8)}
+.pass-occultation::after {content:'';position:absolute;right:-1px;top:-1px;width:2px;height:4px;background:inherit}
 .pass-progress {background:var(--flare);right:auto;}
 .pass-ruler::before {
   content:'';position:absolute;top:10px;height:5px;left:0;right:0;
   background:repeating-linear-gradient(to right,#73808b 0 1px,transparent 1px calc(100% / 120));
 }
 .pass-ruler .pass-ticks {position:absolute;inset:0;display:flex;justify-content:space-between;font-size:12px;color:#b2bcc6;letter-spacing:.025em;pointer-events:none}
-.pass-ticks span {width:1px;display:flex;justify-content:center;position:relative;padding-top:29px}
+.pass-ticks span {width:1px;display:flex;justify-content:center;position:relative;padding-top:34px}
 .pass-ticks span::before {content:'';position:absolute;top:5px;height:10px;width:1px;background:#a5b2c0}
 .pass-player .pass-ruler input[type=range] {
   appearance:none;
@@ -72,9 +75,15 @@
 }
 @media(max-width:700px) {
   .pass-player {grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 12px}
-  .pass-player .pass-ruler {grid-area:2/1/3/-1;margin:0 18px;height:47px;}
+  .pass-player .pass-ruler {grid-area:2/1/3/-1;margin:0 18px;height:50px;}
   .pass-player .flight-play {width:38px;height:38px}
   .pass-player .pass-speed select {padding-left:9px}
   .pass-time time {font-size:16px}
   .pass-ruler .pass-ticks {font-size:11px}
+}
+@media(max-width:365px){
+  .pass-player{gap:6px 8px}
+  .pass-time {font-size:10px}
+  .pass-time time{font-size:14px}
+  .pass-player .pass-speed select{font-size:13px}
 }

@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import type {ModelBuilderContext, Point3} from './modelTypes';
+import {buildJuice} from './juice/juiceModel';
+import {buildParker} from './parker/spacecraft';
 
 /** Model-specific visual reconstructions. Exterior configurations are cited in
  * model-research-spacecraft-v8.json; interior shapes remain teaching geometry. */
@@ -61,18 +63,9 @@ export function buildSpacecraftModel(c:ModelBuilderContext):boolean {
     const av=part('avionics');bay(av,[0,.1,0],[.28,.55,.25]);
     const svc=part('service');for(let i=0;i<5;i++)cylinder(svc,.17,.22,[0,-1.5+i*.28,0],COPPER);
   } else if(id==='parker-solar-probe'){
-    const shield=part('heatshield');drum(shield,1.1,.18,[0,1.4,0],12,WHITE);drum(shield,1.08,.06,[0,1.27,0],12,BLACK);
-    const b=part('body');drum(b,.52,1.65,[0,.1,0],6,GOLD);for(let i=0;i<6;i++){const a=i*Math.PI/3;rod(b,[Math.sin(a)*.45,.9,Math.cos(a)*.45],[Math.sin(a)*.8,1.28,Math.cos(a)*.8],.025);}
-    const sol=part('solar');for(const s of [-1,1]){rod(sol,[s*.48,.25,0],[s*.78,.12,0],.035);const pg=panel(sol,[s*1.1,.05,0],.65,.65);pg.rotation.z=s*.28;}
-    const ins=part('instruments');for(let i=0;i<4;i++){const a=i*Math.PI/2;rod(ins,[Math.sin(a)*.45,.8,Math.cos(a)*.45],[Math.sin(a)*1.52,1.5,Math.cos(a)*1.52],.014,GOLD);}rod(ins,[0,-.7,0],[0,-3.1,0],.02);joint(ins,[0,-3.1,0],.09);box(ins,[.3,.3,.35],[.5,-.22,0],BLACK,true);
-    const ant=part('antenna');dish(ant,[0,-.9,0],.34,[0,-1,0],WHITE);nozzle(ant,[.35,-.7,0],[.7,-1,0],.07);
-    const av=part('avionics');bay(av,[0,0,0],[.55,.45,.55]);
+    return buildParker(c);
   } else if(id==='juice'){
-    const b=part('body');box(b,[1.5,1.8,1.4],[0,0,0],GOLD,true);box(b,[1.55,.4,1.45],[0,.7,0],BLACK,true);dish(part('antenna'),[0,1.2,0],.79,[0,1,0],WHITE);
-    const sol=part('solar');for(const s of [-1,1]){rod(sol,[s*.7,0,0],[s*1.2,0,0],.04);for(let i=0;i<3;i++)panel(sol,[s*(1.85+i*1.25),0,0],1.2,1.2);for(const z of [-1.25,1.25])panel(sol,[s*3.1,0,z],1.2,1.2);}
-    const ins=part('instruments');rod(ins,[0,.4,-.7],[0,.4,-4.2],.018);joint(ins,[0,.4,-4.2],.09);for(const s of [-1,1])rod(ins,[s*.6,-.6,0],[s*3,-.65,0],.014);for(const x of [-.4,.4])box(ins,[.32,.35,.3],[x,.25,.8],BLACK,true);
-    const prop=part('propulsion');engine(prop,.28,-.92);for(const x of [-.32,.32])bottle(prop,[x,-.1,0],.28,.9);
-    const f=part('frame');box(f,[1.3,.07,1.25],[0,-.75,0],SILVER,false);for(const x of [-.6,.6])rod(f,[x,-.75,-.55],[x,.75,.55],.03,DARK,false);
+    return buildJuice(c);
   } else if(id==='hayabusa2'){
     const b=part('body');box(b,[1.2,.85,1.1],[0,0,0],GOLD,true);box(b,[1.24,.055,1.14],[0,.45,0],BLACK,true);
     const sol=part('solar');for(const s of [-1,1])wing(sol,s,.15,2,.82,1.05,.85);

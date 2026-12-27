@@ -78,5 +78,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/missions/explorer/explorer-1-fast-facts/"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开总长约 203 cm，模型区分载荷和末级壳体。",
+    "limit": "没有明确的全机缩放记录。外伸天线和舱段不能按一个比例换算。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Explorer 1 · 探险者一号",
+    "sourceUrl": "https://www.nasa.gov/missions/explorer/explorer-1-fast-facts/",
+    "configuration": "完整卫星细长构型；不含运载火箭"
+  }
 }

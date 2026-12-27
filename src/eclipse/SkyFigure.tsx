@@ -95,6 +95,7 @@ export function SkyFigure({
         height={h}
         role="img"
         aria-label={
+          (v.mode === 'shutter' ? '曝光中点，' : '') +
           title +
           '，可见投影 ' +
           pct(fraction) +
@@ -207,7 +208,13 @@ export function SkyFigure({
       </svg>
       <div className="le-sky-nav">
         <span>
-          {mask ? (inside ? '光轴 · 绿色十字' : '光轴在画外') : '日地视线'}
+          {mask
+            ? inside
+              ? '光轴 · 绿色十字'
+              : '光轴在画外'
+            : v.mode === 'shutter'
+              ? '曝光中点'
+              : '日地视线'}
         </span>
         <div role="group" aria-label="天区视野">
           {(['sun', 'pair'] as const).map((z) => (
@@ -221,7 +228,11 @@ export function SkyFigure({
           ))}
         </div>
       </div>
-      {sky.phase === 'umbra' && <span className="le-eclipsed">直射光为零</span>}
+      {sky.phase === 'umbra' && (
+        <span className="le-eclipsed">
+          {v.mode === 'shutter' ? '中点无直射光' : '直射光为零'}
+        </span>
+      )}
     </div>
   )
 }

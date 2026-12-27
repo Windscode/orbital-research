@@ -89,5 +89,20 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.nasa.gov/history/telstar-opened-era-of-global-satellite-television/"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "主体外接球",
+      "unitsPerMetre": 2.510555745749173
+    },
+    "basis": "模型多面体的外接球直径为 2.2 个单位，以 34.5 in 即 0.8763 m 作单项参照。",
+    "limit": "只对照外接球。天线环、太阳电池瓦片和内部设备不沿用这项标定。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA · Telstar 与跨洋电视历史",
+    "sourceUrl": "https://www.nasa.gov/history/telstar-opened-era-of-global-satellite-television/",
+    "configuration": "球形通信卫星；环形天线与体装太阳电池"
+  }
 }

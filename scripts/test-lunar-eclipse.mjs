@@ -198,6 +198,18 @@ const predicted = O.expose(d, v, 32100)
 check(predicted.now.plain[0], 0.22232092, 1e-6)
 check(predicted.now.plain[1], 0.19194567, 1e-6)
 check(predicted.now.plain[2], 0.20303606, 1e-6)
+check(predicted.sky.solarScale, 1.0062367835, 1e-10)
+for (const [j, power] of [1.664406, 1.426253].entries()) {
+  const band = d.bands[j]
+  const ref =
+    band.ssi *
+    band.widthNm *
+    Math.PI *
+    1.2 ** 2 *
+    (149597870.7 / predicted.sky.distance) ** 2
+  check(predicted.now.reference[j], ref, 1e-12)
+  check(predicted.now.power[j], power, 5e-7)
+}
 let max3 = 0,
   max33 = 0
 assert.equal(c.shutters.length, 5)
@@ -227,6 +239,7 @@ for (const q of c.shutters) {
     max33 = Math.max(max33, Math.abs(result.energy[i] - q.energy[i]))
     for (const [col, ref] of [
       ['weight_s', result.energy[i]],
+      ['weight_17_s', result.coarse[i]],
       ['weight_three_s', result.three[i]],
     ]) {
       check(
@@ -242,10 +255,181 @@ for (const q of c.shutters) {
     }
   }
 }
+
+// The GL20 time grid is split at the actual contacts. Check the CSV on its
+// own abscissae and compare against the independent Cartesian strip method.
+const extra = get('contact-exposure')
+assert.equal(extra.utc, d.utc)
+assert.deepEqual(extra.site, d.site)
+assert.deepEqual(
+  extra.wavelengthsNm,
+  d.bands.map((b) => b.centerNm),
+)
+assert.equal(extra.shape, v.shape)
+assert.equal(extra.correction, v.correction)
+assert.equal(extra.units, 'microjoules')
+assert.equal(extra.timeOrder, 32)
+assert.equal(extra.stripOrder, 128)
+assert.equal(extra.checks.length, 8)
+let maxSegmented = 0,
+  maxFaintRelative = 0
+const verifySegments = (scene, s, r) => {
+  const [head, ...body] = R.contactTable(scene, s, d).trim().split('\r\n')
+  const keys = head.split(',')
+  assert.equal(keys.length, new Set(keys).size)
+  const rows = body.map((line) => {
+    const fields = line.split(',')
+    assert.equal(fields.length, keys.length)
+    return Object.fromEntries(keys.map((k, i) => [k, fields[i]]))
+  })
+  assert.equal(rows.length, s.nodes.length)
+  assert.ok(rows.length <= 40)
+  let previous = r.slices[0].t
+  for (const [k, z] of rows.entries()) {
+    const t = Number(z.t_utc_s)
+    check(t, s.nodes[k].t, 1e-10)
+    assert.ok(
+      t > previous && t > Number(z.begin_utc_s) && t < Number(z.end_utc_s),
+    )
+    previous = t
+    assert.ok(z.utc.startsWith(d.utc + 'T') && z.utc.endsWith('Z'))
+    check(
+      Date.parse(z.utc) / 1000 - Date.parse(d.utc + 'T00:00:00Z') / 1000,
+      t,
+      0.00101,
+    )
+    assert.equal(z.tracking, scene.mount)
+    assert.equal(z.station, scene.station)
+    assert.equal(z.earth, scene.shape)
+    assert.equal(z.aberration, scene.correction)
+    assert.equal(z.phase, G.frameAt(d, scene, t).phase)
+    assert.ok(Number(z.weight_s) > 0)
+    assert.equal(z.rule, z.phase === 'umbra' ? 'totality' : 'GL20_sin2')
+    if (z.phase === 'umbra')
+      assert.ok(z.input_445_uW === '0' && z.input_669_uW === '0')
+  }
+  for (const [i, segment] of s.segments.entries()) {
+    const block = rows.filter((row) => Number(row.segment) === i + 1)
+    assert.equal(block.length, segment.dark ? 1 : 20)
+    check(
+      block.reduce((a, row) => a + Number(row.weight_s), 0),
+      segment.span,
+      1e-9,
+    )
+  }
+  check(
+    rows.reduce((a, row) => a + Number(row.weight_s), 0),
+    scene.shutter,
+    1e-9,
+  )
+  for (const [j, channel] of ['445', '669'].entries()) {
+    const E = rows.reduce(
+      (a, row) => a + row.weight_s * row['input_' + channel + '_uW'],
+      0,
+    )
+    check(E, s.energy[j], Math.max(1e-24, 1e-13 * Math.abs(E)))
+    check(Number(rows[0]['energy_' + channel + '_uJ']), E, 1e-11)
+  }
+}
+for (const q of [...c.shutters, ...extra.checks]) {
+  const scene = { ...v, ...q, mode: 'shutter' }
+  const raw = O.expose(d, scene, q.t)
+  const split = O.contactExposure(d, scene, raw, published[0])
+  verifySegments(scene, split, raw)
+  const breaks = [split.segments[0].begin, ...split.segments.map((s) => s.stop)]
+  assert.equal(breaks.length, q.utcBreaks.length)
+  breaks.forEach((t, i) => check(t, q.utcBreaks[i], 0.00001))
+  for (const [i, E] of q.energy.entries()) {
+    const error = Math.abs(E - split.energy[i])
+    if (E === 0) assert.equal(split.energy[i], 0)
+    else if (E < 0.01) {
+      check(split.energy[i] / E, 1, 0.00005, 'near-contact energy')
+      maxFaintRelative = Math.max(maxFaintRelative, error / E)
+    } else {
+      check(split.energy[i], E, 0.0002, 'contact energy')
+    }
+    maxSegmented = Math.max(maxSegmented, error)
+  }
+}
+const brief = R.lastLight
+assert.deepEqual(R.parseView(R.viewHref(brief)), brief)
+assert.deepEqual(R.parseView(R.viewHref(R.recovery)), R.recovery)
+assert.equal(brief.shutter, 1200)
+assert.equal(brief.t, 30280)
+const raw = O.expose(d, brief, brief.t)
+const split = O.contactExposure(d, brief, raw, published[0])
+const truth = extra.checks.find((q) => q.t === brief.t && q.mount === 'fixed')
+for (const [label, values] of [
+  ['3 点辛普森', raw.three],
+  ['17 点复合辛普森', raw.coarse],
+  ['33 点复合辛普森', raw.energy],
+  ['浏览器按接触分段', split.energy],
+  ['按接触分段的 Python 积分', truth.energy],
+]) {
+  const row = [label, ...values.map((x) => x.toFixed(9))].join(' | ')
+  assert.ok(report.includes(row), row)
+}
+assert.ok(report.includes(R.viewHref(brief)))
+check(split.sunlit, 15.714282, 0.00001)
+assert.equal(split.litSamples, 1)
+assert.equal(split.step, 37.5)
+check(raw.energy[0], 0.007886482, 1e-8)
+check(raw.energy[1], 0.011462241, 1e-8)
+assert.deepEqual(
+  split.energy.map((v, j) => R.energyBias(raw.energy[j], v)),
+  ['+124.4%', '+114.4%'],
+)
+assert.equal(R.energyBias(0, 0), '—')
+assert.equal(R.energyBias(0, 1), '−100.0%')
+assert.equal(R.uJ(0), '0')
+assert.equal(R.uJ(split.energy[0]), '0.003514')
+assert.equal(R.peakPower(0), '采样点均为零')
+assert.match(R.peakPower(4.8191e-6), /4\.82e-6/)
+const tail = R.shutterWindow(raw, split)
+assert.ok(tail.zoom)
+check(tail.begin, published[0][2], 1e-6)
+assert.equal(tail.end, 30880)
+assert.equal(tail.curve[0].power[0], 0)
+assert.equal(tail.marks.length, 1)
+assert.ok(tail.marks[0].t === tail.end && tail.peak > 0)
+for (const station of ['lander', 'center'])
+  for (const shape of ['wgs84', 'polar', 'sphere'])
+    for (const correction of ['CN+S', 'NONE']) {
+      const scene = { ...brief, station, shape, correction }
+      const roots = G.contacts(d, scene)
+      for (const [i, t] of roots.entries()) {
+        const duration = 91
+        const test = { ...scene, t: Math.round(t), shutter: duration }
+        const result = O.expose(d, test, test.t)
+        const parts = O.contactExposure(d, test, result, roots)
+        assert.equal(parts.segments.length, 2)
+        check(parts.segments[0].stop, t, 1e-10)
+        check(parts.segments[1].begin, t, 1e-10)
+        check(
+          parts.sunlit,
+          i === 1
+            ? t - result.slices[0].t
+            : i === 2
+              ? result.slices.at(-1).t - t
+              : duration,
+          1e-8,
+        )
+        if (station === 'center' && i === 2) verifySegments(test, parts, result)
+      }
+    }
 const dark = O.expose(d, v, 25800)
 assert.deepEqual(dark.energy, [0, 0])
 const far = O.expose(d, { ...v, x: 75, y: 75, length: 450 }, 35800)
 assert.deepEqual(far.energy, [0, 0])
+const blocked = O.contactExposure(
+  d,
+  { ...v, x: 75, y: 75, length: 450 },
+  far,
+  published[0],
+)
+assert.equal(blocked.sunlit, v.shutter)
+assert.deepEqual(blocked.energy, [0, 0])
+assert.equal(R.shutterWindow(far, blocked).peak, 0)
 let roundTrips = 0
 assert.equal(R.viewHref(v), R.href)
 for (const station of ['center', 'lander'])
@@ -288,5 +472,7 @@ console.log('PASS lunar eclipse', {
   pupil,
   max3,
   max33,
+  maxSegmented,
+  maxFaintRelative,
   roundTrips,
 })

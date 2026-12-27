@@ -262,5 +262,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/catalog/GPHOST.CAT"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.55 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "使用大气探测器直径 1.27 m 核对释放前组合。",
+    "limit": "高增益天线未能完全展开。伞骨张角仅示意，4.8 m 设计直径不适用于本姿态。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "NASA/JPL · 任务结束新闻包，进入探测器外形",
+    "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf#page=8",
+    "configuration": "1993 年初反复启停天线电机后，至 1995 年 7 月释放进入探测器前"
+  }
 }

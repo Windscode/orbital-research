@@ -1,4 +1,5 @@
 import { buildVehicleModel } from './model-workshop.mjs'
+import { modelUnitMetadata, refreshModelUnits } from './model-unit-export.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -10,9 +11,11 @@ import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'public','models');await mkdir(out,{recursive:true});
 const args=process.argv.slice(2),requestedIds=new Set();
+const unitsOnly=args[0]==='--units-only';
+if(unitsOnly)args.shift();
 for(let i=0;i<args.length;i+=2){
  if(args[i]!=='--vehicle' || !args[i+1] || !/^[a-z0-9-]+$/.test(args[i+1]))
-   throw Error('Usage: node scripts/export-models.mjs [--vehicle <id> ...]');
+   throw Error('Usage: node scripts/export-models.mjs [--units-only] [--vehicle <id> ...]');
  requestedIds.add(args[i+1]);
 }
 // The exporter only needs Blob -> ArrayBuffer here; no images or browser API.
@@ -26,14 +29,18 @@ globalThis.FileReader=class{result=null;onloadend=null;onerror=null;readAsArrayB
  const otherIds=list=>list.filter(row=>!requestedIds.has(row.id)).map(row=>row.id);
  if(previous && JSON.stringify(otherIds(previous.models))!==JSON.stringify(otherIds(vehicles)))
    throw Error('The model catalogue changed. Run a full export to rebuild its index.');
+ if(unitsOnly){
+  await refreshModelUnits(out,batch);
+ } else {
  const exporter=new GLTFExporter(),index=[];
  for(const v of batch){const built=buildVehicleModel(v,new THREE.Plane(new THREE.Vector3(-1,0,0),0));
-  built.root.name=v.name;built.root.userData={vehicleId:v.id,classification:'PARAMETRIC EDUCATIONAL SCHEMATIC; NOT ENGINEERING CAD',units:'glTF metre units represent a normalized display object; not the spacecraft physical dimensions',physicalScaleKnown:false,disclaimer:v.model.disclaimer,provenance:[...v.sources,...(v.model.review?.sources||[])],modelMetadata:v.model};
+  const coordinates=modelUnitMetadata(v);
+  built.root.name=v.name;built.root.userData={vehicleId:v.id,classification:'PARAMETRIC EDUCATIONAL SCHEMATIC; NOT ENGINEERING CAD',units:coordinates.units,physicalScaleKnown:false,disclaimer:v.model.disclaimer,provenance:[...v.sources,...(v.model.review?.sources||[])],modelMetadata:v.model,coordinateScale:coordinates.coordinateScale};
   for(const m of built.meshes){const pos=m.geometry.getAttribute('position');for(let i=0;i<pos.count;i++){if(!Number.isFinite(pos.getX(i)+pos.getY(i)+pos.getZ(i)))throw Error(`${v.id}: non-finite mesh geometry`);}if(!Number.isFinite(m.position.lengthSq()))throw Error(`${v.id}: non-finite placement`);}
   const result=await exporter.parseAsync(built.root,{binary:true,onlyVisible:false});if(!(result instanceof ArrayBuffer))throw Error('Expected GLB');
   const bytes=Buffer.from(result);if(bytes.readUInt32LE(0)!==0x46546c67)throw Error('Invalid GLB magic');
   await writeFile(path.join(out,`${v.id}.glb`),bytes);
-  await writeFile(path.join(out,`${v.id}.json`),JSON.stringify({vehicleId:v.id,name:v.name,classification:'研究示意模型，非制造CAD',physicalScaleKnown:false,review:v.model.review,parts:v.model.parts},null,2));
+  await writeFile(path.join(out,`${v.id}.json`),JSON.stringify({vehicleId:v.id,name:v.name,classification:'研究示意模型，非制造CAD',physicalScaleKnown:false,review:v.model.review,parts:v.model.parts,...coordinates},null,2));
   const previewPath=path.join(out,`${v.id}.webp`);
   if(!await writeScienceFlightPortrait(built,v.id,previewPath))
     await sharp(Buffer.from(modelThumbnail(built,v)),{density:144}).resize(800,640).webp({quality:88}).toFile(previewPath);
@@ -44,4 +51,5 @@ globalThis.FileReader=class{result=null;onloadend=null;onerror=null;readAsArrayB
  const models=vehicles.map(v=>byId.get(v.id));
  await writeFile(indexPath,JSON.stringify({generatedOn:new Date().toISOString().slice(0,10),count:models.length,models},null,2));
  console.log(`Exported and checked ${index.length} GLB files (${(index.reduce((s,m)=>s+m.bytes,0)/1024/1024).toFixed(1)} MiB).`);
+ }
 }

@@ -10,6 +10,7 @@ export const documents = [
   ['站址与星历', '/data/eclipse/skies.json'],
   ['着陆区与像素', '/data/eclipse/landing.json'],
   ['独立检查点', '/data/eclipse/checks.json'],
+  ['短时见光检查', '/data/eclipse/contact-exposure.json'],
   ['Horizons 差值', '/data/eclipse/horizons.json'],
   ['Python 复算', '/repro/lunar_eclipse.py'],
 ]
@@ -172,10 +173,24 @@ export function Evidence({
               固定指向让光轴相对月面不动。跟随太阳则保持光轴相对日心的横纵偏移。显示的光能截至入口处，假设理想透过。要得到像元计数还需滤镜曲线、量子效率、增益和饱和阈值。
             </p>
             <p>
-              把时长 Δt 分为 n 个等长子区间，从开门到关门读取 n + 1 次功率
-              P。权重依次为 1、4、2、4、…、2、4、1，总和乘 Δt / (3n)。CSV
-              已将秒数乘入权重，分别对每路功率与 weight_s 做乘积求和即可复核 33
-              点结果。
+              把时长 Δt 分为 n 个等长子区间，从开门到关门读取 n + 1 次功率。
+              辛普森权重依次为 1、4、2、4、…、2、4、1，总和乘 Δt /
+              (3n)。上方「曝光 CSV」 已将秒数乘入权重。将各路功率与
+              weight_three_s、weight_17_s 或 weight_s 逐行相乘后求和，可复核
+              3、17、33 点结果。
+            </p>
+            <p>
+              分段积分用未经取整的接触时刻切开曝光。全食段的直射功率恒为零，其余每段用
+              20
+              个高斯节点求积，靠近两端取样更密。切开时保持原有指向，不会重新瞄准。
+              「分段积分 CSV」列出分段边界、各节点的功率和权重
+              weight_s。全食段用中点代表，
+              这行的权重等于整段秒数。两份表的采样时刻不同。
+            </p>
+            <p>
+              见光时长只看日面有没有露出，光阑仍可能挡住全部光线。功率图合并两组采样，
+              空心圈标出三点法在图内的位置。若见光时长不足四个等距步长，就单独放大这一段。
+              图上的最高值取自采样点。
             </p>
           </details>
           <details>
@@ -184,6 +199,7 @@ export function Evidence({
               浏览器在五分钟星历表上取相邻六点插值，计算太阳各圆环可见弧段，按
               32 点高斯公式分段积分。Python
               另将地球椭球缩为单位球求切线，在日面正投影上分条带积分，时间上在接触点分开求积。
+              页面显示的偏差是两种数值方法的差别，分段结果也有求积误差。
             </p>
             <p>
               使用{' '}
@@ -199,6 +215,10 @@ export function Evidence({
             <p>
               首次运行需下载四个核与光谱。复算着陆区还会读取两份 PDS4 标签和两幅
               LROC 发布图。依赖、散列、查询字段与比对条件均在脚本内。
+            </p>
+            <code>python lunar_eclipse.py --out rebuilt --contact-checks</code>
+            <p>
+              第二条命令从缓存离线复核八组曝光，涵盖食既、生光、全暗及只有末段见光的情况。
             </p>
             <a href="https://github.com/Windscode/orbital-research/blob/main/docs/LUNAR_ECLIPSE_V28.md">
               查看原料表与数值检查 <ArrowUpRight size={14} />

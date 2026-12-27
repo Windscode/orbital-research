@@ -194,5 +194,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1.4 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1.4,
+    "basis": "独立展示进入组件，前盾外径为 2.7 m。",
+    "limit": "移开前盾后可检查下降舱。与卡西尼组合模型的展示比例不同。",
+    "builder": "src/huygensModel.ts",
+    "sourceTitle": "ESA · 入大气组件与下降舱",
+    "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft",
+    "configuration": "惠更斯号 · 进入土卫六大气前的完整外壳，可依次移开背罩与前盾"
+  }
 }

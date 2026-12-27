@@ -79,6 +79,7 @@ export default function SamcamPixelPlate({
               })
             }}
             onKeyDown={(e) => {
+              if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.nativeEvent.isComposing) return
               const [dx, dy] = (
                 {
                   ArrowUp: [0, 1],

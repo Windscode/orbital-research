@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useState } from 'react'
 import { Focus, Minus, Plus, Network, BookOpen } from 'lucide-react'
 import frames from '../research/soho-frames-v21.json'
@@ -71,6 +72,7 @@ export default function ObservatoryCover() {
             })
           }}
           onKeyDown={(e) => {
+            if (!canUseNavigationKey(e)) return
             if (
               !zoom ||
               !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(

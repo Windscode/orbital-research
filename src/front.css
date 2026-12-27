@@ -35,8 +35,8 @@
 .front-project > div > a:hover {color:#ff976f}
 .front-project > a {display:block;position:relative;overflow:hidden;}
 .front-project > a {aspect-ratio:900/430;max-height:390px;background:#101c2e}
-.front-project > a svg.rs-scene{width:100%;height:auto;display:block;transition:transform .4s}
-@media(prefers-reduced-motion:no-preference){.front-project > a:hover svg.rs-scene{transform:scale(1.025)}}
+.front-project > a img.rs-scene{width:100%;height:auto;display:block;transition:transform .4s}
+@media(prefers-reduced-motion:no-preference){.front-project > a:hover img.rs-scene{transform:scale(1.025)}}
 .front-project > a span {position:absolute;display:flex;align-items:center;gap:8px;bottom:0;right:0;padding:10px 15px;background:#121a23e8;font-size:13px;}
 .front-journal {display:grid;grid-template-columns:1fr .95fr;gap:6vw;}
 .front-journal header {margin:0;padding-bottom:20px;border-bottom:2px solid var(--ink)}

@@ -322,5 +322,16 @@
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.4 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.4,
+    "basis": "镜筒与机体采用同一缩放。任务概述列全长约 13.2 m。",
+    "limit": "开盖后门板会改变包围盒。反射镜、设备仓与太阳翼的测量端点需分别选取。",
+    "builder": "src/hubblePayload.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Hubble · 哈勃空间望远镜",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/",
+    "configuration": "2009 年 5 月 STS-125 维修后。孔径门开启，第三代刚性翼展开，WFC3、COS 及尾部软捕获机构在位。"
+  }
 }

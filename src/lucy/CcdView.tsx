@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react'
 import { ArrowRight, RotateCcw } from 'lucide-react'
 import { usePublicData } from '../usePublicData'
@@ -28,6 +29,7 @@ const steps: Record<string, [number, number]> = {
   ArrowDown: [0, 1],
 }
 function arrows(e: KeyboardEvent<HTMLElement>, props: Bindings) {
+  if (!canUseNavigationKey(e)) return
   const d = steps[e.key]
   if (!d) return
   e.preventDefault()

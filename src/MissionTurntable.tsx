@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useEffect, useRef, useState } from 'react'
 import {
   Box,
@@ -79,6 +80,7 @@ function Projection({
           drag.current = null
         }}
         onKeyDown={(e) => {
+          if (!canUseNavigationKey(e)) return
           if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
             e.preventDefault()
             rotate(

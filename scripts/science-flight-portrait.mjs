@@ -17,6 +17,8 @@ export async function writeScienceFlightPortrait(built, id, filename) {
   // Each MARSIS arm alone extends 20 m. Enlarge the bus separately.
   // Huygens, by contrast, completely conceals its landing module before entry.
   const detail = {
+    juice: {label:'JUICE  /  SCIENCE DECK',groups:['body','instruments','particles','antenna','mga','jacs','propulsion'],view:[1.46,-2.15,2.94]},
+    'parker-solar-probe': {label:'SWEAP   /   SPC',groups:['spc','spc-grids'],view:[1.47,1.82,-3.3],internal:true},
     'viking-1-lander': {label:'VL1  /  STEREO   822 mm',groups:['cameras'],view:[-1.28,.48,3.75]},
     'maven': {label:'MAG  +Y   /   2 CORES',groups:['mag-core'],view:[-0.15,1.14,3.2],internal:true},
     'tianwen-1': {label:'TW-1   /   MOMAG',groups:['fluxgates'],view:[-.85,.23,3]},
@@ -68,7 +70,7 @@ export async function writeScienceFlightPortrait(built, id, filename) {
     const label = Buffer.from(
       `<svg width="248" height="163" xmlns="http://www.w3.org/2000/svg"><rect x=".5" y=".5" width="247" height="162" rx="2" fill="#101d2d" stroke="#5b6f79"/><path d="M11 143h13" stroke="#d8b57a"/><text x="31" y="148" fill="#d8c6ae" font-family="Consolas,monospace" font-size="13" letter-spacing=".9">${detail.label}</text></svg>`,
     )
-    const top=id==='bepicolombo'||id==='osiris-rex'||id==='cassini'||id==='mir'?452:18
+    const top=id==='bepicolombo'||id==='osiris-rex'||id==='cassini'||id==='mir'||id==='parker-solar-probe'?452:18
     const left=id==='iss'?276:id==='cassini'||id==='apollo-lm'||id==='new-horizons'||id==='orion'||id==='starliner'||id==='vostok-1'||id==='juno'||id==='zhurong'?527:25
     output.composite([
       { input: label, left, top },

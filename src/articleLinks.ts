@@ -55,6 +55,7 @@ export const readingRoutes:ReadingRoute[]=[
  {id:'mechanics',title:'质量相同，转动惯量差多少？',records:['sputnik-1','mass-properties','attitude-control','wheel-authority'],href:'#/research?view=examples&case=mass-distribution',action:'移动内部质量，读取惯量变化'},
  {id:'j2',title:'哪个倾角能让近地点的平均漂移率为零？',records:['perturbed-orbits','spherical-harmonic-gravity','orbit-propagation','icgem'],href:'#/lab?experiment=j2',action:'选择临界倾角，用数值积分复核长期漂移'},
  {id:'transfer',title:'两次点火之间怎样分配转面角？',records:['orbit-propagation','interplanetary-transfers','numerical-optimization','gmat'],href:'#/lab?experiment=transfer',action:'拖动代价曲线，找出总速度增量的最低点'},
+ {id:'oem-test',title:'重复的历元该怎样读？',records:['orbit-data-messages','state-interpolation','ccsds-standards','orekit'],href:'#/research?view=oem&case=shared&t=150&method=linear',action:'用两段合成星历逐行检查插值输入'},
  {id:'missionTime',title:'时间步、输出采样与接收记录为何不同步？',records:['simulation-software','numerical-integration','real-time-hil','trick'],href:'#/project?section=architecture-study&stage=time',action:'在公开演示里比较推进步和采样点'},
  {id:'entry',title:'怎样把同一时间基准用到不同来源？',records:['orekit-14-jvm','orekit','frames-and-time','orbit-data-messages'],href:'#/research?view=data',action:'用火星轨道器数据对齐坐标系和历元'},
  {id:'iss',title:'从轨道面到地表覆盖',records:['iss','tiangong','relative-motion','frames-and-time'],href:'#/lab?experiment=observe',action:'比较同相位两圈在地面的经度差'},

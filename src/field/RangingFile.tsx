@@ -5,7 +5,7 @@ import {binShots,clockTime,rmsMm} from '../slrObservations'
 import {Retry,Rig,RigReadings} from './FieldRig'
 
 export default function RangingFile(){
- const [windowId,set]=useFieldNumber('point',1,1,5)
+ const [windowId,set]=useFieldNumber('point')
  const index=windowId-1
  const {data,error,retry}=usePublicData(observations)
  if(!data)return <Retry error={error} retry={retry}/>

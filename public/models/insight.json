@@ -296,5 +296,16 @@
       "sourceUrl": "https://science.nasa.gov/resource/insights-dusty-selfie/",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.85 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.85,
+    "basis": "按两侧太阳翼展开总宽约 6 m 核对。",
+    "limit": "甲板和地面载荷参考测绘点。部署臂姿态含插值，接地几何为近似。",
+    "builder": "src/insightModel.ts",
+    "sourceTitle": "NASA · 着陆器结构、翼展、甲板及机械臂",
+    "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/",
+    "configuration": "火星埃律西昂平原 · S0173a 目录 P 到时，2019-05-23 02:22:59 UTC"
+  }
 }

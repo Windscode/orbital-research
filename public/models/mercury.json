@@ -155,5 +155,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1.79 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1.79,
+    "basis": "以舱体直径 1.9 m 为参照，按入轨后的组合绘制。",
+    "limit": "不含逃逸塔。回收装置、姿控喷口及安装点仅示意。",
+    "builder": "src/crew/mercury.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Mercury · 水星飞船",
+    "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/",
+    "configuration": "Mercury-Atlas 6 · Friendship 7 友谊 7 号，1962 年 2 月 20 日在轨观察，制动前"
+  }
 }

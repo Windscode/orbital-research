@@ -8,6 +8,13 @@ type Journey = {
 // A link should explain which measurement, method or assumption is shared.
 // Store the destination ID so labels and URLs track the catalogue.
 const connections: Record<string, Journey> = {
+  rpwi: {
+    image: 'juice',
+    follow: [
+      ['voyager-plasma','再看旅行者一号的电场天线，区分波动谱线与航天器自身的干扰。'],
+      ['wls','把通道偏差换成测距偏差，检验另一种秩亏和残差。'],
+    ],
+  },
   momag: {
     image: 'tianwen-1',
     follow: [
@@ -16,8 +23,8 @@ const connections: Record<string, Journey> = {
         '把一次局地转向和地球附近的空间天气记录对读，区分上游变化和局部响应。',
       ],
       [
-        'voyager-plasma',
-        '换到旅行者的波动频谱，核查不同仪器记录时间与缺口的方式。',
+        'rpwi',
+        '从磁场换到电场，比较三轴换坐标和三路差分解算的区别。',
       ],
     ],
   },
@@ -208,6 +215,16 @@ const connections: Record<string, Journey> = {
       ['lro-orbit', '用真实月球轨道检验可见窗口的起止时刻。'],
     ],
   },
+  'thermal-inference': {
+    image: '/images/thermal-inference/branches.svg',
+    follow: [
+      ['thermal', '直接给定热导，看两个节点如何分配能量，检查数值误差。'],
+      [
+        'project-recordings',
+        '用真实的历史归档检查测点身份，区分时刻读数与区间能量。',
+      ],
+    ],
+  },
   'station-receipt': {
     image: '/images/editorial-v23/goldstone-dss14.webp',
     follow: [
@@ -342,7 +359,10 @@ const connections: Record<string, Journey> = {
     image: '/images/diagrams/verification-chain.svg',
     follow: [
       ['project-board-probes', '把运行归档中的温升放回板卡上的具体测点。'],
-      ['thermal', '用解析解检查两块热容之间的传热和总能量。'],
+      [
+        'thermal-inference',
+        '把有离散分度的温度按两种时间拟合，核对哪些热导仍然可行。',
+      ],
     ],
   },
   'terra-product': {
@@ -502,10 +522,17 @@ const connections: Record<string, Journey> = {
       ['mass', '以球形卫星为对照，隔离几何分布对惯量的影响。'],
     ],
   },
+  oem: {
+    image: '/images/oem-v29/segments.svg',
+    follow: [
+      ['mro', '将合成星历换成实际火星轨道器的导航星历，先核对时标与参考系。'],
+      ['slr-forecast', '在同一测距时刻插值两份预报，查看更换星历的影响。'],
+    ],
+  },
   integrators: {
     image: '/images/diagrams/two-body-orbit.svg',
     follow: [
-      ['mro', '将数值积分结果与实际火星轨道器的导航星历比较。'],
+      ['oem', '把算出的状态每分钟存一行，再查两行之间的误差从哪里来。'],
       ['gci', '对照空间网格和时间步的加密试验，辨认收敛条件。'],
     ],
   },

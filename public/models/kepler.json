@@ -134,5 +134,20 @@
       "sourceUrl": "https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/kepler/_documents/KSCI-19081-002-KDPH.pdf#page=103",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "入瞳与主镜",
+      "unitsPerMetre": 0.8
+    },
+    "basis": "入瞳直径 0.76 个单位对应 0.95 m，主镜直径 1.12 个单位对应 1.4 m。",
+    "limit": "只核对光学口径。遮光筒、焦面和整器外包不能直接按这两个口径量算。",
+    "builder": "src/scienceFlightModels.ts",
+    "sourceTitle": "NASA NTRS · Kepler Instrument Handbook，光学系统与焦面",
+    "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf",
+    "configuration": "原任务测光构型 · 遮光筒开放，固定太阳板贴身布置，焦面含 42 片科学 CCD"
+  }
 }

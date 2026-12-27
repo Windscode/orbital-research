@@ -2,6 +2,7 @@
 
 Python 3.13 + bpy 5.3.1. Run after export-models.mjs, from the project root:
   python scripts/render-fleet.py --series scale --gpu OPTIX
+  python scripts/render-fleet.py --series rpwi --gpu OPTIX
   python scripts/render-fleet.py --series docking --gpu OPTIX
   python scripts/render-fleet.py --series portraits --gpu OPTIX
   python scripts/render-fleet.py --series launchers --gpu OPTIX
@@ -21,18 +22,18 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / 'research'
 BASE = ROOT / 'public'
 SPANS = {
-    obj['id']: obj for name in ['fleet-scale-v24', 'fleet-scale-v26']
+    obj['id']: obj for name in ['fleet-scale-v24', 'fleet-scale-v26', 'fleet-scale-v29']
     for obj in json.loads((RESEARCH / f'{name}.json').read_text(encoding='utf-8'))
 }
 STATIONS = {'tiangong-2': 10.41, 'tianzhou': 10.6}
 PLAN_VIEWS = {
     'tiangong-2': (0, 0, 1), 'tianzhou': (0, 0, 1),
     'tianwen-2': (0, sin(.28), cos(.28)),
-    'mars-express': (0, -1, 0),
+    'mars-express': (0, -1, 0), 'maven': (0, 0, 1),
     'bepicolombo': (0, -.980717398645351, -.195431276909037)
 }
 REFERENCES = {'mro': 'array-substrate', 'bepicolombo': 'mtm-solar-panel'}
-FOLDERS = {'scale': 'scale-v26', 'docking': 'docking', 'portraits': 'fleet-v26',
+FOLDERS = {'rpwi': 'rpwi-v29', 'scale': 'scale-v26', 'docking': 'docking', 'portraits': 'fleet-v26',
            'launchers': 'height-v26', 'engines': 'base-v26'}
 
 
@@ -121,7 +122,9 @@ def metrology(identifier, objects, width):
     rotation = place_camera(PLAN_VIEWS.get(identifier, (0,1,0)), (1,0,0))
     lo, hi = bounds(objects, rotation)
     ref = REFERENCES.get(identifier)
-    if ref:
+    if identifier == 'maven':
+        panels = [o for o in objects if o.name.split('.')[0] in ('mag-py-cover', 'mag-my-cover')]
+    elif ref:
         panels = [o for o in objects if o.name.split('.')[0] == ref]
     else:
         panels = [o for o in objects if o['partId'].startswith(('solar','array-'))]
@@ -198,16 +201,40 @@ def portrait(identifier, objects, width):
     return rotation, center, 1.1 * max(hi.x-lo.x,(hi.y-lo.y)*width/height), height
 
 
+def rpwi(identifier, objects, width):
+    # The exported root translates for display. Recover the spacecraft origin
+    # from the four measured LP centres before placing the common camera.
+    data = json.loads((RESEARCH/'rpwi-view-v29.json').read_text(encoding='utf-8'))
+    assert identifier == 'juice'
+    spheres = {o.name.split('.')[0]: o for o in objects if o.name.startswith('langmuir-LP')}
+    assert len(spheres) == 4
+    points = {'LP1': (2484, 2895, 4377), 'LP2': (1455, -3238, 5303),
+              'LP3': (1455, -3238, -1849), 'LP4': (-2768, 2686, 4432)}
+    origins = []
+    for label, (x, y, z) in points.items():
+        o = spheres['langmuir-'+label]
+        p = o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector())*.125)
+        origins.append(p-Vector((y,-z,-x))*.001)
+    origin = sum(origins, Vector())*.25
+    assert all((offset-origin).length < .00001 for offset in origins), origins
+    x, y, z = data['center']
+    camera = place_camera(data['eye'], data['right'])
+    w, h = data['frame']
+    return camera, origin + Vector((x, -z, y)), data['width'], round(width*h/w)
+
+
 def render(args, identifier):
     scene = new_scene(args)
     bpy.ops.import_scene.gltf(filepath=str(BASE/'models'/(identifier+'.glb')),
                               merge_vertices=False, import_pack_images=False)
     objects = [o for o in scene.objects if o.type == 'MESH']
-    # For the MEX metrology plate show the stowed radar configuration.
-    # The MARSIS dipole tips do not define the width of the solar wings.
-    if args.series == 'scale' and identifier == 'mars-express':
+    # Omit the long MARSIS / LPW antennas only in the solar span plates.
+    # Their extended tips do not define either deployed width.
+    omit = {'mars-express': ('marsis-dipole', 'marsis-monopole'),
+            'maven': ('lpw', 'lpw-tip')}
+    if args.series == 'scale' and identifier in omit:
         for obj in objects:
-            if obj.get('partId') in ('marsis-dipole','marsis-monopole'):
+            if obj.get('partId') in omit[identifier]:
                 obj.hide_render = True
         objects = [o for o in objects if not o.hide_render]
     cache = {}
@@ -217,7 +244,7 @@ def render(args, identifier):
         obj.active_material = material_for(obj, cache, identifier in rockets)
     bpy.context.view_layer.update()
     rotation, center, scale, height = {
-        'scale': metrology, 'docking': docking, 'portraits': portrait,
+        'rpwi': rpwi, 'scale': metrology, 'docking': docking, 'portraits': portrait,
         'launchers': elevation, 'engines': engines
     }[args.series](identifier, objects, args.width)
     scene.render.resolution_y = height
@@ -261,13 +288,13 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path)
     options = parser.parse_args()
     if not options.width:
-        options.width = {'scale':1600, 'docking':1600, 'portraits':900,
+        options.width = {'rpwi':1520, 'scale':1600, 'docking':1600, 'portraits':900,
                          'launchers':512, 'engines':640}[options.series]
     options.output = options.output or BASE/'images'/FOLDERS[options.series]
     options.output.mkdir(parents=True,exist_ok=True)
     fleet = json.loads((BASE/'models/index.json').read_text(encoding='utf-8'))['models']
     rockets = [v['id'] for v in fleet if v['kind']=='rocket']
-    identifiers = {'launchers':rockets, 'engines':rockets, 'scale':list(SPANS), 'docking':list(STATIONS),
+    identifiers = {'rpwi':['juice'], 'launchers':rockets, 'engines':rockets, 'scale':list(SPANS), 'docking':list(STATIONS),
                    'portraits':[v['id'] for v in fleet]}[options.series]
     for identifier in options.shot or identifiers:
         if identifier not in identifiers:

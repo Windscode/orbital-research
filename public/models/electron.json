@@ -92,5 +92,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://rocketlabcorp.com/launch/electron/"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.4444444444444444 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.4444444444444444,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 18 m。换算时将模型长度乘以 18 再除以 8。",
+    "limit": "以整流罩顶端到发动机出口面的全高定比例。内部贮箱分界另有估计。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "Electron Payload User Guide · Version 8.0 · September 2025",
+    "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf",
+    "configuration": "Electron · V8 标准罩 · 两级主火箭与 Curie Kick Stage"
+  }
 }

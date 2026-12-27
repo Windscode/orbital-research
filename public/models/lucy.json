@@ -236,5 +236,16 @@
       "sourceUrl": "https://doi.org/10.1007/s11214-025-01190-6",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.42 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.42,
+    "basis": "公开的整机标称展开宽度为 15.82 m。",
+    "limit": "一侧太阳翼未完全锁定。模型呈现标称轮廓，不能据此反演残余折角。",
+    "builder": "src/lucyModel.ts",
+    "sourceTitle": "NASA · Lucy 飞行器额定外廓、光学与热红外仪器",
+    "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+    "configuration": "Dinkinesh 飞越 · L’LORRI 3607 号曝光中点，2023-11-01 16:54:09.460 UTC"
+  }
 }

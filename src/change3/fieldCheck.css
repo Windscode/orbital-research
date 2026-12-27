@@ -1,0 +1,303 @@
+.ce3-check {
+  border-top: 1px solid var(--hair);
+}
+.ce3-check .ce3-reveal {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  gap: 14px;
+  min-height: 58px;
+  padding: 15px 0;
+  font-size: 16px;
+  font-weight: 620;
+}
+.ce3-check .ce3-reveal:hover {
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ce3-check .ce3-reveal[aria-expanded='true'] .lucide {
+  transform: rotate(180deg);
+}
+.ce3-check .ce3-reveal[aria-expanded='true'] {
+  color: var(--sea);
+}
+.ce3-check .ce3-reveal .lucide {
+  width: 20px;
+  height: 20px;
+}
+.ce3-test-controls {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr minmax(260px, 32%);
+  gap: clamp(18px, 4vw, 42px);
+  padding: 17px clamp(15px, 2.4vw, 28px);
+  background: #eff4f3;
+}
+.ce3-check .ce3-test-controls p,
+.ce3-check .ce3-caution,
+.ce3-check .ce3-proof p {
+  font-size: 14px;
+}
+.ce3-check .ce3-test-controls .ce3-choose {
+  margin-top: 0;
+}
+.ce3-check .ce3-caution {
+  padding: 16px 0 22px;
+  max-width: 840px;
+}
+.ce3-pair-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(26px, 6vw, 68px);
+  padding: 30px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.ce3-pair-active {
+  display: grid;
+  grid-template-columns: 48% 1fr;
+  align-items: center;
+  gap: 5%;
+  margin: 22px 0;
+}
+.ce3-pair-active b {
+  color: var(--sea);
+  font: 600 17px/1.5 var(--mono);
+}
+.ce3-pair-active .ce3-readings {
+  margin: 9px 0 0;
+}
+.ce3-pair-active .ce3-readings div {
+  gap: 0 6px;
+  padding: 3px 0;
+}
+.ce3-pair-active dt {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ce3-pair-active dd {
+  font-size: 15px;
+}
+.ce3-pair-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 600;
+}
+.ce3-check .ce3-delta-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 50px 1fr 72px;
+  padding: 0 8px;
+  align-items: center;
+  gap: 10px;
+  min-height: 41px;
+  font: 500 14px/1.4 var(--mono);
+  border-bottom: 1px solid #dae3e3;
+}
+.ce3-delta-row span:first-child {
+  text-align: left;
+}
+.ce3-delta-row span:last-child {
+  text-align: right;
+}
+.ce3-delta-row[aria-pressed='true'] {
+  background: #dcebea;
+  box-shadow: inset 3px 0 var(--sea);
+  font-weight: bold;
+}
+.ce3-delta-row[aria-pressed='false']:hover {
+  background: #eff4f3;
+}
+.ce3-delta-scale {
+  display: block;
+  position: relative;
+  background-image: linear-gradient(
+    to right,
+    transparent calc(50% - 0.5px),
+    #9caaaf calc(50% - 0.5px),
+    #9caaaf calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  height: 100%;
+}
+.ce3-delta-scale i {
+  display: block;
+  position: absolute;
+  top: calc(50% - 3px);
+  height: 6px;
+}
+.ce3-check .ce3-delta-axis {
+  min-height: 29px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.ce3-delta-axis span:nth-child(2) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ce3-delta-axis i {
+  font-style: normal;
+}
+.ce3-check .ce3-ratio-choice {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 18px 0;
+}
+.ce3-check .ce3-ratio-choice button {
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  min-height: 40px;
+  font-family: var(--mono);
+}
+.ce3-ratio-choice button[aria-pressed='true'] {
+  background: var(--sea);
+  color: white;
+  border-color: var(--sea);
+}
+.ce3-ratio-choice button[aria-pressed='false']:hover {
+  background: #eff4f3;
+}
+.ce3-check .ce3-ratio-eq {
+  font: 600 clamp(12px, 1.35vw, 16px) / 1.6 var(--mono);
+  color: var(--text);
+}
+.ce3-check .ce3-range {
+  margin: 22px 0;
+}
+.ce3-range-row {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--rust);
+  font-size: 14px;
+}
+.ce3-range-row:nth-child(2) {
+  color: var(--sea);
+}
+.ce3-range-row span {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.ce3-range-row b {
+  font: 600 16px/1 var(--mono);
+}
+.ce3-range-row code {
+  text-align: right;
+  font: 14px/1.45 var(--mono);
+}
+.ce3-range-row > div {
+  position: relative;
+  height: 12px;
+  background: #e6edee;
+}
+.ce3-range-row i {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  background: currentColor;
+}
+.ce3-check .ce3-proof {
+  border-top: 0;
+}
+.ce3-proof table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 0 18px;
+  font: 14px/1.6 var(--mono);
+}
+.ce3-proof caption {
+  text-align: left;
+  color: var(--sub);
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.ce3-proof :is(th, td) {
+  text-align: right;
+  border-bottom: 1px solid var(--hair);
+  padding: 7px 3px;
+}
+.ce3-proof :is(th, td):first-child {
+  text-align: left;
+}
+.ce3-proof td span {
+  display: inline-block;
+  width: 45%;
+}
+@media (max-width: 920px) {
+  .ce3-pair-study {
+    gap: 24px;
+  }
+  .ce3-pair-active {
+    grid-template-columns: 44% 1fr;
+  }
+}
+@media (max-width: 790px) {
+  .ce3-check .ce3-pair-study,
+  .ce3-test-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ce3-check .ce3-test-controls {
+    gap: 10px;
+  }
+  .ce3-pair-active {
+    grid-template-columns: 47% 1fr;
+    gap: 4%;
+  }
+  .ce3-pair-active svg {
+    max-width: 250px;
+  }
+  .ce3-check .ce3-pair-study {
+    padding: 22px 0;
+  }
+  .ce3-check .ce3-ratio-eq {
+    font-size: 14px;
+  }
+}
+@media (max-width: 570px) {
+  .ce3-proof td span {
+    display: block;
+    width: 100%;
+  }
+  .ce3-proof table {
+    font-size: 13px;
+  }
+  .ce3-proof th {
+    font-size: 12px;
+  }
+}
+@media (max-width: 450px) {
+  .ce3-pair-active {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .ce3-pair-active svg {
+    margin: auto;
+    max-width: 263px;
+  }
+  .ce3-check .ce3-delta-row {
+    padding: 0 6px;
+    gap: 6px;
+    font-size: 13px;
+    grid-template-columns: 43px 1fr 67px;
+  }
+  .ce3-check .ce3-delta-axis {
+    font-size: 12px;
+  }
+  .ce3-check .ce3-ratio-eq {
+    font-size: 12.5px;
+  }
+  .ce3-test-controls {
+    padding: 14px 10px;
+  }
+  .ce3-check .ce3-proof summary {
+    font-size: 15px;
+  }
+}

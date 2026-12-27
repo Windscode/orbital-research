@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useLayoutEffect, useMemo, useRef, type KeyboardEvent, type MouseEvent } from 'react'
 import { size, type Archive, type Position } from './archive'
 import { clamp, detector, linear, outline, pointing, project, rad } from './geometry'
@@ -128,6 +129,7 @@ export function Frame({ a, fit, v, change }: Panel) {
     } else change({ x: px(x + 0.5), y: px(y + 0.5) })
   }
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!canUseNavigationKey(e)) return
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
     e.preventDefault()
     const step = (e.shiftKey ? 10 : 1) * (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1)

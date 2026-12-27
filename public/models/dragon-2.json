@@ -180,5 +180,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/image-article/crew-dragons-superdraco-engines-fire/"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.79 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.79,
+    "basis": "加压舱壁外径约 4 m，开合鼻锥沿用同一比例。",
+    "limit": "尾翼伸出舱体。不同鼻锥角度会改变外包高度。",
+    "builder": "src/crew/dragon.ts",
+    "sourceTitle": "SpaceX · Dragon 尺寸、推进与回收系统",
+    "sourceUrl": "https://www.spacex.com/vehicles/dragon/",
+    "configuration": "Crew-13 · Grace 号，2026 年 10 月 1 日接近国际空间站和谐号节点舱前向端口"
+  }
 }

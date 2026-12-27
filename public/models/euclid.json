@@ -426,5 +426,16 @@
       "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "望远镜入瞳直径 1.20 m。结构件、光学平台与镜面以米定位。",
+    "limit": "入瞳、镜坯和光路不可互换。光机厚度和细部间隙为示意。",
+    "builder": "src/euclidModel.ts",
+    "sourceTitle": "Mersen / Airbus · 2018 ICSO 表 2 与图 3–8，SiC 镜体与支撑结构",
+    "sourceUrl": "https://us.mersen.com/sites/default/files/files_imported/gs-full-sic-euclid-s-very-large-telescope-icso-2018-mersen.pdf",
+    "configuration": "日地 L2 科学观测构型。固定遮阳板、展开天线、VIS 快门打开，NISP 取 Y 波段测光示意。"
+  }
 }

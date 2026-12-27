@@ -1,3 +1,4 @@
+import {canUseNavigationKey} from './navigationKeys';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,Check,ChevronRight,Focus,Layers2,MapPin} from 'lucide-react';
 import AssetDownload from './AssetDownload';
@@ -47,6 +48,7 @@ function PixelInspector({scene,tile,overlay}:{scene:SceneManifest;tile:SceneWind
     <figure className="ls-raster"><div className="ls-raster-stage" ref={stage} tabIndex={0} role="group" aria-label="像元选择区，点击或用方向键逐像元移动" onClick={event=>{
       const r=event.currentTarget.getBoundingClientRect();setPoint({x:clamp(Math.floor((event.clientX-r.left)/r.width*tile.width),tile.width),y:clamp(Math.floor((event.clientY-r.top)/r.height*tile.height),tile.height)});
     }} onKeyDown={event=>{
+      if(!canUseNavigationKey(event))return;
       const delta:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};const move=delta[event.key];if(!move)return;
       event.preventDefault();setPoint(p=>({x:clamp(p.x+move[0],tile.width),y:clamp(p.y+move[1],tile.height)}));
     }}>

@@ -104,5 +104,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.spacex.com/vehicles/falcon-heavy/"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.11428571428571428 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.11428571428571428,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 70 m。换算时将模型长度乘以 70 再除以 8。",
+    "limit": "12.2 m 指三芯组合宽度，不能当作单芯直径。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "SpaceX · Falcon Heavy 三芯级布局",
+    "sourceUrl": "https://www.spacex.com/vehicles/falcon-heavy/",
+    "configuration": "Falcon Heavy · 2019 年 Arabsat-6A 三芯回收构型 · 标准罩"
+  }
 }

@@ -294,5 +294,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.2 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.2,
+    "basis": "天和核心舱长度按 16.6 m。",
+    "limit": "省略到访飞船。三舱各段分界、附属设备和太阳翼姿态为近似。",
+    "builder": "src/tiangongModel.ts",
+    "sourceTitle": "中国载人航天工程 · 天和核心舱，在轨稳定运行五周年",
+    "sourceUrl": "https://www.cmse.gov.cn/xwzx/202604/t20260429_57436.html",
+    "configuration": "2022 年 11 月 3 日梦天转位后 · 天和原位双翼与三舱 T 字基本构型"
+  }
 }

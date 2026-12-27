@@ -185,5 +185,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.68 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.68,
+    "basis": "原图尺寸先从英寸乘 0.0254 换成米，再乘 0.68。单个脚盘直径按 37 in。",
+    "limit": "着陆腿按展示姿态固定。地形、压缩行程与月尘下陷会改变落地高度。",
+    "builder": "src/crew/lunarStructure.ts",
+    "sourceTitle": "格鲁曼 · Apollo News Reference，登月舱结构、推进与天线",
+    "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf",
+    "configuration": "阿波罗 11 号 · 鹰号 LM-5，1969 年 7 月 20 日着陆后，首次出舱前"
+  }
 }

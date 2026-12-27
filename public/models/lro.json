@@ -138,5 +138,20 @@
       "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "展开太阳翼",
+      "unitsPerMetre": 1
+    },
+    "basis": "按 168 in 和 126 in 换算，三片翼板总宽 4.2672 m，从机体向外伸出 3.2004 m。",
+    "limit": "只量刚性板外缘。切角及支架使外包矩形面积大于电池有效面积，平台缺少统一尺寸约束。",
+    "builder": "src/lunarMissions.ts",
+    "sourceTitle": "NASA · LRO/LCROSS 发射资料，第 10 页",
+    "sourceUrl": "https://lroc.im-ldi.com/assets/LRO_LCROSS_presskit-fbbb29c3140d49833db055ce649a8f7a77a0070f883c869f57d5bdb961e5f042.pdf#page=10",
+    "configuration": "月面观测构型 · 单侧太阳翼展开"
+  }
 }

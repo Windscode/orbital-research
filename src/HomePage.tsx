@@ -4,7 +4,6 @@ import {assetUrl} from './assetUrl'
 import LunarCover from './lunar/LunarCover'
 import './front.css'
 
-const ProfileCover=lazy(()=>import('./relay/ProfileCover'))
 const ObservationArchive = lazy(()=>import('./ObservationArchive'))
 type Props = { briefings:{id:string;date:string;title:string}[];onSearch:()=>void;archive:boolean }
 type Feature = [href:string,photo:string,credit:string,tag:string,title:string,detail:string]
@@ -71,7 +70,7 @@ export default function HomePage({archive,briefings,onSearch}:Props){
           <p>采样了八次，地面为什么只收到七条？沿着装配、仿真时钟和回传记录，检查哪一步改变了试验结果。</p>
           <a href="#/project">查阅项目 <ArrowUpRight size={17}/></a>
         </div>
-        <a href="#/project?section=reception" aria-label="在合成地形上对照两次接收"><Suspense fallback={null}><ProfileCover/></Suspense><span>地面接收 · 合成试验 <ArrowUpRight size={15}/></span></a>
+        <a href="#/project?section=reception" aria-label="在合成地形上对照两次接收"><img className="rs-scene" loading="lazy" width="900" height="430" alt="" src={assetUrl('/images/observations-v28/relay.svg')}/><span>地面接收 · 合成试验 <ArrowUpRight size={15}/></span></a>
       </div>
     </section>
     <div className="front-journal">

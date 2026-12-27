@@ -1,0 +1,1186 @@
+{
+ "schema": 1,
+ "setup": {
+  "synthetic": true,
+  "capacityEachJPerK": 50.0,
+  "initialK": 300,
+  "heaterStopS": 18,
+  "powerW": 80,
+  "conductanceWPerK": 2,
+  "powerRangeW": [
+   40,
+   120
+  ],
+  "gGridWPerK": [
+   0.1,
+   8.0,
+   0.01
+  ],
+  "stepS": 0.01,
+  "integrator": "RK4",
+  "truthColumns": [
+   "t_s",
+   "A_K",
+   "B_K"
+  ],
+  "rounding": "nearest, half up; closed intervals for inference",
+  "minimax": "min over grid G and continuous P of max absolute centre residual (K)"
+ },
+ "samples": [
+  1,
+  5,
+  9,
+  13,
+  17,
+  21,
+  25,
+  29
+ ],
+ "received": [
+  13.1,
+  16.1,
+  19.1,
+  22.1,
+  25.1,
+  28.1,
+  31.1,
+  null
+ ],
+ "truth": [
+  [
+   0,
+   300.0,
+   300.0
+  ],
+  [
+   1,
+   301.5688365361,
+   300.0311634639
+  ],
+  [
+   5,
+   307.2967995396,
+   300.7032004604
+  ],
+  [
+   9,
+   312.3324774404,
+   302.0675225596
+  ],
+  [
+   13,
+   316.8654531804,
+   303.9345468196
+  ],
+  [
+   13.1,
+   316.9736167505,
+   303.9863832495
+  ],
+  [
+   16.1,
+   320.1217812444,
+   305.6382187556
+  ],
+  [
+   17,
+   321.0333922305,
+   306.1666077695
+  ],
+  [
+   18,
+   322.0307224132,
+   306.7692775868
+  ],
+  [
+   19.1,
+   321.3879170471,
+   307.4120829529
+  ],
+  [
+   21,
+   320.4025388503,
+   308.3974611497
+  ],
+  [
+   22.1,
+   319.8968902401,
+   308.9031097599
+  ],
+  [
+   25,
+   318.7587378061,
+   310.0412621939
+  ],
+  [
+   25.1,
+   318.7240070121,
+   310.0759929879
+  ],
+  [
+   28.1,
+   317.8013843871,
+   310.9986156129
+  ],
+  [
+   29,
+   317.5650932608,
+   311.2349067392
+  ],
+  [
+   31.1,
+   317.0756237251,
+   311.7243762749
+  ],
+  [
+   36,
+   316.2079299585,
+   312.5920700415
+  ]
+ ],
+ "readings": [
+  {
+   "q": 0.5,
+   "A": [
+    301.5,
+    307.5,
+    312.5,
+    317.0,
+    321.0,
+    320.5,
+    319.0,
+    317.5
+   ],
+   "B": [
+    300.0,
+    300.5,
+    302.0,
+    304.0,
+    306.0,
+    308.5,
+    310.0,
+    311.0
+   ]
+  },
+  {
+   "q": 0.1,
+   "A": [
+    301.6,
+    307.3,
+    312.3,
+    316.9,
+    321.0,
+    320.4,
+    318.8,
+    317.6
+   ],
+   "B": [
+    300.0,
+    300.7,
+    302.1,
+    303.9,
+    306.2,
+    308.4,
+    310.0,
+    311.2
+   ]
+  },
+  {
+   "q": 1,
+   "A": [
+    302.0,
+    307.0,
+    312.0,
+    317.0,
+    321.0,
+    320.0,
+    319.0,
+    318.0
+   ],
+   "B": [
+    300.0,
+    301.0,
+    302.0,
+    304.0,
+    306.0,
+    308.0,
+    310.0,
+    311.0
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "q": 0.5,
+   "packets": [
+    4
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 65.2569012728,
+   "pMax": 107.3013006327,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    4
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 47.7415053528,
+   "pMax": 91.5660923821,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 491,
+   "gMin": 1.44,
+   "gMax": 8.0,
+   "pMin": 75.6192106365,
+   "pMax": 107.3013006327,
+   "minimax": 0.000841287
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 1.8588897075
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 233,
+   "gMin": 1.7,
+   "gMax": 4.02,
+   "pMin": 78.4744843905,
+   "pMax": 90.9685571285,
+   "minimax": 0.1018983003
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.4074013666
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 65,
+   "gMin": 1.72,
+   "gMax": 2.36,
+   "pMin": 78.5423902978,
+   "pMax": 83.4487630527,
+   "minimax": 0.1537438586
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.4074013666
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    7
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 53.7438123234,
+   "pMax": 105.0097305521,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    7
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 54.3783048806,
+   "pMax": 106.6654034841,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    4
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 36,
+   "gMin": 1.85,
+   "gMax": 2.2,
+   "pMin": 78.8570222043,
+   "pMax": 82.6805103716,
+   "minimax": 0.0004540375
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    4
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 16,
+   "gMin": 0.88,
+   "gMax": 1.03,
+   "pMin": 57.022663314,
+   "pMax": 59.7084706402,
+   "minimax": 0.0077502545
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 21,
+   "gMin": 1.92,
+   "gMax": 2.12,
+   "pMin": 79.2741600736,
+   "pMax": 81.9273494487,
+   "minimax": 0.0232928014
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 2.5059399267
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 18,
+   "gMin": 1.88,
+   "gMax": 2.05,
+   "pMin": 79.1509057667,
+   "pMax": 80.823982667,
+   "minimax": 0.1815598516
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.4074013666
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 11,
+   "gMin": 1.93,
+   "gMax": 2.03,
+   "pMin": 79.5461370237,
+   "pMax": 80.823982667,
+   "minimax": 0.1914589052
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.4074013666
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    7
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 20,
+   "gMin": 1.86,
+   "gMax": 2.05,
+   "pMin": 79.229674047,
+   "pMax": 81.8820048468,
+   "minimax": 0.0120676732
+  },
+  {
+   "q": 0.5,
+   "packets": [
+    7
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 13,
+   "gMin": 1.31,
+   "gMax": 1.43,
+   "pMin": 79.198190381,
+   "pMax": 81.9371121254,
+   "minimax": 0.0035600558
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 65.6464947132,
+   "pMax": 105.4351910564,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 48.0265292654,
+   "pMax": 89.9736386016,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 34,
+   "gMin": 1.91,
+   "gMax": 2.24,
+   "pMin": 79.3278103965,
+   "pMax": 81.9682506501,
+   "minimax": 0.0013351534
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 1.8583089624
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 28,
+   "gMin": 1.87,
+   "gMax": 2.14,
+   "pMin": 79.0590707125,
+   "pMax": 80.8490789989,
+   "minimax": 0.0340330132
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.3316108268
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 13,
+   "gMin": 1.91,
+   "gMax": 2.03,
+   "pMin": 79.3278103965,
+   "pMax": 80.2720689914,
+   "minimax": 0.0350696372
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.3316108268
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    7
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 53.7438123234,
+   "pMax": 102.827710177,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    7
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 54.3783048806,
+   "pMax": 104.4489795156,
+   "minimax": 0.0
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 8,
+   "gMin": 1.94,
+   "gMax": 2.01,
+   "pMin": 79.6615136574,
+   "pMax": 80.3345006287,
+   "minimax": 0.0065635547
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 3,
+   "gMin": 0.92,
+   "gMax": 0.94,
+   "pMin": 57.578114985,
+   "pMax": 58.0276505069,
+   "minimax": 0.0084305002
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 3,
+   "gMin": 1.99,
+   "gMax": 2.01,
+   "pMin": 79.8605507725,
+   "pMax": 80.1860989951,
+   "minimax": 0.0263946727
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 2.4966320172
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 2,
+   "gMin": 2.0,
+   "gMax": 2.01,
+   "pMin": 79.9266990089,
+   "pMax": 80.0631672508,
+   "minimax": 0.0345468196
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.3316108268
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 1,
+   "gMin": 2.0,
+   "gMax": 2.0,
+   "pMin": 79.9627360595,
+   "pMax": 80.0631672508,
+   "minimax": 0.0412621939
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.3316108268
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    7
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 4,
+   "gMin": 1.97,
+   "gMax": 2.0,
+   "pMin": 79.7551995261,
+   "pMax": 80.2640967518,
+   "minimax": 0.0075512181
+  },
+  {
+   "q": 0.1,
+   "packets": [
+    7
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 3,
+   "gMin": 1.38,
+   "gMax": 1.4,
+   "pMin": 79.819820651,
+   "pMax": 80.2455263611,
+   "minimax": 0.0076751393
+  },
+  {
+   "q": 1,
+   "packets": [
+    4
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 64.2829176717,
+   "pMax": 108.8563919462,
+   "minimax": 0.0
+  },
+  {
+   "q": 1,
+   "packets": [
+    4
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 47.0289455714,
+   "pMax": 92.8931371993,
+   "minimax": 0.0
+  },
+  {
+   "q": 1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 663,
+   "gMin": 1.38,
+   "gMax": 8.0,
+   "pMin": 74.0681625207,
+   "pMax": 106.8110552795,
+   "minimax": 0.0002055275
+  },
+  {
+   "q": 1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 1.6074378447
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 218,
+   "gMin": 1.3,
+   "gMax": 3.47,
+   "pMin": 75.9707208848,
+   "pMax": 87.1548175721,
+   "minimax": 0.3780576489
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.0320152313
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 97,
+   "gMin": 1.58,
+   "gMax": 2.54,
+   "pMin": 76.1786621593,
+   "pMax": 83.9035364916,
+   "minimax": 0.401394437
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.0320152313
+  },
+  {
+   "q": 1,
+   "packets": [
+    7
+   ],
+   "channels": "A",
+   "clock": "sample",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 53.0272281591,
+   "pMax": 106.3734932866,
+   "minimax": 0.0
+  },
+  {
+   "q": 1,
+   "packets": [
+    7
+   ],
+   "channels": "A",
+   "clock": "received",
+   "count": 791,
+   "gMin": 0.1,
+   "gMax": 8.0,
+   "pMin": 53.6532608155,
+   "pMax": 108.0506684644,
+   "minimax": 0.0
+  },
+  {
+   "q": 1,
+   "packets": [
+    4
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 71,
+   "gMin": 1.69,
+   "gMax": 2.39,
+   "pMin": 76.9526479808,
+   "pMax": 84.5664094604,
+   "minimax": 0.0004540375
+  },
+  {
+   "q": 1,
+   "packets": [
+    4
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 31,
+   "gMin": 0.81,
+   "gMax": 1.11,
+   "pMin": 55.641583458,
+   "pMax": 61.0753621537,
+   "minimax": 0.0077502545
+  },
+  {
+   "q": 1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 33,
+   "gMin": 1.77,
+   "gMax": 2.09,
+   "pMin": 76.9526479808,
+   "pMax": 80.5227337225,
+   "minimax": 0.2652609715
+  },
+  {
+   "q": 1,
+   "packets": [
+    4,
+    6
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 2.230478398
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 48,
+   "gMin": 1.72,
+   "gMax": 2.19,
+   "pMin": 76.9526479808,
+   "pMax": 81.6193806898,
+   "minimax": 0.4137452372
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.0320152313
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 22,
+   "gMin": 1.85,
+   "gMax": 2.06,
+   "pMin": 77.8287055333,
+   "pMax": 80.5227337225,
+   "minimax": 0.4291195618
+  },
+  {
+   "q": 1,
+   "packets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 0,
+   "gMin": null,
+   "gMax": null,
+   "pMin": null,
+   "pMax": null,
+   "minimax": 8.0461768374
+  },
+  {
+   "q": 1,
+   "packets": [
+    7
+   ],
+   "channels": "AB",
+   "clock": "sample",
+   "count": 40,
+   "gMin": 1.77,
+   "gMax": 2.16,
+   "pMin": 77.8287055333,
+   "pMax": 83.2685706222,
+   "minimax": 0.0120676732
+  },
+  {
+   "q": 1,
+   "packets": [
+    7
+   ],
+   "channels": "AB",
+   "clock": "received",
+   "count": 27,
+   "gMin": 1.25,
+   "gMax": 1.51,
+   "pMin": 77.8310833703,
+   "pMax": 83.331162803,
+   "minimax": 0.0035600558
+  }
+ ]
+}

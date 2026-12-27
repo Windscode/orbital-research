@@ -58,3 +58,70 @@
 
 .field-rig,.field-paper{scroll-margin-top:88px}
 @media(max-width:760px){.field-rig,.field-paper{scroll-margin-top:70px}}
+
+.field-share {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 20px;
+  margin:0 var(--paper-pad);
+  padding:16px 0 20px;
+  border-top:1px solid var(--desk-line);
+  color:var(--desk-ink);
+}
+.field-share > div { flex:1 1 220px; min-width:0 }
+.field-share strong { display:block; font:600 15px/1.6 var(--text); font-variant-numeric:tabular-nums }
+.field-share span { display:block; color:#506574; font:450 13px/1.6 var(--text); margin-top:3px }
+.field-share button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid #617889;
+  background:white;
+  font:600 14px/1.45 var(--text);
+  color:var(--desk-ink);
+}
+.field-share button:hover { background:#edf3f7 }
+.field-share :is(button,input):focus-visible { outline:2px solid #ac4617; outline-offset:3px }
+.field-share input {
+  flex:1 0 100%;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  color:#14334c;
+  background:#f5f8fa;
+  font:15px/1.4 var(--display);
+  padding:10px;
+  border:1px solid #91a4b2;
+}
+.field-paper .sf-record-hint { margin:0 16px 14px; color:#ffc5a8; font:14px/1.6 var(--text) }
+.field-paper .native-reload { min-height:44px; margin-left:8px; color:#ffc5a8; text-decoration:underline }
+.field-paper .sf-dials strong { font-size:clamp(16px,1.6vw,22px) }
+.field-paper .sf-dials { grid-template-columns:minmax(55px, .8fr) minmax(114px, 1.45fr) }
+.field-paper .sf-source-check {
+  margin-block:12px;
+  border-block:1px solid #455d70;
+  color:#ebf2f8;
+  font:14px/1.7 var(--text);
+  overflow-wrap:anywhere;
+}
+.sf-source-check summary { cursor:pointer; padding-block:11px; color:#ffbd91; font-weight:600 }
+.sf-source-check dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); margin:12px 0; gap:12px }
+.sf-source-check dl div,.sf-byte-result { background:#0c1d2c; padding:12px; min-width:0 }
+.sf-source-check dt { color:#c8d7e4 }
+.sf-source-check dd { margin:3px 0 0; font:13px/1.6 var(--display) }
+.sf-source-check dd:first-of-type { font-size:18px; color:#f6c296; font-variant-numeric:tabular-nums }
+.sf-source-check code { display:block; font:14px/1.65 Consolas,monospace; color:#a3ede8; white-space:normal; word-break:break-word }
+.sf-source-check button { min-height:44px; margin-block:5px; padding:7px 12px; background:#f5ede1; color:#173349; font:600 14px/1.4 var(--text) }
+.sf-byte-result { margin-top:12px }
+.sf-byte-result strong { color:#f7d3af; display:block; margin-bottom:5px }
+.sf-file-links { display:flex; flex-wrap:wrap; gap:0 15px; padding-block:6px }
+.sf-file-links a { display:inline-flex; align-items:center; min-height:42px; color:#b8e5ff; text-underline-offset:4px }
+@media(max-width:480px){
+  .field-share button { width:100% }
+  .field-share input { font-size:16px }
+}

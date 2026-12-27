@@ -2,9 +2,7 @@
 // archives. Here we also exercise malformed inputs before a view can use them.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { createHash } from 'node:crypto'
-import ts from 'typescript'
 import sharp from 'sharp'
 import { loadTypeScript } from './load-typescript.mjs'
 
@@ -17,11 +15,7 @@ const near = (x, y, eps) => assert(Math.abs(x - y) < eps, String(x) + ' vs ' + y
 const source = name => loadTypeScript('src/' + name + '.ts')
 
 // A typed quantity must not silently change a rounded, full-precision preset.
-const field = {}
-const compiled = ts.transpileModule(readFileSync('src/orbitLabUI.tsx', 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
-})
-new Function('require', 'exports', compiled.outputText)(createRequire(import.meta.url), field)
+const field = loadTypeScript('src/orbitLabUI.tsx')
 const { committedOrbitValue: commit } = field
 const { synchronousAltitude } = source('orbitObservation')
 const { missionState, missionReport, defaultMission } = source('orbitMission')

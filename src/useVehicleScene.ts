@@ -21,6 +21,7 @@ import {
   refreshMeasures,
 } from './meshFraming'
 import { setDragonNose } from './crew/dragonHinge'
+import { setParkerConfiguration, type ParkerConfiguration } from './parker/pose'
 import { attachCallouts, visibleHit } from './modelCallouts'
 import { lageosLayout } from './optics/lageosLayout'
 import type { Vehicle } from './types'
@@ -197,6 +198,10 @@ export function useVehicleScene(
         ? samples.filter((s) => s.part.id === 'nose')
         : []
     let hinge = 105
+    const parkerWings = vehicle.id === 'parker-solar-probe'
+      ? samples.filter((s) => s.part.id === 'solar')
+      : []
+    let parkerStop: ParkerConfiguration = 'encounter'
     const markers = attachCallouts(el, vehicle, samples, plane, (id) =>
       select.current(id),
     )
@@ -318,6 +323,11 @@ export function useVehicleScene(
       ) {
         refreshMeasures(cap)
         hinge = angle
+      }
+      const stop = state.current.parkerConfiguration ?? 'encounter'
+      if (parkerWings.length && stop !== parkerStop && setParkerConfiguration(built.root, stop)) {
+        refreshMeasures(parkerWings)
+        parkerStop = stop
       }
       for (const sample of samples) {
         if (sample.part.group.visible)
@@ -622,6 +632,7 @@ export function useVehicleScene(
           s.explode,
           s.explodeOnly,
           s.noseDegrees,
+          s.parkerConfiguration,
           s.hidden.join(','),
           s.mode === 'internal',
         ].join('/')

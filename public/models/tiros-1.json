@@ -85,5 +85,20 @@
       "evidence": "工程示意",
       "sourceUrl": "https://science.nasa.gov/mission/tiros/"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "十八边形鼓体",
+      "unitsPerMetre": 2.249718785151856
+    },
+    "basis": "鼓体外接圆直径 2.4 个单位对应 42 in，亦即 1.0668 m。鼓高按 19 in 与该直径成比例绘制。",
+    "limit": "只沿鼓体外接圆和上下端面量取。天线、相机与电子设备均未标定。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA · TIROS 项目与 TIROS-1 系统",
+    "sourceUrl": "https://science.nasa.gov/mission/tiros/",
+    "configuration": "自旋稳定气象卫星；摄像机位于底部"
+  }
 }

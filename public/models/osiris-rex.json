@@ -184,5 +184,16 @@
       "sourceUrl": "https://science.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Lauretta_2017_SSR_OSIRIS-REx-Mission.pdf#page=12",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.7 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.7,
+    "basis": "平展构型从一侧翼尖到另一侧约 6.2 m。",
+    "limit": "采样构型改变太阳翼与机械臂姿态。不能把平展宽度套用到任意姿态。",
+    "builder": "src/asteroids/osirisFrames.ts",
+    "sourceTitle": "NASA · 2023 返回新闻资料包，第 13 页外廓与返回舱剖图",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13",
+    "configuration": "贝努取样阶段 · 返回舱在位，采样臂采用标称取样角，太阳翼平展以核对 6.2 m 跨度"
+  }
 }

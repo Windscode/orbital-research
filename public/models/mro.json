@@ -184,5 +184,16 @@
       "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "采用结构核中的翼板角点，任务概述给出的展开宽度约 13.6 m。",
+    "limit": "天线与翼面存在独立转轴，用具体姿态下的结构点量取。",
+    "builder": "src/mroModel.ts",
+    "sourceTitle": "NASA/JPL · MRO launch press kit",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+    "configuration": "太阳翼双轴置零，通信天线取 2023 年 5 月 2 日 11:30 UTC 的方向。两者组合用于比较结构。"
+  }
 }

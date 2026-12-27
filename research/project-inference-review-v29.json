@@ -1,0 +1,13 @@
+{
+  "reviewedOn": "2026-12-27",
+  "title": "把热网络和温度遥测放在同一条时间轴上",
+  "basis": [
+    "只读检查热网络的成对热流、节点热容与逐步更新，以及采样计划、记录状态和地面收件的区分。",
+    "热连接按温差传热，在两端分别扣除和增加同一功率。比较两次读数时，既要核对热量进入节点的时间，也要确认温度所属的采样时刻。"
+  ],
+  "scope": "网页采用两节点解析解与本站合成接收队列。搜索热导、区间判定、传感器设置和独立积分均由网站另行实现。未编译、运行或导出私人工程，案例不代表工程已有参数反演功能。",
+  "caseUrl": "#/project?section=thermal-inference",
+  "control": "data/thermal-inference/control.json",
+  "reproduction": "repro/thermal_inference.py",
+  "notes": "docs/THERMAL_INFERENCE_V29.md"
+}

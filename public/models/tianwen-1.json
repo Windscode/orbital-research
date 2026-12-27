@@ -317,5 +317,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "对地天线口径约 2.5 m。机体坐标换轴仅旋转，保持长度。",
+    "limit": "已核实的局部口径和天线尺度可对照。整机外廓、太阳翼总跨度及舱壁为估计。",
+    "builder": "src/chinaMars/orbiter.ts",
+    "sourceTitle": "国家航天局 · “太空多面手”火星环绕器是怎样炼成的",
+    "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html",
+    "configuration": "着陆巡视器分离后的天问一号环绕器。选取全球遥感阶段，展示分布在不同舱面的七类科学载荷、太阳翼与通信设备。米制模型保留已核实的局部尺度。"
+  }
 }

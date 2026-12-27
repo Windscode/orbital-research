@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useEffect, useRef, useState } from 'react'
 import { Box, Download, RotateCcw, Slice, Grip } from 'lucide-react'
 import { assetUrl } from './assetUrl'
@@ -134,6 +135,7 @@ export default function SoftwareMeshBench({
             drag.current = null
           }}
           onKeyDown={(e) => {
+            if (!canUseNavigationKey(e)) return
             if (
               ![
                 'Home',

@@ -169,5 +169,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://arxiv.org/pdf/1709.07191#page=8"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "两翼展开约 18.41 m，按中线两侧各 9.205 m 布置。",
+    "limit": "闪烁棒按仪器论文尺寸构造，固定件与线束仅示意。",
+    "builder": "src/ferryModels.ts",
+    "sourceTitle": "中国载人航天工程 · 《2016 年的中国载人航天飞行任务综述》印刷页 8",
+    "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6",
+    "configuration": "天宫二号 · 空间实验室独立运行，未对接来访飞船"
+  }
 }

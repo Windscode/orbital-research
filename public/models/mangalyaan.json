@@ -85,5 +85,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.ursc.gov.in/interplanetary/html/mars.jsp"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开资料给出单片电池板 1.8 × 1.4 m，模型用三片表示单翼。",
+    "limit": "未见完整三轴外包尺寸，板片和舱体不能按同一比例换算。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Mars Orbiter Mission · Mangalyaan",
+    "sourceUrl": "https://www.ursc.gov.in/interplanetary/html/mars.jsp",
+    "configuration": "MOM 环火星构型；单侧三片太阳翼"
+  }
 }

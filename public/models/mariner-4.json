@@ -89,5 +89,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/mars/m4spec.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开展开跨度 6.88 m，图中两翼的外包约 6.86 个单位。",
+    "limit": "跨度数值相近不足以确认米制换算，仪器平台和太阳阵细节仍按示意读取。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA NSSDCA · Mariner 4 规格",
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/mars/m4spec.html",
+    "configuration": "四片太阳阵展开的历史飞掠构型"
+  }
 }

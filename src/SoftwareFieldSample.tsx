@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { FileText } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import type { SoftwareFieldNote } from './softwareFieldData'
+import { useFieldNumber, useRawDisclosure } from './field/state'
 
 const LunarFile=lazy(()=>import('./field/LunarFile'))
 const MarsFile=lazy(()=>import('./field/MarsFile'))
@@ -10,7 +11,7 @@ const SystemCheck=lazy(()=>import('./field/SystemCheck'))
 const NativeFileInstrument = lazy(() => import('./NativeFileInstruments'))
 
 function PanelReadout({ raw }: { raw: string }) {
-  const [thickness, setThickness] = useState<number>()
+  const [mm, setThickness] = useFieldNumber('thickness')
   const cards = raw.split(/\r?\n/).map((line) => line.trim().split(','))
   const quad = cards.find((row) => row[0] === 'CQUAD4')
   const shell = quad && cards.find((row) => row[0] === 'PSHELL' && row[1] === quad[2])
@@ -35,7 +36,6 @@ function PanelReadout({ raw }: { raw: string }) {
   const area = width * height
   const rho = Number(material[5])
   const original = Number(shell[3]) * 1000
-  const mm = thickness ?? original
   return (
     <>
       <div className="panel-readout">
@@ -69,6 +69,7 @@ function PanelReadout({ raw }: { raw: string }) {
               max="5"
               step=".1"
               value={mm}
+              aria-valuetext={mm.toFixed(1) + ' mm'}
               onChange={(e) => setThickness(Number(e.target.value))}
             />
           </label>
@@ -90,7 +91,7 @@ function OrbitReadout({ raw }: { raw: string }) {
     .map((line) => line.split(',').map(Number))
     .filter((r) => r.length === 4 && r.every(Number.isFinite))
   const periods = [...new Set(rows.map((r) => r[1]))]
-  const [selected, setSelected] = useState(50)
+  const [selected, setSelected] = useFieldNumber('periods')
   if (!periods.length) return <p>缺少积分结果行。</p>
   const current = periods.includes(selected) ? selected : periods[0]
   const slice = rows.filter((r) => r[1] === current).sort((a, b) => a[0] - b[0])
@@ -132,6 +133,7 @@ function OrbitReadout({ raw }: { raw: string }) {
   )
 }
 export default function FieldSample({ note }: { note: SoftwareFieldNote }) {
+  const rawDisclosure = useRawDisclosure()
   const file =
     note.id === 'pynastran'
       ? 'instrument-panel.bdf'
@@ -140,6 +142,7 @@ export default function FieldSample({ note }: { note: SoftwareFieldNote }) {
         : ''
   const [raw, setRaw] = useState('')
   const [failed, setFailed] = useState(false)
+  const [attempt, retry] = useState(0)
   useEffect(() => {
     if (!file) return
     const controller = new AbortController()
@@ -155,7 +158,7 @@ export default function FieldSample({ note }: { note: SoftwareFieldNote }) {
         if (!controller.signal.aborted) setFailed(true)
       })
     return () => controller.abort()
-  }, [file])
+  }, [file, attempt])
   const rig=['spiceypy','cosmographia','lroc-quickmap','moon-data-cn'].includes(note.id)?<LunarFile id={note.id}/>:
     ['jmars','mars-ode'].includes(note.id)?<MarsFile/>:note.id==='ilrs-edc'?<RangingFile/>:
     ['ansys-stk','nasa-ion','comsol-multiphysics'].includes(note.id)?<SystemCheck id={note.id}/>:null
@@ -171,13 +174,20 @@ export default function FieldSample({ note }: { note: SoftwareFieldNote }) {
       {raw ? (
         <>
           {note.id === 'pynastran' ? <PanelReadout raw={raw} /> : <OrbitReadout raw={raw} />}
-          <details>
+          <details {...rawDisclosure}>
             <summary>查看原文件文本</summary>
             <pre>{raw}</pre>
           </details>
         </>
       ) : (
-        <p role="status">{failed ? '暂时无法读取样本，可在下方下载原件。' : '正在读取样本…'}</p>
+        <p role="status">
+          {failed ? <>暂时无法读取样本，可在下方下载原件。
+            <button className="native-reload" type="button" onClick={() => {
+              setFailed(false)
+              retry(n => n + 1)
+            }}>重新读取</button>
+          </> : '正在读取样本…'}
+        </p>
       )}
     </section>
   )

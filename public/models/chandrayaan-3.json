@@ -89,5 +89,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.isro.gov.in/Chandrayaan3_Details.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "任务宣传册给出着陆器本体约 2 × 2 × 1.166 m。",
+    "limit": "本体不含全部外伸构件。支腿间距和足垫位置按示意布置。",
+    "builder": "src/surfaceModels.ts",
+    "sourceTitle": "官方历史 / 结构补充 · Chandrayaan-3 · Vikram",
+    "sourceUrl": "https://www.isro.gov.in/media_isro/pdf/Missions/LVM3/LVM3M4_Chandrayaan3_brochure.pdf",
+    "configuration": "Vikram 月面部署构型 · 侧面电池阵与 Pragyan 坡道展开"
+  }
 }

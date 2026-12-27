@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import {
   ArrowRight,
@@ -45,6 +46,7 @@ function Photograph({ g, v, change, f }: { f: Frame } & Bindings) {
     change({ points: v.points.length === 1 ? [v.points[0], p] : [p] })
   }
   function key(e: KeyboardEvent<HTMLDivElement>) {
+    if (!canUseNavigationKey(e)) return
     if (e.key === 'Enter' || e.key === ' ') {
       mark(xy)
       e.preventDefault()

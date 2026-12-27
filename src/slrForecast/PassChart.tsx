@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import {ArrowDown,ChevronLeft,ChevronRight} from 'lucide-react'
 import {clockTime,rmsMm} from '../slrObservations'
 import type {Pass,Study} from './analysis'
@@ -31,7 +32,7 @@ function Graph({pass,point,change}:Focus){
     <div className="sfp-plot" role="slider" tabIndex={0} aria-label="选择标准点，左、右方向键逐点查看"
       aria-valuemin={1} aria-valuemax={points.length} aria-valuenow={point}
       aria-valuetext={'第 '+point+' 点，'+clockTime(active.t)+' UTC，'+primary.title+' 残差 '+signed(active.main.residual)+' 米，'+alternate.title+' 残差 '+signed(active.alternate.residual)+' 米'}
-      onKeyDown={e=>{if(Object.hasOwn(keys,e.key)){e.preventDefault();setPoint(keys[e.key])}}}
+      onKeyDown={e=>{if(!canUseNavigationKey(e))return;if(Object.hasOwn(keys,e.key)){e.preventDefault();setPoint(keys[e.key])}}}
       onClick={e=>{
         const rect=e.currentTarget.getBoundingClientRect()
         setPoint(pick(times,(e.clientX-rect.left)/rect.width))

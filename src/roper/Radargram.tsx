@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useMemo, useRef, useLayoutEffect, type KeyboardEvent, type PointerEvent } from 'react'
 import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react'
 import { type Radar, start, stop, stepNs } from './archive'
@@ -140,6 +141,7 @@ export function Radargram({ p, v, wave, change }: Experiment) {
     })
   }
   function keys(e: KeyboardEvent) {
+    if (!canUseNavigationKey(e)) return
     const n = e.shiftKey ? 10 : 1
     if (e.key === 'ArrowLeft') move(-n, 0)
     else if (e.key === 'ArrowRight') move(n, 0)

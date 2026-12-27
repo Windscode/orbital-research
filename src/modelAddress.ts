@@ -6,7 +6,9 @@ export function modelAddress(
   inside?: string,
   spot?: string,
 ) {
-  const [path, query] = (context || '#/vehicles').split('?')
+  // An empty fragment is the published homepage. A model opened on that
+  // route must retain the same background when bookmarked or refreshed.
+  const [path, query] = (context || '#/home').split('?')
   const p = new URLSearchParams(query)
   const phase = assembly ?? (p.get('model') === id ? p.get('assembly') : null)
   p.delete('assembly')

@@ -1,4 +1,4 @@
-import {useFieldNumber} from './state'
+import {updateField,useField,useFieldNumber} from './state'
 import type {Point} from '../themis/brightness'
 import {usePublicData} from '../usePublicData'
 import {sceneData} from '../themis/data'
@@ -9,9 +9,9 @@ import '../themis/themis.css'
 
 const view=frame({x:120,y:90})
 export default function MarsFile(){
- const [x,east]=useFieldNumber('x',120,0,240),[y,south]=useFieldNumber('y',90,0,180),[index,set]=useFieldNumber('scene',0,0,4)
+ const x=useField('x'),y=useField('y'),[index,set]=useFieldNumber('scene')
  const point={x,y}
- const select=(p:Point)=>{if(p.x!==x)east(p.x);if(p.y!==y)south(p.y)}
+ const select=(p:Point)=>updateField({x:p.x,y:p.y})
  const {data,error,retry}=usePublicData(sceneData)
  if(!data)return <Retry error={error} retry={retry}/>
  const {catalog:c,scenes}=data

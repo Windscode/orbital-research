@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDownToLine,
@@ -169,6 +170,7 @@ function Match({
               )
             }}
             onKeyDown={(e) => {
+              if (!canUseNavigationKey(e)) return
               if (e.key === 'Home' || e.key === 'End') {
                 e.preventDefault()
                 set({ probe: e.key === 'Home' ? { x: 0, y: 0 } : null })

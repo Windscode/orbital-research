@@ -1,0 +1,727 @@
+{
+  "falcon-9": {
+    "scope": "model",
+    "unitsPerMetre": 0.11428571428571428,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 70 m。换算时将模型长度乘以 70 再除以 8。",
+    "limit": "按带整流罩的构型定高，不可直接用于搭载龙飞船的组合。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "SpaceX · Falcon User's Guide（文件版 2025-05-09）",
+    "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+  },
+  "electron": {
+    "scope": "model",
+    "unitsPerMetre": 0.4444444444444444,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 18 m。换算时将模型长度乘以 18 再除以 8。",
+    "limit": "以整流罩顶端到发动机出口面的全高定比例。内部贮箱分界另有估计。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "Electron Payload User Guide · Version 8.0 · September 2025",
+    "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
+  },
+  "ariane-6": {
+    "scope": "model",
+    "unitsPerMetre": 0.12903225806451613,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 62 m。换算时将模型长度乘以 62 再除以 8。",
+    "limit": "只适用于 VA267 的长整流罩构型。不要改用短罩飞行的 56 m。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "ArianeGroup · VA267 长罩与此前 14 m 罩的整箭高度对照",
+    "sourceUrl": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/"
+  },
+  "sls-block-1": {
+    "scope": "model",
+    "unitsPerMetre": 0.08138351983723296,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 98.3 m。换算时将模型长度乘以 98.3 再除以 8。",
+    "limit": "采用带发射中止系统的 Block 1 高度。芯级自身的长度另计。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "NASA · SLS Reference Guide 2022（历史构型参考）",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
+  },
+  "sputnik-1": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "实物球径约 58 cm。模型只表达球壳和两对天线的连接。",
+    "limit": "天线按展示长度绘制。按球径缩放不能同时还原两对实物天线。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Sputnik 1 · 人造卫星一号",
+    "sourceUrl": "https://www.nasa.gov/history/sputnik/14.html"
+  },
+  "explorer-1": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开总长约 203 cm，模型区分载荷和末级壳体。",
+    "limit": "没有明确的全机缩放记录。外伸天线和舱段不能按一个比例换算。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Explorer 1 · 探险者一号",
+    "sourceUrl": "https://www.nasa.gov/missions/explorer/explorer-1-fast-facts/"
+  },
+  "vostok-1": {
+    "scope": "model",
+    "unitsPerMetre": 1.31,
+    "basis": "返回舱含热防护层的外径为 2.3 m。",
+    "limit": "设备舱天线伸出舱体。整体包围盒不能代替不含天线的船长。",
+    "builder": "src/crew/vostok.ts",
+    "sourceTitle": "NASA · 切尔托克《火箭与人》第三卷，东方一号实飞参数",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/04/636007main_RocketsPeopleVolume3-ebook.pdf"
+  },
+  "mercury": {
+    "scope": "model",
+    "unitsPerMetre": 1.79,
+    "basis": "以舱体直径 1.9 m 为参照，按入轨后的组合绘制。",
+    "limit": "不含逃逸塔。回收装置、姿控喷口及安装点仅示意。",
+    "builder": "src/crew/mercury.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Mercury · 水星飞船",
+    "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+  },
+  "gemini": {
+    "scope": "model",
+    "unitsPerMetre": 1.23,
+    "basis": "轨道构型基准长度 219.03 in，约 5.563 m，从分离面量到头罩接缝。",
+    "limit": "天线伸出接缝。不要将这段基准长度用作发射构型总高。",
+    "builder": "src/crew/gemini.ts",
+    "sourceTitle": "McDonnell · SEDR 300 第二卷，交会和对接构型手册",
+    "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+  },
+  "apollo-csm": {
+    "scope": "model",
+    "unitsPerMetre": 0.6,
+    "basis": "指令舱底径 12 ft 10 in。指令舱与服务舱使用相同缩放。",
+    "limit": "测底径时避开外突的防热层接缝和附件。内部设备只表示分区。",
+    "builder": "src/crew/columbia.ts",
+    "sourceTitle": "NASA · Apollo 11 Press Kit，1969-07-06，印刷第 86–93 页",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+  },
+  "apollo-lm": {
+    "scope": "model",
+    "unitsPerMetre": 0.68,
+    "basis": "原图尺寸先从英寸乘 0.0254 换成米，再乘 0.68。单个脚盘直径按 37 in。",
+    "limit": "着陆腿按展示姿态固定。地形、压缩行程与月尘下陷会改变落地高度。",
+    "builder": "src/crew/lunarStructure.ts",
+    "sourceTitle": "格鲁曼 · Apollo News Reference，登月舱结构、推进与天线",
+    "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
+  },
+  "saturn-v": {
+    "scope": "model",
+    "unitsPerMetre": 0.07233273056057866,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 110.6 m。换算时将模型长度乘以 110.6 再除以 8。",
+    "limit": "整箭高度按 363 ft 的约数。各级边界和贮箱位置参见剖面说明。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Saturn V · 土星五号",
+    "sourceUrl": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+  },
+  "soyuz": {
+    "scope": "model",
+    "unitsPerMetre": 0.775,
+    "basis": "三段船体按约 7.2 m 总长布置。",
+    "limit": "对接探杆、天线和展开附件超出船体基准面。",
+    "builder": "src/crew/soyuz.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Soyuz · 联盟飞船",
+    "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+  },
+  "space-shuttle": {
+    "scope": "model",
+    "unitsPerMetre": 0.18,
+    "basis": "轨道器参考长度 37.04 m。",
+    "limit": "只量轨道器。不能将轨道器长度用于带外贮箱与助推器的发射组合。",
+    "builder": "src/crew/shuttle.ts",
+    "sourceTitle": "NASA · 轨道器技术存档 OV-103，图 4、5、7、10–13",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+  },
+  "mir": {
+    "scope": "model",
+    "unitsPerMetre": 0.171,
+    "basis": "以 RP-1357 中核心舱长 13.13 m 为基准，同一缩放用于对接舱段。",
+    "limit": "每次到访与移位都会改变组合外形。翼面转角没有绑定遥测时刻。",
+    "builder": "src/crew/mir.ts",
+    "sourceTitle": "NASA RP-1357 · 和平号核心舱参数与原始布局，图 2-11、2-12",
+    "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
+  },
+  "iss": {
+    "scope": "model",
+    "unitsPerMetre": 0.115,
+    "basis": "横向 108.5 m 量到展开主翼外缘。",
+    "limit": "主桁架本身更短。视图只计该构型中显示的舱段和供电通道。",
+    "builder": "src/issModel.ts",
+    "sourceTitle": "NASA · 综合桁架与 108.5 m 横向跨度",
+    "sourceUrl": "https://www.nasa.gov/international-space-station/integrated-truss-structure/"
+  },
+  "hubble": {
+    "scope": "model",
+    "unitsPerMetre": 0.4,
+    "basis": "镜筒与机体采用同一缩放。任务概述列全长约 13.2 m。",
+    "limit": "开盖后门板会改变包围盒。反射镜、设备仓与太阳翼的测量端点需分别选取。",
+    "builder": "src/hubblePayload.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Hubble · 哈勃空间望远镜",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+  },
+  "jwst": {
+    "scope": "model",
+    "unitsPerMetre": 0.345,
+    "basis": "五层遮阳板展开包络约 21.2 × 14.2 m，主镜与支撑沿用同一比例。",
+    "limit": "膜片厚度、层间连件与局部间隙经可视化处理。",
+    "builder": "src/webbOptics.ts",
+    "sourceTitle": "NASA · Webb五层遮阳板与公开包络",
+    "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-sunshield/"
+  },
+  "voyager-1": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "主反射面直径按通信设计资料取 3.66 m，概述常四舍五入到 3.7 m。",
+    "limit": "沿反射面外缘量直径。扫描台角度和细长支杆截面为示意。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "JPL · Voyager Telecommunications，第 3.4 节，反射面与双频馈源",
+    "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=30"
+  },
+  "cassini": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "主反射面直径 4 m。轨道器和随行的惠更斯共用该缩放。",
+    "limit": "分离后视图只隐藏组件。单独下载的惠更斯模型有自己的坐标缩放。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "NASA/JPL · 通信系统，卡塞格林天线和 S 波段馈源",
+    "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso3--Cassini.pdf#page=20"
+  },
+  "galileo": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "使用大气探测器直径 1.27 m 核对释放前组合。",
+    "limit": "高增益天线未能完全展开。伞骨张角仅示意，4.8 m 设计直径不适用于本姿态。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "NASA/JPL · 任务结束新闻包，进入探测器外形",
+    "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf#page=8"
+  },
+  "new-horizons": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "高增益天线主反射面直径 2.1 m。",
+    "limit": "沿反射面口缘量取，避开支架和副反射器。局部壁厚及紧固件为示意。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "NASA / APL · New Horizons发射新闻资料（2005）",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+  },
+  "parker-solar-probe": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "约 2.4 m 级热盾，迎日面至背面总厚约 115 mm。按两面间距核对比例。",
+    "limit": "热盾有平边、削角和圆弧，名义直径不能代替任意方向的投影宽度。近日点附近的太阳翼姿态和仪器站位为示意。",
+    "builder": "src/parker/spacecraft.ts",
+    "sourceTitle": "NASA · 热盾与太阳翼冷却",
+    "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+  },
+  "rosetta": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "结构点 +Y 翼 C2 至 −Y 翼 C3 间距约 32.574 m。",
+    "limit": "手册常写约 32 m。两翼转角会影响投影宽度，GLB 保留分离前的菲莱。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "ESA SPICE · Rosetta 太阳翼角点、反射面及探头位置（SPK）",
+    "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
+  },
+  "bepicolombo": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "巡航组合 MTM 翼展约 30.4 m，细部几何采用结构点。",
+    "limit": "手册约数和结构点间距不同。随翼面转角和子器分离状态选择测量端点。",
+    "builder": "src/bepiColomboModel.ts",
+    "sourceTitle": "ESA BR-335 · 原件第 5、7、11 页，巡航构型与装配照片",
+    "sourceUrl": "https://sci.esa.int/documents/34795/36289/1567260321185-ESA_BR-335_BepiColombo.pdf"
+  },
+  "juice": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "按系统设计论文，太阳翼驱动机构取零位时两翼尖相距 27.7 m，单翼横向宽 7.7 m。",
+    "limit": "概览另列展开包络 27.1 m。请按所选翼面姿态核对端点。铰座、支架和内部安装位置为示意。",
+    "builder": "src/juice/juiceModel.ts",
+    "sourceTitle": "Sarri 等 · JUICE 飞行器系统设计，§3.2、3.4、3.8、3.10–11",
+    "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+  },
+  "dragon-2": {
+    "scope": "model",
+    "unitsPerMetre": 0.79,
+    "basis": "加压舱壁外径约 4 m，开合鼻锥沿用同一比例。",
+    "limit": "尾翼伸出舱体。不同鼻锥角度会改变外包高度。",
+    "builder": "src/crew/dragon.ts",
+    "sourceTitle": "SpaceX · Dragon 尺寸、推进与回收系统",
+    "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
+  },
+  "starliner": {
+    "scope": "model",
+    "unitsPerMetre": 1.19,
+    "basis": "两舱组合高度约 5 m，乘员舱与服务舱共用比例。",
+    "limit": "展开或凸出的天线、喷管和对接机构不直接用于测量舱径。",
+    "builder": "src/crew/starliner.ts",
+    "sourceTitle": "Boeing · Starliner Reporter’s Notebook 总体图",
+    "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
+  },
+  "orion": {
+    "scope": "model",
+    "unitsPerMetre": 0.44,
+    "basis": "发射逃逸塔分离后，乘员舱与服务舱组合约 7.9 m。",
+    "limit": "翼端相机和薄壁外形为辨识性示意。翼面转角会改变外包宽度。",
+    "builder": "src/crew/orionService.ts",
+    "sourceTitle": "NASA · Orion By the Numbers（2026）",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf"
+  },
+  "starship": {
+    "scope": "model",
+    "unitsPerMetre": 0.06451612903225806,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 124 m。换算时将模型长度乘以 124 再除以 8。",
+    "limit": "采用 124 m 设计约数。公开表中的 124.4 m 属另一种列值，未用于本模型缩放。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "SpaceX · 2026 年 6 月 5 日公开说明书，Starship Overview",
+    "sourceUrl": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf#page=111"
+  },
+  "falcon-heavy": {
+    "scope": "model",
+    "unitsPerMetre": 0.11428571428571428,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 70 m。换算时将模型长度乘以 70 再除以 8。",
+    "limit": "12.2 m 指三芯组合宽度，不能当作单芯直径。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "SpaceX · Falcon Heavy 三芯级布局",
+    "sourceUrl": "https://www.spacex.com/vehicles/falcon-heavy/"
+  },
+  "new-glenn": {
+    "scope": "model",
+    "unitsPerMetre": 0.08163265306122448,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 98 m。换算时将模型长度乘以 98 再除以 8。",
+    "limit": "98 m 为公开整箭包络的约数。只表示所选构型，不适用于改型。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "Blue Origin · New Glenn 构型与一级回收组件",
+    "sourceUrl": "https://www.blueorigin.com/new-glenn"
+  },
+  "shenzhou": {
+    "scope": "model",
+    "unitsPerMetre": 0.57,
+    "basis": "神舟九号三舱组合按全长 9 m 布置，返回舱沿用同一比例。",
+    "limit": "分离后的返回构型不再具有三舱全长。",
+    "builder": "src/shenzhouModel.ts",
+    "sourceTitle": "国家航天局 · 神舟九号发射、乘组与总体参数",
+    "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794318/content.html"
+  },
+  "tianzhou": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "翼尖在两侧各距中心 7.45 m，展开宽度 14.9 m。",
+    "limit": "只约束公开的全长、舱径和翼展。货架、支管和仪器安装站位为示意。",
+    "builder": "src/ferryModels.ts",
+    "sourceTitle": "中国载人航天工程 · 天舟一号的尺寸与运输能力",
+    "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+  },
+  "tiangong-2": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "两翼展开约 18.41 m，按中线两侧各 9.205 m 布置。",
+    "limit": "闪烁棒按仪器论文尺寸构造，固定件与线束仅示意。",
+    "builder": "src/ferryModels.ts",
+    "sourceTitle": "中国载人航天工程 · 《2016 年的中国载人航天飞行任务综述》印刷页 8",
+    "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+  },
+  "tiangong": {
+    "scope": "model",
+    "unitsPerMetre": 0.2,
+    "basis": "天和核心舱长度按 16.6 m。",
+    "limit": "省略到访飞船。三舱各段分界、附属设备和太阳翼姿态为近似。",
+    "builder": "src/tiangongModel.ts",
+    "sourceTitle": "中国载人航天工程 · 天和核心舱，在轨稳定运行五周年",
+    "sourceUrl": "https://www.cmse.gov.cn/xwzx/202604/t20260429_57436.html"
+  },
+  "tianwen-1": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "对地天线口径约 2.5 m。机体坐标换轴仅旋转，保持长度。",
+    "limit": "已核实的局部口径和天线尺度可对照。整机外廓、太阳翼总跨度及舱壁为估计。",
+    "builder": "src/chinaMars/orbiter.ts",
+    "sourceTitle": "国家航天局 · “太空多面手”火星环绕器是怎样炼成的",
+    "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html"
+  },
+  "zhurong": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "以车轮外径 300 mm 和宽度 200 mm 核对，长度换为米。",
+    "limit": "轮刺、集热窗与相机基线的定义各异。不能用几何外框代替相机投影中心距。",
+    "builder": "src/chinaMars/zhurong.ts",
+    "sourceTitle": "曹洪涛等 · 祝融号火星车前进越障性能试验与分析",
+    "sourceUrl": "https://doi.org/10.3901/JME.2023.18.294"
+  },
+  "change-3": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "着陆器箱体按 2.50 × 2.50 × 1.24 m 构造。",
+    "limit": "箱体尺寸不含外伸舱、支腿和太阳翼。光机外壳与俯仰角只代表展示构型。",
+    "builder": "src/change3/lander.ts",
+    "sourceTitle": "柴洪友等 · 嫦娥三号着陆器结构分系统设计与实现",
+    "sourceUrl": "https://doi.org/10.1360/092014-45"
+  },
+  "change-5": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "展示着陆器和上升器的装配关系，不含完整四器组合。",
+    "limit": "所引任务资料未给出这些部分的完整尺寸。各器外廓不可据此测量。",
+    "builder": "src/surfaceModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · 嫦娥五号",
+    "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810873/content.html"
+  },
+  "change-6": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "负离子探测器 NILS 以 99 × 167 × 240 mm 外包络换算为米。",
+    "limit": "仪器局部尺寸可核对。整机外廓、翼板分格和紧固件按图示估计。",
+    "builder": "src/change6/lander.ts",
+    "sourceTitle": "Canu-Blot 等 · NILS 仪器结构、坐标与实验室标定，图 4、6–8",
+    "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+  },
+  "long-march-5": {
+    "scope": "model",
+    "unitsPerMetre": 0.14042478497454802,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 56.97 m。换算时将模型长度乘以 56.97 再除以 8。",
+    "limit": "按 56.97 m 基线构型绘制，不适用于长征五号 B 等不同上面级构型。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "中国航天科技集团 · 长征五号基线参数",
+    "sourceUrl": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html"
+  },
+  "hayabusa2": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开的太阳翼展开跨度约 6 m。",
+    "limit": "平台、太阳翼和取样筒都经过简化。不能据展开宽度推定喇叭口直径。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Hayabusa2 · 隼鸟二号",
+    "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+  },
+  "slim": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "任务资料列整器高度约 2.4 m。",
+    "limit": "当前模型仅示意机体与着陆结构，展示方向和附件不能用来反算落地后的离地高度。",
+    "builder": "src/surfaceModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · SLIM",
+    "sourceUrl": "https://www.isas.jaxa.jp/home/slim/SLIM/"
+  },
+  "h3": {
+    "scope": "model",
+    "unitsPerMetre": 0.12698412698412698,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 63 m。换算时将模型长度乘以 63 再除以 8。",
+    "limit": "只适用于长整流罩构型，不对应 57 m 的短罩构型。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "JAXA 宇宙运输技术部门 · H3 ロケット諸元",
+    "sourceUrl": "https://www.rocket.jaxa.jp/rocket/h3/system.html"
+  },
+  "chandrayaan-3": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "任务宣传册给出着陆器本体约 2 × 2 × 1.166 m。",
+    "limit": "本体不含全部外伸构件。支腿间距和足垫位置按示意布置。",
+    "builder": "src/surfaceModels.ts",
+    "sourceTitle": "官方历史 / 结构补充 · Chandrayaan-3 · Vikram",
+    "sourceUrl": "https://www.isro.gov.in/media_isro/pdf/Missions/LVM3/LVM3M4_Chandrayaan3_brochure.pdf"
+  },
+  "mangalyaan": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开资料给出单片电池板 1.8 × 1.4 m，模型用三片表示单翼。",
+    "limit": "未见完整三轴外包尺寸，板片和舱体不能按同一比例换算。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Mars Orbiter Mission · Mangalyaan",
+    "sourceUrl": "https://www.ursc.gov.in/interplanetary/html/mars.jsp"
+  },
+  "luna-9": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "近球形舱体",
+      "unitsPerMetre": 2
+    },
+    "basis": "近球形舱体的模型直径为 1.16 个单位，可与约 58 cm 的历史记录对照。",
+    "limit": "只比对舱球。花瓣、天线与扫描头没有独立的同尺度证据。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA · Deep Space Chronicle，Luna 9 条目",
+    "sourceUrl": "https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf"
+  },
+  "venera-7": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "来源可核对近球形钛制耐压舱的结构。",
+    "limit": "未确认完整外包尺寸，耐压舱和隔热层的剖面间距无米制标定。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NPO Lavochkin · Venera 7 制造方项目史",
+    "sourceUrl": "https://www.laspace.ru/en/activities/projects/venera-7/"
+  },
+  "mariner-4": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开展开跨度 6.88 m，图中两翼的外包约 6.86 个单位。",
+    "limit": "跨度数值相近不足以确认米制换算，仪器平台和太阳阵细节仍按示意读取。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA NSSDCA · Mariner 4 规格",
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/mars/m4spec.html"
+  },
+  "pioneer-10": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "高增益天线反射面",
+      "unitsPerMetre": 1
+    },
+    "basis": "旋转曲线最大半径为 1.37 个单位，对应反射面直径 2.74 m。",
+    "limit": "不要把口缘装饰环算入直径。伸展臂及舱体外形尚未建立同一换算。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "University of Iowa · Pioneer 10 仪器团队工程说明",
+    "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
+  },
+  "tiros-1": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "十八边形鼓体",
+      "unitsPerMetre": 2.249718785151856
+    },
+    "basis": "鼓体外接圆直径 2.4 个单位对应 42 in，亦即 1.0668 m。鼓高按 19 in 与该直径成比例绘制。",
+    "limit": "只沿鼓体外接圆和上下端面量取。天线、相机与电子设备均未标定。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA · TIROS 项目与 TIROS-1 系统",
+    "sourceUrl": "https://science.nasa.gov/mission/tiros/"
+  },
+  "telstar-1": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "主体外接球",
+      "unitsPerMetre": 2.510555745749173
+    },
+    "basis": "模型多面体的外接球直径为 2.2 个单位，以 34.5 in 即 0.8763 m 作单项参照。",
+    "limit": "只对照外接球。天线环、太阳电池瓦片和内部设备不沿用这项标定。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "NASA · Telstar 与跨洋电视历史",
+    "sourceUrl": "https://www.nasa.gov/history/telstar-opened-era-of-global-satellite-television/"
+  },
+  "landsat-1": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "下部仪器环直径 1.5 m、高 0.3 m，展开总宽按约 4 m。",
+    "limit": "NASA 历史表另记 3.4 m。翼板弦长、单轴转角和桁架细节为示意。",
+    "builder": "src/landsatModel.ts",
+    "sourceTitle": "USGS Circular 693 · ERTS-1 仪器环与载荷，Description (ERTS-1)",
+    "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+  },
+  "viking-1-lander": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "着陆器铝箱长边约 1.09 m，落地后的模型坐标按米保留。",
+    "limit": "支腿已压缩。脚垫与采样臂随地形和日期而变。",
+    "builder": "src/viking/lander.ts",
+    "sourceTitle": "NASA · Viking Encounter Press Kit，第 94 页，平台侧梁和箱深",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97"
+  },
+  "mro": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "采用结构核中的翼板角点，任务概述给出的展开宽度约 13.6 m。",
+    "limit": "天线与翼面存在独立转轴，用具体姿态下的结构点量取。",
+    "builder": "src/mroModel.ts",
+    "sourceTitle": "NASA/JPL · MRO launch press kit",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+  },
+  "euclid": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "望远镜入瞳直径 1.20 m。结构件、光学平台与镜面以米定位。",
+    "limit": "入瞳、镜坯和光路不可互换。光机厚度和细部间隙为示意。",
+    "builder": "src/euclidModel.ts",
+    "sourceTitle": "Mersen / Airbus · 2018 ICSO 表 2 与图 3–8，SiC 镜体与支撑结构",
+    "sourceUrl": "https://us.mersen.com/sites/default/files/files_imported/gs-full-sic-euclid-s-very-large-telescope-icso-2018-mersen.pdf"
+  },
+  "tess": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "单相机公开入瞳直径为 10.5 cm。",
+    "limit": "图中镜口和焦面表示功能区。不能按入瞳直径缩放外壳或推算相机间距。",
+    "builder": "src/tessModel.ts",
+    "sourceTitle": "NASA HEASARC · TESS Telescope Information",
+    "sourceUrl": "https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html"
+  },
+  "osiris-rex": {
+    "scope": "model",
+    "unitsPerMetre": 0.7,
+    "basis": "平展构型从一侧翼尖到另一侧约 6.2 m。",
+    "limit": "采样构型改变太阳翼与机械臂姿态。不能把平展宽度套用到任意姿态。",
+    "builder": "src/asteroids/osirisFrames.ts",
+    "sourceTitle": "NASA · 2023 返回新闻资料包，第 13 页外廓与返回舱剖图",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
+  },
+  "dawn": {
+    "scope": "model",
+    "unitsPerMetre": 0.4,
+    "basis": "两翼按结构角点布置，公开的展开跨度约 19.7 m。",
+    "limit": "几何端点与概述的取整值有厘米级差异。内部组件按剖面图示意。",
+    "builder": "src/asteroids/dawn.ts",
+    "sourceTitle": "NASA · 机体、天线和太阳翼尺寸",
+    "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+  },
+  "juno": {
+    "scope": "model",
+    "unitsPerMetre": 0.33,
+    "basis": "天线直径 2.5 m。三翼按展开参考构型布置。",
+    "limit": "JunoCam 探测器和滤色条额外放大 12 倍，不能套用整机比例。细杆和隔热层亦有简化。",
+    "builder": "src/junoModel.ts",
+    "sourceTitle": "JPL DESCANSO · Juno Telecommunications，第 2 章通信天线",
+    "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Juno_DESCANSO_Post121106H--Compact.pdf#page=37"
+  },
+  "kepler": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "入瞳与主镜",
+      "unitsPerMetre": 0.8
+    },
+    "basis": "入瞳直径 0.76 个单位对应 0.95 m，主镜直径 1.12 个单位对应 1.4 m。",
+    "limit": "只核对光学口径。遮光筒、焦面和整器外包不能直接按这两个口径量算。",
+    "builder": "src/scienceFlightModels.ts",
+    "sourceTitle": "NASA NTRS · Kepler Instrument Handbook，光学系统与焦面",
+    "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170008453/downloads/20170008453.pdf"
+  },
+  "lucy": {
+    "scope": "model",
+    "unitsPerMetre": 0.42,
+    "basis": "公开的整机标称展开宽度为 15.82 m。",
+    "limit": "一侧太阳翼未完全锁定。模型呈现标称轮廓，不能据此反演残余折角。",
+    "builder": "src/lucyModel.ts",
+    "sourceTitle": "NASA · Lucy 飞行器额定外廓、光学与热红外仪器",
+    "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+  },
+  "insight": {
+    "scope": "model",
+    "unitsPerMetre": 0.85,
+    "basis": "按两侧太阳翼展开总宽约 6 m 核对。",
+    "limit": "甲板和地面载荷参考测绘点。部署臂姿态含插值，接地几何为近似。",
+    "builder": "src/insightModel.ts",
+    "sourceTitle": "NASA · 着陆器结构、翼展、甲板及机械臂",
+    "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+  },
+  "huygens": {
+    "scope": "model",
+    "unitsPerMetre": 1.4,
+    "basis": "独立展示进入组件，前盾外径为 2.7 m。",
+    "limit": "移开前盾后可检查下降舱。与卡西尼组合模型的展示比例不同。",
+    "builder": "src/huygensModel.ts",
+    "sourceTitle": "ESA · 入大气组件与下降舱",
+    "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+  },
+  "mars-express": {
+    "scope": "model",
+    "unitsPerMetre": 0.24,
+    "basis": "按结构草案与翼板外缘计算，两翼展开约 11.98 m。",
+    "limit": "MARSIS 天线比太阳翼伸得更远。用全模型外框量不到这段翼展。",
+    "builder": "src/marsExpressModel.ts",
+    "sourceTitle": "ESA SPICE · MEX_SA+Y，四块板的外缘",
+    "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/dsk/MEX_SC_SAPY_V02.BDS"
+  },
+  "venus-express": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "从一侧太阳翼最外缘量至另一侧约 8 m。",
+    "limit": "阵面转角供观察。天线安装面、反射面轴与无线电波束指向应分别读取。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "ESA 运行中心 · 金星快车的翼展、入轨与任务结束",
+    "sourceUrl": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations"
+  },
+  "gaia": {
+    "scope": "model",
+    "unitsPerMetre": 0.46,
+    "basis": "展开遮阳裙外径约 10 m。",
+    "limit": "入瞳和焦面参照公开几何。镜位、折转段和机械厚度有近似。",
+    "builder": "src/gaiaModel.ts",
+    "sourceTitle": "ESA · 十二片折叠遮阳翼及地面展开试验",
+    "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
+  },
+  "planck": {
+    "scope": "model",
+    "unitsPerMetre": 0.88,
+    "basis": "主镜沿设计轴的投影口径为 1.500 m。",
+    "limit": "离轴椭球面镜缘的最长弦不同于投影口径，喇叭支撑为示意。",
+    "builder": "src/planckModel.ts",
+    "sourceTitle": "ESA · SCI-PT-IIDA-04624 第三版，图 4.4.1-1 与光机尺寸表",
+    "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
+  },
+  "herschel": {
+    "scope": "model",
+    "unitsPerMetre": 0.575,
+    "basis": "按主镜物理直径 3.5 m 核对。",
+    "limit": "光学有效口径还受副镜照明约束。此处不能由外径求透光面积。",
+    "builder": "src/herschelModel.ts",
+    "sourceTitle": "Pilbratt 等 · 任务论文表 1 与低温舱剖视图",
+    "sourceUrl": "https://arxiv.org/pdf/1005.5331#page=2"
+  },
+  "lro": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "展开太阳翼",
+      "unitsPerMetre": 1
+    },
+    "basis": "按 168 in 和 126 in 换算，三片翼板总宽 4.2672 m，从机体向外伸出 3.2004 m。",
+    "limit": "只量刚性板外缘。切角及支架使外包矩形面积大于电池有效面积，平台缺少统一尺寸约束。",
+    "builder": "src/lunarMissions.ts",
+    "sourceTitle": "NASA · LRO/LCROSS 发射资料，第 10 页",
+    "sourceUrl": "https://lroc.im-ldi.com/assets/LRO_LCROSS_presskit-fbbb29c3140d49833db055ce649a8f7a77a0070f883c869f57d5bdb961e5f042.pdf#page=10"
+  },
+  "lageos-1": {
+    "scope": "model",
+    "unitsPerMetre": 3.3333333333333335,
+    "basis": "以 300 mm 球半径归一化。输入的毫米数除以 300，标称直径 600 mm 对应 2 个坐标单位。",
+    "limit": "球面有凹座与反射器。用标称半径换算，勿以离散网格的某一轴向极值反推球径。",
+    "builder": "src/lageosModel.ts",
+    "sourceTitle": "ILRS · LAGEOS-1 与 2 的轨道和质量对照",
+    "sourceUrl": "https://ilrs.gsfc.nasa.gov/missions/satellite_missions/current_missions/lag1_general.html"
+  },
+  "queqiao-2": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "两面天线的口径",
+      "unitsPerMetre": 1
+    },
+    "basis": "两面天线的模型半径分别为 2.1 和 0.3，对应约 4.2 m 与 0.6 m 口径。",
+    "limit": "两副天线仅约束口径和 7∶1 比例。展开角、舱体、支臂与太阳翼均为示意。",
+    "builder": "src/lunarMissions.ts",
+    "sourceTitle": "央视新闻客户端 / 京报网 · 两副天线与科学仪器",
+    "sourceUrl": "https://news.bjd.com.cn/2024/03/20/10725955.shtml"
+  },
+  "ladee": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "发射资料列主结构高度 2.37 m。",
+    "limit": "宽度的单位记录存在差异，模型外框包含设备附件，不提供整器换算。",
+    "builder": "src/lunarMissions.ts",
+    "sourceTitle": "NASA · LADEE 发射资料，第 5、14–16 页",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=5"
+  },
+  "odyssey": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "谱仪杆与天线",
+      "unitsPerMetre": 1
+    },
+    "basis": "谱仪支杆的桁架基线按 6 m，天线主反射面的直径按 1.3 m。",
+    "limit": "支座和杆端探头超出桁架基线。该比例不用于推算舱体或散热器尺寸。",
+    "builder": "src/odysseyModel.ts",
+    "sourceTitle": "JPL · 抵达火星资料，平台、通信与仪器装配图",
+    "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27"
+  },
+  "tianwen-2": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "双翼总展长按约 15 m，单翼直径约 4.7 m。",
+    "limit": "安装布局部分参考展品，显示轴不代表飞行坐标，采样臂姿态仅示意。",
+    "builder": "src/tianwen2Model.ts",
+    "sourceTitle": "湖南省国防动员办公室转载 · 整器翼展与质量概数",
+    "sourceUrl": "https://gdb.hunan.gov.cn/hnsgfb/gdb0gfdy09xyxz/202506/t20250606_33693064.html"
+  },
+  "maven": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "结构点按米定位。名义展开翼展约 11.43 m。",
+    "limit": "两支等离子体探针外伸超过翼尖。姿态和天线转角改变投影尺寸。",
+    "builder": "src/maven/mavenModel.ts",
+    "sourceTitle": "LASP · 飞行器总体尺寸、发射质量与电源",
+    "sourceUrl": "https://lasp.colorado.edu/maven/about/spacecraft/"
+  }
+}

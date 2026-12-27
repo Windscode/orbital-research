@@ -301,5 +301,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/20060328_CHARM_Webster.pdf#page=8"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.55 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "主反射面直径 4 m。轨道器和随行的惠更斯共用该缩放。",
+    "limit": "分离后视图只隐藏组件。单独下载的惠更斯模型有自己的坐标缩放。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "NASA/JPL · 通信系统，卡塞格林天线和 S 波段馈源",
+    "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso3--Cassini.pdf#page=20",
+    "configuration": "卡西尼号 · 伸杆展开的巡航组合体，可移开惠更斯号查看分离接口"
+  }
 }

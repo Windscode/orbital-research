@@ -1,0 +1,72 @@
+.load-recovery {
+  margin: 0 auto;
+  max-width: 720px;
+  padding: clamp(32px, 6vw, 100px) clamp(18px, 4vw, 44px);
+  color: var(--ink, #142539);
+  font-family: var(--font-sans), sans-serif;
+  line-height: 1.7;
+}
+.load-recovery.recover-root {
+  margin-top: 9vh;
+}
+.load-recovery :is(h1, h2) {
+  margin: 0 0 14px;
+  color: inherit;
+  font:
+    600 clamp(20px, 2vw, 27px) / 1.42 var(--font-sans),
+    sans-serif;
+}
+.load-recovery p {
+  font-size: 15px;
+  color: inherit;
+  opacity: 0.88;
+  margin: 0 0 24px;
+}
+.load-recovery > div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.load-recovery > div :is(button, a) {
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+}
+.load-recovery > div :last-child {
+  background: #152e47;
+  color: #fff;
+  border-color: #152e47;
+}
+.load-recovery > div :is(button, a):hover {
+  box-shadow: inset 0 0 0 2px #e08f66;
+}
+.modal .load-recovery.recover-dialog {
+  color: #192a40;
+  background: #f7f8f7;
+  align-self: center;
+  max-height: 90dvh;
+  overflow: auto;
+  width: min(100%, 610px);
+  border-radius: 6px;
+}
+.load-recovery.recover-menu {
+  background: #fff8ef;
+  padding-block: 22px;
+}
+
+.recovery-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

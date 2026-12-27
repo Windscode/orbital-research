@@ -45,7 +45,15 @@ import {
   selectConfiguration,
   type Configuration,
 } from './flightConfigurations'
-import { modelTours, matchesStop, openingStop } from './modelTours'
+import { modelTours, matchesStop } from './modelTours'
+import { modelScale, scaleLabel } from './modelUnits'
+import { ModelScaleNote } from './ModelScaleNote'
+import {
+  huygensShells,
+  openingModelView,
+  partDisplay,
+  revealHuygens,
+} from './modelPartReveal'
 import './model-lab.css'
 
 const modes: { id: ModelMode; label: string; icon: typeof Box }[] = [
@@ -62,14 +70,6 @@ const views: { id: ViewPreset; label: string }[] = [
   { id: 'top', label: '顶视 +Y' },
   { id: 'rear', label: '后视 −Z' },
 ]
-const huygensShells = ['front-shield', 'back-cover']
-function revealHuygens(id?: string) {
-  if (!id || huygensShells.includes(id)) return []
-  return id === 'instrument-deck'
-    ? [...huygensShells, 'descent-module', 'relay', 'disr']
-    : [...huygensShells]
-}
-
 export default function VehicleExplorer({
   vehicle,
   onRead,
@@ -94,6 +94,7 @@ export default function VehicleExplorer({
 }) {
   const host = useRef<HTMLDivElement>(null)
   const sidePanel = useRef<HTMLDivElement>(null)
+  const unitDetails = useRef<HTMLDetailsElement>(null)
   const tour = modelTours[vehicle.id]
   const selectedOnOpen = vehicle.model?.parts.some(
     (part) => part.id === initialPart,
@@ -111,55 +112,20 @@ export default function VehicleExplorer({
   }, [vehicle.id, initialAssembly, selectedOnOpen])
   const isDragon = vehicle.id === 'dragon-2'
   const isHuygens = vehicle.id === 'huygens'
-  // The service module and its opaque tanks completely enclose the heat
-  // shield until separation. X-ray alone cannot expose its convex face.
-  const enclosedShield = (id?: string) =>
-    vehicle.id === 'shenzhou' &&
-    id === 'heatshield' &&
-    assembly?.key === 'mission'
-  const byItself = (id?: string) =>
-    enclosedShield(id) ||
-    (isDragon &&
-      (id === 'cabin' || (id === 'docking' && assembly?.noseDegrees === 0))) ||
-    (vehicle.id === 'tiangong-2' && id === 'scintillator') ||
-    (vehicle.id === 'insight' && id === 'seis')
-  const isShellHidden = (id: string) =>
-    vehicle.id === 'shenzhou'
-      ? id === 'seats'
-      : vehicle.id === 'tianzhou' || vehicle.id === 'tiangong-2'
-        ? ['tank', 'rack', 'crew', 'scintillator'].includes(id)
-        : [
-            'tanks',
-            'tank',
-            'avionics',
-            'battery',
-            'core',
-            'wheels',
-            'relay',
-            'stud',
-          ].includes(id) &&
-          (!!tour || vehicle.model?.kind === 'rocket')
-  // On a shared detail link use the cutaway, neighbours and camera which
-  // expose that part. Avoid entering a cabin or replaying a time sequence.
-  const openingPose = readCabin(vehicle.id, selectedOnOpen, initialCabin)
-  const shot = openingStop(tour, selectedOnOpen, !!openingPose, initialSpot)
-  const [view, setView] = useState<ModelViewState>(() => ({
-      ...initialModelView,
-      mode: isShellHidden(selectedOnOpen || '') ? 'xray' : 'solid',
-      selected: selectedOnOpen ?? '',
-      isolated: byItself(selectedOnOpen),
-      hidden: isHuygens ? revealHuygens(selectedOnOpen) : [],
-      grid: false,
-      ...shot?.state,
-      ...(openingPose ? { cabin: openingPose } : {}),
-      ...(vehicle.id === 'lageos-1' && selectedOnOpen === 'infrared'
-        ? { labels: false }
-        : {}),
-      ...(isDragon && byItself(selectedOnOpen) ? { isolated: true } : {}),
-    })),
-    [ortho, setOrtho] = useState(
-      vehicle.id === 'lageos-1' && selectedOnOpen === 'infrared',
-    ),
+  const rocket = vehicle.model?.kind === 'rocket'
+  const opening = openingModelView(
+    vehicle.id,
+    selectedOnOpen,
+    rocket,
+    assembly,
+    readCabin(vehicle.id, selectedOnOpen, initialCabin),
+    initialSpot,
+  )
+  // Picking a new part must not undo an explicit section, wireframe or
+  // isolation choice. Entering a new guided view restores automatic layers.
+  const manualLayers = useRef(false)
+  const [view, setView] = useState<ModelViewState>(() => opening.view),
+    [ortho, setOrtho] = useState(opening.ortho),
     [tab, setTab] = useState<'parts' | 'research'>('parts'),
     [query, setQuery] = useState('')
   const isRosetta = vehicle.id === 'rosetta',
@@ -170,6 +136,7 @@ export default function VehicleExplorer({
         ? {
             ...view,
             noseDegrees: assembly.noseDegrees,
+            parkerConfiguration: assembly.parkerConfiguration,
             hidden: [...view.hidden, ...assembly.removed],
           }
         : view,
@@ -204,11 +171,11 @@ export default function VehicleExplorer({
     }))
   const choose = (id: string) => {
     remember(id || undefined)
+    const display = openingModelView(vehicle.id, id, rocket, assembly).view
     patch({
       selected: id,
-      mode: isShellHidden(id) && view.mode === 'solid' ? 'xray' : view.mode,
-      isolated:
-        byItself(id) || (!!id && view.isolated && !byItself(view.selected)),
+      mode: manualLayers.current ? view.mode : display.mode,
+      isolated: !!id && (manualLayers.current ? view.isolated : display.isolated),
       rotate: false,
       hidden:
         isHuygens && id
@@ -248,38 +215,32 @@ export default function VehicleExplorer({
   useEffect(() => {
     if (!scene.ready || framed.current) return
     framed.current = true
-    if (vehicle.id === 'lageos-1' && selectedOnOpen === 'infrared')
-      scene.api.current.projection(true)
-    if (isRosetta && ['philae', 'payload'].includes(selectedOnOpen || ''))
-      scene.api.current.preset('rear-quarter', 'body')
-    else if (shot) scene.api.current.preset(shot.direction || 'iso', shot.focus)
-    else if (
-      selectedOnOpen &&
-      ['rosetta', 'venus-express', 'lucy', 'insight'].includes(vehicle.id)
-    )
-      scene.api.current.preset(
-        selectedOnOpen === 'tank' ? (isRosetta ? 'right' : 'front') : 'iso',
-        selectedOnOpen,
-      )
-    else if (selectedOnOpen)
-      scene.api.current.preset(
-        isHuygens && selectedOnOpen === 'instrument-deck' ? 'bottom' : 'iso',
-        tour ? undefined : selectedOnOpen,
-      )
-    else if (isRosetta) scene.api.current.preset('rear-quarter')
+    if (opening.ortho) scene.api.current.projection(true)
+    if (selectedOnOpen || isRosetta)
+      scene.api.current.preset(opening.direction, opening.focus)
   }, [
-    isHuygens,
     isRosetta,
-    vehicle.id,
     selectedOnOpen,
     scene.ready,
     scene.api,
-    tour,
-    shot,
+    opening.ortho,
+    opening.direction,
+    opening.focus,
   ])
   const model = vehicle.model!,
     review = model.review,
+    coordinates = modelScale(vehicle.id),
     selected = model.parts.find((p) => p.id === view.selected)
+  const hiddenCount = view.hidden.filter((id) => !assembly?.removed.includes(id)).length
+  const displayNote = [
+    view.isolated
+      ? '单独显示'
+      : hiddenCount
+        ? `隐藏 ${hiddenCount} 组`
+        : '',
+    visibility.remove ? '已移除外壳' : visibility.transparent ? '外壳透明' : '',
+    view.explode > 0 ? '分解视图' : '',
+  ].filter(Boolean).join(' · ')
   const reading =
     vehicle.id === 'tiangong-2' &&
     ['scintillator', 'polar'].includes(view.selected)
@@ -299,6 +260,16 @@ export default function VehicleExplorer({
       target?.scrollIntoView({ block: 'start' })
     })
   }
+  const inspectUnits = () => {
+    setTab('research')
+    requestAnimationFrame(() => {
+      const panel = unitDetails.current
+      if (!panel) return
+      panel.open = true
+      panel.querySelector('summary')?.focus({ preventScroll: true })
+      panel.scrollIntoView({ block: 'start' })
+    })
+  }
   const selectedFeatures =
     review?.features.filter((feature) => feature.partId === view.selected) || []
   const carriedParts = assembly
@@ -316,6 +287,7 @@ export default function VehicleExplorer({
   )
   const hide = (id: string) => {
     if (lastPart(id)) return
+    manualLayers.current = true
     const hiding = !view.hidden.includes(id)
     if (hiding && id === view.selected) remember()
     else if (view.cabin) remember(view.selected)
@@ -332,7 +304,36 @@ export default function VehicleExplorer({
     if (tab === 'parts' && selected && sidePanel.current)
       sidePanel.current.scrollTop = 0
   }, [tab, selected])
+  // Relocate from the list or a research note using the same exposed
+  // surfaces as a shared link. A manual cut, hide or explosion takes priority.
+  function locate(id: string, spot?: string) {
+    if (manualLayers.current) {
+      if (view.selected !== id) choose(id)
+      setTab('parts')
+      requestAnimationFrame(() => scene.api.current.preset('iso', id))
+      return
+    }
+    const target = openingModelView(
+      vehicle.id, id, rocket, assembly, undefined, spot,
+    )
+    if (target.ortho) {
+      setOrtho(true)
+      scene.api.current.projection(true)
+    }
+    setView({
+      ...target.view,
+      labels: target.ortho ? false : view.labels,
+      edges: view.edges,
+      grid: view.grid,
+    })
+    remember(id, undefined, target.view.spot)
+    setTab('parts')
+    requestAnimationFrame(() =>
+      scene.api.current.preset(target.direction, target.focus ?? id),
+    )
+  }
   function explore({ state, direction, focus }: (typeof tour.steps)[number]) {
+    manualLayers.current = false
     const next = { ...initialModelView, ...state, labels: view.labels }
     if (isDragon && state.selected === 'docking' && assembly?.noseDegrees === 0)
       next.isolated = true
@@ -350,13 +351,28 @@ export default function VehicleExplorer({
     )
   }
   function setConfiguration(next: Configuration, part = '') {
+    // Only the Parker wing and its outer leaf share a useful eye in both
+    // stops. Refit the moving vertices and preserve the same named URL.
+    const followWing = next.parkerConfiguration && assembly?.parkerConfiguration &&
+      !part && view.selected === 'solar' && !manualLayers.current &&
+      !view.hidden.includes('solar') && !next.removed.includes('solar') &&
+      !view.isolated && !view.explode && view.mode === 'solid'
+    const selected = followWing ? 'solar' : part
+    const spot = followWing && view.spot === 'secondary' ? view.spot : undefined
+    manualLayers.current = false
     setAssembly(next)
-    setView({ ...initialModelView, labels: view.labels, selected: part })
+    setView({
+      ...initialModelView,
+      ...partDisplay(vehicle.id, selected, rocket, next),
+      labels: view.labels,
+      selected,
+      spot,
+    })
     setQuery('')
     setTab('parts')
-    onPartChange?.(part || undefined, next === series.modes[0] ? '' : next.key)
+    onPartChange?.(selected || undefined, next === series.modes[0] ? '' : next.key, undefined, spot)
     requestAnimationFrame(() =>
-      scene.api.current.preset('iso', part || undefined),
+      scene.api.current.preset('iso', selected || undefined),
     )
   }
   function changeNose(value: number) {
@@ -373,6 +389,7 @@ export default function VehicleExplorer({
       view.mode !== 'solid' ||
       (view.selected && !target)
     if (adjust) {
+      manualLayers.current = false
       setView({ ...initialModelView, labels: view.labels, selected: target })
       requestAnimationFrame(() =>
         scene.api.current.preset('iso', target || undefined),
@@ -384,6 +401,7 @@ export default function VehicleExplorer({
     )
   }
   const reset = () => {
+    manualLayers.current = false
     host.current?.closest('dialog')?.scrollTo({ top: 0, behavior: 'instant' })
     remember()
     setView({ ...initialModelView })
@@ -396,6 +414,7 @@ export default function VehicleExplorer({
     else requestAnimationFrame(() => scene.api.current.preset('iso'))
   }
   function compareRosetta(release: boolean) {
+    manualLayers.current = false
     const next = series.modes[release ? 1 : 0]
     setAssembly(next)
     onPartChange?.(release ? 'payload' : 'philae', release ? next.key : '')
@@ -435,6 +454,7 @@ export default function VehicleExplorer({
   function inspectHuygens(
     id: 'front-shield' | 'descent-module' | 'instrument-deck',
   ) {
+    manualLayers.current = false
     setView((old) => ({
       ...old,
       selected: id,
@@ -469,6 +489,7 @@ export default function VehicleExplorer({
     : undefined
   function inspectHubble(part: 'instruments' | 'wfc3' | 'cos') {
     onPartChange?.(part)
+    manualLayers.current = false
     const optical = part === 'instruments'
     const visible = optical
       ? ['instruments', 'wfc3']
@@ -875,12 +896,7 @@ export default function VehicleExplorer({
                   {modes.find((mode) => mode.id === view.mode)?.label}
                 </span>
                 <span>
-                  {view.hidden.length > 0
-                    ? `隐藏 ${view.hidden.length} 组`
-                    : '完整装配'}
-                  {view.isolated && selected
-                    ? ` · 单独显示 ${selected.name}`
-                    : ''}
+                  {displayNote || '当前构型'}
                 </span>
               </div>
             </>
@@ -898,17 +914,23 @@ export default function VehicleExplorer({
           <>
             {selected && (
               <div className="mesh-selection">
-                <span>{selected.name}</span>
+                <span>
+                  {selected.name}
+                  {displayNote && ' · ' + displayNote}
+                </span>
                 <button className="mesh-inspect" onClick={inspectSelected}>
                   看说明
                 </button>
-                <button
-                  onClick={() => scene.api.current.preset('iso', selected.id)}
-                >
+                <button onClick={() => locate(selected.id, view.spot)}>
                   <Crosshair size={14} />
                   定位
                 </button>
-                <button onClick={() => patch({ isolated: !view.isolated })}>
+                <button
+                  onClick={() => {
+                    manualLayers.current = true
+                    patch({ isolated: !view.isolated })
+                  }}
+                >
                   {view.isolated ? '显示整机' : '单独查看'}
                 </button>
                 <button
@@ -928,6 +950,11 @@ export default function VehicleExplorer({
                   所选部件只有外部结构，已保留外形。
                 </p>
               )}
+            {visibility.remove && selected && !scene.layers.inner.includes(selected.id) && (
+              <p role="status" className="layer-explainer">
+                这组部件随外壳一起隐藏。选择“外观”可恢复。
+              </p>
+            )}
             <div className="model-toolbar">
               <div>
                 {modes.map((item) => (
@@ -946,7 +973,10 @@ export default function VehicleExplorer({
                           : '当前显示的都是内部零件'
                         : undefined
                     }
-                    onClick={() => patch({ mode: item.id })}
+                    onClick={() => {
+                      manualLayers.current = true
+                      patch({ mode: item.id })
+                    }}
                     aria-pressed={view.mode === item.id}
                   >
                     <item.icon size={15} />
@@ -989,9 +1019,10 @@ export default function VehicleExplorer({
                   max="2.5"
                   step=".01"
                   value={view.explode}
-                  onChange={(event) =>
+                  onChange={(event) => {
+                    manualLayers.current = true
                     patch({ explode: Number(event.target.value) })
-                  }
+                  }}
                 />
                 <small>
                   装配状态<span>爆炸分解</span>
@@ -1128,7 +1159,10 @@ export default function VehicleExplorer({
             {scene.ready && view.hidden.length > 0 && (
               <button
                 className="model-unhide"
-                onClick={() => patch({ hidden: [] })}
+                onClick={() => {
+                  manualLayers.current = true
+                  patch({ hidden: [] })
+                }}
               >
                 恢复 {view.hidden.length} 个隐藏部件
               </button>
@@ -1241,6 +1275,7 @@ export default function VehicleExplorer({
             <p className="model-review-date">
               资料核对 {review?.reviewedOn || vehicle.verifiedOn} · 功能级模型
             </p>
+            {coordinates && <ModelScaleNote scale={coordinates} detailsRef={unitDetails} />}
             {review?.features.map((feature, index) => (
               <article className="model-feature" key={feature.title}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
@@ -1253,12 +1288,7 @@ export default function VehicleExplorer({
                       onClick={() => {
                         if (assembly?.removed.includes(feature.partId))
                           setConfiguration(series.modes[0], feature.partId)
-                        else {
-                          choose(feature.partId)
-                          requestAnimationFrame(() =>
-                            scene.api.current.preset('iso', feature.partId),
-                          )
-                        }
+                        else locate(feature.partId)
                       }}
                     >
                       {afterRelease && feature.partId === 'philae'
@@ -1328,7 +1358,13 @@ export default function VehicleExplorer({
           >
             下载构型与来源记录 <ArrowDownToLine size={12} />
           </AssetDownload>
-          <small>归一化教学模型 · 非制造 CAD</small>
+          {coordinates && (
+            <button type="button" className="model-scale-link" onClick={inspectUnits}>
+              模型量尺 · {scaleLabel(coordinates)}
+              <ArrowUpRight size={13} />
+            </button>
+          )}
+          <small>初始装配示意 · 非制造 CAD</small>
         </div>
       </aside>
     </div>

@@ -1,0 +1,122 @@
+.st-ocm,
+.st-verdict {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.st-ocm b,
+.st-controls small,
+.st-verdict small {
+  font-size: 14px;
+  color: #bcd0e2;
+  font-weight: 500;
+}
+.st-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 15px;
+  align-items: center;
+}
+.st-controls .lf-switch {
+  margin: 4px 0;
+}
+.st-controls .lf-switch button,
+.st-ocm .lf-switch button {
+  min-height: 37px;
+}
+.st-verdict {
+  border-block: 1px solid #34485a;
+  padding: 13px 0;
+}
+.st-verdict strong {
+  display: block;
+  font-size: 17px;
+  color: #c1ecd8;
+  margin: 6px 0;
+}
+.st-verdict [data-required='true'] {
+  color: #ffb58e;
+}
+.lf-plate .st-copy,
+.lf-plate .st-sources > p {
+  color: #d5e5ed;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  margin: 16px 0 7px;
+}
+.st-refs a,
+.lf-plate .st-sources a {
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lf-plate .st-sources a {
+  color: #acddee;
+}
+.st-read > div {
+  display: grid;
+  grid-template-columns: minmax(34px, 0.7fr) 1fr 1.3fr 0.95fr;
+  gap: 3px;
+  padding: 8px 0;
+  line-height: 1.7;
+  border-bottom: 1px solid #304958;
+  color: #d5e9ed;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.st-read > div > span:not(:first-child) {
+  text-align: right;
+}
+.st-read > div:first-child {
+  font-size: 13px;
+  color: #afc5d8;
+}
+.st-read > div:nth-child(2) strong {
+  color: #9bd7ea;
+}
+.st-read > div:last-child strong {
+  color: #ffad78;
+}
+.lf-plate .st-plot {
+  max-width: 610px;
+}
+.st-plot text {
+  font-size: 13px;
+}
+@media (max-width: 570px) {
+  .st-ocm {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .st-ocm .lf-switch {
+    margin: 4px 0 8px;
+  }
+  .st-controls {
+    display: block;
+  }
+  .st-controls .lf-switch button,
+  .st-ocm .lf-switch button {
+    padding-inline: 8px;
+  }
+  .st-controls .lf-switch {
+    margin-bottom: 12px;
+  }
+  .st-read > div {
+    font-size: 12px;
+    grid-template-columns: 32px 1fr 1.32fr 0.92fr;
+  }
+  .st-plot text {
+    font-size: 16px;
+  }
+  .st-verdict strong {
+    font-size: 15px;
+  }
+  .st-verdict small {
+    font-size: 12px;
+  }
+}

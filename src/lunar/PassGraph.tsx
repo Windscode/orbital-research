@@ -58,9 +58,9 @@ export default function PassGraph({player,refData,events,panel,params}:GraphProp
       <div className="pass-hair" aria-hidden="true" style={{left:100*p.t/orbit.span+'%'}}>
         {values.map((v,i)=><i key={i} style={{top:100*chart.y(v)/height+'%',background:i?color2:color1}}/>)}
       </div>
-      <input type="range" aria-label="在曲线上选择时刻" min={0} max={orbit.span} step={1} value={p.t}
-        aria-valuetext={clockText(orbit,p.t)+' UTC'} onChange={e=>player.seek(e.currentTarget.valueAsNumber)}/>
+      <input type="range" aria-label="在曲线上选择时刻" min={0} max={orbit.span} step={.1} value={p.t}
+        aria-valuetext={clockText(orbit,p.t,1)+' UTC'} onChange={e=>player.seek(e.currentTarget.valueAsNumber)}/>
     </div>
-    <div className="pass-caption"><span/> 日心遮挡段 <b>UTC</b></div>
+    <div className="pass-caption"><span/> 图中阴影为日心遮挡 <b>UTC</b></div>
   </div>
 }

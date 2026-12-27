@@ -75,9 +75,9 @@ export function makeDocuments({
       {
         id: 'wing-dimensions',
         title: '同尺陈列 · 太阳翼展开宽度',
-        summary: '把 12 种航天器的太阳翼放在同一把尺上，核对任务手册与结构点。',
+        summary: '把 15 种航天器的太阳翼放在同一把尺上，核对任务手册与结构点。',
         searchText:
-          '翼展 模型 Dawn InSight Lucy OSIRIS-REx 天舟 天宫 天问 罗塞塔 火星快车 金星快车 MRO 贝皮科伦坡',
+          '翼展 模型 Dawn InSight Lucy OSIRIS-REx 天舟 天宫 天问 罗塞塔 火星快车 金星快车 MRO 贝皮科伦坡 JUICE MAVEN Landsat 1 磁强计 陆地卫星 木星冰卫星',
         label: '飞行器档案',
         page: 'vehicles?exhibit=scale',
       },

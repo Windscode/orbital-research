@@ -188,5 +188,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1.19 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1.19,
+    "basis": "两舱组合高度约 5 m，乘员舱与服务舱共用比例。",
+    "limit": "展开或凸出的天线、喷管和对接机构不直接用于测量舱径。",
+    "builder": "src/crew/starliner.ts",
+    "sourceTitle": "Boeing · Starliner Reporter’s Notebook 总体图",
+    "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf",
+    "configuration": "CFT · Calypso 号于 2024 年 6 月 6 日接近国际空间站，乘员舱与服务舱相连"
+  }
 }

@@ -416,5 +416,16 @@
       "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.115 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.115,
+    "basis": "横向 108.5 m 量到展开主翼外缘。",
+    "limit": "主桁架本身更短。视图只计该构型中显示的舱段和供电通道。",
+    "builder": "src/issModel.ts",
+    "sourceTitle": "NASA · 综合桁架与 108.5 m 横向跨度",
+    "sourceUrl": "https://www.nasa.gov/international-space-station/integrated-truss-structure/",
+    "configuration": "2026 年 11 月 5 日 · 八组传统主翼与八组卷展翼，常驻舱段按 Prichal 接入后的布局"
+  }
 }

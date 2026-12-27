@@ -160,5 +160,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.18 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.18,
+    "basis": "轨道器参考长度 37.04 m。",
+    "limit": "只量轨道器。不能将轨道器长度用于带外贮箱与助推器的发射组合。",
+    "builder": "src/crew/shuttle.ts",
+    "sourceTitle": "NASA · 轨道器技术存档 OV-103，图 4、5、7、10–13",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf",
+    "configuration": "亚特兰蒂斯号 OV-104 · STS-135，2011 年 7 月 10 日接近国际空间站，货舱门已展开"
+  }
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, ExternalLink, FileCheck2 } from 'lucide-react'
+import updates from '../research/document-revisions-v29.json'
 import flags from 'virtual:orbital-review-flags'
 
 import type AuditData from '../research/tools-audit-v26.json'
@@ -21,6 +22,7 @@ export default function ToolReview({ id }: { id: string }) {
   const [report, put] = useState<RecordFile>()
   const [error, failed] = useState(false)
   const states = flags[id]
+  const update = updates.find((r) => r.id === id)
   if (!states) return null
   const row = report?.records.find((r) => r.id === id)
   const caution =
@@ -55,8 +57,10 @@ export default function ToolReview({ id }: { id: string }) {
         <FileCheck2 size={18} />
         <b>资料核查记录</b>
         <span data-caution={!!caution}>
-          {caution ||
-            (states.application === 'verified' ? '含应用出处' : '文档与许可')}
+          {update
+            ? '另有勘误版'
+            : caution ||
+              (states.application === 'verified' ? '含应用出处' : '文档与许可')}
         </span>
         <ChevronDown size={17} />
       </summary>
@@ -64,6 +68,14 @@ export default function ToolReview({ id }: { id: string }) {
         <button onClick={fetchReport}>重新载入记录</button>
       ) : row && report ? (
         <div>
+          {update && (
+            <div className="check-intro">
+              <time>{update.checkedOn}</time>
+              <span>
+                {update.label}。{update.scope}
+              </span>
+            </div>
+          )}
           <div className="check-intro">
             <time>{report.checkedOn}</time>
             <span>{row.note}</span>

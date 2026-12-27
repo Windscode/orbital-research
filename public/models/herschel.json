@@ -335,5 +335,16 @@
       "sourceUrl": "https://arxiv.org/pdf/1005.5123#page=3",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.575 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.575,
+    "basis": "按主镜物理直径 3.5 m 核对。",
+    "limit": "光学有效口径还受副镜照明约束。此处不能由外径求透光面积。",
+    "builder": "src/herschelModel.ts",
+    "sourceTitle": "Pilbratt 等 · 任务论文表 1 与低温舱剖视图",
+    "sourceUrl": "https://arxiv.org/pdf/1005.5331#page=2",
+    "configuration": "低温舱盖打开后的科学观测构型，选用观测手册表 1.2 的预测工作温度镜面参数。"
+  }
 }

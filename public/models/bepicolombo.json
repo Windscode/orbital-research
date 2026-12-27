@@ -225,5 +225,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mtm_struct_v06.bsp"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "巡航组合 MTM 翼展约 30.4 m，细部几何采用结构点。",
+    "limit": "手册约数和结构点间距不同。随翼面转角和子器分离状态选择测量端点。",
+    "builder": "src/bepiColomboModel.ts",
+    "sourceTitle": "ESA BR-335 · 原件第 5、7、11 页，巡航构型与装配照片",
+    "sourceUrl": "https://sci.esa.int/documents/34795/36289/1567260321185-ESA_BR-335_BepiColombo.pdf",
+    "configuration": "MTM 分离前的巡航组合体，可切换至水星入轨、两器分离后的 MPO 与独立 Mio"
+  }
 }

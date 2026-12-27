@@ -116,12 +116,29 @@
       "通过某项环境试验不等于整任务所有工况已经验证"
     ],
     "cadence": "每周",
-    "reviewedOn": "2026-12-02",
-    "accessNote": "沿 NASA 主站可检索到同篇报道，影像应保留具体署名。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "PIA26708 图 D 对应 2026-08-12 声学试验。图页标 10 月 12 日，新闻标 10 月 13 日，署名 NASA/JPL-Caltech。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "本次登记的 JPL 新闻入口返回 403。Griffin-1 报道与试验图注可在 NASA 主站阅读。"
+      "method": "index-read",
+      "note": "JPL 的目录、Griffin-1 环境试验报道与图注均可读。NASA 主站也收录同篇报道。",
+      "links": [
+        {
+          "label": "JPL 试验报道",
+          "url": "https://www.jpl.nasa.gov/news/nasa-jpl-testing-readies-voyager-technologies-lander-for-moon-mission/",
+          "scope": "新闻正文"
+        },
+        {
+          "label": "PIA26708 图组",
+          "url": "https://www.jpl.nasa.gov/images/pia26708-voyager-technologies-griffin-1-completes-environmental-testing-at-nasa-jpl/",
+          "scope": "图注与署名"
+        },
+        {
+          "label": "NASA 主站同文",
+          "url": "https://www.nasa.gov/missions/moon-base/nasa-jpl-testing-readies-voyager-technologies-lander-for-moon-mission/",
+          "scope": "新闻正文"
+        }
+      ]
     }
   },
   {
@@ -239,12 +256,34 @@
       "检索同一事件的更正稿，保留北京时间与时区"
     ],
     "cadence": "每周；任务窗口期间加查",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "本轮入口抓取超时；官方索引可核对，旧域名不作为替代证据。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "北京时间 2026-11-29 23:42 分离，11 月 30 日 06:13 安全出舱。后一时刻不能当作落地时刻。",
     "status": "active",
     "verification": {
-      "method": "search-result",
-      "note": "确认 cmse.gov.cn 新闻中心索引，目标页需下次维护复核。"
+      "method": "index-read",
+      "note": "新闻中心提供栏目与跳转提示。沿“研制进展”可读神舟二十三号撤离和出舱两份通报，沿“综合新闻”可查其他报道。",
+      "links": [
+        {
+          "label": "研制进展",
+          "url": "https://www.cmse.gov.cn/xwzx/yzjz/",
+          "scope": "任务目录"
+        },
+        {
+          "label": "神舟二十三号撤离",
+          "url": "https://www.cmse.gov.cn/xwzx/202611/t20261129_57954.html",
+          "scope": "分离通报"
+        },
+        {
+          "label": "3 名航天员出舱",
+          "url": "https://www.cmse.gov.cn/xwzx/202611/t20261130_57963.html",
+          "scope": "出舱通报"
+        },
+        {
+          "label": "综合新闻",
+          "url": "https://www.cmse.gov.cn/xwzx/zhxw/",
+          "scope": "新闻目录"
+        }
+      ]
     }
   },
   {
@@ -481,12 +520,24 @@
       "保留飞行编号与硬件代次；累计数据与单次数据分开"
     ],
     "cadence": "每周；试飞前后加查",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "页面可能依赖动态加载；本轮正文直接抓取为空，但官方搜索索引保留技术更新。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "公司《猎鹰用户指南》PDF 第 14 页谈复飞，第 16 页谈一级回收。星舰试验场另查 FAA，避免跨型号套用。",
     "status": "active",
     "verification": {
-      "method": "search-result",
-      "note": "已核对官方索引中 V3 构型说明和轨道飞行更新；未确认 RSS。"
+      "method": "title-only",
+      "note": "主入口只显示 SpaceX 标题，更新总页与第 13 次试飞页也未取得可读正文。无法据此确认星舰 V3 的改动。",
+      "links": [
+        {
+          "label": "SpaceX 猎鹰用户指南",
+          "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf",
+          "scope": "PDF 正文"
+        },
+        {
+          "label": "FAA 星舰项目沿革",
+          "url": "https://www.faa.gov/space/stakeholder_engagement/spacex_starship/history",
+          "scope": "监管方说明"
+        }
+      ]
     }
   },
   {
@@ -520,12 +571,19 @@
       "性能数字保留构型、试验条件和企业声明属性"
     ],
     "cadence": "每周（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "企业新闻公开，部分页面按语言重定向。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "用标题中的 Stennis 定位原文，将发稿日、地面试车和恢复飞行分别记录。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "已打开新闻目录并核对产品/任务分类。"
+      "method": "index-read",
+      "note": "主页可按日期找公告。2026-12-04 的报道写明 New Glenn 二级在斯坦尼斯完成验收热试车，文中列出两台 BE-3U。",
+      "links": [
+        {
+          "label": "蓝色起源二级验收热试车",
+          "url": "https://www.blueorigin.com/news/new-glenn-second-stage-completes-first-hotfire-at-stennis",
+          "scope": "企业公告正文"
+        }
+      ]
     }
   },
   {
@@ -797,12 +855,19 @@
       "交付/合同措辞不写成已在轨验证"
     ],
     "cadence": "每两周（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "公开企业新闻；图片、示意图仍需单独核查许可。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "按合作方和日期查公告，联合设计消息不能证明已经部署。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "已打开新闻目录并核对日期、合同与发射类条目。"
+      "method": "index-read",
+      "note": "新闻目录与 2026-12-02 公告均可读。泰雷兹阿莱尼亚航天与 Cisco 宣布合作设计轨道计算基础设施。",
+      "links": [
+        {
+          "label": "与 Cisco 的合作公告",
+          "url": "https://www.thalesaleniaspace.com/en/press-releases/cisco-and-thales-alenia-space-announce-strategic-cooperation-design-europes-first",
+          "scope": "企业公告正文"
+        }
+      ]
     }
   },
   {
@@ -914,14 +979,28 @@
       "只读摘要时不补写算法实现、性能结论或实验条件"
     ],
     "cadence": "每月（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "期刊入口本轮 403；AIAA 官方期刊范围页可读。部分全文需要订阅。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "先用纸本 ISSN 0731-5090 核刊名，再以 NTRS 20010063955 对照卷期。PDF 第 1 页是目录，第 2 页起是论文。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "已读 AIAA 官方 Journal Scopes and Content；未绕过出版商访问限制。",
-      "evidenceUrls": [
-        "https://aiaa.org/publications/journals/Journal-Scopes-and-Content/"
+      "method": "not-retrieved",
+      "note": "本次未取得 AIAA 期刊目录。NASA 技术报告库收录了 2001 年第 24 卷第 3 期的一篇 X-33 飞控论文，附有可读正文。",
+      "links": [
+        {
+          "label": "国际 ISSN 中心",
+          "url": "https://portal.issn.org/resource/ISSN/0731-5090",
+          "scope": "纸本刊号"
+        },
+        {
+          "label": "NASA 论文记录",
+          "url": "https://ntrs.nasa.gov/citations/20010063955",
+          "scope": "著录与摘要"
+        },
+        {
+          "label": "X-33 飞控研究",
+          "url": "https://ntrs.nasa.gov/api/citations/20010063955/downloads/20010063955.pdf",
+          "scope": "PDF 正文"
+        }
       ]
     }
   },
@@ -956,14 +1035,23 @@
       "综述引用与作者新结果分开；摘要不足以支持技术复现"
     ],
     "cadence": "每月（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "出版商入口本轮返回 403；只保存正式入口，不据此宣称读过最新论文。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "用 DOI 10.1016/j.actaastro.2026.02.011 查找行星防御演练论文。该案例是假设情景，本文 PDF 本轮未读到。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "直接访问受限，后续维护需逐篇确认摘要或合法公开全文。",
-      "evidenceUrls": [
-        "https://www.ncbi.nlm.nih.gov/nlmcatalog/9890631"
+      "method": "not-retrieved",
+      "note": "本次未取得 ScienceDirect 目录。Elsevier 能核实刊号 0094-5765 和国际宇航科学院官方期刊身份，NASA 存有第 244 卷的一篇论文摘要。",
+      "links": [
+        {
+          "label": "Elsevier 刊物说明",
+          "url": "https://shop.elsevier.com/journals/acta-astronautica/0094-5765",
+          "scope": "刊号与范围"
+        },
+        {
+          "label": "NASA 论文记录",
+          "url": "https://ntrs.nasa.gov/citations/20260001871",
+          "scope": "著录与摘要"
+        }
       ]
     }
   },
@@ -999,12 +1087,29 @@
       "Hybrid 发表模式下逐篇核对开放获取状态"
     ],
     "cadence": "每月（建议）",
-    "reviewedOn": "2026-12-02",
-    "accessNote": "具体论文可沿 DOI、题名和作者复查。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "以 10.1007/s42064-026-0319-3 为例，文章页写 2026-07-03 在线，卷期页列 2026-12-23 发布，编入 2027 年 2 月第 11 卷第 1 期。引用时注明所取日期。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "本次期刊入口返回 Client Challenge 验证页，未取得新的目录。"
+      "method": "not-retrieved",
+      "note": "本次未取得 Springer 目录。清华大学出版社的 SciOpen 可查看卷期、题名及个别摘要，可作为并列入口。",
+      "links": [
+        {
+          "label": "SciOpen 期刊页",
+          "url": "https://www.sciopen.com/journal/2522-008X",
+          "scope": "期刊与目录"
+        },
+        {
+          "label": "第 11 卷第 1 期",
+          "url": "https://www.sciopen.com/journal/join_journal/stage_page?id=1424923732016201729&issn=2522-008X&issueIndex=2135569636901072898&stage=5",
+          "scope": "卷期与日期"
+        },
+        {
+          "label": "Liu 等的强化学习论文",
+          "url": "https://www.sciopen.com/article/10.1007/s42064-026-0319-3",
+          "scope": "摘要与在线日期"
+        }
+      ]
     }
   },
   {
@@ -1078,12 +1183,24 @@
       "按 DOI 关联补充材料与更正，记录是否只读摘要"
     ],
     "cadence": "每月（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "出版商页面本轮 403；航空学报官网直接链接此期刊入口。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "认准 CJA 与 ISSN 1000-9361。中文《航空学报》另用 1000-6893，两刊不能共用卷期或刊号。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "从航空学报官方导航确认 CJA 链接；未获取受限全文。"
+      "method": "not-retrieved",
+      "note": "本次未取得 ScienceDirect 目录。北航编辑部提供英文刊 CJA 的刊名、出版方和正式跳转入口。",
+      "links": [
+        {
+          "label": "北航编辑部两刊介绍",
+          "url": "https://hkxb.buaa.edu.cn/CN/column/column79.shtml",
+          "scope": "刊号与入口"
+        },
+        {
+          "label": "北航英文期刊说明",
+          "url": "https://ev.buaa.edu.cn/info/1676/1416.htm",
+          "scope": "刊物介绍"
+        }
+      ]
     }
   },
   {
@@ -1158,14 +1275,18 @@
       "检查 embargo、许可、附件和后续更正"
     ],
     "cadence": "按专题查阅",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "主站本轮遇反机器人限制；About HAL 官方说明可读。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "记录 HAL 编号、版本与 DOI，再确认所见是著录、作者稿还是正式出版稿。本次未打开具体存档。",
     "status": "active",
     "verification": {
       "method": "access-limited",
-      "note": "已读官方 About HAL；主站返回反机器人访问拒绝。",
-      "evidenceUrls": [
-        "https://about.hal.science/en/"
+      "note": "主站本次显示访问限制。About HAL 说明其存档包含预印本、会议论文与期刊论文等。",
+      "links": [
+        {
+          "label": "About HAL",
+          "url": "https://about.hal.science/en/",
+          "scope": "官方档案说明"
+        }
       ]
     }
   },
@@ -1200,14 +1321,23 @@
       "明确许可和数据产生条件，不能把平台托管视为质量背书"
     ],
     "cadence": "按专题查阅",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "主站本轮 429；About Zenodo 官方说明可读。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "v1 发布于 2025-11-05，DOI 10.5281/zenodo.17529967。记录列出 CE5_Dcam.zip 等文件的 MD5 与 CC BY 4.0 许可，本轮未下载文件。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "主站访问限流；官方 About 页确认研究数据和软件归档用途。",
-      "evidenceUrls": [
-        "https://about.zenodo.org/"
+      "method": "not-retrieved",
+      "note": "未取得 Zenodo 首页正文。记录 17529967 及其文件清单可读。作者将嫦娥五号着陆区资料标为论文派生数据。",
+      "links": [
+        {
+          "label": "嫦娥五号论文配套数据",
+          "url": "https://zenodo.org/records/17529967",
+          "scope": "文件清单与许可"
+        },
+        {
+          "label": "About Zenodo",
+          "url": "https://about.zenodo.org/",
+          "scope": "官方归档说明"
+        }
       ]
     }
   },
@@ -1324,12 +1454,19 @@
       "社区讨论是排障线索，最终以代码、发布说明和复现算例核对"
     ],
     "cadence": "每月；依赖升级前",
-    "reviewedOn": "2026-12-26",
-    "accessNote": "此前部分请求遇到访问限制。本次核对项目新闻、14.0 下载页和 Maven Central 两个版本的实际制品。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "打开 POM 核对版本。制品元数据不能确认新闻发布日期，本轮未下载 JAR 或运行软件。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "此前部分请求遇到访问限制。本次核对项目新闻、14.0 下载页和 Maven Central 两个版本的实际制品。"
+      "method": "access-limited",
+      "note": "本次主站要求访问验证。制品仓库中可核对 org.orekit:orekit:14.0、编译目标 21 和 Hipparchus 5.0。",
+      "links": [
+        {
+          "label": "Maven Central 的 Orekit",
+          "url": "https://central.sonatype.com/artifact/org.orekit/orekit",
+          "scope": "POM 配置"
+        }
+      ]
     }
   },
   {
@@ -1523,12 +1660,29 @@
       "公开下载与科学适用性分开判断，先读数据说明"
     ],
     "cadence": "每月；专题研究时",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "应用需要 JavaScript；本轮只验证旧档案入口重定向与应用要求。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "查 HRSC 影像可用 NASA PDS 合作镜像。2017–2018 年属第六延长期，辐射定标与地图投影各有目录。本次只核到分组和覆盖日期。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "archives.esac.esa.int/psa/ 重定向到 PSA 应用，未声称已浏览具体数据集。"
+      "method": "title-only",
+      "note": "PSA 页面仅提示启用 JavaScript。原 ESAC 入口明确跳转至 PSA 应用。另可直读 ESA 档案中的火星快车无线电科学归档文档。",
+      "links": [
+        {
+          "label": "ESA 旧入口",
+          "url": "https://archives.esac.esa.int/psa/",
+          "scope": "已见跳转"
+        },
+        {
+          "label": "MEX-MRS-IGM-IS-3019",
+          "url": "https://archives.esac.esa.int/psa/ftp/MARS-EXPRESS/MRS/MEX-M-MRS-1-2-3-EXT8-4189-V1.0/DOCUMENT/MRS_DOC/MEX_MRS_IGM_IS_3019.PDF",
+          "scope": "归档计划第 6 版"
+        },
+        {
+          "label": "NASA PDS 的 HRSC 镜像",
+          "url": "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm",
+          "scope": "产品目录与时段"
+        }
+      ]
     }
   },
   {
@@ -1624,7 +1778,10 @@
     "topics": [
       "工程标准",
       "验证与确认",
-      "模型可信度"
+      "模型可信度",
+      "SMP",
+      "仿真模型",
+      "模型接口"
     ],
     "evidenceRole": "release",
     "description": "空间工程标准与手册的维护入口，用于核对模型、试验和工程过程中的术语、范围与版本。",
@@ -1641,12 +1798,24 @@
       "标准要求和指导手册不能互换；引用具体条款时阅读原文"
     ],
     "cadence": "每季度；相关标准使用前",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "本轮入口重定向到 ESA“Website unavailable”；保留来源并排队复查，不删除既有历史证据。",
-    "status": "review",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "查模型和仿真环境的接口，先看 Level 1。核对组件装配、调度和连接配置，再看 Level 2。本次只核对标准说明与配套文件目录。",
+    "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "已确认临时不可用页面，未推断标准服务已永久停止。"
+      "method": "index-read",
+      "note": "先前入口曾转到 ESA 的临时不可用页面，本次可读主页和两项标准的说明。2025-08-05 的 Level 1 Rev.1 已替代 2020 年版。",
+      "links": [
+        {
+          "label": "ECSS-E-ST-40-07C Rev.1",
+          "url": "https://ecss.nl/standard/ecss-e-st-40-07c-rev-1-simulation-modelling-platform-level-1-5-august-2025/",
+          "scope": "范围与替代记录"
+        },
+        {
+          "label": "ECSS-E-ST-40-08C",
+          "url": "https://ecss.nl/standard/ecss-e-st-40-08c-simulation-modelling-platform-level-2-5-august-2025/",
+          "scope": "范围与文件清单"
+        }
+      ]
     }
   },
   {
@@ -1680,12 +1849,24 @@
       "匿名消息与公司声称保留归属，不升级成确认结果"
     ],
     "cadence": "每周（建议）",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "本轮 robots 限制抓取；不能以搜索摘要代替全文。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "NASA 2026-12-21 公告中的 LID-1 合同约 1.6 亿美元，包含两个选项。实际支付额需查付款记录，媒体报道内容需查报道原文。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "保留行业媒体入口；正文访问未获验证，后续人工查阅。"
+      "method": "not-retrieved",
+      "note": "快照有 SpaceNews 标题，本次未取得该媒体页面。涉及 NASA 商业月球载荷服务的合同，可直接查项目方公告。",
+      "links": [
+        {
+          "label": "NASA 商业月球载荷服务",
+          "url": "https://www.nasa.gov/commercial-lunar-payload-services/",
+          "scope": "项目说明"
+        },
+        {
+          "label": "NASA 合同公告",
+          "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+          "scope": "合同金额与选项"
+        }
+      ]
     }
   },
   {
@@ -1719,12 +1900,29 @@
       "目视观察可说明外观事件，不能确定内部故障根因"
     ],
     "cadence": "每周；试飞前后加查",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "本轮正文入口 403；部分内容或附加材料可能需会员。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "核对 NASA 任务时另查该机构通报。例如 12 月 26 日空间站日志给出舱外活动放行与计划，实际执行结果要另查。",
     "status": "active",
     "verification": {
-      "method": "access-limited",
-      "note": "仅确认入口与媒体身份，未宣称获取受限正文。"
+      "method": "not-retrieved",
+      "note": "本次未取得媒体主站正文。YouTube 仅显示同名频道标题，未核实具体视频。",
+      "links": [
+        {
+          "label": "同名 YouTube 频道",
+          "url": "https://www.youtube.com/channel/UCSUu1lih2RifWkKtDOJdsBA",
+          "scope": "仅标题"
+        },
+        {
+          "label": "NASA 新闻",
+          "url": "https://www.nasa.gov/news/",
+          "scope": "机构目录"
+        },
+        {
+          "label": "NASA 第 103 次美方舱外活动放行",
+          "url": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/",
+          "scope": "机构通报正文"
+        }
+      ]
     }
   },
   {
@@ -1988,7 +2186,10 @@
       "轨道数据交换",
       "测控协议",
       "任务数据",
-      "时间与元数据"
+      "时间与元数据",
+      "OEM",
+      "OCM",
+      "TRAJ_ID"
     ],
     "evidenceRole": "release",
     "description": "CCSDS 的正式文档目录，可检查标准、推荐实践、说明性报告及版本状态。用于给轨道文件、遥测和指令接口提供可核对的字段定义，而不是仅列出协议名称。",
@@ -2007,12 +2208,29 @@
       "符合某种格式不等于实现全部相关协议；实际接口仍需约定具体选项与任务扩展"
     ],
     "cadence": "每月检查新近发布目录；修改数据交换实现前再次核查相关标准版本。",
-    "reviewedOn": "2026-10-26",
-    "accessNote": "已读取出版目录并打开 Orbit Data Messages 502.0-B-3 的公开 PDF；其他标准需逐项进入原文核查。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "先读文控表（PDF 第 7 页）。2026 年 9 月的技术勘误 1 将 OCM 中对应表 6-4 的 TRAJ_ID 从可选 O 改为有条件 C。对照旧文件第 143 页和新文件第 145 页，结合触发条件检查。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "目录包含不同类别、活跃和历史文档入口；本次核实 ODM PDF 标注 2023 年 4 月、Issue 3，不把该单项核查扩展为全部标准都已读完。"
+      "method": "index-read",
+      "note": "两份《轨道数据消息》都标 502.0-B-3、2023 年 4 月第 3 版。只有下面第二份 PDF 含 2026 年的技术勘误 1。",
+      "links": [
+        {
+          "label": "蓝皮书入口",
+          "url": "https://ccsds.org/publications/bluebooks/",
+          "scope": "类别导航"
+        },
+        {
+          "label": "ODM 旧文件",
+          "url": "https://ccsds.org/Pubs/502x0b3e1.pdf",
+          "scope": "PDF 共 221 页"
+        },
+        {
+          "label": "ODM 含技术勘误 1",
+          "url": "https://ccsds.org/wp-content/uploads/gravity_forms/5-448e85c647331d9cbaf66c096458bdd5/2026/10/502x0b3e2tc11.pdf?gv-iframe=true",
+          "scope": "PDF 共 224 页"
+        }
+      ]
     }
   },
   {
@@ -2230,12 +2448,19 @@
       "记录实际阅读日期，不用文档新日期替代任务事件日期。"
     ],
     "cadence": "每月及相关内容更新前复核",
-    "reviewedOn": "2026-11-11",
-    "accessNote": "帮助文档可公开阅读；不包含商业软件使用许可。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "查 MeasurementProcessingMethod。0 表示依次处理，1 表示同时处理。软件内部用纳秒计时，观测本身的精度另查传感器与定时记录。",
     "status": "active",
     "verification": {
       "method": "page-read",
-      "note": "2026-11-11 已打开正文并阅读相关接口/数值教程；网站工具条目已链接具体章节。"
+      "note": "定轨对象及属性帮助可读。纳秒时间精度模式下，一条观测中的多个量测可以依次更新状态，也可以同时更新一次。",
+      "links": [
+        {
+          "label": "量测处理方式",
+          "url": "https://ai-solutions.com/_help_Files/kalmanfilterod_measurementprocessingmethod_nanosecond.htm",
+          "scope": "属性说明与枚举值"
+        }
+      ]
     },
     "matchPrefixes": [
       "/_help_Files/"
@@ -2831,12 +3056,24 @@
       "试读机器文件，检查分隔符、量纲、积分方向和版本对应的软件。"
     ],
     "cadence": "引用观测数值或遇到版本更新时",
-    "reviewedOn": "2026-12-02",
-    "accessNote": "NILS 资料可匿名下载。原始数据及其改编内容适用 CC BY-NC-SA 4.0；处理示例采用 Apache 2.0。其他数据集需另查各自许可。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "在总页 Versions 栏按 10.5878/v4sy-3t95 查 2025-03-17 的第 3 版。该版更新了覆盖时段、说明和处理软件。数据的 CC BY-NC-SA 4.0 许可与处理软件的许可分别核实。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "逐行核对 48 档能量的 64 通道计数，确认 v3 数据许可与软件许可分别记录。"
+      "method": "form-only",
+      "note": "目录主入口只读到检索框和站点导航。NILS 数据集总页可核实第 3 版的 DOI、发布日期、文件清单及数据许可，指定 /3 的页面本次未取得。",
+      "links": [
+        {
+          "label": "嫦娥六号 NILS 总页",
+          "url": "https://researchdata.se/en/catalogue/dataset/2024-442",
+          "scope": "版本与文件清单"
+        },
+        {
+          "label": "指定第 3 版的路径",
+          "url": "https://researchdata.se/en/catalogue/dataset/2024-442/3",
+          "scope": "本次未取得"
+        }
+      ]
     },
     "matchPrefixes": [
       "/en/catalogue",
@@ -2876,12 +3113,24 @@
       "将研究所新闻日期与论文日期、数据公开日期分别登记。"
     ],
     "cadence": "仪器团队公开论文、任务说明或定标更正时",
-    "reviewedOn": "2026-12-02",
-    "accessNote": "研究所 2025 年 6 月的报道链接已发表论文，介绍 NILS 来自基律纳的仪器团队。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "在报道的 Reference 核对论文 DOI 10.1038/s43247-025-02399-7。新闻日、论文发表日和数据公开日分别记录。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "核对研究所的任务报道与论文署名、仪器团队和公布日期。"
+      "method": "index-read",
+      "note": "研究所新闻目录和报道页脚均列 2025-06-24。网址中的 06-30 与发稿日不一致，页面另标 2026-12-23 更新。",
+      "links": [
+        {
+          "label": "IRF 新闻目录",
+          "url": "https://www.irf.se/en/aktuellt/",
+          "scope": "日期与标题"
+        },
+        {
+          "label": "嫦娥六号 NILS 报道",
+          "url": "https://www.irf.se/en/aktuellt/2025/06-30-svenskt-rymdinstrument-har-upptackt-ny-partikeltyp-pa-manen/",
+          "scope": "正文与页脚"
+        }
+      ]
     },
     "matchPrefixes": [
       "/en/aktuellt",
@@ -3083,12 +3332,29 @@
       "区分 LROC 拼接底图与 LOLA 高程，不从阴影灰度读取地形高度"
     ],
     "cadence": "每月或任务状态改变时（建议）",
-    "reviewedOn": "2026-12-26",
-    "accessNote": "ASU 原入口跳转到仪器团队新站。已读成像发布、地图与 PDS 数据入口。",
+    "reviewedOn": "2026-12-27",
+    "accessNote": "着陆对比图使用 M1365486080L（着陆前）与 M1495619099R（着陆后）。在 PDS 分别查 EDR、定标 CDR 和派生 RDR。具体影像的标签和拍摄时刻见月面实验。",
     "status": "active",
     "verification": {
-      "method": "page-read",
-      "note": "ASU 原入口跳转到仪器团队新站。已读成像发布、地图与 PDS 数据入口。"
+      "method": "index-read",
+      "note": "相机组主页和 PDS 目录可读。PDS 根地址明确跳转至 /data/。本次未取得 ASU 旧站，无法重新确认它的跳转。",
+      "links": [
+        {
+          "label": "PDS 根地址",
+          "url": "https://pds.lroc.im-ldi.com/",
+          "scope": "已见跳转"
+        },
+        {
+          "label": "LROC 数据档案",
+          "url": "https://pds.lroc.im-ldi.com/data/",
+          "scope": "分级目录"
+        },
+        {
+          "label": "蓝色幽灵着陆点",
+          "url": "https://lroc.im-ldi.com/images/1407",
+          "scope": "图注与影像编号"
+        }
+      ]
     }
   },
   {

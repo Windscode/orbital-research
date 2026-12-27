@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+import updates from '../research/document-revisions-v29.json'
 import type { ArticleProps } from './ReaderArticle'
 import SourceLinks from './SourceLinks'
 import type { Resource } from './types'
@@ -10,6 +12,14 @@ import { comparisons } from './softwareComparisons'
 import { fieldHref, fieldNoteFor } from './softwareFieldIndex'
 import './software-field.css'
 
+const MessageCheck = lazy(() =>
+  import('./standards/FieldChecks').then((m) => ({ default: m.MessageCheck })),
+)
+const SimulationCheck = lazy(() =>
+  import('./standards/FieldChecks').then((m) => ({
+    default: m.SimulationCheck,
+  })),
+)
 function FieldNoteEntry({ id }: { id: string }) {
   const note = fieldNoteFor(id)
   return note ? (
@@ -130,8 +140,11 @@ export default function ResourceArticle({
   setDetail,
 }: ArticleProps) {
   if (detail.kind !== 'resource') return null
-  const resources = Object.values(data.references).filter(r => r.kind === 'resource')
-  const comparison = comparisons.find(c=>c.tools.includes(detail.item.id))
+  const resources = Object.values(data.references).filter(
+    (r) => r.kind === 'resource',
+  )
+  const update = updates.find((r) => r.id === detail.item.id)
+  const comparison = comparisons.find((c) => c.tools.includes(detail.item.id))
   return (
     <>
       <span className="eyebrow">TOOL SELECTION / {detail.item.kind}</span>
@@ -153,12 +166,19 @@ export default function ResourceArticle({
           target="_blank"
           rel="noreferrer"
         >
-          阅读文档
+          {update ? '阅读勘误版' : '阅读文档'}
           <ArrowUpRight size={15} />
         </a>
-        {comparison && <a className="button secondary" href={'#/resources?view=compare&compare='+comparison.tools.join(',')}>
-           {comparison.title} · 工具对照 <ArrowUpRight size={15} />
-        </a>}
+        {comparison && (
+          <a
+            className="button secondary"
+            href={
+              '#/resources?view=compare&compare=' + comparison.tools.join(',')
+            }
+          >
+            {comparison.title} · 工具对照 <ArrowUpRight size={15} />
+          </a>
+        )}
       </div>
       <div className="resource-facts">
         <div>
@@ -178,7 +198,7 @@ export default function ResourceArticle({
           <strong>{detail.item.verifiedOn}</strong>
         </div>
       </div>
-      <ToolReview key={detail.item.id} id={detail.item.id}/>
+      <ToolReview key={detail.item.id} id={detail.item.id} />
       <h2>功能与适用范围</h2>
       <div className="reader-prose">
         {detail.item.details
@@ -188,6 +208,26 @@ export default function ResourceArticle({
             <p key={i}>{p}</p>
           ))}
       </div>
+      {detail.item.id === 'ccsds-standards' && (
+        <Suspense fallback={<p role="status">正在读取勘误说明…</p>}>
+          <MessageCheck />
+          <a
+            className="field-entry"
+            href="#/research?view=oem&case=shared&t=150&method=linear"
+          >
+            <BookOpen size={17} />
+            <span>
+              <small>OEM · 轨道数据交换</small>
+              <strong>试读两段星历，定位查询的样本</strong>
+            </span>
+          </a>
+        </Suspense>
+      )}
+      {detail.item.id === 'ecss' && (
+        <Suspense fallback={<p role="status">正在读取调度实验…</p>}>
+          <SimulationCheck />
+        </Suspense>
+      )}
       <div className="tags">
         {detail.item.tags.map((t) => (
           <span key={t}>{t}</span>
@@ -201,7 +241,10 @@ export default function ResourceArticle({
       <SourceLinks
         sources={[
           { title: detail.item.sourceTitle, url: detail.item.url },
-          { title: '官方文档与使用说明', url: detail.item.docsUrl },
+          {
+            title: update?.label || '官方文档与使用说明',
+            url: detail.item.docsUrl,
+          },
         ]}
       />
     </>

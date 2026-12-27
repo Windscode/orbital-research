@@ -2,12 +2,19 @@
 
 个人航天仿真研究站。用任务团队公开的观测、轨迹、图纸和实验记录，检验一个工程判断。
 
-[进入研究站](https://windscode.github.io/orbital-research/) · [按问题选专题](https://windscode.github.io/orbital-research/#/research) · [本版验收](docs/V28_ACCEPTANCE.md) · [第 27 版实测](docs/V27_ACCEPTANCE.md) · [第 26 版实测](docs/V26_ACCEPTANCE.md) · [源码](https://github.com/Windscode/orbital-research) · v28.0.0 · 2026-12-27
+[进入研究站](https://windscode.github.io/orbital-research/) · [按问题选专题](https://windscode.github.io/orbital-research/#/research) · [本版验收](docs/V29_ACCEPTANCE.md) · [第 28 版实测](docs/V28_ACCEPTANCE.md) · [第 27 版实测](docs/V27_ACCEPTANCE.md) · [第 26 版实测](docs/V26_ACCEPTANCE.md) · [源码](https://github.com/Windscode/orbital-research) · v29.0.0 · 2026-12-27
 
 ## 从一次测量开始
 
 | 问题 | 在浏览器里试一次 | 数据与方法 |
 | --- | --- | --- |
+| 两包遥测可以确定热导吗？ | [选第 4、6 包的 A 端温度](https://windscode.github.io/orbital-research/#/project?section=thermal-inference&packets=46&sensor=A)，先看两段可行热导，再加入 B 端，试试把采样时刻换成地面收齐时刻。 | [热网络与遥测反演](docs/THERMAL_INFERENCE_V29.md) |
+| 三条电压能确定三维电场吗？ | [沿 JUICE 的四个探针找基线](https://windscode.github.io/orbital-research/#/research?view=rpwi&mode=1&lp=2)。给第一路加 1 mV，观察闭合差，再改为给共用探针 LP1 加偏差。 | [布置、接线与独立解算](docs/RPWI_V29.md) |
+| 同样差 60 cm，能用同一张图解释吗？ | [把陆地卫星一号和 JUICE 放在同一把尺上](https://windscode.github.io/orbital-research/#/vehicles?exhibit=scale&pair=landsat-1,juice)。对读两份不同的展开尺寸，再切到 MAVEN 看磁强计参考点。 | [资料定义与相机方向](docs/WING_SCALE_V29.md) |
+| 太阳翼在热盾边缘怎样转动？ | 在[帕克探测器近太阳示意](https://windscode.github.io/orbital-research/#/vehicles?model=parker-solar-probe&part=solar&spot=secondary&assembly=encounter)切到巡航构型。再查看电鞭、尾杆和太阳风杯。 | [热盾、翼端与出处](docs/PARKER_V29.md) |
+| 插值点齐全，为什么仍然不能给出位置？ | [比较两段星历](https://windscode.github.io/orbital-research/#/research?view=oem&case=shared&t=150&method=linear)，切换插值方法，检查用到的行号。再看[有记录却不可用的 180 秒](https://windscode.github.io/orbital-research/#/research?view=oem&case=gap&t=180)。 | [OEM 文件与独立复算](docs/OEM_V29.md) |
+| 卡西尼底片上的一个亮点，对应文件中哪几个字节？ | [停在第 512 行、第 511 列](https://windscode.github.io/orbital-research/#/resources?bench=jpl-vicar&step=operation&row=512&col=511&mode=dn&raw=1)，对比标定前后的 IMG，按内标计算文件偏移。 | [VICAR 原件与读取规则](docs/WORKBENCH_V29.md) |
+| 猎户座的导航相机和翼端相机各朝哪里？ | [从转接段的镜头出发](https://windscode.github.io/orbital-research/#/vehicles?model=orion&part=cameras)，换到[翼端机位](https://windscode.github.io/orbital-research/#/vehicles?model=orion&part=cameras&spot=wing-1)，再退到整船尺度。 | [机位、剖切与标注核验](docs/MODEL_VISIBILITY_V29.md) |
 | 露出两成日面，仪器能收到两成直射光吗？ | [在蓝色幽灵号着陆点看日食](https://windscode.github.io/orbital-research/#/project?section=lunar-eclipse&band=red)，换波段、光轴及曝光时长。[逐点读着陆区图版](https://windscode.github.io/orbital-research/#/project?section=lunar-eclipse&look=shadow)。 | [几何、测光与积分](docs/LUNAR_ECLIPSE_V28.md) |
 | 月面望远镜怎样定位一颗星？ | [从嫦娥三号的一帧星位出发](https://windscode.github.io/orbital-research/#/research?view=change3&point=3)，换成图心约束。再沿[三维光路](https://windscode.github.io/orbital-research/#/vehicles?model=change-3&part=lut-mirror)查转镜和焦面。 | [指向及测光](docs/CHANGE3_V28.md) |
 | 看见彗星相差几十角秒，为什么拖影几乎一样长？ | [切换火星中心与天问一号](https://windscode.github.io/orbital-research/#/research?view=hiric)，在相同的 30 秒内比较轨迹。用时标错读作对照。 | [三次观测的视差](docs/HIRIC_V28.md) |
@@ -16,7 +23,7 @@
 | 两颗探测器记录同一次磁场转向，时间戳怎么对齐？ | [比较天问一号和 MAVEN](https://windscode.github.io/orbital-research/#/research?view=momag&row=591)，把最近时间改为同行，观察第一次回落过零落在哪两次采样之间。 | [原表和坐标投影](docs/MOMAG_V27.md) |
 | 一条回波能告诉我们火星地下有多深吗？ | [走完三步](https://windscode.github.io/orbital-research/#/research?guide=depth)，先核对轨道、地形杂波，再在祝融号记录上改变对齐、滤波和相对介电常数。 | [祝融号雷达](docs/ROPER_V27.md) |
 | 空间站添了新翼，旧翼的哪些故障仍影响供电？ | [选中 1B 通道](https://windscode.github.io/orbital-research/#/research?view=iss-power&channel=1B)，数改接的电池串，对照分流电流和对应的三维构型。 | [计数与接线](docs/ISS_POWER_V26.md) |
-| 月球背面飞行的 LRO，先见太阳还是先见地球？ | [定位到遮挡附近](https://windscode.github.io/orbital-research/#/lab?experiment=lro&t=2310)，改变球面半径。记录太阳、地球分别露出的时刻。 | [LRO 重建星历与地形](public/repro/lro_pass.py) |
+| 月球背面飞行的 LRO，先见太阳还是先见地球？ | [在首页定位日心再现](https://windscode.github.io/orbital-research/#/home?t=6321.2)，把滑块向左移 0.1 秒。进入[同一时刻的实验](https://windscode.github.io/orbital-research/#/lab?experiment=lro&t=6321.2)，调整遮挡半径，比较日心与日缘。 | [LRO 重建星历与地形](public/repro/lro_pass.py) |
 | 为什么三次观测的拟合残差很小，还是量不准距离？ | [选中露西号飞离时的三次曝光](https://windscode.github.io/orbital-research/#/research?view=lucy&section=stereo&ids=3682,3685,3694&pick=3694)，把最后一幅的卫星中心移动一个像素，再用九幅做同一次扰动。 | [交会、曝光与相机指向](docs/LUCY_V26.md) |
 | 韦布调镜以后，星光去哪了？ | [比较两幅实测波前](https://windscode.github.io/orbital-research/#/lab?experiment=webb)，先固定测光半径改变波长，再单独替换一片主镜的数据。 | [光程差、衍射与几何光路](docs/WEBB_V26.md) |
 | 采样接触前，两张照片里能找到同一块石头吗？ | [选择一个局部窗口](https://windscode.github.io/orbital-research/#/research?view=bennu&section=pairs&pair=69&patch=22)，检查匹配度。改用接触后的帧，寻找失效的对应关系。 | [相机、形状模型与惯性测量](docs/BENNU_V26.md) |
@@ -33,14 +40,14 @@
 
 | 模块 | 当前内容 |
 | --- | --- |
-| 研究专题 | 66 份专题与 13 条三步阅读指南。可以按研究问题、资料类型筛选，用阅读队列返回未完成的比较 |
-| 知识库 | 75 篇笔记、75 个图谱节点、288 条关系、30 条学习路线。按问题检索笔记，可从正文定位到图谱 |
-| 工具与数据 | 131 项工程软件、数据服务与开放档案。37 份工程实例，51 项工具标注公开应用依据，另有原生文件、工具对比与输出图版 |
+| 研究专题 | 69 份专题与 16 条三步阅读指南。可以按研究问题、资料类型筛选，用阅读队列返回未完成的比较 |
+| 知识库 | 75 篇笔记、75 个图谱节点、288 条关系、30 条学习路线。目录、星图和弦图共享正文检索结果，可带着问题和页码返回 |
+| 工具与数据 | 131 项工程软件、数据服务与开放档案。37 份工程实例均可分享所在步骤，17 份带有可恢复的试算条件。51 项工具标注公开应用依据，另有原生文件、工具对比与输出图版 |
 | 研究情报 | 52 条技术分析，83 个维护来源，覆盖机构、企业、论文、软件数据与专业媒体。支持来源关注、筛选、关联与提案 |
 | 飞行器档案 | 77 型历史与现代任务选编，公开参数、系统说明、参数推断与不确定性 |
-| 三维结构 | 77 件可拆 GLB 配有预览和构型记录，结构特征关联部件与来源。支持正交观察、三向剖切、部件隐藏、隔离、拆分与视图导出。另有 NASA 馆藏原件 73 份与 ESA 官方外部构型文件 44 件。三类资料按任务归并为 143 组 |
+| 三维结构 | 77 件可拆 GLB 配有预览和构型记录，805 个部件可直接定位。44 型提供 301 幕导览。下载与档案内的[模型量尺](docs/MODEL_UNITS_V29.md)逐型列出坐标单位、参考长度和可量部件。支持正交观察、三向剖切、部件隐藏、隔离、拆分与视图导出。另有 NASA 馆藏原件 73 份与 ESA 官方外部构型文件 44 件。三类资料按任务归并为 143 组 |
 | 影像图鉴 | 107 幅图，包括 82 幅实拍或任务发布图、7 幅官方示意、4 幅观测数据图、12 幅技术图解和 2 幅生成概念图 |
-| 个人项目 | 由时间、几何、热量与接收四个问题进入架构。月面光学手记从真实站址推算日食，比较两波段直射、双孔交叠与三种曝光采样。另有销孔承压试验的双分支曲线、四次求解和光学标距。FloWave 摆架六次振荡与两档实体网格的惯量对照。三代板卡归档的 36 路端点与 22 路区间能量对读、11 个可定位测点。七件材料温度场的六次历史运行、装配输入摘要错配与可下载样本。另有 6 个架构层、7 个流程步骤、9 个技术专题、5 个场景、35 条实现说明、6 组历史验证记录；材料来源与自由伸长计算、完整装配载入、双温场换热、完整液体场和接触专题 |
+| 个人项目 | 由时间、几何、热量与接收四个问题进入架构。用两处温度和收齐记录对照热导反演的两种解。月面光学手记从真实站址推算日食，比较两波段直射、双孔交叠与按接触时刻分段的曝光积分。另有销孔承压试验的双分支曲线、四次求解和光学标距。FloWave 摆架六次振荡与两档实体网格的惯量对照。三代板卡归档的 36 路端点与 22 路区间能量对读、11 个可定位测点。七件材料温度场的六次历史运行、装配输入摘要错配与可下载样本。另有 6 个架构层、7 个流程步骤、9 个技术专题、5 个场景、35 条实现说明、6 组历史验证记录；材料来源与自由伸长计算、完整装配载入、双温场换热、完整液体场和接触专题 |
 | 交互实验室 | 12 项实验，包括月背遮挡、火星亮温、韦布波前、角锥反射、在轨补加与中继接收。三座 ILRS 测站的 22 个标准点与下里站 89 次单发记录。旅行者 1 号几何距离与接收光行时的 13 组地心星历，另有六种轨道预设、六参数编辑、NASA 地球纹理、三维传播与地面轨迹；霍曼升轨与平面变化预算；一阶 J₂ 漂移示意；Euler / RK4 / Verlet 误差与收敛验证 |
 | 研究方案 | 5 组实施方案、20 项人工检查步骤；关联知识、工具与任务档案 |
 | 任务与系统专题 | SOHO 恢复事件、地面热模型与五份 EIT 文件。Apollo 11 的五次程序告警，逐次对照 NASA 报告、地空通话与 MIT 工程备忘录。Europa Clipper：三个科学问题、九种仪器与无线电科学、四项工程取舍、六个任务节点、三类现有资料；27 项来源及任务图版 |
@@ -48,9 +55,9 @@
 | 文章内计算 | 五观测加权最小二乘；NASA 三网格 GCI；两自由度模态截断反例；Apollo 11 两舱质量、重心和惯量重构 |
 | 计算算例 | 两热容换热、单面辐射、Sputnik 质量分布；解析对照、稳定性、功率预算、惯性张量、JSON/CSV 和独立 Python 复算 |
 | 研究路线 | 6 个跨学科问题，18 个模型层级、24 个研究步骤、131 项跨目录引用；真实任务影像、输入检查、验收条件与资料包导出 |
-| 阅读工作台 | 61 个跨栏目研究案例、122 条具有关联说明的延伸阅读、10 组连读指引、按材料找资料、全站搜索、深链接、章节目录、字号切换、书签、笔记、已读状态与本地备份恢复 |
+| 阅读工作台 | 69 个专题之间有 138 条延伸阅读。57 个问题连接 138 篇文章。按材料找资料、全站搜索、深链接、章节目录、字号切换、书签、笔记、已读状态与本地备份恢复 |
 
-首页使用真实任务影像。阅读页面采用浅色背景，图谱、轨道与三维工作区采用深色背景。页面适配手机、平板和桌面；内容目录、数值实验、项目深度页与 Three.js 按需加载。
+首页月面以 NASA SVS 发布的反照率和高程绘制，轨迹采用 PDS 重建星历。阅读页面采用浅色背景，图谱、轨道与三维工作区采用深色背景。页面适配手机、平板和桌面；内容目录、数值实验、项目深度页与 Three.js 按需加载。
 
 ## 本地运行
 
@@ -70,7 +77,9 @@ npm run check:bundle
 npm run preview
 ~~~
 
-构建产物位于 dist/；预览地址 http://127.0.0.1:4173/ 。Vite 使用相对 base，静态图片、字体、延迟模块、Worker 和 GLB 均支持 GitHub Pages 的项目子目录。页面路由使用 hash，无需服务器重写。
+三维回归默认检查重点机位。运行 `node scripts/test-model-visibility.mjs --full` 可以额外检查全馆两种画布下的部件和导览。修改几何、剖切或机位逻辑后建议执行，见[检查结果与限制](docs/MODEL_VISIBILITY_V29.md)。
+
+构建产物位于 dist/。预览地址 http://127.0.0.1:4173/ 。Vite 使用相对 base，静态图片、字体、延迟模块、Worker 和 GLB 均支持 GitHub Pages 的项目子目录。页面路由使用 hash，无需服务器重写。
 
 ## 部署
 
@@ -88,9 +97,10 @@ Pages 只部署静态网站，没有服务器、账户或数据库。书签与�
 - research/orbital-lab-v9.json：轨道实验公式、独立基准、坐标约定与 11 项原始资料。
 - research/orbit-imagery-v9.json：NASA 地球底图的来源、署名、处理与映射记录。
 - research/model-research-v8.json：56 型构型核对、结构特征与近似范围；其来源分组记录同时保留。
-- research/project-deep-dive.json：AerospaceSimUE 深度审查及相对路径证据索引。
+- [个人工程概览](research/project-public-review-v26.json)与[光学核对摘要](research/project-optics-review-v28.json)记录此次只读检查、公开复现和适用范围。
+- research/project-deep-dive.json 保留早期 AerospaceSimUE 技术说明。
 - research/project-deep-dive-sources.json：源码读取范围及证据等级。
-- research/project-reassessment-v10.json：本轮源码复核、案例、验证矩阵与历史记录的修订依据。
+- research/project-reassessment-v10.json 记录 v10 源码复核、案例、验证矩阵与历史记录的修订依据。
 - research/research-dossiers-v10.json：六个跨学科研究专题、来源候选与调查结论。
 - research/content-additions-v10.json：知识和工具扩充的完整来源核查记录。
 - research/media-*.json：逐图说明、来源、署名与使用条件。
@@ -115,7 +125,7 @@ npm test
 
 资料以官方文档、机构档案、论文与项目仓库为主要来源。核查日不代表所有链接当前仍可访问；内容变更应保留构型、版本、日期和证据来源。
 
-三维模型是外部构型与功能级内部结构示意，不能当作实测 CAD、制造图纸或完整质量账本。例如 ISS 选用 2011 年主要总装构型，Galileo 表达高增益天线未能正常展开的状态，SLIM 表达设计着陆姿态。没有混用这些任务的后续状态。导出的 GLB 坐标经过展示归一化，不代表实物米制尺寸；剖切开口不生成实体封盖，不能直接进行质量或有限元计算。逐型说明见构型记录。
+三维模型是外部构型与功能级内部结构示意，不能当作实测 CAD、制造图纸或完整质量账本。例如 ISS 可切换多期供电构型，Galileo 表达高增益天线未能正常展开的状态，SLIM 表达设计着陆姿态。模型单位和机位归一化方式因型号而异。量尺寸请按各型记录换算，不能直接把展示宽度当作实物尺寸。剖切开口不生成实体封盖，不能据此进行质量或有限元计算。
 
 AerospaceSimUE 页来自只读源码和历史记录审查。本次没有构建或运行 UE 仿真；记录明确区分源码已实现、已读测试代码、历史验证和后续研究。本站不分发 UE 项目的源代码与大型资产。网页仅展示适合公开的技术说明和脱敏摘录。
 
@@ -130,6 +140,11 @@ AerospaceSimUE 页来自只读源码和历史记录审查。本次没有构建�
 ## 版本沿革
 
 下文记录各版交付时的页面与数量，插图为当时存档。当前入口和适用条件请参照上文。
+
+- [第 29 版](docs/V29_ACCEPTANCE.md)把月缘事件、工程实例和图谱检索写入地址。新增温度反演、探针差分、OEM 核验、OCM 字段勘误、任务调度、分段曝光与恒星角距复查。重建[陆地卫星一号](docs/LANDSAT_1_V29.md)、[JUICE](docs/JUICE_V29.md) 和[帕克探测器](docs/PARKER_V29.md)，重新测量三维部件在画面中的可见区域。
+- [第 28 版](docs/V28_ACCEPTANCE.md)从月面日食进入双孔光学、嫦娥三号月基望远镜、K2 和天问一号彗星成像。
+- [第 27 版](docs/V27_ACCEPTANCE.md)对照天问一号与 MAVEN、祝融号雷达、嫦娥六号负离子、InSight 火震和海盗一号双目图像。
+- [第 26 版](docs/V26_ACCEPTANCE.md)重构首页与研究入口，补充光学、天文观测、测距、机构构型和仿真验证。详见[设计与工程审查](docs/DESIGN_REVIEW_V26.md)。
 
 ![土星环观测台、飞行构型转台、M67 星区双图与卡西尼相机读片](docs/screenshots/v25-observatory.jpg)
 

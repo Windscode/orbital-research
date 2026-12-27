@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -138,6 +139,7 @@ export default function AgencyViewport({ record }: { record: AgencyObject }) {
     const draco = new DRACOLoader(decoderManager).setWorkerLimit(2)
     const loader = new GLTFLoader().setDRACOLoader(draco)
     const keyboard = (event: KeyboardEvent) => {
+      if (!canUseNavigationKey(event)) return
       if (
         !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-', 'Home'].includes(event.key)
       )

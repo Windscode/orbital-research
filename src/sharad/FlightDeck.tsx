@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { lazy, memo, Suspense, useMemo, useState } from 'react'
 import {
   ArrowDown,
@@ -280,6 +281,7 @@ export default function FlightDeck({
               }
               onChange={(e) => setTime(+e.target.value)}
               onKeyDown={(e) => {
+                if (!canUseNavigationKey(e)) return
                 if (
                   !['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(
                     e.key,

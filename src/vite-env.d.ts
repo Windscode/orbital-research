@@ -73,3 +73,8 @@ declare module 'virtual:orbital-search-text' {
   const terms: import('./search/shards').SearchManifest
   export default terms
 }
+
+declare module 'virtual:orbital-journal-cover' {
+  const preview: string
+  export default preview
+}

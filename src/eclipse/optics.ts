@@ -81,7 +81,8 @@ function gauss(n: number) {
   return res
 }
 const angular = gauss(32),
-  radial = angular
+  radial = angular,
+  temporal = gauss(20).reverse() // chronological CSV and plot order
 type Pupil = {
   axis: V
   length: number
@@ -238,6 +239,54 @@ export function expose(d: SkyData, state: Inputs, t: number, n = 32) {
     three: simpson(n / 2),
   }
 }
+
+/** A second time integral, independent of the equally spaced Simpson nodes.
+ * Split at the unrounded contact instants for this station, limb and correction.
+ * Keep the *original* exposure midpoint for a fixed mount, even if it is dark.
+ * In totality the integrand vanishes identically. One midpoint with the entire
+ * interval's weight records this fact and keeps the CSV weights auditable.
+ */
+export function contactExposure(
+  d: SkyData,
+  state: Inputs,
+  result: ReturnType<typeof expose>,
+  contacts: number[],
+) {
+  const { sky, slices } = result
+  const held =
+    state.mount === 'fixed' ? point(sky, state.x, state.y) : undefined
+  const start = slices[0].t,
+    end = slices[slices.length - 1].t
+  const cuts = [start, ...contacts.filter((t) => t > start && t < end), end]
+  const segments = cuts.slice(1).map((stop, index) => {
+    const begin = cuts[index],
+      span = stop - begin
+    const mid = frameAt(d, state, begin + 0.5 * span)
+    const dark = mid.phase === 'umbra'
+    const rule: [number, number][] = dark ? [[0.5, 1]] : temporal
+    const nodes = rule.map(([u, w]) => {
+      const t = begin + span * u
+      const instant = dark ? mid : frameAt(d, state, t)
+      return {
+        t,
+        weight: span * w,
+        ...readLight(d, instant, state, held),
+      }
+    })
+    return { begin, stop, span, phase: mid.phase, dark, nodes }
+  })
+  const nodes = segments.flatMap((segment) => segment.nodes)
+  const energy = [0, 1].map((j) =>
+    nodes.reduce((sum, m) => sum + m.weight * m.power[j], 0),
+  )
+  const visible = segments.filter((s) => !s.dark)
+  const sunlit = visible.reduce((sum, s) => sum + s.span, 0)
+  const step = (end - start) / (slices.length - 1)
+  const litSamples = slices.filter((s) => s.plain[0] > 0).length
+  return { segments, nodes, energy, sunlit, litSamples, step }
+}
+
+export type ContactExposure = ReturnType<typeof contactExposure>
 
 export function trace(
   d: SkyData,

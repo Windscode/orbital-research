@@ -138,5 +138,20 @@
       "sourceUrl": "https://science.nasa.gov/mission/odyssey/",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "谱仪杆与天线",
+      "unitsPerMetre": 1
+    },
+    "basis": "谱仪支杆的桁架基线按 6 m，天线主反射面的直径按 1.3 m。",
+    "limit": "支座和杆端探头超出桁架基线。该比例不用于推算舱体或散热器尺寸。",
+    "builder": "src/odysseyModel.ts",
+    "sourceTitle": "JPL · 抵达火星资料，平台、通信与仪器装配图",
+    "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27",
+    "configuration": "2002 年 6 月起的长杆展开构型 · 任务于 2026 年 12 月 7 日结束"
+  }
 }

@@ -110,5 +110,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.ariane.group/en/space-transportation/ariane-6/"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.12903225806451613 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.12903225806451613,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 62 m。换算时将模型长度乘以 62 再除以 8。",
+    "limit": "只适用于 VA267 的长整流罩构型。不要改用短罩飞行的 56 m。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "ArianeGroup · VA267 长罩与此前 14 m 罩的整箭高度对照",
+    "sourceUrl": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/",
+    "configuration": "Ariane 64 · VA267 · 四枚 P120C 与 20 m 长罩"
+  }
 }

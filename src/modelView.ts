@@ -1,4 +1,5 @@
 import type {CabinPose} from './cabinPath';
+import type {ParkerConfiguration} from './parker/pose';
 import * as THREE from 'three';
 
 export type ModelMode='solid'|'cutaway'|'xray'|'internal'|'wire';
@@ -8,6 +9,7 @@ export interface ModelViewState {
   mode:ModelMode; explode:number; section:number; axis:SectionAxis; flipped:boolean;
   selected:string; isolated:boolean; hidden:string[]; rotate:boolean; edges:boolean; grid:boolean;
   explodeOnly?:string; labels?:boolean; spot?:string; cabin?:CabinPose; noseDegrees?:number;
+  parkerConfiguration?:ParkerConfiguration;
 }
 export function partDisplacement(id:string,state:ModelViewState){
   return state.explodeOnly && id!==state.explodeOnly ? 0 : state.explode;

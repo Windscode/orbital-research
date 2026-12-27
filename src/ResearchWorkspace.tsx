@@ -13,6 +13,8 @@ import { onAddress, readView } from './research/routes'
 import './research-navigation.css'
 
 const pages = {
+  rpwi: lazy(() => import('./rpwi/ProbeStudy')),
+  oem: lazy(() => import('./oem/OemCheck')),
   change3: lazy(() => import('./change3/ChangE3Study')),
   hiric: lazy(() => import('./hiric/HiRicStudy')),
   'k2-drift': lazy(() => import('./k2/K2DriftStudy')),
@@ -112,6 +114,7 @@ export default function ResearchWorkspace(props: Props) {
   const Page = view !== 'index' && view !== 'routes' ? pages[view] : null
   const hasLocalNav = [
     'index',
+    'change3',
     'momag',
     'roper',
     'nils',

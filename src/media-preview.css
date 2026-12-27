@@ -1,0 +1,59 @@
+.media-lightbox > header .icon-button,
+.media-lightbox .lightbox-controls button {
+  min-width: 42px;
+  min-height: 42px;
+  justify-content: center;
+  color: #d8e8f8;
+}
+dialog.media-lightbox > header {
+  padding-block: 7px;
+}
+.media-lightbox .preview-loading,
+.film-room .load-recovery.recover-dialog,
+.media-lightbox .load-recovery.recover-dialog {
+  color: #deedfc;
+  max-height: calc(100dvh - 104px);
+  overflow: auto;
+}
+.media-lightbox .preview-loading {
+  text-align: center;
+  margin: 0;
+  padding: 10vh 12px;
+}
+.media-lightbox .lightbox-image-stage {
+  position: relative;
+}
+.media-lightbox .preview-reading {
+  position: absolute;
+  inset: 45% 0 auto;
+  text-align: center;
+  pointer-events: none;
+}
+.media-lightbox .preview-failure {
+  margin-block: auto;
+  text-align: center;
+  color: #d8e8f8;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.media-lightbox .preview-failure button {
+  margin-top: 12px;
+  padding: 9px 16px;
+  border: 1px solid #7692b2;
+  border-radius: 4px;
+  min-height: 44px;
+  color: inherit;
+}
+.media-lightbox .lightbox-controls {
+  gap: clamp(6px, 2vw, 24px);
+  padding: 9px 6px;
+  flex-wrap: wrap;
+}
+.media-lightbox .lightbox-controls button,
+.media-lightbox .lightbox-controls > span {
+  font-size: 12px;
+}
+.media-lightbox .lightbox-image-stage:focus-visible {
+  outline: 2px solid #fab384;
+  outline-offset: -3px;
+}

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, CheckCheck, Download, ExternalLink, FileInput, Wrench } from 'lucide-react'
+import { BookOpen, CheckCheck, Download, ExternalLink, FileInput, Link2, Wrench } from 'lucide-react'
 import { assetUrl } from './assetUrl'
-import { fieldHref, fieldNotes, type SoftwareFieldNote } from './softwareFieldData'
-import { items as plates, plateAddress } from './instrumentPlates'
+import { fieldNotes, type SoftwareFieldNote } from './softwareFieldData'
+import { items as plates } from './instrumentPlates'
 import type { BenchTool } from './directoryData'
 import FieldSample from './SoftwareFieldSample'
 import './software-field.css'
 import './field/desk.css'
-import {updateField} from './field/state'
+import { updateField, useField, useTrialHash } from './field/state'
+import { benchPlateHash, changeBenchHash, shareTrialUrl, trialSummary } from './field/benchAddress'
 
 const tabs = [
   { id: 'input', label: '输入', Icon: FileInput },
@@ -15,9 +16,51 @@ const tabs = [
   { id: 'check', label: '验收与边界', Icon: CheckCheck },
 ] as const
 type Step = (typeof tabs)[number]['id']
-function currentStep(): Step {
-  const s = new URLSearchParams(location.hash.split('?')[1]).get('step')
-  return tabs.find((t) => t.id === s)?.id || 'input'
+
+function ShareTrial({ id, step }: { id: string; step: Step }) {
+  const hash = useTrialHash()
+  const summary = trialSummary(id, hash)
+  const [copied, setCopied] = useState('')
+  const [manual, setManual] = useState('')
+  const fallback = useRef<HTMLInputElement>(null)
+  const url = shareTrialUrl(id, location.href)
+  const label = summary ? '复制试算链接' : '复制实例链接'
+  useEffect(() => {
+    setManual('')
+    setCopied('')
+  }, [url])
+  const select = () => {
+    fallback.current?.focus()
+    fallback.current?.select()
+  }
+  useEffect(() => {
+    if (manual === url) select()
+  }, [manual, url])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url)
+      setManual('')
+      setCopied(url)
+    } catch {
+      setCopied('')
+      setManual(url)
+      if (manual === url) select()
+    }
+  }
+  return (
+    <div className="field-share">
+      <div>
+        <strong>{tabs.find(t => t.id === step)?.label}{summary && ' · ' + summary}</strong>
+        <span role="status">{copied === url ? '链接已复制，可打开同一实例和步骤。'
+          : manual === url ? '剪贴板不可用，请手动复制下方链接。'
+          : '链接仅含实例、步骤和公开样本参数。'}</span>
+      </div>
+      <button type="button" onClick={copy}><Link2 size={16} aria-hidden/>{label}</button>
+      {manual === url && (
+        <input ref={fallback} aria-label="手动复制实例链接" value={url} readOnly onFocus={e => e.currentTarget.select()}/>
+      )}
+    </div>
+  )
 }
 export default function SoftwareFieldDesk({
   id,
@@ -31,13 +74,7 @@ export default function SoftwareFieldDesk({
   onRead: (r: BenchTool) => void
 }) {
   const note = fieldNotes.find((x) => x.id === id) || fieldNotes[0]
-  const [step, setStep] = useState<Step>(currentStep)
-  useEffect(() => {
-    const sync = () => setStep(currentStep())
-    sync()
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [id])
+  const step = useField('step')
   const [query, setQuery] = useState(()=>String(history.state?.fieldFilter??''))
   const paper=useRef<HTMLElement>(null)
   const last=useRef(id)
@@ -67,10 +104,6 @@ export default function SoftwareFieldDesk({
     return tokens.every(q=>input.includes(q))
   })
   const groups = [...new Set(related.map((n) => n.family))]
-  const pickStep = (value: Step) => {
-    setStep(value)
-    updateField({step:value==='input'?'':value})
-  }
   const linkName = (n: SoftwareFieldNote) => resources.find((r) => r.id === n.id)?.title || n.id
   return (
     <section className="software-field">
@@ -94,7 +127,7 @@ export default function SoftwareFieldDesk({
               value={note.id}
               aria-label="选择软件工程实例"
               onChange={(e) => {
-                location.hash = fieldHref(e.target.value)
+                location.hash = changeBenchHash(location.hash, e.target.value)
               }}
             >
               {fieldNotes.map((n) => (
@@ -115,7 +148,7 @@ export default function SoftwareFieldDesk({
                   .map((n) => (
                     <a
                       key={n.id}
-                      href={fieldHref(n.id)}
+                      href={changeBenchHash(location.hash, n.id)}
                       aria-current={n.id === note.id ? 'page' : undefined}
                     >
                       <span>{linkName(n)}</span><small>{n.caseTitle}</small>
@@ -142,7 +175,7 @@ export default function SoftwareFieldDesk({
           </div>
           <nav className="field-steps" aria-label="软件实例步骤">
             {tabs.map(({ id: key, label, Icon }) => (
-              <button key={key} aria-pressed={step === key} onClick={() => pickStep(key)}>
+              <button key={key} aria-pressed={step === key} onClick={() => updateField({step: key})}>
                 <Icon size={17} />
                 {label}
               </button>
@@ -171,9 +204,10 @@ export default function SoftwareFieldDesk({
             )}
           </div>
           <FieldSample key={note.id} note={note} />
+          <ShareTrial key={'share-' + note.id} id={note.id} step={step} />
           <aside className="field-attestation"><strong>核验记录 · {note.reviewedOn}</strong><p>{note.status}</p></aside>
           {plate && (
-            <a className="field-plate-link" href={plateAddress(plate.id, false)}>
+            <a className="field-plate-link" href={benchPlateHash(location.hash, plate.id)}>
               <img src={assetUrl('/' + plate.image)} alt="" />
               <span>
                 <small>检查工程图版</small>

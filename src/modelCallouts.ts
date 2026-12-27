@@ -5,6 +5,7 @@ import {
   type LeaderPlacement,
 } from './leaderPlacement'
 import { measureVisible, type MeshMeasure } from './meshFraming'
+import { detailView } from './modelViewpoints'
 import type { Vehicle } from './types'
 import type { ModelViewState } from './modelView'
 
@@ -22,6 +23,26 @@ export function visibleHit(
       plane.distanceToPoint(hit.point) >= -1e-7) &&
     (!throughGlass || material.opacity > 0.25)
   )
+}
+
+// A ring, two separated solar wings or a merged truss often has an empty
+// centre. Sample actual triangles from the same translated vertex cache as
+// the camera. These are only directions to probe, never accepted anchors.
+function trianglePoint(sample: MeshMeasure, phase: number, out: THREE.Vector3) {
+  const { coordinates: xyz, mesh } = sample
+  const index = mesh.geometry.index
+  const count = Math.floor((index?.count ?? xyz.length / 3) / 3)
+  if (!count) return false
+  const start = 3 * Math.floor(phase * count)
+  out.set(0, 0, 0)
+  for (let i = start; i < start + 3; i++) {
+    const j = 3 * (index ? index.getX(i) : i)
+    out.x += xyz[j]
+    out.y += xyz[j + 1]
+    out.z += xyz[j + 2]
+  }
+  out.multiplyScalar(1 / 3)
+  return true
 }
 
 // The number is the index in the full manifest, even when the list is filtered.
@@ -79,6 +100,8 @@ export function attachCallouts(
     }
   })
   let lastChecked = -Infinity
+  const surfaces: MeshMeasure[] = []
+  const phases = [0.19, 0.67, 0.43, 0.81, 0.08, 0.56, 0.32, 0.94, 0.72, 0.23]
   function refresh(camera: THREE.Camera, s: ModelViewState, force: boolean) {
     layer.hidden = !s.labels
     if (!s.labels) return
@@ -89,6 +112,7 @@ export function attachCallouts(
       height = host.clientHeight
     const used: number[][] = []
     const detail = s.isolated || !!s.selected
+    const closeup = detailView(vehicle.id, s)
     let callout: LeaderPlacement | undefined
     layer.classList.toggle('has-focus', detail)
     guide.style.display = 'none'
@@ -97,32 +121,55 @@ export function attachCallouts(
     )
     for (const marker of list) {
       const { id, button, anchor, candidates } = marker
+      const active = id === s.selected
+      const margin = active ? 6 : 19
       if (recast) {
         marker.visible = false
+        surfaces.length = 0
         let attempts = 0
-        for (const candidate of candidates) {
-          if (!measureVisible(candidate)) continue
-          const material = candidate.mesh.material as THREE.MeshStandardMaterial
-          if (s.mode === 'xray' && material.transparent) continue
-          if (++attempts > (id === s.selected ? 10 : 4)) break
-          candidate.bounds
-            .getCenter(point)
-            .add(candidate.part.group.position)
-            .project(camera)
+        const prefix = active && closeup ? closeup.prefix : ''
+        const probe = (candidate: MeshMeasure) => {
+          point.add(candidate.part.group.position).project(camera)
           if (
-            Math.abs(point.x) > 0.97 ||
-            Math.abs(point.y) > 0.97 ||
+            Math.abs(point.x) > Math.min(0.97, 1 - (2 * margin) / width) ||
+            Math.abs(point.y) > Math.min(0.97, 1 - (2 * margin) / height) ||
             Math.abs(point.z) > 1
           )
-            continue
+            return
+          attempts++
           ray.setFromCamera(coord.set(point.x, point.y), camera)
           const hit = ray
             .intersectObjects(meshes, false)
-            .find((hit) => visibleHit(hit, plane, true))
-          if (hit?.object.userData.partId === id) {
+            .find(
+              (h) =>
+                visibleHit(h, plane, true) &&
+                Math.abs(point.copy(h.point).project(camera).z) <= 1,
+            )
+          if (
+            hit?.object.userData.partId === id &&
+            (!prefix || hit.object.name.startsWith(prefix))
+          ) {
             anchor.copy(hit.point)
             marker.visible = true
-            break
+          }
+        }
+        for (const candidate of candidates) {
+          if (prefix && !candidate.mesh.name.startsWith(prefix)) continue
+          if (!measureVisible(candidate)) continue
+          const material = candidate.mesh.material as THREE.MeshStandardMaterial
+          if (s.mode === 'xray' && material.transparent) continue
+          surfaces.push(candidate)
+          candidate.bounds.getCenter(point)
+          probe(candidate)
+          if (marker.visible || surfaces.length >= (active ? 5 : 4)) break
+        }
+        // Keep the existing 10/4 ray limits. Additional directions are
+        // reserved for a selected part whose centre probes all missed.
+        if (active && !marker.visible && surfaces.length) {
+          for (let i = 0; i < phases.length && attempts < 10; i++) {
+            const sample = surfaces[i % surfaces.length]
+            if (trianglePoint(sample, phases[i], point)) probe(sample)
+            if (marker.visible) break
           }
         }
       }
@@ -133,8 +180,6 @@ export function attachCallouts(
       const projected = point.copy(anchor).project(camera)
       const x = ((projected.x + 1) * width) / 2,
         y = ((1 - projected.y) * height) / 2
-      const active = id === s.selected
-      const margin = active ? 6 : 19
       if (
         !Number.isFinite(x + y) ||
         x < margin ||

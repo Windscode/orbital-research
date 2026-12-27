@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useEffect, useRef, useState } from 'react'
 import { BookOpen, ChevronDown, Focus, Image as Picture, X } from 'lucide-react'
 import { items, names, mesh, plateAddress } from './instrumentPlates'
@@ -130,6 +131,7 @@ export default function InstrumentGallery({
               })
             }}
             onKeyDown={(e) => {
+              if (!canUseNavigationKey(e)) return
               const delta: Record<string, [number, number]> = {
                 ArrowLeft: [-0.045, 0],
                 ArrowRight: [0.045, 0],

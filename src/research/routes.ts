@@ -1,4 +1,6 @@
 const direct = [
+  'rpwi',
+  'oem',
   'change3',
   'hiric',
   'k2-drift',

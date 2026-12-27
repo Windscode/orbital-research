@@ -4,10 +4,13 @@
 Python >= 3.10. Install numpy, scipy, spiceypy, pyerfa and h5py. Examples:
   python lunar_eclipse.py --cache inputs --out rebuilt
   python lunar_eclipse.py --cache inputs --out rebuilt --horizons
+  python lunar_eclipse.py --cache inputs --out rebuilt --contact-checks
 Place the four named kernels and the binned reference spectrum in --cache for an offline run. Missing inputs
 are fetched from the primary HTTPS archives. --horizons adds two API queries.
 --landing adds the earlier NAC pointing and reads both published grayscale
 plates for numerical comparison only. Install Pillow for this optional step.
+--contact-checks requires an existing kernel and spectrum cache, works offline,
+and writes only contact-exposure.json. It does not change the four original files.
 No kernels or Horizons response files are written to the publication folder.
 """
 import argparse
@@ -244,23 +247,25 @@ def spectrum(cache):
                                ssi=float(grid['SSI'][i]), uncertainty=float(grid['SSI_UNC'][i])))
         return values
 
-def shutter_checks(bands):
+def shutter_checks(bands, cases=None, order=24, spatial=96, digits=9):
     """Independent shutter integration via Gaussian time nodes, split at contacts."""
     tests = []
-    nodes, weights = np.polynomial.legendre.leggauss(24)
+    nodes, weights = np.polynomial.legendre.leggauss(order)
     epochs = contacts('lander', 'CN+S', 'wgs84')
-    for middle, seconds, x, y, length, track in [
-        (32100, 600, 0, 0, 200, False),
-        (30864, 1200, 0, 0, 200, False),
-        (30864, 1200, 0, 0, 200, True),
-        (32100, 1200, 22, -16, 300, False),
-        (22667, 1200, -16, 0, 325, False)]:
+    if cases is None:
+        cases = [
+            (32100, 600, 0, 0, 200, False),
+            (30864, 1200, 0, 0, 200, False),
+            (30864, 1200, 0, 0, 200, True),
+            (32100, 1200, 22, -16, 300, False),
+            (22667, 1200, -16, 0, 325, False)]
+    for middle, seconds, x, y, length, track in cases:
         fixed = point(middle, x, y)
         def power(t):
             sun = sample(t, 'lander', 'CN+S')[0]
             gain = pi*1.2**2*(AU/np.linalg.norm(sun))**2
             axis = point(t, x, y) if track else fixed
-            fraction = bench(t, length, axis, n=96)[-2:]
+            fraction = bench(t, length, axis, n=spatial)[-2:]
             return gain * fraction * np.array([b['ssi']*b['widthNm'] for b in bands])
         lo, hi = middle-seconds/2, middle+seconds/2
         steps = [lo]+[t for t in epochs if lo<t<hi]+[hi]
@@ -274,8 +279,21 @@ def shutter_checks(bands):
         three = (power(lo) + 4*power(middle) + power(hi))*seconds/6
         tests.append(dict(t=middle, x=x, y=y, length=length, shutter=seconds,
                           mount='follow' if track else 'fixed', utcBreaks=steps,
-                          energy=energy.round(9).tolist(), three=three.round(9).tolist()))
+                          energy=energy.round(digits).tolist(), three=three.round(digits).tolist()))
     return tests
+
+
+def contact_checks(bands):
+    # Narrow intervals at C2/C3. Keep enough significant digits for a 1 s
+    # exposure whose end falls only 0.214 s after the recovery of direct light.
+    cases = [(t, width, 0, 0, 200, False) for t, width in [
+        (22667, 1), (23260, 1200), (30264, 1200), (30265, 1200),
+        (30280, 1200), (30864, 1), (30865, 1)]]
+    cases += [(30280, 1200, 0, 0, 200, True)]
+    return dict(utc=T0.date().isoformat(), site=[LON, LAT, RAD],
+                correction='CN+S', shape='wgs84', wavelengthsNm=[b['centerNm'] for b in bands],
+                units='microjoules', timeOrder=32, stripOrder=128,
+                checks=shutter_checks(bands, cases, order=32, spatial=128, digits=16))
 
 def make_grid():
     data = {'utc': T0.date().isoformat(), 'start': START, 'step': STEP, 'count': COUNT,
@@ -422,8 +440,16 @@ def main():
     parser.add_argument('--out', type=Path, default=Path('eclipse-rebuilt'))
     parser.add_argument('--horizons', action='store_true')
     parser.add_argument('--landing', action='store_true')
+    parser.add_argument('--contact-checks', action='store_true',
+                        help='Only recompute the short illuminated intervals, offline')
     args = parser.parse_args()
     cache, out = args.cache, args.out
+    if args.contact_checks:
+        if args.landing or args.horizons:
+            parser.error('Run --contact-checks separately from --landing and --horizons.')
+        for name in [Path(path).name for path in KERNELS] + ['hsrs.nc']:
+            if not (cache/name).is_file():
+                parser.error('Missing offline input: ' + name)
     cache.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     for path, digest in KERNELS.items():
@@ -433,6 +459,9 @@ def main():
         (out/name).write_bytes(raw)
         print(sha256(raw).hexdigest(), name, len(raw))
     try:
+        if args.contact_checks:
+            write('contact-exposure.json', contact_checks(spectrum(cache)))
+            return
         write('skies.json', {**make_grid(), 'bands': spectrum(cache)})
         write('checks.json', {**verify_grid(), 'shutters': shutter_checks(spectrum(cache))})
         if args.landing:

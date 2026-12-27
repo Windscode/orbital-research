@@ -1,29 +1,90 @@
 import AssetDownload from './AssetDownload';
-import {useEffect,useRef,useState} from 'react';
-import {ArrowDownToLine,ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,Expand,Image as ImageIcon,X,ZoomIn,ZoomOut} from 'lucide-react';
+import {useLayoutEffect,useRef,useState} from 'react';
+import {ArrowDownToLine,ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,Expand,Image as ImageIcon,ZoomIn,ZoomOut} from 'lucide-react';
 import type {ResearchMedia} from './media';
-import {conceptImage,mediaItems,vehicleImages} from './media';
+import {conceptImage,vehicleImages} from './media';
 import type {Vehicle} from './types';
 import {exposure,publication} from './missionArchive/dates';
 
 import {useMediaViewer} from './MediaContext';
 export {useMediaViewer} from './MediaContext';
-export function ArchiveDialog({item,collection,onClose}:{item:ResearchMedia;collection?:ResearchMedia[];onClose:()=>void}){
-  const [id,setId]=useState(item.id);
-  useEffect(()=>setId(item.id),[item.id]);
-  return <MediaViewer viewer={{id,items:collection?.length?collection:mediaItems}} onChange={setId} onClose={onClose}/>;
-}
-function MediaViewer({viewer,onChange,onClose}:{viewer:{id:string;items:ResearchMedia[]};onChange:(id:string)=>void;onClose:()=>void}){
-  const ref=useRef<HTMLDialogElement>(null),stage=useRef<HTMLDivElement>(null),[zoom,setZoom]=useState(false);
-  const index=Math.max(0,viewer.items.findIndex(m=>m.id===viewer.id)),item=viewer.items[index];
-  const taken=exposure(item),released=publication(item);
-  useEffect(()=>{ref.current?.showModal();const original=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=original;};},[]);
-  useEffect(()=>{setZoom(false);stage.current?.scrollTo({top:0,left:0});},[item.id]);
-  const change=(offset:number)=>onChange(viewer.items[(index+offset+viewer.items.length)%viewer.items.length].id);
-  return <dialog ref={ref} className="media-lightbox" aria-label={`影像详情：${item.title}`} onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===ref.current)onClose();}} onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();change(1);}if(e.key==='ArrowLeft'){e.preventDefault();change(-1);}}}>
-    <header><span><ImageIcon size={16}/> ORBITAL / VISUAL ARCHIVE</span><div><span className="mono">{String(index+1).padStart(2,'0')} / {String(viewer.items.length).padStart(2,'0')}</span><button className="icon-button" aria-label="关闭影像详情" onClick={onClose}><X size={23}/></button></div></header>
-    <div className="media-lightbox-layout"><div className="lightbox-image-panel"><div ref={stage} className={`lightbox-image-stage ${zoom?'is-zoomed':''}`}><img src={item.src} alt={item.alt}/></div><div className="lightbox-controls"><button onClick={()=>change(-1)} disabled={viewer.items.length<2} aria-label="上一幅影像"><ChevronLeft size={19}/></button><span>{item.kind}</span><button onClick={()=>setZoom(!zoom)} aria-label={zoom?'适应画面':'放大影像'}>{zoom?<ZoomOut size={18}/>:<ZoomIn size={18}/>}<span>{zoom?'适应画面':'放大细节'}</span></button><button onClick={()=>change(1)} disabled={viewer.items.length<2} aria-label="下一幅影像"><ChevronRight size={19}/></button></div></div>
-    <aside className="lightbox-notes"><span className={`media-kind kind-${item.kind==='生成概念'?'concept':item.kind==='原理图解'?'diagram':'archive'}`}>{item.kind}</span><h2>{item.title}</h2><p className="lightbox-caption">{item.caption}</p>
+
+export function ArchiveImage({ item, change, canNavigate }: {
+  item: ResearchMedia
+  change: (offset: number) => void
+  canNavigate: boolean
+}) {
+  const layout = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const notes = useRef<HTMLElement>(null)
+  const [zoom, setZoom] = useState(false)
+  const [imageState, setImageState] = useState<'loading' | 'loaded' | 'failed'>('loading')
+  const taken = exposure(item), released = publication(item)
+  useLayoutEffect(() => {
+    setZoom(false)
+    setImageState('loading')
+    layout.current?.scrollTo({ top: 0 })
+    stage.current?.scrollTo({ top: 0, left: 0 })
+    notes.current?.scrollTo({ top: 0 })
+  }, [item.id])
+
+  return (
+    <div className="media-lightbox-layout" ref={layout}>
+      <div className="lightbox-image-panel">
+        <div
+          ref={stage}
+          className={'lightbox-image-stage' + (zoom ? ' is-zoomed' : '')}
+          tabIndex={zoom ? 0 : -1}
+          role="region"
+          aria-label={zoom ? '放大的影像，可用方向键平移' : '影像画面'}
+          onKeyDown={(e) => {
+            if (zoom && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) e.stopPropagation()
+          }}
+        >
+          {imageState === 'failed' ? (
+            <div className="preview-failure">
+              <p role="alert">图像未能载入。说明和资料来源仍可查看。</p>
+              <button type="button" onClick={() => {
+                stage.current?.focus()
+                setImageState('loading')
+              }}>重试载入图像</button>
+            </div>
+          ) : (
+            <>
+              {imageState === 'loading' && <span className="preview-reading" role="status">正在读取图像…</span>}
+              <img
+                key={item.id}
+                src={item.src}
+                alt={item.alt}
+                onLoad={() => setImageState('loaded')}
+                onError={() => {
+                  setZoom(false)
+                  setImageState('failed')
+                }}
+              />
+            </>
+          )}
+        </div>
+        <div className="lightbox-controls">
+          <button type="button" onClick={() => change(-1)} disabled={!canNavigate} aria-label="上一幅影像">
+            <ChevronLeft size={19} />
+          </button>
+          <span>{item.kind}</span>
+          <button
+            type="button"
+            disabled={imageState === 'failed'}
+            onClick={() => setZoom(!zoom)}
+            aria-label={zoom ? '适应画面' : '放大影像'}
+          >
+            {zoom ? <ZoomOut size={18} /> : <ZoomIn size={18} />}
+            <span>{zoom ? '适应画面' : '放大细节'}</span>
+          </button>
+          <button type="button" onClick={() => change(1)} disabled={!canNavigate} aria-label="下一幅影像">
+            <ChevronRight size={19} />
+          </button>
+        </div>
+      </div>
+      <aside ref={notes} className="lightbox-notes"><span className={`media-kind kind-${item.kind==='生成概念'?'concept':item.kind==='原理图解'?'diagram':'archive'}`}>{item.kind}</span><h2>{item.title}</h2><p className="lightbox-caption">{item.caption}</p>
       <dl>
         {item.instrument&&<><dt>任务与设备</dt><dd>{item.instrument}</dd></>}
         {item.sourceTitle&&<><dt>原题</dt><dd lang="en">{item.sourceTitle}</dd></>}
@@ -34,8 +95,9 @@ function MediaViewer({viewer,onChange,onClose}:{viewer:{id:string;items:Research
         <dt>资料核查</dt><dd>{item.verifiedOn}</dd>
         <dt>使用与理解边界</dt><dd>{item.licenseNote}</dd>
       </dl>
-      <div className="lightbox-links">{item.sourceUrl&&<a href={item.sourceUrl} target="_blank" rel="noreferrer">阅读图像原始资料<ArrowUpRight size={15}/></a>}{item.rightsUrl&&<a href={item.rightsUrl} target="_blank" rel="noreferrer">查看媒体使用规则<ArrowUpRight size={15}/></a>}<AssetDownload href={item.src}><ArrowDownToLine size={15}/>下载本站所存图像</AssetDownload></div><p className="lightbox-keyboard">← → 切换影像　·　Esc 返回阅读</p></aside></div>
-  </dialog>;
+      <div className="lightbox-links">{item.sourceUrl&&<a href={item.sourceUrl} target="_blank" rel="noreferrer">阅读图像原始资料<ArrowUpRight size={15}/></a>}{item.rightsUrl&&<a href={item.rightsUrl} target="_blank" rel="noreferrer">查看媒体使用规则<ArrowUpRight size={15}/></a>}<AssetDownload href={item.src}><ArrowDownToLine size={15}/>下载本站所存图像</AssetDownload></div><p className="lightbox-keyboard">← → 切换影像　·　Esc 返回阅读</p></aside>
+    </div>
+  )
 }
 export function MediaFigure({item,compact=false,collection}:{item:ResearchMedia;compact?:boolean;collection?:ResearchMedia[]}){
   const open=useMediaViewer();

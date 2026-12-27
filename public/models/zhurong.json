@@ -273,5 +273,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://doi.org/10.1093/nsr/nwaf505"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "以车轮外径 300 mm 和宽度 200 mm 核对，长度换为米。",
+    "limit": "轮刺、集热窗与相机基线的定义各异。不能用几何外框代替相机投影中心距。",
+    "builder": "src/chinaMars/zhurong.ts",
+    "sourceTitle": "曹洪涛等 · 祝融号火星车前进越障性能试验与分析",
+    "sourceUrl": "https://doi.org/10.3901/JME.2023.18.294",
+    "configuration": "乌托邦平原巡视 · 六轮着地，四翼展开，成分探测仪指向车载标样"
+  }
 }

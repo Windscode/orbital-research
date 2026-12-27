@@ -14,6 +14,13 @@ import {
 import type { KnowledgeGraphData } from './types'
 import type { LessonCard, LessonDirectory } from './directoryData'
 import { directoryThumbnail } from './directoryData'
+import {
+  notesPerPage,
+  browsePage,
+  libraryAddress,
+  chartAddress,
+  sliceMatches,
+} from './knowledgeBrowse'
 import { plates, plateImage } from './lessonPlates'
 import { cachedResource } from './cachedResource'
 import { useOptionalResource } from './useOptionalResource'
@@ -23,7 +30,9 @@ import './knowledge-directory.css'
 import './reading-room.css'
 
 const KnowledgeMap = lazy(() => import('./KnowledgeMap'))
-const corpus = cachedResource(async () => (await import('virtual:orbital-lesson-terms')).default)
+const corpus = cachedResource(
+  async () => (await import('virtual:orbital-lesson-terms')).default,
+)
 type Props = {
   lessons: LessonCard[]
   domains: LessonDirectory['domains']
@@ -36,13 +45,6 @@ type Props = {
   children: React.ReactNode
 }
 const getHash = () => new URLSearchParams(location.hash.split('?')[1])
-function libraryAddress(field: string, q: string, page = 1) {
-  const p = new URLSearchParams()
-  if (field !== '全部') p.set('field', field)
-  if (q) p.set('q', q)
-  if (page > 1) p.set('page', String(page))
-  return '#/knowledge' + (p.size ? '?' + p : '')
-}
 function ReadingPlate({
   lessons,
   onRead,
@@ -55,7 +57,13 @@ function ReadingPlate({
     note = lessons.find((l) => l.id === p.lesson)
   return (
     <section className="k22-folio" aria-label="实物与方法笔记">
-      <header className="room-folio-label"><span>本期图版</span><span>{String(active+1).padStart(2,'0')} / {String(plates.length).padStart(2,'0')}</span></header>
+      <header className="room-folio-label">
+        <span>本期图版</span>
+        <span>
+          {String(active + 1).padStart(2, '0')} /{' '}
+          {String(plates.length).padStart(2, '0')}
+        </span>
+      </header>
       <div className="k22-feature">
         <figure>
           <img
@@ -90,7 +98,11 @@ function ReadingPlate({
             aria-pressed={i === active}
             onClick={() => setActive(i)}
           >
-            <img src={assetUrl(directoryThumbnail(plateImage(v.image)))} alt="" loading="lazy" />
+            <img
+              src={assetUrl(directoryThumbnail(plateImage(v.image)))}
+              alt=""
+              loading="lazy"
+            />
             <span>
               <small>{v.label}</small>
               <b>{v.instrument}</b>
@@ -126,13 +138,7 @@ export default function KnowledgeDirectory({
   const graphMode = params.get('view') === 'graph',
     libraryRef = useRef<HTMLElement>(null)
   const fieldObj = domains.find((d) => d.label === field)
-  const text = useOptionalResource(corpus, !graphMode && !!q.trim())
-  const graphHref =
-    '#/knowledge?view=graph' +
-    (fieldObj
-      ? '&domain=' + fieldObj.id + '&libraryField=' + encodeURIComponent(field)
-      : '') +
-    (q ? '&libraryQuery=' + encodeURIComponent(q) : '')
+  const text = useOptionalResource(corpus, !!q.trim())
   function update(nextField: string, query: string, page = 1, replace = false) {
     const href = libraryAddress(nextField, query, page)
     if (location.hash === href) return
@@ -161,13 +167,11 @@ export default function KnowledgeDirectory({
       ),
     [entries, field, q],
   )
-  const pageSize = 12,
-    totalPages = Math.max(1, Math.ceil(results.length / pageSize)),
-    requested = Number(params.get('page') || 1)
-  const page = Math.min(
-    totalPages,
-    Number.isSafeInteger(requested) && requested > 0 ? requested : 1,
-  )
+  const pageSize = notesPerPage
+  const { page, pages: totalPages } = browsePage(params, results.length)
+  const pageRows = useMemo(() => sliceMatches(results, page), [results, page])
+  const ids = useMemo(() => pageRows.map((r) => r.id), [pageRows])
+  const graphHref = chartAddress(fieldObj, q, page)
   const counts = useMemo(
     () =>
       Object.fromEntries(
@@ -183,15 +187,24 @@ export default function KnowledgeDirectory({
     libraryRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
   return (
-    <div className={'k22-directory content-wrap '+ (graphMode ? 'atlas-edition' : 'library-edition')}>
+    <div
+      className={
+        'k22-directory content-wrap ' +
+        (graphMode ? 'atlas-edition' : 'library-edition')
+      }
+    >
       <header className="k22-header">
         <div>
-          <span>{graphMode ? 'ORBITAL  /  CONCEPT ATLAS' : 'ORBITAL  /  FIELD LIBRARY'}</span>
+          <span>
+            {graphMode
+              ? 'ORBITAL  /  CONCEPT ATLAS'
+              : 'ORBITAL  /  FIELD LIBRARY'}
+          </span>
           <h1>{graphMode ? '知识图谱' : '知识与方法'}</h1>
         </div>
         <div className="k22-tabnav" role="navigation" aria-label="知识浏览方式">
           <a
-            href={libraryAddress(field, q)}
+            href={libraryAddress(field, q, page)}
             aria-current={!graphMode ? 'page' : undefined}
           >
             <BookOpen size={16} />
@@ -204,16 +217,42 @@ export default function KnowledgeDirectory({
         </div>
       </header>
       {graphMode ? (
-        <Suspense fallback={<p>正在读取图谱…</p>}>
+        <Suspense
+          fallback={
+            <p role="status" className="ka-loading">
+              正在读取图谱…
+            </p>
+          }
+        >
           <KnowledgeMap
             graph={graph}
+            library={
+              q.trim()
+                ? {
+                    query: q.trim(),
+                    field: fieldObj?.label,
+                    ids,
+                    page,
+                    pages: totalPages,
+                    total: results.length,
+                    loading: text.loading,
+                    failed: text.failed,
+                    retry: text.retry,
+                  }
+                : undefined
+            }
             lessons={lessons}
             onRead={onRead}
             completed={completed}
           />
         </Suspense>
       ) : (
-        <div className={'room-spread'+(!q && field==='全部' && page===1?'':' room-filtered')}>
+        <div
+          className={
+            'room-spread' +
+            (!q && field === '全部' && page === 1 ? '' : ' room-filtered')
+          }
+        >
           {!q && field === '全部' && page === 1 && (
             <ReadingPlate lessons={lessons} onRead={onRead} />
           )}
@@ -226,7 +265,13 @@ export default function KnowledgeDirectory({
               <div className="k22-index-head">
                 <div>
                   <h2>{field === '全部' ? '方法笔记' : field}</h2>
-                  <span role="status">{text.loading ? '检索中…' : text.failed ? '检索中断' : results.length + ' 篇'}</span>
+                  <span role="status">
+                    {text.loading
+                      ? '检索中…'
+                      : text.failed
+                        ? '检索中断'
+                        : results.length + ' 篇'}
+                  </span>
                 </div>
                 <label>
                   <Search size={16} />
@@ -247,11 +292,27 @@ export default function KnowledgeDirectory({
                 </label>
               </div>
               <div className="room-filter">
-                <label><Filter size={14}/><select aria-label="按研究领域筛选笔记" value={field} onChange={e=>update(e.target.value,q)}>
-                  <option value="全部">全部学科 · {lessons.length}</option>
-                  {domains.map(d=><option key={d.id} value={d.label}>{d.label} · {counts[d.id]}</option>)}
-                </select></label>
-                <a href={graphHref}><Network size={15}/>{field==='全部'?'在星图中浏览':'查看领域关系'}</a>
+                <label>
+                  <Filter size={14} />
+                  <select
+                    aria-label="按研究领域筛选笔记"
+                    value={field}
+                    onChange={(e) => update(e.target.value, q)}
+                  >
+                    <option value="全部">全部学科 · {lessons.length}</option>
+                    {domains.map((d) => (
+                      <option key={d.id} value={d.label}>
+                        {d.label} · {counts[d.id]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <a href={graphHref}>
+                  <Network size={15} />
+                  {q.trim() || field === '全部'
+                    ? '在星图中浏览'
+                    : '查看领域关系'}
+                </a>
               </div>
               {text.failed && (
                 <div className="k22-empty" role="alert">
@@ -259,54 +320,68 @@ export default function KnowledgeDirectory({
                   <button onClick={text.retry}>重试检索</button>
                 </div>
               )}
-              {text.data || !q.trim() ? results
-                .slice((page - 1) * pageSize, page * pageSize)
-                .map((row) => {
-                  const item = row.item
-                  const thumb = item.image
-                  return (
-                    <article key={item.id} className="room-note">
-                      <div>
-                        <div className="k22-note-meta">
-                          <span>{item.category}</span>
-                          <span>
-                            <Clock3 size={12} />
-                            {item.readTime} 分钟
-                          </span>
-                          {completed.includes(item.id) && (
+              {text.data || !q.trim()
+                ? pageRows.map((row) => {
+                    const item = row.item
+                    const thumb = item.image
+                    return (
+                      <article key={item.id} className="room-note">
+                        <div>
+                          <div className="k22-note-meta">
+                            <span>{item.category}</span>
                             <span>
-                              <Check size={12} />
-                              已读
+                              <Clock3 size={12} />
+                              {item.readTime} 分钟
                             </span>
-                          )}
+                            {completed.includes(item.id) && (
+                              <span>
+                                <Check size={12} />
+                                已读
+                              </span>
+                            )}
+                          </div>
+                          <h3>
+                            <button onClick={() => onRead(item)}>
+                              {item.title}
+                            </button>
+                          </h3>
+                          <p>{q ? searchExcerpt(row, q) : item.summary}</p>
                         </div>
-                        <h3>
-                          <button onClick={() => onRead(item)}>
-                            {item.title}
+                        {thumb && (
+                          <button
+                            className="room-thumb"
+                            tabIndex={-1}
+                            aria-label={'阅读' + item.title}
+                            onClick={() => onRead(item)}
+                          >
+                            <img
+                              src={assetUrl(directoryThumbnail(thumb.src))}
+                              alt={thumb.alt}
+                              style={{ objectPosition: thumb.focus }}
+                              loading="lazy"
+                            />
                           </button>
-                        </h3>
-                        <p>{q ? searchExcerpt(row, q) : item.summary}</p>
-                      </div>
-                      {thumb && <button className="room-thumb" tabIndex={-1} aria-label={'阅读'+item.title} onClick={()=>onRead(item)}><img src={assetUrl(directoryThumbnail(thumb.src))} alt={thumb.alt} style={{objectPosition:thumb.focus}} loading="lazy"/></button>}
-                      <button
-                        className="k22-save"
-                        aria-label={
-                          (saved.includes(item.id) ? '取消收藏' : '收藏') +
-                          item.title
-                        }
-                        aria-pressed={saved.includes(item.id)}
-                        onClick={() => toggle(item.id)}
-                      >
-                        <Bookmark
-                          size={16}
-                          fill={
-                            saved.includes(item.id) ? 'currentColor' : 'none'
+                        )}
+                        <button
+                          className="k22-save"
+                          aria-label={
+                            (saved.includes(item.id) ? '取消收藏' : '收藏') +
+                            item.title
                           }
-                        />
-                      </button>
-                    </article>
-                  )
-                }) : null}
+                          aria-pressed={saved.includes(item.id)}
+                          onClick={() => toggle(item.id)}
+                        >
+                          <Bookmark
+                            size={16}
+                            fill={
+                              saved.includes(item.id) ? 'currentColor' : 'none'
+                            }
+                          />
+                        </button>
+                      </article>
+                    )
+                  })
+                : null}
               {!text.loading && !text.failed && !results.length && (
                 <div className="k22-empty">
                   <p>当前领域没有匹配的笔记。</p>

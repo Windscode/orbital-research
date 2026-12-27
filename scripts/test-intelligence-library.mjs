@@ -10,7 +10,7 @@ for(const s of sources){
  for(const key of ['name','description','cadence','accessNote'])assert.ok(typeof s[key]==='string'&&s[key].trim().length>0,`${s.id}.${key}`);
  for(const key of ['region','language','topics','whatToLookFor','queryExamples','checks'])assert.ok(Array.isArray(s[key])&&s[key].length>0&&s[key].every(x=>typeof x==='string'&&x.trim()),`${s.id}.${key}`);
  assert.ok(['official','research','release','reporting','index'].includes(s.evidenceRole));assert.ok(['active','archive','review'].includes(s.status));
- assert.ok(['page-read','search-result','access-limited'].includes(s.verification.method));assert.ok(s.verification.note.length>10);verification[s.verification.method]=(verification[s.verification.method]||0)+1;
+ assert.ok(['page-read','index-read','search-result','access-limited','title-only','form-only','not-retrieved'].includes(s.verification.method));assert.ok(s.verification.note.length>10);verification[s.verification.method]=(verification[s.verification.method]||0)+1;
  assert.match(s.reviewedOn,/^\d{4}-\d{2}-\d{2}$/);assert.ok(s.reviewedOn<=maintenance.reviewedOn);
  for(const key of ['feedUrl','searchUrl'])if(s[key])assert.equal(new URL(s[key]).protocol,'https:');
 }
@@ -30,7 +30,7 @@ assert.equal(match('https://sample.org/news/item',nested)?.id,'news');assert.equ
 assert.deepEqual(parseSourceWatchlist('{'),[]);assert.deepEqual(parseSourceWatchlist('{}'),[]);assert.deepEqual(parseSourceWatchlist('["nasa-news","nasa-news","missing",2]'),['nasa-news']);
 for(const b of briefings)for(const id of b.sourceIds||[])assert.ok(ids.has(id),`${b.id}: unknown source ID ${id}`);
 for(const s of sources)for(const b of sourceBriefings(s.id,briefings))assert.ok(b.sourceIds?.includes(s.id)||[b.source,...(b.additionalSources||[])].some(x=>match(x.url)?.id===s.id));
-assert.equal(sources.find(s=>s.id==='orbital-index').status,'archive');assert.equal(sources.find(s=>s.id==='ecss').status,'review');
+assert.equal(sources.find(s=>s.id==='orbital-index').status,'archive');assert.equal(sources.find(s=>s.id==='ecss').status,'active');
 for(const [id,url] of [['swedish-national-data-service','https://researchdata.se/en/catalogue/dataset/2024-442/3'],['swedish-space-physics','https://www.irf.se/en/aktuellt/2025/06-30-svenskt-rymdinstrument-har-upptackt-ny-partikeltyp-pa-manen/']]){
  assert.equal(match(url)?.id,id);
  assert.ok(sourceBriefings(id,briefings).some(b=>b.id==='change6-nils-ions'));

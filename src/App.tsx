@@ -1,3 +1,4 @@
+import LoadBoundary from './LoadBoundary'
 import { followInline } from './inlineTarget'
 import Navigation, { Identity, navItems } from './Navigation'
 import { studyAt } from './studyCatalog'
@@ -18,6 +19,7 @@ import {
   Bookmark,
   Box,
   Check,
+  Compass,
   Orbit,
   X,
 } from 'lucide-react'
@@ -140,10 +142,67 @@ function Modal({
         if (e.target === ref.current) onClose()
       }}
     >
-      <div className="modal-inner">{children}</div>
+      <div className="modal-inner">
+        <LoadBoundary scope="dialog" onClose={onClose}>
+          {children}
+        </LoadBoundary>
+      </div>
     </dialog>
   )
 }
+// Keep the mobile menu dismissible and focused before its links arrive.
+function StationMenu({ close, trigger }: {
+  close: () => void
+  trigger: HTMLElement | null
+}) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const dialog = ref.current
+    if (!dialog) return
+    const previous = document.body.style.overflow
+    dialog.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      dialog.close()
+      document.body.style.overflow = previous
+      if (trigger?.isConnected && !document.querySelector('dialog[open]'))
+        trigger.focus({ preventScroll: true })
+    }
+  }, [trigger])
+  return (
+    <dialog
+      ref={ref}
+      id="station-index"
+      className="station-index"
+      aria-labelledby="station-title"
+      onCancel={(event) => {
+        event.preventDefault()
+        close()
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close()
+      }}
+    >
+      <div className="station-panel">
+        <header>
+          <div>
+            <Compass size={21} />
+            <h2 id="station-title">站点索引</h2>
+          </div>
+          <button type="button" aria-label="关闭导航" onClick={close}>
+            <X size={20} />
+          </button>
+        </header>
+        <LoadBoundary scope="menu" onClose={close}>
+          <Suspense fallback={<p role="status">正在打开目录…</p>}>
+            <StationIndex close={close} />
+          </Suspense>
+        </LoadBoundary>
+      </div>
+    </dialog>
+  )
+}
+
 function PageHeading({
   index,
   kicker,
@@ -199,6 +258,7 @@ export default function App() {
 
   const [menuOpen, setMenuOpen] = useState(false)
   const mobileToggle = useRef<HTMLButtonElement>(null)
+  const captureVisit = useRef<(() => void) | null>(null)
   const [detail, setDetailState] = useState<Detail | null>(detailFromLocation)
   const study = useStudyRecords()
   const currentPage = useRef(route())
@@ -229,6 +289,7 @@ export default function App() {
         : 0
       const depth =
         Number.isInteger(previous) && previous > 0 ? previous + 1 : 1
+      captureVisit.current?.()
       rememberReadingPlace()
       const address = new URLSearchParams(location.hash.split('?')[1])
       const from = address.has('read')
@@ -333,6 +394,10 @@ export default function App() {
   }
   useEffect(() => {
     const change = () => {
+      // A child can push a local filter without updating currentHash. Even
+      // when Back reaches that same hash, dismiss transient foreground UI.
+      setMenuOpen(false)
+      setSearchOpen(false)
       if (currentHash.current === location.hash && !pendingReaderClose.current)
         return
       const wasEdition = new URLSearchParams(
@@ -350,8 +415,6 @@ export default function App() {
       setLocationVersion((n) => n + 1)
       const next = route()
       setPage(next)
-      setMenuOpen(false)
-      setSearchOpen(false)
       setDetailState(closing ? null : detailFromLocation(catalog.data))
       if (
         currentPage.current !== next ||
@@ -383,6 +446,9 @@ export default function App() {
     activeStudy?.title ||
     navItems.find((n) => n.id === page)?.label ||
     '轨研'
+  // A pending overlay would otherwise reuse the page title and replace
+  // the instrument visit in the log before the reader's own title arrives.
+  const visitReady = requestedRead ? !!readerTitle : requestedModel ? !!modelVehicle : pageReady
   useEffect(() => {
     document.title = pageTitle + ' · ORBITAL 航天仿真研究站'
   }, [pageTitle])
@@ -425,6 +491,7 @@ export default function App() {
     cabin?: string,
     spot?: string,
   ) => {
+    captureVisit.current?.()
     rememberReadingPlace()
     const hash = modelAddress(location.hash, v.id, part, assembly, cabin, spot)
     if (location.hash !== hash)
@@ -462,6 +529,7 @@ export default function App() {
       history.back()
       return
     }
+    captureVisit.current?.()
     const hash = modelAddress(location.hash)
     history.replaceState(history.state, '', hash)
     currentHash.current = hash
@@ -509,156 +577,160 @@ export default function App() {
         onMenu={() => setMenuOpen(true)}
       />
       {menuOpen && (
-        <Suspense fallback={null}>
-          <StationIndex
-            returnFocus={mobileToggle.current}
-            close={() => setMenuOpen(false)}
-          />
-        </Suspense>
+        <StationMenu trigger={mobileToggle.current} close={() => setMenuOpen(false)} />
       )}
 
       <main id="main-content" data-section={page} tabIndex={-1}>
-        <Suspense fallback={<CatalogStatus />}>
-          {!pageReady && (
-            <CatalogStatus
-              error={catalog.pageStatus === 'error'}
-              onRetry={catalog.retry}
-            />
-          )}
-          {page === 'home' && (
-            <HomePage
-              briefings={homeHeadlines}
-              onSearch={() => openSearch()}
-              archive={
-                researchParams.has('edition') || researchParams.has('exposure')
-              }
-            />
-          )}
-
-          {pageReady && page === 'research' && (
-            <ResearchWorkspace
-              saved={saved}
-              toggleSaved={toggleSaved}
-              catalog={catalog.data}
-              onRead={setDetail}
-              completed={catalog.data.routeLinks.lessons
-                .filter((l) => study.entries[l.id]?.completed)
-                .map((l) => l.id)}
-            />
-          )}
-          {pageReady && page === 'knowledge' && (
-            <KnowledgeDirectory
-              lessons={lessons}
-              domains={domains}
-              edgeCount={edgeCount}
-              graph={knowledgeGraph}
-              saved={saved}
-              toggle={toggleSaved}
-              onRead={(item) => setDetail({ kind: 'lesson', item })}
-              completed={lessons
-                .filter((l) => study.entries[l.id]?.completed)
-                .map((l) => l.id)}
-            >
-              <StudyProgress
-                total={lessons.length}
-                completed={
-                  lessons.filter((l) => study.entries[l.id]?.completed).length
+        <LoadBoundary scope="page" resetKey={page + '/' + locationVersion}>
+          <Suspense fallback={<CatalogStatus />}>
+            {!pageReady && (
+              <CatalogStatus
+                error={catalog.pageStatus === 'error'}
+                onRetry={catalog.retry}
+              />
+            )}
+            {page === 'home' && (
+              <HomePage
+                briefings={homeHeadlines}
+                onSearch={() => openSearch()}
+                archive={
+                  researchParams.has('edition') ||
+                  researchParams.has('exposure')
                 }
-                notes={Object.values(study.entries).filter((entry) => entry.note).length}
-                onExport={study.exportRecords}
               />
-              <StudyArchive
-                entries={study.entries}
-                labels={studyLabels}
-                onRestore={study.restore}
-              />
-            </KnowledgeDirectory>
-          )}
+            )}
 
-          {pageReady && page === 'resources' && (
-            <div className="content-wrap inner-page research-page software-hub-page">
-              <ResearchHub
-                key={programEpoch}
-                workflows={workflows}
-                selectedId={selectedProgram}
-                onSelect={setSelectedProgram}
-                resources={toolIndex}
-                benchTools={benchTools}
-                routeLinks={catalog.data.routeLinks}
+            {pageReady && page === 'research' && (
+              <ResearchWorkspace
+                saved={saved}
+                toggleSaved={toggleSaved}
+                catalog={catalog.data}
                 onRead={setDetail}
+                completed={catalog.data.routeLinks.lessons
+                  .filter((l) => study.entries[l.id]?.completed)
+                  .map((l) => l.id)}
+              />
+            )}
+            {pageReady && page === 'knowledge' && (
+              <KnowledgeDirectory
+                lessons={lessons}
+                domains={domains}
+                edgeCount={edgeCount}
+                graph={knowledgeGraph}
                 saved={saved}
                 toggle={toggleSaved}
-                records={study.entries}
-                onUpdate={study.update}
-              />
-            </div>
-          )}
+                onRead={(item) => setDetail({ kind: 'lesson', item })}
+                completed={lessons
+                  .filter((l) => study.entries[l.id]?.completed)
+                  .map((l) => l.id)}
+              >
+                <StudyProgress
+                  total={lessons.length}
+                  completed={
+                    lessons.filter((l) => study.entries[l.id]?.completed).length
+                  }
+                  notes={
+                    Object.values(study.entries).filter((entry) => entry.note)
+                      .length
+                  }
+                  onExport={study.exportRecords}
+                />
+                <StudyArchive
+                  entries={study.entries}
+                  labels={studyLabels}
+                  onRestore={study.restore}
+                />
+              </KnowledgeDirectory>
+            )}
 
-          {pageReady && page === 'intelligence' && (
-            <div className="content-wrap inner-page">
-              <IntelligenceHub
-                briefings={briefings}
-                onRead={(item) => setDetail({ kind: 'briefing', item })}
-                saved={saved}
-                toggle={toggleSaved}
-              />
-            </div>
-          )}
+            {pageReady && page === 'resources' && (
+              <div className="content-wrap inner-page research-page software-hub-page">
+                <ResearchHub
+                  key={programEpoch}
+                  workflows={workflows}
+                  selectedId={selectedProgram}
+                  onSelect={setSelectedProgram}
+                  resources={toolIndex}
+                  benchTools={benchTools}
+                  routeLinks={catalog.data.routeLinks}
+                  onRead={setDetail}
+                  saved={saved}
+                  toggle={toggleSaved}
+                  records={study.entries}
+                  onUpdate={study.update}
+                />
+              </div>
+            )}
 
-          {pageReady && page === 'vehicles' && (
-            <div className="content-wrap inner-page vehicle-gallery-page">
-              <VehicleAtlas
-                onRead={(v) => setDetail({ kind: 'vehicle', item: v })}
-                onModel={openModel}
-                saved={saved}
-                toggle={toggleSaved}
-              />
-            </div>
-          )}
+            {pageReady && page === 'intelligence' && (
+              <div className="content-wrap inner-page">
+                <IntelligenceHub
+                  briefings={briefings}
+                  onRead={(item) => setDetail({ kind: 'briefing', item })}
+                  saved={saved}
+                  toggle={toggleSaved}
+                />
+              </div>
+            )}
 
-          {pageReady && page === 'images' && (
-            <div className="content-wrap inner-page visual-library-page">
-              <MediaLibrary
-                onVehicle={(id) => setDetail({ kind: 'vehicle', item: { id } })}
-                onLesson={(id) => setDetail({ kind: 'lesson', item: { id } })}
-              />
-            </div>
-          )}
-          {page === 'lab' && (
-            <div className="content-wrap inner-page">
-              <OrbitLab />
-            </div>
-          )}
+            {pageReady && page === 'vehicles' && (
+              <div className="content-wrap inner-page vehicle-gallery-page">
+                <VehicleAtlas
+                  onRead={(v) => setDetail({ kind: 'vehicle', item: v })}
+                  onModel={openModel}
+                  saved={saved}
+                  toggle={toggleSaved}
+                />
+              </div>
+            )}
 
-          {page === 'project' && <ProjectShowcase />}
+            {pageReady && page === 'images' && (
+              <div className="content-wrap inner-page visual-library-page">
+                <MediaLibrary
+                  onVehicle={(id) =>
+                    setDetail({ kind: 'vehicle', item: { id } })
+                  }
+                  onLesson={(id) => setDetail({ kind: 'lesson', item: { id } })}
+                />
+              </div>
+            )}
+            {page === 'lab' && (
+              <div className="content-wrap inner-page">
+                <OrbitLab />
+              </div>
+            )}
 
-          {!navItems.some((n) => n.id === page) && (
-            <div className="content-wrap inner-page">
-              <PageHeading
-                index="404"
-                kicker="OFF TRAJECTORY"
-                title="页面未找到"
-                description="页面地址无效，请从导航或研究总览打开内容。"
-              />
-              <button className="button primary" onClick={() => go('home')}>
-                返回总览
-                <ArrowRight size={17} />
-              </button>
-            </div>
-          )}
-        </Suspense>
+            {page === 'project' && <ProjectShowcase />}
+
+            {!navItems.some((n) => n.id === page) && (
+              <div className="content-wrap inner-page">
+                <PageHeading
+                  index="404"
+                  kicker="OFF TRAJECTORY"
+                  title="页面未找到"
+                  description="页面地址无效，请从导航或研究总览打开内容。"
+                />
+                <button className="button primary" onClick={() => go('home')}>
+                  返回总览
+                  <ArrowRight size={17} />
+                </button>
+              </div>
+            )}
+          </Suspense>
+        </LoadBoundary>
       </main>
       <ReadingConnections
+        capture={captureVisit}
         page={page}
         study={activeStudy?.id}
         href={location.hash || '#/home'}
         title={
-          readerTitle ||
-          (modelVehicle ? modelVehicle.name + ' 三维构型' : null) ||
-          (researchParams.has('bench')
-            ? (benchTools.find((r) => r.id === researchParams.get('bench'))
-                ?.title || '工程软件') + ' 实例'
-            : pageTitle)
+          !visitReady
+            ? ''
+            : !requestedRead && !requestedModel && page === 'resources' && researchParams.has('bench')
+              ? (benchTools.find((r) => r.id === researchParams.get('bench'))
+                  ?.title || '工程软件') + ' 实例'
+              : pageTitle
         }
       />
       <footer className="site-footer" onClick={followFooterLink}>
@@ -674,10 +746,7 @@ export default function App() {
               <ArrowUpRight size={13} />
             </button>
           </div>
-          <button
-            className="back-top"
-            onClick={() => focusPageStart(true)}
-          >
+          <button className="back-top" onClick={() => focusPageStart(true)}>
             回到顶部 <ArrowUpRight size={14} />
           </button>
         </div>
@@ -829,7 +898,11 @@ export default function App() {
       {detail &&
         (detail.kind === 'about' || catalog.readerStatus === 'ready') && (
           <Modal
-            key={detail.kind === 'about' ? 'about' : `reader/${detail.kind}/${detail.item.id}`}
+            key={
+              detail.kind === 'about'
+                ? 'about'
+                : `reader/${detail.kind}/${detail.item.id}`
+            }
             onClose={() => setDetail(null)}
             label={detail.kind === 'about' ? '关于本站' : '研究详情'}
             className="reader-modal"
@@ -903,7 +976,10 @@ export default function App() {
                     await navigator.clipboard.writeText(link)
                     flash('条目链接已复制')
                   } catch {
-                    window.prompt('浏览器未允许写入剪贴板，请手动复制条目链接', link)
+                    window.prompt(
+                      '浏览器未允许写入剪贴板，请手动复制条目链接',
+                      link,
+                    )
                   }
                 }}
               >
@@ -944,13 +1020,21 @@ function CatalogStatus({
       <h2>{error ? '资料暂时未能加载' : '正在打开研究资料'}</h2>
       <p>
         {error
-          ? '请检查网络连接并重试；若网站刚更新，也可刷新页面。已有笔记仍保留在当前浏览器。'
+          ? '请检查网络连接并重试。如果网站刚更新，可重新载入当前地址。刷新前请保存输入。'
           : '按需加载当前工作区所需的内容。'}
       </p>
       {error && (
-        <button className="button secondary" onClick={onRetry}>
-          重试加载
-        </button>
+        <div className="recovery-actions">
+          <button className="button secondary" onClick={onRetry}>
+            重试加载
+          </button>
+          <button
+            className="button secondary"
+            onClick={() => location.reload()}
+          >
+            重新载入当前地址
+          </button>
+        </div>
       )}
     </div>
   )

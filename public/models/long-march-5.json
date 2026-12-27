@@ -106,5 +106,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.14042478497454802 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.14042478497454802,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 56.97 m。换算时将模型长度乘以 56.97 再除以 8。",
+    "limit": "按 56.97 m 基线构型绘制，不适用于长征五号 B 等不同上面级构型。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "中国航天科技集团 · 长征五号基线参数",
+    "sourceUrl": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html",
+    "configuration": "长征五号 · 56.97 m 标准罩基线 · 两级芯级与四枚液体助推器"
+  }
 }

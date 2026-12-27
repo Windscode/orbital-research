@@ -381,5 +381,16 @@
       "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=24",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "着陆器铝箱长边约 1.09 m，落地后的模型坐标按米保留。",
+    "limit": "支腿已压缩。脚垫与采样臂随地形和日期而变。",
+    "builder": "src/viking/lander.ts",
+    "sourceTitle": "NASA · Viking Encounter Press Kit，第 94 页，平台侧梁和箱深",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97",
+    "configuration": "维京一号 · 落地后的硬件，叠合第 280 日采样和第 318 日测距姿态"
+  }
 }

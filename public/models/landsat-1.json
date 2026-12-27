@@ -5,35 +5,55 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "landsat-1",
-    "configuration": "早期陆地观测构型；双翼、MSS 与 RBV",
-    "reviewedOn": "2026-10-26",
+    "configuration": "ERTS-1 在轨展开示意，双翼、三台 RBV 与一台 MSS",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "复核 Nimbus 衍生平台与对地仪器组合",
-      "记录 NASA 与既有资料关于姿控推进工质的口径差异"
+      "将原箱形主体分为姿控箱、开放桁架和仪器环",
+      "按 USGS 与 NASA 1977 年资料校正双翼展开总宽，并列出历史表的不同记录",
+      "区分 MSS 扫描窗口与三台 RBV 的对地孔口，保留姿控工质的资料差异"
     ],
     "features": [
       {
         "title": "Nimbus 衍生平台",
-        "detail": "NASA 说明其为 Nimbus 4 改型，三轴姿控平台与对地载荷相互区分。",
+        "detail": "NASA 称该星改自 Nimbus 4。沿竖向依次可见姿控箱、桁架和对地载荷所在的仪器环。",
         "partId": "body",
         "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
       },
       {
+        "title": "按仪器环检查比例",
+        "detail": "下部环直径约 1.5 m，高约 0.3 m。把它当作尺子，展开双翼的总宽约等于 2.67 个环直径。",
+        "partId": "body",
+        "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+      },
+      {
+        "title": "从一侧翼尖量到另一侧",
+        "detail": "USGS 和 NASA 附录 A 均列约 4 m。这个宽度包含中间平台和转轴，不能把 4 m 平分给两块电池板。",
+        "partId": "solar",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19770079550/downloads/19770079550.pdf#page=74"
+      },
+      {
+        "title": "桁架和周向安装格",
+        "detail": "上箱伸出的转轴连接双翼，下环周围依照 1970 年设计说明标示 18 个安装格。设计说明不能证明飞行件每个格子的实际用途。",
+        "partId": "frame",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19700025139/downloads/19700025139.pdf?attachment=true#page=42"
+      },
+      {
         "title": "MSS 与三相机 RBV",
-        "detail": "MSS 扫描和 RBV 三台相机是不同采样机制，模型保留分开的仪器区域。",
+        "detail": "圆筒对应三台 RBV 相机。长方形窗口对应另一台仪器 MSS，它以扫描方式取得四个波段的数据。",
         "partId": "instruments",
         "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
       },
       {
-        "title": "反作用轮与姿控",
-        "detail": "NASA 页面列出四个反作用轮及 freon gas 推进；既有肼系统说法需要继续核对。",
+        "title": "四个反作用轮",
+        "detail": "USGS 列出四个反作用轮和三个肼推力器。可拆开查看数量，轮轴夹角只为分辨各轮，不用于解算力矩。",
         "partId": "avionics",
-        "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
+        "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
       }
     ],
     "uncertainties": [
-      "USGS 旧构型页本次抓取超时，保留已有引用而不声称重新读到正文。",
-      "姿控工质资料存在差异；模型喷口数量和贮箱形状不能作为鉴定依据。"
+      "NASA 历史表 4-162 的 Landsat 1 行给出 3.4 m 展开跨度，与采用的 4 m 相差 0.6 m。未见足以确定差异原因的量取说明。",
+      "1970 年设计说明只支持相对结构。翼板长宽、转轴相位、支杆数量、光学处方以及喷口和天线位置均未按飞行安装图复原。",
+      "USGS 与 NASA 记录的质量有 815、941 和 953 kg 三种。USGS 的肼推力器与 NASA 任务页的 freon 气体姿控也需分别查证。"
     ],
     "sources": [
       {
@@ -41,60 +61,87 @@
         "url": "https://science.nasa.gov/mission/landsat-1/"
       },
       {
-        "title": "USGS · Landsat 1 历史构型（本次抓取超时，保留既有档案来源）",
+        "title": "USGS · Landsat 1 平台、姿控与双翼",
         "url": "https://www.usgs.gov/landsat-missions/landsat-1"
+      },
+      {
+        "title": "NASA NTRS · Landsat 1 / 2 总体参数，1977 年附录 A",
+        "url": "https://ntrs.nasa.gov/api/citations/19770079550/downloads/19770079550.pdf#page=74"
+      },
+      {
+        "title": "USGS Circular 693 · ERTS-1 仪器环与载荷，Description (ERTS-1)",
+        "url": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+      },
+      {
+        "title": "NASA NTRS · 1970 年 ERTS 设计说明，§2.3.1",
+        "url": "https://ntrs.nasa.gov/api/citations/19700025139/downloads/19700025139.pdf?attachment=true#page=42"
+      },
+      {
+        "title": "NASA Historical Data Book · Vol. III 表 4-162，Landsat 1",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table4.162.htm"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "卫星平台",
-      "description": "依据公开总体包络示意早期陆地观测平台。",
+      "name": "姿控箱与仪器环",
+      "description": "上部矩形姿控箱和下部仪器环由桁架连接。仪器环直径约 1.5 m，高约 0.3 m。箱体比例与周向面板参照早期设计示意。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
+      "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
     },
     {
       "id": "solar",
       "name": "双太阳翼",
-      "description": "展开端到端约 4 m；面板网格与铰链细节为示意。",
+      "description": "USGS 和 NASA 1977 年附录均给出双翼展开约 4 m。沿共同转轴量两端，相机投影宽度会随视角缩短。板片弦长、单轴转角与网格为示意。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
     },
     {
       "id": "instruments",
       "name": "MSS 与 RBV",
-      "description": "分别表示扫描仪和相机，不将仪器孔径反推为焦距。",
+      "description": "向下看地球的一侧并列三台 RBV 相机，另有一台四波段 MSS。三个圆筒表示相机，矩形窗口内的斜面表示扫描镜。窗口尺寸和光路为示意。",
       "evidence": "工程示意",
       "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
     },
     {
       "id": "antenna",
       "name": "通信天线",
-      "description": "S 波段与 VHF 功能示意，尺寸和波束并未复原。",
+      "description": "下部的杆状和短筒状构件分别标识 VHF 与 S 波段通信。这里只区分两种功能，不能按外形推断飞行天线数量、方向图或增益。",
       "evidence": "工程示意",
       "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
     },
     {
       "id": "propulsion",
-      "name": "姿控气体推进功能区",
-      "description": "NASA 任务页面记载以地平仪、太阳传感器和 freon 气体推进系统实现三轴稳定。此处喷口数量、方向和贮罐位置未由安装图验证。",
+      "name": "推进功能区",
+      "description": "按 USGS 所列的三台推力器设置三个示意喷口。NASA 任务页另提及 freon 气体姿控，安装图与工质分工均待核实。",
       "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
+      "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
     },
     {
       "id": "avionics",
-      "name": "姿态与数据电子学",
-      "description": "反作用轮、控制和数据处理功能区。",
+      "name": "反作用轮与记录设备",
+      "description": "移开蒙皮可见四个反作用轮和下方两台录像机、两台接收机。设备数见公开清单，轮轴方向和设备占位由本站示意。",
       "evidence": "工程示意",
       "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
     },
     {
       "id": "frame",
-      "name": "设备承载结构",
-      "description": "仅作相对布局与拆分演示。",
+      "name": "桁架与安装板",
+      "description": "1970 年设计说明将上方姿控箱与下部环体用桁架连接。模型保留开放空间，杆数、截面、拉撑方向和线束路径为示意。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19700025139/downloads/19700025139.pdf?attachment=true#page=42"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "下部仪器环直径 1.5 m、高 0.3 m，展开总宽按约 4 m。",
+    "limit": "NASA 历史表另记 3.4 m。翼板弦长、单轴转角和桁架细节为示意。",
+    "builder": "src/landsatModel.ts",
+    "sourceTitle": "USGS Circular 693 · ERTS-1 仪器环与载荷，Description (ERTS-1)",
+    "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30",
+    "configuration": "ERTS-1 在轨展开示意，双翼、三台 RBV 与一台 MSS"
+  }
 }

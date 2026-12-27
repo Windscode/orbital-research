@@ -186,5 +186,16 @@
       "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01268-9",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "双翼总展长按约 15 m，单翼直径约 4.7 m。",
+    "limit": "安装布局部分参考展品，显示轴不代表飞行坐标，采样臂姿态仅示意。",
+    "builder": "src/tianwen2Model.ts",
+    "sourceTitle": "湖南省国防动员办公室转载 · 整器翼展与质量概数",
+    "sourceUrl": "https://gdb.hunan.gov.cn/hnsgfb/gdb0gfdy09xyxz/202506/t20250606_33693064.html",
+    "configuration": "2016 HO3 触碰采样方案 · 双翼展开，激励采样头伸出，返回舱在位"
+  }
 }

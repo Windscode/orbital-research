@@ -1,12 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Box, Film, Images } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import { currentExposure, exposureHref } from './bennuData'
 import film from '../research/cover-bootstrap.json'
 import ObservatoryCover from './ObservatoryCover'
+import Darkroom from './BennuDarkroom'
 import './bennu-edition.css'
-
-const Darkroom = lazy(() => import('./BennuDarkroom'))
 
 export default function BennuEdition() {
   const [hash, setHash] = useState(location.hash)
@@ -21,6 +20,10 @@ export default function BennuEdition() {
   }, [])
   const solar = new URLSearchParams(hash.split('?')[1]).get('edition') === 'soho'
   const frame = currentExposure(hash, film.count)
+  // Opening a record over an exposure uses pushState, which does not dispatch
+  // hashchange. On the app's render, give that dialog the foreground.
+  const live = new URLSearchParams(location.hash.split('?')[1])
+  const covered = !!(live.get('read') || live.get('model'))
   function openExposure(e: React.MouseEvent<HTMLAnchorElement>, index: number) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
@@ -99,20 +102,18 @@ export default function BennuEdition() {
           </div>
         </section>
       )}
-      {frame !== null && (
-        <Suspense fallback={null}>
-          <Darkroom
-            initial={frame}
-            close={() => {
-              if (history.state?.orbitalFilm) {
-                history.back()
-                return
-              }
-              history.replaceState(history.state, '', '#/home?edition=bennu')
-              setHash(location.hash)
-            }}
-          />
-        </Suspense>
+      {frame !== null && !covered && (
+        <Darkroom
+          initial={frame}
+          close={() => {
+            if (history.state?.orbitalFilm) {
+              history.back()
+              return
+            }
+            history.replaceState(history.state, '', '#/home?edition=bennu')
+            setHash(location.hash)
+          }}
+        />
       )}
     </>
   )

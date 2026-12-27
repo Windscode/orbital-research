@@ -329,5 +329,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10546600/content.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "负离子探测器 NILS 以 99 × 167 × 240 mm 外包络换算为米。",
+    "limit": "仪器局部尺寸可核对。整机外廓、翼板分格和紧固件按图示估计。",
+    "builder": "src/change6/lander.ts",
+    "sourceTitle": "Canu-Blot 等 · NILS 仪器结构、坐标与实验室标定，图 4、6–8",
+    "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w",
+    "configuration": "月背采样期间的着陆器与上升器 · 表取、钻取及月面科学载荷"
+  }
 }

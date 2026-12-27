@@ -268,5 +268,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=23"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.55 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "高增益天线主反射面直径 2.1 m。",
+    "limit": "沿反射面口缘量取，避开支架和副反射器。局部壁厚及紧固件为示意。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "NASA / APL · New Horizons发射新闻资料（2005）",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf",
+    "configuration": "新视野号 · 冥王星飞掠期间的观测构型，LORRI 和 SWAP 保护盖打开"
+  }
 }

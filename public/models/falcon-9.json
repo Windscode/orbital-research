@@ -103,5 +103,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.spacex.com/vehicles/falcon-9/"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.11428571428571428 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.11428571428571428,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 70 m。换算时将模型长度乘以 70 再除以 8。",
+    "limit": "按带整流罩的构型定高，不可直接用于搭载龙飞船的组合。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "SpaceX · Falcon User's Guide（文件版 2025-05-09）",
+    "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf",
+    "configuration": "Falcon 9 Block 5 · 标准整流罩 · 一级回收构型"
+  }
 }

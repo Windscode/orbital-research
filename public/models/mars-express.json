@@ -373,5 +373,16 @@
       "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/spk/MEX_ASPERA_STRUCT_V12.BSP",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.24 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.24,
+    "basis": "按结构草案与翼板外缘计算，两翼展开约 11.98 m。",
+    "limit": "MARSIS 天线比太阳翼伸得更远。用全模型外框量不到这段翼展。",
+    "builder": "src/marsExpressModel.ts",
+    "sourceTitle": "ESA SPICE · MEX_SA+Y，四块板的外缘",
+    "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/dsk/MEX_SC_SAPY_V02.BDS",
+    "configuration": "2005 年 6 月 19 日雷达展开构型，另可观察展杆前和两根长臂就位的阶段。"
+  }
 }

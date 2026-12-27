@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { Download } from 'lucide-react'
 import {
@@ -117,6 +118,7 @@ function Raw({
           '照片，点击取样，方向键移动一格，Shift 加速，Home 回到中心'
         }
         onKeyDown={(e) => {
+          if (!canUseNavigationKey(e)) return
           if (e.key === 'Home') {
             e.preventDefault()
             choose(f.width / 2 - 1, 127)

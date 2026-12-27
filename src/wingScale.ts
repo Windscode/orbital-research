@@ -1,5 +1,6 @@
 import first from '../research/fleet-scale-v24.json'
 import more from '../research/fleet-scale-v26.json'
+import calibrated from '../research/fleet-scale-v29.json'
 import viewHeights from '../research/fleet-views-v26.json'
 
 type Datum = { span: number; source: string; url: string }
@@ -10,8 +11,9 @@ type Wing = Datum & {
   measure: string
   feature: string
   corners?: Datum & { description: string }
+  alternate?: Datum & { label: string; located?: boolean }
 }
-export const wings: Wing[] = [...first, ...more]
+export const wings: Wing[] = [...first, ...more, ...calibrated]
 export type Pair = [string, string]
 export type ScaleView = {
   pair: Pair
@@ -23,6 +25,8 @@ export type ScaleView = {
 
 export const presets: [Pair, string][] = [
   [['dawn', 'osiris-rex'], '小行星取样与环绕'],
+  [['landsat-1', 'juice'], '同差 60 cm，比例呢？'],
+  [['maven', 'mro'], '磁强计与翼尖'],
   [['tianzhou', 'tiangong-2'], '空间交会'],
   [['tianwen-2', 'lucy'], '圆形太阳翼'],
   [['mro', 'bepicolombo'], '两种跨度口径'],
@@ -98,7 +102,21 @@ export function layout(view: ScaleView) {
     const width = span[i]
     const start = view.align === 'left' ? 0 : (axis - width) / 2
     const ratio = width / axis
+    // A second published length need not describe the same physical points.
+    // Use a detached left-aligned ruler unless their coordinates are known.
+    const other = record.alternate
+    const begin = start + (other?.located ? (width - other.span) / 2 : 0)
+    const reference = other
+      ? {
+          ...other,
+          start: begin,
+          end: begin + other.span,
+          difference: Math.abs(other.span - width),
+          fraction: (100 * Math.abs(other.span - width)) / width,
+        }
+      : null
     return {
+      reference,
       record,
       height,
       width,
@@ -112,9 +130,16 @@ export function layout(view: ScaleView) {
   const [small, big] = span[0] < span[1] ? plates : [plates[1], plates[0]]
   const stops = Array.from(
     new Set(
-      [0, axis, zero, ...plates.flatMap((s) => [s.start, s.end])].map((v) =>
-        coordinate(v),
-      ),
+      [
+        0,
+        axis,
+        zero,
+        ...plates.flatMap((s) =>
+          s.reference
+            ? [s.start, s.end, s.reference.start, s.reference.end]
+            : [s.start, s.end],
+        ),
+      ].map((v) => coordinate(v)),
     ),
   ).sort((a, b) => a - b)
   const cursor = view.cursor ?? coordinate(small.end)

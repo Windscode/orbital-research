@@ -238,5 +238,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.55 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "结构点 +Y 翼 C2 至 −Y 翼 C3 间距约 32.574 m。",
+    "limit": "手册常写约 32 m。两翼转角会影响投影宽度，GLB 保留分离前的菲莱。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "ESA SPICE · Rosetta 太阳翼角点、反射面及探头位置（SPK）",
+    "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP",
+    "configuration": "罗塞塔携带菲莱 · 2014 年 11 月 12 日 08:30 UTC 的翼面与天线指向"
+  }
 }

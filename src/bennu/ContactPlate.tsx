@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import {
   ArrowDownToLine,
@@ -252,6 +253,7 @@ export function ContactPlate({ site, t, p, s, set }: Panel) {
                 })
               }}
               onKeyDown={(e) => {
+                if (!canUseNavigationKey(e)) return
                 if (e.key === 'Home') {
                   e.preventDefault()
                   set({ u: 512, v: 512 })

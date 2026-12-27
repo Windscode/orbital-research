@@ -36,6 +36,34 @@ export const guides: Guide[] = [
     next: { name: '重读贝努原始像元', href: '#/home?exposure=6&view=pixels' },
   },
   {
+    id: 'ephemeris',
+    title: '从轨道计算到文件交接',
+    question: '同一条轨道，两套程序为什么在采样点之间相差几公里？',
+    stages: [
+      [
+        'integrators',
+        '先查传播步长',
+        '固定一组初值，缩小步长和解析解比较，记录终点误差随步长改变的比例。',
+      ],
+      [
+        'oem',
+        '把误差定位到一次查询',
+        '在第 150 秒切换插值方法，再试第 180 秒。检查可用区间、段号和参与运算的样本。',
+      ],
+      [
+        'mro',
+        '对照任务导航星历',
+        '打开火星勘测轨道器的公开导航数据，查清时标、中心天体与基准系，再解释轨迹的偏差。',
+      ],
+    ],
+    conclusion:
+      '先分别核对状态生成、导出与插值。传播器在原始采样点的精度，不能代替接口在任意查询时刻的精度。',
+    next: {
+      name: '查阅轨道数据消息',
+      href: '#/knowledge?read=lesson%2Forbit-data-messages',
+    },
+  },
+  {
     id: 'navigation',
     title: '轨道、姿态与测量',
     question: '有了轨道，能否预测传感器看到了什么？',
@@ -59,6 +87,30 @@ export const guides: Guide[] = [
     conclusion:
       '一条观测需要位置、方向和时间的共同定义。对同一参数做单独替换，才容易看清几何模型带来的影响。',
     next: { name: '试算月球遮挡', href: '#/lab?experiment=lro&t=2310' },
+  },
+  {
+    id: 'vectors',
+    title: '向量的三个分量',
+    question: '读数够三条，方向就确定了吗？',
+    stages: [
+      [
+        'rpwi',
+        '换一条基线',
+        '对照模式 1 和 0。给第一条通道加 1 mV，看看哪种模式反而能发现矛盾。',
+      ],
+      [
+        'wls',
+        '分清观测数和独立约束',
+        '改用带测距偏差的线性化观测。比较足秩与秩亏时的结果，检查增添观测能否补足缺失方向。',
+      ],
+      [
+        'momag',
+        '给同一条观测换坐标',
+        '查看第 278 条记录。切换 MAVEN 的机体和磁强计坐标系，再比较分量与模长的变化。',
+      ],
+    ],
+    conclusion: '换坐标只改变同一向量的写法。要补足测不到的分量，需要独立的观测方向或额外的物理假设。',
+    next: { name: '查看 JUICE 探针与支臂',href:'#/vehicles?model=juice&part=langmuir' },
   },
   {
     id: 'signal',
@@ -276,6 +328,34 @@ export const guides: Guide[] = [
     },
   },
   {
+    id: 'inverse',
+    title: '从温度反推热导',
+    question: '一组参数能拟合所有温度，时刻和热导就一定对吗？',
+    stages: [
+      [
+        'thermal',
+        '先检验热量交换',
+        '从已知热导出发，核对两块热容的热量之和与温差衰减。',
+      ],
+      [
+        'station-receipt',
+        '确认哪一包收齐了',
+        '在基准站读第 4 包的采样与收齐时刻，再看第 8 包还有多少字节没到。',
+      ],
+      [
+        'thermal-inference',
+        '从测温值反推功率与热导',
+        '先看第 4 和第 6 包对应的两段可行热导，再加入 B 端温度。对比误用收齐时刻的结果。',
+      ],
+    ],
+    conclusion:
+      '收齐时间受队列和链路影响。即使误用该时间仍能得到可行参数，也要回到原始记录确认温度属于哪个时刻。',
+    next: {
+      name: '读可观测性与参数可辨识性',
+      href: '#/knowledge?read=lesson%2Fobservability',
+    },
+  },
+  {
     id: 'telemetry',
     title: '从采样到接收',
     question: '机上采集了八条数据，为什么地面只收到七条？',
@@ -368,6 +448,13 @@ export function readingHref(id: string) {
   const direct: Record<string, string> = {
     'laser-ranging': '#/lab?experiment=laser-ranging&station=simosato&point=3',
     'slr-forecast': '#/research?view=slr-forecast&station=simosato&point=3',
+    'station-receipt':
+      '#/lab?experiment=relay&case=pass&show=a&step=360&record=4',
+    'thermal-inference':
+      '#/project?section=thermal-inference&packets=46&sensor=A&at=sample&q=0.5',
+    momag: '#/research?view=momag&frame=py&row=278',
+    rpwi: '#/research?view=rpwi&mode=1&bias=channel&mv=1',
+    oem: '#/research?view=oem&case=shared&t=150&method=linear',
     change3: '#/research?view=change3&point=3',
     roper: '#/research?view=roper&sol=94',
     'iss-power': '#/research?view=iss-power&channel=1B',

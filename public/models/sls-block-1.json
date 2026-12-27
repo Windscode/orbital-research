@@ -96,5 +96,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.08138351983723296 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.08138351983723296,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 98.3 m。换算时将模型长度乘以 98.3 再除以 8。",
+    "limit": "采用带发射中止系统的 Block 1 高度。芯级自身的长度另计。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "NASA · SLS Reference Guide 2022（历史构型参考）",
+    "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf",
+    "configuration": "SLS Block 1 · Artemis I · ICPS、Orion 与发射中止系统"
+  }
 }

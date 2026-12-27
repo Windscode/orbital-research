@@ -198,5 +198,16 @@
       "sourceUrl": "https://ntrs.nasa.gov/api/citations/20090038672/downloads/20090038672.pdf#page=5",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.4 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.4,
+    "basis": "两翼按结构角点布置，公开的展开跨度约 19.7 m。",
+    "limit": "几何端点与概述的取整值有厘米级差异。内部组件按剖面图示意。",
+    "builder": "src/asteroids/dawn.ts",
+    "sourceTitle": "NASA · 机体、天线和太阳翼尺寸",
+    "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/spacecraft/",
+    "configuration": "谷神星阶段 · FC2 采用谷神星校准，双翼平展，两侧离子发动机处于标称偏角"
+  }
 }

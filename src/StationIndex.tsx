@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   Aperture,
   BookOpen,
   Boxes,
-  Compass,
   FlaskConical,
   FolderSearch,
   Home,
@@ -12,7 +11,6 @@ import {
   Orbit,
   Radio,
   Wrench,
-  X,
 } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 
@@ -88,14 +86,7 @@ const destinations = [
     caption: '对照试验的摆架与试件 / Gabl 等，University of Edinburgh',
   },
 ]
-export default function StationIndex({
-  close,
-  returnFocus,
-}: {
-  close: () => void
-  returnFocus: HTMLElement | null
-}) {
-  const dialog = useRef<HTMLDialogElement>(null)
+export default function StationIndex({ close }: { close: () => void }) {
   const [page, query] = location.hash.slice(2).split('?')
   const values = new URLSearchParams(query)
   const specific = destinations.findIndex((item) => {
@@ -109,83 +100,51 @@ export default function StationIndex({
   const initial = specific >= 0 ? specific : destinations.findIndex((item) => item.href === page)
   const [picked, setPicked] = useState(Math.max(0, initial)),
     active = destinations[picked]
-  useEffect(() => {
-    dialog.current?.showModal()
-    const old = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = old
-      if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true })
-    }
-  }, [returnFocus])
   return (
-    <dialog
-      ref={dialog}
-      id="station-index"
-      className="station-index"
-      aria-labelledby="station-title"
-      onCancel={(e) => {
-        e.preventDefault()
-        close()
-      }}
-      onClick={(e) => {
-        if (e.target === dialog.current) close()
-      }}
-    >
-      <div className="station-panel">
-        <header>
-          <div>
-            <Compass size={21} />
-            <h2 id="station-title">站点索引</h2>
-          </div>
-          <button aria-label="关闭导航" onClick={close} autoFocus>
-            <X size={20} />
-          </button>
-        </header>
-        <div className="station-layout">
-          <nav aria-label="站点分区">
-            {[
-              ['查阅资料', 0, 4],
-              ['任务档案', 4, 7],
-              ['研究工作', 7, 10],
-            ].map(([label, start, end]) => (
-              <section key={label}>
-                <h3>{label}</h3>
-                {destinations.slice(Number(start), Number(end)).map((item, j) => {
-                  const idx = Number(start) + j,
-                    Icon = item.icon
-                  return (
-                    <a
-                      key={item.href}
-                      href={'#/' + item.href}
-                      aria-current={initial === idx ? 'page' : undefined}
-                      className={picked === idx ? 'station-active' : ''}
-                      onPointerEnter={() => setPicked(idx)}
-                      onFocus={() => setPicked(idx)}
-                      onClick={close}
-                    >
-                      <Icon size={18} />
-                      {item.title}
-                    </a>
-                  )
-                })}
-              </section>
-            ))}
-          </nav>
-          <figure>
-            <img src={assetUrl(active.photo)} alt={active.caption} />
-            <figcaption>
-              <b>{active.title}</b>
-              <span>{active.caption}</span>
-            </figcaption>
-          </figure>
-        </div>
-        <footer>
-          <a href="#/home" onClick={close}>
-            <Home size={16} /> 研究站首页
-          </a>
-        </footer>
+    <>
+      <div className="station-layout">
+        <nav aria-label="站点分区">
+          {[
+            ['查阅资料', 0, 4],
+            ['任务档案', 4, 7],
+            ['研究工作', 7, 10],
+          ].map(([label, start, end]) => (
+            <section key={label}>
+              <h3>{label}</h3>
+              {destinations.slice(Number(start), Number(end)).map((item, j) => {
+                const idx = Number(start) + j,
+                  Icon = item.icon
+                return (
+                  <a
+                    key={item.href}
+                    href={'#/' + item.href}
+                    aria-current={initial === idx ? 'page' : undefined}
+                    className={picked === idx ? 'station-active' : ''}
+                    onPointerEnter={() => setPicked(idx)}
+                    onFocus={() => setPicked(idx)}
+                    onClick={close}
+                  >
+                    <Icon size={18} />
+                    {item.title}
+                  </a>
+                )
+              })}
+            </section>
+          ))}
+        </nav>
+        <figure>
+          <img src={assetUrl(active.photo)} alt={active.caption} />
+          <figcaption>
+            <b>{active.title}</b>
+            <span>{active.caption}</span>
+          </figcaption>
+        </figure>
       </div>
-    </dialog>
+      <footer>
+        <a href="#/home" onClick={close}>
+          <Home size={16} /> 研究站首页
+        </a>
+      </footer>
+    </>
   )
 }

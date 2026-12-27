@@ -3,6 +3,7 @@ import {ArrowUpRight,Pause,Play,SkipBack,SkipForward} from 'lucide-react'
 import {baseline,groundPass,groundCsv,hz,lastTick,reception,recordSize,recordState,type Run,type Site} from './ground'
 import TerrainScene from './TerrainScene'
 import {BenchActions,Indicators,Param,parseParam} from './BenchControls'
+import {siteSettings,siteQuery} from './address'
 import './bench.css'
 
 const defaultB={...baseline,mast:36}
@@ -11,9 +12,6 @@ const volume=(n:number)=>n.toLocaleString('en-US')+' B'
 const q=(n:number)=>n.toFixed(1)+'°'
 const label=(s:Site)=>s.mast+' m · '+s.mask+'° · '+s.rate+' kbit/s'+(s.interrupt?' · 断电 3 s':'')
 const progress=(n:number)=>100*n/recordSize+'%'
-function siteSettings(p:URLSearchParams):Site{
-  return {mast:parseParam(p,'mast',defaultB.mast,2,60,2),rate:parseParam(p,'rate',defaultB.rate,64,256,8),mask:parseParam(p,'mask',defaultB.mask,1,15),interrupt:p.get('off')==='1'}
-}
 function ranges(run:Run,where:(p:Run['final'])=>boolean){
   const spans:{start:number;end:number}[]=[]
   for(const [k,p] of run.frames.entries()){
@@ -60,7 +58,7 @@ function PairSummary({run,base,seek}:{run:Run;base:Run;seek:(k:number)=>void}){
 }
 
 export default function ReceptionBench({params,project=false}:{params:URLSearchParams;project?:boolean}){
- const [site,setSite]=useState(()=>siteSettings(params))
+ const [site,setSite]=useState(()=>siteSettings(params,defaultB))
  const [tick,setTick]=useState(()=>parseParam(params,'step',184,0,lastTick))
  const [selected,pick]=useState(()=>parseParam(params,'record',8,1,8)-1)
  const [playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1)
@@ -75,7 +73,7 @@ export default function ReceptionBench({params,project=false}:{params:URLSearchP
  function patch(change:Partial<Site>){setPlaying(false);setSite(s=>({...s,...change}));setA(false)}
  function reset(){seek(184);setSpeed(1);pick(7);setA(false);setSite(defaultB)}
  const tags=project?'#/project?section=reception':'#/lab?experiment=relay&case=pass'
- const target=tags+'&mast='+site.mast+'&rate='+site.rate+'&mask='+site.mask+'&off='+Number(site.interrupt)+'&step='+tick+'&record='+(selected+1)+(showA?'&show=a':'')
+ const target=tags+siteQuery(site)+'&step='+tick+'&record='+(selected+1)+(showA?'&show=a':'')
  function locate(k:number){
     seek(k)
     const area=panel.current
@@ -157,6 +155,6 @@ export default function ReceptionBench({params,project=false}:{params:URLSearchP
    <p>以 0.1 s 为一步，在左端检查条件。连续通视且上电满 0.8 秒才开始传输。每 4 秒采一次，每条 48,000 字节，0.6 秒后尝试整条入队。队列按先入先出服务，容量 192,000 字节，空间不足时拒绝新记录。发射机断电后保留队列与接收端片段，恢复时重新建链。以最后一个字节所在步的右端作为收齐时间。最后一帧只表示期末状态。</p>
    <p>这里用短时、平面、理想净速率的假设隔离出几何和时序效应。未处理频率、绕射、噪声、误码、纠错和光行时，不能据此评估真实站点或预测具体任务。数据完全在页面生成，未接入 UE 运行时、原始记录或实际设备。</p>
   </details>
-  <nav className="rs-links">{project?<a href="#/lab?experiment=relay">继续研究中继缓存 <ArrowUpRight size={15}/></a>:<a href="#/project?section=architecture-study">回到 AerospaceSimUE 的架构笔记 <ArrowUpRight size={15}/></a>}<a href="#/knowledge?read=lesson%2Fcommunications-link">读链路预算 <ArrowUpRight size={15}/></a></nav>
+  <nav className="rs-links"><a href={'#/project?section=thermal-inference&packets=all'+siteQuery(active.site)}>用本次收齐的温度反推热导 <ArrowUpRight size={15}/></a>{project?<a href="#/lab?experiment=relay">继续研究中继缓存 <ArrowUpRight size={15}/></a>:<a href="#/project?section=architecture-study">回到 AerospaceSimUE 的架构笔记 <ArrowUpRight size={15}/></a>}<a href="#/knowledge?read=lesson%2Fcommunications-link">读链路预算 <ArrowUpRight size={15}/></a></nav>
  </section>
 }

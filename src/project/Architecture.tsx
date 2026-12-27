@@ -116,6 +116,7 @@ export default function Architecture({stage}:{stage:string}){
      <h2>{current.topic}</h2><p className="as-study-intro">{current.intro}</p>
      {current.body.map(p=><p key={p}>{p}</p>)}
      <aside>{current.basis}</aside>
+     {(current.id==='heat'||current.id==='receipt')&&<a href="#/project?section=thermal-inference">用收到的温度反推热导 <ArrowUpRight size={15}/></a>}
      <a href={current.reference.url} target="_blank" rel="noreferrer">{current.reference.title}<ArrowUpRight size={15}/></a>
     </article>
     <div>

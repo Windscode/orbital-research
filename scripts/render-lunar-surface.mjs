@@ -88,3 +88,9 @@ for(const width of [688,1440]) {
     .sharpen({sigma:.86,m1:.56,m2:1.3}).webp({quality:95,effort:6}).toFile(dir+'/globe-'+width+'.webp')
   console.log(width,image.size)
 }
+// The inline first paint uses exactly the same projection, lighting and data.
+
+const placeholder = await sharp('public/images/lro/globe-688.webp')
+  .resize(104).webp({ quality: 70, effort: 6 })
+  .toFile('src/lunar/globe-first.webp')
+console.log('inline moon', placeholder.size)

@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import {useMemo} from 'react'
 import type {KeyboardEvent,MouseEvent} from 'react'
 import type {Control} from './controls'
@@ -31,6 +32,7 @@ export function Projection({data:d,view,change,jump,pair}:Control&{pair:Pair}) {
     jump(d.meta.start+winner)
   }
   const keys=(e:KeyboardEvent<SVGSVGElement>)=>{
+    if(!canUseNavigationKey(e))return;
     let selected:number|undefined
     switch(e.key){
       case 'ArrowRight':case 'ArrowUp':selected=keep.find(i=>i>current);break

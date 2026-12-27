@@ -10425,7 +10425,7 @@
     "summary": "帕克太阳探测器靠直径约 2.4 米的热盾给机身遮阳，测量太阳风的探杯却必须伸到盾外。接近太阳时，机身朝向和太阳翼收拢程度共同决定哪些设备暴露在强烈日照下。",
     "dimensions": [
       {
-        "label": "热盾直径",
+        "label": "热盾名义直径",
         "value": "约 2.4 m",
         "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
       },
@@ -10433,6 +10433,31 @@
         "label": "热盾厚度",
         "value": "约 115 mm",
         "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+      },
+      {
+        "label": "热盾投影面积",
+        "value": "4.474 m²，导航模型表 1",
+        "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
+      },
+      {
+        "label": "每侧太阳翼",
+        "value": "约 1.12 × 0.69 m",
+        "sourceUrl": "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
+      },
+      {
+        "label": "对置电鞭尖端间距",
+        "value": "6.95 m",
+        "sourceUrl": "https://doi.org/10.1029/2020JA027980"
+      },
+      {
+        "label": "尾板至搜索线圈",
+        "value": "3.50 m",
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+      },
+      {
+        "label": "高增益天线口径",
+        "value": "0.60 m",
+        "sourceUrl": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V35-N03/35-03-Hahne.pdf"
       }
     ],
     "publicData": [
@@ -10453,8 +10478,8 @@
       },
       {
         "parameter": "电源",
-        "value": "太阳电池阵列；配合热管理",
-        "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+        "value": "每侧主翼 0.601 m²，小翼 0.175 m²。小翼向迎日方向前折 7.4°。",
+        "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
       },
       {
         "parameter": "WISPR 图像的物理单位",
@@ -10470,6 +10495,11 @@
         "parameter": "第 30 次近日飞越",
         "value": "2026-12-01，距太阳表面约 610 万千米。12 月 5 日地面收到正常信标。",
         "sourceUrl": "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/"
+      },
+      {
+        "parameter": "太阳风杯的轴向基准",
+        "value": "收集板为零点，入口位于 50.30 mm，限束孔位于 16.90 mm。",
+        "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
       }
     ],
     "inference": [
@@ -10482,15 +10512,16 @@
       }
     ],
     "limitations": [
-      "WISPR 第 6 次近日飞行的内相机同时有标准差值产品和比值版本。做亮度差前，先从 FITS 头核对单位和版本。"
+      "WISPR 第 6 次近日飞行的内相机同时有标准差值产品和比值版本。做亮度差前，先从 FITS 头核对单位和版本。",
+      "名义直径只表明热盾量级。对照收拢与展开时，翼角用于解释遮挡关系，不能单凭这两个姿态计算实际发电功率。"
     ],
     "sources": [
       {
-        "title": "官方任务 / 技术资料 · Parker Solar Probe · 帕克太阳探测器",
+        "title": "NASA · 帕克太阳探测器任务",
         "url": "https://science.nasa.gov/mission/parker-solar-probe/"
       },
       {
-        "title": "官方历史 / 结构补充 · Parker Solar Probe · 帕克太阳探测器",
+        "title": "NASA · 热盾与太阳翼冷却",
         "url": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
       },
       {
@@ -10504,9 +10535,69 @@
       {
         "title": "NASA · Parker Solar Probe Marks 30th Solar Encounter",
         "url": "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/"
+      },
+      {
+        "title": "NASA · 热盾安装与六处接触点",
+        "url": "https://www.nasa.gov/centers-and-facilities/goddard/cutting-edge-heat-shield-installed-on-nasas-parker-solar-probe/"
+      },
+      {
+        "title": "Jones 等 · 导航模型图 4、表 1 与式 6",
+        "url": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
+      },
+      {
+        "title": "APL · 前两圈的水冷散热器与百叶窗",
+        "url": "https://tfaws.nasa.gov/wp-content/uploads/TFAWS19-AT-07.pdf"
+      },
+      {
+        "title": "IEEE Spectrum · 近太阳供电与水冷的设计取舍",
+        "url": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
+      },
+      {
+        "title": "SPASE · 机身、推进与通信设备",
+        "url": "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
+      },
+      {
+        "title": "APL · 高增益天线安装与 V5 遮挡",
+        "url": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V35-N03/35-03-Hahne.pdf"
+      },
+      {
+        "title": "Bale 等 · FIELDS 图 6、7、10、11",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+      },
+      {
+        "title": "Pusack 等 · 机体坐标与电鞭方位，图 1",
+        "url": "https://doi.org/10.3847/PSJ/ac0bb9"
+      },
+      {
+        "title": "Mozer 等 · 电鞭尖端间距与有效长度",
+        "url": "https://doi.org/10.1029/2020JA027980"
+      },
+      {
+        "title": "Case 等 · 太阳风杯图 3 与表 2",
+        "url": "https://arxiv.org/pdf/1912.02581#page=4"
+      },
+      {
+        "title": "SWEAP · 仪器位置与参考系，§1.6.2",
+        "url": "https://sweap.cfa.harvard.edu/sweap_data_user_guide.pdf#page=7"
+      },
+      {
+        "title": "NRL · WISPR 双镜筒、孔径与遮光系统",
+        "url": "https://wispr.nrl.navy.mil/overview/system"
+      },
+      {
+        "title": "NRL · WISPR 用户指南 v5，§1.1",
+        "url": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
+      },
+      {
+        "title": "McComas 等 · ISʘIS 支架与传感器，图 14–16",
+        "url": "https://ntrs.nasa.gov/api/citations/20150010244/downloads/20150010244.pdf#page=18"
+      },
+      {
+        "title": "NASA 3D Resources · 帕克原件，轮廓与相对位置对照",
+        "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Parker%20Solar%20Probe"
       }
     ],
-    "verifiedOn": "2026-12-26",
+    "verifiedOn": "2026-12-27",
     "year": 2018,
     "country": "美国",
     "family": "深空探测器",
@@ -10518,132 +10609,304 @@
     ],
     "systems": [
       {
-        "name": "前向隔热盾",
-        "function": "遮挡强太阳辐射并保护主体。",
+        "name": "热防护盾 · TPS",
+        "function": "白色涂层朝向太阳，碳泡沫夹在两块碳碳复合材料面板之间。公开值约 2.4 m、总厚约 115 mm，模型保留侧边削角和弧段。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+        "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
       },
       {
-        "name": "受保护平台",
-        "function": "容纳主要设备与计算单元。",
+        "name": "六点隔热支架",
+        "function": "盾背仅在六处接触支撑结构，减小向机身导热的路径。支杆的包覆和连接件按公开外形简化。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+        "sourceUrl": "https://www.nasa.gov/centers-and-facilities/goddard/cutting-edge-heat-shield-installed-on-nasas-parker-solar-probe/"
       },
       {
-        "name": "太阳电池组件",
-        "function": "提供能源，其暴露和热控受任务约束。",
+        "name": "水冷散热器 · SACS",
+        "function": "翼面吸热，水沿钛板内的窄通道带走热量，再送到盾下的四组散热器。散热片之间的分缝参照 NASA 展示模型。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+        "sourceUrl": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
       },
       {
-        "name": "太阳风与场测量载荷",
-        "function": "直接或遥感测量近太阳环境。",
+        "name": "双段水冷太阳翼",
+        "function": "每侧有一块主翼和固定前折 7.4° 的小翼。切换构型，看主翼转向背日侧后，小翼如何靠近阴影边界。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+        "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
       },
       {
-        "name": "通信天线",
-        "function": "支持远程数据与指令链路。",
+        "name": "FIELDS · V1 至 V4 电鞭",
+        "function": "对置两端相距 6.95 m。每根铌合金管长 2 m，直径约 3.18 mm。根部折形罩遮住 0.30 m 钼杆和相邻 8 cm 电鞭。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
       },
       {
-        "name": "自主姿态保护",
-        "function": "帮助维持热盾指向，内部实现仅作功能示意。",
+        "name": "FIELDS · 尾杆与 V5",
+        "function": "从尾板沿背日方向量起，内外磁通门在 1.90 和 2.72 m 处，V5 在 3.08 m，三轴搜索线圈在 3.50 m。V5 的两根短管接作同一电极。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+      },
+      {
+        "name": "SWEAP · 太阳风杯",
+        "function": "迎日杯口伸出盾缘，电子盒留在背阴侧。入口半径 39.90 mm，收集板上方 16.90 mm 处另有限束孔，半径仅 10.86 mm。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
+      },
+      {
+        "name": "WISPR · 双镜筒与遮光片",
+        "function": "两台广角相机在迎飞侧向外看。内镜筒从离日角 13.5° 起，外镜筒至 108.5° 止，两路视场重叠 3°。热盾边缘也参与遮光。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
+      },
+      {
+        "name": "ISʘIS · 高能粒子探头",
+        "function": "迎飞侧尾端的共用支架承载 EPI-Lo 和 EPI-Hi。前者有八个扇区，每区十孔，后者有三支望远镜，两支双端、一支单端。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20150010244/downloads/20150010244.pdf#page=18"
+      },
+      {
+        "name": "高增益天线与通信组件",
+        "function": "直径 0.60 m 的抛物面反射器用单轴机构转动。这里保留收存姿态，不跟踪地球方向。另两对小天线用于指令和遥测。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V35-N03/35-03-Hahne.pdf"
+      },
+      {
+        "name": "贮箱与肼推进器",
+        "function": "中央肼箱给十二台 4.4 N 单组元推进器供液。切到内部可看贮箱，喷口位置按展示件推定，不能用于求控制力矩。",
         "evidence": "工程示意",
-        "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+        "sourceUrl": "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
+      },
+      {
+        "name": "设备托盘与四只反作用轮",
+        "function": "四只反作用轮用于调整指向。设备托盘、轮轴方向和舱内布置只说明功能与占位，缺少飞行件安装尺寸。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
       }
     ],
     "model": {
       "kind": "probe",
-      "height": 3,
-      "diameter": 2.5,
-      "boosters": 0,
-      "stages": 1,
+      "height": 3.06,
+      "diameter": 2.4,
       "solarPanels": 2,
-      "antennas": 1,
+      "antennas": 5,
+      "engineCount": 12,
       "color": "#d8e4e8",
       "parts": [
         {
           "id": "heatshield",
-          "name": "前向隔热盾",
-          "description": "遮挡强太阳辐射并保护主体。",
+          "name": "热防护盾 · TPS",
+          "description": "白色涂层朝向太阳，碳泡沫夹在两块碳碳复合材料面板之间。公开值约 2.4 m、总厚约 115 mm，模型保留侧边削角和弧段。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+          "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+        },
+        {
+          "id": "truss",
+          "name": "六点隔热支架",
+          "description": "盾背仅在六处接触支撑结构，减小向机身导热的路径。支杆的包覆和连接件按公开外形简化。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://www.nasa.gov/centers-and-facilities/goddard/cutting-edge-heat-shield-installed-on-nasas-parker-solar-probe/"
+        },
+        {
+          "id": "radiators",
+          "name": "水冷散热器 · SACS",
+          "description": "翼面吸热，水沿钛板内的窄通道带走热量，再送到盾下的四组散热器。散热片之间的分缝参照 NASA 展示模型。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
         },
         {
           "id": "body",
-          "name": "受保护平台",
-          "description": "容纳主要设备与计算单元。",
+          "name": "六棱柱机身与百叶窗",
+          "description": "舱内设备的废热和百叶窗共同调节温度。前侧和尾部共两组 20 片、三组 10 片，蓄电池另用一组 7 片百叶窗。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+          "sourceUrl": "https://tfaws.nasa.gov/wp-content/uploads/TFAWS19-AT-07.pdf"
         },
         {
           "id": "solar",
-          "name": "太阳电池组件",
-          "description": "提供能源，其暴露和热控受任务约束。",
+          "name": "双段水冷太阳翼",
+          "description": "每侧有一块主翼和固定前折 7.4° 的小翼。切换构型，看主翼转向背日侧后，小翼如何靠近阴影边界。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+          "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
         },
         {
           "id": "instruments",
-          "name": "太阳风与场测量载荷",
-          "description": "直接或遥感测量近太阳环境。",
+          "name": "FIELDS · V1 至 V4 电鞭",
+          "description": "对置两端相距 6.95 m。每根铌合金管长 2 m，直径约 3.18 mm。根部折形罩遮住 0.30 m 钼杆和相邻 8 cm 电鞭。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+        },
+        {
+          "id": "boom",
+          "name": "FIELDS · 尾杆与 V5",
+          "description": "从尾板沿背日方向量起，内外磁通门在 1.90 和 2.72 m 处，V5 在 3.08 m，三轴搜索线圈在 3.50 m。V5 的两根短管接作同一电极。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+        },
+        {
+          "id": "spc",
+          "name": "SWEAP · 太阳风杯",
+          "description": "迎日杯口伸出盾缘，电子盒留在背阴侧。入口半径 39.90 mm，收集板上方 16.90 mm 处另有限束孔，半径仅 10.86 mm。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
+        },
+        {
+          "id": "spc-grids",
+          "name": "调制栅网与四象限收集板",
+          "description": "高压调制栅距收集板 31.00 mm。限束孔后还有接地栅和抑制栅。四块收集板分别读出电流，供估算来流方向。栅丝数量已简化。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
+        },
+        {
+          "id": "span",
+          "name": "SWEAP · 粒子分析器",
+          "description": "SPAN-A 的离子与电子分析器位于迎飞侧，SPAN-B 的电子分析器位于相反一侧。安装角仅示意。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://sweap.cfa.harvard.edu/sweap_data_user_guide.pdf#page=7"
+        },
+        {
+          "id": "wispr",
+          "name": "WISPR · 双镜筒与遮光片",
+          "description": "两台广角相机在迎飞侧向外看。内镜筒从离日角 13.5° 起，外镜筒至 108.5° 止，两路视场重叠 3°。热盾边缘也参与遮光。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
+        },
+        {
+          "id": "isois",
+          "name": "ISʘIS · 高能粒子探头",
+          "description": "迎飞侧尾端的共用支架承载 EPI-Lo 和 EPI-Hi。前者有八个扇区，每区十孔，后者有三支望远镜，两支双端、一支单端。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/20150010244/downloads/20150010244.pdf#page=18"
         },
         {
           "id": "antenna",
-          "name": "通信天线",
-          "description": "支持远程数据与指令链路。",
+          "name": "高增益天线与通信组件",
+          "description": "直径 0.60 m 的抛物面反射器用单轴机构转动。这里保留收存姿态，不跟踪地球方向。另两对小天线用于指令和遥测。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+          "sourceUrl": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V35-N03/35-03-Hahne.pdf"
+        },
+        {
+          "id": "propulsion",
+          "name": "贮箱与肼推进器",
+          "description": "中央肼箱给十二台 4.4 N 单组元推进器供液。切到内部可看贮箱，喷口位置按展示件推定，不能用于求控制力矩。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
         },
         {
           "id": "avionics",
-          "name": "自主姿态保护",
-          "description": "帮助维持热盾指向，内部实现仅作功能示意。",
+          "name": "设备托盘与四只反作用轮",
+          "description": "四只反作用轮用于调整指向。设备托盘、轮轴方向和舱内布置只说明功能与占位，缺少飞行件安装尺寸。",
           "evidence": "工程示意",
-          "sourceUrl": "https://science.nasa.gov/mission/parker-solar-probe/"
+          "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
         }
       ],
-      "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
+      "disclaimer": "按米构图。热盾外表面至尾板约 3.06 m，尾杆另计。约 2.4 m 是热盾名义直径。两态只比较太阳翼遮挡，机内设备和部分支架按功能示意。",
       "review": {
         "id": "parker-solar-probe",
-        "configuration": "近近日点的太阳阵收拢示意；热盾面朝太阳",
-        "reviewedOn": "2026-10-26",
+        "configuration": "热盾朝日、四电鞭与尾杆展开。对比近太阳收翼和巡航展翼。",
+        "reviewedOn": "2026-12-27",
         "changes": [
-          "突出宽热盾、小型背阴平台与收拢的太阳阵",
-          "将外露场探针、尾部磁场测量臂和受保护设备分开"
+          "按公开总厚度恢复热盾薄边，保留平边、弧段和六处接触点。",
+          "绕两侧根部铰链切换主翼。小翼固定前折，水冷管和电池片随翼面一起运动。",
+          "按对置尖端间距复原电鞭，分出尾杆四个测点、太阳风杯的栅网和两台成像镜筒。"
         ],
         "features": [
           {
-            "title": "热防护罩",
-            "detail": "白色迎日面与背阴平台分离；公开 TPS 约 2.4 m 口径、115 mm 厚。",
+            "title": "约 2.4 m 指什么？",
+            "detail": "NASA 给出热盾的近似直径。公开模型有平边和削角，按导航论文 4.474 m² 投影折算的等面积圆直径约 2.39 m。两条平边的间距更短。",
             "partId": "heatshield",
-            "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+            "sourceUrl": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
           },
           {
-            "title": "太阳阵收拢",
-            "detail": "靠近太阳时，大部分太阳阵藏入热盾阴影，不能固定画成完全展开的大双翼。",
+            "title": "收拢后怎样受光？",
+            "detail": "主翼转到背阴侧，小翼保持向前折。近太阳时，日面有可见的角宽，小翼只要从盾沿看到部分日面，就能获得直射光。",
             "partId": "solar",
-            "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+            "sourceUrl": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
           },
           {
-            "title": "外露测量",
-            "detail": "部分测量需要伸出热盾阴影；受保护平台与外露探测端必须分别理解。",
+            "title": "四根电鞭并非正交",
+            "detail": "从迎飞轴量，两组电鞭分别偏转 55° 和 40°。对置尖端的几何间距为 6.95 m，换算电场还要标定电学有效长度。",
             "partId": "instruments",
-            "sourceUrl": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+            "sourceUrl": "https://doi.org/10.3847/PSJ/ac0bb9"
+          },
+          {
+            "title": "两个孔的半径相差多少？",
+            "detail": "入口半径 39.90 mm，限束孔半径 10.86 mm，相差 29.04 mm。沿杯轴从入口到收集板相距 50.30 mm。",
+            "partId": "spc-grids",
+            "sourceUrl": "https://arxiv.org/pdf/1912.02581#page=4"
+          },
+          {
+            "title": "镜头朝向何处？",
+            "detail": "WISPR 的内外镜筒分别覆盖 40° 和 58°。扣除 3° 重叠，沿离日角方向覆盖 95°。分析影像时要先确认使用哪一台。",
+            "partId": "wispr",
+            "sourceUrl": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
           }
         ],
         "uncertainties": [
-          "展示收拢关系，不是特定轨道时刻的关节角与阴影求解结果。",
-          "水冷回路、真实热流和仪器耐温参数没有由外形反推。"
+          "近太阳 82° 为遮挡示例，巡航只展示根部展平。两态都没有读取飞行姿态、翼轴遥测或天线指向。",
+          "热盾外形参照 NASA 三维原件，支架、翼根、天线、喷口和机内设备位置有估计。未推定碳泡沫和面板各层厚度。",
+          "太阳风杯栅丝作稀疏示意。镜筒方位来自视场中心，仪器支架与挡光片不支持精确杂散光、粒子传输或热分析。"
         ],
         "sources": [
           {
-            "title": "NASA · Parker 热盾与太阳阵冷却",
+            "title": "NASA · 热盾与太阳翼冷却",
             "url": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+          },
+          {
+            "title": "NASA · 热盾安装与六处接触点",
+            "url": "https://www.nasa.gov/centers-and-facilities/goddard/cutting-edge-heat-shield-installed-on-nasas-parker-solar-probe/"
+          },
+          {
+            "title": "Jones 等 · 导航模型图 4、表 1 与式 6",
+            "url": "https://drewryanjones.com/assets/conf_paper_2016_no2.pdf#page=5"
+          },
+          {
+            "title": "APL · 前两圈的水冷散热器与百叶窗",
+            "url": "https://tfaws.nasa.gov/wp-content/uploads/TFAWS19-AT-07.pdf"
+          },
+          {
+            "title": "IEEE Spectrum · 近太阳供电与水冷的设计取舍",
+            "url": "https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun"
+          },
+          {
+            "title": "SPASE · 机身、推进与通信设备",
+            "url": "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
+          },
+          {
+            "title": "APL · 高增益天线安装与 V5 遮挡",
+            "url": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V35-N03/35-03-Hahne.pdf"
+          },
+          {
+            "title": "Bale 等 · FIELDS 图 6、7、10、11",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5942226/"
+          },
+          {
+            "title": "Pusack 等 · 机体坐标与电鞭方位，图 1",
+            "url": "https://doi.org/10.3847/PSJ/ac0bb9"
+          },
+          {
+            "title": "Mozer 等 · 电鞭尖端间距与有效长度",
+            "url": "https://doi.org/10.1029/2020JA027980"
+          },
+          {
+            "title": "Case 等 · 太阳风杯图 3 与表 2",
+            "url": "https://arxiv.org/pdf/1912.02581#page=4"
+          },
+          {
+            "title": "SWEAP · 仪器位置与参考系，§1.6.2",
+            "url": "https://sweap.cfa.harvard.edu/sweap_data_user_guide.pdf#page=7"
+          },
+          {
+            "title": "NRL · WISPR 双镜筒、孔径与遮光系统",
+            "url": "https://wispr.nrl.navy.mil/overview/system"
+          },
+          {
+            "title": "NRL · WISPR 用户指南 v5，§1.1",
+            "url": "https://wispr.nrl.navy.mil/sites/wispr.nrl.navy.mil/files/wispr_data_user_guide_v5.pdf#page=3"
+          },
+          {
+            "title": "McComas 等 · ISʘIS 支架与传感器，图 14–16",
+            "url": "https://ntrs.nasa.gov/api/citations/20150010244/downloads/20150010244.pdf#page=18"
+          },
+          {
+            "title": "NASA 3D Resources · 帕克原件，轮廓与相对位置对照",
+            "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Parker%20Solar%20Probe"
           }
         ]
       }
@@ -11733,23 +11996,43 @@
     "organization": "ESA · 国际科学合作",
     "type": "太阳能木星系统探测器",
     "status": "木星转移途中 · 2026 年 9 月 28 日完成地球借力",
-    "summary": "飞往木星的 JUICE 靠太阳翼供电，发射时还得把翼板和科学仪器的长杆一起收进整流罩。对比收拢和展开后的尺寸，就能看出地面安装空间与在轨转向所需空间相差多大。",
+    "summary": "JUICE 在十字翼之间布置了三种用途不同的长杆。横跨科学甲板的偶极天线向冰层发射雷达脉冲，斜伸的长臂把测磁仪器送离机体，四只球形探针则用电压差测量电场。拆开模型，可以逐一找出这些测量的出发点。",
     "dimensions": [
       {
-        "label": "收拢包络",
+        "label": "发射收拢包络",
         "value": "4.09 × 2.86 × 4.35 m",
         "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
       },
       {
-        "label": "展开包络",
+        "label": "展开包络 · 任务概览",
         "value": "16.8 × 27.1 × 13.7 m",
         "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+      },
+      {
+        "label": "两翼尖距 · 模型基准",
+        "value": "27.7 m，单翼横向展宽 7.7 m",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "label": "单块翼板",
+        "value": "3.447 × 2.48 m，蜂窝基板厚 22 mm",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "label": "磁强计臂",
+        "value": "10.6 m，三段展开",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "label": "RIME 雷达天线",
+        "value": "16 m，两侧各 8 m",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       }
     ],
     "publicData": [
       {
-        "parameter": "发射年份",
-        "value": "2023 年",
+        "parameter": "发射日期",
+        "value": "2023-04-14",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice"
       },
       {
@@ -11759,13 +12042,38 @@
       },
       {
         "parameter": "高增益天线",
-        "value": "2.5 m",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "value": "直径 2.5 m，兼作近太阳巡航阶段的遮阳屏。",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "parameter": "高增益天线 · 交付口径",
+        "value": "供应商列 2.54 m，系统论文与任务概览为 2.5 m。模型采用后者。",
+        "sourceUrl": "https://www.thalesaleniaspace.com/en/news/thales-alenia-space-delivers-antenna-jupiter-exploration-mission"
       },
       {
         "parameter": "能源",
-        "value": "太阳电池阵列",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "value": "两翼各五板，合计 23,560 片电池，任务概览列供电约 850 W。",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/juice/juice-spacecraft-specs"
+      },
+      {
+        "parameter": "寿命末期供电指标",
+        "value": "木星光照条件下至少 750 W。系统论文列太阳阵有效面积 85 m²。",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "parameter": "RIME",
+        "value": "9 MHz 偶极天线。两侧各有一段固定管和三段可展管。",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "parameter": "磁强计臂 · 轴向坐标",
+        "value": "自部署铰向外，内侧磁通门 7.1984 m、外侧磁通门 10.0863 m、标量探头 10.4224 m。",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+      },
+      {
+        "parameter": "RPWI",
+        "value": "每只朗缪尔探针直径 10 cm，标称杆长 3 m。表 5 给出四个机械参考点。",
+        "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
       },
       {
         "parameter": "地球引力辅助",
@@ -11775,6 +12083,20 @@
     ],
     "inference": [
       {
+        "parameter": "两只磁通门相距多远",
+        "method": "在同一长臂坐标系下，用两只磁通门的三维坐标做差并取模。沿臂分量相差 2.8879 m，两测点直线距离约 2.897 m，与 ESA 展开记录的约 3 m 相符。",
+        "assumptions": "采用仪器核的展开参考点。两点同在臂上，作刚体旋转不会改变它们的间距。",
+        "uncertainty": "这里只能核对几何。机体漏磁、传感器偏置和臂的热变形都需要另外校正。",
+        "stage": "derived"
+      },
+      {
+        "parameter": "用四个电极估计三维电场",
+        "method": "查 RPWI 论文表 5，取探针 1 与 2、2 与 3、3 与 4 的位置差。三行基线可以联立求解局部电场。2、3 号的横向坐标相同，按表列位置相减正好沿机体 Z 轴跨越 7.152 m。",
+        "assumptions": "把各测点之间的电场近似为均匀场，使用同步电压差和论文给出的通道符号。",
+        "uncertainty": "表 6 对应分量写作 7.153 m，与整毫米坐标相差 1 mm。实际等离子体鞘层还会改变有效基线。",
+        "stage": "derived"
+      },
+      {
         "parameter": "低辐照电源与任务资源",
         "method": "根据日距和太阳翼姿态计算可用功率，加入逐项载荷计划和储能边界。把通信、观测和机动作为资源竞争任务，比较不同调度方案对科学窗口的可行性影响。",
         "assumptions": "先注明选用的是行星际巡航还是木星系统观测工况，并将供电功率与科学仪器的开机时段对应起来。",
@@ -11783,187 +12105,442 @@
       }
     ],
     "limitations": [
-      "太阳电池阵列的几何展开面积不能直接当作木星处的电功率读数。"
+      "概览给出的展开外廓含 27.1 m，系统论文明确给出两翼尖距 27.7 m。两处相差 0.6 m，暂缺足够资料说明原因。模型以论文尖距定标。",
+      "十块翼板按矩形尺寸相乘为 85.49 m²。按 23,560 片电池各 80 × 40 mm 算，电池外形面积合计约 75.39 m²。两者都不能直接代入在轨发电效率。",
+      "采用太阳翼驱动机构的零位。主发动机点火期间会调整翼面方向，任一实拍时刻的姿态都需另查遥测。"
     ],
     "sources": [
       {
-        "title": "官方任务 / 技术资料 · JUICE · 木星冰卫星探测器",
+        "title": "Sarri 等 · JUICE 飞行器系统设计，§3.2、3.4、3.8、3.10–11",
+        "url": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "title": "JAXA 宇宙科学研究所 · JUICE 平台与两种外廓",
         "url": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
       },
       {
-        "title": "官方历史 / 结构补充 · JUICE · 木星冰卫星探测器",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice"
+        "title": "ESA · 平台规格、天线和十字太阳翼",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/juice/juice-spacecraft-specs"
       },
       {
-        "title": "官方历史 / 结构补充 · JUICE · 木星冰卫星探测器",
-        "url": "https://www.cosmos.esa.int/web/juice/payload"
+        "title": "ESA SPICE · J-MAG 基铰、测点及两条标定线圈，IK v02",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
       },
       {
-        "title": "ESA · Juice 的平台、天线及十片太阳阵",
-        "url": "https://www.esa.int/articles/about-us/directorates/science/juice-spacecraft-specs-2"
+        "title": "ESA SPICE / NAIF · JUICE 机架与展开方向，FK v46",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/fk/juice_v46.tf"
       },
       {
-        "title": "ESA · Juice 太阳阵展开试验",
-        "url": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Juice_solar_array_deployment_test"
+        "title": "Wahlund 等 · RPWI 的测点、基线和传感器方向，表 5–8",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
       },
       {
-        "title": "ESA · Juice 磁强计臂展开与首批数据",
+        "title": "ESA · 磁强计臂展开时两只探头的磁场记录",
         "url": "https://www.esa.int/ESA_Multimedia/Images/2023/04/Juice_s_first_taste_of_science_from_space"
       },
       {
-        "title": "ESA · Successful Earth flyby improves Juice’s course to Jupiter",
+        "title": "SENER · 三段磁强计臂与碳纤维管，ESMATS 2019 §3.3",
+        "url": "https://esmats.eu/esmatspapers/pastpapers/pdfs/2019/arce.pdf"
+      },
+      {
+        "title": "JAXA · J-MAG 标定线圈的用途",
+        "url": "https://cosmos.isas.jaxa.jp/onboard-juice-jmag/"
+      },
+      {
+        "title": "ESA · RIME 天线卡滞与恢复全过程",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Solving_the_RIME_deployment_mystery"
+      },
+      {
+        "title": "ESA · 双翼展开地面试验",
+        "url": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Juice_solar_array_deployment_test"
+      },
+      {
+        "title": "Thales Alenia Space · 高增益天线交付说明",
+        "url": "https://www.thalesaleniaspace.com/en/news/thales-alenia-space-delivers-antenna-jupiter-exploration-mission"
+      },
+      {
+        "title": "INAF · JANUS 相机口径与焦距",
+        "url": "https://www.iaps.inaf.it/en/progetti-di-ricerca/janus"
+      },
+      {
+        "title": "Annales Geophysicae · JANUS 地月飞掠观测规划，§2",
+        "url": "https://angeo.copernicus.org/articles/44/1243/2026/angeo-44-1243-2026.html"
+      },
+      {
+        "title": "ESA SPICE / NAIF · GALA 接收望远镜，IK v05",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/ik/juice_gala_v05.ti"
+      },
+      {
+        "title": "Annales Geophysicae · SWI 地月飞掠运行与天线口径",
+        "url": "https://angeo.copernicus.org/articles/44/461/2026/"
+      },
+      {
+        "title": "ESA · JUICE 任务年表",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice"
+      },
+      {
+        "title": "ESA · 2026 年 9 月地球借力与航向修正",
         "url": "https://www.esa.int/articles/about-us/directorates/science/juice/successful-earth-flyby-improves-juice-s-course-to-jupiter"
       }
     ],
-    "verifiedOn": "2026-12-26",
+    "verifiedOn": "2026-12-27",
     "year": 2023,
     "country": "欧洲",
     "family": "深空探测器",
     "mission": "研究木星及冰卫星，任务规划包含木卫三环绕",
     "history": [
-      "JUICE 在 2023 年发射，规划通过行星际转移前往木星系统，重点调查冰卫星及其潜在海洋环境。任务设计包含多次飞掠和后续木卫三轨道阶段，这些是计划中的不同工作模式，不能因目前日期较晚就自动宣称全部已经完成。",
-      "大型太阳翼支撑远太阳环境下的电力需求，高增益天线维持深空链路，多种杆状结构为雷达、磁场和等离子体测量提供安装条件。展开后的包络远大于发射时收拢尺寸，模型需要同时区分运输构型和科学工作构型。",
-      "可以比较太阳电池面积、电力负载与日距的关系，再把辐射屏蔽和观测时序加入资源约束。木星系统机动需要明确引力模型与目标卫星星历；公开的总速度增量预算不能直接替代实际机动序列或验证全部任务阶段的可达性。"
+      "JUICE 于 2023 年 4 月 14 日发射。4 月 21 日磁强计臂展开前，两只磁通门靠近机体的不同位置，读数差别明显。展开后两条曲线趋近，说明把探头送到远处有助于减弱平台干扰。",
+      "RIME 两个单极臂各有四段，靠近机体的一段固定，外侧三段需逐步释放。一次释放卡住后，团队尝试调整朝向、利用阳光加热并测试后续解锁方案。5 月 12 日余下部分展开，模型保留最终展开形态。",
+      "2026 年 9 月 28 日，JUICE 飞越地球，ESA 报告航向偏转约 20°、航速增加约 3.5 km/s。这部分变化来自引力辅助。木星系统科学观测和木卫三环绕仍属后续计划。"
     ],
     "systems": [
       {
-        "name": "航天器平台",
-        "function": "承载工程服务与载荷。",
+        "name": "隔热平台与科学甲板",
+        "function": "朝向高增益天线的一侧承担遮阳任务，背面安排散热器和光学平台。科学观测时，正 Z 甲板朝向目标。",
         "evidence": "公开结构",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "name": "双侧大型太阳翼",
-        "function": "在木星距离维持有限电力。",
+        "name": "两片十字太阳翼",
+        "function": "每翼三板沿展向排成一列，另两板从中板两侧张开。电池正面按零位与高增益天线同向。",
         "evidence": "公开结构",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "name": "高增益天线",
-        "function": "支持深空通信与无线电科学。",
+        "name": "固定高增益天线",
+        "function": "直径取 2.5 m。X 波段承担上行通信，X 与 Ka 波段可下行。无线电科学另用 Ka 上行载波。",
         "evidence": "公开结构",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "name": "冰卫星与空间环境仪器",
-        "function": "包括遥感、雷达及原位测量功能。",
+        "name": "双轴中增益天线",
+        "function": "0.5 m 反射面装在机体一角的可转支臂上。高增益天线不能指向地球时，可另选中增益天线。",
         "evidence": "公开结构",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "name": "轨道机动系统",
-        "function": "支持转移与目标系统内机动。",
+        "name": "冷侧光学平台",
+        "function": "JANUS、MAJIS、UVS、SWI 和 GALA 与导航相机共享稳定的安装基准。星敏感器帮助确定视线在空间中的方向。",
         "evidence": "公开结构",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "name": "科学伸展结构",
-        "function": "将部分传感器远离平台干扰。",
+        "name": "粒子探测器组",
+        "function": "PEP 的部分传感器装在正 Z 甲板上，以减少推力器喷流污染。模型用两组开口表示这类外置探头。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "name": "RIME 冰下探测雷达",
+        "function": "16 m 电偶极天线垂直于太阳翼转轴，工作频率 9 MHz。有效探测方向与天线管轴垂直。",
         "evidence": "公开结构",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "name": "三段磁强计臂",
+        "function": "展开长 10.6 m。三根直径 80 mm 的碳纤维管支撑磁强计、搜索线圈与电波天线。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://esmats.eu/esmatspapers/pastpapers/pdfs/2019/arce.pdf"
+      },
+      {
+        "name": "J-MAG 三只磁强计",
+        "function": "内外两只磁通门测量矢量磁场。更靠末端的标量磁强计提供场强参考。三者各有自己的安装位置。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+      },
+      {
+        "name": "JACS 标定线圈",
+        "function": "两条线圈沿机体相邻两面敷设。通电产生参考磁场，帮助检查臂端矢量传感器的安装方向。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://cosmos.isas.jaxa.jp/onboard-juice-jmag/"
+      },
+      {
+        "name": "RPWI 电偶极子与搜索线圈",
+        "function": "三根 2.5 m 电偶极子测量电波，搜索线圈测量交变磁场。两套传感器都装在磁强计臂的外段。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+      },
+      {
+        "name": "四只朗缪尔探针",
+        "function": "四根约 3 m 的支杆各托起一只直径 10 cm 的球形电极。三组同步电压差可以用来估计局部电场。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+      },
+      {
+        "name": "中心承力筒与电子设备舱",
+        "function": "中心筒容纳两只推进剂贮箱，其余结构围绕中心筒布置。以开窗骨架显示舱内空间。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "name": "双组元推进系统",
+        "function": "两个 1,630 L 贮箱沿轴向叠置，下方装四氧化二氮，上方装一甲基肼。主发动机标称推力 425 N。",
+        "evidence": "公开结构",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       }
     ],
     "model": {
       "kind": "probe",
-      "height": 3,
+      "height": 4.35,
       "diameter": 2.5,
       "boosters": 0,
       "stages": 1,
-      "solarPanels": 2,
-      "antennas": 1,
+      "solarPanels": 10,
+      "antennas": 2,
       "color": "#d8e4e8",
       "parts": [
         {
           "id": "body",
-          "name": "航天器平台",
-          "description": "承载工程服务与载荷。",
+          "name": "隔热平台与科学甲板",
+          "description": "朝向高增益天线的一侧承担遮阳任务，背面安排散热器和光学平台。科学观测时，正 Z 甲板朝向目标。",
           "evidence": "公开结构",
-          "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
         },
         {
           "id": "solar",
-          "name": "双侧大型太阳翼",
-          "description": "在木星距离维持有限电力。",
+          "name": "两片十字太阳翼",
+          "description": "每翼三板沿展向排成一列，另两板从中板两侧张开。电池正面按零位与高增益天线同向。",
           "evidence": "公开结构",
-          "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
         },
         {
           "id": "antenna",
-          "name": "高增益天线",
-          "description": "支持深空通信与无线电科学。",
+          "name": "固定高增益天线",
+          "description": "直径取 2.5 m。X 波段承担上行通信，X 与 Ka 波段可下行。无线电科学另用 Ka 上行载波。",
           "evidence": "公开结构",
-          "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+        },
+        {
+          "id": "mga",
+          "name": "双轴中增益天线",
+          "description": "0.5 m 反射面装在机体一角的可转支臂上。高增益天线不能指向地球时，可另选中增益天线。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
         },
         {
           "id": "instruments",
-          "name": "冰卫星与空间环境仪器",
-          "description": "包括遥感、雷达及原位测量功能。",
+          "name": "冷侧光学平台",
+          "description": "JANUS、MAJIS、UVS、SWI 和 GALA 与导航相机共享稳定的安装基准。星敏感器帮助确定视线在空间中的方向。",
           "evidence": "公开结构",
-          "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
         },
         {
-          "id": "propulsion",
-          "name": "轨道机动系统",
-          "description": "支持转移与目标系统内机动。",
+          "id": "particles",
+          "name": "粒子探测器组",
+          "description": "PEP 的部分传感器装在正 Z 甲板上，以减少推力器喷流污染。模型用两组开口表示这类外置探头。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+        },
+        {
+          "id": "rime",
+          "name": "RIME 冰下探测雷达",
+          "description": "16 m 电偶极天线垂直于太阳翼转轴，工作频率 9 MHz。有效探测方向与天线管轴垂直。",
           "evidence": "公开结构",
-          "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+        },
+        {
+          "id": "mag-boom",
+          "name": "三段磁强计臂",
+          "description": "展开长 10.6 m。三根直径 80 mm 的碳纤维管支撑磁强计、搜索线圈与电波天线。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://esmats.eu/esmatspapers/pastpapers/pdfs/2019/arce.pdf"
+        },
+        {
+          "id": "jmag",
+          "name": "J-MAG 三只磁强计",
+          "description": "内外两只磁通门测量矢量磁场。更靠末端的标量磁强计提供场强参考。三者各有自己的安装位置。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+        },
+        {
+          "id": "jacs",
+          "name": "JACS 标定线圈",
+          "description": "两条线圈沿机体相邻两面敷设。通电产生参考磁场，帮助检查臂端矢量传感器的安装方向。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://cosmos.isas.jaxa.jp/onboard-juice-jmag/"
+        },
+        {
+          "id": "rpwi",
+          "name": "RPWI 电偶极子与搜索线圈",
+          "description": "三根 2.5 m 电偶极子测量电波，搜索线圈测量交变磁场。两套传感器都装在磁强计臂的外段。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+        },
+        {
+          "id": "langmuir",
+          "name": "四只朗缪尔探针",
+          "description": "四根约 3 m 的支杆各托起一只直径 10 cm 的球形电极。三组同步电压差可以用来估计局部电场。",
+          "evidence": "公开结构",
+          "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
         },
         {
           "id": "frame",
-          "name": "科学伸展结构",
-          "description": "将部分传感器远离平台干扰。",
+          "name": "中心承力筒与电子设备舱",
+          "description": "中心筒容纳两只推进剂贮箱，其余结构围绕中心筒布置。以开窗骨架显示舱内空间。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+        },
+        {
+          "id": "propulsion",
+          "name": "双组元推进系统",
+          "description": "两个 1,630 L 贮箱沿轴向叠置，下方装四氧化二氮，上方装一甲基肼。主发动机标称推力 425 N。",
           "evidence": "公开结构",
-          "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+          "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
         }
       ],
-      "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
+      "disclaimer": "按米绘制在轨展开参考形态。太阳翼取驱动零位，磁强计和探针采用公开参考点。机体包络、线束、天线曲面与内部支架简化，无法代表指定时间的姿态和安装公差。",
       "review": {
         "id": "juice",
-        "configuration": "太阳阵及科学伸展臂展开构型",
-        "reviewedOn": "2026-10-26",
+        "configuration": "在轨展开参考形态 · 太阳翼驱动零位，RIME 与磁强计臂已展开",
+        "reviewedOn": "2026-12-27",
         "changes": [
-          "两翼各五片，改成十字形太阳阵",
-          "区分高增益天线、长科学臂与侧向仪器包"
+          "按 27.7 m 两翼尖距、7.7 m 单翼横宽与 2.5 m 天线直径约束外形。",
+          "按仪器核与 RPWI 论文复原基铰、三只磁强计、两条标定线圈和六处等离子体与波动测点。",
+          "区分科学甲板、冷侧光学平台、三类推力器和轴向双贮箱。"
         ],
         "features": [
           {
-            "title": "十片十字形太阳阵",
-            "detail": "每翼五片构成十字形，两翼总面积约 85 m²；不再套用普通矩形双翼。",
+            "title": "冷热两面",
+            "detail": "沿翼轴看去，白色高增益天线与散热器分处机体两侧。把视线移到科学甲板，可看到远离主发动机喷流的雷达和粒子探头。",
+            "partId": "body",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+          },
+          {
+            "title": "翼尖、板宽与电池数",
+            "detail": "系统论文给出 27.7 m 翼尖距和 7.7 m 横宽。模型逐片绘出 23,560 个电池外形，每串 19 片。各板均分串数是一种示意排法。",
             "partId": "solar",
-            "sourceUrl": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Juice_solar_array_deployment_test"
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
           },
           {
-            "title": "通信与供电尺度",
-            "detail": "2.5 m 高增益天线和面向木星距离的太阳阵分别承担通信与供能。",
+            "title": "一面天线，两项任务",
+            "detail": "在距太阳约 1.34 au 以内的巡航阶段，大口径天线还可遮挡阳光。此时它的轴线可能偏离地球，需要另一条通信路径。",
             "partId": "antenna",
-            "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
           },
           {
-            "title": "远伸场测量",
-            "detail": "10.6 m 磁强计臂把传感器送离平台磁场干扰；外段两只传感器相距约 3 m。模型保留外伸安装关系。",
+            "title": "改变指向的两道关节",
+            "detail": "从底座跟到小反射面，一道关节改变方位，另一道改变仰角。这里展示可辨认结构的一组姿态。",
+            "partId": "mga",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+          },
+          {
+            "title": "从成像到测高",
+            "detail": "沿科学甲板观察五台仪器的入口。JANUS 的名义口径取 116 mm，GALA 接收口径 250 mm，SWI 天线口径 290 mm。各台在光学平台上的间距为示意。",
             "partId": "instruments",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+          },
+          {
+            "title": "甲板上的粒子入口",
+            "detail": "把冷侧的多个光学入口与上层粒子入口分开看。模型没有刻画各粒子通道的完整视场与角响应。",
+            "partId": "particles",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+          },
+          {
+            "title": "两段固定与六段可展",
+            "detail": "两根长 8 m 的单极臂平行机体 X 轴。沿管身可见每侧三处挠性连接，靠内一段固定，接下来的三段需逐步释放。",
+            "partId": "rime",
+            "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Solving_the_RIME_deployment_mystery"
+          },
+          {
+            "title": "部署角与基铰",
+            "detail": "按机架核从机体正 Z 转向正 X，展开方向与正 Z 夹角为 141°。延长臂轴可与太阳翼转轴相交。",
+            "partId": "mag-boom",
+            "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/fk/juice_v46.tf"
+          },
+          {
+            "title": "磁通门间距",
+            "detail": "把内外两只磁通门的坐标相减，三维间距约 2.897 m。展开时两只探头逐步远离机体，ESA 公布的磁场曲线随之接近。",
+            "partId": "jmag",
             "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2023/04/Juice_s_first_taste_of_science_from_space"
+          },
+          {
+            "title": "标定磁场从哪里来",
+            "detail": "沿两条闭合线圈各找八个折点。折点取自仪器核，线径和固定块是示意，不能据此反推校准电流。",
+            "partId": "jacs",
+            "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+          },
+          {
+            "title": "共用长臂的两类波动传感器",
+            "detail": "表 7 给搜索线圈中心，表 8 给电波天线单元的参考孔。模型沿表列三轴展开六根天线杆，参考孔和三轴交点有意分开。",
+            "partId": "rpwi",
+            "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+          },
+          {
+            "title": "四点组成三维测量基线",
+            "detail": "探针 2 和 3 的机体 X、Y 坐标分别相同，电压差只对应机体 Z 向的几何投影。另两组基线补齐其余分量。",
+            "partId": "langmuir",
+            "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+          },
+          {
+            "title": "两只贮箱如何安放",
+            "detail": "沿分离环向内看，承力筒沿轴线贯穿机体。电子设备舱、支架和飞轮外形仅用于解释相对位置。",
+            "partId": "frame",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+          },
+          {
+            "title": "主发动机周围的两组喷口",
+            "detail": "底板有 8 个 22 N 推力器。另有 12 个 10 N 推力器，两两布置在下部四角和上部两个对角。球形贮箱按容量等体积示意。",
+            "partId": "propulsion",
+            "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
           }
         ],
         "uncertainties": [
-          "长臂尺寸为归一化展示，不能计算真实惯量与模态。",
-          "每个探针和雷达展开机构的铰链、线缆与锁定状态未逐项建模。"
+          "系统论文的翼尖距与 JAXA 概览的 27.1 m 相差 0.6 m，未找到解释差异的依据。翼板间缝和根部叉架按总跨度分配。",
+          "探针球心按论文表 5 定位。杆根、传感器外壳、三轴天线交点与射频馈源为示意。几何基线不包含等离子体和机体电位的影响。",
+          "三维图展示展开后的参考形态，不模拟飞行时刻、卡滞过程、机构净空、波束或在轨发电量。"
         ],
         "sources": [
           {
-            "title": "ESA · Juice 太阳阵展开试验",
-            "url": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Juice_solar_array_deployment_test"
+            "title": "Sarri 等 · JUICE 飞行器系统设计，§3.2、3.4、3.8、3.10–11",
+            "url": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
           },
           {
-            "title": "JAXA · JUICE 平台与科学载荷",
+            "title": "JAXA 宇宙科学研究所 · JUICE 平台与两种外廓",
             "url": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
           },
           {
-            "title": "ESA · Juice 磁强计臂展开与首批数据",
+            "title": "ESA SPICE / NAIF · JUICE 机架与展开方向，FK v46",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/fk/juice_v46.tf"
+          },
+          {
+            "title": "ESA SPICE · J-MAG 基铰、测点及两条标定线圈，IK v02",
+            "url": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+          },
+          {
+            "title": "Wahlund 等 · RPWI 的测点、基线和传感器方向，表 5–8",
+            "url": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+          },
+          {
+            "title": "SENER · 三段磁强计臂与碳纤维管，ESMATS 2019 §3.3",
+            "url": "https://esmats.eu/esmatspapers/pastpapers/pdfs/2019/arce.pdf"
+          },
+          {
+            "title": "ESA · RIME 天线卡滞与恢复全过程",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Solving_the_RIME_deployment_mystery"
+          },
+          {
+            "title": "ESA · 磁强计臂展开时两只探头的磁场记录",
             "url": "https://www.esa.int/ESA_Multimedia/Images/2023/04/Juice_s_first_taste_of_science_from_space"
+          },
+          {
+            "title": "JAXA · J-MAG 标定线圈的用途",
+            "url": "https://cosmos.isas.jaxa.jp/onboard-juice-jmag/"
+          },
+          {
+            "title": "INAF · JANUS 相机口径与焦距",
+            "url": "https://www.iaps.inaf.it/en/progetti-di-ricerca/janus"
+          },
+          {
+            "title": "ESA SPICE / NAIF · GALA 接收望远镜，IK v05",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/ik/juice_gala_v05.ti"
+          },
+          {
+            "title": "Annales Geophysicae · SWI 地月飞掠运行与天线口径",
+            "url": "https://angeo.copernicus.org/articles/44/461/2026/"
           }
         ]
-      }
+      },
+      "engineCount": 1
     }
   },
   {
@@ -16507,7 +17084,7 @@
           "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
         }
       ],
-      "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
+      "disclaimer": "环绕器坐标按米构造，对地天线口径、雷达臂长等可按公开资料核对。平台包络、太阳翼跨度及舱壁按图估计。旧字段 height 和 diameter 仅作展示参数，不能作为整机实测值。",
       "review": {
         "id": "tianwen-1",
         "configuration": "着陆巡视器分离后的天问一号环绕器。选取全球遥感阶段，展示分布在不同舱面的七类科学载荷、太阳翼与通信设备。米制模型保留已核实的局部尺度。",
@@ -19175,6 +19752,16 @@
         "label": "太阳翼展开宽度",
         "value": "约6 m",
         "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+      },
+      {
+        "label": "采样喇叭展开长度",
+        "value": "约 1 m，沿采样通道量取。",
+        "sourceUrl": "https://data.darts.isas.jaxa.jp/pub/curation/AO/guidebook/guidebook_AO2025.pdf#page=5"
+      },
+      {
+        "label": "返回舱外形",
+        "value": "直径约 400 mm，高约 200 mm。",
+        "sourceUrl": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
       }
     ],
     "publicData": [
@@ -19258,9 +19845,25 @@
       {
         "title": "JAXA ISAS · Threading the needle，隼鸟二号飞掠复盘",
         "url": "https://cosmos.isas.jaxa.jp/threading-the-needle-the-team-that-turned-hayabusa2-into-a-record-breaking-flyby-spacecraft/"
+      },
+      {
+        "title": "JAXA ISAS · 隼鸟二号构造与部件编号，第 9 页",
+        "url": "https://www.isas.jaxa.jp/visit/pdf/jp/JP_Hayabusa2_1_2.pdf#page=9"
+      },
+      {
+        "title": "JAXA · 取样过程与喇叭，AO2025 样品研究指南第 5 页",
+        "url": "https://data.darts.isas.jaxa.jp/pub/curation/AO/guidebook/guidebook_AO2025.pdf#page=5"
+      },
+      {
+        "title": "JAXA · 再入舱剖面与尺寸，2021-03-05 第 19 页",
+        "url": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
+      },
+      {
+        "title": "JAXA · 离子发动机的安装与同时运行台数，2018-06-07 第 20 页",
+        "url": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
       }
     ],
-    "verifiedOn": "2026-12-26",
+    "verifiedOn": "2026-12-27",
     "year": 2014,
     "country": "日本",
     "family": "深空探测器",
@@ -19290,22 +19893,22 @@
         "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
       },
       {
-        "name": "离子推进及姿控",
-        "function": "离子推进用于巡航，近旁操作需要相应姿控与机动能力。",
+        "name": "离子发动机组",
+        "function": "四个圆面对应四台离子发动机。设计允许最多三台同时工作。图中没有逐一复原化学姿控喷口。",
         "evidence": "公开结构",
-        "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+        "sourceUrl": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
       },
       {
-        "name": "光学导航与科学载荷",
-        "function": "相机、红外等载荷用于地形和成分研究。",
+        "name": "采样喇叭与光学载荷",
+        "function": "底部伸出的喇叭接触龙宫表面，旁边的三个小圆筒示意光学载荷，不标定相机光轴。",
         "evidence": "公开结构",
-        "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+        "sourceUrl": "https://www.isas.jaxa.jp/visit/pdf/jp/JP_Hayabusa2_1_2.pdf#page=9"
       },
       {
-        "name": "采样与返回组件",
-        "function": "连接采样功能与独立返回舱，内部容器布局为示意。",
+        "name": "样品返回舱",
+        "function": "铜色扁圆体示意样品返回舱。2020 年，返回舱与探测器本体分离，带着样品再入地球大气层。",
         "evidence": "工程示意",
-        "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+        "sourceUrl": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
       }
     ],
     "model": {
@@ -19341,34 +19944,35 @@
         },
         {
           "id": "propulsion",
-          "name": "离子推进及姿控",
-          "description": "离子推进用于巡航，近旁操作需要相应姿控与机动能力。",
+          "name": "离子发动机组",
+          "description": "四个圆面对应四台离子发动机。设计允许最多三台同时工作。图中没有逐一复原化学姿控喷口。",
           "evidence": "公开结构",
-          "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+          "sourceUrl": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
         },
         {
           "id": "instruments",
-          "name": "光学导航与科学载荷",
-          "description": "相机、红外等载荷用于地形和成分研究。",
+          "name": "采样喇叭与光学载荷",
+          "description": "底部伸出的喇叭接触龙宫表面，旁边的三个小圆筒示意光学载荷，不标定相机光轴。",
           "evidence": "公开结构",
-          "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+          "sourceUrl": "https://www.isas.jaxa.jp/visit/pdf/jp/JP_Hayabusa2_1_2.pdf#page=9"
         },
         {
           "id": "payload",
-          "name": "采样与返回组件",
-          "description": "连接采样功能与独立返回舱，内部容器布局为示意。",
+          "name": "样品返回舱",
+          "description": "铜色扁圆体示意样品返回舱。2020 年，返回舱与探测器本体分离，带着样品再入地球大气层。",
           "evidence": "工程示意",
-          "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+          "sourceUrl": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
         }
       ],
-      "disclaimer": "本模型使用归一化展示单位，height / diameter 不代表米；真实公开尺寸另列于参数表。外形、部件相对位置及内部剖面均经过简化，用于理解功能，不能视作厂家 CAD 或真实内部测量。",
+      "disclaimer": "展示龙宫采样阶段，采样喇叭已伸展，返回舱仍装在本体上。2020 年放出返回舱后，本体才进入扩展任务。该模型未统一标定，不能从翼展反推喇叭、相机或返回舱的尺寸。",
       "review": {
         "id": "hayabusa2",
         "configuration": "采样任务硬件构型；太阳翼与采样喇叭展开",
-        "reviewedOn": "2026-10-26",
+        "reviewedOn": "2026-12-27",
         "changes": [
           "将单一抛物面换为两块平面高增益天线",
-          "新增采样喇叭、侧面离子发动机组与返回舱"
+          "新增采样喇叭、侧面离子发动机组与返回舱",
+          "将采样喇叭、返回舱与离子发动机分开取景，标明采样和返回舱分离后的构型差别"
         ],
         "features": [
           {
@@ -19378,21 +19982,28 @@
             "sourceUrl": "https://www.nec.com/en/global/techrep/journal/g21/n01/210130.html"
           },
           {
-            "title": "上下表面分工",
-            "detail": "顶部太阳阵与通信面面向日地，底部采样喇叭及部分载荷面向小行星。",
+            "title": "采样喇叭",
+            "detail": "约 1 m 长的采样喇叭朝向小行星。触地时射出 5 g 钽弹，激起的颗粒沿喇叭进入收集器。",
             "partId": "instruments",
-            "sourceUrl": "https://www.nec.com/en/global/techrep/journal/g21/n01/210130.html"
+            "sourceUrl": "https://data.darts.isas.jaxa.jp/pub/curation/AO/guidebook/guidebook_AO2025.pdf#page=5"
           },
           {
-            "title": "返回样品与离子推进",
-            "detail": "采样喇叭、返回舱和离子推进组有不同任务功能，分组独立。",
+            "title": "样品返回舱",
+            "detail": "装有样品的返回舱直径约 400 mm。图中的扁圆体只表示安装位置，没有展开内部容器和热防护层。",
             "partId": "payload",
-            "sourceUrl": "https://www.isas.jaxa.jp/visit/pdf/en/Hayabusa2_1_2.pdf"
+            "sourceUrl": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
+          },
+          {
+            "title": "离子发动机组",
+            "detail": "舱体侧面的四台发动机用于巡航。设计允许最多三台同时运行，单看外观无法判断哪台在工作。",
+            "partId": "propulsion",
+            "sourceUrl": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
           }
         ],
         "uncertainties": [
           "图中采样喇叭未建模弹性波纹段及弹丸机构。",
-          "返航、释放返回舱之后的外观与此构型不同。"
+          "返航、释放返回舱之后的外观与此构型不同。",
+          "相机视线、发动机安装偏角和推力方向不能由示意圆筒读出。"
         ],
         "sources": [
           {
@@ -19402,6 +20013,22 @@
           {
             "title": "JAXA · Hayabusa2 结构标注图",
             "url": "https://www.isas.jaxa.jp/visit/pdf/en/Hayabusa2_1_2.pdf"
+          },
+          {
+            "title": "JAXA ISAS · 隼鸟二号构造与部件编号，第 9 页",
+            "url": "https://www.isas.jaxa.jp/visit/pdf/jp/JP_Hayabusa2_1_2.pdf#page=9"
+          },
+          {
+            "title": "JAXA · 取样过程与喇叭，AO2025 样品研究指南第 5 页",
+            "url": "https://data.darts.isas.jaxa.jp/pub/curation/AO/guidebook/guidebook_AO2025.pdf#page=5"
+          },
+          {
+            "title": "JAXA · 再入舱剖面与尺寸，2021-03-05 第 19 页",
+            "url": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
+          },
+          {
+            "title": "JAXA · 离子发动机的安装与同时运行台数，2018-06-07 第 20 页",
+            "url": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
           }
         ]
       }
@@ -21277,6 +21904,11 @@
         "label": "主体总高度量级",
         "value": "约 2.9 m（NASA 历史数据书）；不代表全部伸展臂包络",
         "sourceUrl": "https://ntrs.nasa.gov/api/citations/19880016046/downloads/19880016046.pdf"
+      },
+      {
+        "label": "磁强计的位置",
+        "value": "传感器距探测器中心约 6.6 m，未扣除中心到杆根的距离。",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
       }
     ],
     "publicData": [
@@ -21372,9 +22004,13 @@
       {
         "title": "NASA · Pioneer 10 Sends Last Signal",
         "url": "https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/"
+      },
+      {
+        "title": "NASA SP-349 · Pioneer Odyssey，整器结构与伸展臂",
+        "url": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
       }
     ],
-    "verifiedOn": "2026-12-26",
+    "verifiedOn": "2026-12-27",
     "year": 1972,
     "country": "美国",
     "family": "深空探测器",
@@ -21404,10 +22040,10 @@
         "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
       },
       {
-        "name": "成像光偏振计与科学传感器",
-        "function": "通过扫描获取图像和偏振信息，并与粒子、等离子体等观测互补。",
+        "name": "磁强计长臂与成像光偏振计",
+        "function": "长臂末端的磁强计远离设备舱和电源。靠近舱体的成像光偏振计利用自旋扫描目标。两者在模型中归入同一组。",
         "evidence": "公开结构",
-        "sourceUrl": "https://science.nasa.gov/mission/pioneer-10/"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
       },
       {
         "name": "自旋、姿态与轨迹修正推进",
@@ -21422,10 +22058,10 @@
         "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
       },
       {
-        "name": "磁强计与电源伸展结构",
-        "function": "将磁场传感器与电源远离主体，降低测量干扰并安排热几何。",
-        "evidence": "公开结构",
-        "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
+        "name": "接口环与支撑杆",
+        "function": "接口环曾与运载火箭第三级相连。这里用三根斜杆示意支撑，安装点和受力路径未作复原。",
+        "evidence": "工程示意",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
       }
     ],
     "model": {
@@ -21461,10 +22097,10 @@
         },
         {
           "id": "instruments",
-          "name": "成像光偏振计与科学传感器",
-          "description": "通过扫描获取图像和偏振信息，并与粒子、等离子体等观测互补。",
+          "name": "磁强计长臂与成像光偏振计",
+          "description": "长臂末端的磁强计远离设备舱和电源。靠近舱体的成像光偏振计利用自旋扫描目标。两者在模型中归入同一组。",
           "evidence": "公开结构",
-          "sourceUrl": "https://science.nasa.gov/mission/pioneer-10/"
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
         },
         {
           "id": "propulsion",
@@ -21482,25 +22118,26 @@
         },
         {
           "id": "frame",
-          "name": "磁强计与电源伸展结构",
-          "description": "将磁场传感器与电源远离主体，降低测量干扰并安排热几何。",
-          "evidence": "公开结构",
-          "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
+          "name": "接口环与支撑杆",
+          "description": "接口环曾与运载火箭第三级相连。这里用三根斜杆示意支撑，安装点和受力路径未作复原。",
+          "evidence": "工程示意",
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
         }
       ],
-      "disclaimer": "归一化展示单位，height/diameter 不是米。模型表示碟形天线、设备舱、两臂四RTG和独立科学臂的公开结构关系；不是旅行者的三RTG布局。内部电子设备、热面和喷口尺寸为功能示意，不能作为热反冲拟合的制造级网格。",
+      "disclaimer": "自旋稳定构型。两条支架各载两台同位素电源，第三条长臂独立伸出，末端装磁强计。仅按高增益天线反射面口径提供局部参照。电源散热片、舱内设备和喷口为示意，不能据此拟合热反冲。",
       "review": {
         "id": "pioneer-10",
         "configuration": "自旋稳定的远日探测构型",
-        "reviewedOn": "2026-10-26",
+        "reviewedOn": "2026-12-27",
         "changes": [
           "复核并保留两支架四台 RTG 与独立磁强计长臂",
-          "补充天线、自旋轴和姿控喷口的资料关联"
+          "补充天线、自旋轴和姿控喷口的资料关联",
+          "将独立磁强计臂定位到科学仪器组，单列与运载火箭相连的接口环"
         ],
         "features": [
           {
             "title": "四台 RTG",
-            "detail": "四台电源安装在两条外伸支架末端，不是 Voyager 三台串列布局。",
+            "detail": "两条外伸桁架各支撑一对同位素热电发生器。沿桁架向外看，可在两端分别找到两台带散热片的电源。",
             "partId": "service",
             "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
           },
@@ -21512,19 +22149,23 @@
           },
           {
             "title": "独立磁强计臂",
-            "detail": "磁场传感器用长臂远离主体及电源，不能和 RTG 支架合并。",
-            "partId": "frame",
-            "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
+            "partId": "instruments",
+            "detail": "第三条臂从科学仪器舱伸出，末端磁强计距探测器中心约 6.6 m。两条电源桁架另列在同位素电源组。",
+            "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
           }
         ],
         "uncertainties": [
           "天线真实反射面误差与自旋动力学不由本图给出。",
-          "支架杆件、磁强计臂长度和力学连接为教学简化。"
+          "6.6 m 量到探测器中心，杆件本身更短。支撑杆截面、铰接和散热片尺寸为示意。"
         ],
         "sources": [
           {
             "title": "University of Iowa · Pioneer 10 结构与仪器",
             "url": "https://space.physics.uiowa.edu/pioneer/p10.html"
+          },
+          {
+            "title": "NASA SP-349 · Pioneer Odyssey，整器结构与伸展臂",
+            "url": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
           }
         ]
       }
@@ -22080,17 +22721,27 @@
     "country": "美国",
     "family": "卫星与空间站",
     "mission": "多光谱陆地遥感与长期地表变化记录",
-    "verifiedOn": "2026-12-26",
+    "verifiedOn": "2026-12-27",
     "dimensions": [
       {
         "label": "总体高度 / 直径",
-        "value": "约 3 m / 1.5 m；USGS 历史构型说明",
+        "value": "约 3 m / 1.5 m，直径取下部仪器环",
         "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
       },
       {
         "label": "太阳翼端到端跨度",
-        "value": "约 4 m，展开构型",
+        "value": "约 4 m，双翼展开。USGS 平台说明与 NASA 1977 年附录 A 一致",
         "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
+      },
+      {
+        "label": "下部仪器环",
+        "value": "直径约 1.5 m，高约 0.3 m。将环直径与展开总宽分开量取。",
+        "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+      },
+      {
+        "label": "历史表中的展开跨度",
+        "value": "3.4 m，NASA 表 4-162 的 Landsat 1 行另列高 3.0 m。与 4 m 的差别尚未厘清。",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table4.162.htm"
       }
     ],
     "publicData": [
@@ -22100,9 +22751,24 @@
         "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
       },
       {
-        "parameter": "质量",
-        "value": "953 kg；USGS 任务描述口径，不能直接作为后期在轨干质量",
+        "parameter": "整星质量 · USGS 任务页",
+        "value": "约 953 kg",
         "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
+      },
+      {
+        "parameter": "整星包络与质量 · NASA 1977 年附录 A",
+        "value": "高约 3 m，直径约 1.5 m，展开约 4 m，质量 953 kg。该附录描述 Landsat 1 与 2。",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19770079550/downloads/19770079550.pdf#page=74"
+      },
+      {
+        "parameter": "质量 · USGS 1974 年报告",
+        "value": "约 815 kg（1,800 lb）。报告另列载荷能力 240 kg，不能把这两个数直接相加。",
+        "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+      },
+      {
+        "parameter": "质量 · NASA 历史表 4-162",
+        "value": "941 kg，Landsat 1 行。缺少足以将三组值对应到干重或加注质量的证据。",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table4.162.htm"
       },
       {
         "parameter": "轨道",
@@ -22131,8 +22797,18 @@
       },
       {
         "parameter": "稳定与推进",
-        "value": "三轴稳定、4 个反作用轮、双可转动太阳翼、3 个肼推进器；USGS 系统概述",
+        "value": "USGS 任务页列出四个反作用轮、三个肼推力器和两侧单轴转动的太阳翼。",
         "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
+      },
+      {
+        "parameter": "姿控推进的另一条记载",
+        "value": "NASA 任务页在三轴稳定说明中提到 freon gas。仅凭两个页面无法确定它与 USGS 肼推力器的分工。",
+        "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
+      },
+      {
+        "parameter": "对地载荷与记录",
+        "value": "3 台 RBV 相机、1 台四波段 MSS、2 台数据收集接收机、2 台录像机。",
+        "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
       },
       {
         "parameter": "1972-07-25 得克萨斯观测 · MSS",
@@ -22207,7 +22883,8 @@
     "limitations": [
       "MSS 的原始约 80 m 成像能力、Collection 2 的 60 m 像元间距和场景定位精度是三个不同指标。",
       "USGS 与 NASA 页面给出的地方时交点口径存在 9:30±15 min 与标称 9:42 的差异；重建具体场景应读实际元数据。",
-      "本次 USGS 任务页全文访问触发验证，外形、质量与控制系统细节由该官方页面的索引摘要核对，已在来源审查表单独标记。",
+      "建模采用 USGS 与 NASA 1977 年附录共同列出的 4 m 展开宽度。NASA 历史表另记 3.4 m。现有资料不足以归因于端点、转角或版本差异。",
+      "公开资料分别给出 815、941 与 953 kg。模型没有按任一数值配置质量分布，不能由外形估算转动惯量。",
       "功能级几何不包含真实光学处方、扫描镜驱动、线路板、推进剂管路或仪器安装误差。"
     ],
     "sources": [
@@ -22234,6 +22911,22 @@
       {
         "title": "USGS · 达拉斯早期 MSS 假彩色影像及图例",
         "url": "https://www.usgs.gov/media/images/landsat-1-first-light-image-over-dallas-texas"
+      },
+      {
+        "title": "NASA NTRS · Landsat 1 / 2 总体参数，1977 年附录 A",
+        "url": "https://ntrs.nasa.gov/api/citations/19770079550/downloads/19770079550.pdf#page=74"
+      },
+      {
+        "title": "USGS Circular 693 · ERTS-1 仪器环与载荷，Description (ERTS-1)",
+        "url": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+      },
+      {
+        "title": "NASA NTRS · 1970 年 ERTS 设计说明，§2.3.1",
+        "url": "https://ntrs.nasa.gov/api/citations/19700025139/downloads/19700025139.pdf?attachment=true#page=42"
+      },
+      {
+        "title": "NASA Historical Data Book · Vol. III 表 4-162，Landsat 1",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table4.162.htm"
       }
     ],
     "dataProducts": [
@@ -22279,86 +22972,106 @@
       "parts": [
         {
           "id": "body",
-          "name": "卫星平台",
-          "description": "依据公开总体包络示意早期陆地观测平台。",
+          "name": "姿控箱与仪器环",
+          "description": "上部矩形姿控箱和下部仪器环由桁架连接。仪器环直径约 1.5 m，高约 0.3 m。箱体比例与周向面板参照早期设计示意。",
           "evidence": "工程示意",
-          "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
+          "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
         },
         {
           "id": "solar",
           "name": "双太阳翼",
-          "description": "展开端到端约 4 m；面板网格与铰链细节为示意。",
+          "description": "USGS 和 NASA 1977 年附录均给出双翼展开约 4 m。沿共同转轴量两端，相机投影宽度会随视角缩短。板片弦长、单轴转角与网格为示意。",
           "evidence": "公开结构",
           "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
         },
         {
           "id": "instruments",
           "name": "MSS 与 RBV",
-          "description": "分别表示扫描仪和相机，不将仪器孔径反推为焦距。",
+          "description": "向下看地球的一侧并列三台 RBV 相机，另有一台四波段 MSS。三个圆筒表示相机，矩形窗口内的斜面表示扫描镜。窗口尺寸和光路为示意。",
           "evidence": "工程示意",
           "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
         },
         {
           "id": "antenna",
           "name": "通信天线",
-          "description": "S 波段与 VHF 功能示意，尺寸和波束并未复原。",
+          "description": "下部的杆状和短筒状构件分别标识 VHF 与 S 波段通信。这里只区分两种功能，不能按外形推断飞行天线数量、方向图或增益。",
           "evidence": "工程示意",
           "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
         },
         {
           "id": "propulsion",
-          "name": "姿控气体推进功能区",
-          "description": "NASA 任务页面记载以地平仪、太阳传感器和 freon 气体推进系统实现三轴稳定。此处喷口数量、方向和贮罐位置未由安装图验证。",
+          "name": "推进功能区",
+          "description": "按 USGS 所列的三台推力器设置三个示意喷口。NASA 任务页另提及 freon 气体姿控，安装图与工质分工均待核实。",
           "evidence": "工程示意",
-          "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
+          "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
         },
         {
           "id": "avionics",
-          "name": "姿态与数据电子学",
-          "description": "反作用轮、控制和数据处理功能区。",
+          "name": "反作用轮与记录设备",
+          "description": "移开蒙皮可见四个反作用轮和下方两台录像机、两台接收机。设备数见公开清单，轮轴方向和设备占位由本站示意。",
           "evidence": "工程示意",
           "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
         },
         {
           "id": "frame",
-          "name": "设备承载结构",
-          "description": "仅作相对布局与拆分演示。",
+          "name": "桁架与安装板",
+          "description": "1970 年设计说明将上方姿控箱与下部环体用桁架连接。模型保留开放空间，杆数、截面、拉撑方向和线束路径为示意。",
           "evidence": "工程示意",
-          "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/19700025139/downloads/19700025139.pdf?attachment=true#page=42"
         }
       ],
-      "disclaimer": "本模型表达 Landsat 1 的双翼平台和主要仪器分工。公开包络不等于制造图；内部组件、太阳翼厚度、扫描镜与布线均为功能级示意。",
+      "disclaimer": "双翼展开构型按约 4 m 跨度、约 3 m 高度及直径 1.5 m、高 0.3 m 的仪器环定比例。桁架及环周分格参照设计阶段说明。翼板角度、杆件、设备尺寸与安装方位为示意。",
       "review": {
         "id": "landsat-1",
-        "configuration": "早期陆地观测构型；双翼、MSS 与 RBV",
-        "reviewedOn": "2026-10-26",
+        "configuration": "ERTS-1 在轨展开示意，双翼、三台 RBV 与一台 MSS",
+        "reviewedOn": "2026-12-27",
         "changes": [
-          "复核 Nimbus 衍生平台与对地仪器组合",
-          "记录 NASA 与既有资料关于姿控推进工质的口径差异"
+          "将原箱形主体分为姿控箱、开放桁架和仪器环",
+          "按 USGS 与 NASA 1977 年资料校正双翼展开总宽，并列出历史表的不同记录",
+          "区分 MSS 扫描窗口与三台 RBV 的对地孔口，保留姿控工质的资料差异"
         ],
         "features": [
           {
             "title": "Nimbus 衍生平台",
-            "detail": "NASA 说明其为 Nimbus 4 改型，三轴姿控平台与对地载荷相互区分。",
+            "detail": "NASA 称该星改自 Nimbus 4。沿竖向依次可见姿控箱、桁架和对地载荷所在的仪器环。",
             "partId": "body",
             "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
           },
           {
+            "title": "按仪器环检查比例",
+            "detail": "下部环直径约 1.5 m，高约 0.3 m。把它当作尺子，展开双翼的总宽约等于 2.67 个环直径。",
+            "partId": "body",
+            "sourceUrl": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+          },
+          {
+            "title": "从一侧翼尖量到另一侧",
+            "detail": "USGS 和 NASA 附录 A 均列约 4 m。这个宽度包含中间平台和转轴，不能把 4 m 平分给两块电池板。",
+            "partId": "solar",
+            "sourceUrl": "https://ntrs.nasa.gov/api/citations/19770079550/downloads/19770079550.pdf#page=74"
+          },
+          {
+            "title": "桁架和周向安装格",
+            "detail": "上箱伸出的转轴连接双翼，下环周围依照 1970 年设计说明标示 18 个安装格。设计说明不能证明飞行件每个格子的实际用途。",
+            "partId": "frame",
+            "sourceUrl": "https://ntrs.nasa.gov/api/citations/19700025139/downloads/19700025139.pdf?attachment=true#page=42"
+          },
+          {
             "title": "MSS 与三相机 RBV",
-            "detail": "MSS 扫描和 RBV 三台相机是不同采样机制，模型保留分开的仪器区域。",
+            "detail": "圆筒对应三台 RBV 相机。长方形窗口对应另一台仪器 MSS，它以扫描方式取得四个波段的数据。",
             "partId": "instruments",
             "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
           },
           {
-            "title": "反作用轮与姿控",
-            "detail": "NASA 页面列出四个反作用轮及 freon gas 推进；既有肼系统说法需要继续核对。",
+            "title": "四个反作用轮",
+            "detail": "USGS 列出四个反作用轮和三个肼推力器。可拆开查看数量，轮轴夹角只为分辨各轮，不用于解算力矩。",
             "partId": "avionics",
-            "sourceUrl": "https://science.nasa.gov/mission/landsat-1/"
+            "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1"
           }
         ],
         "uncertainties": [
-          "USGS 旧构型页本次抓取超时，保留已有引用而不声称重新读到正文。",
-          "姿控工质资料存在差异；模型喷口数量和贮箱形状不能作为鉴定依据。"
+          "NASA 历史表 4-162 的 Landsat 1 行给出 3.4 m 展开跨度，与采用的 4 m 相差 0.6 m。未见足以确定差异原因的量取说明。",
+          "1970 年设计说明只支持相对结构。翼板长宽、转轴相位、支杆数量、光学处方以及喷口和天线位置均未按飞行安装图复原。",
+          "USGS 与 NASA 记录的质量有 815、941 和 953 kg 三种。USGS 的肼推力器与 NASA 任务页的 freon 气体姿控也需分别查证。"
         ],
         "sources": [
           {
@@ -22366,8 +23079,24 @@
             "url": "https://science.nasa.gov/mission/landsat-1/"
           },
           {
-            "title": "USGS · Landsat 1 历史构型（本次抓取超时，保留既有档案来源）",
+            "title": "USGS · Landsat 1 平台、姿控与双翼",
             "url": "https://www.usgs.gov/landsat-missions/landsat-1"
+          },
+          {
+            "title": "NASA NTRS · Landsat 1 / 2 总体参数，1977 年附录 A",
+            "url": "https://ntrs.nasa.gov/api/citations/19770079550/downloads/19770079550.pdf#page=74"
+          },
+          {
+            "title": "USGS Circular 693 · ERTS-1 仪器环与载荷，Description (ERTS-1)",
+            "url": "https://pubs.usgs.gov/circ/1974/0693/report.pdf#page=30"
+          },
+          {
+            "title": "NASA NTRS · 1970 年 ERTS 设计说明，§2.3.1",
+            "url": "https://ntrs.nasa.gov/api/citations/19700025139/downloads/19700025139.pdf?attachment=true#page=42"
+          },
+          {
+            "title": "NASA Historical Data Book · Vol. III 表 4-162，Landsat 1",
+            "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table4.162.htm"
           }
         ]
       }

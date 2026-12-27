@@ -318,5 +318,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://arxiv.org/abs/1412.3870"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "着陆器箱体按 2.50 × 2.50 × 1.24 m 构造。",
+    "limit": "箱体尺寸不含外伸舱、支腿和太阳翼。光机外壳与俯仰角只代表展示构型。",
+    "builder": "src/change3/lander.ts",
+    "sourceTitle": "柴洪友等 · 嫦娥三号着陆器结构分系统设计与实现",
+    "sourceUrl": "https://doi.org/10.1360/092014-45",
+    "configuration": "玉兔已驶离 · 悬梯贴地，月基望远镜舱门开启"
+  }
 }

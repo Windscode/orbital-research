@@ -845,3 +845,96 @@
     font-size: 13px;
   }
 }
+
+.ws-reference {
+  position: relative;
+  margin-block: 4px 0;
+  height: 9px;
+  pointer-events: none;
+}
+.ws-reference i {
+  display: block;
+  position: relative;
+  top: 3px;
+  height: 1px;
+  border-top: 1.5px dashed #7bdbcf;
+}
+.ws-reference i::before,
+.ws-reference i::after {
+  content: '';
+  width: 1px;
+  height: 9px;
+  top: -5px;
+  background: #88eee1;
+  position: absolute;
+}
+.ws-reference i::after {
+  right: 0;
+}
+.ws-reference i[data-located='true'] {
+  border-top-style: solid;
+}
+.ws-reference i[data-located='true']::before,
+.ws-reference i[data-located='true']::after {
+  height: 7px;
+  width: 7px;
+  top: -4px;
+  border-radius: 100%;
+  transform: translateX(-50%);
+}
+.ws-reference i[data-located='true']::after {
+  transform: translateX(50%);
+}
+.ws-second {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  padding: 9px 0 0;
+  margin: 10px 0 0;
+  border-top: 1px solid #ffffff19;
+}
+.ws .ws-second button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  min-height: 40px;
+  color: #8fe2d7;
+  font-size: 13px;
+  border-radius: 3px;
+  flex: 1 1 222px;
+  min-width: 0;
+  text-align: left;
+}
+.ws .ws-second button:hover,
+.ws .ws-second button[aria-pressed='true'] {
+  background: #21404a;
+  color: #fff;
+}
+.ws .ws-second button b {
+  font: 550 14px var(--telemetry);
+  white-space: nowrap;
+}
+.ws .ws-board .ws-second p {
+  margin: 4px 6px 0;
+  flex-basis: 100%;
+  color: #c2dadf;
+}
+.ws .ws-notes .ws-delta {
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+.ws-delta strong {
+  white-space: nowrap;
+  font-family: var(--telemetry);
+}
+@media (max-width: 380px) {
+  .ws .ws-second button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .ws .ws-second button b {
+    font-size: 13px;
+  }
+}

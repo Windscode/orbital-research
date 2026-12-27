@@ -6,15 +6,16 @@
   "review": {
     "id": "pioneer-10",
     "configuration": "自旋稳定的远日探测构型",
-    "reviewedOn": "2026-10-26",
+    "reviewedOn": "2026-12-27",
     "changes": [
       "复核并保留两支架四台 RTG 与独立磁强计长臂",
-      "补充天线、自旋轴和姿控喷口的资料关联"
+      "补充天线、自旋轴和姿控喷口的资料关联",
+      "将独立磁强计臂定位到科学仪器组，单列与运载火箭相连的接口环"
     ],
     "features": [
       {
         "title": "四台 RTG",
-        "detail": "四台电源安装在两条外伸支架末端，不是 Voyager 三台串列布局。",
+        "detail": "两条外伸桁架各支撑一对同位素热电发生器。沿桁架向外看，可在两端分别找到两台带散热片的电源。",
         "partId": "service",
         "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
       },
@@ -26,19 +27,23 @@
       },
       {
         "title": "独立磁强计臂",
-        "detail": "磁场传感器用长臂远离主体及电源，不能和 RTG 支架合并。",
-        "partId": "frame",
-        "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
+        "partId": "instruments",
+        "detail": "第三条臂从科学仪器舱伸出，末端磁强计距探测器中心约 6.6 m。两条电源桁架另列在同位素电源组。",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
       }
     ],
     "uncertainties": [
       "天线真实反射面误差与自旋动力学不由本图给出。",
-      "支架杆件、磁强计臂长度和力学连接为教学简化。"
+      "6.6 m 量到探测器中心，杆件本身更短。支撑杆截面、铰接和散热片尺寸为示意。"
     ],
     "sources": [
       {
         "title": "University of Iowa · Pioneer 10 结构与仪器",
         "url": "https://space.physics.uiowa.edu/pioneer/p10.html"
+      },
+      {
+        "title": "NASA SP-349 · Pioneer Odyssey，整器结构与伸展臂",
+        "url": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
       }
     ]
   },
@@ -66,10 +71,10 @@
     },
     {
       "id": "instruments",
-      "name": "成像光偏振计与科学传感器",
-      "description": "通过扫描获取图像和偏振信息，并与粒子、等离子体等观测互补。",
+      "name": "磁强计长臂与成像光偏振计",
+      "description": "长臂末端的磁强计远离设备舱和电源。靠近舱体的成像光偏振计利用自旋扫描目标。两者在模型中归入同一组。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/pioneer-10/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
     },
     {
       "id": "propulsion",
@@ -87,10 +92,25 @@
     },
     {
       "id": "frame",
-      "name": "磁强计与电源伸展结构",
-      "description": "将磁场传感器与电源远离主体，降低测量干扰并安排热几何。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html"
+      "name": "接口环与支撑杆",
+      "description": "接口环曾与运载火箭第三级相连。这里用三根斜杆示意支撑，安装点和受力路径未作复原。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190002224/downloads/20190002224.pdf#page=56"
     }
-  ]
+  ],
+  "units": "glTF display metres. Only the named reference in coordinateScale.local has a conversion.",
+  "coordinateScale": {
+    "scope": "reference",
+    "unitsPerMetre": null,
+    "local": {
+      "reference": "高增益天线反射面",
+      "unitsPerMetre": 1
+    },
+    "basis": "旋转曲线最大半径为 1.37 个单位，对应反射面直径 2.74 m。",
+    "limit": "不要把口缘装饰环算入直径。伸展臂及舱体外形尚未建立同一换算。",
+    "builder": "src/historicModels.ts",
+    "sourceTitle": "University of Iowa · Pioneer 10 仪器团队工程说明",
+    "sourceUrl": "https://space.physics.uiowa.edu/pioneer/p10.html",
+    "configuration": "自旋稳定的远日探测构型"
+  }
 }

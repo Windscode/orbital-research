@@ -273,6 +273,99 @@ def sensitivities(et):
     ]:
         gap = arcsec(solution(x, normal()), published)
         print(label, "centre separation from table 4 [arcsec]", rounded(gap, 5))
+    # One-variable timing and axis alternatives. The timestamp is left
+    # unchanged in all published solutions. No inferred exposure epoch.
+    time_offset = sp.deltet(et, "ET")
+    for dt in (-28800., -time_offset, time_offset, 28800.):
+        solution = pointing(et + dt)[-1]
+        print("Shift [s]", rounded(dt, 6), "centre to table 4 [arcsec]",
+              rounded(arcsec(solution(x, normal()), published), 4))
+    for swap in (False, True):
+        errors = [arcsec(sky(reflected(row[1::-1] if swap else row), normal()), vec(*row[4:]))
+                  for row in POINTS[1:]]
+        print("Swap rows and columns", swap, "off-axis RMS to table 4 [arcsec]",
+              rounded(np.sqrt(np.mean(np.square(errors))), 4))
+
+
+def centre_printing_bound():
+    """Perturb only the printed pixel, plate, angle and body entries.
+    Hold epoch, pitch in metres, DE421 frame, velocity and optical model fixed.
+    This bounds sensitivity to printed precision, not pointing uncertainty.
+    """
+    plate = PLATE[:, :2]
+    offsets = PLATE[:, 2]
+    xy = np.linalg.solve(plate, PITCH_M * np.array(POINTS[0][:2]) - offsets)
+    raw = np.linalg.solve(BODY, mirror(reflected(POINTS[0]), normal()))
+    length = np.linalg.norm(raw)
+    b = np.linalg.norm(sp.spkssb(301, sp.str2et(UTC), "J2000")[3:]) / sp.clight()
+    for h in (.5, 1.):
+        # Frobenius norms upper-bound spectral perturbations. First
+        # solve the plate system, then bound the change of mirror ray.
+        da = 2 * h * 1e-7
+        dw = np.sqrt(2) * h * (.01 * PITCH_M + 1e-7)
+        du = (dw + da*np.linalg.norm(xy)) / (np.linalg.svd(plate, compute_uv=False)[-1] - da)
+        dh = 2 * np.sqrt(2) * radians(h/3600)
+        dm = 3 * h * 1e-5
+        dr = (du + dh + dm*length) / (np.linalg.svd(BODY, compute_uv=False)[-1] - dm)
+        bound = np.degrees(np.arcsin(dr/length)) * 3600 / (1-b)
+        print("Last digit", h, "centre sensitivity bound [arcsec]", rounded(bound, 6))
+
+
+def geometry_checks(et):
+    """Does one mirror or one homogeneous 3x3 transform explain Table 4?
+
+    Exclude the optical centre. Read just the five published pixel
+    positions and five computed sky positions, without catalogue fits,
+    proper-motion changes, parallax, solar deflection or radial velocity.
+    """
+    marks = POINTS[1:]
+    pixels = np.array([[r[0], r[1], 1.] for r in marks])
+    axes = np.array([vec(*r[4:]) for r in marks])
+    after = np.array([reflected(r) for r in marks])
+    rot, velocity, _, _ = pointing(et)
+    triangles = ((1, 2, 3), (1, 4, 5), (1, 2, 5), (1, 3, 4))
+
+    def invariant(pts, eps, detector):
+        terms = []
+        for triple in triangles:
+            a, b, c = pts[np.array(triple) - 1]
+            score = abs(np.linalg.det([a, b, c]))
+            # Cross products of homogeneous pixel triples have their
+            # first two coordinates equal to signed edge components.
+            normal = np.cross([a, b, c], [b, c, a])
+            if detector:
+                normal = normal[:, :2]
+            perimeter = sum(np.linalg.norm(row) for row in normal)
+            error = eps * perimeter + 3 * eps**2 + (0 if detector else eps**3)
+            ensure(0 <= error < score, "Unbounded triangle")
+            terms.append([score, score - error, score + error])
+        numerator = np.prod(terms[:2], axis=0)
+        denominator = np.prod(terms[2:], axis=0)
+        return numerator / denominator[[0, 2, 1]]
+
+    for aberration in (True, False):
+        incoming = np.array([sp.stelab(v, velocity) for v in axes]) if aberration else axes
+        before = np.array([unit(BODY @ rot @ v) for v in incoming])
+        print("Table 4, annual aberration", aberration)
+        for i in range(4):
+            for j in range(i+1, 5):
+                u = arcsec(after[i], after[j])
+                v = arcsec(before[i], before[j])
+                print(f"{i+1}-{j+1} after, before, difference [arcsec]", rounded([u, v, v-u], 6))
+        speed = np.linalg.norm(velocity) / sp.clight() if aberration else 0.
+        for step in (.5, 1.):
+            pixel_error = np.sqrt(2) * step * .01
+            angular_error = np.sqrt(2) * step * radians(1e-6) * (1 + speed)**2
+            left = invariant(pixels, pixel_error, True)
+            right = invariant(incoming, angular_error, False)
+            print("Printing tolerance", step, "last digit. Value, lower, upper")
+            print("pixels", rounded(left, 11), "sky", rounded(right, 11))
+            ensure(left[1] > right[2], "Cross-ratio separation")
+            # Positive control: generate rays through a common optical map.
+            artificial = np.array([unit(rot.T @ np.linalg.solve(BODY, mirror(u, normal())))
+                                   for u in after])
+            control = invariant(artificial, angular_error, False)
+            ensure(abs(left[0] - control[0]) < 1e-11, "Projective closure")
 
 
 def drift(source, et, elapsed):
@@ -348,6 +441,8 @@ def main():
         site_direction(et)
         field = astrometry(tycho(raw), et)
         sensitivities(et)
+        centre_printing_bound()
+        geometry_checks(et)
         result = {"schema": "lut-1", "field": field, "calibration": light()}
         if args.compare_de440:
             args.compare_de440.mkdir(parents=True, exist_ok=True)

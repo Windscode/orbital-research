@@ -1,0 +1,647 @@
+.ti-lab {
+  --ti-line: #cbd4d8;
+  --ti-muted: #526673;
+  --ti-blue: #0f5765;
+  --ti-night: #112739;
+  --ti-rust: #a54016;
+  --ti-paper: #f3f5f4;
+  color: var(--ti-night);
+  font: 400 16px/1.65 var(--text);
+  font-variant-numeric: tabular-nums;
+  max-width: 1260px;
+  margin: auto;
+  min-width: 0;
+}
+.ti-lab :where(h2, h3, h4, p, figure) {
+  margin: 0;
+}
+.ti-lab :where(button, summary) {
+  cursor: pointer;
+  color: inherit;
+}
+.ti-lab :where(a, button) {
+  font-family: inherit;
+}
+.ti-intro,
+.ti-controls,
+.ti-received > header,
+.ti-note,
+.ti-station,
+.ti-files,
+.ti-selector,
+.ti-intro .rs-actions,
+.ti-pair figcaption,
+.ti-pair figure p,
+.ti-clocks button {
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ti-intro {
+  margin: 18px 0 24px;
+  align-items: flex-end;
+}
+.ti-intro > div:first-child {
+  flex: 1 1 510px;
+}
+.ti-intro > div > span {
+  color: var(--ti-rust);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.ti-intro h2 {
+  font-size: clamp(26px, 2.5vw, 40px);
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin: 8px 0 10px;
+  text-wrap: balance;
+}
+.ti-intro p {
+  max-width: 47em;
+  color: var(--ti-muted);
+}
+.ti-intro .rs-actions {
+  gap: 6px;
+  justify-content: flex-start;
+  max-width: 385px;
+}
+.ti-controls {
+  border-top: 1px solid var(--ti-line);
+  padding: 16px 0;
+}
+.ti-selector {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.ti-selector > span {
+  color: var(--ti-muted);
+}
+.ti-selector > div,
+.ti-received header div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+.ti-selector > div {
+  background: #e9eef0;
+  border-radius: 5px;
+  padding: 3px;
+}
+.ti-selector button,
+.ti-received header button {
+  font-size: 14px;
+  padding: 6px 12px;
+  line-height: 1.5;
+  min-height: 34px;
+  border-radius: 3px;
+}
+.ti-selector button:hover,
+.ti-received header button:hover {
+  color: var(--ti-rust);
+}
+.ti-selector button[aria-pressed='true'] {
+  color: white;
+  background: var(--ti-night);
+}
+.ti-lab h3 {
+  font-size: 18px;
+  font-weight: 630;
+  line-height: 1.4;
+}
+.ti-pair,
+.ti-clocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ti-pair {
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--ti-line);
+  background: #fbfcfb;
+}
+.ti-pair figure {
+  padding: 20px clamp(15px, 2.2vw, 38px) 16px;
+}
+.ti-pair figcaption {
+  font-size: 13px;
+  gap: 6px;
+  margin: 0 0 9px;
+}
+.ti-pair figcaption strong {
+  font-size: 17px;
+}
+.ti-pair svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font: 500 13px var(--display);
+  color: #536976;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.ti-pair svg text:not([fill]) {
+  fill: currentColor;
+}
+.ti-solutions,
+.ti-empty {
+  background: var(--ti-night);
+  color: #f2f6fa;
+}
+.ti-empty {
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  min-height: 130px;
+}
+.ti-map {
+  position: relative;
+  color: #d1e1e7;
+}
+.ti-map svg {
+  color: inherit;
+}
+.ti-lab .ti-map input[type='range'] {
+  appearance: none;
+  position: absolute;
+  inset: 10% auto auto calc(11.486% - 8px);
+  height: 78%;
+  min-height: 0;
+  width: calc(84.91% + 16px);
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  cursor: crosshair;
+  touch-action: pan-y;
+  opacity: 1;
+}
+.ti-map input::-webkit-slider-runnable-track,
+.ti-map input::-webkit-slider-thumb {
+  appearance: none;
+  box-shadow: none;
+  background: none;
+  border: none;
+}
+.ti-map input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+}
+.ti-map input::-moz-range-track {
+  background: transparent;
+}
+.ti-map input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: transparent;
+  border: none;
+}
+.ti-map input:focus-visible {
+  outline: 2px dashed #ffb681;
+  outline-offset: 2px;
+}
+.ti-pair figure p {
+  font-size: 12.5px;
+  gap: 3px 14px;
+  justify-content: flex-start;
+  margin-top: 6px;
+  color: var(--ti-muted);
+}
+.ti-pair .ti-solutions p {
+  color: #d8e6ed;
+}
+.ti-pair p span:last-child {
+  margin-left: auto;
+}
+.ti-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ti-key::before {
+  content: '';
+  width: 17px;
+  border-top: 2px solid #ba4a18;
+}
+.ti-b::before {
+  border-top: 2px dashed #176885;
+}
+.ti-range::before {
+  border-top: 5px solid #8ee9d9;
+}
+.ti-best::before {
+  border-top: 2px dashed #f1eee7;
+}
+.ti-count {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0 13px;
+}
+.ti-count strong {
+  font: 630 31px/1.1 var(--display);
+  white-space: nowrap;
+  color: var(--ti-blue);
+}
+.ti-count small {
+  font: 550 15px/1 var(--text);
+}
+.ti-count p {
+  font-size: 15px;
+}
+.ti-bands {
+  display: flex;
+  border-block: 1px solid var(--ti-line);
+  padding-block: 8px;
+  gap: 8px;
+}
+.ti-bands > button,
+.ti-inspect {
+  flex: 1;
+  text-align: left;
+  padding: 9px 14px;
+  display: grid;
+  color: var(--ti-muted);
+  font-size: 13px;
+  border-radius: 4px;
+  gap: 3px;
+  min-width: 0;
+}
+.ti-bands > button {
+  border: 1px solid transparent;
+}
+.ti-bands > button:hover {
+  border-color: #86aaa6;
+}
+.ti-bands > button[aria-pressed='true'] {
+  background: #e4f1ee;
+  color: #125856;
+}
+.ti-bands strong {
+  color: var(--ti-night);
+  font: 600 19px/1.4 var(--display);
+}
+.ti-bands small {
+  font-size: 13px;
+}
+.ti-inspect {
+  background: #f4f0e9;
+  position: relative;
+  padding-right: 45px;
+}
+.ti-inspect > button {
+  position: absolute;
+  right: 4px;
+  top: 6px;
+  width: 38px;
+  height: 38px;
+  color: var(--ti-rust);
+  display: grid;
+  place-items: center;
+}
+.ti-received {
+  margin: 26px 0 0;
+}
+.ti-received header button[aria-pressed='true'] {
+  background: #e8edef;
+  color: var(--ti-night);
+  font-weight: 600;
+}
+.ti-packets {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+.ti-packets button {
+  padding: 10px 4px 12px;
+  display: grid;
+  text-align: center;
+  gap: 4px;
+  justify-items: center;
+  background: #fbfcfc;
+  border: 1px solid var(--ti-line);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.ti-packets button span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ti-muted);
+  font: 550 12px var(--display);
+}
+.ti-packets i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.ti-packets button strong {
+  font: 600 21px/1.45 var(--display);
+}
+.ti-packets button small {
+  font-size: 12px;
+  color: #536675;
+}
+.ti-packets b {
+  font: 600 15px/1.3 var(--display);
+  color: var(--ti-rust);
+}
+.ti-packets b + b {
+  color: #146388;
+}
+.ti-packets button:not(:disabled):hover {
+  border-color: #71919a;
+}
+.ti-packets button[aria-pressed='true'] {
+  box-shadow: inset 0 3px var(--ti-blue);
+  border-color: var(--ti-blue);
+  background: #e9f3f2;
+}
+.ti-packets button[aria-pressed='true'] i {
+  background: var(--ti-blue);
+}
+.ti-packets button:disabled {
+  background: repeating-linear-gradient(-45deg, #f3f5f5 0 7px, #e9eded 7px 8px);
+  cursor: default;
+  color: #596975;
+}
+.ti-note,
+.ti-station p {
+  font-size: 14px;
+  color: var(--ti-muted);
+}
+.ti-note a,
+.ti-files a,
+.ti-clocks > div:first-child button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ti-blue);
+  font-weight: 600;
+}
+.ti-note a:hover,
+.ti-files a:hover,
+.ti-clocks > div:first-child button:hover {
+  color: var(--ti-rust);
+}
+.ti-station {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ti-line);
+}
+.ti-clocks {
+  gap: clamp(18px, 4vw, 64px);
+  align-items: center;
+  margin: 34px 0;
+}
+.ti-clocks h3 {
+  font-size: clamp(19px, 2vw, 26px);
+  margin-bottom: 9px;
+}
+.ti-clocks p {
+  color: var(--ti-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.ti-clocks > div:first-child button {
+  padding: 2px 0;
+  margin-top: 9px;
+  font-size: 15px;
+}
+.ti-clocks > div[role] button {
+  background: var(--ti-paper);
+  border-left: 3px solid #9aa8b4;
+  padding: 13px 17px;
+  text-align: left;
+  gap: 4px 12px;
+  width: 100%;
+  font-size: 14px;
+}
+.ti-clocks > div[role] button + button {
+  margin-top: 6px;
+}
+.ti-clocks > div[role] button[aria-pressed='true'] {
+  border-color: var(--ti-rust);
+  background: #f6eee7;
+}
+.ti-clocks small {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--ti-muted);
+}
+.ti-clocks strong {
+  font: 600 16px/1.45 var(--display);
+}
+.ti-method {
+  border-top: 1px solid var(--ti-line);
+}
+.ti-method details {
+  border-bottom: 1px solid var(--ti-line);
+  padding: 15px 2px;
+}
+.ti-method summary {
+  font-weight: 600;
+  font-size: 16px;
+}
+.ti-method details[open] summary {
+  margin-bottom: 15px;
+  color: var(--ti-blue);
+}
+.ti-method h4 {
+  margin-top: 20px;
+}
+.ti-method p {
+  max-width: 55em;
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 1.88;
+  color: #334c5d;
+}
+.ti-equation {
+  background: #eaf0f3;
+  padding: 10px 16px;
+  overflow-wrap: anywhere;
+}
+.ti-sheet {
+  overflow: auto;
+}
+.ti-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.ti-sheet th,
+.ti-sheet td {
+  padding: 7px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ti-line);
+  text-align: right;
+}
+.ti-sheet th a {
+  color: var(--ti-rust);
+}
+.ti-files {
+  justify-content: flex-start;
+  gap: 12px 26px;
+  font-size: 14px;
+  margin: 16px 0 4px;
+}
+.ti-lab > nav.ti-files {
+  margin: 25px 0;
+}
+@media (max-width: 950px) {
+  .ti-packets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ti-pair figure {
+    padding: 15px 13px;
+  }
+  .ti-pair svg {
+    font-size: 15px;
+  }
+  .ti-controls {
+    gap: 8px;
+  }
+  .ti-selector button {
+    padding-inline: 8px;
+  }
+  .ti-bands strong {
+    font-size: 17px;
+  }
+  .ti-bands > button,
+  .ti-inspect {
+    padding-left: 9px;
+  }
+}
+@media (max-width: 740px) {
+  .ti-intro {
+    margin: 7px 0 14px;
+  }
+  .ti-intro h2 {
+    font-size: 25px;
+  }
+  .ti-intro p {
+    font-size: 14px;
+  }
+  .ti-pair,
+  .ti-clocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ti-pair figure {
+    padding: 15px;
+  }
+  .ti-controls {
+    justify-content: flex-start;
+    padding-block: 12px;
+  }
+  .ti-selector {
+    font-size: 13px;
+  }
+  .ti-selector > span {
+    min-width: 4em;
+  }
+  .ti-selector button,
+  .ti-received header button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .ti-count {
+    display: block;
+    padding: 14px 0;
+  }
+  .ti-count p {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .ti-bands {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .ti-bands > button {
+    padding: 8px;
+  }
+  .ti-bands > button:only-of-type,
+  .ti-inspect {
+    grid-column: 1/-1;
+  }
+  .ti-bands small,
+  .ti-bands span {
+    font-size: 12px;
+  }
+  .ti-bands strong {
+    font-size: clamp(14px, 4.2vw, 19px);
+  }
+  .ti-clocks {
+    margin: 25px 0;
+  }
+  .ti-pair figcaption strong {
+    font-size: 16px;
+  }
+  .ti-pair figure p {
+    font-size: 12px;
+    gap: 3px 9px;
+  }
+  .ti-intro .rs-actions button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .ti-packets {
+    gap: 4px;
+  }
+  .ti-packets button {
+    padding-inline: 1px;
+  }
+  .ti-packets button strong {
+    font-size: 18px;
+  }
+  .ti-packets button small {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+  .ti-packets b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 378px) {
+  .ti-intro h2 {
+    font-size: 22px;
+  }
+  .ti-pair figure {
+    padding: 12px 8px;
+  }
+  .ti-pair svg {
+    font-size: 16px;
+  }
+  .ti-pair figure p {
+    gap: 4px 8px;
+  }
+  .ti-packets button small {
+    font-size: 10.5px;
+  }
+  .ti-packets button strong {
+    font-size: 17px;
+  }
+  .ti-received header button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .ti-bands > button {
+    padding-inline: 5px;
+  }
+  .ti-key::before {
+    width: 12px;
+  }
+  .ti-station .ti-selector button {
+    padding-inline: 7px;
+  }
+}

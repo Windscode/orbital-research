@@ -1,5 +1,7 @@
 // Small editorial figures from the same saved observations as the detailed views.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { inflateSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { loadTypeScript as load } from './load-typescript.mjs'
@@ -15,6 +17,9 @@ function svg(name, title, elements) {
 <rect width="960" height="500" fill="#0b1726"/>
 ${elements}
 </svg>\n`
+  saveDrawing(name, doc)
+}
+function saveDrawing(name, doc) {
   const path = out + name + '.svg'
   assert(!/NaN|Infinity|undefined/.test(doc))
   if (write) writeFileSync(path, doc)
@@ -246,3 +251,16 @@ function momag() {
 eclipse()
 kepler()
 momag()
+// An optional home illustration must never be able to unload the app.
+// Render exactly the reception demo's terrain once, outside the client bundle.
+const profile = load('src/relay/ProfileCover.tsx').default
+const markup = renderToStaticMarkup(createElement(profile))
+assert.ok(markup.includes('viewBox="0 0 900 430"'))
+assert.ok(markup.includes('几何通视。'))
+saveDrawing(
+  'relay',
+  markup.replace(
+    '<svg ',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" ',
+  ) + '\n',
+)

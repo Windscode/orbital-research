@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import type {KeyboardEvent,PointerEvent,ReactNode} from 'react'
 import {clamp,format} from './controls'
 
@@ -38,6 +39,7 @@ export function Plot(p:PlotProps) {
     change(clamp(Math.floor((e.clientX-box.left)/box.width*count),0,count-1))
   }
   const key=(e:KeyboardEvent<HTMLDivElement>)=>{
+    if(!canUseNavigationKey(e))return;
     const step=e.shiftKey?10:1
     const command:Record<string,number>={
       ArrowRight:current+step,ArrowLeft:current-step,ArrowUp:current+step,ArrowDown:current-step,

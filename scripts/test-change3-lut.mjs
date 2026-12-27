@@ -107,6 +107,132 @@ for (const row of c.runs) {
   assert(leakage[0] > 0.12 && leakage[4] < 1e-60)
   for (let j = 1; j < leakage.length; j++) assert(leakage[j] < leakage[j - 1])
 }
+// Common mirror / projective check. Independently evaluate determinants
+// with exact decimal pixel arithmetic and a 3D scalar triple product.
+const proof = loadTypeScript('src/change3/fieldGeometry.ts')
+const scenarios = [
+  [true, false, 0.0799632983223, 0.0800148147397, 0.0793016399298, 0.0793055177724],
+  [true, true, 0.0799375480717, 0.0800405823185, 0.0792997010538, 0.0793074567471],
+  [false, false, 0.0799632983223, 0.0800148147397, 0.0793017231345, 0.0793056000522],
+  [false, true, 0.0799375480717, 0.0800405823185, 0.079299784721, 0.0793075385643],
+]
+const samples = proof.compareGeometry(f)
+assert.equal(samples.pairs.length, 10)
+assert.deepEqual(
+  samples.pairs.map((pair) => pair.id),
+  ['12', '13', '14', '15', '23', '24', '25', '34', '35', '45'],
+)
+const pairDiff = [
+  -0.964796, -2.382647, 2.264565, -2.190744, -3.726292, 4.196172, -0.123572, -0.186392,
+  -4.578406, 4.659195,
+]
+for (const [i, p] of samples.pairs.entries()) close(p.delta, pairDiff[i], 1e-6)
+close(samples.pairs[9].paper, 1852.84337, 1e-6)
+close(samples.pairs[9].image, 1848.184174, 1e-6)
+const ratio = ([a, b, c, d]) => (a * b) / (c * d)
+const area = (points, [i, j, k]) => {
+  const [a, b, c] = [points[i], points[j], points[k]]
+  return Math.abs(Number((a[0] - b[0]) * (a[1] - c[1]) - (a[1] - b[1]) * (a[0] - c[0]))) / 1e6
+}
+const volume = (vectors, [i, j, k]) =>
+  Math.abs(vectors[i].dot(vectors[j].clone().cross(vectors[k])))
+const exact = f.points.map(({ input }) =>
+  input.slice(0, 2).map((v) => BigInt(Math.round(v * 100)) * 10n),
+)
+const exactTerms = proof.triples.map((ids) => area(exact, ids))
+assert.deepEqual(exactTerms, [56476.5939, 175796.7821, 255237.0538, 486300.9704])
+close(samples.fromImage.value, ratio(exactTerms), 1e-14)
+const checkBound = (bound, val) =>
+  assert(bound.lo <= val && val <= bound.hi, [bound.lo, val, bound.hi].join(' '))
+const bit = (mask, i, j) => (mask & (1 << ((i - 1) * 2 + j)) ? 1 : -1)
+for (const [include, wide, lo, hi, a, b] of scenarios) {
+  const test = proof.compareGeometry(f, include, wide)
+  close(test.fromImage.lo, lo, 1e-12)
+  close(test.fromImage.hi, hi, 1e-12)
+  close(test.fromSky.lo, a, 1e-12)
+  close(test.fromSky.hi, b, 1e-12)
+  close(test.gap, lo - b, 1e-12)
+  assert(test.gap > 0.00063)
+  close(test.fromSky.value, include ? 0.07930357883463 : 0.07930366157689, 1e-12)
+  const vel = new Vector3(...f.velocityKmS).divideScalar(299792.458)
+  // All 1024 corners of each ten-coordinate rounding box. Perturbing
+  // both domains together is unnecessary: the two bounds are independent.
+  for (let mask = 0; mask < 1024; mask++) {
+    const xy = exact.map((p, i) =>
+      p.map((x, j) => (i ? x + BigInt(bit(mask, i, j) * (wide ? 10 : 5)) : x)),
+    )
+    const directions = f.points.map(({ input }, i) => {
+      const w = unit(
+        input[4] + bit(mask, i, 0) * (wide ? 1e-6 : 5e-7),
+        input[5] + bit(mask, i, 1) * (wide ? 1e-6 : 5e-7),
+      )
+      if (!include) return w
+      const rot = w.clone().cross(vel)
+      return w.applyAxisAngle(rot.clone().normalize(), Math.asin(rot.length()))
+    })
+    const areas = proof.triples.map((ids) => area(xy, ids))
+    const volumes = proof.triples.map((ids) => volume(directions, ids))
+    for (let i = 0; i < 4; i++) {
+      checkBound(test.imageTerms[i], areas[i])
+      checkBound(test.skyTerms[i], volumes[i])
+    }
+    checkBound(test.fromImage, ratio(areas))
+    checkBound(test.fromSky, ratio(volumes))
+  }
+}
+// Positive controls. With a common independent matrix, re-scaling
+// every ray or swapping both detector axes must preserve the ratio.
+const matrix = new Matrix3().set(0.003, -0.0007, -1, 0.0002, 0.002, -1, 0.0001, 0.0002, 1)
+assert(Math.abs(matrix.determinant()) > 1e-6)
+const alternate = samples.pixels.map(([x, y], i) =>
+  new Vector3(y, x, 1)
+    .applyMatrix3(matrix)
+    .normalize()
+    .multiplyScalar(i + 1),
+)
+close(ratio(proof.triples.map((id) => volume(alternate, id))), samples.fromImage.value, 1e-13)
+for (const key of ['direct', 'anchored']) {
+  const manufactured = structuredClone(f)
+  for (const p of manufactured.points) p.input.splice(4, 2, ...p[key])
+  const projected = proof.compareGeometry(manufactured)
+  assert(projected.pairs.every((p) => Math.abs(p.delta) < 3e-6))
+  assert.equal(projected.gap, 0)
+  close(projected.fromSky.value, samples.fromImage.value, 1e-8)
+}
+const unlinked = structuredClone(f)
+unlinked.points[0].input = [0, 0, 0, 0, 0, 0]
+for (const p of unlinked.points) {
+  p.input[2] = 0
+  p.input[3] = 0
+}
+unlinked.azPitchAs.fill(0)
+const noCentre = proof.compareGeometry(unlinked)
+assert.deepEqual(noCentre.pairs, samples.pairs)
+assert.deepEqual(noCentre.fromSky, samples.fromSky)
+assert.deepEqual(noCentre.fromImage, samples.fromImage)
+assert.throws(() =>
+  proof.imageDet(
+    [
+      [0, 0],
+      [1, 1],
+      [2, 2],
+    ],
+    [0, 1, 2],
+    0.001,
+  ),
+)
+assert.throws(() =>
+  proof.rayDet(
+    [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 1, 0],
+    ],
+    [0, 1, 2],
+    0.001,
+  ),
+)
+
 const defaultState = core.readState('')
 assert.deepEqual(defaultState, {
   lab: 'field',
@@ -116,7 +242,23 @@ assert.deepEqual(defaultState, {
   set: 'B',
   exp: 10,
   span: 30,
+  check: 'off',
+  pair: '45',
+  ab: 'on',
+  round: 'half',
+  tri: 1,
 })
+assert.deepEqual(
+  core.readState('#/research?view=change3&pair=53&tri=1.5&ab=n&round=0&check=on'),
+  defaultState,
+)
+for (const check of ['pairs', 'ratio'])
+  for (const { id: pair } of samples.pairs) {
+    const state = { ...defaultState, check, pair, ab: 'off', round: 'last', tri: 4 }
+    const url = core.address(state)
+    assert.deepEqual(core.readState(url), state)
+    assert.equal(core.address(defaultState, url), '#/research?view=change3')
+  }
 assert.deepEqual(
   core.readState('#/research?view=change3&point=7&run=-3&mode=x&span=0&exp=3'),
   defaultState,
@@ -145,5 +287,5 @@ for (const damage of [
   assert.throws(() => core.decode(copy))
 }
 console.log(
-  'Chang’e-3 LUT: DE421, 6 field points × 3 solutions, Tycho-2, 15 runs × 2 spectra, drift and deep links passed.',
+  'Chang’e-3 LUT: DE421, 6 points × 3 solutions, 10 pairs, 4 cross-ratio bounds, Tycho-2, 15 runs × 2 spectra, drift and deep links passed.',
 )

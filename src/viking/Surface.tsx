@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import {useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {Download,RotateCcw} from 'lucide-react'
 import {bounded,clamp,cloudCSV,points} from './stereo'
@@ -105,6 +106,7 @@ export function Surface({data,select,result}:Experiment){
           }
         }}
         onKeyDown={e=>{
+          if(!canUseNavigationKey(e))return;
           if(e.key==='Home'){e.preventDefault();aim(place);return}
           if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return
           e.preventDefault()

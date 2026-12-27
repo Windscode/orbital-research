@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import {useMemo,useState} from 'react'
 import type {KeyboardEvent,PointerEvent} from 'react'
 import {ChevronLeft,ChevronRight,Download} from 'lucide-react'
@@ -31,6 +32,7 @@ function Stamp({light,i,k}:{light:Light;i:number;k:number}) {
     select(iy*w+ix)
   }
   const keypad=(e:KeyboardEvent<SVGSVGElement>)=>{
+    if(!canUseNavigationKey(e))return;
     const keys:Record<string,number>={
       ArrowUp:Math.min(stride-w+x,cursor+w),ArrowDown:Math.max(x,cursor-w),
       ArrowRight:Math.min(cursor+w-1-x,cursor+1),ArrowLeft:Math.max(cursor-x,cursor-1),

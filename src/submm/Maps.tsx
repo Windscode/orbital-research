@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import {useLayoutEffect,useMemo,useRef} from 'react'
 import type {KeyboardEvent,MouseEvent} from 'react'
 import {clamp,match,native,reading as fmt,select,step} from './beams'
@@ -33,6 +34,7 @@ const nav:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],Arro
 const project=(e:MouseEvent)=>{const r=e.currentTarget.getBoundingClientRect()
   return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
 const move=(e:KeyboardEvent,props:Display)=>{
+  if(!canUseNavigationKey(e))return;
   const v=nav[e.key]
   if(v){e.preventDefault();props.pick(step(props.comparison.rows,props.here,...v))}
   if(e.key==='Home'||e.key==='End'){

@@ -206,3 +206,31 @@
 
 .mission-lab .model-viewport .model-placeholder:has(.assembly-retry) img{max-height:calc(100% - 130px)}
 .model-placeholder .assembly-retry{pointer-events:auto;padding:10px 16px;color:#10212c;background:#e5f3ee;border-radius:3px;font-size:14px}
+.mission-lab .model-sidebar-actions .model-scale-link {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  grid-column:1 / -1;
+  width:100%;
+  min-height:34px;
+  padding:5px 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--mesh-accent);
+  font-variant-numeric:tabular-nums;
+}
+.mission-lab .model-scale-link:hover,
+.mission-lab .model-scale-note a:hover {text-decoration:underline}
+.mission-lab .model-research-tab .model-scale-note {
+  scroll-margin-top:50px;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  line-height:1.65;
+}
+.mission-lab .model-scale-note summary {font-weight:600;color:var(--mesh-accent)}
+.mission-lab .model-scale-note p {margin:10px 0}
+.mission-lab .model-scale-note a {color:#acd7ff}
+@media (pointer:coarse) {
+  .mission-lab .model-sidebar-actions .model-scale-link {min-height:42px}
+}

@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import AssetDownload from './AssetDownload'
@@ -127,6 +128,7 @@ function Workbench({ data }: { data: Sample }) {
     setTimeout(() => URL.revokeObjectURL(href), 1000)
   }
   function navigateCell(event: KeyboardEvent<HTMLButtonElement>, i: number) {
+    if (!canUseNavigationKey(event)) return
     const steps: Record<string, number> = {
       ArrowLeft: -1,
       ArrowRight: 1,

@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useState } from 'react'
 import type { Terrain, Site, Illumination } from './terrain'
 import { section, horizonCsv } from './sightLine'
@@ -101,6 +102,7 @@ export function HorizonDiagram({
             if (e.currentTarget.hasPointerCapture(e.pointerId)) select(e)
           }}
           onKeyDown={(e) => {
+            if (!canUseNavigationKey(e)) return
             const keys: Record<string, number | null> = {
               ArrowDown: idx - 1,
               ArrowLeft: idx - 1,

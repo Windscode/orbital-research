@@ -383,5 +383,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://lasp.colorado.edu/maven/science/instrument-package/static/"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "结构点按米定位。名义展开翼展约 11.43 m。",
+    "limit": "两支等离子体探针外伸超过翼尖。姿态和天线转角改变投影尺寸。",
+    "builder": "src/maven/mavenModel.ts",
+    "sourceTitle": "LASP · 飞行器总体尺寸、发射质量与电源",
+    "sourceUrl": "https://lasp.colorado.edu/maven/about/spacecraft/",
+    "configuration": "2021-12-23 23:07:54.488 UTC 的环火构型。按结构位置核 v12 和坐标核 v11 复原固定天线、磁强计和转轴位置。用飞行姿态核设置活动平台方向。"
+  }
 }

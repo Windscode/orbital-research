@@ -1,3 +1,4 @@
+import {canUseNavigationKey} from './navigationKeys';
 import {useEffect,useState,type ReactNode} from 'react';
 export function save(data:unknown,name:string,type='application/json'){const url=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 export const number=(v:number,d=2)=>(Math.abs(v)<.5*10**(-d)?0:v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -32,6 +33,7 @@ export function Field({name,value,min,max,step=1,unit='',onChange}:{name:string;
    <input aria-label={name} aria-valuetext={format(value)+unit} type="range" min={min} max={max}
      step="any" value={value} onChange={e=>slide(Number(e.target.value))}
      onKeyDown={e=>{
+       if(!canUseNavigationKey(e))return;
        const delta=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10} as Record<string,number>)[e.key];
        if(delta){e.preventDefault();onChange(clamp(value+delta*step));}
      }}/>

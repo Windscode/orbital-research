@@ -93,5 +93,16 @@
       "evidence": "工程示意",
       "sourceUrl": "https://www.isas.jaxa.jp/home/slim/SLIM/"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "任务资料列整器高度约 2.4 m。",
+    "limit": "当前模型仅示意机体与着陆结构，展示方向和附件不能用来反算落地后的离地高度。",
+    "builder": "src/surfaceModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · SLIM",
+    "sourceUrl": "https://www.isas.jaxa.jp/home/slim/SLIM/",
+    "configuration": "设计的下降接近姿态 · 非 2024 年触地后的倒置状态"
+  }
 }

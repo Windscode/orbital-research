@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from './navigationKeys'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Maximize, Minus, Plus, RotateCcw } from 'lucide-react'
 import type { KnowledgeGraphData } from './types'
@@ -20,6 +21,7 @@ type Props = {
   domain?: string
   selected?: Node
   pathNodes?: Node[]
+  matches?: Node[]
   relation: Relation
   completed: string[]
   pair?: string
@@ -42,6 +44,7 @@ export default function AtlasChart({
   domain,
   selected,
   pathNodes,
+  matches,
   relation,
   completed,
   pair,
@@ -77,7 +80,7 @@ export default function AtlasChart({
   useEffect(() => {
     reset()
     setHover('')
-  }, [domain, selected?.id, pathNodes, relation])
+  }, [domain, selected?.id, pathNodes, matches, relation])
   useEffect(() => {
     if (!expanded || !host.current) return
     const panel = host.current,
@@ -141,7 +144,7 @@ export default function AtlasChart({
     () => domainConnections(graph, relation),
     [graph, relation],
   )
-  const overview = !domain && !selected && !pathNodes
+  const overview = !domain && !selected && !pathNodes && !matches
   const edgeSet = graph.edges.filter(
     (e) => relation === 'all' || e.type === relation,
   )
@@ -152,11 +155,12 @@ export default function AtlasChart({
     ? new Set(connected.map((e) => (e.from === selected.id ? e.to : e.from)))
     : null
   const networkNodes =
-    pathNodes && !selected
+    matches ||
+    (pathNodes && !selected
       ? pathNodes
       : graph.nodes.filter((n) =>
           neighbors ? neighbors.has(n.id) : n.domain === domain,
-        )
+        ))
   const network = focusLayout(networkNodes, width, compact ? 354 : 421)
   const height = overview ? base.height : network.height,
     cy = height / 2
@@ -169,9 +173,11 @@ export default function AtlasChart({
     ? '选择外圈刻度可直接查看笔记。弦宽对应跨学科关系数量。'
     : selected
       ? '箭头标明原记录的关系方向。选择相邻概念可继续追踪。'
-      : pathNodes
-        ? '数字为阅读次序，连线取自已标注的概念关系。'
-        : '选择一个概念，查看它在本领域及其他领域的直接关系。'
+      : matches
+        ? '只显示本页笔记和它们之间的直接关系。'
+        : pathNodes
+          ? '数字为阅读次序，连线取自已标注的概念关系。'
+          : '选择一个概念，查看它在本领域及其他领域的直接关系。'
   const hoveredNote = base.nodes.find((n) => 'note/' + n.id === hover)
   const hoveredPair = pairs.find((p) => p.a + '/' + p.b === hover)
   const hoverCaption = hoveredNote
@@ -188,9 +194,11 @@ export default function AtlasChart({
     ? '全域关系'
     : selected
       ? '概念邻域 · ' + selected.label
-      : pathNodes
-        ? '路线中的概念'
-        : '领域内部关系'
+      : matches
+        ? '目录检索结果'
+        : pathNodes
+          ? '路线中的概念'
+          : '领域内部关系'
   return (
     <div
       className={'ka-plate' + (expanded ? ' ka-plate-expanded' : '')}
@@ -219,6 +227,7 @@ export default function AtlasChart({
         role="group"
         aria-label={visibleTitle + '示意图，方向键切换对象，回车进入。'}
         onKeyDown={(event) => {
+          if (!canUseNavigationKey(event)) return
           if (
             ![
               'ArrowLeft',

@@ -5,93 +5,264 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "juice",
-    "configuration": "太阳阵及科学伸展臂展开构型",
-    "reviewedOn": "2026-10-26",
+    "configuration": "在轨展开参考形态 · 太阳翼驱动零位，RIME 与磁强计臂已展开",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "两翼各五片，改成十字形太阳阵",
-      "区分高增益天线、长科学臂与侧向仪器包"
+      "按 27.7 m 两翼尖距、7.7 m 单翼横宽与 2.5 m 天线直径约束外形。",
+      "按仪器核与 RPWI 论文复原基铰、三只磁强计、两条标定线圈和六处等离子体与波动测点。",
+      "区分科学甲板、冷侧光学平台、三类推力器和轴向双贮箱。"
     ],
     "features": [
       {
-        "title": "十片十字形太阳阵",
-        "detail": "每翼五片构成十字形，两翼总面积约 85 m²；不再套用普通矩形双翼。",
+        "title": "冷热两面",
+        "detail": "沿翼轴看去，白色高增益天线与散热器分处机体两侧。把视线移到科学甲板，可看到远离主发动机喷流的雷达和粒子探头。",
+        "partId": "body",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "title": "翼尖、板宽与电池数",
+        "detail": "系统论文给出 27.7 m 翼尖距和 7.7 m 横宽。模型逐片绘出 23,560 个电池外形，每串 19 片。各板均分串数是一种示意排法。",
         "partId": "solar",
-        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Juice_solar_array_deployment_test"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "title": "通信与供电尺度",
-        "detail": "2.5 m 高增益天线和面向木星距离的太阳阵分别承担通信与供能。",
+        "title": "一面天线，两项任务",
+        "detail": "在距太阳约 1.34 au 以内的巡航阶段，大口径天线还可遮挡阳光。此时它的轴线可能偏离地球，需要另一条通信路径。",
         "partId": "antenna",
-        "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "title": "远伸场测量",
-        "detail": "10.6 m 磁强计臂把传感器送离平台磁场干扰；外段两只传感器相距约 3 m。模型保留外伸安装关系。",
+        "title": "改变指向的两道关节",
+        "detail": "从底座跟到小反射面，一道关节改变方位，另一道改变仰角。这里展示可辨认结构的一组姿态。",
+        "partId": "mga",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "title": "从成像到测高",
+        "detail": "沿科学甲板观察五台仪器的入口。JANUS 的名义口径取 116 mm，GALA 接收口径 250 mm，SWI 天线口径 290 mm。各台在光学平台上的间距为示意。",
         "partId": "instruments",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "title": "甲板上的粒子入口",
+        "detail": "把冷侧的多个光学入口与上层粒子入口分开看。模型没有刻画各粒子通道的完整视场与角响应。",
+        "partId": "particles",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "title": "两段固定与六段可展",
+        "detail": "两根长 8 m 的单极臂平行机体 X 轴。沿管身可见每侧三处挠性连接，靠内一段固定，接下来的三段需逐步释放。",
+        "partId": "rime",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Solving_the_RIME_deployment_mystery"
+      },
+      {
+        "title": "部署角与基铰",
+        "detail": "按机架核从机体正 Z 转向正 X，展开方向与正 Z 夹角为 141°。延长臂轴可与太阳翼转轴相交。",
+        "partId": "mag-boom",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/fk/juice_v46.tf"
+      },
+      {
+        "title": "磁通门间距",
+        "detail": "把内外两只磁通门的坐标相减，三维间距约 2.897 m。展开时两只探头逐步远离机体，ESA 公布的磁场曲线随之接近。",
+        "partId": "jmag",
         "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2023/04/Juice_s_first_taste_of_science_from_space"
+      },
+      {
+        "title": "标定磁场从哪里来",
+        "detail": "沿两条闭合线圈各找八个折点。折点取自仪器核，线径和固定块是示意，不能据此反推校准电流。",
+        "partId": "jacs",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+      },
+      {
+        "title": "共用长臂的两类波动传感器",
+        "detail": "表 7 给搜索线圈中心，表 8 给电波天线单元的参考孔。模型沿表列三轴展开六根天线杆，参考孔和三轴交点有意分开。",
+        "partId": "rpwi",
+        "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+      },
+      {
+        "title": "四点组成三维测量基线",
+        "detail": "探针 2 和 3 的机体 X、Y 坐标分别相同，电压差只对应机体 Z 向的几何投影。另两组基线补齐其余分量。",
+        "partId": "langmuir",
+        "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+      },
+      {
+        "title": "两只贮箱如何安放",
+        "detail": "沿分离环向内看，承力筒沿轴线贯穿机体。电子设备舱、支架和飞轮外形仅用于解释相对位置。",
+        "partId": "frame",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+      },
+      {
+        "title": "主发动机周围的两组喷口",
+        "detail": "底板有 8 个 22 N 推力器。另有 12 个 10 N 推力器，两两布置在下部四角和上部两个对角。球形贮箱按容量等体积示意。",
+        "partId": "propulsion",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       }
     ],
     "uncertainties": [
-      "长臂尺寸为归一化展示，不能计算真实惯量与模态。",
-      "每个探针和雷达展开机构的铰链、线缆与锁定状态未逐项建模。"
+      "系统论文的翼尖距与 JAXA 概览的 27.1 m 相差 0.6 m，未找到解释差异的依据。翼板间缝和根部叉架按总跨度分配。",
+      "探针球心按论文表 5 定位。杆根、传感器外壳、三轴天线交点与射频馈源为示意。几何基线不包含等离子体和机体电位的影响。",
+      "三维图展示展开后的参考形态，不模拟飞行时刻、卡滞过程、机构净空、波束或在轨发电量。"
     ],
     "sources": [
       {
-        "title": "ESA · Juice 太阳阵展开试验",
-        "url": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Juice_solar_array_deployment_test"
+        "title": "Sarri 等 · JUICE 飞行器系统设计，§3.2、3.4、3.8、3.10–11",
+        "url": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
       },
       {
-        "title": "JAXA · JUICE 平台与科学载荷",
+        "title": "JAXA 宇宙科学研究所 · JUICE 平台与两种外廓",
         "url": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
       },
       {
-        "title": "ESA · Juice 磁强计臂展开与首批数据",
+        "title": "ESA SPICE / NAIF · JUICE 机架与展开方向，FK v46",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/fk/juice_v46.tf"
+      },
+      {
+        "title": "ESA SPICE · J-MAG 基铰、测点及两条标定线圈，IK v02",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+      },
+      {
+        "title": "Wahlund 等 · RPWI 的测点、基线和传感器方向，表 5–8",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+      },
+      {
+        "title": "SENER · 三段磁强计臂与碳纤维管，ESMATS 2019 §3.3",
+        "url": "https://esmats.eu/esmatspapers/pastpapers/pdfs/2019/arce.pdf"
+      },
+      {
+        "title": "ESA · RIME 天线卡滞与恢复全过程",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Solving_the_RIME_deployment_mystery"
+      },
+      {
+        "title": "ESA · 磁强计臂展开时两只探头的磁场记录",
         "url": "https://www.esa.int/ESA_Multimedia/Images/2023/04/Juice_s_first_taste_of_science_from_space"
+      },
+      {
+        "title": "JAXA · J-MAG 标定线圈的用途",
+        "url": "https://cosmos.isas.jaxa.jp/onboard-juice-jmag/"
+      },
+      {
+        "title": "INAF · JANUS 相机口径与焦距",
+        "url": "https://www.iaps.inaf.it/en/progetti-di-ricerca/janus"
+      },
+      {
+        "title": "ESA SPICE / NAIF · GALA 接收望远镜，IK v05",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/JUICE/kernels/ik/juice_gala_v05.ti"
+      },
+      {
+        "title": "Annales Geophysicae · SWI 地月飞掠运行与天线口径",
+        "url": "https://angeo.copernicus.org/articles/44/461/2026/"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "航天器平台",
-      "description": "承载工程服务与载荷。",
+      "name": "隔热平台与科学甲板",
+      "description": "朝向高增益天线的一侧承担遮阳任务，背面安排散热器和光学平台。科学观测时，正 Z 甲板朝向目标。",
       "evidence": "公开结构",
-      "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
     },
     {
       "id": "solar",
-      "name": "双侧大型太阳翼",
-      "description": "在木星距离维持有限电力。",
+      "name": "两片十字太阳翼",
+      "description": "每翼三板沿展向排成一列，另两板从中板两侧张开。电池正面按零位与高增益天线同向。",
       "evidence": "公开结构",
-      "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
     },
     {
       "id": "antenna",
-      "name": "高增益天线",
-      "description": "支持深空通信与无线电科学。",
+      "name": "固定高增益天线",
+      "description": "直径取 2.5 m。X 波段承担上行通信，X 与 Ka 波段可下行。无线电科学另用 Ka 上行载波。",
       "evidence": "公开结构",
-      "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+    },
+    {
+      "id": "mga",
+      "name": "双轴中增益天线",
+      "description": "0.5 m 反射面装在机体一角的可转支臂上。高增益天线不能指向地球时，可另选中增益天线。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
     },
     {
       "id": "instruments",
-      "name": "冰卫星与空间环境仪器",
-      "description": "包括遥感、雷达及原位测量功能。",
+      "name": "冷侧光学平台",
+      "description": "JANUS、MAJIS、UVS、SWI 和 GALA 与导航相机共享稳定的安装基准。星敏感器帮助确定视线在空间中的方向。",
       "evidence": "公开结构",
-      "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
     },
     {
-      "id": "propulsion",
-      "name": "轨道机动系统",
-      "description": "支持转移与目标系统内机动。",
+      "id": "particles",
+      "name": "粒子探测器组",
+      "description": "PEP 的部分传感器装在正 Z 甲板上，以减少推力器喷流污染。模型用两组开口表示这类外置探头。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+    },
+    {
+      "id": "rime",
+      "name": "RIME 冰下探测雷达",
+      "description": "16 m 电偶极天线垂直于太阳翼转轴，工作频率 9 MHz。有效探测方向与天线管轴垂直。",
       "evidence": "公开结构",
-      "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+    },
+    {
+      "id": "mag-boom",
+      "name": "三段磁强计臂",
+      "description": "展开长 10.6 m。三根直径 80 mm 的碳纤维管支撑磁强计、搜索线圈与电波天线。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://esmats.eu/esmatspapers/pastpapers/pdfs/2019/arce.pdf"
+    },
+    {
+      "id": "jmag",
+      "name": "J-MAG 三只磁强计",
+      "description": "内外两只磁通门测量矢量磁场。更靠末端的标量磁强计提供场强参考。三者各有自己的安装位置。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/ik/juice_jmag_v02.ti"
+    },
+    {
+      "id": "jacs",
+      "name": "JACS 标定线圈",
+      "description": "两条线圈沿机体相邻两面敷设。通电产生参考磁场，帮助检查臂端矢量传感器的安装方向。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://cosmos.isas.jaxa.jp/onboard-juice-jmag/"
+    },
+    {
+      "id": "rpwi",
+      "name": "RPWI 电偶极子与搜索线圈",
+      "description": "三根 2.5 m 电偶极子测量电波，搜索线圈测量交变磁场。两套传感器都装在磁强计臂的外段。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
+    },
+    {
+      "id": "langmuir",
+      "name": "四只朗缪尔探针",
+      "description": "四根约 3 m 的支杆各托起一只直径 10 cm 的球形电极。三组同步电压差可以用来估计局部电场。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/221235/1/s11214-024-01110-0.pdf#page=29"
     },
     {
       "id": "frame",
-      "name": "科学伸展结构",
-      "description": "将部分传感器远离平台干扰。",
+      "name": "中心承力筒与电子设备舱",
+      "description": "中心筒容纳两只推进剂贮箱，其余结构围绕中心筒布置。以开窗骨架显示舱内空间。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
+    },
+    {
+      "id": "propulsion",
+      "name": "双组元推进系统",
+      "description": "两个 1,630 L 贮箱沿轴向叠置，下方装四氧化二氮，上方装一甲基肼。主发动机标称推力 425 N。",
       "evidence": "公开结构",
-      "sourceUrl": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4"
     }
-  ]
+  ],
+  "units": "glTF display metres. 1 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 1,
+    "basis": "按系统设计论文，太阳翼驱动机构取零位时两翼尖相距 27.7 m，单翼横向宽 7.7 m。",
+    "limit": "概览另列展开包络 27.1 m。请按所选翼面姿态核对端点。铰座、支架和内部安装位置为示意。",
+    "builder": "src/juice/juiceModel.ts",
+    "sourceTitle": "Sarri 等 · JUICE 飞行器系统设计，§3.2、3.4、3.8、3.10–11",
+    "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01289-4",
+    "configuration": "在轨展开参考形态 · 太阳翼驱动零位，RIME 与磁强计臂已展开"
+  }
 }

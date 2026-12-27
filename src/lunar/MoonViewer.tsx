@@ -1,3 +1,4 @@
+import {canUseNavigationKey} from '../navigationKeys'
 import {TrackMap} from './TrackMap'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {Globe2, Map, RotateCcw} from 'lucide-react'
@@ -62,6 +63,7 @@ function Globe({point}:{point:Readout}){
       {status!=='ready'&&<img className="lunar-image" alt="月球和探测器轨迹的固定投影" src={assetUrl('/images/lro/globe-688.webp')}/>}
       <canvas ref={node} tabIndex={status==='ready'?0:-1} aria-label="月球正投影，拖动旋转，方向键每次转十度，Home 键还原" className={'moon-sphere '+status}
         onKeyDown={e=>{
+          if(!canUseNavigationKey(e))return
           if(e.key==='Home'){e.preventDefault();setCamera(coverCamera);return}
           if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return
           e.preventDefault()

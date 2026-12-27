@@ -33,6 +33,7 @@ const factors = {
 }
 const refs = { mro: 'array-substrate', bepicolombo: 'mtm-solar-panel' }
 const directions = {
+  maven: [0, 0, 1],
   'tianwen-2': [0, Math.sin(0.28), Math.cos(0.28)],
   tianzhou: [0, 0, 1],
   'mars-express': [0, -1, 0],
@@ -42,13 +43,32 @@ const directions = {
 const vx = new T.Vector3(1, 0, 0),
   v = new T.Vector3()
 assert.deepEqual(Object.keys(heights).sort(), wings.map((s) => s.id).sort())
-assert.equal(wings.length, 12)
+assert.equal(wings.length, 15)
+assert.deepEqual(
+  wings
+    .filter((w) => w.alternate)
+    .map((w) => [w.id, w.span, w.alternate.span, !!w.alternate.located]),
+  [
+    ['landsat-1', 4, 3.4, false],
+    ['maven', 11.43, 11.202, true],
+    ['juice', 27.7, 27.1, false],
+  ],
+)
 for (const w of wings) {
   const vehicle = vehicles.find((r) => r.id === w.id)
   assert(
     vehicle.sources.some((s) => s.url.split('#')[0] === w.url.split('#')[0]),
     w.id + ' sourcing',
   )
+  if (w.alternate) {
+    assert(
+      vehicle.sources.some(
+        (s) => s.url.split('#')[0] === w.alternate.url.split('#')[0],
+      ),
+      w.id + ' secondary source',
+    )
+    assert(!w.corners && w.alternate.span > 0 && w.alternate.span < w.span)
+  }
   const model = buildVehicleModel(vehicle, new T.Plane())
   verifyExportedGeometry(vehicle, model)
   const aux = new T.Vector3(...(directions[w.id] ?? [0, 1, 0]))
@@ -64,9 +84,19 @@ for (const w of wings) {
       ['marsis-dipole', 'marsis-monopole'].includes(m.userData.partId)
     )
       continue
-    const take = refs[w.id]
-      ? m.name === refs[w.id]
-      : /^(solar|array-)/.test(m.userData.partId)
+    if (w.id === 'maven' && ['lpw', 'lpw-tip'].includes(m.userData.partId))
+      continue
+    const take =
+      w.id === 'maven'
+        ? ['mag-py-cover', 'mag-my-cover'].includes(m.name)
+        : refs[w.id]
+          ? m.name === refs[w.id]
+          : /^(solar|array-)/.test(m.userData.partId)
+    if (w.id === 'maven' && take) {
+      const point = m.getWorldPosition(new T.Vector3()).sub(model.root.position)
+      near(point.x, m.name === 'mag-py-cover' ? -5.601 : 5.601)
+      near(point.z, 2.871)
+    }
     const xyz = m.geometry.getAttribute('position')
     for (let i = 0; i < xyz.count; i++) {
       v.fromBufferAttribute(xyz, i).applyMatrix4(m.matrixWorld)
@@ -148,6 +178,20 @@ for (const a of wings)
           for (const pixels of [241, 320, 730, 1024]) {
             const hit = (pos) =>
               slide(axis, stops, (pixels * pos) / axis, pixels)
+            if (p.reference) {
+              const r = p.reference
+              if (r.located) near(r.start + r.end, p.start + p.end)
+              else near(r.start, p.start)
+              near(r.end - r.start, r.span)
+              near(r.fraction, (100 * r.difference) / p.width)
+              const capture = {
+                ...view,
+                anchor: hit(r.start),
+                cursor: hit(r.end),
+              }
+              near(capture.cursor - capture.anchor, r.span)
+              assert.deepEqual(readScale(params(scaleHash(capture))), capture)
+            }
             const measured = {
               ...view,
               anchor: hit(p.start),

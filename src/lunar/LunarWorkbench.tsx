@@ -10,6 +10,7 @@ import {clockText,elapsed,groundHeight,observation,passage,residualAt,type Refer
 import {energyBudget,passCsv} from './systems'
 import './workbench.css'
 
+import {bookmarkSecond} from './replay'
 import {controlData} from './reference'
 const panels=[{id:'sight',label:'月缘遮挡'},{id:'terrain',label:'轨道高度'},{id:'power',label:'电能收支'}] as const
 const defaults={offset:0,load:850,solar:1850}
@@ -77,7 +78,7 @@ function Analysis({panel,params,events,refData,change,player}:GraphProps&{change
     <div>
       <small>LOLA · 每度 16 格</small>
       <h2>轨道高度和距地面高度</h2>
-      <p>{clockText(orbit,sample.t)} UTC，探测器距月心的距离减去 1,737.4 km 得到 <strong>{sample.height.toFixed(3)} km</strong>。再减去正下方的地形高程，得到沿月心径向的离地高度 <strong>{(sample.height-groundHeight(refData,sample.t)).toFixed(3)} km</strong>。</p>
+      <p>{clockText(orbit,sample.t,1)} UTC，探测器距月心的距离减去 1,737.4 km 得到 <strong>{sample.height.toFixed(3)} km</strong>。再减去正下方的地形高程，得到沿月心径向的离地高度 <strong>{(sample.height-groundHeight(refData,sample.t)).toFixed(3)} km</strong>。</p>
       <p>高地把地面推近，洼地则相反。这个差值沿月心径向量取，不能代替斜置激光束的测距或到附近山坡的最短距离。</p>
       <a href="#/knowledge?read=lesson%2Fframes-and-time">查看坐标与时间约定 <ArrowUpRight size={16}/></a>
     </div>
@@ -159,10 +160,13 @@ function Workbench({refData}:{refData:Reference}){
   },[])
   const params=new URLSearchParams(location.hash.split('?')[1])
   const sourceOpen=params.get('panel')==='sources'
-  const href='#/lab?experiment=lro&t='+Math.round(player.time*1000)/1000+'&plot='+panel+'&limb='+offset+'&load='+load+'&solar='+solar
+  const href='#/lab?experiment=lro&t='+bookmarkSecond(player.time)+'&plot='+panel+'&limb='+offset+'&load='+load+'&solar='+solar
   useEffect(()=>{
-    if(player.playing || params.has('read') || params.has('model') || sourceOpen || params.get('experiment')!=='lro')return
-    if(location.hash!==href)history.replaceState(history.state,'',href)
+    const [page,query]=location.hash.split('?')
+    const here=new URLSearchParams(query)
+    if(player.playing||page!=='#/lab'||here.has('read')||here.has('model')||here.get('experiment')!=='lro')return
+    const address=sourceOpen?href+'&panel=sources':href
+    if(location.hash!==address)history.replaceState(history.state,'',address)
   },[href,player.playing,sourceOpen])
   function change(values:Partial<typeof settings>){setSettings(old=>({...old,...values}))}
   async function share(){

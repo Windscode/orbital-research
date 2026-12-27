@@ -6,10 +6,11 @@
   "review": {
     "id": "hayabusa2",
     "configuration": "采样任务硬件构型；太阳翼与采样喇叭展开",
-    "reviewedOn": "2026-10-26",
+    "reviewedOn": "2026-12-27",
     "changes": [
       "将单一抛物面换为两块平面高增益天线",
-      "新增采样喇叭、侧面离子发动机组与返回舱"
+      "新增采样喇叭、侧面离子发动机组与返回舱",
+      "将采样喇叭、返回舱与离子发动机分开取景，标明采样和返回舱分离后的构型差别"
     ],
     "features": [
       {
@@ -19,21 +20,28 @@
         "sourceUrl": "https://www.nec.com/en/global/techrep/journal/g21/n01/210130.html"
       },
       {
-        "title": "上下表面分工",
-        "detail": "顶部太阳阵与通信面面向日地，底部采样喇叭及部分载荷面向小行星。",
+        "title": "采样喇叭",
+        "detail": "约 1 m 长的采样喇叭朝向小行星。触地时射出 5 g 钽弹，激起的颗粒沿喇叭进入收集器。",
         "partId": "instruments",
-        "sourceUrl": "https://www.nec.com/en/global/techrep/journal/g21/n01/210130.html"
+        "sourceUrl": "https://data.darts.isas.jaxa.jp/pub/curation/AO/guidebook/guidebook_AO2025.pdf#page=5"
       },
       {
-        "title": "返回样品与离子推进",
-        "detail": "采样喇叭、返回舱和离子推进组有不同任务功能，分组独立。",
+        "title": "样品返回舱",
+        "detail": "装有样品的返回舱直径约 400 mm。图中的扁圆体只表示安装位置，没有展开内部容器和热防护层。",
         "partId": "payload",
-        "sourceUrl": "https://www.isas.jaxa.jp/visit/pdf/en/Hayabusa2_1_2.pdf"
+        "sourceUrl": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
+      },
+      {
+        "title": "离子发动机组",
+        "detail": "舱体侧面的四台发动机用于巡航。设计允许最多三台同时运行，单看外观无法判断哪台在工作。",
+        "partId": "propulsion",
+        "sourceUrl": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
       }
     ],
     "uncertainties": [
       "图中采样喇叭未建模弹性波纹段及弹丸机构。",
-      "返航、释放返回舱之后的外观与此构型不同。"
+      "返航、释放返回舱之后的外观与此构型不同。",
+      "相机视线、发动机安装偏角和推力方向不能由示意圆筒读出。"
     ],
     "sources": [
       {
@@ -43,6 +51,22 @@
       {
         "title": "JAXA · Hayabusa2 结构标注图",
         "url": "https://www.isas.jaxa.jp/visit/pdf/en/Hayabusa2_1_2.pdf"
+      },
+      {
+        "title": "JAXA ISAS · 隼鸟二号构造与部件编号，第 9 页",
+        "url": "https://www.isas.jaxa.jp/visit/pdf/jp/JP_Hayabusa2_1_2.pdf#page=9"
+      },
+      {
+        "title": "JAXA · 取样过程与喇叭，AO2025 样品研究指南第 5 页",
+        "url": "https://data.darts.isas.jaxa.jp/pub/curation/AO/guidebook/guidebook_AO2025.pdf#page=5"
+      },
+      {
+        "title": "JAXA · 再入舱剖面与尺寸，2021-03-05 第 19 页",
+        "url": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
+      },
+      {
+        "title": "JAXA · 离子发动机的安装与同时运行台数，2018-06-07 第 20 页",
+        "url": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
       }
     ]
   },
@@ -70,24 +94,35 @@
     },
     {
       "id": "propulsion",
-      "name": "离子推进及姿控",
-      "description": "离子推进用于巡航，近旁操作需要相应姿控与机动能力。",
+      "name": "离子发动机组",
+      "description": "四个圆面对应四台离子发动机。设计允许最多三台同时工作。图中没有逐一复原化学姿控喷口。",
       "evidence": "公开结构",
-      "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+      "sourceUrl": "https://nanohana01.isas.jaxa.jp/enjoy/material/press/Hayabusa2_Press20180607.pdf#page=20"
     },
     {
       "id": "instruments",
-      "name": "光学导航与科学载荷",
-      "description": "相机、红外等载荷用于地形和成分研究。",
+      "name": "采样喇叭与光学载荷",
+      "description": "底部伸出的喇叭接触龙宫表面，旁边的三个小圆筒示意光学载荷，不标定相机光轴。",
       "evidence": "公开结构",
-      "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+      "sourceUrl": "https://www.isas.jaxa.jp/visit/pdf/jp/JP_Hayabusa2_1_2.pdf#page=9"
     },
     {
       "id": "payload",
-      "name": "采样与返回组件",
-      "description": "连接采样功能与独立返回舱，内部容器布局为示意。",
+      "name": "样品返回舱",
+      "description": "铜色扁圆体示意样品返回舱。2020 年，返回舱与探测器本体分离，带着样品再入地球大气层。",
       "evidence": "工程示意",
-      "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+      "sourceUrl": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20210305_ver5_en2.pdf#page=19"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "公开的太阳翼展开跨度约 6 m。",
+    "limit": "平台、太阳翼和取样筒都经过简化。不能据展开宽度推定喇叭口直径。",
+    "builder": "src/spacecraftModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Hayabusa2 · 隼鸟二号",
+    "sourceUrl": "https://darts.isas.jaxa.jp/en/missions/hayabusa2",
+    "configuration": "采样任务硬件构型；太阳翼与采样喇叭展开"
+  }
 }

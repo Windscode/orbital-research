@@ -259,5 +259,16 @@
       "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5",
       "evidence": "工程示意"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.88 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.88,
+    "basis": "主镜沿设计轴的投影口径为 1.500 m。",
+    "limit": "离轴椭球面镜缘的最长弦不同于投影口径，喇叭支撑为示意。",
+    "builder": "src/planckModel.ts",
+    "sourceTitle": "ESA · SCI-PT-IIDA-04624 第三版，图 4.4.1-1 与光机尺寸表",
+    "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33",
+    "configuration": "2009 至 2012 年初两台仪器共同巡天的构型，采用发射前光学设计面。"
+  }
 }

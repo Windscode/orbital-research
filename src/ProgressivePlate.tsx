@@ -36,7 +36,7 @@ function Frame({ preview, fallback, alt, ...image }: Props) {
             src={preview}
             onLoad={() => setThumb(true)}
             onError={() => setThumbFailed(true)}
-            decoding="async"
+            decoding={preview.startsWith('data:') ? 'sync' : 'async'}
           />
         )}
       <img

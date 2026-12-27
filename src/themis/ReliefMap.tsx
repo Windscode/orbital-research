@@ -1,3 +1,4 @@
+import { canUseNavigationKey } from '../navigationKeys'
 import { useRef, useState, useMemo, useEffect } from 'react'
 import type { PointerEvent, KeyboardEvent } from 'react'
 import { RotateCcw } from 'lucide-react'
@@ -87,6 +88,7 @@ export function ReliefMap({
     if (p && (p.x !== x || p.y !== y)) select(p)
   }
   function key(e: KeyboardEvent) {
+    if (!canUseNavigationKey(e)) return
     const k = e.key
     if (
       !['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Home'].includes(k)

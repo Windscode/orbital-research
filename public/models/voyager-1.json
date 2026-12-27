@@ -247,5 +247,16 @@
       "sourceUrl": "https://science.nasa.gov/photojournal/voyager-installing-the-golden-record/",
       "evidence": "公开结构"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.55 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.55,
+    "basis": "主反射面直径按通信设计资料取 3.66 m，概述常四舍五入到 3.7 m。",
+    "limit": "沿反射面外缘量直径。扫描台角度和细长支杆截面为示意。",
+    "builder": "src/esaProbeParts.ts",
+    "sourceTitle": "JPL · Voyager Telecommunications，第 3.4 节，反射面与双频馈源",
+    "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=30",
+    "configuration": "旅行者 1 号外行星飞越阶段的展开硬件 · 五台遥感仪器共用扫描平台"
+  }
 }

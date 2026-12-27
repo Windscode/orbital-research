@@ -96,5 +96,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810873/content.html"
     }
-  ]
+  ],
+  "units": "glTF display metres. No documented conversion to spacecraft dimensions.",
+  "coordinateScale": {
+    "scope": "unknown",
+    "unitsPerMetre": null,
+    "basis": "展示着陆器和上升器的装配关系，不含完整四器组合。",
+    "limit": "所引任务资料未给出这些部分的完整尺寸。各器外廓不可据此测量。",
+    "builder": "src/surfaceModels.ts",
+    "sourceTitle": "官方任务 / 技术资料 · 嫦娥五号",
+    "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810873/content.html",
+    "configuration": "着陆器—上升器采样构型；地球返回器作为独立对象并列展示"
+  }
 }

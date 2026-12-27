@@ -282,5 +282,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/cassiopee"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.171 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.171,
+    "basis": "以 RP-1357 中核心舱长 13.13 m 为基准，同一缩放用于对接舱段。",
+    "limit": "每次到访与移位都会改变组合外形。翼面转角没有绑定遥测时刻。",
+    "builder": "src/crew/mir.ts",
+    "sourceTitle": "NASA RP-1357 · 和平号核心舱参数与原始布局，图 2-11、2-12",
+    "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119",
+    "configuration": "1996 年 8 月 19 日 · 和平号第 21、22 批乘组交接，联盟 TM-23 与 TM-24 分居两端"
+  }
 }

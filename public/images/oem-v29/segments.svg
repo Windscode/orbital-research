@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="title desc">
+<title id="title">两段 OEM 的采样和可用范围</title>
+<desc id="desc">UTC 12:00:00 起，A 采到 240 秒，可用到 180 秒。B 从 120 秒采样，自 180 秒可用。150 秒位于 A 段的可用范围内。</desc>
+<rect width="800" height="480" fill="#0e1e2c"/>
+<g font-family="ui-monospace, monospace" fill="#becfda" font-size="21">
+<text x="59" y="65" letter-spacing="4">OEM</text><text x="743" y="65" text-anchor="end">12:00:00 UTC + Δt</text>
+<path stroke="#456073" d="M58 87H743M58 387H743"/>
+<g text-anchor="middle"><path d="M107 148V350" stroke="#3f5465" stroke-dasharray="4 7"/><text x="107" y="427">0</text>
+<path d="M205.39999999999998 148V350" stroke="#3f5465" stroke-dasharray="4 7"/><text x="205.39999999999998" y="427">60</text>
+<path d="M303.79999999999995 148V350" stroke="#3f5465" stroke-dasharray="4 7"/><text x="303.79999999999995" y="427">120</text>
+<path d="M402.2 148V350" stroke="#a8bcca" stroke-dasharray="4 7"/><text x="402.2" y="427">180</text>
+<path d="M500.59999999999997 148V350" stroke="#3f5465" stroke-dasharray="4 7"/><text x="500.59999999999997" y="427">240</text>
+<path d="M599 148V350" stroke="#3f5465" stroke-dasharray="4 7"/><text x="599" y="427">300</text>
+<path d="M697.4 148V350" stroke="#3f5465" stroke-dasharray="4 7"/><text x="697.4" y="427">360</text></g>
+<text x="732" y="427">s</text>
+<path stroke="#435b70" stroke-width="2" d="M107 205H500.59999999999997M303.79999999999995 307H697.4"/>
+<g fill="#98ded2" stroke="#98ded2">
+<path d="M107 205H402.2" stroke-width="6" stroke-linecap="round"/>
+<text x="56" y="214" font-size="26">A</text>
+<circle cx="107" cy="205" r="9" stroke-width="3" fill="#98ded2"/><circle cx="205.39999999999998" cy="205" r="9" stroke-width="3" fill="#98ded2"/><circle cx="303.79999999999995" cy="205" r="9" stroke-width="3" fill="#98ded2"/><circle cx="402.2" cy="205" r="9" stroke-width="3" fill="#98ded2"/><circle cx="500.59999999999997" cy="205" r="9" stroke-width="3" fill="#0e1e2c"/>
+</g>
+<g fill="#a6c7fa" stroke="#a6c7fa">
+<path d="M402.2 307H697.4" stroke-width="6" stroke-linecap="round"/>
+<text x="56" y="316" font-size="26">B</text>
+<circle cx="303.79999999999995" cy="307" r="9" stroke-width="3" fill="#0e1e2c"/><circle cx="402.2" cy="307" r="9" stroke-width="3" fill="#a6c7fa"/><circle cx="500.59999999999997" cy="307" r="9" stroke-width="3" fill="#a6c7fa"/><circle cx="599" cy="307" r="9" stroke-width="3" fill="#a6c7fa"/><circle cx="697.4" cy="307" r="9" stroke-width="3" fill="#a6c7fa"/>
+</g>
+<path d="M353 155V351" stroke="#ffc17e" stroke-width="2"/>
+<path d="M346 205l7-7 7 7-7 7z" fill="#ffc17e" stroke="#0e1e2c" stroke-width="1.5"/>
+<text x="353" y="139" fill="#ffc17e" text-anchor="middle">+150 s</text>
+<path d="M402.2 224v64" stroke="#d4e1ec" stroke-dasharray="2 6" stroke-width="3"/>
+</g>
+</svg>

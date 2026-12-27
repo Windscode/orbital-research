@@ -4,7 +4,9 @@ import SourceLinks from './SourceLinks'
 import { ArrowUpRight, FlaskConical } from 'lucide-react'
 import LessonNav from './LessonNav'
 import { engineeringFigureIds } from './engineeringFigures'
-const EngineeringFigure = lazy(() => import('./engineeringFigures/EngineeringFigure'))
+const EngineeringFigure = lazy(
+  () => import('./engineeringFigures/EngineeringFigure'),
+)
 const LessonFigure = lazy(() => import('./lessonFigures/LessonFigure'))
 const interactiveLessons = new Set([
   'lunar-limb',
@@ -20,6 +22,10 @@ const interactiveLessons = new Set([
 ])
 const MediaFigure = lazy(() =>
   import('./VisualMedia').then((m) => ({ default: m.MediaFigure })),
+)
+const OemCheck = lazy(() => import('./oem/OemCheck'))
+const ScheduleCheck = lazy(() =>
+  import('./standards/FieldChecks').then((m) => ({ default: m.ScheduleCheck })),
 )
 const StructuralModesNote = lazy(() => import('./StructuralModesNote'))
 const MethodWorkedNote = lazy(() => import('./MethodWorkedNote'))
@@ -136,7 +142,9 @@ export default function LessonArticle({
 }: ArticleProps) {
   if (detail.kind !== 'lesson') return null
   const { mediaItems } = data
-  const lessons = Object.values(data.references).filter(r => r.kind === 'lesson')
+  const lessons = Object.values(data.references).filter(
+    (r) => r.kind === 'lesson',
+  )
   const lessonImages = (id: string) =>
     mediaItems.filter((m) => m.lessonIds?.includes(id))
   return (
@@ -150,6 +158,24 @@ export default function LessonArticle({
       {engineeringFigureIds.includes(detail.item.id) && (
         <Suspense fallback={<p role="status">正在加载交互图…</p>}>
           <EngineeringFigure key={detail.item.id} id={detail.item.id} />
+        </Suspense>
+      )}
+      {detail.item.id === 'simulation-software' && (
+        <Suspense fallback={<p role="status">正在读取调度实验…</p>}>
+          <ScheduleCheck />
+        </Suspense>
+      )}
+      {detail.item.id === 'orbit-data-messages' && (
+        <Suspense fallback={<p role="status">正在读取示例星历…</p>}>
+          <OemCheck layout="reader" />
+          <section className="data-reading-link">
+            <a href="#/research?view=oem&case=shared&t=150&method=linear">
+              展开星历并在本机回读 KVN <ArrowUpRight size={15} />
+            </a>
+            <a href="#/resources?read=resource%2Fccsds-standards">
+              另查 OCM 的编号条件 <ArrowUpRight size={15} />
+            </a>
+          </section>
         </Suspense>
       )}
       {interactiveLessons.has(detail.item.id) && (

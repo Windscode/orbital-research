@@ -1,7 +1,31 @@
-import { useId } from 'react'
+import { useId, useMemo } from 'react'
+import { Download } from 'lucide-react'
 import { arcMin, deg, type SkyData, type Sky, contacts, tan } from './geometry'
-import { offset, overlap, aperture, stop, stops, type expose } from './optics'
-import { type View, formatTime, pct, uJ, shapes, baseline } from './view'
+import {
+  offset,
+  overlap,
+  aperture,
+  stop,
+  stops,
+  type expose,
+  contactExposure,
+  type ContactExposure,
+} from './optics'
+import {
+  type View,
+  formatTime,
+  pct,
+  uJ,
+  shapes,
+  baseline,
+  recovery,
+  lastLight,
+  peakPower,
+  energyBias,
+  shutterWindow,
+  contactTable,
+  saveTable,
+} from './view'
 import { eventNames, eventHints, phaseName } from './Timeline'
 import { tones, type Change } from './SkyFigure'
 
@@ -297,18 +321,32 @@ export function StopSettings({ v, change }: WorkbenchProps) {
     </>
   )
 }
-function ShutterPlot({ result }: { result: WorkbenchProps['result'] }) {
-  const { slices } = result
-  const max = Math.max(1e-6, ...slices.flatMap((s) => s.power)) * 1.04
-  const x = (i: number) => (i * 364) / (slices.length - 1),
-    y = (p: number) => 78 - (p / max) * 74
+function ShutterPlot({
+  result,
+  check,
+}: {
+  result: WorkbenchProps['result']
+  check: ContactExposure
+}) {
+  const { begin, end, curve, marks, peak, zoom } = shutterWindow(result, check)
+  const x = (t: number) => (364 * (t - begin)) / (end - begin)
+  const y = (p: number) => 78 - (peak > 0 ? p / peak : 0) * 70
+  const precision = zoom || end - begin < 10 ? 3 : 1
+  const range =
+    formatTime(begin, precision) + ' – ' + formatTime(end, precision) + ' UTC'
   return (
     <div className="le-shutter-plot">
+      <div>
+        <b>{zoom ? '放大见光段' : '全程功率'}</b>
+        <span>{peakPower(peak)}</span>
+      </div>
       <svg
         viewBox="-5 -2 374 87"
         preserveAspectRatio="none"
         role="img"
-        aria-label="曝光期间两个通道的入射功率与三次采样位置，横轴为开门到关门的时间"
+        aria-label={
+          range + '，两通道的功率变化，空心圈标出三点取样法在图内的采样位置'
+        }
       >
         <path
           d="M0 0V78H364V0 M182 0V78"
@@ -319,21 +357,18 @@ function ShutterPlot({ result }: { result: WorkbenchProps['result'] }) {
         {[0, 1].map((j) => (
           <g key={j} stroke={j === 0 ? tones.blue : tones.red}>
             <path
-              d={
-                'M' +
-                slices.map(({ power }, i) => x(i) + ' ' + y(power[j])).join('L')
-              }
+              d={'M' + curve.map((m) => x(m.t) + ' ' + y(m.power[j])).join('L')}
               strokeWidth="1.9"
               vectorEffect="non-scaling-stroke"
               fill="none"
             />
-            {[0, (slices.length - 1) / 2, slices.length - 1].map((i) => (
+            {marks.map((m) => (
               <circle
-                key={i}
-                cx={x(i)}
-                cy={y(slices[i].power[j])}
+                key={m.t}
+                cx={x(m.t)}
+                cy={y(m.power[j])}
                 r="3"
-                strokeWidth={1.75}
+                strokeWidth="1.75"
                 fill="#111d2a"
               />
             ))}
@@ -341,23 +376,39 @@ function ShutterPlot({ result }: { result: WorkbenchProps['result'] }) {
         ))}
       </svg>
       <div>
-        <span>{formatTime(slices[0].t, 1)}</span>
-        <span>
-          {max > 1e-5 ? '峰值 ' + (max / 1.04).toFixed(3) + ' μW' : '无直射光'}
-        </span>
-        <span>{formatTime(slices.at(-1)!.t, 1)}</span>
+        <span>{formatTime(begin, precision)}</span>
+        <span>UTC</span>
+        <span>{formatTime(end, precision)}</span>
       </div>
     </div>
   )
 }
-export function ExposureSettings({ v, change, result }: WorkbenchProps) {
+
+export function ExposureSettings({
+  v,
+  change,
+  result,
+  d,
+  times,
+}: WorkbenchProps) {
   const { three, coarse, energy } = result
+  const check = useMemo(
+    () => contactExposure(d, v, result, times),
+    [d, v, result, times],
+  )
+  const { sunlit, litSamples, step, segments } = check
+  const brief = sunlit > 0 && sunlit < 2 * step
+  const rows = [
+    ['3 点', three],
+    ['17 点', coarse],
+    ['33 点', energy],
+    ['按接触分段', check.energy],
+  ] as const
   return (
     <>
-      <h3>只取三帧，少算了多少光？</h3>
+      <h3>取样疏密会让光能偏多少？</h3>
       <p className="le-note">
-        把选中时刻放在曝光中点。比较快门开启、中间、关闭三次取样和更密的复合
-        Simpson 积分。
+        选中时刻为曝光中点。图上空心圈标记开门、中点和关门。加密等距取样，再与按接触时刻分段的积分比较。
       </p>
       <Range
         name="曝光时长"
@@ -376,8 +427,35 @@ export function ExposureSettings({ v, change, result }: WorkbenchProps) {
         ]}
         onPick={(mount) => change({ mount })}
       />
-      <ShutterPlot result={result} />
-      <table className="le-results">
+      <div className="le-pair le-replays">
+        <button onClick={() => change(recovery)}>跨越生光时刻</button>
+        <button onClick={() => change(lastLight)}>只见末段 15.7 秒</button>
+      </div>
+      <ShutterPlot result={result} check={check} />
+      <div
+        className={'le-sampling' + (brief ? ' le-scarce' : '')}
+        role="status"
+      >
+        <p>
+          {sunlit === 0 ? (
+            '全程处于全食，光球直射为零。'
+          ) : segments.length === 1 || sunlit === v.shutter ? (
+            '曝光全程至少有一部分日面可见。'
+          ) : (
+            <>
+              只有{segments[0].dark ? '末段' : '起初'}{' '}
+              <b>{sunlit.toFixed(3)} 秒</b> 可见日面。
+            </>
+          )}
+          {sunlit > 0 && (
+            <>
+              33 点相距 {step} 秒，其中 {litSamples} 点可见日面。
+            </>
+          )}
+          {brief && '间隔相对过长，等距积分可能偏差很大。'}
+        </p>
+      </div>
+      <table className="le-results le-integrals">
         <thead>
           <tr>
             <th>光能 / μJ</th>
@@ -386,29 +464,28 @@ export function ExposureSettings({ v, change, result }: WorkbenchProps) {
           </tr>
         </thead>
         <tbody>
-          {[
-            ['3 点', three],
-            ['17 点', coarse],
-            ['33 点', energy],
-            ['3 点 − 33 点', three.map((x, i) => x - energy[i])],
-          ].map(([label, values]) => (
-            <tr key={String(label)}>
-              <th scope="row">{String(label)}</th>
-              {(values as number[]).map((p, i) => (
-                <td key={i}>{Math.abs(p) < 0.005 ? '≈0' : p.toFixed(2)}</td>
+          {rows.map(([label, values]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {values.map((p, i) => (
+                <td key={i}>{uJ(p)}</td>
               ))}
             </tr>
           ))}
+          <tr>
+            <th scope="row">33 点偏差</th>
+            {energy.map((p, i) => (
+              <td key={i}>{energyBias(p, check.energy[i])}</td>
+            ))}
+          </tr>
         </tbody>
       </table>
-      <button
-        className="le-preset"
-        onClick={() =>
-          change({ ...baseline, t: 30864, shutter: 1200, mode: 'shutter' })
-        }
-      >
-        重放横跨生光的 20 分钟
-      </button>
+      <div className="le-integral-notes">
+        <p>偏差以分段积分为基准，正号表示高估。基准为零时不计算比例。</p>
+        <button onClick={() => saveTable(contactTable(v, check, d), v.t, true)}>
+          <Download size={15} /> 分段积分 CSV
+        </button>
+      </div>
     </>
   )
 }

@@ -117,5 +117,16 @@
       "evidence": "公开结构",
       "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/Apollo_11.pdf#page=113"
     }
-  ]
+  ],
+  "units": "glTF display metres. 0.07233273056057866 assembled scene units per nominal metre. See coordinateScale.limit.",
+  "coordinateScale": {
+    "scope": "model",
+    "unitsPerMetre": 0.07233273056057866,
+    "basis": "全箭模型高 8 个坐标单位，对应本构型高 110.6 m。换算时将模型长度乘以 110.6 再除以 8。",
+    "limit": "整箭高度按 363 ft 的约数。各级边界和贮箱位置参见剖面说明。",
+    "builder": "src/launchers/geometry.ts",
+    "sourceTitle": "官方任务 / 技术资料 · Saturn V · 土星五号",
+    "sourceUrl": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/",
+    "configuration": "Saturn V · Apollo 登月型三级组合 · 含逃逸塔"
+  }
 }
