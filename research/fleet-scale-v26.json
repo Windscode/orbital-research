@@ -1,0 +1,106 @@
+[
+  {
+    "id": "tiangong-2",
+    "name": "TG-2",
+    "display": "天宫二号",
+    "span": 18.41,
+    "measure": "资源舱两侧翼尖",
+    "feature": "2016 年任务综述将翼展写作约 18.41 m，国家航天局简介取 18.4 m。每侧四段翼板参考工程办公室图示。",
+    "source": "中国载人航天工程 · 2016 年飞行任务综述，印刷页 8",
+    "url": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+  },
+  {
+    "id": "tianzhou",
+    "name": "TZ-1",
+    "display": "天舟一号",
+    "span": 14.9,
+    "measure": "独立飞行的展开宽度",
+    "feature": "参照国家航天局构型图，每侧画出三段翼板。船体另按 10.6 m 全长和 3.35 m 最大舱径约束。",
+    "source": "中国载人航天工程 · 天舟一号",
+    "url": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+  },
+  {
+    "id": "tianwen-2",
+    "name": "Tianwen-2",
+    "display": "天问二号",
+    "span": 15,
+    "measure": "两片圆翼的外缘",
+    "feature": "两侧展开为圆形，比较整器翼展。单翼直径约 4.7 m，不能用两个直径相加替代整器翼展。",
+    "source": "湖南省国动办 · 天问二号",
+    "url": "https://gdb.hunan.gov.cn/hnsgfb/gdb0gfdy09xyxz/202506/t20250606_33693064.html"
+  },
+  {
+    "id": "rosetta",
+    "name": "Rosetta",
+    "display": "罗塞塔号",
+    "span": 32,
+    "measure": "展开的两翼端点",
+    "feature": "ESA 概览取约 32 m，每翼面积也约 32 m²。两个数描述的物理量不同。图中保留菲莱着陆器。",
+    "source": "ESA · The Rosetta orbiter",
+    "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter",
+    "corners": {
+      "span": 32.574,
+      "description": "2014-11-12 08:30 UTC，连接正侧 C2 和负侧 C3 得到同一边缘的长度。若连两个 C2，就会错量对角线。",
+      "source": "ESA · Rosetta 结构点 v8（BSP）",
+      "url": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
+    }
+  },
+  {
+    "id": "mro",
+    "name": "MRO",
+    "display": "火星勘测轨道器",
+    "span": 13.6,
+    "measure": "两翼展开总跨度",
+    "feature": "任务手册给出整器跨度。结构点按两组外侧角点的 X 坐标相减，面板采用 SPICE 框架零位。",
+    "source": "NASA · MRO 任务手册",
+    "url": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+    "corners": {
+      "span": 13.52507691,
+      "description": "+X、−X 两翼分别取外侧角点，与手册跨度相差约 7.5 cm。图中外伸的细框未计入角点间距。",
+      "source": "NAIF · MRO 结构点 v11",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_struct_v11.cmt"
+    }
+  },
+  {
+    "id": "bepicolombo",
+    "name": "BepiColombo",
+    "display": "贝皮科伦坡号",
+    "span": 30.4,
+    "measure": "巡航构型，MTM 两翼",
+    "feature": "图示电推进转移模块 MTM 分离前的组合体。探测器 MPO 另有一片单翼，不能把两组长度相加。",
+    "source": "ESA · BepiColombo BR-335",
+    "url": "https://sci.esa.int/documents/34795/36289/1567260321185-ESA_BR-335_BepiColombo.pdf",
+    "corners": {
+      "span": 30.1336,
+      "description": "将正侧结构角点镜像，得到 30.1336 m。负侧点的符号与形状核存在差异，镜像属于建模假设。",
+      "source": "ESA · 结构角点 v13（BSP）",
+      "url": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mpo_struct_v13.bsp"
+    }
+  },
+  {
+    "id": "mars-express",
+    "name": "Mars Express",
+    "display": "火星快车",
+    "span": 12,
+    "measure": "两侧翼板外缘，不含雷达臂",
+    "feature": "按两片太阳翼的展开宽度校尺。为看清翼端，图中隐藏了 MARSIS 的三根天线，保留杆匣与转轴。",
+    "source": "ESA · Mars Express operations",
+    "url": "https://www.esa.int/Enabling_Support/Operations/Mars_Express_operations",
+    "corners": {
+      "span": 11.98021,
+      "description": "按形状核的两翼外角点与翼根偏置重建。结构草案另给出 11.9356 m，两种端点相差约 45 mm。",
+      "source": "ESA · 太阳翼形状核及结构说明",
+      "url": "https://github.com/Windscode/orbital-research/blob/main/docs/MARS_EXPRESS_V26.md"
+    }
+  },
+  {
+    "id": "venus-express",
+    "name": "Venus Express",
+    "display": "金星快车",
+    "span": 8,
+    "measure": "双翼展开翼展",
+    "feature": "接近太阳的金星轨道带来较高入射辐照度。浅色条带示意热反射区域，整片翼板不全是光伏电池。",
+    "source": "ESA · Venus Express operations",
+    "url": "https://www.esa.int/Enabling_Support/Operations/Venus_Express_operations"
+  }
+]

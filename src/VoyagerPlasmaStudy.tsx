@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { assetUrl } from './assetUrl'
 import AssetDownload from './AssetDownload'
 import {
+  catalogDates,
   channelPaper,
   densityFiles,
   electronDensity,
   interferencePaper,
-  parseDensity,
+  readCatalog,
+  readSpectrum,
   strongestBin,
   waveStem,
 } from './voyagerPlasma'
@@ -28,11 +30,11 @@ async function fetchData(signal: AbortSignal): Promise<Data> {
     return res
   }
   const [s, ...catalogs] = await Promise.all([
-    get('spectrum.json').then((r) => r.json() as Promise<Spectrum>),
-    ...densityFiles.map((name) =>
+    get('spectrum.json').then((r) => r.json()).then(readSpectrum),
+    ...densityFiles.map((name, i) =>
       get(name + '.csv')
         .then((r) => r.text())
-        .then(parseDensity),
+        .then(text => readCatalog(text, i)),
     ),
   ] as const)
   return { s, catalogs }
@@ -254,7 +256,7 @@ function DensityLedger({ catalogs }: { catalogs: Mark[][] }) {
   const [craft, setCraft] = useState(0),
     [series, setSeries] = useState('all'),
     [line, setLine] = useState(
-      () => catalogs[0].find((r) => r.utc.startsWith('2013-04-09'))!.line,
+      () => catalogs[0].find((r) => r.utc.startsWith(catalogDates[0]))!.line,
     )
   const rows = catalogs[craft].filter(
       (x) => series === 'all' || x.source === series,
@@ -269,7 +271,7 @@ function DensityLedger({ catalogs }: { catalogs: Mark[][] }) {
     setSeries('all')
     setLine(
       catalogs[i].find((x) =>
-        x.utc.startsWith(i === 1 ? '2020-06-26' : '2013-04-09'),
+          x.utc.startsWith(catalogDates[i]),
       )!.line,
     )
   }

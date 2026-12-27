@@ -96,6 +96,14 @@ assert.equal(days.length, 515);
 assert.equal(days.filter((day) => day.one > 0 && day.earth > 0).length, 225);
 assert.equal(days.filter((day) => day.one === 0 && day.earth === 0).length, 290);
 assert.ok(days.every((day) => day.provisional === 0));
+const notes = table.toString('ascii').split('***END DATA DEFINITIONS***')[0];
+assert.match(notes, /Column\s+5: Total Solar Irradiance \(TSI\) at 1-AU, W\/m\^2/);
+assert.match(notes, /Column\s+10: Total Solar Irradiance at Earth distance, W\/m\^2/);
+const july = days.find((d) => d.date === '2023-07-04');
+assert.deepEqual([july.one, july.earth], [1362.3303, 1318.0189]);
+assert.ok(days.filter((d) => d.one === 0).every((d) =>
+  d.earth === 0 && d.oneUncertainty === 0 && d.earthUncertainty === 0,
+));
 assert.deepEqual(
   days.find((d) => d.date === '2022-08-05'),
   {

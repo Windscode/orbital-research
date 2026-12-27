@@ -2,14 +2,14 @@ import DataStudyLink from './DataStudyLink';
 import WorkedExampleLinks from './WorkedExampleLinks';
 import {useEffect,useState} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Check,ChevronRight,Compass,Layers3} from 'lucide-react';
-import type {Detail} from './types';
+import type {ReaderTarget} from './reading';
 import type {ResearchCatalog} from './catalog';
 import {mediaItems} from './media';
 import {useMediaViewer} from './VisualMedia';
 const photographs=['orion-earth-moon-2022','chandrayaan3-vikram-stereo','parker-heatshield-installation','sls-artemis1-liftoff','euclid-modules-2022','iss-endeavour-docked'];
 const requestedTopic=()=>new URLSearchParams(location.hash.split('?')[1]).get('topic');
-export default function ResearchDossiers({catalog,onRead,completed}:{catalog:ResearchCatalog;onRead:(detail:Detail)=>void;completed:string[]}){
- const {dossiers,lessons,resources,vehicles,briefings,workflows}=catalog,[chosen,setChosen]=useState(requestedTopic()||dossiers[0]?.id),[level,setLevel]=useState(0),[notice,setNotice]=useState(''),openMedia=useMediaViewer();
+export default function ResearchDossiers({catalog,onRead,completed}:{catalog:ResearchCatalog;onRead:(detail:ReaderTarget)=>void;completed:string[]}){
+ const {dossiers,routeLinks:{lessons,resources,vehicles,briefings},workflows}=catalog,[chosen,setChosen]=useState(requestedTopic()||dossiers[0]?.id),[level,setLevel]=useState(0),[notice,setNotice]=useState(''),openMedia=useMediaViewer();
  useEffect(()=>{const change=()=>{const id=requestedTopic();if(id&&id!==chosen){setChosen(id);setLevel(0);setNotice('');}};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change);},[chosen]);
  const dossier=dossiers.find(d=>d.id===chosen)||dossiers[0];if(!dossier)return <p>专题资料暂未加载。</p>;
  const index=dossiers.indexOf(dossier),photo=mediaItems.find(m=>m.id===photographs[index%photographs.length]),model=dossier.modelScope[level]||dossier.modelScope[0],read=dossier.lessonIds.filter(id=>completed.includes(id)).length;

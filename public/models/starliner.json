@@ -5,35 +5,73 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "starliner",
-    "configuration": "乘员舱与服务舱连接的在轨构型",
-    "reviewedOn": "2026-10-26",
+    "configuration": "CFT · Calypso 号于 2024 年 6 月 6 日接近国际空间站，乘员舱与服务舱相连",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "改为较宽而短的锥舱和扁服务舱",
-      "补充服务舱底面太阳电池与侧向推进器功能区"
+      "用任务吊装、进站和驻留照片核对舱间连接、不同阶段的舱盖与服务舱外部结构。",
+      "按两舱划分姿控和机动喷口，恢复尾端四台逃逸发动机与太阳电池板的避让关系。",
+      "展示两套驾驶工位、两组减速伞包、三组主伞包和底部六个气囊收纳区。"
     ],
     "features": [
       {
-        "title": "两舱组合",
-        "detail": "上部乘员舱返回地面，下部服务舱提供在轨服务；没有大型展开太阳翼。",
+        "title": "先认出侧舱门",
+        "detail": "吊装照片中，侧门下方可见跨过舱间接缝的脐带罩。沿舱壁转动还可找到前窗和侧窗。",
         "partId": "crew",
-        "sourceUrl": "https://www.asc-csa.gc.ca/eng/vehicles/the-atlas-v-rocket-and-the-cst-100-starliner-spacecraft.asp"
+        "sourceUrl": "https://images.nasa.gov/details/KSC-20240416-PH-KLS02_0064"
       },
       {
-        "title": "服务舱电源",
-        "detail": "太阳电池位于服务舱下部，模型用底面光伏板区分 Dragon 的侧面布置。",
+        "title": "两名试飞员的驾驶台",
+        "detail": "驾驶台设显示器、开关和手控器。图中只画两名试飞员的工作席，座椅支撑和货物固定点以功能示意。",
+        "partId": "cabin",
+        "sourceUrl": "https://spacecraft.ssl.umd.edu/academics/697S23/697S23L06.habitability_1ax.pdf"
+      },
+      {
+        "title": "区分两种舱盖",
+        "detail": "发射用上升罩已经抛离。对接环一侧保留折开的再入盖，撤离空间站后再合上。",
+        "partId": "docking",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/09/nasas-boeing-cft-undocking-and-return-timeline-sept-6.pdf"
+      },
+      {
+        "title": "对接环外的观察点",
+        "detail": "沿环面寻找标志灯和对接传感器。转到轴向，可与 ISS071-E-170983 进站照片核对。",
+        "partId": "avionics",
+        "sourceUrl": "https://images.nasa.gov/details/iss071e170983"
+      },
+      {
+        "title": "沿圆周找到四处凸台",
+        "detail": "侧面散热面之间有四组推进设备，外壳形状和带孔环带可在驻留照片中核对。",
         "partId": "service",
+        "sourceUrl": "https://images.nasa.gov/details/iss071e193498"
+      },
+      {
+        "title": "每个外罩有七台姿控推力器",
+        "detail": "四组各七台 RCS，总计二十八台。调查报告把小幅平移、姿态控制与大幅轨道机动区分开。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf"
+      },
+      {
+        "title": "尾部的四台大喷管",
+        "detail": "逃逸发动机穿过太阳电池板的四个开口。隔离部件后可看到喷管轮廓和内部连接。",
+        "partId": "escape",
         "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
       },
       {
-        "title": "分开的推进系统",
-        "detail": "乘员舱与服务舱有不同的姿控组件；显示喷口只是功能群，不冒充完整发动机数量。",
-        "partId": "propulsion",
-        "sourceUrl": "https://www.boeing.com/space/starliner"
+        "title": "看向底部圆盘",
+        "detail": "太阳电池集中在尾端。外圈分区要同时容纳供电面积和周围的推进系统。",
+        "partId": "solar",
+        "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
+      },
+      {
+        "title": "热盾下方为何放气囊",
+        "detail": "底部热盾分离后气囊才有展开空间。检查内部件可数出六处收纳区。2024 年 9 月着陆时舱内无人。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.nasa.gov/blogs/boeing-crew-flight-test/2024/09/07/starliner-spacecraft-airbags-inflate-for-landing/"
       }
     ],
     "uncertainties": [
-      "未按 CFT 后续修改恢复密封件、阀门和喷口详细结构。",
-      "本示意不推导认证状态，也不把舱体外观当成可靠性证据。"
+      "波音资料列出两舱合计高度，未在该图中注明量取端点。模型以导向瓣顶到逃逸发动机喷口为 5 m，轴向分段和圆盖开度参照任务照片。外凸设备占用额外宽度。",
+      "推进系统按公开总数和四组外罩建模。喷口方位、管路、歧管、着陆缓冲包和仪表位置仅作示意，不能据此计算推力矢量或判定阀门故障。",
+      "对接接口采用 IDSS E 版的几何参考。模型固定在 CFT 进站阶段，未表现后续改动、载人运输认证状态或试飞期间各台推力器的可用性。"
     ],
     "sources": [
       {
@@ -47,51 +85,108 @@
       {
         "title": "Boeing · Starliner Reporter’s Notebook 总体图",
         "url": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
+      },
+      {
+        "title": "NASA · Starliner 试飞调查报告，§4.5.1 服务舱姿控系统",
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf"
+      },
+      {
+        "title": "Boeing · Calypso 的 CFT 飞行日志",
+        "url": "https://www.boeing.com/space/starliner/crew-flight-test"
+      },
+      {
+        "title": "NASA · CFT 进站，ISS071-E-170983",
+        "url": "https://images.nasa.gov/details/iss071e170983"
+      },
+      {
+        "title": "NASA · 试飞返回时六个气囊充气与主伞减速",
+        "url": "https://www.nasa.gov/blogs/boeing-crew-flight-test/2024/09/07/starliner-spacecraft-airbags-inflate-for-landing/"
+      },
+      {
+        "title": "NASA · 在轨推进舱外形，ISS071-E-193498",
+        "url": "https://images.nasa.gov/details/iss071e193498"
+      },
+      {
+        "title": "NASA · KSC-20240416-PH-KLS02_0064，试飞器吊装",
+        "url": "https://images.nasa.gov/details/KSC-20240416-PH-KLS02_0064"
+      },
+      {
+        "title": "NASA · CFT 撤离与返回时间表，Entry Cover Closure",
+        "url": "https://www.nasa.gov/wp-content/uploads/2024/09/nasas-boeing-cft-undocking-and-return-timeline-sept-6.pdf"
+      },
+      {
+        "title": "马里兰大学 · 载人舱设计课件，第 45 页 Starliner 驾驶台",
+        "url": "https://spacecraft.ssl.umd.edu/academics/697S23/697S23L06.habitability_1ax.pdf"
+      },
+      {
+        "title": "IDSS · 国际对接系统标准接口文件 E 版，图 3.1.1.1 与 3.2.2.1",
+        "url": "https://internationaldockingstandard.com/download/IDSS_IDD_Revision_E.pdf"
       }
     ]
   },
   "parts": [
     {
       "id": "crew",
-      "name": "乘员舱",
-      "description": "容纳乘员并返回地面，展示CFT两人任务语境。",
+      "name": "乘员舱与舱门",
+      "description": "加压舱、侧舱门与舷窗随飞船返回。下缘的深色隔热带和舱间脐带位置参照本次任务吊装记录。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.boeing.com/space/starliner/launch/archive.html"
+      "sourceUrl": "https://images.nasa.gov/details/KSC-20240416-PH-KLS02_0064"
     },
     {
       "id": "service",
-      "name": "服务舱",
-      "description": "提供轨道阶段推进及资源，返回前分离。",
+      "name": "服务舱结构与散热面",
+      "description": "提供在轨服务。侧壁有四组凸出的推进组件，中央筒外是环形设备区。返回前与乘员舱分离。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.boeing.com/space/starliner/launch/archive.html"
+      "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
     },
     {
       "id": "heatshield",
-      "name": "热防护组件",
-      "description": "承担再入气动加热防护，剖面厚度为示意。",
+      "name": "前后热盾、伞包与气囊",
+      "description": "进站时伞包和气囊尚未打开。返回时先分离前热盾，随后取出减速伞和主伞。抛离底部热盾后，六个气囊充气。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.boeing.com/space/starliner/launch/archive.html"
+      "sourceUrl": "https://www.nasa.gov/blogs/boeing-crew-flight-test/2024/09/07/starliner-spacecraft-airbags-inflate-for-landing/"
     },
     {
       "id": "docking",
-      "name": "对接机构",
-      "description": "用于近站接近与机械连接。",
+      "name": "对接机构与再入盖",
+      "description": "对接端采用三瓣软捕获环和外圈硬连接机构。进站时，圆形再入盖折在侧面，返回前它会合上。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.boeing.com/space/starliner/launch/archive.html"
+      "sourceUrl": "https://images.nasa.gov/details/iss071e170983"
     },
     {
       "id": "propulsion",
-      "name": "姿轨控系统",
-      "description": "服务舱及返回舱在各自阶段提供姿态控制。",
+      "name": "两舱姿控与轨道机动",
+      "description": "乘员舱有十二台返回姿控推力器。服务舱另外使用二十八台姿控推力器和二十台轨道机动推力器。图示为安装数量，不代表同一时刻可工作的数量。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.boeing.com/space/starliner/launch/archive.html"
+      "sourceUrl": "https://www.boeing.com/space/starliner"
     },
     {
       "id": "avionics",
-      "name": "飞控与监测设备",
-      "description": "状态估计、故障检测和事件管理的功能分区。",
+      "name": "交会传感器与航电",
+      "description": "保留对接端标志灯、传感器视向和舱内接口设备，参照进站照片放置。电子设备盒的分区仅供理解功能。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.boeing.com/space/starliner/launch/archive.html"
+      "sourceUrl": "https://images.nasa.gov/details/iss071e170983"
+    },
+    {
+      "id": "cabin",
+      "name": "驾驶工位与控制台",
+      "description": "按两名试飞员的驾驶工位布置座椅、显示器、手控器和实体开关。旁边的货包只表示装载区。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spacecraft.ssl.umd.edu/academics/697S23/697S23L06.habitability_1ax.pdf"
+    },
+    {
+      "id": "solar",
+      "name": "底部太阳电池板",
+      "description": "服务舱底部铺设太阳电池。中央圆盘与外围四块扇形区域采用分开的支撑结构，留有逃逸发动机开口。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
+    },
+    {
+      "id": "escape",
+      "name": "发射逃逸发动机",
+      "description": "四台大推力发动机用于发射逃逸。它们在服务舱下端伸出电池板，和正常机动所用的 OMAC 分开。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
     }
   ]
 }

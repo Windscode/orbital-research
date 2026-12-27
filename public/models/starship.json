@@ -5,51 +5,51 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "starship",
-    "configuration": "Starship V3 / Super Heavy · 124 m 公开设计包络",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Starship V3 · 72 m Super Heavy 与 52 m 飞船 · 设计取整值",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "按 V3 公开更新，将 Super Heavy 栅格舵改为三面，并改成一体式热分离段。",
-      "增加 33 台助推级发动机、上面级三台海平面与三台真空发动机的分组。",
-      "重做不锈钢箭体、四块飞船襟翼、迎风面防热层与尖拱头部。"
+      "按 72 m 与 52 m 分段，助推级与飞船的喷口阵列分别建模。",
+      "三面栅格舵置于分离段下方，热分离区改为有贯通开口的支柱结构。",
+      "贴合头部曲面连接两片前襟翼，区分迎风防热面、背风对接接口与两片后襟翼。"
     ],
     "features": [
       {
-        "title": "V3 三面栅格舵",
-        "detail": "SpaceX 2026 年 5 月更新说明，Super Heavy V3 从四面栅格舵改为三面，尺寸增大并下移。当前模型选择这一版本。",
+        "title": "三面栅格舵的位置",
+        "detail": "V3 的栅格舵从四面减到三面，安装处下移，离热分离区更远。铰接轴和舵格只示意作用方向。",
         "partId": "stage-1",
-        "sourceUrl": "https://www.spacex.com/updates/reusability"
+        "sourceUrl": "https://www.spacex.com/updates"
       },
       {
         "title": "一体式热分离段",
-        "detail": "V3 更新将此前的一次性保护级间段改成一体式热分离结构。图中保留顶部开口关系，开窗尺寸为示意。",
+        "detail": "助推器上端保留排气开口。透过支柱可见前端穹顶，飞船在分离过程中点火。",
         "partId": "stage-1",
-        "sourceUrl": "https://www.spacex.com/updates/reusability"
+        "sourceUrl": "https://www.spacex.com/updates"
       },
       {
-        "title": "两级发动机布局",
-        "detail": "助推级 33 台按中央与外围组织；飞船三台海平面 Raptor 和三台大喷管 RVac 独立显示。",
-        "partId": "engine",
-        "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
+        "title": "两种飞船发动机",
+        "detail": "飞船下方三台真空型的出口较大，三台海平面型位于内圈。助推级还有独立的 33 个喷口。",
+        "partId": "stage-2",
+        "sourceUrl": "https://www.spacex.com/vehicles/starship?lv=true"
       },
       {
-        "title": "飞船襟翼与迎风面",
-        "detail": "四块襟翼归属飞船级，深色防热层只覆盖迎风侧及头部相应扇区，不再用整圈黑色外壳代替。",
+        "title": "迎风面和背风面",
+        "detail": "迎风侧的深色防护面沿着鼻锥收拢，覆盖襟翼表面。背风侧四个小接口表示 V3 更新中提到的对接接收部件。",
         "partId": "heatshield",
-        "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
+        "sourceUrl": "https://www.spacex.com/updates"
       }
     ],
     "uncertainties": [
-      "Starship 仍在迭代；此模型绑定公开 V3 包络，不将其他版本的高度、舵面与发动机配置混用。",
-      "热防护瓦数量、储罐隔板、头部小贮箱和载荷安装架未获得逐项尺寸依据；模型不代表具体飞行序号。"
+      "尺寸取整到米，与另一张规格表的 124.4 m 分开记录。图示选用 V3 设计状态，未复制某次试飞的载荷。",
+      "热分离开口数量、发动机环距、舵轴方位、接收接口位置及防热瓦铺设仅作示意。"
     ],
     "sources": [
       {
-        "title": "SpaceX · Starship Design；公开 V3 参数",
-        "url": "https://www.spacex.com/vehicles/starship/design"
+        "title": "SpaceX · Starship 与 Super Heavy 分级尺寸",
+        "url": "https://www.spacex.com/vehicles/starship?lv=true"
       },
       {
-        "title": "SpaceX · Introducing Starship V3，2026-05-12",
-        "url": "https://www.spacex.com/updates/reusability"
+        "title": "SpaceX · Introducing Starship V3，2026 年 5 月技术更新",
+        "url": "https://www.spacex.com/updates"
       }
     ]
   },
@@ -64,23 +64,23 @@
     {
       "id": "stage-1",
       "name": "Super Heavy",
-      "description": "大型液氧甲烷助推级，公开设计为33台发动机。",
+      "description": "33 台猛禽发动机推动 Super Heavy。V3 的三面栅格舵位于一体式热分离区下方。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
+      "sourceUrl": "https://www.spacex.com/updates"
     },
     {
       "id": "stage-2",
-      "name": "Starship上级",
-      "description": "兼具推进、运输和返回功能。",
+      "name": "Starship 上级",
+      "description": "上级采用三台海平面型、三台真空型猛禽发动机。前后襟翼随飞船返回。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
+      "sourceUrl": "https://www.spacex.com/vehicles/starship?lv=true"
     },
     {
       "id": "engine",
-      "name": "Raptor发动机组",
-      "description": "下级与上级版本不同，喷管阵列为示意。",
+      "name": "助推级 Raptor 发动机组",
+      "description": "此组选中助推级的 33 台发动机。上级另有六台，随飞船分组显示。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
+      "sourceUrl": "https://www.spacex.com/vehicles/starship?lv=true"
     },
     {
       "id": "tank",

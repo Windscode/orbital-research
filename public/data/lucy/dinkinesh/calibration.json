@@ -1,0 +1,326 @@
+{
+  "tests": [
+    {
+      "id": 3589,
+      "sci": "lor_0752129497_03589_00001_1x1_sci_04.fit",
+      "raw": "lor_0752129497_03589_00001_1x1_eng_04.fit",
+      "commandMs": 2,
+      "exposureMs": 2.0,
+      "level": 120.33125613346418,
+      "darkCount": 4076,
+      "version": "2.3",
+      "saturated": 0,
+      "negative": 386622,
+      "signal": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 1.5254394270414195e-05,
+        "rms": 8.001551490938901e-07
+      },
+      "error": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 2.3816687377831158e-07,
+        "rms": 2.1343046479415145e-08
+      },
+      "sis": {
+        "n": 1008394,
+        "mismatches": 1008394,
+        "peak": 2.4992317938845416,
+        "rms": 0.750653791064728
+      }
+    },
+    {
+      "id": 3607,
+      "sci": "lor_0752129587_03607_00001_1x1_sci_04.fit",
+      "raw": "lor_0752129587_03607_00001_1x1_eng_04.fit",
+      "commandMs": 2,
+      "exposureMs": 2.0,
+      "level": 120.26864427555773,
+      "darkCount": 4079,
+      "version": "2.3",
+      "saturated": 0,
+      "negative": 358888,
+      "signal": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 3.0516705692207324e-05,
+        "rms": 3.2532877643392574e-06
+      },
+      "error": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 2.38417528386492e-07,
+        "rms": 3.874222440335265e-08
+      },
+      "sis": {
+        "n": 1044601,
+        "mismatches": 1044601,
+        "peak": 7.591739486589095,
+        "rms": 2.6839947485734488
+      }
+    },
+    {
+      "id": 3608,
+      "sci": "lor_0752129590_03608_00001_1x1_sci_04.fit",
+      "raw": "lor_0752129590_03608_00001_1x1_eng_04.fit",
+      "commandMs": 10,
+      "exposureMs": 10.0,
+      "level": 120.2905299313052,
+      "darkCount": 4076,
+      "version": "2.3",
+      "saturated": 7342,
+      "negative": 121937,
+      "signal": {
+        "n": 1039091,
+        "mismatches": 0,
+        "peak": 0.00012206987094032229,
+        "rms": 1.4718239412782754e-05
+      },
+      "error": {
+        "n": 1039091,
+        "mismatches": 0,
+        "peak": 9.536612672889078e-07,
+        "rms": 1.069895527124093e-07
+      },
+      "sis": {
+        "n": 1038700,
+        "mismatches": 1038700,
+        "peak": 7.314334766798904,
+        "rms": 2.6938591948461674
+      }
+    },
+    {
+      "id": 3609,
+      "sci": "lor_0752129593_03609_00001_1x1_sci_04.fit",
+      "raw": "lor_0752129593_03609_00001_1x1_eng_04.fit",
+      "commandMs": 100,
+      "exposureMs": 99.76875,
+      "level": 120.33357843137256,
+      "darkCount": 4080,
+      "version": "2.3",
+      "saturated": 79824,
+      "negative": 8,
+      "signal": {
+        "n": 966609,
+        "mismatches": 0,
+        "peak": 0.00012206546580273425,
+        "rms": 8.156120161189006e-06
+      },
+      "error": {
+        "n": 966609,
+        "mismatches": 0,
+        "peak": 9.534335738692334e-07,
+        "rms": 8.179951497868416e-08
+      },
+      "sis": {
+        "n": 966609,
+        "mismatches": 966609,
+        "peak": 1.5452791131361288,
+        "rms": 0.5066328930215765
+      }
+    },
+    {
+      "id": 3613,
+      "sci": "lor_0752129617_03613_00001_1x1_sci_04.fit",
+      "raw": "lor_0752129617_03613_00001_1x1_eng_04.fit",
+      "commandMs": 2,
+      "exposureMs": 2.0,
+      "level": 120.37970090708507,
+      "darkCount": 4079,
+      "version": "2.3",
+      "saturated": 0,
+      "negative": 331542,
+      "signal": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 3.051694591249543e-05,
+        "rms": 4.745832118571876e-06
+      },
+      "error": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 4.7673573710937944e-07,
+        "rms": 4.578157657241133e-08
+      },
+      "sis": {
+        "n": 1045645,
+        "mismatches": 1045645,
+        "peak": 10.8125237905495,
+        "rms": 4.150915437621579
+      }
+    },
+    {
+      "id": 3625,
+      "sci": "lor_0752129677_03625_00001_1x1_sci_04.fit",
+      "raw": "lor_0752129677_03625_00001_1x1_eng_04.fit",
+      "commandMs": 2,
+      "exposureMs": 2.0,
+      "level": 120.56941580756013,
+      "darkCount": 4074,
+      "version": "2.3",
+      "saturated": 34583,
+      "negative": 221281,
+      "signal": {
+        "n": 1011852,
+        "mismatches": 0,
+        "peak": 6.1034643522361876e-05,
+        "rms": 6.125720023867887e-06
+      },
+      "error": {
+        "n": 1011852,
+        "mismatches": 0,
+        "peak": 4.768368242480392e-07,
+        "rms": 5.4069448887181406e-08
+      },
+      "sis": {
+        "n": 1011702,
+        "mismatches": 1011702,
+        "peak": 18.158019063597656,
+        "rms": 6.294402012350802
+      }
+    },
+    {
+      "id": 3679,
+      "sci": "lor_0752129947_03679_00001_1x1_sci_04.fit",
+      "raw": "lor_0752129947_03679_00001_1x1_eng_04.fit",
+      "commandMs": 2,
+      "exposureMs": 2.0,
+      "level": 120.32947523295734,
+      "darkCount": 4078,
+      "version": "2.3",
+      "saturated": 0,
+      "negative": 407449,
+      "signal": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 0.00010343388794353814,
+        "rms": 1.004638419503956e-06
+      },
+      "error": {
+        "n": 1046433,
+        "mismatches": 0,
+        "peak": 4.028661937383049e-07,
+        "rms": 2.0446376288025024e-08
+      },
+      "sis": {
+        "n": 992370,
+        "mismatches": 992370,
+        "peak": 3.1565433296528864,
+        "rms": 0.7012638040606675
+      }
+    }
+  ],
+  "dictionary": 2820,
+  "clip": [
+    [
+      4096,
+      117.0,
+      82.95910532726431,
+      119.0810546875
+    ],
+    [
+      4092,
+      117.0,
+      1.5148098777640753,
+      117.09799608993157
+    ],
+    [
+      4079,
+      117.0,
+      1.4172249300272406,
+      117.06864427555773
+    ]
+  ],
+  "offset": 3.2,
+  "gain": 21.1,
+  "readNoise": 0.9,
+  "frameMs": 11.7762,
+  "inputs": {
+    "name": "detector.bin",
+    "length": 9456656,
+    "sha256": "c0246b2cf5950e32ddd72a3759f6313e6d8c44aa14ff79ed1f15199f90f21b2b"
+  },
+  "references": [
+    {
+      "name": "pds-00.bin",
+      "length": 524288,
+      "sha256": "9b8701d562c2e0ac10a59838aacfe551d9574325856dec778d22219c40848eb5"
+    },
+    {
+      "name": "pds-01.bin",
+      "length": 524288,
+      "sha256": "5faab95346566ab2e1bcbc1e723a84da3e089a05a03bdda26267b270360015a3"
+    },
+    {
+      "name": "pds-02.bin",
+      "length": 524288,
+      "sha256": "b293ed6e913591c894d15ac02c8b239bfff2d8b953a63844a79af194969d5338"
+    },
+    {
+      "name": "pds-03.bin",
+      "length": 524288,
+      "sha256": "832b5a52752b6e3a6a29d2e5c5f330d13fc455ee9981a26c5a6dc76e709136fa"
+    },
+    {
+      "name": "pds-04.bin",
+      "length": 524288,
+      "sha256": "65bfe692028489add0e722465af05bb5274a3dd55b191862f37f6079cdd5d13d"
+    },
+    {
+      "name": "pds-05.bin",
+      "length": 524288,
+      "sha256": "92c9c0bf3e6c32a0aa65a1ccf528bf4fc1398913dc628e3974653df6af459734"
+    },
+    {
+      "name": "pds-06.bin",
+      "length": 524288,
+      "sha256": "116316b6c8493256ebdc1f2bddaff46cd4cce307da7c92cc1d7ff8dd89dc5bdf"
+    },
+    {
+      "name": "pds-07.bin",
+      "length": 524288,
+      "sha256": "b0fd845ff3e9c63c63afb848c2c8db43f07498e8791e2064089b2c17d9c0737a"
+    },
+    {
+      "name": "pds-08.bin",
+      "length": 524288,
+      "sha256": "b23dc2f2cb6e0d4ccb39d99b7c77051e16dd310e497a2e97603b040f2d324e13"
+    },
+    {
+      "name": "pds-09.bin",
+      "length": 524288,
+      "sha256": "06cb3c51fcb450b89753412ec4900dd5838e038e9a9eca8a7d0bcb2cb239abd0"
+    },
+    {
+      "name": "pds-10.bin",
+      "length": 524288,
+      "sha256": "d488560b7162efd73f2274456241e465b5cf7edb1437b68cd83f4f97d01e6aac"
+    },
+    {
+      "name": "pds-11.bin",
+      "length": 524288,
+      "sha256": "f2542e3564995ee13cd1b3278ef04d5bfd14a96477deca30f72e4696730c3c68"
+    },
+    {
+      "name": "pds-12.bin",
+      "length": 524288,
+      "sha256": "27671fbcf9fa3a1265269c70085639acd797b3e3e3dc22099c9469a0619dfe97"
+    },
+    {
+      "name": "pds-13.bin",
+      "length": 524288,
+      "sha256": "6479c4d765b61d6dbce56b086f2e29d0accac7e3f225b06135cf398c8959978e"
+    },
+    {
+      "name": "pds-14.bin",
+      "length": 524288,
+      "sha256": "20634994e9411a123e1e078117080200466551465d8ebba85e516e944addde42"
+    },
+    {
+      "name": "pds-15.bin",
+      "length": 524288,
+      "sha256": "340a3e857e57da5cb704ad0f1d63ea8887ead3d05c74187a0eca9f8e548f7a6b"
+    }
+  ]
+}

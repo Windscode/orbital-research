@@ -1,4 +1,6 @@
 export const seisAxes = ['BHU', 'BHV', 'BHW'] as const;
+export const eventStart = Date.UTC(2019, 4, 23, 2, 21);
+export const eventEnd = eventStart + 8 * 60000;
 export type SeisAxis = typeof seisAxes[number];
 export type SeisTrace = { counts: number[]; times: number[]; recordCount: number; rate: number };
 type TraceSet = Record<SeisAxis, SeisTrace>;
@@ -71,6 +73,11 @@ export function readMarsMiniSeed(buffer: ArrayBuffer): TraceSet {
     const times = traces[axis].times;
     // A missing or overlapping sample would invalidate the moving window below.
     if (!times.length || times.some((time, i) => i > 0 && Math.abs(time - times[i - 1] - 50) >= 25)) throw new Error('三轴记录的时间连续性检查未通过');
+    // Dropping a complete first or last record leaves all internal gaps intact.
+    // The three 20 Hz streams have distinct, non-zero start offsets.
+    const first = times[0], last = times[times.length - 1];
+    if (times.length !== (eventEnd - eventStart) / 50 || first < eventStart || first >= eventStart + 50 ||
+        last < eventEnd - 50 || last >= eventEnd) throw new Error('波形未覆盖 S0173a 的完整八分钟');
   }
   return traces;
 }

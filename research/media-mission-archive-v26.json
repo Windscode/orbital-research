@@ -1,0 +1,505 @@
+[
+  {
+    "id": "lro-earthset",
+    "sourceUrl": "https://science.nasa.gov/svs/lroc-earthset/",
+    "credit": "NASA/Goddard/Arizona State University · NASA SVS · Mark Robinson (ASU), Ernie Wright (USRA)",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "本站按 NASA 媒体指引用于科普和研究，保留发布画幅并转为 WebP。图像署名不表示机构对本站的认可。",
+    "capturedOn": "2015-10-12",
+    "publishedOn": "2015-12-15",
+    "vehicleIds": [
+      "lro"
+    ],
+    "lessonIds": [
+      "lunar-limb"
+    ],
+    "studyHref": "#/lab?experiment=lro",
+    "studyLabel": "推算另一圈的地球通视",
+    "captureNote": "序列始于 12:18:17.384 UTC。SVS 为展屏裁成 16∶9，本站保留这版画幅。",
+    "instrument": "LRO · LROC",
+    "record": "M1199291564LR + E1199291151C",
+    "title": "月缘上的地球",
+    "alt": "黑色天幕中，蓝白相间的地球下沿被月缘遮住，前景可见明暗交错的月面山脊。",
+    "caption": "从康普顿环形山上空望去，地球下沿已没入月缘。看向右上方，黄褐色的撒哈拉沙漠和细碎云纹都清晰可见。颜色来自广角相机，细节来自窄角相机。",
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004400/a004408/Earth_and_Limb_M1199291564L_color_2stretch_hw3x3.tif",
+    "sourcePixels": [
+      5760,
+      3240
+    ],
+    "sourceSha256": "e59328c4d14f329ba10a15190ef3b442625bac6de129af0b4d5606c864e9674d",
+    "src": "/images/mission-archive-v26/lro-earthset.webp",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "9bfd690cb77faef42e7c8c73193b25d5ceb97f40ded1fa25988dd7a9579a4824",
+    "thumbnail": "/images/mission-archive-v26/lro-earthset-thumb.webp",
+    "thumbnailSha256": "ae4995b2eeb078ddcf75e293b72e2e459437151a37142c8b243d929484aba34e",
+    "screen": "/images/mission-archive-v26/lro-earthset-small.webp",
+    "screenSha256": "76a384a0ee579c687cadd76ddf41bdbf12e60ef429b24de98e1f69aead1f3de5"
+  },
+  {
+    "id": "odyssey-final-triptych",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "按 JPL 影像政策作教学展示，保留 ASU 署名和发布画幅。本站缩放并转为 WebP。用于商业项目时须另核权利。",
+    "vehicleIds": [
+      "odyssey"
+    ],
+    "studyHref": "#/lab?experiment=themis",
+    "studyLabel": "另看 Cydonia 昼夜亮温",
+    "instrument": "Mars Odyssey · THEMIS",
+    "record": "JPL 2026-099",
+    "title": "奥德赛号最后一批火星影像",
+    "alt": "三条倾斜的灰度观测带并排展示，左右各有一座撞击坑，右侧坑底有一片醒目的白色亮斑。",
+    "caption": "进入安全模式前，THEMIS 拍下这三条影像带。中幅上端是盖尔坑缘，下端是夏普山。好奇号所在的位置落在画面之外。右幅坑中的亮白区是一片沙丘。",
+    "captureNote": "发布方将三幅影像并排展示，黑色间隔不代表火星地表。仅凭图中灰度无法读出亮温。",
+    "capturedOn": "2026-11-06",
+    "publishedOn": "2026-12-21",
+    "sourceUrl": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+    "lessonIds": [
+      "data-provenance"
+    ],
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2026/12/1-odyssey-triptych-1.jpg",
+    "sourcePixels": [
+      3021,
+      1515
+    ],
+    "sourceSha256": "97c12f3ecbdb81a91b26153d2611dfbe0280897ed8480309ccb3b5b11475a84f",
+    "src": "/images/mission-archive-v26/odyssey-final-triptych.webp",
+    "width": 1920,
+    "height": 963,
+    "sha256": "cbc66ba0ca74d782474162fcc2f07d0a1143c395ac883f0042383b76ed6275b1",
+    "thumbnail": "/images/mission-archive-v26/odyssey-final-triptych-thumb.webp",
+    "thumbnailSha256": "83a0e24a856cafcde981d689e581c63d18b62d438bb6fca9eab1a1de24e0ee7c",
+    "screen": "/images/mission-archive-v26/odyssey-final-triptych-small.webp",
+    "screenSha256": "f7edf5956e63142f3c9de83f9c7262b9e3651b23bffa4a1ac57b42b39d6b76ec"
+  },
+  {
+    "id": "moonfall-field-test",
+    "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+    "credit": "NASA/JPL-Caltech",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "按 JPL 影像政策作教学展示，保留发布画幅并转为 WebP。涉及人物肖像，未获授权请勿用于商业宣传。",
+    "missionIds": [
+      "moonfall"
+    ],
+    "publishedOn": "2026-12-23",
+    "instrument": "MoonFall · Arroyo Seco",
+    "record": "PIA26783",
+    "title": "干河床上的飞行软件试验",
+    "alt": "两位工程师俯身检查架在砾石上的多旋翼无人机，机腹挂有外露的线束与电子设备。",
+    "caption": "在 JPL 东侧的干河床上，MoonFall 团队把飞行软件带到野外试验。图里的商用无人机靠旋翼升空。拟在月面飞行的飞行器依靠火箭发动机，两者的推进方式不同。",
+    "capturedOn": "2026-11",
+    "captureNote": "发布页只给出试验月份。照片记录地面平台，无法据此验证月面推力或飞行距离。",
+    "lessonIds": [
+      "terrain-relative-navigation"
+    ],
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2026/12/e1a-pia26783-moonfall-commercial-drone-test.jpg",
+    "sourcePixels": [
+      3840,
+      2160
+    ],
+    "sourceSha256": "57f1228f2b0f16f9878fda1c2da5e2c3965a337394b0278e45ce6dc3ae4860de",
+    "src": "/images/mission-archive-v26/moonfall-field-test.webp",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "02fa974ca8e0a9e4c4cb9c687229af84282974c2d19691664f70a7eb7d92537c",
+    "thumbnail": "/images/mission-archive-v26/moonfall-field-test-thumb.webp",
+    "thumbnailSha256": "8dd71a98e6d1e124a514897d5f99e4bfd2b9416cdfd0cfd79ab8dc969e171f4d",
+    "screen": "/images/mission-archive-v26/moonfall-field-test-small.webp",
+    "screenSha256": "9ae5ddf1cafbd3781bfa450ea3baca357c58ac78bb142782d7b3a55e29e4fc5d"
+  },
+  {
+    "id": "lageos-1-reflectors",
+    "instrument": "LAGEOS-1 · MSFC",
+    "title": "一颗嵌满反射器的卫星",
+    "alt": "金色金属球体悬在暗色背景中，表面逐圈排列的圆形反射器从正面到边缘逐渐变窄。",
+    "caption": "沿着球面从中央看到边缘，圆形反射器的投影逐渐变扁。地面站向 LAGEOS-1 发射激光，接收这些角反射器送回的脉冲，再从往返时间推算距离。",
+    "capturedOn": null,
+    "publishedOn": "2013-05-06",
+    "captureNote": "原页列出发射日和页面日期，未给出这张实物照的拍摄日。",
+    "sourceUrl": "https://www.nasa.gov/image-article/lageos-i-satellite-1976/",
+    "credit": "NASA/MSFC",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "本站按 NASA 媒体指引用于科普和研究，保留发布画幅并转为 WebP。图像署名不表示机构对本站的认可。",
+    "vehicleIds": [
+      "lageos-1"
+    ],
+    "lessonIds": [
+      "laser-epochs"
+    ],
+    "studyHref": "#/lab?experiment=laser-ranging&station=simosato&point=3",
+    "studyLabel": "查看下里站的回波",
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/746443main_7667283_full-1.jpg",
+    "sourcePixels": [
+      1000,
+      756
+    ],
+    "sourceSha256": "85cfd30742a6fccf97cccab7c885269697082b05dbaf37a4da102e741d6b822e",
+    "src": "/data/lageos-slr/lageos-1.webp",
+    "width": 1000,
+    "height": 756,
+    "sha256": "717ae7494ad30b691ad38ac6ac56b228c39a7f1e39dd5626d3a8ef46cf1915c6",
+    "thumbnail": "/images/mission-archive-v26/lageos-1-reflectors-thumb.webp",
+    "thumbnailSha256": "665eadfcc6de95d62da01bd89bd434091f46187b77448e0cbfbd2cba99c80d42"
+  },
+  {
+    "id": "ladee-thermal-vacuum",
+    "vehicleIds": [
+      "ladee"
+    ],
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "NASA 教育用途影像，本站保留发布画幅并转为 WebP。涉及人物肖像，商用前请核实相关权利。",
+    "captureNote": "日期取自发布原片的 EXIF 拍摄字段，未换算时区。",
+    "captureExif": true,
+    "instrument": "LADEE · NASA Ames",
+    "record": "ACD13-0051-248",
+    "title": "热真空试验前的 LADEE",
+    "alt": "黑色多面柱状探测器立在热真空舱底座上，穿洁净服的人员正在右侧安装一圈加热支架。",
+    "caption": "留意贴在探测器侧面的深色太阳电池，以及右侧正在安装的加热架。前者随 LADEE 前往月球，后者留在艾姆斯研究中心，为地面试验提供冷热环境。",
+    "sourceUrl": "https://www.nasa.gov/image-article/ladee-thermal-vacuum-preparation/",
+    "credit": "NASA Ames",
+    "capturedOn": "2013-03-06",
+    "publishedOn": "2013-04-30",
+    "lessonIds": [
+      "thermal-control"
+    ],
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/745373main_ACD13-0051-248_full.jpg",
+    "sourcePixels": [
+      1041,
+      1388
+    ],
+    "sourceSha256": "1ca12d24025a8d321182a287d120f79684f9a8513bff0a329d0439b6f63ef0b1",
+    "src": "/images/mission-archive-v26/ladee-thermal-vacuum.webp",
+    "width": 1041,
+    "height": 1388,
+    "sha256": "5bc764ff857768ecb5f21bf1abd0dfd6ef8e9cf0768716e6c0454ab4a28cf279",
+    "thumbnail": "/images/mission-archive-v26/ladee-thermal-vacuum-thumb.webp",
+    "thumbnailSha256": "c9d54ea98153d2a3220ead0154014e378e4619b4dbcf13d3d2d2b9b73293bfb4"
+  },
+  {
+    "id": "europe-bepi-mercury",
+    "credit": "ESA/BepiColombo/MTM",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "licenseNote": "原图与本站按比例转码的 WebP 均按 CC BY-SA 3.0 IGO 分享。再发布请注明原题、作者、链接、许可与改动，衍生作品须沿用相同许可。",
+    "vehicleIds": [
+      "bepicolombo"
+    ],
+    "lessonIds": [
+      "flight-configuration"
+    ],
+    "studyHref": "#/intelligence?view=missions&mission=bepicolombo",
+    "studyLabel": "核对水星入轨与分离记录",
+    "instrument": "BepiColombo · M-CAM",
+    "record": "MTM",
+    "title": "第六次飞掠水星",
+    "alt": "三幅黑白画面用金色竖线分隔，水星上的撞击坑、日夜分界和前景伸出的航天器部件依次入画。",
+    "caption": "贝皮科伦坡飞掠水星时，转移舱上的监视相机拍到了航天器自身的零件和远处的撞击坑。三幅画面的视角各异，不能把它们连起来量地表距离。",
+    "capturedOn": "2025-01-08",
+    "publishedOn": "2025-01-09",
+    "captureNote": "ESA 将三幅监视相机影像排成一张图版。单幅相机原始画幅为 1024 × 1024 像素。",
+    "sourceUrl": "https://www.esa.int/media/best-images-from-bepicolombo-s-sixth-mercury-flyby",
+    "sourceTitle": "Best images from BepiColombo's sixth Mercury flyby",
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/01/best_images_from_bepicolombo_s_sixth_mercury_flyby/26527094-1-eng-GB/Best_images_from_BepiColombo_s_sixth_Mercury_flyby.jpg",
+    "sourcePixels": [
+      7423,
+      2469
+    ],
+    "sourceSha256": "7cfeab5b03894b28764c4231eaa6c3719495e8052199180a62a7c8e5cf991601",
+    "src": "/images/mission-archive-v26/europe-bepi-mercury.webp",
+    "width": 2560,
+    "height": 851,
+    "sha256": "1e7968b664af2b1013c56629d12cbdbd36984bbf0490f7ccabee92750a116b0d",
+    "thumbnail": "/images/mission-archive-v26/europe-bepi-mercury-thumb.webp",
+    "thumbnailSha256": "d08c3398a06d142a6b3e44ea9a50a7b11eb2b4ba388237f2ffca1dd5b05b5457",
+    "screen": "/images/mission-archive-v26/europe-bepi-mercury-small.webp",
+    "screenSha256": "6fb8d72d8715271235a2d8bb419b66ebd498b2001f6ee69db3bc9ae5cfbaf22c"
+  },
+  {
+    "id": "lro-tycho-peak",
+    "instrument": "LRO · LROC NAC",
+    "title": "第谷坑中央峰的日出",
+    "alt": "斜照的月面上，中央山峰的一侧发亮，另一侧向画面上方投下长而浓的影子。",
+    "caption": "月球勘测轨道器向西侧转约 65°，窄角相机从斜上方拍到第谷坑。中央峰顶高出坑底约 2 千米，投影向画面上方铺开。斜视还会压缩坡面在图中的长度。",
+    "capturedOn": "2011-06-10",
+    "publishedOn": "2011-06-30",
+    "sourceUrl": "https://www.nasa.gov/image-article/sunrise-moon/",
+    "credit": "NASA/Goddard Space Flight Center/Arizona State University",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "本站按 NASA 媒体指引用于科普和研究，保留发布画幅并转为 WebP。图像署名不表示机构对本站的认可。",
+    "vehicleIds": [
+      "lro"
+    ],
+    "lessonIds": [
+      "geometry-reconstruction"
+    ],
+    "studyHref": "#/resources?task=lunar-frames",
+    "studyLabel": "核对月面高程与坐标系",
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/565812main_tycho_full_full.jpg",
+    "sourcePixels": [
+      1041,
+      478
+    ],
+    "sourceSha256": "e913294d6ccd94bc7532ff743b02d0032f7d040e4235354df08a3e4cb1ebebd5",
+    "src": "/images/mission-archive-v26/lro-tycho-peak.webp",
+    "width": 1041,
+    "height": 478,
+    "sha256": "fda768d3ec158ba5201be21d14a8f28f72549d7caed7d750d008c59ea344c7fc",
+    "thumbnail": "/images/mission-archive-v26/lro-tycho-peak-thumb.webp",
+    "thumbnailSha256": "bf07c01004d35c04572ada931a853ebf2c62a607a36878ab328fac80c6ff701e"
+  },
+  {
+    "id": "moonfall-mockup",
+    "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+    "credit": "NASA/JPL-Caltech",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "按 JPL 影像政策作教学展示，保留发布画幅并转为 WebP。涉及人物肖像，未获授权请勿用于商业宣传。",
+    "missionIds": [
+      "moonfall"
+    ],
+    "publishedOn": "2026-12-23",
+    "instrument": "MoonFall · JPL Makerspace",
+    "record": "PIA26784",
+    "title": "MoonFall 全尺寸模型",
+    "alt": "工程师围着带有三角支架、白色舱体和圆形足垫的全尺寸打印模型讨论。",
+    "caption": "在 JPL 的制作间里，工程师围着一台等大的 3D 打印模型。顺着斜撑看向脚垫，可以辨认支腿和机身如何连接。照片能说明空间布局，材料和承载能力还要另查试验记录。",
+    "capturedOn": "2026-12-08",
+    "captureNote": "报道注明拍摄月份，具体日期取自发布原片的 EXIF 拍摄字段，未换算时区。",
+    "captureExif": true,
+    "lessonIds": [
+      "flight-configuration"
+    ],
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2026/12/e2-pia26784-moonfall-drone-mockup.jpg",
+    "sourcePixels": [
+      11488,
+      6462
+    ],
+    "sourceSha256": "4a567bd079c368bb1ecf3a7c4dd914a2d1489e67933281400ee78445f27b85d9",
+    "src": "/images/mission-archive-v26/moonfall-mockup.webp",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "66c667d43c674307893aa266ffa82ad3e69681ee835dc0a82d7875d0d0a20532",
+    "thumbnail": "/images/mission-archive-v26/moonfall-mockup-thumb.webp",
+    "thumbnailSha256": "27f2e010c243164b863901ceea35bcf0542bce0a4360558db3339cc22a4ae031",
+    "screen": "/images/mission-archive-v26/moonfall-mockup-small.webp",
+    "screenSha256": "82ff2ab0b6ce2030dcef1092321556219e21d928406f911ff8c75847ffef8f98"
+  },
+  {
+    "id": "odyssey-arsia-limb",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "rightsUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "licenseNote": "按 JPL 影像政策作教学展示，保留 ASU 署名和发布画幅。本站缩放并转为 WebP。用于商业项目时须另核权利。",
+    "vehicleIds": [
+      "odyssey"
+    ],
+    "studyHref": "#/lab?experiment=themis",
+    "studyLabel": "另看 Cydonia 昼夜亮温",
+    "instrument": "Mars Odyssey · THEMIS",
+    "record": "PIA26557",
+    "title": "黎明前的阿尔西亚山",
+    "alt": "横长画幅里，暗红色火山从浅色云层中露出，火星弧形边缘上方悬着一层薄薄的绿雾。",
+    "caption": "奥德赛号侧转机身，让原本朝向地面的 THEMIS 平视火星边缘。左侧深色轮廓是阿尔西亚山，上方的薄层显出大气的形状。发布图经过降噪、提亮和反差调整。",
+    "capturedOn": "2025-05-02",
+    "publishedOn": "2025-06-06",
+    "captureNote": "横向长图沿用发布方的颜色与反差，不能据图中颜色反推大气成分。",
+    "sourceUrl": "https://science.nasa.gov/photojournal/themis-views-mars-arsia-mons-volcano/",
+    "lessonIds": [
+      "attitude-kinematics"
+    ],
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26557/PIA26557.jpg",
+    "sourcePixels": [
+      6400,
+      1280
+    ],
+    "sourceSha256": "d4379cf812acf400e7204def26638a10e8065da815cc54f7294ea27bad7e1765",
+    "src": "/images/mission-archive-v26/odyssey-arsia-limb.webp",
+    "width": 2560,
+    "height": 512,
+    "sha256": "ba446f69fd64ac5966a076b2cb418d1458cd018080f1419f830a2c0497b55668",
+    "thumbnail": "/images/mission-archive-v26/odyssey-arsia-limb-thumb.webp",
+    "thumbnailSha256": "d45985975f06238413139a08e5129c7678777bf3bc9cb593480c5e718ab0a9c6",
+    "screen": "/images/mission-archive-v26/odyssey-arsia-limb-small.webp",
+    "screenSha256": "b927e39fd628004d626ef5300d5f898892ac83d04ce2a20bcdb2044c4d1a13f1"
+  },
+  {
+    "id": "europe-bepi-mtm",
+    "credit": "ESA/BepiColombo/MTM",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "licenseNote": "原图与本站按比例转码的 WebP 均按 CC BY-SA 3.0 IGO 分享。再发布请注明原题、作者、链接、许可与改动，衍生作品须沿用相同许可。",
+    "vehicleIds": [
+      "bepicolombo"
+    ],
+    "lessonIds": [
+      "flight-configuration"
+    ],
+    "studyHref": "#/intelligence?view=missions&mission=bepicolombo",
+    "studyLabel": "核对水星入轨与分离记录",
+    "instrument": "BepiColombo · M-CAM 3",
+    "record": "MTM",
+    "title": "转移舱分离前的最后一组自拍",
+    "alt": "黑色背景中，画面左侧是亮白色隔热层，上方横跨着一段支架和弧形的天线边缘。",
+    "caption": "水星转移舱上的 3 号监视相机拍到左侧的行星轨道器 MPO 和上方的高增益天线。相机随转移舱离开后，同一视点也随之消失。",
+    "capturedOn": "2026-09",
+    "publishedOn": "2026-09-07",
+    "captureNote": "ESA 给出分离前整组拍摄窗口为 04:00 至 04:40 CEST，未列这帧的单独时刻。",
+    "sourceUrl": "https://www.esa.int/media/a-last-selfie-from-mtm-s-monitoring-camera-3",
+    "sourceTitle": "A last selfie from MTM's monitoring camera 3",
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2026/09/a_last_selfie_from_mtm_s_monitoring_camera_3/27453684-1-eng-GB/A_last_selfie_from_MTM_s_monitoring_camera_3.jpg",
+    "sourcePixels": [
+      1024,
+      1024
+    ],
+    "sourceSha256": "10e972bfc5418e5857a14bbd56a611d0e362f8cef33bbf72c69e12e985e01067",
+    "src": "/images/mission-archive-v26/europe-bepi-mtm.webp",
+    "width": 1024,
+    "height": 1024,
+    "sha256": "f8750e59f4bf2cb51019397056b642ecc1713b36578888ffc311df33022aa926",
+    "thumbnail": "/images/mission-archive-v26/europe-bepi-mtm-thumb.webp",
+    "thumbnailSha256": "7ff00a7ee73fd6d2c13a986da0d8974adeb88419970bed1a3ad5b89c4e4cc010"
+  },
+  {
+    "id": "ladee-fairing",
+    "vehicleIds": [
+      "ladee"
+    ],
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "NASA 教育用途影像，本站保留发布画幅并转为 WebP。涉及人物肖像，商用前请核实相关权利。",
+    "captureNote": "日期取自发布原片的 EXIF 拍摄字段，未换算时区。",
+    "captureExif": true,
+    "instrument": "LADEE · NASA Wallops",
+    "title": "整流罩合拢之前",
+    "alt": "两片内侧覆银色材料的整流罩分列左右，中央露出 LADEE 深色机身和下方白色适配结构。",
+    "caption": "在沃洛普斯飞行设施，LADEE 已立在火箭顶部。两侧是尚未合拢的 Minotaur V 整流罩。拿它和热真空舱里的照片对照，可以认出同一圈机身太阳电池。",
+    "sourceUrl": "https://www.nasa.gov/image-article/lunar-atmosphere-dust-environment-explorer/",
+    "credit": "NASA Wallops / Terry Zaperach",
+    "capturedOn": "2013-08-20",
+    "publishedOn": "2013-08-27",
+    "lessonIds": [
+      "flight-configuration"
+    ],
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/panorama1_0.jpg",
+    "sourcePixels": [
+      1041,
+      1259
+    ],
+    "sourceSha256": "b608d3e964269efac0d513cf9700420fab4f33526c04b95bf34def5302c9358f",
+    "src": "/images/mission-archive-v26/ladee-fairing.webp",
+    "width": 1041,
+    "height": 1259,
+    "sha256": "97e7a12d5faa72344af173704c790635dac49b71642d8810aa626f9be03a9575",
+    "thumbnail": "/images/mission-archive-v26/ladee-fairing-thumb.webp",
+    "thumbnailSha256": "c055918362d696cd7a429197954bab1271924c3e82717c87383ac7cb08971ae4"
+  },
+  {
+    "id": "lro-earthset-gray",
+    "sourceUrl": "https://science.nasa.gov/svs/lroc-earthset/",
+    "credit": "NASA/Goddard/Arizona State University · NASA SVS · Mark Robinson (ASU), Ernie Wright (USRA)",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "本站按 NASA 媒体指引用于科普和研究，保留发布画幅并转为 WebP。图像署名不表示机构对本站的认可。",
+    "capturedOn": "2015-10-12",
+    "publishedOn": "2015-12-15",
+    "vehicleIds": [
+      "lro"
+    ],
+    "lessonIds": [
+      "lunar-limb"
+    ],
+    "studyHref": "#/lab?experiment=lro",
+    "studyLabel": "推算另一圈的地球通视",
+    "captureNote": "序列始于 12:18:17.384 UTC。SVS 为展屏裁成 16∶9，本站保留这版画幅。",
+    "instrument": "LRO · LROC NAC",
+    "record": "M1199291564LR",
+    "title": "去掉广角相机的颜色",
+    "alt": "灰度地球被月缘遮去下端，云带与大陆仍然清晰，月面近处的起伏显示为灰白的脊线。",
+    "caption": "这幅图保留窄角相机拍到的云带和大陆轮廓，发布时没有叠加广角相机的颜色。看一眼右上方的沙漠，再切回彩色合成，观察它和云带之间的分界。",
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004400/a004408/Earth_and_Limb_M1199291564L_bw_2stretch_hw3x3.tif",
+    "sourcePixels": [
+      5760,
+      3240
+    ],
+    "sourceSha256": "89e043b0e9882ed5cb69e7ca379709b90f6524eab90e0b3608003931fe8ca434",
+    "src": "/images/mission-archive-v26/lro-earthset-gray.webp",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "f234a8eeb04b1e08870e433300b4fd9dfdf6a45ec44ed32babc8c4ba3b7fd410",
+    "thumbnail": "/images/mission-archive-v26/lro-earthset-gray-thumb.webp",
+    "thumbnailSha256": "73f5a69fa9bbd83fc0b47e30e206246a6db209ecd3ac340d7a46dfe4b9d3d1bd",
+    "screen": "/images/mission-archive-v26/lro-earthset-gray-small.webp",
+    "screenSha256": "4f441c87a42d649e649b1f7797df61b0a73ac032b3beccf2cba2d9b292a93afc"
+  },
+  {
+    "id": "lro-earthset-shadow",
+    "sourceUrl": "https://science.nasa.gov/svs/lroc-earthset/",
+    "credit": "NASA/Goddard/Arizona State University · NASA SVS · Mark Robinson (ASU), Ernie Wright (USRA)",
+    "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "licenseNote": "本站按 NASA 媒体指引用于科普和研究，保留发布画幅并转为 WebP。图像署名不表示机构对本站的认可。",
+    "capturedOn": "2015-10-12",
+    "publishedOn": "2015-12-15",
+    "vehicleIds": [
+      "lro"
+    ],
+    "lessonIds": [
+      "lunar-limb"
+    ],
+    "studyHref": "#/lab?experiment=lro",
+    "studyLabel": "推算另一圈的地球通视",
+    "captureNote": "序列始于 12:18:17.384 UTC。SVS 为展屏裁成 16∶9，本站保留这版画幅。",
+    "instrument": "LRO · LROC NAC",
+    "record": "M1199291564LR",
+    "title": "藏在暗处的月面地形",
+    "alt": "明亮的灰度地球下方，近乎全黑的月面前景中只剩几道隐约可辨的细脊。",
+    "caption": "同一帧窄角影像，这一版没有单独增强月面反差。把视线移到地球正下方，切换两幅灰度图。山脊的可见程度随显示处理改变，地形本身没有变化。",
+    "kind": "实拍影像",
+    "verifiedOn": "2026-12-26",
+    "fit": "contain",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004400/a004408/Earth_and_Limb_M1199291564L_bw_1stretch_hw3x3.tif",
+    "sourcePixels": [
+      5760,
+      3240
+    ],
+    "sourceSha256": "f1f0e415370357ed78d5b6488fb540cc09cb8b13cf6db811ed0df8c485b7bc6e",
+    "src": "/images/mission-archive-v26/lro-earthset-shadow.webp",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "e501d923d684e7e90a9588a5bfdbd96918cb38c23454a4d7d19b66bbddf56275",
+    "thumbnail": "/images/mission-archive-v26/lro-earthset-shadow-thumb.webp",
+    "thumbnailSha256": "a5b9139e2bbea358c99239e41b7988ba55465bd21e63ee0fe8c0c692bdbfec54",
+    "screen": "/images/mission-archive-v26/lro-earthset-shadow-small.webp",
+    "screenSha256": "07c5408ac4ade7862645a33abd1a3375ca774274204115aae30dd0a1644dfa27"
+  }
+]

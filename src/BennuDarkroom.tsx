@@ -142,6 +142,9 @@ export default function BennuDarkroom({ initial, close }: { initial: number; clo
                   <a href={frame.registryUrl} target="_blank" rel="noreferrer">
                     本帧归档记录 <ExternalLink size={14} />
                   </a>
+                  <a href={'#/research?view=bennu&frame='+frame.sourceIndex}>
+                    同一时刻的三维视线 <ChevronRight size={14}/>
+                  </a>
                   <a href="#/vehicles?model=osiris-rex&part=tagsam-arm">
                     <Box size={15} />
                     检查取样臂

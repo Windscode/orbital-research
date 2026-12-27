@@ -5,10 +5,9 @@ import {
   apids,
   getLayout,
   manifest,
-  parseDaily,
   readField,
+  readTelemetry,
   selection,
-  splitPackets,
 } from './ctimPackets'
 import type { Daily, Packet } from './ctimPackets'
 import './ctim-telemetry.css'
@@ -134,7 +133,7 @@ function DailyReadout({
       </div>
       <p>
         {valid
-          ? '两列来自同一份日平均产品。第 5 列把地日距离归一至 1 AU，适合比较太阳辐射的变化；第 10 列保留实际地日距离，适合比较地球大气顶接收的能量。'
+          ? '同一份日平均产品的第 5 列把日地距离归一至 1 AU，适合比较太阳本身的变化。第 10 列按当天实际日地距离给出总太阳辐照度。W/m² 表示垂直于入射光的单位面积接收的功率，求单位面积接收的能量还要对时间积分。'
           : '当前两列原值与不确定度均为零。本页将这类行作为无有效辐照度处理，不把零值纳入太阳亮度平均。'}{' '}
         第 15 列 provisional_flag 为 {day.provisional}
         ，描述发布状态。它不能单独说明当天有有效观测。
@@ -416,16 +415,8 @@ export default function CtimTelemetryStudy() {
         ),
       )
       const [blob, text] = await Promise.all([raw.arrayBuffer(), daily.text()])
-      const bytes = new Uint8Array(blob),
-        packets = splitPackets(bytes),
-        days = parseDaily(text)
-      if (
-        packets.length !== 1499 ||
-        days.length !== 515 ||
-        !days.some((d) => d.one > 0 && d.earth > 0)
-      )
-        throw Error()
-      if (!abort.signal.aborted) setArchive({ bytes, packets, days })
+      const data = readTelemetry(new Uint8Array(blob), text)
+      if (!abort.signal.aborted) setArchive(data)
     }
     load().catch(() => {
       if (!abort.signal.aborted) setError(true)

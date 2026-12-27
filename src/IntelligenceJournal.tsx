@@ -1,9 +1,9 @@
 import { Bookmark, Database, FileSearch, Search, Archive } from 'lucide-react'
-import { useMemo } from 'react'
-import { ArchiveCalendar, dateOf } from './IntelligencePlates'
-import {assetUrl} from './assetUrl'
+import { useLayoutEffect, useMemo, useRef } from 'react'
+import { ArchiveCalendar } from './IntelligencePlates'
+import { clocks, dateOf, journalDate, journalWindow, readClock } from './journalDates'
 import JournalFront from './JournalFront'
-import { briefingMissions, missionHref } from './MissionBulletinLog'
+import { briefingMissions, missionHref } from './missionChronology'
 import { matchIntelligenceSource } from './intelligenceLibrary'
 import { matchesResearchTerms } from './researchSearch'
 import type { Briefing } from './types'
@@ -34,7 +34,8 @@ export default function IntelligenceJournal({
             [
               b.title,
               b.summary,
-              b.analysis,
+              b.analysis,b.implication,b.dateNote,b.eventDateNote,b.eventDate,b.date,b.verifiedOn,
+              ...(b.additionalSources || []).map(s=>s.title),
               b.source.title,
               ...(b.technicalNotes || []).map((n) => n.title + ' ' + n.detail),
               ...b.tags,
@@ -44,29 +45,43 @@ export default function IntelligenceJournal({
       ),
     [briefings, category, q],
   )
-  const entries = matches
-    .filter((b) => !period || dateOf(b).startsWith(period))
-    .sort((a, b) =>
-      order === 'checked'
-        ? (b.verifiedOn || '').localeCompare(a.verifiedOn || '') ||
-          dateOf(b).localeCompare(dateOf(a))
-        : dateOf(b).localeCompare(dateOf(a)),
-    )
-  const filtered = !!(q || category !== '全部' || period)
+  const clock=readClock(order)
+  const {entries,days,unknown}=journalWindow(matches,clock,period)
+  const filtered=!!(q||category!=='全部'||period||clock!=='published')
+  const index=useRef<HTMLElement>(null)
+  const lastFiltered=useRef(filtered)
+  useLayoutEffect(()=>{
+    // Keep a focused search field in view as the cover retracts or returns.
+    const el=index.current
+    const changed=lastFiltered.current!==filtered
+    lastFiltered.current=filtered
+    if(!el||!el.contains(document.activeElement))return
+    const keepFilterVisible=()=>{
+      const focused=document.activeElement
+      if(!focused?.closest('.id-filter-bar'))return
+      const y=focused.getBoundingClientRect()
+      const top=document.querySelector('.mission-nav')?.getBoundingClientRect().bottom??0
+      const vp=window.visualViewport
+      if(changed||y.top<top+8||y.bottom>(vp?.height??innerHeight)+(vp?.offsetTop??0)-8)
+        el.querySelector('.id-archive-head')?.scrollIntoView({block:'start',behavior:'instant'})
+    }
+    keepFilterVisible()
+    const frame=requestAnimationFrame(keepFilterVisible)
+    return ()=>cancelAnimationFrame(frame)
+  },[filtered,q,category,period,clock])
   const recent = briefings
     .filter((b) => b.eventDate && briefingMissions.has(b.id))
     .sort((a, b) => b.eventDate!.localeCompare(a.eventDate!))
     .slice(0, 4)
-  const clear = () => update({ category: '全部', period: '', q: '' })
+  const clear = () => update({ category: '全部', period: '', q: '',order:'published' })
   return (
     <>
-      {!filtered && <a className="journal-release" href="#/intelligence?read=briefing%2Fgaia-dr4-release"><img src={assetUrl('/images/software-v25/m67-field.webp')} alt="M67 的 DR3 源位置图"/><span><small>2026.12.02　/　GAIA DR4</small><strong>新星表发布，怎样找回旧编号？</strong></span><span>邻近源表 · 6 个字段</span><em>↗</em></a>}
       {!filtered && <JournalFront briefings={briefings} onRead={onRead} />}
       <div className="id-archive-layout">
-        <section className="id-journal" aria-labelledby="id-journal-title">
+        <section ref={index} className="id-journal" aria-labelledby="id-journal-title">
           <header className="id-archive-head">
             <h2 id="id-journal-title">情报索引</h2>
-            <span>
+            <span role="status" aria-atomic="true">
               {entries.length} / {briefings.length} 篇
             </span>
           </header>
@@ -96,9 +111,10 @@ export default function IntelligenceJournal({
             <select
               aria-label="情报时间排序"
               value={order}
-              onChange={(e) => update({ order: e.target.value })}
+              onChange={(e) => update({ order: readClock(e.target.value) })}
             >
               <option value="published">按发布日期</option>
+              <option value="event">按事件日期</option>
               <option value="checked">按核查日期</option>
             </select>
           </div>
@@ -106,6 +122,7 @@ export default function IntelligenceJournal({
             <div className="id-journal-selection">
               <span>
                 {[
+                  clock!=='published'||period?'按'+clocks[clock].label+'日':'',
                   period,
                   category === '全部' ? '' : category,
                   q ? '“' + q + '”' : '',
@@ -116,21 +133,23 @@ export default function IntelligenceJournal({
               <button onClick={clear}>清除筛选</button>
             </div>
           )}
+          {unknown>0 && <p className="id-date-exception" role="status">{unknown} 篇没有确切{clocks[clock].label}日，未列入此时间轴。<button type="button" onClick={()=>update({order:'published',period:''})}>查看全部发布日期</button></p>}
           <details className="edition-dates"><summary>按年月查阅 <span>{period || '全部日期'}</span></summary>
-            <ArchiveCalendar briefings={matches} period={period} choose={s=>update({period:s})}/>
+            <ArchiveCalendar briefings={days} clock={clock} period={period} choose={s=>update({period:s})}/>
           </details>
           <div className="id-dispatches">
             {entries.map((b, i) => {
               const source = matchIntelligenceSource(b.source.url),
                 mission = briefingMissions.get(b.id)
               const savedItem = saved.includes(b.id)
+              const stamp = journalDate(b,clock)
               return (
                 <article key={b.id}>
                   <div className="id-date">
-                    <time dateTime={dateOf(b)}>
-                      {dateOf(b).slice(5).replace('-', '.')}
+                    <time dateTime={stamp} aria-label={clocks[clock].label+'日 '+stamp}>
+                      {stamp.slice(5).replace('-', '.')}
                     </time>
-                    <small>{dateOf(b).slice(0, 4)}</small>
+                    <small>{stamp.slice(0,4)} {clocks[clock].label}</small>
                   </div>
                   <div className="id-dispatch">
                     <div className="id-story-type">
@@ -149,7 +168,9 @@ export default function IntelligenceJournal({
                           来源档案
                         </button>
                       )}
-                      <small>核查 {b.verifiedOn || '见原文'}</small>
+                      <span className="dispatch-clocks">{clock!=='published'&& <small>发布 {dateOf(b)}</small>}
+                      {clock!=='event'&&b.eventDate&&b.eventDate!==dateOf(b)&& <small>事件 {b.eventDate}</small>}
+                      {clock!=='checked'&& <small>核查 {b.verifiedOn || '见原文'}</small>}</span>
                     </div>
                   </div>
                   <button
@@ -177,7 +198,7 @@ export default function IntelligenceJournal({
         </section>
         <div className="id-index-rail">
           <ArchiveCalendar
-            briefings={matches}
+            briefings={days} clock={clock}
             period={period}
             choose={(s) => update({ period: s })}
           />

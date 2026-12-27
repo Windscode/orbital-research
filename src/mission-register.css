@@ -1,0 +1,138 @@
+/* The journal pairs a dated hypothesis or observation with its own illustration. */
+.id-desk {
+  overflow-anchor:none;
+  --id-ink: var(--ink);
+  --id-navy: #0b1521;
+  --id-signal: var(--flare);
+  --id-rule: #c4cdd2;
+  --id-muted: #4e606f;
+}
+.id-desk .id-mast {align-items:center;border-bottom:1px solid #a4abb0;padding:0 0 13px}
+.id-mast > div:first-child {display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px}
+.id-desk .id-mast h1 {margin:0;order:-1;font:650 clamp(31px,2.9vw,48px)/1.23 var(--text);color:var(--ink);letter-spacing:-.04em}
+.id-desk .id-mast > div:first-child > span {text-transform:uppercase;font:500 14px/1.3 var(--display);letter-spacing:.12em;color:#4e6171}
+.id-mast .id-edition {display:flex;align-items:baseline;gap:10px;letter-spacing:.04em;font-family:var(--telemetry)}
+.id-desk .intelligence-tabs {margin:0 0 18px;gap:30px}
+.id-desk .intelligence-tabs > button {color:var(--metal);min-height:48px;padding-inline:1px;font-size:15px}
+.id-desk .intelligence-tabs small {font:600 12px/1 var(--telemetry);color:#576776}
+.id-desk .intelligence-tabs > button:hover {color:#a93712}
+.id-desk .id-archive-head {scroll-margin:0}
+.mission-register {
+  --pad:clamp(30px,4vw,66px);
+  display:grid;
+  grid-template-areas:'title graphic' 'copy graphic' 'ruler ruler';
+  grid-template-columns:42% 58%;
+  grid-template-rows:auto 1fr auto;
+  background:radial-gradient(ellipse at 76% 43%,#34465a 0%,#162331 28%,#0d1621 54%,#0a1018 73%);
+  color:#fff;
+  padding:0 var(--pad);
+  isolation:isolate;
+}
+.mission-register > header {grid-area:title;position:relative;z-index:1;padding-top:clamp(24px,3.2vw,56px)}
+.mission-register header div {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font:500 13px/1.4 var(--display);color:#b6c3cf;letter-spacing:.07em}
+.mission-register small {font:650 14px/1.3 var(--display);color:#ff995e;letter-spacing:.11em}
+.mission-register h2 {font:600 clamp(36px,4.15vw,66px)/1.17 var(--display);color:#fff;letter-spacing:-.04em;margin:clamp(16px,1.6vw,28px) 0 0}
+.register-copy {grid-area:copy;padding-bottom:clamp(24px,3vw,44px);position:relative;z-index:1;align-self:start}
+.register-copy p {font:400 clamp(15px,1.24vw,19px)/1.8 var(--text);max-width:29em;color:#c4d0dc;min-height:5.4em;text-wrap:pretty;margin:16px 0 24px}
+.register-copy>div,.register-copy a,.mission-register figure>a span,.mission-register figcaption,.mission-register figcaption a,.more-plates a,.more-plates button {display:flex;align-items:center}
+.register-copy>div {gap:8px clamp(18px,2vw,32px);flex-wrap:wrap}
+.register-copy a {min-height:44px;color:#f0f4f7;gap:8px;font-size:15px;text-decoration:none}
+.register-copy a:first-child {background:#f3f6f9;color:var(--ink);border-radius:3px;padding:0 18px;font-weight:650;gap:20px}
+.register-copy a:hover {color:#ffbf95}
+.register-copy a:first-child:hover {background:#ffaf74;color:#14202c}
+.mission-register figure {grid-area:graphic;position:relative;margin:0;min-width:0;min-height:clamp(344px,31.6vw,552px);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.mission-register figure>a {position:relative;display:block;color:#f4f6fa}
+.mission-register figure img {display:block;position:absolute;width:100%;height:100%;inset:12px 0 auto;object-fit:contain}
+.mission-register figure>a span {position:absolute;right:0;bottom:16px;gap:7px;padding:9px 12px;background:#101a25c9;border:1px solid #718295;border-radius:3px;font-size:14px}
+.mission-register figure>a:hover span {border-color:#ffc298;color:#ffc298}
+.mission-register figcaption {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 0 18px 5%;color:#aebfce;font:400 13px/1.5 var(--text)}
+.mission-register figcaption strong {font-weight:500;color:#ecf4fa}
+.mission-register figcaption a {gap:4px;color:#b6c6d6;text-decoration:none}
+.mission-register figcaption a:hover {color:#ffbc8c}
+.register-ruler {grid-area:ruler;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.register-ruler button {min-width:0;border:0;border-top:2px solid #4a5765;background:transparent;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:5px 13px;color:#bdc9d5;padding:18px 0 22px}
+.id-desk .register-ruler button:focus-visible {outline-offset:-4px}
+.register-ruler button:hover {border-top-color:#fbc3a0;color:#fff}
+.register-ruler button[aria-pressed=true] {border-top-color:var(--flare);color:#fff}
+.register-ruler button[aria-pressed=true] span {color:#ffa778}
+.register-ruler span {font:600 16px/1.2 var(--telemetry);font-variant-numeric:tabular-nums}
+.register-ruler b {font:500 15px/1.36 var(--text)}
+.more-plates {display:grid;grid-template-columns:1fr 1.2fr auto;margin:0 0 clamp(37px,4vw,78px);border-bottom:1px solid #adb8bf;padding:18px 0;gap:22px}
+.more-plates a,.more-plates button {gap:14px;color:var(--ink);border:0;background:none;text-align:left;padding:0;text-decoration:none;font-size:15px}
+.more-plates a:hover,.more-plates button:hover {color:var(--accent)}
+.more-plates img {width:80px;height:50px;object-fit:cover;background:#112030}
+.more-plates span {display:grid;gap:3px}
+.more-plates small {font:600 13px/1.25 var(--display);text-transform:uppercase;color:var(--metal);letter-spacing:.07em}
+.more-plates b {font-weight:600}
+.more-plates button {border-left:1px solid #c0c8ce;padding:0 clamp(0px,1vw,20px) 0 clamp(16px,2.5vw,50px)}
+.id-desk .id-date-exception {background:#f8eee2;padding:11px 14px;margin:8px 0;font:400 14px/1.6 var(--text);color:#4c3425}
+.id-desk .id-date-exception button {color:#8a3714;text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:4px 0}
+.id-desk .id-dispatch>p {font-size:15px;line-height:1.7;color:#4a5a68}
+.id-dispatch-actions {gap:5px 18px}
+.id-desk .id-dispatch-actions :is(a,button) {font:550 13px/1.65 var(--text);color:#2b4b6b;min-height:34px;padding:6px 0}
+.id-dispatch-actions .dispatch-clocks {display:flex;align-items:center;flex-wrap:wrap;margin-left:auto;gap:4px 13px}
+.id-desk .dispatch-clocks small {font:500 12px/1.6 var(--telemetry);color:#526474;margin:0}
+@media(max-width:1050px) {
+  .mission-register {grid-template-columns:46% 54%}
+  .register-ruler button {flex-direction:column;align-items:center}
+  .more-plates {gap:12px}
+  .more-plates a {gap:9px;font-size:14px}
+  .more-plates img {width:66px}
+  .more-plates a>svg {display:none}
+  .id-dispatch-actions .dispatch-clocks {flex-basis:100%;margin:0}
+}
+@media(max-width:790px) {
+  .mission-register {--pad:20px;grid-template-columns:48% 52%}
+  .more-plates img {width:52px}
+  .more-plates button {font-size:14px;gap:8px}
+  .register-copy>div {gap:12px}
+  .register-copy a {font-size:14px;gap:4px}
+  .register-copy a:first-child {gap:10px;padding:0 11px}
+  .mission-register figcaption {justify-content:flex-end}
+}
+@media(max-width:690px) {
+  .id-desk .id-mast {padding:0 0 9px}
+  .id-desk .id-mast h1 {font-size:28px}
+  .id-desk .id-mast > div:first-child > span {display:none}
+  .id-mast .id-edition {font-size:12px;align-items:flex-end;gap:2px;flex-direction:column}
+  .id-mast .id-edition time {font-size:12px}
+  .id-desk .intelligence-tabs {gap:4px;margin:0 0 11px}
+  .id-desk .intelligence-tabs>button {min-height:43px;font-size:13px}
+  .id-desk .intelligence-tabs small {font-size:11px}
+  .mission-register {
+    --pad:clamp(13px,4vw,23px);
+    grid-template-areas:'title' 'graphic' 'ruler' 'copy';
+    grid-template-columns:100%;
+    background:radial-gradient(ellipse at 47% 35%,#243749 0,#101b27 39%,#0a1119 68%);
+  }
+  .mission-register > header {padding-top:20px}
+  .mission-register header div,.mission-register small {font-size:12px}
+  .mission-register h2 {font-size:clamp(23px,6.6vw,36px);margin-top:7px;letter-spacing:-.04em;line-height:1.35}
+  .mission-register br {display:none}
+  .mission-register figure {min-height:0;grid-template-rows:clamp(169px,54vw,310px) auto}
+  .mission-register figure img {top:0}
+  .mission-register figure>a span {right:0;bottom:3px;font-size:12px;padding:8px;gap:4px}
+  .mission-register figcaption {justify-content:space-between;font-size:12px;padding:3px 0 13px}
+  .register-ruler {gap:2px}
+  .register-ruler button {padding:12px 0 8px}
+  .register-ruler span {font-size:13px}
+  .register-ruler b {font-size:12px}
+  .register-ruler button[aria-pressed=true] b {font-weight:700}
+  .register-copy p {font-size:14px;margin:6px 0 13px;min-height:0;max-width:none}
+  .register-copy {padding-bottom:18px}
+  .register-copy>div {gap:8px 22px}
+  .more-plates {grid-template-columns:1fr;gap:0;padding:0}
+  .more-plates a {display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #cbd2d9}
+  .more-plates button {justify-content:space-between;border:0;padding:12px 0}
+  .more-plates img {width:66px;height:44px}
+  .more-plates a>svg {display:block}
+  .more-plates small {font-size:12px}
+  .id-desk .id-dispatch>p {font-size:14px}
+}
+@media(max-width:370px) {
+  .register-ruler span {font-size:12px}
+  .register-ruler b {font-size:11px}
+  .mission-register h2 {font-size:clamp(19px,6.65vw,24px)}
+  .id-desk .intelligence-tabs small {display:none}
+  .id-desk .intelligence-tabs>button {font-size:12px}
+}

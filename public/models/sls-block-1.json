@@ -5,65 +5,61 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "sls-block-1",
-    "configuration": "SLS Block 1 · ICPS + Orion 发射组合体",
-    "reviewedOn": "2026-10-26",
+    "configuration": "SLS Block 1 · Artemis I · ICPS、Orion 与发射中止系统",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重做橙色芯级、双固体助推器、收径适配段、ICPS、Orion 与逃逸塔的层级。",
-      "区分四台 RS-25 与 ICPS 的单台 RL10。",
-      "补充五段式助推器环带、芯级氢氧贮箱和外部管路。"
+      "把 RS-25 出口到前裙的芯级长度校准为 64.6 m，整箭量至逃逸系统顶端为 98.3 m。",
+      "两枚固推各绘出五个装药段与单独的前后组件。",
+      "分开 LVSA、ICPS 和 Orion 级间适配器，剖切可见嵌入锥段的上面级组件。"
     ],
     "features": [
       {
-        "title": "橙色芯级",
-        "detail": "NASA 给出芯级约 64.6 m 长、8.4 m 直径。图中保留大直径主级与前部氧箱、后部氢箱的关系。",
+        "title": "芯级高度从哪里算",
+        "detail": "NASA 指南第 8 页把芯级高度定义为四台 RS-25 喷管的出口平面到前裙的距离。此处为 64.6 m，直径为 8.4 m。",
         "partId": "stage-1",
-        "sourceUrl": "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
       },
       {
-        "title": "四台 RS-25",
-        "detail": "四喷管沿发动机段分布，区别于五机的 Saturn V 或单机芯级。喷管轮廓和安装角度为示意。",
-        "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/"
-      },
-      {
-        "title": "五段固体助推器",
-        "detail": "两侧助推器分别显示五段式壳体关系、头锥与喷管；可单独观察，不以两个缩小液体芯级替代。",
+        "title": "两枚五段式固推",
+        "detail": "每枚助推器全长 54 m。剖开可以数出五个装药段，还可看到未计入这五段的前端组件和喷管。",
         "partId": "boosters",
-        "sourceUrl": "https://www.nasa.gov/reference/sls-space-launch-system-solid-rocket-booster/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
       },
       {
-        "title": "ICPS 与 Orion",
-        "detail": "Block 1 使用较窄的 ICPS 和过渡适配结构；上方是 Orion 服务舱、乘员舱与发射中止系统的组合示意。",
+        "title": "上面级与适配锥段重叠",
+        "detail": "下部锥段 LVSA 高 8.4 m，罩住部分 ICPS。上端还有 1.5 m 的 OSA。逐段相加会重复计算包覆范围。",
+        "partId": "stage-2",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
+      },
+      {
+        "title": "量到塔尖的 Orion",
+        "detail": "Orion 参考指南列出 67 ft 组合体高度，包括服务舱、乘员舱与发射中止系统。箭尖是发射中止系统的顶部。",
         "partId": "payload",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls-reference-guide-2022-v2-508-0.pdf"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf#page=12"
       }
     ],
     "uncertainties": [
-      "这是 Block 1 历史构型参考，不把其他 Block 或后续计划中的上面级混入。",
-      "Orion 罩体、适配器厚度和内部安装结构未按飞行件 CAD 复刻。"
+      "发射构型按 Artemis I 参考指南处理。ICPS 喷管收拢形状、适配段包覆深度和服务舱尾部轮廓按组合关系示意。",
+      "剖切中的五段用来识别助推器分段。实际装药孔型、接缝厚度和分离机构需要专用资料。"
     ],
     "sources": [
       {
-        "title": "NASA · SLS Core Stage",
-        "url": "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/"
+        "title": "NASA · SLS Reference Guide 2022（历史构型参考）",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
       },
       {
-        "title": "NASA · SLS Solid Rocket Booster",
-        "url": "https://www.nasa.gov/reference/sls-space-launch-system-solid-rocket-booster/"
-      },
-      {
-        "title": "NASA · SLS Reference Guide 2022",
-        "url": "https://www.nasa.gov/wp-content/uploads/2022/03/sls-reference-guide-2022-v2-508-0.pdf"
+        "title": "NASA · Orion Reference Guide，组合体高度，第 12 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf#page=12"
       }
     ]
   },
   "parts": [
     {
       "id": "payload",
-      "name": "Orion与适配器",
-      "description": "位于顶部的载人飞船及连接结构，图形不代表本体内部布局。",
+      "name": "Orion 发射组合体",
+      "description": "服务舱、乘员舱与发射中止系统构成约 20.4 m 的 Orion 发射组合体。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf#page=12"
     },
     {
       "id": "stage-1",
@@ -74,15 +70,15 @@
     },
     {
       "id": "stage-2",
-      "name": "ICPS上面级",
-      "description": "Block 1临时低温推进级承担后续轨道机动。",
+      "name": "ICPS 与上下适配器",
+      "description": "LVSA 锥段包住部分 ICPS。上端的 OSA 连接 Orion，RL10B-2 喷管位于适配锥段内。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
     },
     {
       "id": "boosters",
       "name": "五段式固体助推器",
-      "description": "两枚助推器与芯级并联工作，随后分离。",
+      "description": "每枚助推器含五个推进剂段，另有头部、裙段和喷管。总长 54 m。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
     },

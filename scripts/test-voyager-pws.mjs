@@ -109,13 +109,15 @@ const probes = ['inboard', 'outboard'].map((id) =>
     (m) => m.userData.partId === 'mag' && m.name === 'mag-' + id,
   ),
 );
-assert(Math.abs(probes[0].position.z / probes[1].position.z - 6 / 13) < 1e-12);
-assert(
-  Math.abs(
-    elements[0].geometry.parameters.height / Math.abs(probes[1].position.z) -
-      10 / 13,
-  ) < 1e-12,
-);
+// Ness et al. §5.1 measures both LFM stations from the interface to the
+// spacecraft. The inboard station is at approximately 0.57 of the 13 m boom.
+const origin = model.meshes.find(m => m.name === 'mag-interface').position;
+const [inner, outer] = probes.map(m => m.position.distanceTo(origin));
+assert(Math.abs(outer - 13) < 1e-12);
+assert(Math.abs(inner / outer - .57) < 1e-12);
+for (const element of elements) {
+  assert(Math.abs(element.geometry.parameters.height / outer - 10 / 13) < 1e-12);
+}
 const glb = await readFile('public/models/voyager-1.glb');
 const scene = JSON.parse(
   glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'),

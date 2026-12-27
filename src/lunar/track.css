@@ -1,0 +1,3 @@
+.moon-track {align-self:center;margin-block:14px}
+.moon-track svg {cursor:crosshair;display:block;width:100%;border:1px solid #ffffff40;}
+.moon-track > div {display:flex;justify-content:space-between;font:500 12px/1.45 var(--display);color:#b5bfca;margin-top:6px;}

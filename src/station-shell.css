@@ -204,12 +204,6 @@
 .reader-content .method-note {
   scroll-margin-top: 65px;
 }
-.reader-content .reader-lead + .reader-actions {
-  margin: 14px 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
 .pc-read-index {
   border: 0;
   background: #214550;
@@ -319,81 +313,6 @@
     min-height: 40px;
     font-size: 15px;
   }
-  .reader-modal .reading-guide {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0 12px;
-    padding: 4px 15px;
-    height: auto;
-    min-height: 38px;
-  }
-  .reader-modal .reading-guide .reading-guide-label,
-  .reader-modal .reading-guide .reading-local-note {
-    display: none;
-  }
-  .reader-modal .reading-guide .reading-progress {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    flex: none;
-    font-size: 12px;
-  }
-  .reader-modal .reading-guide .reading-progress > div {
-    display: none;
-  }
-  .reader-modal .reading-guide .reading-mobile-toggle {
-    width: auto;
-    min-height: 34px;
-    font-size: 13px;
-  }
-  .reader-modal .reading-guide .reading-guide-actions,
-  .reader-modal .reading-guide nav {
-    display: none;
-  }
-  .reader-modal .reading-guide[data-tools-open='true'] .reading-guide-actions {
-    width: 100%;
-    display: flex;
-    margin: 0;
-    padding: 7px 0;
-  }
-  .reader-modal .reading-guide[data-tools-open='true'] .reading-guide-actions button {
-    min-height: 33px;
-    font-size: 12px;
-  }
-  .reader-modal .reading-guide[data-tools-open='true'] nav {
-    display: flex;
-    width: 100%;
-    max-height: 27dvh;
-  }
-  .reader-modal .reader-toolbar {
-    min-height: 44px;
-    height: 44px;
-    padding: 4px 14px;
-  }
-  .reader-modal .reader-content {
-    padding: 18px 16px 30px;
-  }
-  .reader-modal .reader-content > h1 {
-    margin: 8px 0 9px;
-    font-size: clamp(25px, 6.3vw, 35px);
-    line-height: 1.3;
-  }
-  .reader-modal .reader-content > .reader-lead {
-    font-size: 16px;
-    line-height: 1.7;
-    margin: 5px 0 12px;
-  }
-  .reader-modal .reader-prose p {
-    font-size: 16px;
-    line-height: 1.83;
-  }
-  .reader-modal .reading-large .reader-prose p {
-    font-size: 19px;
-  }
   .reader-content .lesson-locator {
     gap: 5px;
   }
@@ -409,7 +328,8 @@
   #main-content[data-section='intelligence'] > .content-wrap.inner-page {
     width: 100%;
     max-width: none;
-    padding: 14px 14px 30px;
+    --page-inset: 14px;
+    padding: 14px var(--page-inset) 30px;
     margin-inline: 0;
     box-sizing: border-box;
   }

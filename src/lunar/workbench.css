@@ -1,0 +1,150 @@
+.pass-workbench {font:400 16px/1.65 var(--text);color:var(--ink);font-variant-numeric:tabular-nums;}
+.pass-workbench h2,.pass-workbench h3,.pass-workbench p {margin:0;color:inherit}
+.pass-workbench h2 {font:680 clamp(25px,2vw,34px)/1.35 var(--text);letter-spacing:-.035em;}
+.pass-workbench > header {display:flex;align-items:center;justify-content:space-between;padding:4px 0 18px;gap:18px;flex-wrap:wrap;}
+.pass-workbench > header small,.lro-analysis small {display:block;font:600 13px/1.55 var(--display);color:var(--accent);letter-spacing:.06em;margin-bottom:5px;}
+.pass-export {display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
+.pass-export > *, .pass-adjust button,.lro-analysis a,.lro-loading button {
+  font:560 14px/1.35 var(--text);color:var(--ink);display:inline-flex;align-items:center;
+  gap:7px;border:1px solid #c0c9cd;border-radius:4px;min-height:39px;padding:7px 13px;
+}
+.pass-export > button:last-child {background:var(--ink);color:white;border-color:var(--ink)}
+.pass-export > *:hover,.pass-adjust button:hover,.lro-analysis a:hover {color:var(--accent);border-color:var(--accent)}
+.pass-export > button:last-child:hover {background:#25415b}
+.pass-instrument {display:grid;grid-template-columns:45fr 55fr;background:#101924;color:white;border-radius:9px;overflow:hidden;}
+.pass-instrument .pass-player {grid-column:1/-1;padding:14px 3%;border-top:1px solid #384353;background:#0b111b;}
+.moon-view {
+  position:relative;display:grid;min-width:0;isolation:isolate;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  background:radial-gradient(ellipse at center,#1b2c40,#060b12 75%);padding:18px 23px;
+}
+.moon-view header {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.moon-view header>div {display:flex;align-items:center;gap:3px;}
+.moon-view header>span {font:500 13px/1.3 var(--display);color:#cddae6;white-space:nowrap;}
+.moon-view button {display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;min-height:35px;border:1px solid #424c5a;border-radius:4px;font-size:13px;color:#d4dee9;gap:6px;white-space:nowrap;}
+.moon-view button:hover,.moon-view button[aria-pressed=true] {background:#303e50;color:white;border-color:#5c7183}
+.moon-view .lunar-disc {width:clamp(255px,27vw,410px);max-width:90%;align-self:center;justify-self:center;margin:13px 0;}
+.moon-sphere {position:absolute;inset:0;width:100%;height:100%;border-radius:50%;cursor:grab;touch-action:none;opacity:0;}
+.moon-sphere.ready {opacity:1}
+.moon-sphere:active {cursor:grabbing}
+.moon-camera {display:flex;align-items:center;justify-content:center;gap:6px;color:#c0cbd9;font-size:13px;}
+.moon-view .track-hint {font-size:13px;color:#b5c2d1;text-align:center;}
+.pass-insights {min-width:0;padding:clamp(17px,1.8vw,36px);border-left:1px solid #384353;display:flex;flex-direction:column;justify-content:space-between;gap:17px;}
+.pass-panels {display:flex;align-items:center;gap:clamp(18px,2.4vw,44px);border-bottom:1px solid #3e4b5b;}
+.pass-panels button {font-weight:560;font-size:clamp(14px,1.1vw,17px);color:#aebccb;padding:4px 0 11px;position:relative;white-space:nowrap}
+.pass-panels button[aria-pressed=true] {color:white}
+.pass-panels button[aria-pressed=true]::after {position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--flare);content:'';}
+.pass-panels button:hover {color:white}
+.lro-tags {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0;}
+.lro-tags dt {font-size:13px;color:var(--air)}
+.lro-tags dd {font:550 clamp(17px,1.3vw,23px)/1.45 var(--display);margin:5px 0 0;color:#f7f8fa;}
+.pass-keys {display:flex;flex-wrap:wrap;gap:7px 20px;align-items:center;color:#c6d1dc;font-size:13px;}
+.pass-keys span, .pass-caption {display:flex;gap:7px;align-items:center;}
+.pass-keys b {font-weight:550;letter-spacing:.015em;color:white;font-family:var(--display)}
+.pass-keys i {width:15px;height:3px;}
+.pass-plot-area {margin:19px 21px 32px 39px;height:clamp(139px,10.5vw,190px);position:relative;}
+.pass-plot-area > svg {display:block;width:100%;height:100%;overflow:visible}
+.pass-plot-area input[type=range] {
+  position:absolute;inset:0 -5px;height:100%;width:calc(100% + 10px);appearance:none;
+  margin:0;padding:0;border:none;opacity:.0001;cursor:crosshair;background:transparent;
+}
+.pass-plot-area input::-webkit-slider-thumb {appearance:none;width:10px;height:100%;}
+.pass-plot-area:has(input:focus-visible) {outline:2px solid #ff9367;outline-offset:5px;}
+.pass-y,.pass-x {position:absolute;color:#b9c6d4;font:480 12px/1 var(--display);}
+.pass-y {right:calc(100% + 9px);transform:translateY(-50%);}
+.pass-x {top:calc(100% + 11px);transform:translateX(-50%);}
+.pass-hair {position:absolute;top:0;bottom:0;background:#ffffffa8;width:1px;pointer-events:none;}
+.pass-hair i {position:absolute;width:9px;height:9px;transform:translate(-50%,-50%);border:1.5px solid white;border-radius:50%}
+.pass-caption {color:#a8b7c6;font-size:12px;}
+.pass-caption span {width:12px;height:10px;background:#2b394a;border:1px solid #4a5c72;}
+.pass-caption b {font-weight:400;margin-left:auto;font-family:var(--display)}
+.pass-jump {display:flex;gap:6px;}
+.pass-jump button {
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  border:1px solid #3b4b5d;border-radius:5px;padding:9px 3px;line-height:1.4;
+  color:#b3c3d4;font-size:13px;background:#182432;white-space:nowrap;
+}
+.pass-jump button:is(:hover,[aria-pressed=true]) {border-color:var(--flare);color:#ffb891}
+.pass-jump button time {font:500 clamp(12px,1.06vw,16px)/1.2 var(--display);color:#fff;}
+.lro-analysis,.lro-sources>div {display:grid;grid-template-columns:1.18fr 1fr;gap:5vw;margin:38px 0 28px;}
+.lro-analysis p,.lro-sources p {font-size:clamp(15px,1.1vw,18px);line-height:1.9;margin:12px 0;color:#394856}
+.lro-analysis strong {color:var(--ink)}
+.lro-analysis a {border:none;color:var(--accent);padding:6px 0;}
+.pass-adjust {background:#e9eef0;border-top:2px solid #344858;padding:clamp(17px,1.8vw,31px);}
+.pass-adjust p {font-size:14px;}
+.pass-adjust label {display:block;font-weight:550;margin-top:8px;}
+.pass-adjust output {float:right;font-family:var(--display);font-size:18px}
+.pass-adjust input[type=range] {display:block;width:100%;accent-color:var(--accent);min-height:27px;cursor:pointer;}
+.pass-extents {display:flex;justify-content:space-between;color:#52616d;font:500 13px/1.2 var(--display);}
+.lro-sources {border-block:1px solid #b7c3ca;scroll-margin-top:95px;}
+.lro-sources summary {font-size:18px;font-weight:650;padding-block:18px;cursor:pointer}
+.lro-sources>div {margin-top:6px}
+.lro-sources aside {display:flex;align-items:flex-start;flex-direction:column;gap:9px;}
+.lro-sources aside h3:not(:first-child){margin-top:14px;}
+.lro-sources a {display:inline-flex;gap:7px;align-items:center;font-size:15px;color:#23526b;overflow-wrap:anywhere;}
+.lro-sources a:hover {text-decoration:underline}
+.lro-sources a svg {flex:none}
+.pass-workbench input.pass-manual {width:100%;padding:12px;}
+.pass-workbench .pass-notice {padding:12px 16px;color:#873c20;background:#f9e8df;font-size:14px;}
+.pass-notice button {text-decoration:underline;font-weight:650;margin-left:10px}
+
+@media(min-width:876px) and (max-height:825px) {
+  #main-content[data-section='lab']>.content-wrap.inner-page {padding-top:8px}
+  .orbital-lab-v9 .experiment-header {margin-bottom:14px}
+  .experiment-switch button {padding-block:13px}
+  .pass-workbench>header {padding:0 0 14px}
+  .pass-workbench>header>div:first-child {display:flex;gap:18px;align-items:center;flex-direction:row-reverse;}
+  .pass-workbench>header small {margin:0;font-size:12px}
+  .moon-view .lunar-disc {width:clamp(252px,37.5vh,320px);}
+  .pass-instrument .pass-player {padding-block:10px}
+  .pass-insights {gap:10px;padding-block:15px;}
+  .pass-plot-area {height:clamp(107px,16vh,136px)}
+  .pass-panels button {padding-block:0 8px}
+  .pass-jump button {padding-block:7px}
+}
+@media(max-width:1100px){
+  .moon-view {padding:16px;}
+  .moon-view header>span {font-size:12px;}
+  .pass-keys {gap:6px 13px;font-size:12px}
+  .pass-insights {gap:14px;}
+  .lro-tags dd {font-size:16px}
+}
+@media(max-width:875px){
+  .pass-instrument {grid-template-columns:minmax(0,1fr)}
+  .pass-instrument .moon-view {min-height:405px}
+  .pass-instrument .pass-player {grid-row:2;}
+  .pass-insights {border:0;border-top:1px solid #364352;padding:20px;}
+  .pass-plot-area {height:165px;}
+  .moon-track {max-width:580px;width:100%;justify-self:center;}
+  .lro-analysis,.lro-sources>div {grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:570px){
+  .pass-workbench > header {gap:13px;padding-bottom:14px}
+  .pass-workbench > header h2 {font-size:23px}
+  .pass-export {gap:6px;width:100%}
+  .pass-export > * {padding:7px 9px;font-size:13px;gap:5px;flex-grow:1;justify-content:center;white-space:nowrap}
+  .pass-instrument {margin-inline:calc(-1 * var(--edge));border-radius:0}
+  .moon-view {padding:13px 16px 16px}
+  .moon-view button {padding:6px 9px}
+  .moon-view .lunar-disc {width:min(66vw,272px)}
+  .pass-instrument .moon-view {min-height:0;}
+  .pass-instrument .pass-player {padding:14px 20px 10px;}
+  .pass-insights {padding:16px;gap:16px;}
+  .pass-panels {justify-content:space-between;gap:10px}
+  .pass-keys {font-size:12px;gap:6px 13px}
+  .lro-tags dd {font-size:15px;}
+  .lro-tags dt {font-size:12px}
+  .pass-plot-area {margin-left:31px;}
+  .pass-jump {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pass-jump button {flex-direction:row;justify-content:center;gap:8px;min-height:41px}
+  .pass-jump button time {font-size:13px}
+  .pass-jump button span {font-size:12px}
+}
+@media(max-width:360px){
+  .pass-keys i{width:8px}
+  .pass-keys span {gap:4px;}
+  .pass-jump button {gap:4px;}
+  .pass-export>* {padding:6px 7px;}
+  .pass-export a svg,.moon-view header button svg {display:none;}
+  .lro-tags dd {font-size:14px}
+}

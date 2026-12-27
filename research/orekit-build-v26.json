@@ -1,0 +1,48 @@
+{
+  "spec": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html",
+  "example": "org/orekit/time/AbsoluteDate.class",
+  "builds": [
+    {
+      "version": "13.1.10",
+      "hipparchus": "4.0.3",
+      "target": "1.8",
+      "java": 8,
+      "classes": 3508,
+      "major": 52,
+      "header": "ca fe ba be 00 00 00 34",
+      "sources": {
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/orekit/orekit/13.1.10/orekit-13.1.10.pom",
+          "sha256": "f6a15798ddc1b3699d22438f2bfe8e5af03738b7f8448d5ee3c540e65d41cb8f",
+          "bytes": 40477
+        },
+        "jar": {
+          "url": "https://repo.maven.apache.org/maven2/org/orekit/orekit/13.1.10/orekit-13.1.10.jar",
+          "sha256": "fa1bce7ce87ee53764597b139cd7f4cef0e6be851fd0e81878b4432853832f53",
+          "bytes": 8538689
+        }
+      }
+    },
+    {
+      "version": "14.0",
+      "hipparchus": "5.0",
+      "target": "21",
+      "java": 21,
+      "classes": 3888,
+      "major": 65,
+      "header": "ca fe ba be 00 00 00 41",
+      "sources": {
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/orekit/orekit/14.0/orekit-14.0.pom",
+          "sha256": "0b02008e50269df60507f93ed92402100dfc19ac687db3c79cebf035dc510bf2",
+          "bytes": 44776
+        },
+        "jar": {
+          "url": "https://repo.maven.apache.org/maven2/org/orekit/orekit/14.0/orekit-14.0.jar",
+          "sha256": "14a2095c1b946b1e320bd8a73cade00b14f2802a3dd06cc81aef3316b822b00f",
+          "bytes": 9284374
+        }
+      }
+    }
+  ]
+}

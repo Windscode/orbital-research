@@ -2,27 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import AssetDownload from './AssetDownload'
 import { assetUrl } from './assetUrl'
+import { measureTess, type TessSample as Sample } from './tessPhotometry'
 import './tess-study.css'
 
-type Sample = {
-  time: number[]
-  cadence: number[]
-  quality: number[]
-  sap: number[]
-  pdc: number[]
-  pixels: number[][]
-  mask: number[]
-  center: number
-}
 const base = '/data/tess-photometry/'
 const source = 'https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html'
 const paper =
   'https://dspace.mit.edu/entities/publication/3cf265cb-667a-4bb9-bc40-0edc8ee1f6f7'
 const files = ['window.fits.gz', 'official.csv', 'reproduce.py', 'sources.json']
-const median = (values: number[]) => {
-  const v = [...values].sort((a, b) => a - b)
-  return v.length ? (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2 : NaN
-}
 const fmt = (x: number, d = 2) =>
   Number.isFinite(x)
     ? x.toLocaleString('zh-CN', {
@@ -78,25 +65,16 @@ function Workbench({ data }: { data: Sample }) {
     history.replaceState(history.state, '', '#/research?' + p)
     setView(next)
   }
-  const science = useMemo(() => {
-    const sum = data.pixels.map((row) => mask.reduce((v, i) => v + row[i], 0))
-    const reference = corrected ? data.pdc : data.sap
-    const contrast = (values: number[]) => {
-      const subset = (inside: boolean) =>
-        values.filter((_, i) => {
-          const dt = Math.abs(data.time[i] - data.center)
-          return data.quality[i] === 0 && (inside ? dt <= 0.025 : dt >= 0.08)
-        })
-      const outer = median(subset(false)),
-        inner = median(subset(true))
-      return {
-        outer,
-        delta: outer > 0 ? (1 - inner / outer) * 100 : NaN,
-        rel: values.map((v) => (outer > 0 ? (v / outer - 1) * 100 : NaN)),
-      }
-    }
-    return { sum, local: contrast(sum), ref: contrast(reference), reference }
-  }, [data, mask, corrected])
+  const science = useMemo(() => measureTess(data, mask, corrected), [data, mask, corrected])
+  const { local } = science
+  const product = corrected ? 'PDCSAP' : 'SAP'
+  const caveat = !mask.length
+    ? '未选像元。请在像元图上选取孔径，或恢复官方孔径。'
+    : !local.valid
+      ? '扣背景后，至少一个窗口的中位数不大于零。保留逐帧读数，暂不计算相对差，图中仅显示档案曲线。'
+      : science.sum.some((v) => v <= 0)
+        ? '部分帧扣背景后不大于零。微弱信号的相对差容易受噪声影响，不能据此判断凌星深度。'
+        : ''
   const row = data.pixels[frame],
     max = Math.max(...row),
     series = [...science.local.rel, ...science.ref.rel].filter(Number.isFinite)
@@ -238,10 +216,10 @@ function Workbench({ data }: { data: Sample }) {
         <div className="tess-trace">
           <h3>一次凌星的亮度记录</h3>
           <p>
-            每条曲线以自己在两侧参考窗口的中位数为零点。横轴为距论文中心历元的小时数。
+            各曲线以外窗中位数为零点，横轴为距论文中心历元的小时数。两窗相对差按 1 − 内窗中位数 / 外窗中位数计算，正值表示内窗较暗。
           </p>
           <div className="tess-legend">
-            <span>所选像元</span>
+            {local.valid && <span>所选像元</span>}
             <label>
               档案对照{' '}
               <select
@@ -259,7 +237,7 @@ function Workbench({ data }: { data: Sample }) {
             className="tess-curve"
             viewBox="0 0 604 135"
             role="img"
-            aria-label="相对亮度时间序列，中心处下降约百分之一"
+            aria-label={`相对亮度时间序列。档案 ${product} 两窗相对差 ${fmt(science.ref.delta, 4)}%。${local.valid ? `所选 ${mask.length} 个像元的两窗相对差 ${fmt(local.delta, 4)}%。` : ''}${caveat}`}
           >
             <title>WASP-18 相对亮度变化（%）</title>
             {[lo, 0, hi].map((v) => (
@@ -280,13 +258,15 @@ function Workbench({ data }: { data: Sample }) {
               stroke="#8dcfd4"
               strokeWidth="2.4"
             />
-            <path
-              d={path(science.local.rel)}
-              fill="none"
-              stroke="#ffc478"
-              strokeWidth="1.5"
-              strokeDasharray="5 2"
-            />
+            {local.valid && (
+              <path
+                d={path(local.rel)}
+                fill="none"
+                stroke="#ffc478"
+                strokeWidth="1.5"
+                strokeDasharray="5 2"
+              />
+            )}
             <path
               d={'M' + x(frame) + ' 10V106'}
               stroke="#f4f0dd"
@@ -327,18 +307,22 @@ function Workbench({ data }: { data: Sample }) {
               </dd>
             </div>
             <div>
-              <dt>所选孔径窗口降幅</dt>
+              <dt>所选孔径两窗相对差</dt>
               <dd>
-                {fmt(science.local.delta, 4)} <small>%</small>
+                {local.valid ? <>{fmt(local.delta, 4)} <small>%</small></> : '—'}
               </dd>
             </div>
             <div>
-              <dt>档案曲线窗口降幅</dt>
+              <dt>档案曲线两窗相对差</dt>
               <dd>
                 {fmt(science.ref.delta, 4)} <small>%</small>
               </dd>
             </div>
           </dl>
+          <p role="status">
+            {mask.length > 0 && <>所选孔径的外窗中位数为 {fmt(local.outer, 4)} e⁻/s，内窗为 {fmt(local.inner, 4)} e⁻/s。</>}
+            {caveat}
+          </p>
           <button
             className="tess-export"
             disabled={!mask.length}

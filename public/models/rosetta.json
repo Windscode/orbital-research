@@ -5,11 +5,12 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "rosetta",
-    "configuration": "罗塞塔携带菲莱与释放后的两种母船构型",
-    "reviewedOn": "2026-11-20",
+    "configuration": "罗塞塔携带菲莱 · 2014 年 11 月 12 日 08:30 UTC 的翼面与天线指向",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "将母船侧安装面与可分离的菲莱划为两个独立部件。分离前使用收拢支腿的外形。",
-      "依据平台翼展、每翼面积和天线直径调整三者比例。窄角与广角相机均保留在母船。"
+      "按结构核中同侧两翼尖重建十块翼板的包络。转动太阳翼和高增益天线到菲莱分离前约五分钟的方向，保留两条不同的通信与观测轴。",
+      "将 OSIRIS 双相机和 VIRTIS 移回与菲莱同侧的 −X 面。母船的机械支座、仪器伸杆、贮箱和两套推进器可与着陆器分开查看。",
+      "独立画出上下两根伸杆末端的 LAP 球形探针、MIP 四个电极及磁强计内外测点。"
     ],
     "features": [
       {
@@ -20,27 +21,69 @@
       },
       {
         "title": "随菲莱离开的机身与三条支腿",
-        "detail": "08:35 UTC 菲莱与母船分离。这里显示携带状态下收拢的三条腿。10:23 UTC 罗塞塔的独立照片已拍到三条腿展开，下降形态可以用实拍核对。",
+        "detail": "菲莱于 08:35 UTC 离开母船。携带状态下三条着陆腿收拢，机身周围有七个 CIVA-P 相机头。10:23 UTC 的母船照片已经拍到三条腿展开。",
         "partId": "philae",
         "sourceUrl": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/"
       },
       {
-        "title": "OSIRIS 的两台相机都随母船飞行",
-        "detail": "窄角相机 NAC 的视场约 2.2°，广角相机 WAC 的视场约 12°。两者都在轨道器上。2016 年 9 月辨认岩壁下菲莱的正是 NAC。",
+        "title": "OSIRIS 窄角与广角相机",
+        "detail": "NAC 的圆筒和 WAC 前段的矩形遮光罩可分别辨认。WAC 前段有 17 片遮光叶片。窄角和广角视场分别约为 2.2° 和 12°，2016 年辨认岩壁下菲莱的是 NAC。",
         "partId": "instruments",
-        "sourceUrl": "https://www.mps.mpg.de/en/rosetta/osiris"
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/INTERNATIONAL-ROSETTA-MISSION/OSINAC/RO-X-OSINAC-3-CR2-CRUISE2-V1.4/DOCUMENT/OSIRIS_SSR/OSIRIS_SSR.PDF#page=5"
       },
       {
-        "title": "母船两翼各有五块太阳板",
-        "detail": "两翼端到端约 32 米，每翼面积约 32 平方米。高增益天线直径 2.2 米，可在整机图中与翼展比较。相机持续指向目标时，太阳翼与天线可分别调整朝向。",
+        "title": "双翼与十块光伏板",
+        "detail": "从翼根到外缘，每侧结构包络长 14.36 m、宽 2.25 m，约 32.31 m²。正投影沿所选时刻的电池面法向观察。两翼分开的外缘距离和每翼面积是两个不同的量。",
         "partId": "solar",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
+      },
+      {
+        "partId": "body",
+        "title": "深色隔热层与双层平台",
+        "detail": "地面总装照中，罗塞塔的主体覆有深色隔热层。结构核给出的八个箱体角点跨 2.10 × 2.00 × 2.575 m，任务概览所列 2.8 m 是整个平台的近似高度。",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2002/11/Rosetta_and_its_instruments"
+      },
+      {
+        "partId": "antenna",
+        "title": "双轴高增益天线",
+        "detail": "08:30 UTC 的高增益天线指向与两翼电池面法向不同。结构核给出铰链中心和反射面口沿圆心，姿态核确定指向。馈源、抛物线深度及支杆截面为示意。",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/ck/ROS_HGA_2014_V0045.BC"
+      },
+      {
+        "partId": "propulsion",
+        "title": "两套各十二台推进器",
+        "detail": "侧向斜置喷管和朝底面的轴向喷管各有主备。模型画出八对斜置、四对轴向喷管。喷口朝向表示排气方向，作用在飞行器上的推力与之相反。",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/ANCDR/ROSETTA/doc/RO-DSS-TN-1081.PDF#page=32"
+      },
+      {
+        "partId": "tank",
+        "title": "上下贮箱与承力结构",
+        "detail": "隐藏外壳可见上下两个贮箱及周围支承。用颜色区分两种介质，罐径和封头曲率不用于估算装填量。",
         "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      },
+      {
+        "partId": "remote",
+        "title": "微波镜与科学仪器平台",
+        "detail": "寻找约 0.30 m 口径的 MIRO 主镜。它用微波观测彗核与气体。VIRTIS 用可见光和红外光研究成分与温度。其余仪器用代表性开口和外罩标出区域。",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Science_from_the_Orbiter"
+      },
+      {
+        "partId": "rpc-lap",
+        "title": "上伸杆 · LAP1 与 MIP",
+        "detail": "LAP1 的球直径约 5 cm。以铰链为原点，指向球心的方向约为机体 +Y 与 +Z 的角平分线。MIP 的收发电极另有支座，不能和探针球混数。",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/INTERNATIONAL-ROSETTA-MISSION/RPCMIP/RO-C-RPCMIP-RPCLAP-5-ESC3-V1.0/DOCUMENT/ERIKSSON2007A.PDF#page=8"
+      },
+      {
+        "partId": "rpc-mag",
+        "title": "下伸杆 · 磁强计与 LAP2",
+        "detail": "结构核和展开姿态给出的两只 LAP 球心相距约 4.93 m。两根杆并不平行。磁强计的近端、远端测点与球形探针分别保留。",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
       }
     ],
     "uncertainties": [
-      "模型对照 2014 年 11 月 12 日释放前后的部件归属。安装面、折叠支腿与相机外壳采用功能外形，未测量连接孔、铰链及相机安装角。",
-      "太阳翼和高增益天线的转角仅用于观察。独立下降和 Abydos 横卧时的实际姿态请查相应阶段的实拍。",
-      "下载的 GLB 是分离前整机。隐藏名为 philae 的节点可得到分离后的母船，payload 节点表示保留的支承安装面。"
+      "高增益天线、太阳翼、下伸杆与菲莱的朝向取自分离前参考时刻。分离后只隐藏 philae 节点，母船的 payload 支座仍在，未推进到后续姿态。",
+      "菲莱位置核与母船结构核的参考原点不同。安装间隙、折叠腿、母船相机外形、线缆、隔热层、喷管和支架均为示意。CIVA-P 相机位置和朝向使用着陆器局部坐标。",
+      "32.574 m 是结构核中两翼外缘同侧角点的间距。每翼等分五片，电池网格只表现方向。下载的 GLB 为分离前构型，每米换成 0.55 展示单位。"
     ],
     "sources": [
       {
@@ -66,30 +109,78 @@
       {
         "title": "MPS · OSIRIS 两台相机",
         "url": "https://www.mps.mpg.de/en/rosetta/osiris"
+      },
+      {
+        "title": "ESA · Rosetta 飞行件和深色保温层",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2002/11/Rosetta_and_its_instruments"
+      },
+      {
+        "title": "ESA SPICE · ROS_SPACECRAFT 与活动部件坐标系（FK）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/fk/ROS_V38.TF"
+      },
+      {
+        "title": "ESA SPICE · Rosetta 太阳翼角点、反射面及探头位置（SPK）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
+      },
+      {
+        "title": "ESA SPICE · 2014 年太阳翼转角（CK）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/ck/ROS_SA_2014_V0048.BC"
+      },
+      {
+        "title": "ESA SPICE · 2014 年高增益天线转角（CK）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/ck/ROS_HGA_2014_V0045.BC"
+      },
+      {
+        "title": "ESA SPICE · RPC 下伸杆的收拢与展开（CK）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/ck/ROS_LBOOM_V0.BC"
+      },
+      {
+        "title": "ESA SPICE · 分离前菲莱相对母船的姿态（CK）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/ck/LATT_ROS2LDR_PRESEP_V1_0.BC"
+      },
+      {
+        "title": "ESA · Coordinate Systems for Rosetta §9.2，推进器分组",
+        "url": "https://spiftp.esac.esa.int/data/ANCDR/ROSETTA/doc/RO-DSS-TN-1081.PDF#page=32"
+      },
+      {
+        "title": "Keller 等 · OSIRIS 两台相机的共面安装和遮光结构",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/INTERNATIONAL-ROSETTA-MISSION/OSINAC/RO-X-OSINAC-3-CR2-CRUISE2-V1.4/DOCUMENT/OSIRIS_SSR/OSIRIS_SSR.PDF#page=5"
+      },
+      {
+        "title": "ESA · 罗塞塔轨道器观测设备及其分工",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Science_from_the_Orbiter"
+      },
+      {
+        "title": "MIRO · Experiment User Manual §1.2.2.1",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/INTERNATIONAL-ROSETTA-MISSION/MIRO/RO-C-MIRO-3-ESC4-67P-V3.0/DOCUMENT/USER_MANUAL.PDF#page=23"
+      },
+      {
+        "title": "Eriksson 等 · RPC-LAP 探针与两根仪器伸杆",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/INTERNATIONAL-ROSETTA-MISSION/RPCMIP/RO-C-RPCMIP-RPCLAP-5-ESC3-V1.0/DOCUMENT/ERIKSSON2007A.PDF#page=8"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "箱形平台",
-      "description": "上部承载科学仪器，下部提供平台服务。",
+      "name": "深色隔热层与双层平台",
+      "description": "上部科学载荷与下部平台设备围绕承力结构安排。侧板上的百叶窗帮助调节散热。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2002/11/Rosetta_and_its_instruments"
     },
     {
       "id": "solar",
-      "name": "大型双太阳翼",
-      "description": "支持远日距离供电并可调整指向。",
+      "name": "双翼与十块光伏板",
+      "description": "每翼五块板。取结构核中相同一侧的两翼外角点，横向距离为 32.574 m。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
     },
     {
       "id": "antenna",
-      "name": "可转向高增益天线",
-      "description": "维持对地通信。",
+      "name": "双轴高增益天线",
+      "description": "直径 2.2 m 的反射面由两条转轴带动。把天线从整机拆出，可分别辨认基座、活动支架和副反射面。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/ck/ROS_HGA_2014_V0045.BC"
     },
     {
       "id": "payload",
@@ -107,17 +198,45 @@
     },
     {
       "id": "propulsion",
-      "name": "推进器组",
-      "description": "支持轨迹与姿态控制。",
+      "name": "两套各十二台推进器",
+      "description": "合计 24 台 10 N 双组元推进器，沿平台两层角部及底部布置。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+      "sourceUrl": "https://spiftp.esac.esa.int/data/ANCDR/ROSETTA/doc/RO-DSS-TN-1081.PDF#page=32"
     },
     {
       "id": "instruments",
       "name": "OSIRIS 窄角与广角相机",
-      "description": "轨道器上的 NAC 和 WAC 两台相机分别观察彗核表面与周边环境。安装位置和外壳为功能示意。",
+      "description": "NAC 窄角相机和 WAC 广角相机位于 −X 面，观测方向接近 +Z，分离后仍随母船飞行。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.mps.mpg.de/en/rosetta/osiris"
+      "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/INTERNATIONAL-ROSETTA-MISSION/OSINAC/RO-X-OSINAC-3-CR2-CRUISE2-V1.4/DOCUMENT/OSIRIS_SSR/OSIRIS_SSR.PDF#page=5"
+    },
+    {
+      "id": "tank",
+      "name": "上下贮箱与承力结构",
+      "description": "沿主承力方向布置。上部装燃料，下部装氧化剂。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+    },
+    {
+      "id": "remote",
+      "name": "微波镜与科学仪器平台",
+      "description": "MIRO 的微波反射镜和对地通信大天线用途不同。VIRTIS 也装在菲莱所在的侧面上部。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Science_from_the_Orbiter"
+    },
+    {
+      "id": "rpc-lap",
+      "name": "上伸杆 · LAP1 与 MIP",
+      "description": "长杆朝向 +Y、+Z 之间。顶端是朗缪尔探针，沿杆排开的四个电极属于互阻抗探测仪。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/INTERNATIONAL-ROSETTA-MISSION/RPCMIP/RO-C-RPCMIP-RPCLAP-5-ESC3-V1.0/DOCUMENT/ERIKSSON2007A.PDF#page=8"
+    },
+    {
+      "id": "rpc-mag",
+      "name": "下伸杆 · 磁强计与 LAP2",
+      "description": "两只磁强计位于下伸杆不同半径处，外端还带有第二只探针。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/ROSETTA/kernels/spk/ROS_STRUCT_V8.BSP"
     }
   ]
 }

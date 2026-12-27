@@ -1,0 +1,476 @@
+{
+  "reviewedOn": "2026-12-26",
+  "sources": {
+    "bepi_result": {
+      "title": "ESA · MPO 与 Mio 分离及地面信号时间线",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+    },
+    "mio_result": {
+      "title": "JAXA · 水星磁层探测器 Mio 分离结果",
+      "url": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html"
+    },
+    "bepi_trace": {
+      "title": "ESA · 水星到达日志，12 月 16–18 日 MOSIF 处置记录",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+    },
+    "vgr_return": {
+      "title": "NASA 旅行者任务日志 · 科学数据恢复",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/"
+    },
+    "terra_mcst": {
+      "title": "NASA MCST · Terra MODIS 停采记录",
+      "url": "https://mcst.gsfc.nasa.gov/news/terra-modis-end-science"
+    },
+    "aqua_umm": {
+      "title": "NASA CMR / NSIDC · Aqua 12 月 1 日瓦片，修订 1",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4435828825-NSIDC_CPRD/1.umm_json"
+    },
+    "terra_umm": {
+      "title": "NASA CMR / NSIDC · Terra 12 月 1 日瓦片，修订 1",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4443302258-NSIDC_CPRD/1.umm_json"
+    },
+    "cmr_snow": {
+      "title": "NASA CMR · 时间和空间范围查询",
+      "url": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html"
+    },
+    "hera_img": {
+      "title": "ESA · 12 月 7 日 AFC 双星影像",
+      "url": "https://www.esa.int/media/dimorphos-moved-in-front-of-didymos"
+    },
+    "hera_dec": {
+      "title": "ESA · Hera 自主执行轨迹机动",
+      "url": "https://www.esa.int/articles/about-us/directorates/technology-engineering-and-quality/deep-space-first-hera-asteroid-mission-learns-to-fly-itself"
+    },
+    "volunteers": {
+      "title": "NASA SCaN · Artemis II 志愿跟踪活动评估",
+      "url": "https://www.nasa.gov/missions/artemis/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/"
+    },
+    "tw_sample": {
+      "title": "国家航天局 · 天问二号首次采样与复飞",
+      "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html"
+    },
+    "tw_rend": {
+      "title": "国家航天局 · 交会观测与 2016 HO₃ 星历",
+      "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10760422/content.html"
+    },
+    "od_final": {
+      "title": "NASA / JPL · 奥德赛号回传的最后一批火星影像",
+      "url": "https://www.jpl.nasa.gov/news/nasa-odysseys-final-images-of-mars-show-cratered-landscape/"
+    },
+    "od_end": {
+      "title": "NASA 火星任务日志 · 反作用轮与任务终止",
+      "url": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/"
+    },
+    "od_spare": {
+      "title": "JPL · 2012 年 6 月启用备用反作用轮",
+      "url": "https://www.jpl.nasa.gov/news/longest-lived-mars-orbiter-is-back-in-service/"
+    }
+  },
+  "missions": [
+    {
+      "id": "bepicolombo",
+      "briefings": [
+        "bepi-mosif",
+        "bepi-separation"
+      ],
+      "headline": "Mio 已释放，遮阳罩还在吗？",
+      "summary": "12 月 9 日，Mio 与 MPO 在水星轨道分开飞行。随后 MPO 又执行了一次抛罩操作。ESA 在 18 日回顾多项观测，认为遮阳罩仍然连接在 MPO 上。两次分离影响不同的部件。",
+      "scope": "水星 · 两次分离",
+      "measures": [
+        {
+          "label": "Mio 分离 · UTC",
+          "value": "12 月 9 日 22:47",
+          "source": "bepi_result"
+        },
+        {
+          "label": "分离时离地高度",
+          "value": "8,847 km",
+          "source": "bepi_result"
+        }
+      ],
+      "entries": [
+        {
+          "date": "2026-12-09",
+          "label": "12 月 9 日 · 22:47 UTC",
+          "kind": "confirmed",
+          "title": "Mio 离开 MPO",
+          "detail": "距水星表面约 8,847 km，Mio 与 MPO 分离。23:47 CET 与日本时间次日 07:47 是同一时刻。",
+          "sources": [
+            "bepi_result",
+            "mio_result"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "label": "12 月 9 日 · 22:59 UTC",
+          "kind": "confirmed",
+          "title": "多普勒信号变化",
+          "detail": "约 12 分钟后，地面看到与分离相符的多普勒变化，仍需独立链路和工程数据确认。",
+          "sources": [
+            "bepi_result"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "label": "12 月 9 日 · 23:37 UTC",
+          "kind": "confirmed",
+          "title": "从臼田收到 Mio 的消息",
+          "detail": "JAXA 确认在臼田收到 Mio 信号。高增益天线的通信随后用了数日才建立。",
+          "sources": [
+            "bepi_result",
+            "mio_result"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "label": "12 月 10 日 · 00:36 UTC",
+          "kind": "confirmed",
+          "title": "MPO 的信号也到了",
+          "detail": "完成计划内的重启后，MPO 经新诺舍站与地面重新建立联系。工程遥测陆续验证两器位置及健康状态。",
+          "sources": [
+            "bepi_result"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "label": "12 月 16 日 · 18:29 UTC",
+          "kind": "confirmed",
+          "title": "地面批准抛离遮阳罩",
+          "detail": "团队在 18:29 GMT 准许执行 MOSIF 抛离序列。该操作处理的是仍接在 MPO 上的防护结构。",
+          "sources": [
+            "bepi_trace"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "label": "12 月 17 日 · 00:31 UTC",
+          "kind": "confirmed",
+          "title": "收到 MPO 信号，待分析遥测",
+          "detail": "新诺舍站收到 MPO 信号。任务当时没有把遮阳罩成功脱离作为最终结论。",
+          "sources": [
+            "bepi_trace"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "label": "12 月 18 日 · 10:03 UTC",
+          "kind": "published",
+          "title": "任务组判断 MOSIF 仍在位",
+          "detail": "早期遥测曾指向成功。后续间接观测使团队修正了判断。航天器处于安全状态，具体原因和后续处置仍在分析。",
+          "sources": [
+            "bepi_trace"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voyager",
+      "briefings": [
+        "voyager-dec-telemetry"
+      ],
+      "headline": "从载波到第一批科学数据",
+      "summary": "11 月的载波支持确认一光日里程碑。12 月先恢复工程遥测，随后地面才发出科学数据传输指令。首批科学数据到达时，距遥测恢复已过了十一天。",
+      "entries": [
+        {
+          "date": "2026-12-08",
+          "label": "12 月 8 日",
+          "kind": "confirmed",
+          "title": "工程遥测恢复",
+          "detail": "恢复飞行数据子系统正常设置后，先采用仅传工程遥测的运行模式。",
+          "sources": [
+            "vgr_return"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "label": "12 月 17 日",
+          "kind": "confirmed",
+          "title": "地面下达指令",
+          "detail": "团队发出恢复科学数据传输的指令。",
+          "sources": [
+            "vgr_return"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "label": "12 月 19 日",
+          "kind": "confirmed",
+          "title": "深空网收到首批科学数据",
+          "detail": "地球收到恢复后的第一批科学数据。公告还报告收到三台计算机中两台的存储器读出。",
+          "sources": [
+            "vgr_return"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "label": "12 月 22 日",
+          "kind": "published",
+          "title": "任务日志披露处置经过",
+          "detail": "时钟是否失步仍需进一步测试。数据传输恢复并不等于所有后续工作已经完成。",
+          "sources": [
+            "vgr_return"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terra",
+      "briefings": [
+        "modis-last-day"
+      ],
+      "headline": "回头再查，日积雪文件增加了几天？",
+      "summary": "Terra MODIS 在 12 月 1 日约 15:50 UTC 转入安全模式。取同一查询的两次快照，覆盖 12 月 1 日的日合成产品在第二次检查时已经出现。",
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "label": "12 月 1 日",
+          "kind": "confirmed",
+          "title": "Terra MODIS 结束科学采集",
+          "detail": "仪器组随后通报安全模式指令时间约为 15:50 UTC。当天已有部分辐射条带。",
+          "sources": [
+            "terra_mcst"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "label": "12 月 3 日",
+          "kind": "confirmed",
+          "title": "Aqua 生成 12 月 1 日积雪瓦片",
+          "detail": "第一版 UMM-G 给出的生产时刻为 03:19:35 UTC。",
+          "sources": [
+            "aqua_umm"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "label": "12 月 7 日",
+          "kind": "confirmed",
+          "title": "Terra 生成同一日标签的积雪瓦片",
+          "detail": "第一版 UMM-G 生产时间为 12:38:34 UTC。",
+          "sources": [
+            "terra_umm"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "label": "12 月 8 日",
+          "kind": "published",
+          "title": "仪器团队发布停采消息",
+          "detail": "按技术组消息的提交日期归档。页面维护时间更晚。",
+          "sources": [
+            "terra_mcst"
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "label": "12 月 26 日",
+          "kind": "checked",
+          "title": "原样重跑两次查询",
+          "detail": "相同经纬度、集合与时间范围下，Terra、Aqua 各由 6 条增加为 8 条。两份新记录为 11 月 30 日与 12 月 1 日。",
+          "sources": [
+            "cmr_snow",
+            "terra_umm",
+            "aqua_umm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hera",
+      "briefings": [
+        "hera-autonomous-turn"
+      ],
+      "scope": "双小行星 · 自主机动",
+      "headline": "从几何观测到自主转弯",
+      "summary": "11 月留下了可见光与热红外影像。12 月，ESA 公布一次自主的轨迹转向。读图、相机回指和改变飞行路径需要分别核验。",
+      "entries": [
+        {
+          "date": "2026-12-07",
+          "label": "12 月 7 日",
+          "kind": "confirmed",
+          "title": "双星在视线上重叠",
+          "detail": "Hera 在约 27 km 外用 AFC 记录 Dimorphos 在 Didymos 前方经过的画面。此影像于 11 日发布。",
+          "sources": [
+            "hera_img"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "label": "12 月 9 日",
+          "kind": "published",
+          "title": "ESA 首次报告自主执行轨迹转向",
+          "detail": "Hera 根据相机观测计算并实施机动，在近似矩形航线上转向约 90°。原文没有为此点火给出具体日期。",
+          "sources": [
+            "hera_dec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artemis2",
+      "briefings": [
+        "artemis-ii-volunteer"
+      ],
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "12 月 4 日",
+          "kind": "published",
+          "title": "志愿跟踪评估公开",
+          "detail": "NASA 评估中 18 个组织至少成功跟踪一次，12 个组织至少有 80% 的数据与实际轨迹相符。该比例不代表观测时间覆盖率。",
+          "sources": [
+            "volunteers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tianwen2",
+      "name": "天问二号",
+      "scope": "小行星 · 交会与采样",
+      "briefings": [
+        "tianwen2-first-sample"
+      ],
+      "headline": "从目标星历到旋转表面",
+      "summary": "先收紧星历的不确定度，再通过抵近探测确定自转、表面形状与采样区。两段飞行评估误差所用的参照物不同。",
+      "measures": [
+        {
+          "label": "抵近成像",
+          "value": "约 20 km",
+          "source": "tw_rend"
+        },
+        {
+          "label": "采样匹配",
+          "value": "30 m 高度",
+          "source": "tw_sample"
+        }
+      ],
+      "entries": [
+        {
+          "date": "2026-07-01",
+          "label": "7 月 1 日",
+          "kind": "confirmed",
+          "title": "与 2016 HO₃ 交会",
+          "detail": "12 月的通报明确交会日为 7 月 1 日。次日在约 20 km 距离上拍摄影像。",
+          "sources": [
+            "tw_sample",
+            "tw_rend"
+          ]
+        },
+        {
+          "date": "2026-07-06",
+          "label": "7 月 6 日",
+          "kind": "published",
+          "title": "公布抵近影像与星历改进",
+          "detail": "光学导航观测改善了此前依靠地基观测确定的小行星位置。",
+          "sources": [
+            "tw_rend"
+          ]
+        },
+        {
+          "date": "2026-12-05",
+          "label": "12 月 5 日",
+          "kind": "confirmed",
+          "title": "成功采样并复飞",
+          "detail": "30 米处进行姿态、转速匹配与对准。国家航天局根据监视相机数据确认获取样品。未公开此次采样质量。",
+          "sources": [
+            "tw_sample"
+          ]
+        },
+        {
+          "date": "2027-04",
+          "label": "2027 年 4 月",
+          "kind": "planned",
+          "title": "计划离开小行星，启程返回地球",
+          "detail": "启程时间来自 12 月 5 日通报，仍要等待飞行结果。",
+          "sources": [
+            "tw_sample"
+          ]
+        }
+      ],
+      "related": {
+        "label": "查阅月球与行星数据",
+        "href": "#/resources?bench=moon-data-cn"
+      }
+    },
+    {
+      "id": "odyssey",
+      "name": "火星奥德赛号",
+      "scope": "火星 · 任务末期",
+      "briefings": [
+        "odyssey-final-frames"
+      ],
+      "headline": "最后一帧影像与最后一道指令",
+      "summary": "2026 年 11 月又有一只反作用轮无法继续服务，只剩两只正常工作。推进器可以改变姿态，但余下的燃料能维持多久？",
+      "measures": [
+        {
+          "label": "正常工作的轮",
+          "value": "2 / 4",
+          "source": "od_end"
+        },
+        {
+          "label": "发射时肼装量",
+          "value": "225.3 kg",
+          "source": "od_end"
+        }
+      ],
+      "entries": [
+        {
+          "date": "2012-06-08",
+          "label": "2012 年 6 月",
+          "kind": "confirmed",
+          "title": "工作轮卡滞，启用备用轮",
+          "detail": "JPL 当月公报记录了 8 日的卡滞和之后的切换。NASA 在 2026 年回顾时将最初一只轮的失效记为 2013 年，未解释两者的关系。",
+          "sources": [
+            "od_spare",
+            "od_end"
+          ]
+        },
+        {
+          "date": "2026-11-06",
+          "label": "11 月 6 日",
+          "kind": "confirmed",
+          "title": "安全模式前的最后一批影像",
+          "detail": "THEMIS 拍到盖尔撞击坑与夏普山。好奇号所在位置没有出现在发布的画面里。",
+          "sources": [
+            "od_final"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "label": "12 月 6 日",
+          "kind": "confirmed",
+          "title": "压力下降",
+          "detail": "团队根据贮箱压力变化，估计剩余燃料只能支持约一至两天。",
+          "sources": [
+            "od_end"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "label": "12 月 7 日",
+          "kind": "confirmed",
+          "title": "发送任务终止指令序列",
+          "detail": "任务日志在次日公布了反作用轮和推进剂的处置依据。",
+          "sources": [
+            "od_end"
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "label": "12 月 21 日",
+          "kind": "published",
+          "title": "JPL 发布三幅末期影像",
+          "detail": "三幅影像采于 11 月 6 日。下方实验使用其他年份、不同地区的定标数据。",
+          "sources": [
+            "od_final"
+          ]
+        }
+      ],
+      "related": {
+        "label": "比较 THEMIS 昼夜亮温",
+        "href": "#/lab?experiment=themis"
+      }
+    }
+  ]
+}

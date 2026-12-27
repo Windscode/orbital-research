@@ -4,6 +4,8 @@ Usage: python physics_reference.py orbital-thermal-contact.json
 No packages required. Inputs use the units in the exported JSON. These are
 teaching models, not a UE solver, spacecraft telemetry, or qualified tools.
 Infinity (no heat exchange time constant) is represented as JSON null.
+With G=0 and unequal initial temperatures there is no common equilibrium.
+The equilibrium field is then null and capacityWeightedMean is still defined.
 """
 import json
 import math
@@ -20,8 +22,11 @@ def calculate(case, p):
         if min(c1, c2, end, dt) <= 0 or min(t1, t2, g) < 0 or end / dt > 10000:
             raise ValueError("Invalid thermal parameters")
         mean = (c1 * t1 + c2 * t2) / (c1 + c2)
+        equilibrium = mean if g > 0 else (t1 if t1 == t2 else None)
         rate = g * (1 / c1 + 1 / c2)
         def exact(t):
+            if not g:
+                return {"time": t, "t1": t1, "t2": t2}
             delta = (t1 - t2) * math.exp(-rate * t)
             return {"time": t, "t1": mean + c2 * delta / (c1 + c2), "t2": mean - c1 * delta / (c1 + c2)}
         a, b, t = t1, t2, 0
@@ -32,7 +37,11 @@ def calculate(case, p):
             a, b, t = a - energy / c1, b + energy / c2, min(end, t + step)
             ref = exact(t)
             rows.append({"time": t, "t1": a, "t2": b, "error": max(abs(a - ref["t1"]), abs(b - ref["t2"])), "energyResidual": c1 * (a - t1) + c2 * (b - t2)})
-        return {"equilibrium": mean, "tau": 1 / rate if rate else None, "amplification": 1 - dt * rate, "finalExact": exact(end), "finalNumerical": rows[-1], "numerical": rows}
+        z = dt * rate
+        for boundary in (1, 2):
+            if abs(z - boundary) <= 8 * sys.float_info.epsilon:
+                z = boundary
+        return {"capacityWeightedMean": mean, "equilibrium": equilibrium, "tau": 1 / rate if rate else None, "amplification": 1 - z, "finalExact": exact(end), "finalNumerical": rows[-1], "numerical": rows}
     if case == "radiative-balance":
         area, power, alpha, eps, solar, mu, alb, view, ir = (p[k] for k in ("area", "power", "alpha", "epsilon", "solar", "cosine", "albedo", "earthView", "earthIR"))
         if area <= 0 or not 0 < eps <= 1 or any(not 0 <= v <= 1 for v in (alpha, mu, view)) or min(power, solar, alb, ir) < 0:

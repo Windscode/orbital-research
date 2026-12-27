@@ -187,14 +187,14 @@ export default function ConceptSky({
     layout.sectors.flatMap((s) =>
       orderedStars
         .filter((n) => n.domain === s.id && !n.main)
-        .slice(0, compact ? 1 : 2)
+        .slice(0, compact ? 0 : w>1130?2:1)
         .map((n) => n.id),
     ),
   )
   for (const n of orderedStars) {
     const crowded = cam.zoom < 1.25 && !target && !members
     if ((target || members) && !visible(n.id)) continue
-    if (crowded && !n.main && !landmarks.has(n.id) && (compact || n.degree < 8)) continue
+    if (crowded && !n.main && !landmarks.has(n.id)) continue
     const candidate = {
       id: n.id,
       text: n.label,
@@ -342,26 +342,13 @@ export default function ConceptSky({
             </pattern>
             {layout.sectors.map((s) => (
               <radialGradient key={s.id} id={uuid + s.id}>
-                <stop stopColor={light(s.id)} stopOpacity=".19" />
-                <stop offset=".5" stopColor={light(s.id)} stopOpacity=".075" />
+                <stop stopColor={light(s.id)} stopOpacity=".125" />
+                <stop offset=".5" stopColor={light(s.id)} stopOpacity=".055" />
                 <stop offset="1" stopColor={light(s.id)} stopOpacity="0" />
               </radialGradient>
             ))}
           </defs>
           <rect width={w} height={h} fill={'url(#' + uuid + 'grid)'} aria-hidden="true" />
-          <g fill="none" stroke="#91aac4" opacity=".065" aria-hidden="true">
-            {[0.29, 0.52, 0.74, 1.01].map((r) => (
-              <ellipse
-                key={r}
-                cx={w * 0.46}
-                cy={h * 0.68}
-                rx={w * r}
-                ry={h * r * 0.61}
-                transform={'rotate(-19 ' + w * 0.46 + ' ' + h * 0.68 + ')'}
-                strokeDasharray={r === 0.52 ? '4 7' : undefined}
-              />
-            ))}
-          </g>
           {layout.sectors.map((s) => {
             const p = project(s, cam, w, h)
             return (
@@ -386,7 +373,7 @@ export default function ConceptSky({
                 : !!members?.has(a.id) && !!members?.has(b.id)
               const hot = target ? near : inside
               const same = a.domain === b.domain
-              const alpha = target || members ? (hot ? 0.9 : 0.038) : same ? 0.48 : 0.088
+              const alpha = target || members ? (hot ? 0.9 : 0.038) : same ? 0.52 : 0.049
               const dx = b.x - a.x,
                 dy = b.y - a.y
               const bend = e.type === 'validation' ? 0.085 : e.type === 'coupling' ? -0.085 : 0.035

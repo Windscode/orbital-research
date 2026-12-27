@@ -1,4 +1,4 @@
-import type {Vehicle} from './types';
+import type { DirectoryVehicle as Vehicle } from './fleetDirectoryData'
 
 export const reviewedGlyphIds=new Set(['luna-9','venera-7','mariner-4','pioneer-10','apollo-lm','jwst','tiros-1','telstar-1','landsat-1','viking-1-lander','mro','euclid']);
 // Identity sketches follow the reviewed external configurations. Positions are display units.

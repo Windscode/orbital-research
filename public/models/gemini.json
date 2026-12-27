@@ -5,85 +5,190 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "gemini",
-    "configuration": "交会飞行构型；再入舱与适配器连接",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Gemini VIII · 1966 年 3 月 16 日，接近阿金纳 5003 目标飞行器，尚未对接",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "区别双子座的细长乘员舱与宽设备适配段",
-      "增加前部交会区、双人座位和适配段热控条带"
+      "按交会任务手册的在轨基准面重排设备段、制动段、舱体、再入姿控段和交会回收段。",
+      "对照试飞报告图 3.1-5 与 3.1-6 划分 OAMS 和两圈 RCS，单独标出发生异常的 OAMS 8 号。",
+      "保留试飞前已安装的出舱扶手、系绳环、尾部背包与隔热帘，不显示未执行的出舱动作。"
     ],
     "features": [
       {
-        "title": "双人再入舱",
-        "detail": "细长锥舱内为两名乘员；舱外窗口及座椅数量与 Mercury 区分。",
-        "partId": "crew",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
-      },
-      {
-        "title": "设备适配段",
-        "detail": "适配器含设备段与制动段，并在返回前分离；不把它当成可返回乘员舱。",
-        "partId": "service",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
-      },
-      {
-        "title": "交会与回收前端",
-        "detail": "前端窄段用于交会、姿态控制和回收相关设备，独立于宽底热盾。",
+        "title": "对接杆伸向哪边",
+        "detail": "沿前端观察三处接合座和伸向舱盖上方的定位杆。阿金纳目标锥有与杆配合的槽口。",
         "partId": "docking",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+      },
+      {
+        "title": "分辨三段深色护板",
+        "detail": "乘员舱带凸筋，靠近鼻端的两段平滑。沿两扇舱盖可找到朝前上方的平面窗。",
+        "partId": "crew",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+      },
+      {
+        "title": "两人共用的驾驶空间",
+        "detail": "左为指令驾驶员，右为驾驶员。两个座位前有操作面板和手柄，导轨通向舱盖。",
+        "partId": "cabin",
+        "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+      },
+      {
+        "title": "承压舱外的设备",
+        "detail": "从底部检查设备舱与地平敏感器。承压空间比外层护板围出的空间小。",
+        "partId": "avionics",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+      },
+      {
+        "title": "从舱尾辨认设备段",
+        "detail": "在内部可见双组燃料电池、贮箱和散热纵梁。设备段先于制动点火分离。",
+        "partId": "service",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19660026037/downloads/19660026037.pdf"
+      },
+      {
+        "title": "没有执行的出舱计划",
+        "detail": "背包装在设备段尾端。报告图 3.1-9 和 3.1-10 记录准备工作和计划动作，这次飞行没有实施出舱。",
+        "partId": "eva",
+        "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+      },
+      {
+        "title": "把十六台分成几组",
+        "detail": "1 至 8 号承担姿态控制，9 至 16 号承担平移。设备段十台中包含单独列出的 8 号。",
+        "partId": "propulsion",
+        "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+      },
+      {
+        "title": "找到任务中异常工作的 8 号",
+        "detail": "对接后，设备段的 8 号推力器出现异常。图中只定位硬件，任务报告第 5 节另述遥测与诊断局限。",
+        "partId": "oams-8",
+        "sourceUrl": "https://www.nasa.gov/missions/gemini/gemini-viii/geminis-first-docking-turns-to-wild-ride-in-orbit/"
+      },
+      {
+        "title": "另一套姿态控制能力",
+        "detail": "前部两环各八台推力器。乘组在任务中动用了再入姿控推进剂，飞行随后提前结束。",
+        "partId": "rcs",
+        "sourceUrl": "https://www.nasa.gov/mission/gemini-viii/"
+      },
+      {
+        "title": "四台固体制动火箭",
+        "detail": "沿承力构件找到四台火箭。制动时设备段已分离，喷口才面向外部。",
+        "partId": "retro",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+      },
+      {
+        "title": "沿球冠查看烧蚀表面",
+        "detail": "热盾位于乘员舱底与制动段之间。直径和球面曲率分别受手册数值约束。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
       }
     ],
     "uncertainties": [
-      "不同 Gemini 任务的设备与实验配置不同，本图为总体构型。",
-      "对接目标的捕获机构没有按 Agena 细节复刻。"
+      "交会型手册给出通用站位。任务新闻资料包另以 18 ft 5 in 描述外形，未标相同量取端点。这里按带尺寸线的手册绘制，伸出天线后的模型总包络约 5.82 m。",
+      "推力器编号与分组依据任务图。方位、推力轴、压力容器尺寸、管路、仪表和座椅支架为结构示意，不能用于复算飞船失控运动。",
+      "只含双子座飞船。阿金纳目标的对接锥和锁钩属于另一飞行器。舱外活动准备与实际完成的首次对接分开记录。"
     ],
     "sources": [
       {
         "title": "NASA Historical Data Book · Gemini 总体与舱段",
         "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+      },
+      {
+        "title": "NASA · 双子座 8 号任务报告 MSC-G-R-66-4，Apollo Journals 存档",
+        "url": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+      },
+      {
+        "title": "McDonnell · SEDR 300 第二卷，交会和对接构型手册",
+        "url": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+      },
+      {
+        "title": "NASA · 试飞资料包 66-52，Gemini 8",
+        "url": "https://ntrs.nasa.gov/api/citations/19660026037/downloads/19660026037.pdf"
+      },
+      {
+        "title": "NASA · 双子座首次对接与失控经过",
+        "url": "https://www.nasa.gov/missions/gemini/gemini-viii/geminis-first-docking-turns-to-wild-ride-in-orbit/"
+      },
+      {
+        "title": "NASA · Gemini VIII",
+        "url": "https://www.nasa.gov/mission/gemini-viii/"
       }
     ]
   },
   "parts": [
     {
       "id": "crew",
-      "name": "双人乘员舱",
-      "description": "提供两名航天员操作与返回空间。",
+      "name": "乘员舱与两扇舱盖",
+      "description": "双侧舱盖各有观察窗，乘员舱外覆带凸筋的耐热合金护板。前部姿控和交会回收段采用光滑的铍护板。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/gemini/"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
     },
     {
       "id": "service",
-      "name": "设备适配段",
-      "description": "安装飞船在轨支持设备，内部位置作示意。",
+      "name": "设备段与散热面",
+      "description": "后部设备段装有燃料电池、低温贮箱和环境控制设备，纵向构件还参与冷却与散热。尾部有隔热帘。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/gemini/"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
     },
     {
       "id": "propulsion",
-      "name": "轨道机动系统",
-      "description": "改变飞船轨道以支持交会。",
+      "name": "在轨机动系统 OAMS",
+      "description": "设备段和制动段共安装十六台在轨姿控与机动推力器。其余十五台列在此组，8 号单列。按任务报告另列储备燃料箱。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/gemini/"
+      "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
     },
     {
       "id": "docking",
-      "name": "前部交会对接区域",
-      "description": "与目标飞行器建立机械连接的接口区域。",
+      "name": "交会回收段与对接机构",
+      "description": "伸出的定位杆帮助飞行员对准目标锥槽。前缘三处接合座与目标上的锁钩相扣。交会雷达和降落伞装在同一舱段。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/gemini/"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
     },
     {
       "id": "heatshield",
-      "name": "返回热防护",
-      "description": "在返回大气时保护乘员舱。",
+      "name": "返回热盾",
+      "description": "按直径 90 in 和球面半径 144 in 生成浅球冠热盾。位于乘员舱底部，抛掉制动段后朝向来流。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/gemini/"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
     },
     {
       "id": "avionics",
-      "name": "飞行计算与测量",
-      "description": "支撑相对导航和飞行监视。",
+      "name": "机外测量与制导设备",
+      "description": "乘员舱承压结构和外护板之间设设备舱。图中保留计算设备和地平敏感器的功能位置，未追溯电子板的型号。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/gemini/"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+    },
+    {
+      "id": "cabin",
+      "name": "驾驶席与弹射座椅",
+      "description": "指令驾驶员与驾驶员并排面向仪表。两席均配有弹射机构，座椅导轨朝向各自的舱盖。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+    },
+    {
+      "id": "oams-8",
+      "name": "OAMS 8 号推力器",
+      "description": "8 号位于设备段尾端，参与偏航与滚转。任务中它意外工作，乘组最终借助独立的再入姿控系统恢复控制。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/mission/gemini-viii/"
+    },
+    {
+      "id": "retro",
+      "name": "制动段与四台固体火箭",
+      "description": "十字形承力构件把制动段分成四区，每区一台固体制动火箭。它们的任务是离轨，与在轨交会机动分工不同。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+    },
+    {
+      "id": "rcs",
+      "name": "再入姿控双环 RCS",
+      "description": "前方的短圆筒含两套独立推力器、贮箱和管路。它们原用于再入控制，本次任务中也用于制止旋转。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+    },
+    {
+      "id": "eva",
+      "name": "出舱准备与背包装载区",
+      "description": "任务报告标出舱外握杆、粘扣片、系绳环与尾部背包装载位置。交会时设备已装上，背包盖仍关着。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
     }
   ]
 }

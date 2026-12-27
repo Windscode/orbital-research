@@ -1,489 +1,569 @@
 [
   {
     "id": "falcon-9",
-    "configuration": "Falcon 9 Block 5 · 标准整流罩 · 支腿与栅格舵收拢示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Falcon 9 Block 5 · 标准整流罩 · 一级回收构型",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "按照细长双级箭体重做轮廓，区分黑色级间段与直径更大的整流罩。",
-      "一级九机按中央一台、外围八台组织；二级增加单台真空喷管。",
-      "增加收拢支腿、栅格舵格栅、两级贮箱与航电环。"
+      "按用户指南将两级箭体直径统一到 3.66 m，喷管出口至罩尖为 70 m。",
+      "根据图 2-1 区分黑色级间段与二级箭体，真空喷管伸入级间。",
+      "调开外圈八个喷口，为四面栅格舵和四条收拢支腿增加铰接点。"
     ],
     "features": [
       {
-        "title": "标准整流罩",
-        "detail": "采用 5.2 m 外径、13.2 m 总高的公开包络；下部过渡与弧形头部按示意曲面构造。它不是延长整流罩，也不是 Dragon 构型。",
+        "title": "标准罩的尺寸基准",
+        "detail": "整流罩高 13.2 m，外径 5.2 m。按 70 m 总高往下量，罩体从距发动机出口约 56.8 m 处开始。",
         "partId": "fairing",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "两级推进布局",
-        "detail": "区分一级九台 Merlin 与二级单台真空发动机。发动机安装空间、外管路及喷管形状为观察功能而简化。",
+        "title": "九台与一台",
+        "detail": "从箭底看，一台 Merlin 居中，另外八台围成一圈。选择二级可以看到单台真空型 Merlin 的大喷管。",
         "partId": "engine",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "回收附件",
-        "detail": "显示一级四条收拢支腿及四面收拢栅格舵；这张装配图不把着陆展开状态与在箭整流罩混在一起。",
-        "partId": "legs",
+        "title": "黑色级间段",
+        "detail": "指南图 2-1 把黑色筒段画在一级液氧箱前方。分离面在筒段前端，筒内给二级真空喷管留出空间。",
+        "partId": "stage-1",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "贮箱与级间段",
-        "detail": "剖切后可分别识别两级推进剂容器。颜色只用于辨认，液位、隔板位置与容积不能从网格反推。",
-        "partId": "tank",
-        "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+        "title": "发射姿态的回收附件",
+        "detail": "四条支腿贴在尾段，四面栅格舵收在一级上端附近。载荷整流罩仍在箭上。",
+        "partId": "legs",
+        "sourceUrl": "https://www.spacex.com/vehicles/falcon-9/"
       }
     ],
     "uncertainties": [
-      "几何沿用档案 70 m 高度与 3.7 m 芯级直径，级间段、喷管和贮箱纵向位置没有逐项图纸约束。",
-      "网格表现标准运载构型；任务特定的整流罩、热防护、回收方案和载荷需要另建版本。"
+      "第一级关机前的推进剂余量受任务与回收策略影响，图中贮箱只表示分舱。",
+      "级间位置依据厂商示意图估算。罩体外径包含结构厚度，不能当作载荷净空。"
     ],
     "sources": [
       {
-        "title": "SpaceX · Falcon User's Guide，2025-05-09；§2、§4.1",
+        "title": "SpaceX · Falcon User's Guide（文件版 2025-05-09）",
         "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+      },
+      {
+        "title": "SpaceX · Falcon 9 公开规格",
+        "url": "https://www.spacex.com/vehicles/falcon-9/"
       }
     ]
   },
   {
     "id": "falcon-heavy",
-    "configuration": "Falcon Heavy · 三芯级 · 标准整流罩功能示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Falcon Heavy · 2019 年 Arabsat-6A 三芯回收构型 · 标准罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "两侧助推器改成完整 Falcon 芯级，增加各自九台发动机、圆钝头锥和回收附件。",
-      "一级发动机总数改为 27 台，同时保持中央芯级与上面级的层级关系。",
-      "增加助推器连接结构、三芯级贮箱及独立上面级真空喷管。"
+      "按标准罩组合体校准 70 m 高度与 12.2 m 总宽，中央和侧芯级直径均为 3.66 m。",
+      "三芯各装四条收拢支腿和四面栅格舵，侧芯级以鼻锥收尾。",
+      "分开三组九机喷口，并设置上下两处侧向连接。"
     ],
     "features": [
       {
-        "title": "三芯级而非小型助推器",
-        "detail": "中央芯级与两侧助推器使用同一尺寸量级。三组九机布局共同组成 27 台一级发动机；助推器不再画成通用固体助推器。",
+        "title": "三枚芯级都装有回收附件",
+        "detail": "以 2019 年 4 月 11 日发射的 Arabsat-6A 为参照。两枚侧芯级回到陆地，中央芯级在海上平台着陆。",
+        "partId": "stage-1",
+        "sourceUrl": "https://science.nasa.gov/image-article/apod-2019-april-20-falcon-heavy-launch-close-up/"
+      },
+      {
+        "title": "两处连接与独立鼻锥",
+        "detail": "用户指南图 2-2 下方说明侧芯级在发动机安装段与中央芯级液氧箱前端连接。两枚侧芯上端是鼻锥。",
         "partId": "boosters",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "上面级与整流罩",
-        "detail": "用户指南说明其上面级和整流罩与 Falcon 9 共用。本图选择标准整流罩，不代表所有任务均采用该高度包络。",
-        "partId": "stage-2",
+        "title": "27 个起飞喷口",
+        "detail": "沿箭底看可以分辨三组九机阵列。一个芯级只计九台。二级单台真空发动机单独放在上面级分组内。",
+        "partId": "engine",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "助推器与芯级接口",
-        "detail": "侧芯级有头锥、连接段、收拢支腿及栅格舵。连接点位置和杆件截面仅表达连接关系。",
-        "partId": "boosters",
-        "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
-      },
-      {
-        "title": "分开的推进剂系统",
-        "detail": "三组一级贮箱在剖视与拆分时独立可辨。没有加入未经证实的跨芯级推进剂输送系统。",
-        "partId": "tank",
-        "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+        "title": "70 m 高与 12.2 m 宽",
+        "detail": "三芯并联增加宽度。12.2 m 为组合体外宽，带标准整流罩的两级组合体高 70 m。",
+        "partId": "fairing",
+        "sourceUrl": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf"
       }
     ],
     "uncertainties": [
-      "侧芯级是否回收、中央芯级是否安装回收附件取决于任务，本模型不是某次发射的逐件复刻。",
-      "侧芯级连接刚度、内部加强结构与质量分布未公开完整数据。"
+      "2019 年任务用于选择回收附件。三芯返回各自着陆点，不代表中央芯级后续海运状态。",
+      "连接杆、喷管中心距和侧芯级鼻锥高度均为估算。各任务实际运力随轨道和回收条件变化。"
     ],
     "sources": [
       {
-        "title": "SpaceX · Falcon User's Guide；Falcon Heavy 概述与发动机布局图",
+        "title": "官方历史 / 结构补充 · Falcon Heavy",
         "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+      },
+      {
+        "title": "NASA · 2019 年 4 月 11 日三芯回收任务",
+        "url": "https://science.nasa.gov/image-article/apod-2019-april-20-falcon-heavy-launch-close-up/"
+      },
+      {
+        "title": "SpaceX · 2026 年 6 月 5 日公开说明书，运载火箭规格对照表",
+        "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf"
+      },
+      {
+        "title": "SpaceX · Arabsat-6A 发射记录",
+        "url": "https://www.spacex.com/launches/arabsat6a"
       }
     ]
   },
   {
     "id": "electron",
-    "configuration": "Electron · 双级主火箭 + Curie Kick Stage · V8 用户指南包络",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Electron · V8 标准罩 · 两级主火箭与 Curie Kick Stage",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "改成黑色细长复合材料箭体与白色标准整流罩。",
-      "保留一级九台、二级一台 Rutherford，增加可单独查看的 Curie 末级。",
-      "区分第二级电源包、内贮箱和整流罩中的载荷安装平台。"
+      "按 V8 图示调整黑色标准罩、银色接口环和独立末级。",
+      "把真空型 Rutherford 放入级间，将三个高压电池包放在二级后部。",
+      "分离一级八个外圈喷口，保留中央一台。"
     ],
     "features": [
       {
-        "title": "18 m 主体与 1.2 m 罩体",
-        "detail": "V8 指南给出总长 18 m、最大直径 1.2 m，标准整流罩长 2.5 m；外壳以此包络组织。",
+        "title": "整流罩内的末级",
+        "detail": "指南 V8 第 12 页给出总长 18 m、标准罩高 2.5 m。安装板和部署级占用罩内空间，不再加到总长上。",
         "partId": "fairing",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       },
       {
-        "title": "Rutherford 推进组件",
-        "detail": "一级九台发动机与二级单台扩大喷管分别显示。发动机为电泵供给，电源盒只是功能位置标记。",
+        "title": "一级九台 Rutherford",
+        "detail": "九台海平面发动机下方有九个独立出口。选中二级后可以对照真空型喷管的扩张段。",
         "partId": "engine",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       },
       {
-        "title": "独立 Kick Stage",
-        "detail": "末级含 Curie 发动机、容器和载荷接口。它位于整流罩内，不被当作拉长的第二级箭筒。",
-        "partId": "stage-3",
+        "title": "三组高压电池",
+        "detail": "第 13 页说明两组电池供应二级前段工作，剩下一组承担之后的供电。图中保留三组发射时的电池。",
+        "partId": "stage-2",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       },
       {
-        "title": "复合材料外壳与内部贮箱",
-        "detail": "深色外壳用于区分复合材料箭体；剖视显示两级贮箱。未把材质外观当成真实壁厚或铺层。",
-        "partId": "tank",
+        "title": "Curie 与载荷安装板",
+        "detail": "二级上方的 Kick Stage 负责按任务需要调整部署轨道。末级小喷管由适配环围住，载荷板位于顶部。",
+        "partId": "stage-3",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       }
     ],
     "uncertainties": [
-      "电池数量、管路、共底结构和具体任务载荷配置未按制造图还原。",
-      "Kick Stage 是本次选定构型，不能与所有 Photon 航天器版本等同。"
+      "V8 第 12 页给出整箭与整流罩尺寸。级间长度、电池安装方位和末级贮箱只按示意图布局。",
+      "整流罩内的 Kick Stage 对应本次选定方案。载荷适配器与 Photon 任务需另查。"
     ],
     "sources": [
       {
-        "title": "Rocket Lab · Electron Payload User Guide v8.0，September 2025",
+        "title": "Electron Payload User Guide · Version 8.0 · September 2025",
         "url": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       }
     ]
   },
   {
     "id": "ariane-6",
-    "configuration": "Ariane 64 · 四枚 P120C · 20 m 长整流罩基线",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Ariane 64 · VA267 · 四枚 P120C 与 20 m 长罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "明确选用 Ariane 64，保留四助推器，不把 A62 与 A64 混成同一构型。",
-      "按 5.4 m 芯级与 3.4 m 助推器直径关系重做外形。",
-      "增加 Vulcain、Vinci、固体装药示意以及不同尺度的低温贮箱。"
+      "按 2026 年 2 月 12 日 VA267 任务核定 62 m 组合体，四枚助推器长 22 m。",
+      "分别画出主级、Vinci 发动机伸入的级间、上面级与整流罩接口。",
+      "按照厂商贮箱说明区分两级的下部液氢箱与上部液氧箱。"
     ],
     "features": [
       {
-        "title": "四枚 P120C",
-        "detail": "A64 采用四枚固体助推器，A62 为两枚。这里显示前者，助推器内的实体颜色只表示装药区，不表达药柱燃面。",
-        "partId": "boosters",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_6_what_s_it_made_of"
-      },
-      {
-        "title": "Vulcain 2.1 芯级",
-        "detail": "单台低温发动机位于主级底部。主级与助推器分别承担推进功能，拆分时可看出两者连接关系。",
-        "partId": "engine",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/The_engines_of_Ariane_6"
-      },
-      {
-        "title": "Vinci 上面级",
-        "detail": "上面级使用可再启动 Vinci；本模型增加独立喷管和氢氧容器，未以主级圆柱缩小代替全部系统。",
-        "partId": "stage-2",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/The_engines_of_Ariane_6"
-      },
-      {
-        "title": "长整流罩",
-        "detail": "采用 ESA 所列 20 m 长罩，对应约 62 m 整箭包络。短罩与其他任务构型不在当前装配状态中。",
+        "title": "VA267 的 20 m 长罩",
+        "detail": "32 颗卫星及其分配器由 20 m 长的整流罩保护。此前装 14 m 短罩的 Ariane 62 高 56 m，此次总高为 62 m。",
         "partId": "fairing",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_6_what_s_it_made_of"
+        "sourceUrl": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/"
+      },
+      {
+        "title": "四枚 22 m 助推器",
+        "detail": "VA267 的每枚助推器直径 3.4 m，内部为一台 P120C。按发射图处理朝芯级收拢的头锥。",
+        "partId": "boosters",
+        "sourceUrl": "https://www.ariane.group/app/uploads/2026/02/LAUNCH-KIT-VA267-EN_FINAL.pdf#page=4"
+      },
+      {
+        "title": "32 m 液体主级",
+        "detail": "Vulcain 2.1 下方的喷口是主级长度的下端。氢箱在下、氧箱在上，两箱之间有连接段。",
+        "partId": "stage-1",
+        "sourceUrl": "https://www.ariane.group/en/space-transportation/ariane-6/"
+      },
+      {
+        "title": "Vinci 与级间的套合",
+        "detail": "厂商规格给出 ULPM 全长 12 m，VA267 发射图标出 9 m。切开主级上部可见伸入级间的 Vinci 喷管。",
+        "partId": "stage-2",
+        "sourceUrl": "https://www.ariane.group/en/space-transportation/ariane-6/"
+      },
+      {
+        "title": "外形相近的两种发动机",
+        "detail": "后续 VA271 资料指出 P160C 发动机本体比 P120C 长 1 m，助推器的外尺寸保持一致。批次需要查发射记录。",
+        "partId": "boosters",
+        "sourceUrl": "https://www.ariane.group/app/uploads/2026/11/launch-kit-va271-en_final_launch-24-nov.pdf#page=4"
       }
     ],
     "uncertainties": [
-      "采用公开基础构型；后续增强版助推器与任务特定载荷适配器没有并入。",
-      "低温贮箱分界、绝热厚度、APU 和增压管路尚未获得足够几何约束。"
+      "发射图给上面级标注 9 m，厂商部件页列出 ULPM 长 12 m。图中将约 3 m 置入级间以对照两种长度，实际接头站位仍待确认。",
+      "助推器头部偏心量、装药轮廓与分离接头位置按外形示意。起飞质量采用 VA267 发射包的数据。"
     ],
     "sources": [
       {
-        "title": "ESA · Ariane 6: what's it made of?",
-        "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_6_what_s_it_made_of"
+        "title": "ArianeGroup · VA267 长罩与此前 14 m 罩的整箭高度对照",
+        "url": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/"
       },
       {
-        "title": "ESA · The engines of Ariane 6",
-        "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/The_engines_of_Ariane_6"
+        "title": "ArianeGroup · Ariane 6 各级结构与推进剂贮箱",
+        "url": "https://www.ariane.group/en/space-transportation/ariane-6/"
+      },
+      {
+        "title": "ArianeGroup · VA267 发射资料第 4 页",
+        "url": "https://www.ariane.group/app/uploads/2026/02/LAUNCH-KIT-VA267-EN_FINAL.pdf#page=4"
+      },
+      {
+        "title": "ArianeGroup · VA271 发射资料第 4 页，P160C 对照",
+        "url": "https://www.ariane.group/app/uploads/2026/11/launch-kit-va271-en_final_launch-24-nov.pdf#page=4"
       }
     ]
   },
   {
     "id": "sls-block-1",
-    "configuration": "SLS Block 1 · ICPS + Orion 发射组合体",
-    "reviewedOn": "2026-10-26",
+    "configuration": "SLS Block 1 · Artemis I · ICPS、Orion 与发射中止系统",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重做橙色芯级、双固体助推器、收径适配段、ICPS、Orion 与逃逸塔的层级。",
-      "区分四台 RS-25 与 ICPS 的单台 RL10。",
-      "补充五段式助推器环带、芯级氢氧贮箱和外部管路。"
+      "把 RS-25 出口到前裙的芯级长度校准为 64.6 m，整箭量至逃逸系统顶端为 98.3 m。",
+      "两枚固推各绘出五个装药段与单独的前后组件。",
+      "分开 LVSA、ICPS 和 Orion 级间适配器，剖切可见嵌入锥段的上面级组件。"
     ],
     "features": [
       {
-        "title": "橙色芯级",
-        "detail": "NASA 给出芯级约 64.6 m 长、8.4 m 直径。图中保留大直径主级与前部氧箱、后部氢箱的关系。",
+        "title": "芯级高度从哪里算",
+        "detail": "NASA 指南第 8 页把芯级高度定义为四台 RS-25 喷管的出口平面到前裙的距离。此处为 64.6 m，直径为 8.4 m。",
         "partId": "stage-1",
-        "sourceUrl": "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
       },
       {
-        "title": "四台 RS-25",
-        "detail": "四喷管沿发动机段分布，区别于五机的 Saturn V 或单机芯级。喷管轮廓和安装角度为示意。",
-        "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/"
-      },
-      {
-        "title": "五段固体助推器",
-        "detail": "两侧助推器分别显示五段式壳体关系、头锥与喷管；可单独观察，不以两个缩小液体芯级替代。",
+        "title": "两枚五段式固推",
+        "detail": "每枚助推器全长 54 m。剖开可以数出五个装药段，还可看到未计入这五段的前端组件和喷管。",
         "partId": "boosters",
-        "sourceUrl": "https://www.nasa.gov/reference/sls-space-launch-system-solid-rocket-booster/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
       },
       {
-        "title": "ICPS 与 Orion",
-        "detail": "Block 1 使用较窄的 ICPS 和过渡适配结构；上方是 Orion 服务舱、乘员舱与发射中止系统的组合示意。",
+        "title": "上面级与适配锥段重叠",
+        "detail": "下部锥段 LVSA 高 8.4 m，罩住部分 ICPS。上端还有 1.5 m 的 OSA。逐段相加会重复计算包覆范围。",
+        "partId": "stage-2",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
+      },
+      {
+        "title": "量到塔尖的 Orion",
+        "detail": "Orion 参考指南列出 67 ft 组合体高度，包括服务舱、乘员舱与发射中止系统。箭尖是发射中止系统的顶部。",
         "partId": "payload",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/03/sls-reference-guide-2022-v2-508-0.pdf"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf#page=12"
       }
     ],
     "uncertainties": [
-      "这是 Block 1 历史构型参考，不把其他 Block 或后续计划中的上面级混入。",
-      "Orion 罩体、适配器厚度和内部安装结构未按飞行件 CAD 复刻。"
+      "发射构型按 Artemis I 参考指南处理。ICPS 喷管收拢形状、适配段包覆深度和服务舱尾部轮廓按组合关系示意。",
+      "剖切中的五段用来识别助推器分段。实际装药孔型、接缝厚度和分离机构需要专用资料。"
     ],
     "sources": [
       {
-        "title": "NASA · SLS Core Stage",
-        "url": "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/"
+        "title": "NASA · SLS Reference Guide 2022（历史构型参考）",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
       },
       {
-        "title": "NASA · SLS Solid Rocket Booster",
-        "url": "https://www.nasa.gov/reference/sls-space-launch-system-solid-rocket-booster/"
-      },
-      {
-        "title": "NASA · SLS Reference Guide 2022",
-        "url": "https://www.nasa.gov/wp-content/uploads/2022/03/sls-reference-guide-2022-v2-508-0.pdf"
+        "title": "NASA · Orion Reference Guide，组合体高度，第 12 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf#page=12"
       }
     ]
   },
   {
     "id": "saturn-v",
-    "configuration": "Saturn V / Apollo · S-IC、S-II、S-IVB 三级发射组合",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Saturn V · Apollo 登月型三级组合 · 含逃逸塔",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重做三级长度关系、S-IVB 收径段与 Apollo 飞船组合体，去掉通用载荷整流罩。",
-      "一级五台 F-1、二级五台 J-2、三级单台 J-2 分别显示。",
-      "增加一级尾翼、外壳识别色块、波纹裙段、仪器环与三组内部贮箱。"
+      "按 NASA 图 2-3 的纵向站位重排三级、仪器环、飞船适配段、服务舱与逃逸塔。",
+      "按 144 in 出口直径展开五台 F-1，增加外侧发动机整流罩与四片尾翼。",
+      "用深色识别条纹标出级间与裙段，同时保留可独立观察的仪器环。"
     ],
     "features": [
       {
-        "title": "不同直径的三级",
-        "detail": "NASA 历史数据列出前两级约 10.1 m 直径、S-IVB 约 6.6 m。三级不再显示为等宽小圆柱。",
-        "partId": "stage-3",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "title": "从负站位换算高度",
+        "detail": "图 2-3 中 F-1 喷口位于 STA −115.36，一级上端位于 STA 1541。两站之差乘 0.0254，得到约 42.07 m。",
+        "partId": "stage-1",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
       },
       {
-        "title": "5 / 5 / 1 发动机",
-        "detail": "各级发动机数量分别为五、五、一。两组五机采用中央与外围分布，剖视与拆分可辨认二级发动机。",
+        "title": "尾部五个喷口与四个整流罩",
+        "detail": "NASA 喷管报告给出原型出口外径 144 in。中央喷口与外圈各自独立，四个外侧整流罩在上方与箭体相接。",
         "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19670030895/downloads/19670030895.pdf#page=6"
       },
       {
-        "title": "Apollo 飞船组合",
-        "detail": "顶端组织为登月舱适配段、服务舱、指令舱与逃逸系统，不采用现代通信卫星的圆钝整流罩。",
+        "title": "区分两处级间接头",
+        "detail": "从箭底量到约 42.07 m 是 S-IC 上端。第二级下部还有包围五台 J-2 的级间段，图中标出后续分离位置。",
+        "partId": "stage-2",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+      },
+      {
+        "title": "从 396 in 收到 260 in",
+        "detail": "第二级上端到第三级筒段有锥形过渡。仪器环沿用上部 260 in 的直径，在它上方才是飞船适配段。",
+        "partId": "stage-3",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+      },
+      {
+        "title": "服务舱、指令舱与逃逸塔",
+        "detail": "按图中 STA 3756.555 换算，服务舱顶部约在喷口以上 98.35 m。最后约 12 m 包含指令舱和发射逃逸系统。",
         "partId": "payload",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
-      },
-      {
-        "title": "仪器环",
-        "detail": "S-IVB 上方的窄环单独归入航电组件，帮助分辨火箭制导仪器单元与上方飞船。",
-        "partId": "avionics",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
       }
     ],
     "uncertainties": [
-      "黑白色块用于识别 Saturn V 谱系，不表示某一架 SA 序列号的精确涂装。",
-      "级间接头、共底、隔热层和贮箱长度是经过简化的显示几何，不能推导容积或质量。"
+      "STA 站位来自 NASA 阿波罗系列构型图，整箭高度取整至 110.6 m。喷管中心距、压筋和黑白条纹不按某个序列号逐件复原。",
+      "63 ft 含翼展宽取自 MSFC-MAN-503。同系列尺寸可供外形对照，载荷、质量分布与点火时序应使用指定任务的文件。"
     ],
     "sources": [
       {
-        "title": "NASA Historical Data Book Vol. II · Table 1-67",
-        "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "title": "NASA · MSFC-MAN-503，含尾翼最大展宽，第 13 页",
+        "url": "https://ntrs.nasa.gov/api/citations/19750063889/downloads/19750063889.pdf#page=13"
+      },
+      {
+        "title": "NASA · F-1 喷口原型尺寸，第 6 页和图 2、6",
+        "url": "https://ntrs.nasa.gov/api/citations/19670030895/downloads/19670030895.pdf#page=6"
+      },
+      {
+        "title": "NASA · Apollo 航天器坐标与级间站位，图 2-3",
+        "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+      },
+      {
+        "title": "NASA · Apollo 11 新闻资料，第 113 页分级参数",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Apollo_11.pdf#page=113"
       }
     ]
   },
   {
     "id": "starship",
-    "configuration": "Starship V3 / Super Heavy · 124 m 公开设计包络",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Starship V3 · 72 m Super Heavy 与 52 m 飞船 · 设计取整值",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "按 V3 公开更新，将 Super Heavy 栅格舵改为三面，并改成一体式热分离段。",
-      "增加 33 台助推级发动机、上面级三台海平面与三台真空发动机的分组。",
-      "重做不锈钢箭体、四块飞船襟翼、迎风面防热层与尖拱头部。"
+      "按 72 m 与 52 m 分段，助推级与飞船的喷口阵列分别建模。",
+      "三面栅格舵置于分离段下方，热分离区改为有贯通开口的支柱结构。",
+      "贴合头部曲面连接两片前襟翼，区分迎风防热面、背风对接接口与两片后襟翼。"
     ],
     "features": [
       {
-        "title": "V3 三面栅格舵",
-        "detail": "SpaceX 2026 年 5 月更新说明，Super Heavy V3 从四面栅格舵改为三面，尺寸增大并下移。当前模型选择这一版本。",
+        "title": "三面栅格舵的位置",
+        "detail": "V3 的栅格舵从四面减到三面，安装处下移，离热分离区更远。铰接轴和舵格只示意作用方向。",
         "partId": "stage-1",
-        "sourceUrl": "https://www.spacex.com/updates/reusability"
+        "sourceUrl": "https://www.spacex.com/updates"
       },
       {
         "title": "一体式热分离段",
-        "detail": "V3 更新将此前的一次性保护级间段改成一体式热分离结构。图中保留顶部开口关系，开窗尺寸为示意。",
+        "detail": "助推器上端保留排气开口。透过支柱可见前端穹顶，飞船在分离过程中点火。",
         "partId": "stage-1",
-        "sourceUrl": "https://www.spacex.com/updates/reusability"
+        "sourceUrl": "https://www.spacex.com/updates"
       },
       {
-        "title": "两级发动机布局",
-        "detail": "助推级 33 台按中央与外围组织；飞船三台海平面 Raptor 和三台大喷管 RVac 独立显示。",
-        "partId": "engine",
-        "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
+        "title": "两种飞船发动机",
+        "detail": "飞船下方三台真空型的出口较大，三台海平面型位于内圈。助推级还有独立的 33 个喷口。",
+        "partId": "stage-2",
+        "sourceUrl": "https://www.spacex.com/vehicles/starship?lv=true"
       },
       {
-        "title": "飞船襟翼与迎风面",
-        "detail": "四块襟翼归属飞船级，深色防热层只覆盖迎风侧及头部相应扇区，不再用整圈黑色外壳代替。",
+        "title": "迎风面和背风面",
+        "detail": "迎风侧的深色防护面沿着鼻锥收拢，覆盖襟翼表面。背风侧四个小接口表示 V3 更新中提到的对接接收部件。",
         "partId": "heatshield",
-        "sourceUrl": "https://www.spacex.com/vehicles/starship/design"
+        "sourceUrl": "https://www.spacex.com/updates"
       }
     ],
     "uncertainties": [
-      "Starship 仍在迭代；此模型绑定公开 V3 包络，不将其他版本的高度、舵面与发动机配置混用。",
-      "热防护瓦数量、储罐隔板、头部小贮箱和载荷安装架未获得逐项尺寸依据；模型不代表具体飞行序号。"
+      "尺寸取整到米，与另一张规格表的 124.4 m 分开记录。图示选用 V3 设计状态，未复制某次试飞的载荷。",
+      "热分离开口数量、发动机环距、舵轴方位、接收接口位置及防热瓦铺设仅作示意。"
     ],
     "sources": [
       {
-        "title": "SpaceX · Starship Design；公开 V3 参数",
-        "url": "https://www.spacex.com/vehicles/starship/design"
+        "title": "SpaceX · Starship 与 Super Heavy 分级尺寸",
+        "url": "https://www.spacex.com/vehicles/starship?lv=true"
       },
       {
-        "title": "SpaceX · Introducing Starship V3，2026-05-12",
-        "url": "https://www.spacex.com/updates/reusability"
+        "title": "SpaceX · Introducing Starship V3，2026 年 5 月技术更新",
+        "url": "https://www.spacex.com/updates"
       }
     ]
   },
   {
     "id": "new-glenn",
-    "configuration": "New Glenn · 七台 BE-4 / 双 BE-3U 基本型",
-    "reviewedOn": "2026-10-26",
+    "configuration": "New Glenn 7×2 · NG-2 飞行构型参考 · 七米整流罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "单独重做七米直径两级箭体，增加蓝色尾段、前部控制面和后部边条。",
-      "一级七台 BE-4 与二级双 BE-3U 分开建模。",
-      "着陆支撑从通用四腿改成六个收拢支腿位置。"
+      "按约 98 m 高度与七米罩校准双级基本型，区分一级七台 BE-4 和二级两台 BE-3U。",
+      "分开四片活动面和两片固定边条，并补充转轴和边条根部。",
+      "在一级尾段保留六个收拢支撑位置，发射状态不展示展开着陆。"
     ],
     "features": [
       {
-        "title": "七台 BE-4",
-        "detail": "所选基本型一级采用七台 BE-4，六外一内的布局仅表达数量与空间关系。它不是官网另列的 9×4 后续版本。",
+        "title": "七台与两台",
+        "detail": "按双级 7×2 方案布置一级七台 BE-4，二级两台氢氧 BE-3U 通过级间段与一级衔接。",
         "partId": "engine",
         "sourceUrl": "https://www.blueorigin.com/new-glenn"
       },
       {
-        "title": "双 BE-3U 上面级",
-        "detail": "氢氧上面级有两台真空发动机，剖切后能看到与一级不同的贮箱尺度与双喷管。",
-        "partId": "stage-2",
-        "sourceUrl": "https://www.blueorigin.com/new-glenn"
+        "title": "分辨两类气动面",
+        "detail": "Rev C 表 1-1 把四片活动翼面和两片固定边条分列。模型只采用这组识别特征，外包络采用厂商后续公开值。",
+        "partId": "stage-1",
+        "sourceUrl": "https://yellowdragonblog.com/wp-content/uploads/2019/01/new_glenn_payload_users_guide_rev_c.pdf#page=18"
       },
       {
-        "title": "四控制面与六支腿",
-        "detail": "厂家列出四个气动控制面和六个液压支腿。控制面、边条、收拢支腿在模型中分开表达。",
+        "title": "六个着陆支撑位置",
+        "detail": "四片活动翼面在一级前部。尾部有六条液压支腿，图示发射状态保持收拢。",
         "partId": "legs",
         "sourceUrl": "https://www.blueorigin.com/new-glenn"
       },
       {
-        "title": "七米整流罩",
-        "detail": "采用七米外径的宽整流罩，延续基本型约 98 m 高度量级。载荷设备与可用内部包络不由该网格定义。",
+        "title": "七米罩对应的发射任务",
+        "detail": "NG-2 将两艘 ESCAPADE 航天器送入太空。飞行结束后一级在 Jacklyn 上着陆。模型仅展示发射时的组合体。",
         "partId": "fairing",
-        "sourceUrl": "https://www.blueorigin.com/new-glenn"
+        "sourceUrl": "https://www.blueorigin.com/news/new-glenn-launches-nasa-escapade-lands-fully-reusable-booster"
       }
     ],
     "uncertainties": [
-      "官网同时介绍后续 9×4 版本；本模型明确保持七台 / 双台基本型，参数不能跨版本拼接。",
-      "控制面铰接、边条轮廓、支腿机构、级间长度和贮箱比例均为功能级示意。"
+      "现行产品页确认四片活动面与六个支撑位置。固定边条数量依据早期指南表 1-1，存档访问不稳定，NG-2 精确轮廓仍待核实。",
+      "不沿用早期指南的 96 m 总高。级间、罩体长度、翼面跨度和贮箱布局均按示意处理，9×4 与附加第三级另属其他方案。"
     ],
     "sources": [
       {
-        "title": "Blue Origin · New Glenn 基本型产品说明",
+        "title": "Blue Origin · New Glenn 构型与一级回收组件",
         "url": "https://www.blueorigin.com/new-glenn"
+      },
+      {
+        "title": "Blue Origin · 早期用户指南 Rev C 表 1-1，第三方存档",
+        "url": "https://yellowdragonblog.com/wp-content/uploads/2019/01/new_glenn_payload_users_guide_rev_c.pdf#page=18"
+      },
+      {
+        "title": "Blue Origin · New Glenn Launches NASA’s ESCAPADE, Lands Fully Reusable Booster",
+        "url": "https://www.blueorigin.com/news/new-glenn-launches-nasa-escapade-lands-fully-reusable-booster"
       }
     ]
   },
   {
     "id": "long-march-5",
-    "configuration": "长征五号 · 两级芯级与四枚液体助推器 · 56.97 m 基线",
-    "reviewedOn": "2026-10-26",
+    "configuration": "长征五号 · 56.97 m 标准罩基线 · 两级芯级与四枚液体助推器",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "按 5 m 芯级、3.35 m 助推器的比例重做宽体构型。",
-      "助推器改成双喷管液体组件，不再用单喷管固体助推器代替。",
-      "增加两级芯级、四助推器的推进剂分组与连接结构。"
+      "将最低喷口至罩尖定为 56.97 m，以标准罩长约 12.2 m 确定上部连接位置。",
+      "四枚助推器各布置两个发动机喷口，保留双芯级的两组氢氧发动机。",
+      "分开绘制芯级与助推器的贮箱，并补充助推器尾裙、头部和上下连接。"
     ],
     "features": [
       {
-        "title": "两级芯级与四助推器",
-        "detail": "火箭院公布芯一、芯二级直径均为 5 m，助推器为 3.35 m。当前模型保留第二级，区别于长征五号 B。",
-        "partId": "stage-2",
-        "sourceUrl": "https://calt.spacechina.com/n482/n498/c4956/content.html"
+        "title": "两级五米芯级",
+        "detail": "芯一级和芯二级直径均为 5 m，各两台氢氧发动机。剖开级间可以区分芯二级喷管和芯一级贮箱。",
+        "partId": "stage-1",
+        "sourceUrl": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html"
       },
       {
-        "title": "三型发动机",
-        "detail": "助推器使用 YF-100，芯一级使用 YF-77，芯二级使用 YF-75D。模型将助推器双喷管与芯级喷管分别显示。",
+        "title": "四组双喷口",
+        "detail": "每枚直径 3.35 m 的液体助推器各装两台液氧煤油发动机。箭底可见芯一级两台与助推器八台，共十个起飞喷口。",
+        "partId": "boosters",
+        "sourceUrl": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html"
+      },
+      {
+        "title": "全箭共十二台主发动机",
+        "detail": "两台芯二级发动机在后续飞行阶段工作。计算起飞推力时要先将它们排除。",
         "partId": "engine",
         "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6808556/content.html"
       },
       {
-        "title": "液体助推器内部",
-        "detail": "四枚助推器可见成对推进剂贮箱，与芯级氢氧贮箱用不同相对体积区分。具体分舱和容积未按实物标定。",
-        "partId": "tank",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759011/c6794064/content.html"
+        "title": "标准罩的起点",
+        "detail": "从总长 56.97 m 中扣除约 12.2 m 的标准罩，得到约 44.77 m 的罩底位置。这是示意模型的定位方法。",
+        "partId": "fairing",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6808556/content.html"
       },
       {
-        "title": "基线整流罩",
-        "detail": "采用 56.97 m 整箭与约 5.2 m 罩体的常见基线；不使用长征五号 B 的超长空间站舱段罩。",
+        "title": "遥感四十一号的加长罩",
+        "detail": "2023 年任务使用高 18.5 m、直径 5.2 m 的新整流罩。需另查该任务整箭长度与连接位置。",
         "partId": "fairing",
-        "sourceUrl": "https://calt.spacechina.com/n482/n498/c4956/content.html"
+        "sourceUrl": "https://file.spacechina.com/n25/n2014789/n2414549/c4004875/content.html"
       }
     ],
     "uncertainties": [
-      "部分官方科普页面使用近似尺寸；本模型沿用火箭院列出的 56.97 m 基线，而非某次任务精确构型。",
-      "发动机喷管形状、液体管路和承力接头为示意；转发资料仅用于功能交叉核对，不提供制造几何。"
+      "助推器长度、头锥偏心量、成对喷口的朝向和连接高度均为比例示意。",
+      "整箭参数沿用航天科技集团给出的双芯级基线。遥感四十一号采用加长罩，长征五号 B 的级数也不同。"
     ],
     "sources": [
       {
-        "title": "中国运载火箭技术研究院 · 长征五号，2023-10-24（官方检索缓存可读，直连超时）",
-        "url": "https://calt.spacechina.com/n482/n498/c4956/content.html"
-      },
-      {
-        "title": "国家航天局 · 长征五号产品说明，2017-08-02",
-        "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759011/c6794064/content.html"
-      },
-      {
         "title": "国家航天局转载 · 数说长五，2019-12-30（功能交叉核对）",
         "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6808556/content.html"
+      },
+      {
+        "title": "中国航天科技集团 · 长征五号基线参数",
+        "url": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html"
+      },
+      {
+        "title": "中国航天科技集团 · 长征五号运载火箭成功发射遥感四十一号卫星",
+        "url": "https://file.spacechina.com/n25/n2014789/n2414549/c4004875/content.html"
       }
     ]
   },
   {
     "id": "h3",
-    "configuration": "H3-24L · 两台 LE-9、四枚 SRB-3、长整流罩",
-    "reviewedOn": "2026-10-26",
+    "configuration": "H3-24L · 两台 LE-9、四枚 SRB-3 与 L 型长罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "明确 24L 构型的发动机、助推器与整流罩组合。",
-      "重做绝热色主级、白色上面级、长整流罩和四枚短固体助推器。",
-      "增加上面级单喷管与分开的氢氧贮箱。"
+      "按 JAXA 底视图对齐两台 LE-9 与一对助推器，另两枚位于垂直方向。",
+      "用约 14.6 m 的 SRB-3 计划值与 16.4 m 的 L 型罩校准外形。",
+      "调整二级喷管伸入级间的距离，按剖视图调整二级低温箱上下次序。"
     ],
     "features": [
       {
-        "title": "24L 命名的含义",
-        "detail": "MHI 说明数字依次表示主级发动机和固体助推器数量，字母表示整流罩规格；24L 因而是两台主机、四枚助推器、长罩。",
-        "partId": "stage-1",
-        "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
-      },
-      {
-        "title": "四枚 SRB-3",
-        "detail": "短固体助推器与细长芯级形成不同尺度，不套用长征五号的宽大液体助推器。内部装药不模拟燃烧孔形。",
-        "partId": "boosters",
-        "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
-      },
-      {
-        "title": "长整流罩",
-        "detail": "选择 63 m 级整箭包络与 5.2 m L 罩；不将 57 m 短罩或 5.4 m W 罩拼入同一模型。",
-        "partId": "fairing",
-        "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
-      },
-      {
-        "title": "两级低温推进",
-        "detail": "两台 LE-9 与上面级单台 LE-5B-3 的喷管分属各级。贮箱颜色表示功能，绝热结构和内部设备位置为研究示意。",
+        "title": "从箭底确认 24 型",
+        "detail": "两台 LE-9 排成一列。四枚 SRB-3 中有一对与这条线对齐，另一对与其正交。",
         "partId": "engine",
-        "sourceUrl": "https://www.mhi.com/business/products-services/space-defense/launch-service/launch-vehicles"
+        "sourceUrl": "https://www.jaxa.jp/projects/files/youtube/h3f8/jaxa_doc01_20251220.pdf#page=18"
+      },
+      {
+        "title": "由长罩向下量",
+        "detail": "整箭 63 m，L 型整流罩长 16.4 m。以最低喷口为基准，罩底约在 46.6 m 处。",
+        "partId": "fairing",
+        "sourceUrl": "https://www.rocket.jaxa.jp/rocket/h3/faring.html"
+      },
+      {
+        "title": "助推器与液体级的尺度",
+        "detail": "TF2 新闻包中的系列参数表列出助推器约 15 m、一级约 37 m、二级约 12 m。上面级的喷管伸入级间。",
+        "partId": "boosters",
+        "sourceUrl": "https://www.rocket.jaxa.jp/rocket/h3/tf2_special/file/H3TF2_PressKit.pdf#page=30"
+      },
+      {
+        "title": "两级贮箱次序相反",
+        "detail": "JAXA 剖视图把一级液氢箱放在液氧箱下方。到了二级，液氧箱靠近 LE-5B-3 发动机，液氢箱在上。",
+        "partId": "tank",
+        "sourceUrl": "https://www.jaxa.jp/projects/pr/model/files/p_h3_2025.pdf"
+      },
+      {
+        "title": "七号机采用宽罩",
+        "detail": "JAXA 对七号机的标注为 24W。发动机台数和助推器数量相同，末尾字母对应不同罩体。",
+        "partId": "fairing",
+        "sourceUrl": "https://www.jaxa.jp/projects/files/youtube/h3f6/jaxa_doc01_20260513-a.pdf#page=10"
       }
     ],
     "uncertainties": [
-      "该模型固定 24L，不代表 H3-30S、22L 或24W；每种构型须保留各自版本。",
-      "一级绝热色块、助推器连接位置和箱体比例未从制造图逐项测量。"
+      "SRB-3 技术页标注计划值 14.6 m，系列规格表按整米列为 15 m。安装轴距、分离接头和零件轮廓仍按示意处理。",
+      "24L 是系列方案图。七号机为 24W，采用宽整流罩。TF1 与 TF2 的照片也不能直接代替长罩构型图。"
     ],
     "sources": [
       {
-        "title": "MHI Technical Review Vol.62 No.4 · Continued Evolution of H3，2025",
-        "url": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
+        "title": "JAXA · H3 长短整流罩",
+        "url": "https://www.rocket.jaxa.jp/rocket/h3/faring.html"
       },
       {
-        "title": "MHI · Launch Vehicles",
-        "url": "https://www.mhi.com/business/products-services/space-defense/launch-service/launch-vehicles"
+        "title": "JAXA · SRB-3 主要参数，计划值",
+        "url": "https://www.rocket.jaxa.jp/rocket/h3/srb3.html"
+      },
+      {
+        "title": "JAXA · H3 三种构型底视图，第 18 页",
+        "url": "https://www.jaxa.jp/projects/files/youtube/h3f8/jaxa_doc01_20251220.pdf#page=18"
+      },
+      {
+        "title": "JAXA · H3 结构剖视图",
+        "url": "https://www.jaxa.jp/projects/pr/model/files/p_h3_2025.pdf"
+      },
+      {
+        "title": "JAXA · TF2 新闻包系列构型表，第 30 页",
+        "url": "https://www.rocket.jaxa.jp/rocket/h3/tf2_special/file/H3TF2_PressKit.pdf#page=30"
+      },
+      {
+        "title": "JAXA · 七号机 24W 飞行构型，第 10 页",
+        "url": "https://www.jaxa.jp/projects/files/youtube/h3f6/jaxa_doc01_20260513-a.pdf#page=10"
       }
     ]
   }

@@ -5,85 +5,262 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "galileo",
-    "configuration": "高增益天线展开失败后、进入探测器释放前的组合示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "1993 年初反复启停天线电机后，至 1995 年 7 月释放进入探测器前",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "高增益天线改为不完全张开的伞骨形态",
-      "区分双自旋平台、两台 RTG 和底部大气探测器"
+      "按 JPL 公报区分三根收拢肋与较大开度的 2 号肋，补出顶部低增益天线。",
+      "沿长杆标出两个磁强计和直偶极，另在馈源处安放磁搜索线圈。",
+      "拆开自旋和消旋端，移除进入探测器后可以检查主喷口。"
     ],
     "features": [
       {
-        "title": "未完全展开的天线",
-        "detail": "1991 年高增益天线卡滞，随后以低增益链路维持任务；模型不再默认正常张开的大抛物面。",
+        "title": "自旋平台与遮阳罩",
+        "detail": "遮阳罩和热控材料在靠近太阳的巡航段尤其重要。模型展示外部支承关系，未计算隔热层温度或自旋时的遮挡。",
+        "partId": "body",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      },
+      {
+        "title": "未完全展开的十八根伞肋",
+        "detail": "JPL 在 1995 年公报图中标注，反复启停展开驱动机构后，2 号肋的估计开度由 35.3° 增至约 43°。模型只固定该开度与三根受阻肋，其余用平滑曲线补间。",
         "partId": "antenna",
-        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf#page=25"
       },
       {
-        "title": "两台 RTG",
-        "detail": "两台电源位于侧向支架上，与 Voyager 三台串列布局不同。",
+        "title": "上下两副低增益天线",
+        "detail": "高增益天线展开异常后，LGA-1 承担主要通信任务。PDS 记载伸臂上的 LGA-2 后来收起，模型将它贴在自旋平台侧面。",
+        "partId": "lga",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+      },
+      {
+        "title": "分居两侧的电源",
+        "detail": "每台长约 1.14 m，含八片径向散热翅的总直径约 0.422 m。支臂实际可以调节以抑制晃动，模型选取对称位置。",
         "partId": "service",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf#page=42"
+      },
+      {
+        "title": "三米科学臂",
+        "detail": "这里区分高能粒子探测器 EPD、尘埃探测器 DDS、重离子计 HIC 和等离子体仪 PLS。外罩、朝向及各自沿臂位置按总图简化。",
+        "partId": "particles",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+      },
+      {
+        "title": "两个磁强计测头",
+        "detail": "仪器论文图 2 标明自旋轴和沿臂的两个测头。两处相距 4.16 m。11.03 m 已包含内侧科学臂，不应再加上三米。",
+        "partId": "mag",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-pos-6-moon-traj-jup-coords-v1.0/gomw_5001/document/mag/mag.pdf#page=7"
+      },
+      {
+        "title": "杆端电偶极天线",
+        "detail": "两侧各有一处折叠铰链，距尖端 1.8 m。模型按展开位置表现，电极直径经放大便于识别。",
+        "partId": "pws",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-mag-3-rdr-magspheric-survey-v1.0/gomw_5001/document/pws/ssr/pws.pdf#page=4"
+      },
+      {
+        "title": "馈源上的磁搜索线圈",
+        "detail": "两根线圈都垂直于自旋轴。低频线圈与电天线平行，高频线圈与电天线垂直。正交安排有助于降低相互耦合。",
+        "partId": "coils",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-mag-3-rdr-magspheric-survey-v1.0/gomw_5001/document/pws/ssr/pws.pdf#page=4"
+      },
+      {
+        "title": "四个推进剂贮箱与两只氦瓶",
+        "detail": "PDS 给出罐体类型与数量。模型只示意安装空间，不能由球体大小反推有效容积、推进剂余量或质心。",
+        "partId": "tank",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+      },
+      {
+        "title": "双悬臂小推力器",
+        "detail": "其中四台布置在主发动机推力方向上，可用作功能备份。这里标出分组和轴向关系，略去阀路及精确安装角。",
+        "partId": "propulsion",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+      },
+      {
+        "title": "被探测器挡住的主喷口",
+        "detail": "1995 年 7 月，先释放大气探测器，让它沿入射轨迹继续飞行，再使轨道器改变航线。看底面时可隐藏探测器，观察中央喷口和周围安装环。",
+        "partId": "engine",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/critical-galileo-engine-firing-scheduled/"
+      },
+      {
+        "title": "消旋机构与承载环",
+        "detail": "轴承连接自旋和消旋两段。模型只截取一个相对方位，未模拟轴承摩擦、章动或扫描台驱动。",
+        "partId": "stator",
+        "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+      },
+      {
+        "title": "四台遥感仪器共用扫描平台",
+        "detail": "四台仪器能对着相近的目标区域。模型以近似平行的开口展示共视关系，不能据此认定视场、像元尺度或曝光时刻相同。",
+        "partId": "instruments",
         "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
       },
       {
-        "title": "大气进入探测器",
-        "detail": "底部小型进入体是独立探测器；结构组合的时间边界必须说明。",
+        "title": "木星大气进入探测器",
+        "detail": "1995 年 7 月从轨道器释放，12 月 7 日进入木星大气。探测器通过中继链路回传温度和压力等数据。这里没有展开降落伞或抛掉热盾。",
         "partId": "payload",
-        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf#page=8"
+      },
+      {
+        "title": "接收探测器信号的天线",
+        "detail": "PDS 将直径 1.1 m 的双馈源反射器及中继接收机归入轨道器侧的接收硬件。它和顶部朝地球通信的天线用途不同。",
+        "partId": "rra",
+        "sourceUrl": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/catalog/GPHOST.CAT"
       }
     ],
     "uncertainties": [
-      "伞骨开度来自故障形态的简化表达，不复原每根杆的遥测估计角度。",
-      "本构型不等同于 1995 年探测器释放后或木星轨道器最终状态。"
+      "受阻肋号和 2 号肋开度来自工程诊断与地面试验。其余 14 根伞肋角度、网面褶皱及绕轴方位为示意。4.8 m 为完整展开设计口径。",
+      "2003 年公报把顶部低增益天线至探测器底部的距离写作 5.3 m，1995 年公报和 PDS 另列轨道器高 6.15 m。模型只按明确给出两端的 5.3 m 排布，不据此确定其余支架高度。",
+      "电源臂角度、消旋段相对位置、薄杆粗细和设备安装间隙为示意。导览的释放后视图只移开部件，下载模型保留释放前状态。每米换成 0.55 展示单位。"
     ],
     "sources": [
       {
         "title": "NASA/JPL · Galileo 1995 抵达新闻资料，天线故障与结构图",
         "url": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      },
+      {
+        "title": "NASA PDS · Galileo 轨道器部件、天线与双自旋接口",
+        "url": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+      },
+      {
+        "title": "NASA/JPL · 1995 年抵达公报，第 23 页，受阻伞肋与开度",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf#page=25"
+      },
+      {
+        "title": "JPL · 天线展开异常，电机电流、太阳遮挡和备件试验",
+        "url": "https://ntrs.nasa.gov/api/citations/19940028813/downloads/19940028813.pdf#page=10"
+      },
+      {
+        "title": "JPL · Galileo Telecommunications，双频设计与两副低增益天线",
+        "url": "https://descanso.jpl.nasa.gov/DPSummary/Descanso5--Galileo_new.pdf#page=22"
+      },
+      {
+        "title": "NASA/JPL · 任务结束新闻包，进入探测器外形",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf#page=8"
+      },
+      {
+        "title": "NASA Ames / PDS · 进入探测器、1.1 m 中继接收天线与接收机",
+        "url": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/catalog/GPHOST.CAT"
+      },
+      {
+        "title": "JPL · 释放探测器与主发动机首次点火的先后关系",
+        "url": "https://www.jpl.nasa.gov/news/critical-galileo-engine-firing-scheduled/"
+      },
+      {
+        "title": "Kivelson 等 · MAG 两个测头的自旋轴半径与外形",
+        "url": "https://pds.nasa.gov/data/go-j-pos-6-moon-traj-jup-coords-v1.0/gomw_5001/document/mag/mag.pdf#page=7"
+      },
+      {
+        "title": "Gurnett 等 · PWS 电偶极和两根磁搜索线圈",
+        "url": "https://pds.nasa.gov/data/go-j-mag-3-rdr-magspheric-survey-v1.0/gomw_5001/document/pws/ssr/pws.pdf#page=4"
+      },
+      {
+        "title": "NASA · GPHS 电源的散热翅、长度和外径",
+        "url": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf#page=42"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "轨道器平台",
-      "description": "主平台采用双自旋结构：自旋部分承载场与粒子仪器、天线、推进及主要服务设备；消旋部分为遥感仪器提供稳定指向。公报给常规自旋约 3 rpm，大机动可提高至 10 rpm。模型只表达两部分位置，未模拟轴承、相对转动和控制耦合。",
+      "name": "自旋平台与遮阳罩",
+      "description": "上部平台随主轴旋转，承载天线、计算机、供电、推进和场与粒子仪器。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     },
     {
       "id": "antenna",
-      "name": "伞状高增益天线",
-      "description": "本模型表现高增益天线未完全展开的故障构型；4.8 m 和 18 根伞骨描述的是原设计，不代表实际形成了完整抛物面。木星阶段主要通过顶部低增益天线下行，并配合压缩、存储及地面接收改进；示意伞骨角度不是逐杆遥测重建。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      "name": "未完全展开的十八根伞肋",
+      "description": "1991 年高增益天线展开受阻。工程团队推定第 9、10、11 号肋保持收拢，另一侧的肋张得更开。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf#page=25"
+    },
+    {
+      "id": "lga",
+      "name": "上下两副低增益天线",
+      "description": "顶部 LGA-1 朝向自旋轴的 −Z 方向。另一副 LGA-2 在靠近太阳的飞越阶段提供相反方向的链路。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
     },
     {
       "id": "service",
-      "name": "放射性同位素电源",
-      "description": "两台 RTG 把放射性衰变热转换为电力，安装于自旋部分的侧向支架。1995 公报列发射时总电功率约 570 W；输出随时间变化，不能把该数值用于整个任务。电源同时是热源，研究热环境时应分别记录发电功率和排散热量。",
+      "name": "分居两侧的电源",
+      "description": "两台 GPHS 放射性同位素热电机各有独立支架，随主平台自旋。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf#page=42"
+    },
+    {
+      "id": "particles",
+      "name": "三米科学臂",
+      "description": "距自旋轴约三米处，科学臂接续更长的磁强计格架。较靠里的探头随平台扫过周围粒子环境。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+    },
+    {
+      "id": "mag",
+      "name": "两个磁强计测头",
+      "description": "沿科学臂向外找，内外探头分别距自旋轴 6.87 m 和 11.03 m。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-pos-6-moon-traj-jup-coords-v1.0/gomw_5001/document/mag/mag.pdf#page=7"
+    },
+    {
+      "id": "pws",
+      "name": "杆端电偶极天线",
+      "description": "距机体约 10.6 m 处装有 6.6 m 尖端间距的直偶极。它与磁强计伸杆、自旋轴都垂直。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-mag-3-rdr-magspheric-survey-v1.0/gomw_5001/document/pws/ssr/pws.pdf#page=4"
+    },
+    {
+      "id": "coils",
+      "name": "馈源上的磁搜索线圈",
+      "description": "PWS 的电天线在长杆外端，磁搜索线圈却在高增益天线的馈源结构上。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-mag-3-rdr-magspheric-survey-v1.0/gomw_5001/document/pws/ssr/pws.pdf#page=4"
+    },
+    {
+      "id": "tank",
+      "name": "四个推进剂贮箱与两只氦瓶",
+      "description": "两只燃料箱、两只氧化剂箱和两只增压气瓶围绕中心推力结构布置。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+    },
+    {
+      "id": "propulsion",
+      "name": "双悬臂小推力器",
+      "description": "两根短悬臂各有六台 10 N 级推力器，负责指向、自旋调整和机动。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+    },
+    {
+      "id": "engine",
+      "name": "被探测器挡住的主喷口",
+      "description": "释放前，400 N 主发动机的喷口正对大气探测器。探测器移开后才具备首次点火条件。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/critical-galileo-engine-firing-scheduled/"
+    },
+    {
+      "id": "stator",
+      "name": "消旋机构与承载环",
+      "description": "相对自旋平台反向转动，使遥感仪器可以维持稳定指向。进入探测器和中继接收天线也装在这一侧。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/go-j-epd-2-redr-rts-scan-avg-v1.0/gomw_5001/catalog/insthost.cat"
+    },
+    {
+      "id": "instruments",
+      "name": "四台遥感仪器共用扫描平台",
+      "description": "消旋端搭载 SSI 固态相机、NIMS 近红外成像光谱仪、UVS 紫外光谱仪和 PPR 光偏振辐射计。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
     },
     {
       "id": "payload",
-      "name": "大气进入探测器",
-      "description": "进入探测器由减速模块与下降模块组成：前者含气动外壳和后盖，后者携带仪器、电池、降落伞及双路 L 波段中继发射机。释放后独立进入木星大气，通过轨道器接收、记录并转发数据。本图仍显示释放前挂载状态，未表现伞展开和热盾分离。",
+      "name": "木星大气进入探测器",
+      "description": "探测器直径约 1.27 m、高约 0.91 m。组合状态下可辨认前部防热外壳和背罩。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf#page=8"
     },
     {
-      "id": "instruments",
-      "name": "遥感与环境载荷",
-      "description": "消旋扫描平台安装 SSI 相机、NIMS 近红外成像光谱仪、UVS 紫外光谱仪和 PPR 光偏振辐射计；自旋部分的场与粒子载荷直接测量周围环境，磁强计借长臂降低平台干扰。两类载荷的指向、采样与数据产品不同，模型内仪器盒不是等效同轴相机。",
+      "id": "rra",
+      "name": "接收探测器信号的天线",
+      "description": "消旋端的小反射面负责接收大气探测器的下行信号。释放探测器后，接收天线仍留在轨道器。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
-    },
-    {
-      "id": "propulsion",
-      "name": "机动与姿控系统",
-      "description": "推进模块含一台 400 N 主发动机和十二台 10 N 推力器，并连接燃料、氧化剂、增压与阀管组件；承担轨道机动及姿态调整。推进模块随主平台自旋，消旋载荷的稳定指向还依赖相对运动控制；图中喷口和储罐位置为功能示意，不能据此生成实飞力矩分配矩阵。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf"
+      "sourceUrl": "https://pds-atmospheres.nmsu.edu/PDS/data/gp_0001/catalog/GPHOST.CAT"
     }
   ]
 }

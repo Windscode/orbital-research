@@ -5,37 +5,119 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "tiangong",
-    "configuration": "2022 年三舱 T 字基本构型 · 保留天和原始太阳翼位置",
-    "reviewedOn": "2026-10-26",
+    "configuration": "2022 年 11 月 3 日梦天转位后 · 天和原位双翼与三舱 T 字基本构型",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重建天和轴向核心与问天、梦天两侧实验舱，取消 ISS 式横贯桁架。",
-      "在实验舱远端布置两对大太阳翼，并补出对接方向、机械臂和外部设备平台。"
+      "依据带尺寸的三舱侧视图划分节点舱、工作段、气闸及资源段。两侧实验舱各自连接到节点舱。",
+      "分别建立问天的人员气闸与梦天的货物气闸，保留后者外层载荷舱的承力路径和两块展开平台。",
+      "六片柔性翼分成两种尺寸。大小机械臂单独显示，按三舱建造顺序拆分附件。"
     ],
     "features": [
       {
-        "title": "三舱 T 字连接",
-        "detail": "天和为主轴，问天和梦天连接在节点舱的两侧。该结构为左右实验舱提供近似对称的布局。",
+        "title": "小柱段与大柱段",
+        "detail": "从节点舱沿主轴看，先是较细的舱体，再过渡到直径 4.2 米的大柱段。识别分段时以图 2 的轮廓为准。",
         "partId": "body",
-        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+        "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
       },
       {
-        "title": "实验舱远端太阳翼",
-        "detail": "两实验舱的太阳翼安装在 T 字横向远端，配合对日定向机构降低相互遮挡；示意角度不代表实际在轨姿态。",
+        "title": "找出两座实验舱的停泊口",
+        "detail": "从天和后端沿前向看，问天在站体右侧，梦天在左侧。两舱先后使用前向对接口，转位后各自停泊在侧面。",
+        "partId": "docking",
+        "sourceUrl": "https://www.cmse.gov.cn/hdjl/bszjhd/bjzl/202301/t20230117_52275.html"
+      },
+      {
+        "title": "后向通道穿过资源舱",
+        "detail": "图 2 的资源舱与后向通道在轴向有重叠。计算天和总长时，不能把两段长度重复相加。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+      },
+      {
+        "title": "天和的两片短翼",
+        "detail": "沿主轴找到两侧翼根，再与实验舱远端的大翼比较。两类太阳翼的展开面积不同，电池片有效面积还需另查。",
         "partId": "solar",
         "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
       },
       {
-        "title": "在轨操作机构",
-        "detail": "大小机械臂支持外部操作；模型以关节和杆件表达其功能链，不推断实际驱动器参数。",
+        "title": "机械臂如何换支点",
+        "detail": "两端都有末端执行器。一端固定后，另一端可到达下一个适配器。折臂姿势只示意这种连接关系。",
         "partId": "frame",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+        "sourceUrl": "https://www.cast.cn/news/7091"
+      },
+      {
+        "title": "问天的工作与备份功能",
+        "detail": "工作舱提供驻留和实验空间。平台系统可备份核心舱的多项管理控制功能，舱外另设专用人员气闸。",
+        "partId": "wentian",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "方形平台中的圆形舱门",
+        "detail": "从对地面识别圆形人员出舱口，侧面可见载荷接口。接口总数表示安装能力，各面位置和占用情况按示意处理。",
+        "partId": "wt-airlock",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "问天尾桁架",
+        "detail": "图 3 给出了资源舱在整段中的位置。对日定向装置位于远端，太阳翼打开后与收拢图中的轮廓不同。",
+        "partId": "wt-resource",
+        "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
+      },
+      {
+        "title": "展开面积与发电面积",
+        "detail": "双翼全部展开后翼展超过 55 米。计算光伏输出时还需有效电池面积、入射角、效率和阴影时间。",
+        "partId": "wt-solar",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "两臂分别安装",
+        "detail": "画面将小臂单独布置在问天外壁，便于比较两臂的长度和关节分布。组合臂作业需要另行对接。",
+        "partId": "wt-arm",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "实验舱为何长短相同而分段不同",
+        "detail": "问天和梦天的总长都是 17.9 米。对照图 3 与图 4，梦天在工作舱和资源舱之间留出了更长的载荷舱段。",
+        "partId": "mengtian",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+      },
+      {
+        "title": "货物从哪里出舱",
+        "detail": "隐藏外层载荷舱可看到内部气闸及方形外门。载荷在封闭气闸内完成隔离和泄压，外门开启后才移交机械臂。",
+        "partId": "mt-airlock",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51364.html"
+      },
+      {
+        "title": "外壳如何容纳另一座舱",
+        "detail": "结构载荷通过外层载荷舱传递。两块展开平台增加可用面积，也给货物出舱口让出空间。",
+        "partId": "mt-platform",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+      },
+      {
+        "title": "识别资源舱起点",
+        "detail": "沿梦天工作舱向外看，先经过载荷舱的弧形承力结构，才到资源舱。不要把内层气闸的末端直接当成舱段分界。",
+        "partId": "mt-resource",
+        "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
+      },
+      {
+        "title": "两副大翼相隔多远",
+        "detail": "两个实验舱朝相反方向延伸，各自尾端的翼根相距约 40 米。该距离与单舱双翼的展开翼展是两个方向的量。",
+        "partId": "mt-solar",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
       }
     ],
     "uncertainties": [
-      "固定展示 2022 年基本构型，未混合后续天和太阳翼转移及来访飞船。",
-      "太阳翼面积、内部设备和推进器安装坐标没有逐件图纸约束。"
+      "基准日期限定三舱的连接关系。模型只展示留轨舱段，未复原同一时刻的飞船、展开进度、机械臂姿势或载荷清单。",
+      "各舱总长与最大直径有公开标注。节点中心、分段边界和支架位置按图估读，接口内部、设备柜和推进器布置作功能示意。",
+      "神舟十六号绕飞照片用于检查翼面分片和轮廓。太阳翼厚度、折痕、带状分区、支杆与朝向都经过简化。"
     ],
     "sources": [
+      {
+        "title": "国家航天局 · 天宫三个舱段的轴向尺寸与主要系统",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+      },
+      {
+        "title": "CMSE · 2022年11月3日T字构型组装完成",
+        "url": "https://www.cmse.gov.cn/xwzx/202211/t20221103_51224.html"
+      },
       {
         "title": "中国载人航天 · 三舱 T 字构型与实验舱布置",
         "url": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
@@ -45,53 +127,172 @@
         "url": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
       },
       {
-        "title": "国家航天局 · 天宫空间站的设计与应用前景",
-        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+        "title": "王翔等 · 天宫空间站设计与应用前景，图 1–4",
+        "url": "https://spj.science.org/doi/10.34133/space.0035"
+      },
+      {
+        "title": "中国载人航天工程 · 天和核心舱发射任务",
+        "url": "https://www.cmse.gov.cn/fxrw/kjzthhxcrw/zhxw/202104/t20210429_47774.html"
+      },
+      {
+        "title": "中国载人航天工程 · 问天前向对接与侧向转位",
+        "url": "https://www.cmse.gov.cn/xwzx/202210/t20221010_50908.html"
+      },
+      {
+        "title": "中国载人航天工程 · 建造进展与左右停泊顺序",
+        "url": "https://www.cmse.gov.cn/hdjl/bszjhd/bjzl/202301/t20230117_52275.html"
+      },
+      {
+        "title": "中国载人航天工程 · 问天气闸、柔性翼与小机械臂",
+        "url": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "航天科技集团五院罗文成 · 问天出舱口朝向与用途",
+        "url": "https://www.12371.cn/2022/07/26/ARTI1658791456857461.shtml"
+      },
+      {
+        "title": "中国载人航天工程 · 梦天货物气闸与载荷转移机构",
+        "url": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51364.html"
+      },
+      {
+        "title": "北京日报 · 梦天货物气闸双门与对地出口",
+        "url": "https://xinwen.bjd.com.cn/content/s63619f51e4b01802174581e8.html"
+      },
+      {
+        "title": "中国空间技术研究院 · 王翔谈双自由度太阳翼设计",
+        "url": "https://www.cast.cn/news/7701"
+      },
+      {
+        "title": "中国航天科技集团 · 问天发射与五院 T 字构型示意图",
+        "url": "https://www.spacechina.com/n25/n2014789/n2414549/c3584392/content.html"
+      },
+      {
+        "title": "中国载人航天工程 · 大机械臂尺度与末端捕获",
+        "url": "https://www.cmse.gov.cn/xwzx/202401/t20240108_54902.html"
+      },
+      {
+        "title": "《载人航天》 · 空间站机械臂一体化关节设计与试验验证",
+        "url": "https://www.cmse.gov.cn/dmt/cbw/zrht/2022nian/2022dwq/202302/t20230224_52842.html"
+      },
+      {
+        "title": "中国空间技术研究院 · 大机械臂关节与爬行原理",
+        "url": "https://www.cast.cn/news/7091"
+      },
+      {
+        "title": "中国载人航天工程 · 神舟十六号绕飞全貌照片",
+        "url": "https://www.cmse.gov.cn/dmt/tj/tkyxz/202311/t20231127_54719.html"
+      },
+      {
+        "title": "中国载人航天工程 · 舱外巡检中的翼面和暴露平台",
+        "url": "https://www.cmse.gov.cn/xwzx/202306/t20230608_53862.html"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "天和核心舱",
-      "description": "空间站管理控制中心，承载生活与部分实验功能。",
+      "name": "天和 · 生活控制舱",
+      "description": "小柱段靠近节点舱，经锥形过渡接入大柱段。生活控制舱承担管理、控制和居住功能。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/zhxw/202105/t20210507_47814.html"
-    },
-    {
-      "id": "instruments",
-      "name": "问天与梦天实验舱",
-      "description": "提供科学实验和相应支持能力。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/zhxw/202105/t20210507_47814.html"
-    },
-    {
-      "id": "solar",
-      "name": "柔性太阳翼",
-      "description": "提供长期任务能源，模型未复刻每块电池片。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/zhxw/202105/t20210507_47814.html"
+      "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
     },
     {
       "id": "docking",
-      "name": "对接与停泊接口",
-      "description": "连接实验舱、神舟及天舟等飞行器。",
+      "name": "天和 · 节点舱",
+      "description": "前向、径向对接口接纳来访飞行器。左右停泊口连接两座实验舱，对天一侧设人员出舱口。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/zhxw/202105/t20210507_47814.html"
+      "sourceUrl": "https://www.cmse.gov.cn/hdjl/bszjhd/bjzl/202301/t20230117_52275.html"
     },
     {
       "id": "propulsion",
-      "name": "姿态与轨道支持",
-      "description": "公开功能包含喷气控制、控制力矩陀螺及电推进；位置简化。",
+      "name": "天和 · 资源舱与后向口",
+      "description": "尾段中央的后向通道穿过资源舱，连接后向对接口。周围喷口和环形通道仅表示推进功能。",
       "evidence": "工程示意",
       "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
     },
     {
+      "id": "solar",
+      "name": "天和 · 原位柔性太阳翼",
+      "description": "成对布置在天和两侧。每片展开面积为 67 平方米，模型采用三舱建造阶段的安装位置。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
+    },
+    {
       "id": "frame",
-      "name": "机械臂与外部设施",
-      "description": "支持在轨操作，关节与附件仅按功能示意。",
+      "name": "天和 · 大机械臂",
+      "description": "两根臂杆连接七个关节，肩部和腕部各有三个关节，肘部有一个。两端均可与舱外目标适配器连接。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cast.cn/news/7091"
+    },
+    {
+      "id": "wentian",
+      "name": "问天 · 工作舱",
+      "description": "支持科学实验、航天员驻留和平台功能备份。靠近节点舱的一端保留对接与转位装置的外形。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+    },
+    {
+      "id": "wt-airlock",
+      "name": "问天 · 人员气闸舱",
+      "description": "圆柱形气闸外部设方形暴露平台。对地一侧的圆形出舱口直径 1 米，平台共设 22 个标准载荷接口。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+    },
+    {
+      "id": "wt-resource",
+      "name": "问天 · 资源舱与尾桁架",
+      "description": "气闸舱之后是锥形资源段和支撑对日定向装置的尾部桁架。支杆、隔热层与设备盒按图估读。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+      "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
+    },
+    {
+      "id": "wt-solar",
+      "name": "问天 · 双自由度太阳翼",
+      "description": "两片大翼共用尾端转动机构。公开的单翼展开面积为 138 平方米，有效发电面积约 110 平方米。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+    },
+    {
+      "id": "wt-arm",
+      "name": "问天 · 小机械臂",
+      "description": "约 5 米级，具备 7 个自由度，可操作中小型设备，也可与大机械臂组合使用。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+    },
+    {
+      "id": "mengtian",
+      "name": "梦天 · 工作舱",
+      "description": "梦天的密封工作舱连接货物气闸和外层载荷舱。微重力物理实验设施在舱内工作。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+    },
+    {
+      "id": "mt-airlock",
+      "name": "梦天 · 货物气闸舱",
+      "description": "内门通往工作舱，外门向舱外开。载荷转移机构在气闸里改变输送方向，两道舱门不能同时开启。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51364.html"
+    },
+    {
+      "id": "mt-platform",
+      "name": "梦天 · 载荷舱与暴露平台",
+      "description": "非密封载荷舱环绕货物气闸，承担前后舱段间的结构连接。对天面与对地面各有一块展开式暴露平台。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+    },
+    {
+      "id": "mt-resource",
+      "name": "梦天 · 资源舱与尾桁架",
+      "description": "尾段连接载荷舱与太阳翼定向装置。按公开侧视图保留锥段和开放式支撑结构。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
+    },
+    {
+      "id": "mt-solar",
+      "name": "梦天 · 双自由度太阳翼",
+      "description": "单翼展开面积为 138 平方米。两片翼面分列尾端机构两侧，转角用于展示铰接关系。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
     }
   ]
 }

@@ -5,36 +5,67 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "apollo-csm",
-    "configuration": "Apollo 11 型指令服务舱组合；无逃逸塔与登月舱",
-    "reviewedOn": "2026-10-29",
+    "configuration": "阿波罗 11 号 · 哥伦比亚号 CSM-107，1969 年 7 月 20 日月轨分离后，探杆在位",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重做 CM 锥体、SM 圆筒与大喷管的相对比例",
-      "补充服务舱散热分区、四组姿控附件和四面高增益天线",
-      "按 Apollo 11 的 CSM-107 资料修正构型来源；本轮未重建该型号几何"
+      "采用操作数据册的对接面、姿控组件和服务推进系统轴向站位。飞行器包含反光热控外覆层、三张座椅和五扇舷窗。",
+      "按六个不等宽扇区重排服务舱，使用表 4.1-1 的贮箱横向坐标。保留电源、氧氢供应与中央增压系统。",
+      "分开 SM 的四组 16 台姿控推力器与 CM 的 12 台再入姿控推力器。对接探杆和 S 波段天线按月轨构型显示。"
     ],
     "features": [
       {
-        "title": "CM / SM 分界",
-        "detail": "锥形 CM 与圆筒 SM 分组，热盾位于两者之间；返回时仅 CM 再入。",
+        "title": "从舱门向两侧数五扇窗",
+        "detail": "中央圆窗装在侧舱门上。两侧的方窗方便观察与摄影，更靠近前端的三角窗供交会时向前看。内部仍保留三张座椅。",
         "partId": "crew",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf#page=90"
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
       },
       {
-        "title": "推进与服务设备",
-        "detail": "SPS 喷管位于服务舱尾部，推进剂功能块位于服务舱内部。",
+        "title": "分清捕获与锁紧",
+        "detail": "探头有三个捕获锁舌。沿探杆向下看，对接环周边另有 12 个自动锁闩。两处承担不同阶段的连接任务。",
+        "partId": "docking",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+      },
+      {
+        "title": "找到两种散热器",
+        "detail": "紧靠指令舱的窄环上，八块电源散热板与检修面板交替。服务舱后段的两块大弧面属于环境控制系统。",
+        "partId": "service",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
+      },
+      {
+        "title": "在没有太阳翼的飞船里找电源",
+        "detail": "切到内部，三个圆筒形燃料电池下方是两只并排的氧罐和两只上下叠放的氢罐。四只更大的长贮箱服务于主发动机。",
+        "partId": "equipment",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/Apollo%20Operations%20Handbook%20Block%20II%20Spacecraft%20Volume%201%20Jan%201970.pdf"
+      },
+      {
+        "title": "检查四个十字形喷口组",
+        "detail": "以热盾基准为起点，四组服务舱姿控组件处于同一轴向站位 958.97 in。隔开 90° 后，仍有相对机体坐标轴的安装偏角。",
+        "partId": "sm-rcs",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+      },
+      {
+        "title": "主机为何略微偏斜",
+        "detail": "图 2-9 对推力在两坐标面内的投影标出 0.95° 与 −2.15° 参考偏置。喷管指向排气侧，图示不代表某次点火时的摆角。",
         "partId": "propulsion",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf#page=90"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
       },
       {
-        "title": "对接与通信附件",
-        "detail": "前部对接探针和侧后方天线组件按公开照片表达，不把它们做成对称太阳翼。",
+        "title": "用分离照片对照天线位置",
+        "detail": "从对接端看向指令舱，转动模型直到舱门圆窗在上方。四面反射器出现在舱体轮廓右下方，与 AS11-37-5445 对照。",
         "partId": "antenna",
         "sourceUrl": "https://science.nasa.gov/resource/apollo-11-command-and-service-modules/"
+      },
+      {
+        "title": "分离后还剩哪些喷口",
+        "detail": "指令舱姿控发动机埋在舱内。两处开口在前舱，十处在后舱。服务舱连同外置的四组姿控组件一起分离。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
       }
     ],
     "uncertainties": [
-      "Apollo 各 Block 与任务设备存在差异，照片约束只用于总体外观。",
-      "SM 扇区分配、管路及热盾真实叠层没有逐项还原。"
+      "阿波罗 11 号资料列出的两舱高度与 H 系列参考册有差别，测量端点没有完全核清。组装时用共同轴向站位，不将两份资料的高度混加。",
+      "操作数据册和 Block II 手册含阿波罗 11 号之后的修订。分区与主要设备经任务资料交叉核对，外覆层接缝、隔板、管路、座椅及锁闩均有简化。",
+      "主机按手册零指令参考方向显示。探杆伸出量与天线指向为图读示意。机组共有三人，此时只有迈克尔·柯林斯留在指令舱。"
     ],
     "sources": [
       {
@@ -44,6 +75,22 @@
       {
         "title": "NASA · Apollo 11 指令服务舱照片",
         "url": "https://science.nasa.gov/resource/apollo-11-command-and-service-modules/"
+      },
+      {
+        "title": "NASA · CSM/LM 操作数据册 III，图 2-2 至 2-10、表 4.1-1",
+        "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+      },
+      {
+        "title": "北美罗克韦尔与 NASA · Apollo Spacecraft News Reference，H 系列参考册（ibiblio 存档）",
+        "url": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
+      },
+      {
+        "title": "NASA · Block II 操作手册第一卷，1970 年 1 月修订版（ibiblio 存档）",
+        "url": "https://www.ibiblio.org/apollo/Documents/Apollo%20Operations%20Handbook%20Block%20II%20Spacecraft%20Volume%201%20Jan%201970.pdf"
+      },
+      {
+        "title": "NASA · Apollo 11 Press Kit，1969-07-06，印刷第 86–93 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
       }
     ]
   },
@@ -51,44 +98,58 @@
     {
       "id": "crew",
       "name": "指令舱 CM",
-      "description": "容纳乘员，并作为地球再入返回舱。",
+      "description": "指令舱容纳三人。统一舱门有一扇观察窗，另有两扇侧窗和两扇前向交会窗。前舱容纳降落伞与对接通道。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/spacecraft.html"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
     },
     {
       "id": "service",
       "name": "服务舱 SM",
-      "description": "承载推进、供电和主要消耗品。",
+      "description": "六道径向隔板围绕中央通道形成六个扇区，扇区宽度依次为 50°、70°、60°、50°、70°、60°。第 1 扇区在该任务中基本空置。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/spacecraft.html"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
     },
     {
       "id": "propulsion",
-      "name": "服务推进系统",
-      "description": "支持月球轨道进入及返回等轨道机动。",
+      "name": "服务推进系统 SPS",
+      "description": "服务推进系统用于月球入轨、返回地球等较大轨道机动。主发动机可摆动，图示喷管按零指令参考轴安装。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/spacecraft.html"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
     },
     {
       "id": "heatshield",
-      "name": "指令舱热盾",
-      "description": "返回时的主要热防护结构。",
+      "name": "指令舱热盾与姿控",
+      "description": "指令舱带走钝形后热盾与自身的两套姿控系统。分离还会改变质量、惯量和电源边界，单独隐藏服务舱不会更新数值研究的工况。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/spacecraft.html"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
     },
     {
       "id": "docking",
-      "name": "探针与对接接口",
-      "description": "支持与登月舱组合飞行。",
+      "name": "探杆与对接环",
+      "description": "指令舱一侧装探杆，登月舱一侧装锥套。确认 12 个自动锁闩接合后，乘组可移开探杆和锥套，清空通道。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/spacecraft.html"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
     },
     {
       "id": "antenna",
       "name": "通信天线",
-      "description": "支持地月链路，位置按公开照片简化。",
+      "description": "四面抛物面反射器围绕中央宽波束喇叭，安装在服务舱尾部的活动支架上。指令舱另有全向天线。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/spacecraft.html"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
+    },
+    {
+      "id": "sm-rcs",
+      "name": "服务舱姿控 SM RCS",
+      "description": "四组姿控组件沿服务舱周向相隔 90°，每组各有四台小发动机、燃料与氧化剂贮箱和氦瓶，承担姿态机动与小幅平移。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+    },
+    {
+      "id": "equipment",
+      "name": "贮箱与燃料电池",
+      "description": "四只主推进剂贮箱环绕中央氦瓶与主机。燃料电池使用氧、氢发电并产水。分离后，指令舱使用自身银锌电池。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
     }
   ]
 }

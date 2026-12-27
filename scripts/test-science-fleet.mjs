@@ -96,5 +96,5 @@ for (const built of flight.values()) {
   built.materials.forEach((mat) => mat.dispose())
 }
 console.log(
-  'PASS: six science spacecraft, 41 detachable assemblies, four definition-matched deployed spans, sampler length, MAG sensor baselines, Kepler focal plane and SEIS enclosure.',
+  `PASS: six science spacecraft, ${[...flight.values()].reduce((n, m) => n + m.parts.length, 0)} detachable assemblies, four definition-matched deployed spans, sampler length, MAG sensor baselines, Kepler focal plane and SEIS enclosure.`,
 )

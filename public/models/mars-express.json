@@ -5,52 +5,127 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "mars-express",
-    "configuration": "火星轨道科学观测 · 两根偶极臂与单极接收臂全部展开",
-    "reviewedOn": "2026-12-03",
+    "configuration": "2005 年 6 月 19 日雷达展开构型，另可观察展杆前和两根长臂就位的阶段。",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "保留两根长臂的实际长度、单极子、独立的通信天线和九行推扫相机。"
+      "用机械坐标系、结构参考点和两翼遥测角约束仪器朝向，太阳翼细分至每侧四块板。",
+      "分开收纳匣、两根 20 米长臂与 7 米接收臂。端点由各自安装基准量起。",
+      "区分线阵扫描器、SRC 面阵、三块焦平面基板，并将高增益天线、两台星敏感器和独立光谱仪分组。"
     ],
     "features": [
       {
-        "title": "遥感平台",
-        "detail": "铝蜂窝夹层机体支承相机、天线与两翼。取景时机身对准火星，回传时又需把固定天线转向地球。",
+        "title": "承力框架与科学甲板",
+        "detail": "上层科学甲板留有小猎犬 2 号释放后的安装环。底部圆环连接过运载器，标记机械坐标原点。",
         "partId": "bus",
-        "sourceUrl": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/fk/MEX_V16.TF"
       },
       {
-        "title": "两翼光伏阵列",
-        "detail": "该平台的硅电池翼总面积为 11.42 m²，ESA 给出远日点输出仍超过 500 W。阴影段依靠蓄电池。",
+        "title": "主发动机与四对喷口",
+        "detail": "中央 400 N 主发动机帮助进入火星轨道，达到工作轨道后停用。四角各两台 10 N 推力器，负责小幅轨道修正和角动量卸载。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "title": "两个 270 升贮箱",
+        "detail": "用同容积球体比较两只贮箱占用的空间。箱体外形、抱箍与管路示意布置。",
+        "partId": "tanks",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "title": "双星敏感器与四轮",
+        "detail": "两只外伸遮光筒朝不同星区，筒轴沿坐标系核校准。内部的四个飞轮用于姿态控制，轮轴布置为示意。",
+        "partId": "adcs",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+      },
+      {
+        "title": "双翼转轴与八块翼板",
+        "detail": "两侧各有一副支架和四块翼板。电池面法向取自 2005 年 6 月 19 日 12:00 UTC 的转角遥测，电池分组与背筋为示意。",
         "partId": "solar",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ck/MEX_SA_2005_V0002.BC"
       },
       {
-        "title": "对地通信反射面",
-        "detail": "1.6 m 反射面装在机身侧面。长杆负责科学雷达测量，圆盘把已存入机载存储器的结果送往地球。",
+        "title": "固定式高增益天线",
+        "detail": "任务团队给出口径 1.65 m。馈源朝向三脚架上的副反射面。对地通信通常需要整器转向，盘面也用于无线电科学。",
         "partId": "hga",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft"
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-024-01059-0"
       },
       {
-        "title": "MARSIS 两根 20 m 偶极臂",
-        "detail": "两支长臂沿相反方向展开。图中保留真实臂长与平台边长的比例，细杆直径为屏幕辨识略有放大。",
+        "title": "中继与低增益天线",
+        "detail": "甲板上的两片圆形贴片用于火星地面通信。机体上下两端另有低增益天线，可在高增益盘未指向地球时提供低速通信。",
+        "partId": "relay",
+        "sourceUrl": "https://sci.esa.int/documents/34439/36575/1567254647894-mars_express_model_kit.pdf#page=12"
+      },
+      {
+        "title": "雷达收纳匣",
+        "detail": "两根长臂和一根短臂折入侧壁长匣。三种构型均保留匣体，只比较伸出的天线，略去内部压紧件和匣门动作。",
+        "partId": "radar-box",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20020050182/downloads/20020050182.pdf#page=199"
+      },
+      {
+        "title": "两个 20 米偶极臂",
+        "detail": "两段长臂共同收发低频雷达信号。第一臂展开时有一节未锁紧，飞控团队让太阳照热冷侧后才完成部署。",
         "partId": "marsis-dipole",
-        "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/first-marsis-boom-successfully-deployed"
       },
       {
-        "title": "7 m 单极接收臂",
-        "detail": "第三支杆件垂直于两根偶极臂，沿星下轴向机背伸出。单极天线在此轴线上有方向性零点，接收偏离星下点的返波，为排查地形杂波提供独立观测。",
+        "title": "7 米接收单极臂",
+        "detail": "单极臂与偶极臂垂直，沿背离科学甲板的方向伸出。地下探测模式可利用这一接收通道识别侧向地表杂波。",
         "partId": "marsis-monopole",
         "sourceUrl": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10"
       },
       {
-        "title": "HRSC 立体推扫相机",
-        "detail": "同一地物先后穿过前视、正下视与后视等不同线阵。拆开机身可见九条探测线；成图时需把它们按各自成像时刻配准。",
+        "title": "HRSC 线阵扫描镜头",
+        "detail": "矩形遮光罩内的 175 mm 镜头把不同观察方向投到九条线阵。它们扫过同一目标的先后顺序还取决于机身转动。",
         "partId": "hrsc",
-        "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works"
+        "sourceUrl": "https://sci.esa.int/documents/33745/35957/1567253672047-NeukemWeb.pdf#page=8"
+      },
+      {
+        "title": "SRC 高分辨率相机",
+        "detail": "圆形折反射镜筒与扫描器并排。独立面阵一次取得一帧窄视场影像，不能把它算作第十条线阵。",
+        "partId": "hrsc-src",
+        "sourceUrl": "https://sci.esa.int/documents/33745/35957/1567253672047-NeukemWeb.pdf#page=8"
+      },
+      {
+        "title": "三块基板与九条线阵",
+        "detail": "每板三条。线阵位置由仪器核的中心视线按焦平面反向布置，每条有效感光长度按 5184 × 7 μm 计算。线宽放大以便区分。",
+        "partId": "hrsc-ccd",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_HRSC_V09.TI"
+      },
+      {
+        "title": "OMEGA 成像光谱仪",
+        "detail": "可见与红外通道用光谱特征辨认矿物和冰。窗口排布为示意，视线按仪器坐标放置。",
+        "partId": "omega",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/mars-express/mars-express-orbiter-instruments"
+      },
+      {
+        "title": "行星傅里叶光谱仪",
+        "detail": "长波与短波通道共同观测大气和地表的红外辐射。此处固定在正视档，省略扫描与冷空定标机构。",
+        "partId": "pfs",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_PFS_V06.TI"
+      },
+      {
+        "title": "紫外与红外光谱仪",
+        "detail": "除面向火星的通道外，侧面还有太阳掩星视线。太阳落到火星边缘后，穿过大气的光带有吸收信息。",
+        "partId": "spicam",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_SPICAM_V03.TI"
+      },
+      {
+        "title": "监视相机",
+        "detail": "小型广角相机的轴线相对科学甲板法向偏转约 18.7°。它最初用于监视小猎犬 2 号分离，后来参与火星观测。",
+        "partId": "vmc",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_VMC_V04.TI"
+      },
+      {
+        "title": "ASPERA-3 两个单元",
+        "detail": "甲板一角的主单元与底部离子质量分析器分开安装。仪器联合研究离子、电子和高能中性原子，扫描机构姿态为示意。",
+        "partId": "aspera",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/spk/MEX_ASPERA_STRUCT_V12.BSP"
       }
     ],
     "uncertainties": [
-      "杆件半径和几何接头为有限屏幕分辨率下的识别示意，杆端可因视角而重叠。",
-      "太阳翼展示为平展姿态，每次观测的入射角、光照与机体指向需要对应时刻的姿态档案。"
+      "结构草案给出的翼根侧别与坐标系核相反，采用偏置绝对值和翼架局部朝外方向。太阳翼转角只对应 2005 年 6 月 19 日 12:00 UTC，不对应 2026 年拍摄历元。",
+      "两根长臂各 20 米，草案中的两处安装点相隔约 1.4 米。模型雷达尖端间距约 41.4 米，不能据此把任务资料中的 40 米导体总长改写成精测端距。",
+      "机身形状核中的天线侧别和杆长与部分资料不一致。优先采用坐标系核和实际部署报告。贮箱、内部支架、滤光片、焦平面线宽、雷达接头与镜筒细节为示意。"
     ],
     "sources": [
       {
@@ -92,50 +167,210 @@
       {
         "title": "ESA 原始三维外观 · 火星快车",
         "url": "https://scifleet.esa.int/downloads/mars_express/mars_express.obj"
+      },
+      {
+        "title": "ESA · Topographic map of Tharsis Tholus on Mars",
+        "url": "https://www.esa.int/media/about-us/directorates/science/space-science/topographic-map-of-tharsis-tholus-on-mars"
+      },
+      {
+        "title": "ESA 飞控团队 · 约 12 米翼展及平台外形",
+        "url": "https://www.esa.int/Enabling_Support/Operations/Mars_Express_operations"
+      },
+      {
+        "title": "任务团队 · Mars Express 20 年运行回顾，数传天线与平台",
+        "url": "https://link.springer.com/article/10.1007/s11214-024-01059-0"
+      },
+      {
+        "title": "ESA · 第一根雷达臂的 13 节与加热解锁",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/first-marsis-boom-successfully-deployed"
+      },
+      {
+        "title": "Astro Aerospace · MARSIS 展开机构、杆径与收纳匣，印刷页 183–190",
+        "url": "https://ntrs.nasa.gov/api/citations/20020050182/downloads/20020050182.pdf#page=199"
+      },
+      {
+        "title": "HRSC 团队 · 飞行相机图 5 与参数表 1",
+        "url": "https://sci.esa.int/documents/33745/35957/1567253672047-NeukemWeb.pdf#page=8"
+      },
+      {
+        "title": "ESA · 火星快车结构说明，馈源、三脚架与贴片天线",
+        "url": "https://sci.esa.int/documents/34439/36575/1567254647894-mars_express_model_kit.pdf#page=12"
+      },
+      {
+        "title": "ESA · 环绕器科学仪器与观测任务",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/mars-express/mars-express-orbiter-instruments"
+      },
+      {
+        "title": "柏林自由大学 · 塔尔西斯丘影像处理、三圈数据与署名",
+        "url": "https://www.geo.fu-berlin.de/en/geol/fachrichtungen/planet/presse/2026_TharsisTholus/_content/faq_info/index.html"
+      },
+      {
+        "title": "ESA SPICE · MEX_V16，机械轴、太阳翼坐标与仪器视线",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/fk/MEX_V16.TF"
+      },
+      {
+        "title": "ESA SPICE · MEX_STRUCT_V01，结构参考点草案",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/spk/MEX_STRUCT_V01.BSP"
+      },
+      {
+        "title": "ESA SPICE · 2005 年太阳翼姿态遥测",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ck/MEX_SA_2005_V0002.BC"
+      },
+      {
+        "title": "ESA SPICE · MEX_SA+Y，四块板的外缘",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/dsk/MEX_SC_SAPY_V02.BDS"
+      },
+      {
+        "title": "ESA SPICE · MEX_SA−Y，四块板的外缘",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/dsk/MEX_SC_SAMY_V02.BDS"
+      },
+      {
+        "title": "ESA SPICE · HRSC V09，线阵角点与 SRC 焦距",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_HRSC_V09.TI"
+      },
+      {
+        "title": "ESA SPICE · ASPERA-3 主单元与离子分析器安装点",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/spk/MEX_ASPERA_STRUCT_V12.BSP"
+      },
+      {
+        "title": "ESA SPICE · VMC V04，监视相机视线",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_VMC_V04.TI"
+      },
+      {
+        "title": "ESA SPICE · SPICAM 星掩、日掩及正视通道",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_SPICAM_V03.TI"
+      },
+      {
+        "title": "ESA SPICE · PFS 长短波与扫描方位",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_PFS_V06.TI"
       }
     ]
   },
   "parts": [
     {
       "id": "bus",
-      "name": "遥感平台",
-      "description": "铝蜂窝夹层机体支承相机、天线与两翼。取景时机身对准火星，回传时又需把固定天线转向地球。",
-      "sourceUrl": "https://blogs.esa.int/mex/2014/02/14/why-orienting-our-spacecraft-is-the-heart-of-the-challenge/",
+      "name": "承力框架与科学甲板",
+      "description": "上层科学甲板留有小猎犬 2 号释放后的安装环。底部圆环连接过运载器，标记机械坐标原点。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/fk/MEX_V16.TF",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "propulsion",
+      "name": "主发动机与四对喷口",
+      "description": "中央 400 N 主发动机帮助进入火星轨道，达到工作轨道后停用。四角各两台 10 N 推力器，负责小幅轨道修正和角动量卸载。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tanks",
+      "name": "两个 270 升贮箱",
+      "description": "用同容积球体比较两只贮箱占用的空间。箱体外形、抱箍与管路示意布置。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "adcs",
+      "name": "双星敏感器与四轮",
+      "description": "两只外伸遮光筒朝不同星区，筒轴沿坐标系核校准。内部的四个飞轮用于姿态控制，轮轴布置为示意。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
       "evidence": "公开结构"
     },
     {
       "id": "solar",
-      "name": "两翼光伏阵列",
-      "description": "该平台的硅电池翼总面积为 11.42 m²，ESA 给出远日点输出仍超过 500 W。阴影段依靠蓄电池。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+      "name": "双翼转轴与八块翼板",
+      "description": "两侧各有一副支架和四块翼板。电池面法向取自 2005 年 6 月 19 日 12:00 UTC 的转角遥测，电池分组与背筋为示意。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ck/MEX_SA_2005_V0002.BC",
       "evidence": "公开结构"
     },
     {
       "id": "hga",
-      "name": "对地通信反射面",
-      "description": "1.6 m 反射面装在机身侧面。长杆负责科学雷达测量，圆盘把已存入机载存储器的结果送往地球。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/The_spacecraft",
+      "name": "固定式高增益天线",
+      "description": "任务团队给出口径 1.65 m。馈源朝向三脚架上的副反射面。对地通信通常需要整器转向，盘面也用于无线电科学。",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-024-01059-0",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "relay",
+      "name": "中继与低增益天线",
+      "description": "甲板上的两片圆形贴片用于火星地面通信。机体上下两端另有低增益天线，可在高增益盘未指向地球时提供低速通信。",
+      "sourceUrl": "https://sci.esa.int/documents/34439/36575/1567254647894-mars_express_model_kit.pdf#page=12",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "radar-box",
+      "name": "雷达收纳匣",
+      "description": "两根长臂和一根短臂折入侧壁长匣。三种构型均保留匣体，只比较伸出的天线，略去内部压紧件和匣门动作。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20020050182/downloads/20020050182.pdf#page=199",
       "evidence": "公开结构"
     },
     {
       "id": "marsis-dipole",
-      "name": "MARSIS 两根 20 m 偶极臂",
-      "description": "两支长臂沿相反方向展开。图中保留真实臂长与平台边长的比例，细杆直径为屏幕辨识略有放大。",
-      "sourceUrl": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work",
+      "name": "两个 20 米偶极臂",
+      "description": "两段长臂共同收发低频雷达信号。第一臂展开时有一节未锁紧，飞控团队让太阳照热冷侧后才完成部署。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/first-marsis-boom-successfully-deployed",
       "evidence": "公开结构"
     },
     {
       "id": "marsis-monopole",
-      "name": "7 m 单极接收臂",
-      "description": "第三支杆件垂直于两根偶极臂，沿星下轴向机背伸出。单极天线在此轴线上有方向性零点，接收偏离星下点的返波，为排查地形杂波提供独立观测。",
+      "name": "7 米接收单极臂",
+      "description": "单极臂与偶极臂垂直，沿背离科学甲板的方向伸出。地下探测模式可利用这一接收通道识别侧向地表杂波。",
       "sourceUrl": "https://space.physics.uiowa.edu/plasma-wave/marsx/Gurnett_etal_GRL_2015/VOLUME/DOCUMENT/MARSIS_EAICD_AIS_L2.PDF#page=10",
       "evidence": "公开结构"
     },
     {
       "id": "hrsc",
-      "name": "HRSC 立体推扫相机",
-      "description": "同一地物先后穿过前视、正下视与后视等不同线阵。拆开机身可见九条探测线；成图时需把它们按各自成像时刻配准。",
-      "sourceUrl": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/how-hrsc-works",
+      "name": "HRSC 线阵扫描镜头",
+      "description": "矩形遮光罩内的 175 mm 镜头把不同观察方向投到九条线阵。它们扫过同一目标的先后顺序还取决于机身转动。",
+      "sourceUrl": "https://sci.esa.int/documents/33745/35957/1567253672047-NeukemWeb.pdf#page=8",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hrsc-src",
+      "name": "SRC 高分辨率相机",
+      "description": "圆形折反射镜筒与扫描器并排。独立面阵一次取得一帧窄视场影像，不能把它算作第十条线阵。",
+      "sourceUrl": "https://sci.esa.int/documents/33745/35957/1567253672047-NeukemWeb.pdf#page=8",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hrsc-ccd",
+      "name": "三块基板与九条线阵",
+      "description": "每板三条。线阵位置由仪器核的中心视线按焦平面反向布置，每条有效感光长度按 5184 × 7 μm 计算。线宽放大以便区分。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_HRSC_V09.TI",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "omega",
+      "name": "OMEGA 成像光谱仪",
+      "description": "可见与红外通道用光谱特征辨认矿物和冰。窗口排布为示意，视线按仪器坐标放置。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/mars-express/mars-express-orbiter-instruments",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "pfs",
+      "name": "行星傅里叶光谱仪",
+      "description": "长波与短波通道共同观测大气和地表的红外辐射。此处固定在正视档，省略扫描与冷空定标机构。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_PFS_V06.TI",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "spicam",
+      "name": "紫外与红外光谱仪",
+      "description": "除面向火星的通道外，侧面还有太阳掩星视线。太阳落到火星边缘后，穿过大气的光带有吸收信息。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_SPICAM_V03.TI",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vmc",
+      "name": "监视相机",
+      "description": "小型广角相机的轴线相对科学甲板法向偏转约 18.7°。它最初用于监视小猎犬 2 号分离，后来参与火星观测。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/ik/MEX_VMC_V04.TI",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "aspera",
+      "name": "ASPERA-3 两个单元",
+      "description": "甲板一角的主单元与底部离子质量分析器分开安装。仪器联合研究离子、电子和高能中性原子，扫描机构姿态为示意。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/spk/MEX_ASPERA_STRUCT_V12.BSP",
       "evidence": "公开结构"
     }
   ]

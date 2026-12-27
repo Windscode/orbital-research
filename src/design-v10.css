@@ -2,7 +2,6 @@
 .v10-kicker{font:11px/1.6 'Space Grotesk',monospace;letter-spacing:.11em;color:#59718b}
 .v7-hero-context,.v7-start-card p,.v7-news-item p,.v7-site-method p,.v7-archive-grid p,.v7-tools-strip button small,.page-heading>p{color:#526780}
 .v7-editorial-note,.v7-start-card footer>span{color:#60718a;font-size:12px}
-.reader-prose p,.reader-lead{color:#435a73;line-height:1.95}
 .lesson-card p,.resource-card p,.library-card-copy p{color:#4c637c}
 .site-header nav{gap:20px}.site-header nav>a{font-size:12px;white-space:nowrap}
 button,a,input,select,summary{scroll-margin-top:110px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #3673d6;outline-offset:4px}

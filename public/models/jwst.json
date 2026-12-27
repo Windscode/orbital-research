@@ -5,89 +5,356 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "jwst",
-    "configuration": "完全展开观测构型；冷热侧分开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "2022 年 1 月 8 日完成主要展开后的硬件布置。镜面置于标称光学位置，展开锁定、波前配准与科学运行分开记录。",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "复核并保留 18 镜片与五层遮阳膜的专属模型",
-      "补充镜面、热控与支承的逐项资料入口"
+      "采用 STPSF 2.3.1 的 18 段入瞳轮廓和编号。将 108 个角点映射到主镜母面，两侧各三段镜翼可分别查看。",
+      "按公开处方建立主镜、次镜、三镜和精跟踪镜，使用两个 NIRCam 长波参考方向检验 72 条几何光路。",
+      "逐层建立遮阳膜及中央开口，区分六处撑杆、配平片、五处低温散热面、平台与五块折页式太阳阵。"
     ],
     "features": [
       {
-        "title": "18 块分段镜",
-        "detail": "18 块六角镜片组成主镜；色彩提示金镀层，不能推导真实光学面形。",
+        "title": "中央十二段主镜",
+        "detail": "沿光轴看，三类六边形分镜环绕中央开口。背后六支位姿执行器构成并联支撑，另有一支调节曲率。镜片编号与投影多边形对应。",
         "partId": "instruments",
-        "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-mirrors/"
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809"
+      },
+      {
+        "title": "−V2 侧三片镜翼",
+        "detail": "承载 B5、C5、B6。前视图中位于左侧。模型在展开位置保留铰链和背部驱动结构，拆看不表示发射时的折叠姿态。",
+        "partId": "wing-v2-minus",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809"
+      },
+      {
+        "title": "+V2 侧三片镜翼",
+        "detail": "承载 B2、C2、B3。两翼共六片与中央十二片配准后，共同形成主镜入瞳。机械锁定之后仍需光学校准。",
+        "partId": "wing-v2-plus",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809"
+      },
+      {
+        "title": "次镜与三臂支架",
+        "detail": "三臂支架由四根复合材料管构成，上臂分为两段。凸次镜把主镜送来的光束折回中央，在后光学组件入口附近第一次会聚。",
+        "partId": "frame",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809"
+      },
+      {
+        "title": "后光学遮光罩",
+        "detail": "中央深色外罩有真实开口，承接次镜返回的离轴光束。隐藏罩壳可看到三镜与精跟踪镜。罩口轮廓按通光路径简化。",
+        "partId": "aos",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809"
+      },
+      {
+        "title": "离轴三镜与精跟踪镜",
+        "detail": "三镜是从母面上截出的离轴凹面，平面精跟踪镜接近出瞳，负责小角度指向稳定。两者让光束在中央舱内来回折返。",
+        "partId": "aft-optics",
+        "sourceUrl": "https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-telescope"
+      },
+      {
+        "title": "背板与仪器桁架",
+        "detail": "承载主镜中央段、两侧镜翼与后方科学仪器。杆件剖面、铰接点与锁具位置按工程布局近似，中央保留通光空间。",
+        "partId": "backplane",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809"
+      },
+      {
+        "title": "近红外相机 NIRCam",
+        "detail": "两个模块在焦面上分开取光。在仪器入口视图中，A 模块位于 +V2 一侧，B 模块位于 −V2 一侧。图中亮色面用于标记取光位置。",
+        "partId": "nircam",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20160012344"
+      },
+      {
+        "title": "近红外光谱仪 NIRSpec",
+        "detail": "在取光口正面图中位于 NIRCam 的 +V2 一侧。可与两模块成像入口比较，图中略去内部微快门阵列与色散光学。",
+        "partId": "nirspec",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20160012344"
+      },
+      {
+        "title": "中红外仪器 MIRI",
+        "detail": "从 NIRCam 的 −V2 一侧取光。低温制冷管线连接冷端与平台方向，仪器还需要主动制冷。仅靠遮阳板不能满足它的工作温度。",
+        "partId": "miri",
+        "sourceUrl": "https://science.nasa.gov/mission/webb/mid-infrared-instrument-miri/"
+      },
+      {
+        "title": "FGS 与 NIRISS",
+        "detail": "共用组件内布置精细导星和近红外成像无缝光谱功能。低温试验图中可区分 NIRISS 与两个导星入口。",
+        "partId": "niriss",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20160012344"
+      },
+      {
+        "title": "三处顶部与两处后展散热面",
+        "detail": "顶部散热面与后部展开面向深空辐射。下方电子舱使用另一组定向散热结构。模型以安装区域区分热路径，不按图面面积计算散热功率。",
+        "partId": "radiators",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106"
       },
       {
         "title": "五层遮阳膜",
-        "detail": "层间隔与边缘可在拆分中辨识；厚度和间距为展示而夸大。",
+        "detail": "从朝阳的第一层到靠近主镜的第五层，膜面尺寸逐级缩小。层间空隙向边缘张开，热辐射可以从边缘逸向深空。",
         "partId": "heatshield",
         "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-sunshield/"
       },
       {
-        "title": "独立的次镜支撑",
-        "detail": "次镜在外伸支架末端，与主镜背板及展开塔形成不同结构层次。",
-        "partId": "frame",
-        "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-mirrors/"
+        "title": "前后托架、侧向伸杆与撑杆",
+        "detail": "两个纵向托架和两侧伸杆托住六处边缘撑杆。每一层都有独立连接位置。图中线束只标记传力关系，不能用来复原每根张紧索的走向。",
+        "partId": "spreaders",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106"
+      },
+      {
+        "title": "尾端光压配平片",
+        "detail": "尾端被动配平片有助于平衡遮阳板所受太阳光压产生的力矩。它展开后保持固定，不能在轨连续调角。",
+        "partId": "trim",
+        "sourceUrl": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview/"
+      },
+      {
+        "title": "可伸展塔架与隔热套",
+        "detail": "伸展塔架抬起主镜及科学仪器，使其与温暖的平台分离。隔热套包围塔架穿过膜层的位置，线缆仅示意跨越冷热区的路径。",
+        "partId": "tower",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106"
+      },
+      {
+        "title": "热侧航天器平台",
+        "detail": "中央承力锥、接口环、电子设备舱和辐射屏分布在朝阳侧。主镜上方的低温设备与这里的平台电子学采用不同的热设计。",
+        "partId": "body",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106"
+      },
+      {
+        "title": "轨道与姿态推进器",
+        "detail": "两对 SCAT 与八台 MRE-1 分工不同。模型保留类别和数量，喷口角度、贮箱容积和管路均为示意。",
+        "partId": "propulsion",
+        "sourceUrl": "https://science.nasa.gov/mission/webb/spacecraft-bus/"
+      },
+      {
+        "title": "姿态测量和反作用轮",
+        "detail": "三台星敏感器与六个反作用轮布置在平台内外。它们参与整器指向，科学观测时的精细稳定还需 FGS 与精跟踪镜。",
+        "partId": "avionics",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106"
+      },
+      {
+        "title": "五块折页式太阳阵",
+        "detail": "主平台下方只有一条太阳阵。五块板展开后总长约 6 m。电池单元按分区示意，太阳阵与朝另一侧散热的冷端分开。",
+        "partId": "solar",
+        "sourceUrl": "https://www.nasa.gov/solar-system/nasas-webb-powerhouse-solar-array-reconnects-to-the-telescope/"
+      },
+      {
+        "title": "高、中增益通信天线",
+        "detail": "热侧可转动支架上设置通信天线。图中大反射面的口径按 0.6 m 绘制，支架角度与馈源形状未按某一时刻的对地指向标定。",
+        "partId": "antenna",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106"
       }
     ],
     "uncertainties": [
-      "显示的是展开后的结构，不包含折叠运动学与锁止状态。",
-      "膜张力、镜片位姿和科学仪器光学处方未建模。"
+      "模型的标称光轴为 +V1，外露镜面朝向天区。镜面按取整处方采样，仪器入口参考面、遮光罩透孔与支架细节为几何示意。没有复现飞行波前或实际探测器位置。",
+      "第一层遮阳膜按 NASA 给出的 21.197 × 14.162 m 绘制。五层的曲面、褶皱与局部张紧关系按典型间距近似，未求解热变形、接触或展开过程。",
+      "姿态、推进器角度和配平片角度不对应某一观测的遥测值。内部结构主要用于比较仪器方位和热路径，不能反推惯量或在轨温度。"
     ],
     "sources": [
       {
-        "title": "NASA · Webb 的镜面系统",
+        "title": "官方任务 / 技术资料 · JWST · 詹姆斯·韦布空间望远镜",
         "url": "https://science.nasa.gov/mission/webb/webbs-mirrors/"
       },
       {
-        "title": "NASA · Webb 五层遮阳膜",
+        "title": "NASA · MIRI与科学仪器分工",
+        "url": "https://science.nasa.gov/mission/webb/mid-infrared-instrument-miri/"
+      },
+      {
+        "title": "NASA · Webb五层遮阳板与公开包络",
         "url": "https://science.nasa.gov/mission/webb/webbs-sunshield/"
+      },
+      {
+        "title": "NASA · 2022-01-05次镜展开确认",
+        "url": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/"
+      },
+      {
+        "title": "NASA NTRS · McElwain 等 2023，镜片编号、图 2–4 与表 2 四镜处方",
+        "url": "https://ntrs.nasa.gov/citations/20230010809"
+      },
+      {
+        "title": "NASA NTRS · Menzel 等 2023，整机图 4、6、7、9、10、15 及表 3、4",
+        "url": "https://ntrs.nasa.gov/citations/20230009106"
+      },
+      {
+        "title": "NASA NTRS · ISIM 低温集成验证，第 31、37 页的仪器与取光口",
+        "url": "https://ntrs.nasa.gov/citations/20160012344"
+      },
+      {
+        "title": "STScI · STPSF 2.3.1，constants.py 入瞳、镜片中心和支架投影",
+        "url": "https://pypi.org/project/stpsf/2.3.1/"
+      },
+      {
+        "title": "STScI · JWST Telescope，焦距、有效集光口径与四次反射",
+        "url": "https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-telescope"
+      },
+      {
+        "title": "STScI · NIRCam Apertures，表 1 两模块参考点与视场",
+        "url": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-operations/nircam-apertures"
+      },
+      {
+        "title": "NASA · 2022 年 1 月 7 日首侧镜翼展开",
+        "url": "https://science.nasa.gov/blogs/webb/2022/01/07/first-of-two-primary-mirror-wings-unfolds/"
+      },
+      {
+        "title": "NASA · 2022 年 1 月 8 日另一侧镜翼锁定",
+        "url": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/"
+      },
+      {
+        "title": "NASA · 航天器平台、推进器和通信",
+        "url": "https://science.nasa.gov/mission/webb/spacecraft-bus/"
+      },
+      {
+        "title": "NASA · 五板太阳阵与 6 m 长度",
+        "url": "https://www.nasa.gov/solar-system/nasas-webb-powerhouse-solar-array-reconnects-to-the-telescope/"
+      },
+      {
+        "title": "NASA · 望远镜系统、热侧组件与光压配平片",
+        "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview/"
       }
     ]
   },
   "parts": [
     {
       "id": "instruments",
-      "name": "分段主镜与科学仪器",
-      "description": "18块六角镜片共同聚光，后方仪器模块开展观测；科学载荷详见系统表。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-mirrors/"
+      "name": "中央十二段主镜",
+      "description": "沿光轴看，三类六边形分镜环绕中央开口。背后六支位姿执行器构成并联支撑，另有一支调节曲率。镜片编号与投影多边形对应。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "wing-v2-minus",
+      "name": "−V2 侧三片镜翼",
+      "description": "承载 B5、C5、B6。前视图中位于左侧。模型在展开位置保留铰链和背部驱动结构，拆看不表示发射时的折叠姿态。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "wing-v2-plus",
+      "name": "+V2 侧三片镜翼",
+      "description": "承载 B2、C2、B3。两翼共六片与中央十二片配准后，共同形成主镜入瞳。机械锁定之后仍需光学校准。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "frame",
+      "name": "次镜与三臂支架",
+      "description": "三臂支架由四根复合材料管构成，上臂分为两段。凸次镜把主镜送来的光束折回中央，在后光学组件入口附近第一次会聚。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "aos",
+      "name": "后光学遮光罩",
+      "description": "中央深色外罩有真实开口，承接次镜返回的离轴光束。隐藏罩壳可看到三镜与精跟踪镜。罩口轮廓按通光路径简化。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "aft-optics",
+      "name": "离轴三镜与精跟踪镜",
+      "description": "三镜是从母面上截出的离轴凹面，平面精跟踪镜接近出瞳，负责小角度指向稳定。两者让光束在中央舱内来回折返。",
+      "sourceUrl": "https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-telescope",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "backplane",
+      "name": "背板与仪器桁架",
+      "description": "承载主镜中央段、两侧镜翼与后方科学仪器。杆件剖面、铰接点与锁具位置按工程布局近似，中央保留通光空间。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230010809",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "nircam",
+      "name": "近红外相机 NIRCam",
+      "description": "两个模块在焦面上分开取光。在仪器入口视图中，A 模块位于 +V2 一侧，B 模块位于 −V2 一侧。图中亮色面用于标记取光位置。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20160012344",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "nirspec",
+      "name": "近红外光谱仪 NIRSpec",
+      "description": "在取光口正面图中位于 NIRCam 的 +V2 一侧。可与两模块成像入口比较，图中略去内部微快门阵列与色散光学。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20160012344",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "miri",
+      "name": "中红外仪器 MIRI",
+      "description": "从 NIRCam 的 −V2 一侧取光。低温制冷管线连接冷端与平台方向，仪器还需要主动制冷。仅靠遮阳板不能满足它的工作温度。",
+      "sourceUrl": "https://science.nasa.gov/mission/webb/mid-infrared-instrument-miri/",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "niriss",
+      "name": "FGS 与 NIRISS",
+      "description": "共用组件内布置精细导星和近红外成像无缝光谱功能。低温试验图中可区分 NIRISS 与两个导星入口。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20160012344",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "radiators",
+      "name": "三处顶部与两处后展散热面",
+      "description": "顶部散热面与后部展开面向深空辐射。下方电子舱使用另一组定向散热结构。模型以安装区域区分热路径，不按图面面积计算散热功率。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106",
+      "evidence": "公开结构"
     },
     {
       "id": "heatshield",
       "name": "五层遮阳膜",
-      "description": "五层风筝形薄膜形成冷热侧；画面厚度和间距夸大以便辨识，不是实际薄膜尺寸。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-sunshield/"
+      "description": "从朝阳的第一层到靠近主镜的第五层，膜面尺寸逐级缩小。层间空隙向边缘张开，热辐射可以从边缘逸向深空。",
+      "sourceUrl": "https://science.nasa.gov/mission/webb/webbs-sunshield/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "spreaders",
+      "name": "前后托架、侧向伸杆与撑杆",
+      "description": "两个纵向托架和两侧伸杆托住六处边缘撑杆。每一层都有独立连接位置。图中线束只标记传力关系，不能用来复原每根张紧索的走向。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "trim",
+      "name": "尾端光压配平片",
+      "description": "尾端被动配平片有助于平衡遮阳板所受太阳光压产生的力矩。它展开后保持固定，不能在轨连续调角。",
+      "sourceUrl": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tower",
+      "name": "可伸展塔架与隔热套",
+      "description": "伸展塔架抬起主镜及科学仪器，使其与温暖的平台分离。隔热套包围塔架穿过膜层的位置，线缆仅示意跨越冷热区的路径。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106",
+      "evidence": "公开结构"
     },
     {
       "id": "body",
-      "name": "航天器服务平台",
-      "description": "位于遮阳膜热侧，承担通信、供电、推进和姿态服务；内部安装位置为示意。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/"
+      "name": "热侧航天器平台",
+      "description": "中央承力锥、接口环、电子设备舱和辐射屏分布在朝阳侧。主镜上方的低温设备与这里的平台电子学采用不同的热设计。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "propulsion",
+      "name": "轨道与姿态推进器",
+      "description": "两对 SCAT 与八台 MRE-1 分工不同。模型保留类别和数量，喷口角度、贮箱容积和管路均为示意。",
+      "sourceUrl": "https://science.nasa.gov/mission/webb/spacecraft-bus/",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "avionics",
+      "name": "姿态测量和反作用轮",
+      "description": "三台星敏感器与六个反作用轮布置在平台内外。它们参与整器指向，科学观测时的精细稳定还需 FGS 与精跟踪镜。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106",
+      "evidence": "工程示意"
     },
     {
       "id": "solar",
-      "name": "单条折页太阳阵",
-      "description": "独立太阳阵为平台供电，与主镜分开；不是对称双翼构型。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://svs.gsfc.nasa.gov/13208"
+      "name": "五块折页式太阳阵",
+      "description": "主平台下方只有一条太阳阵。五块板展开后总长约 6 m。电池单元按分区示意，太阳阵与朝另一侧散热的冷端分开。",
+      "sourceUrl": "https://www.nasa.gov/solar-system/nasas-webb-powerhouse-solar-array-reconnects-to-the-telescope/",
+      "evidence": "公开结构"
     },
     {
       "id": "antenna",
-      "name": "通信天线与热侧附件",
-      "description": "负责指令、遥测和科学数据传输，精密馈源和指向机构未复刻。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/"
-    },
-    {
-      "id": "frame",
-      "name": "三臂次镜支架与展开塔",
-      "description": "三条支臂支撑次镜，背板与展开塔连接光学冷侧和平台热侧；不宣称光学处方或机构公差。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/"
+      "name": "高、中增益通信天线",
+      "description": "热侧可转动支架上设置通信天线。图中大反射面的口径按 0.6 m 绘制，支架角度与馈源形状未按某一时刻的对地指向标定。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20230009106",
+      "evidence": "公开结构"
     }
   ]
 }

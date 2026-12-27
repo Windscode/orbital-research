@@ -1,0 +1,142 @@
+{
+  "vehicleId": "odyssey",
+  "name": "2001 Mars Odyssey 火星奥德赛号",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "odyssey",
+    "configuration": "2002 年 6 月起的长杆展开构型 · 任务于 2026 年 12 月 7 日结束",
+    "reviewedOn": "2026-12-26",
+    "changes": [
+      "区分长杆探头、机身中子探测器和对地天线。",
+      "标出反作用轮与 UHF 中继，并保留长杆的真实相对跨度。"
+    ],
+    "features": [
+      {
+        "title": "平台与仪器安装板",
+        "detail": "承力框架以铝材为主。平台既支承成像仪，也可能贡献探测器接收到的伽马射线本底。",
+        "partId": "bus",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27"
+      },
+      {
+        "title": "三片太阳电池板",
+        "detail": "从收拢位置展开，利用转动机构调整方向。太阳翼总跨度和谱仪伸杆长度相近，展开方向与工作对象却完全不同。",
+        "partId": "solar",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27"
+      },
+      {
+        "title": "对地高增益天线",
+        "detail": "直径 1.3 m 的圆盘通过双轴机构指向地球。气动制动阶段保持锁定，进入科学轨道后再释放。",
+        "partId": "hga",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27"
+      },
+      {
+        "title": "6 m 可展开桁架",
+        "detail": "杆端放置伽马探头，拉开与平台的距离。收拢观测与展开观测的本底条件不同，处理长时间序列时要显式分段。",
+        "partId": "lattice",
+        "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=ODY-M-GRS-4-CGS-V1.0"
+      },
+      {
+        "title": "杆端伽马射线探头",
+        "detail": "测量来自火星方向的伽马射线能谱。探头与散热组件位于杆端，整套谱仪的其他探测器仍留在平台上。",
+        "partId": "sensor",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-24/"
+      },
+      {
+        "title": "THEMIS 热发射成像仪",
+        "detail": "可见与红外通道记录地表纹理和辐射。比较昼夜温差要同时控制局部时间、入射照明、坡向和大气。",
+        "partId": "themis",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27"
+      },
+      {
+        "title": "机身中子探测器",
+        "detail": "中子谱仪与高能中子探测器安装在机身上。它们和杆端的伽马探测器对地下含氢物质有不同响应。",
+        "partId": "neutrons",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-24/"
+      }
+    ],
+    "uncertainties": [
+      "模型表示长杆展开后的典型构型。杆长、翼展与通信口径按资料设定，桁架节数、机箱、外覆热控层和轮轴位置为示意。",
+      "2001 年主任务设计值与 2026 年任务结束状态分开记载。推进剂余量没有直接读数。"
+    ],
+    "sources": [
+      {
+        "title": "JPL · 抵达火星资料，平台、通信与仪器装配图",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27"
+      },
+      {
+        "title": "JPL · 2002 年 6 月 4 日部署报告",
+        "url": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-24/"
+      },
+      {
+        "title": "NASA · 完整任务纪录及观测图集",
+        "url": "https://science.nasa.gov/mission/odyssey/"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "平台与仪器安装板",
+      "description": "承力框架以铝材为主。平台既支承成像仪，也可能贡献探测器接收到的伽马射线本底。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "三片太阳电池板",
+      "description": "从收拢位置展开，利用转动机构调整方向。太阳翼总跨度和谱仪伸杆长度相近，展开方向与工作对象却完全不同。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga",
+      "name": "对地高增益天线",
+      "description": "直径 1.3 m 的圆盘通过双轴机构指向地球。气动制动阶段保持锁定，进入科学轨道后再释放。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "lattice",
+      "name": "6 m 可展开桁架",
+      "description": "杆端放置伽马探头，拉开与平台的距离。收拢观测与展开观测的本底条件不同，处理长时间序列时要显式分段。",
+      "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=ODY-M-GRS-4-CGS-V1.0",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "sensor",
+      "name": "杆端伽马射线探头",
+      "description": "测量来自火星方向的伽马射线能谱。探头与散热组件位于杆端，整套谱仪的其他探测器仍留在平台上。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-24/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "themis",
+      "name": "THEMIS 热发射成像仪",
+      "description": "可见与红外通道记录地表纹理和辐射。比较昼夜温差要同时控制局部时间、入射照明、坡向和大气。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf#page=27",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "neutrons",
+      "name": "机身中子探测器",
+      "description": "中子谱仪与高能中子探测器安装在机身上。它们和杆端的伽马探测器对地下含氢物质有不同响应。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-24/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "wheels",
+      "name": "四只反作用轮",
+      "description": "展示初始数量。具体安装轴和失效轮序号未复原。任务结束通告说明，失去第二只轮后，持续指向必须依赖剩余推进剂。",
+      "sourceUrl": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "uhf",
+      "name": "近火星 UHF 中继",
+      "description": "接收火星表面探测器的数据，与指向地球的长距离链路分工。短天线尺寸仅作示意。",
+      "sourceUrl": "https://science.nasa.gov/mission/odyssey/",
+      "evidence": "工程示意"
+    }
+  ]
+}

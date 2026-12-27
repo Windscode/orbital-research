@@ -5,46 +5,46 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "electron",
-    "configuration": "Electron · 双级主火箭 + Curie Kick Stage · V8 用户指南包络",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Electron · V8 标准罩 · 两级主火箭与 Curie Kick Stage",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "改成黑色细长复合材料箭体与白色标准整流罩。",
-      "保留一级九台、二级一台 Rutherford，增加可单独查看的 Curie 末级。",
-      "区分第二级电源包、内贮箱和整流罩中的载荷安装平台。"
+      "按 V8 图示调整黑色标准罩、银色接口环和独立末级。",
+      "把真空型 Rutherford 放入级间，将三个高压电池包放在二级后部。",
+      "分离一级八个外圈喷口，保留中央一台。"
     ],
     "features": [
       {
-        "title": "18 m 主体与 1.2 m 罩体",
-        "detail": "V8 指南给出总长 18 m、最大直径 1.2 m，标准整流罩长 2.5 m；外壳以此包络组织。",
+        "title": "整流罩内的末级",
+        "detail": "指南 V8 第 12 页给出总长 18 m、标准罩高 2.5 m。安装板和部署级占用罩内空间，不再加到总长上。",
         "partId": "fairing",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       },
       {
-        "title": "Rutherford 推进组件",
-        "detail": "一级九台发动机与二级单台扩大喷管分别显示。发动机为电泵供给，电源盒只是功能位置标记。",
+        "title": "一级九台 Rutherford",
+        "detail": "九台海平面发动机下方有九个独立出口。选中二级后可以对照真空型喷管的扩张段。",
         "partId": "engine",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       },
       {
-        "title": "独立 Kick Stage",
-        "detail": "末级含 Curie 发动机、容器和载荷接口。它位于整流罩内，不被当作拉长的第二级箭筒。",
-        "partId": "stage-3",
+        "title": "三组高压电池",
+        "detail": "第 13 页说明两组电池供应二级前段工作，剩下一组承担之后的供电。图中保留三组发射时的电池。",
+        "partId": "stage-2",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       },
       {
-        "title": "复合材料外壳与内部贮箱",
-        "detail": "深色外壳用于区分复合材料箭体；剖视显示两级贮箱。未把材质外观当成真实壁厚或铺层。",
-        "partId": "tank",
+        "title": "Curie 与载荷安装板",
+        "detail": "二级上方的 Kick Stage 负责按任务需要调整部署轨道。末级小喷管由适配环围住，载荷板位于顶部。",
+        "partId": "stage-3",
         "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       }
     ],
     "uncertainties": [
-      "电池数量、管路、共底结构和具体任务载荷配置未按制造图还原。",
-      "Kick Stage 是本次选定构型，不能与所有 Photon 航天器版本等同。"
+      "V8 第 12 页给出整箭与整流罩尺寸。级间长度、电池安装方位和末级贮箱只按示意图布局。",
+      "整流罩内的 Kick Stage 对应本次选定方案。载荷适配器与 Photon 任务需另查。"
     ],
     "sources": [
       {
-        "title": "Rocket Lab · Electron Payload User Guide v8.0，September 2025",
+        "title": "Electron Payload User Guide · Version 8.0 · September 2025",
         "url": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
       }
     ]
@@ -67,16 +67,16 @@
     {
       "id": "stage-2",
       "name": "真空二级",
-      "description": "使用真空Rutherford发动机继续加速。",
+      "description": "单台真空型 Rutherford 由电动泵供料。三个高压电池包中有两个可在消耗后抛弃，图示发射前状态。",
       "evidence": "公开结构",
-      "sourceUrl": "https://rocketlabcorp.com/launch/electron/"
+      "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
     },
     {
       "id": "stage-3",
       "name": "Kick Stage",
-      "description": "任务相关的轨道部署级；并非所有分析都须将其视为连续上升级。",
+      "description": "整流罩内的部署级采用 Curie 发动机，载荷安装板位于它上方。",
       "evidence": "公开结构",
-      "sourceUrl": "https://rocketlabcorp.com/launch/electron/"
+      "sourceUrl": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
     },
     {
       "id": "engine",

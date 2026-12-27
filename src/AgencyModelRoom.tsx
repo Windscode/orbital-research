@@ -2,16 +2,14 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Box, ChevronDown, Download, ExternalLink, Image as Picture, Search } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import { agencyCollection, objectAddress } from './agencyData'
-import type { Vehicle } from './types'
+import vehicles from 'virtual:orbital-fleet'
 import './agency-room.css'
 
 const Viewport = lazy(() => import('./AgencyViewport'))
 export default function AgencyModelRoom({
-  vehicles,
   onModel,
 }: {
-  vehicles: Vehicle[]
-  onModel: (v: Vehicle) => void
+  onModel: (v: {id:string}) => void
 }) {
   const groupName = '全部学科'
   const [group, setGroup] = useState(groupName),
@@ -42,7 +40,7 @@ export default function AgencyModelRoom({
       <header className="agency-mast">
         <div>
           <small>NASA / 3D RESOURCES</small>
-          <h1>机构原模馆</h1>
+          <h2 className="agency-heading">NASA 原始模型</h2>
           <p>
             从 NASA 三维资源库筛入 {entries.length}{' '}
             件民用科学任务模型。查看原发布构型、旋转网格，或下载相同版本的 GLB。

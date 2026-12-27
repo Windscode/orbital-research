@@ -1,0 +1,81 @@
+.engineering-example {
+  container: engineering / inline-size;
+  display:block;min-width:0;width:100%;margin:22px 0 32px;
+}
+.engineering-example .ef-frame {
+  --ef-rule:#33485e;--ef-muted:#bdd0df;--ef-blue:#94d7f9;--ef-accent:#ffac79;
+  display:block;box-sizing:border-box;min-width:0;max-width:860px;width:100%;overflow:hidden;
+  margin:0 auto;padding:0;background:#101d2c;color:#f0f6fc;border-radius:9px;
+  font:450 15px/1.65 var(--text);font-variant-numeric:tabular-nums;letter-spacing:normal;text-align:left;
+}
+.ef-frame *{box-sizing:border-box}
+.ef-frame > header{display:grid;gap:7px;padding:20px 22px 15px}
+.ef-frame > header strong{font:660 clamp(19px,3.3cqw,25px)/1.42 var(--text);letter-spacing:-.02em;color:white}
+.ef-frame > header span,.ef-frame .ef-inputs > span{font:470 14px/1.6 var(--text);color:var(--ef-muted)}
+.ef-frame .ef-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+.ef-frame .ef-inputs,.ef-frame .ef-plot{min-width:0;display:flex;justify-content:center;flex-direction:column;gap:16px;padding:16px 20px}
+.ef-frame .ef-plot{background:#0b1623;gap:8px;padding:12px 14px}
+.ef-frame .ef-diagram{display:block;width:100%;max-width:448px;height:auto;overflow:hidden;margin:0 auto}
+.ef-frame .ef-diagram text{font:520 14px var(--text);font-variant-numeric:tabular-nums;letter-spacing:normal;fill:#dfedf8}
+.ef-frame .ef-key,.ef-frame .ef-choices{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.ef-frame .ef-key{gap:4px 14px;justify-content:center;font:500 13px/1.65 var(--text);color:#c3d8e6}
+.ef-key span{display:inline-flex;align-items:center;gap:6px}
+.ef-key i{height:3px;width:12px;border-radius:1px}
+.ef-frame button,.ef-frame select{
+  border:1px solid #4a637c;border-radius:5px;min-height:38px;background:#182b41;color:#e1edf7;
+  font:520 14px/1.4 var(--text);font-variant-numeric:tabular-nums;padding:7px 10px;cursor:pointer;
+}
+.ef-frame button:hover,.ef-frame button[aria-pressed=true]{border-color:var(--ef-accent);color:var(--ef-accent);background:#302827}
+.ef-frame :is(button,select,summary,a,input):focus-visible{outline:2px solid #ffb387;outline-offset:3px}
+.ef-frame .ef-slider,.ef-frame .ef-select{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;color:var(--ef-muted);font:510 14px/1.5 var(--text)}
+.ef-frame .ef-slider span,.ef-frame .ef-list span{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
+.ef-frame .ef-slider input[type=range]{display:block;width:100%;min-width:0;height:23px;accent-color:#ff8f58;cursor:pointer;margin:0;padding:0}
+.ef-frame .ef-slider b,.ef-frame .ef-list b{font:570 15px/1.45 var(--display);font-variant-numeric:tabular-nums;color:#f2f7fc}
+.ef-frame .ef-select select{display:block;min-width:0;max-width:100%;width:100%}
+.ef-frame .ef-list{display:grid;gap:7px;font:490 14px/1.55 var(--text);font-variant-numeric:tabular-nums;color:var(--ef-muted)}
+.ef-frame .ef-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ef-rule);margin:0;padding:0;border-block:1px solid var(--ef-rule)}
+.ef-frame .ef-readings > div{display:grid;gap:4px;background:#132437;padding:13px 21px;margin:0;min-width:0}
+.ef-frame .ef-readings dt{font:480 13px/1.5 var(--text);color:var(--ef-muted)}
+.ef-frame .ef-readings dd{font:590 clamp(16px,2.7cqw,21px)/1.4 var(--display);font-variant-numeric:tabular-nums;letter-spacing:0;margin:0;color:white;white-space:pre-wrap;overflow-wrap:anywhere}
+.ef-frame .ef-insight{font:480 15px/1.75 var(--text);color:#e6f0f8;padding:16px 22px}
+.ef-frame .ef-insight b,.ef-frame details b{color:var(--ef-accent);font-weight:600}
+.ef-frame details{margin:0 22px;padding:0;border-block:1px solid var(--ef-rule)}
+.ef-frame summary{display:list-item;font:550 14px/1.6 var(--text);color:var(--ef-blue);cursor:pointer;padding:12px 0}
+.ef-frame details p,.ef-frame figcaption{display:block;margin:0;padding:0 0 14px;text-align:left;max-width:100%;font:450 14px/1.75 var(--text);font-variant-numeric:tabular-nums;letter-spacing:normal;color:var(--ef-muted);overflow-wrap:anywhere}
+.ef-frame details .ef-slider{padding:0 0 12px}
+.ef-frame table{border-collapse:collapse;width:100%;font:480 14px/1.5 var(--display);font-variant-numeric:tabular-nums;margin:0 0 15px;color:#d6e5f1}
+.ef-frame caption{text-align:left;color:var(--ef-muted);font:490 14px/1.6 var(--text);padding:4px 0 9px}
+.ef-frame th,.ef-frame td{border-bottom:1px solid var(--ef-rule);padding:6px 4px;color:inherit;font:inherit;text-align:right}
+.ef-frame .ef-highlight{color:var(--ef-accent);background:#302827}
+.ef-frame figcaption{padding:14px 22px 18px}
+.ef-frame figcaption > div{display:flex;gap:7px 15px;flex-wrap:wrap;margin-top:8px}
+.ef-frame figcaption a{display:inline-flex;align-items:center;gap:4px;color:var(--ef-accent);font-size:14px;text-decoration:none}
+.ef-frame figcaption a:hover{color:white;text-decoration:underline}
+@container engineering (min-width:720px) {
+  .ef-frame .ef-readings:has(>div:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ef-frame .ef-readings > div{padding:14px 15px}
+  .ef-frame .ef-readings:has(>div:nth-child(4)) dd{font-size:clamp(17px,2.3cqw,20px)}
+}
+@container engineering (max-width:635px) {
+  .ef-frame .ef-layout{grid-template-columns:minmax(0,1fr)}
+  .ef-frame > header,.ef-frame .ef-insight,.ef-frame figcaption,.ef-frame .ef-inputs{padding:15px 16px}
+  .ef-frame .ef-inputs{gap:13px}
+  .ef-frame .ef-plot{padding:12px}
+  .ef-frame .ef-readings > div{padding:12px 15px}
+  .ef-frame details{margin-inline:16px}
+}
+@container engineering (max-width:385px) {
+  .ef-frame > header,.ef-frame .ef-insight,.ef-frame figcaption,.ef-frame .ef-inputs{padding:14px 12px}
+  .ef-frame details{margin-inline:12px}
+  .ef-frame .ef-plot{padding:10px 6px}
+  .ef-frame .ef-readings > div{padding:10px}
+  .ef-frame .ef-readings dd{font-size:15px}
+  .ef-frame .ef-diagram text{font-size:15px}
+  .ef-frame button,.ef-frame select{font-size:13px;padding:7px 8px}
+  .ef-frame table{font-size:12px}
+  .ef-frame th,.ef-frame td{padding:5px 2px}
+}
+@container engineering (max-width:330px) {
+  .ef-frame .ef-readings{grid-template-columns:minmax(0,1fr)}
+  .ef-frame .ef-readings > div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+}

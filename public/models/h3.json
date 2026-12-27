@@ -5,61 +5,83 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "h3",
-    "configuration": "H3-24L · 两台 LE-9、四枚 SRB-3、长整流罩",
-    "reviewedOn": "2026-10-26",
+    "configuration": "H3-24L · 两台 LE-9、四枚 SRB-3 与 L 型长罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "明确 24L 构型的发动机、助推器与整流罩组合。",
-      "重做绝热色主级、白色上面级、长整流罩和四枚短固体助推器。",
-      "增加上面级单喷管与分开的氢氧贮箱。"
+      "按 JAXA 底视图对齐两台 LE-9 与一对助推器，另两枚位于垂直方向。",
+      "用约 14.6 m 的 SRB-3 计划值与 16.4 m 的 L 型罩校准外形。",
+      "调整二级喷管伸入级间的距离，按剖视图调整二级低温箱上下次序。"
     ],
     "features": [
       {
-        "title": "24L 命名的含义",
-        "detail": "MHI 说明数字依次表示主级发动机和固体助推器数量，字母表示整流罩规格；24L 因而是两台主机、四枚助推器、长罩。",
-        "partId": "stage-1",
-        "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
-      },
-      {
-        "title": "四枚 SRB-3",
-        "detail": "短固体助推器与细长芯级形成不同尺度，不套用长征五号的宽大液体助推器。内部装药不模拟燃烧孔形。",
-        "partId": "boosters",
-        "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
-      },
-      {
-        "title": "长整流罩",
-        "detail": "选择 63 m 级整箭包络与 5.2 m L 罩；不将 57 m 短罩或 5.4 m W 罩拼入同一模型。",
-        "partId": "fairing",
-        "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
-      },
-      {
-        "title": "两级低温推进",
-        "detail": "两台 LE-9 与上面级单台 LE-5B-3 的喷管分属各级。贮箱颜色表示功能，绝热结构和内部设备位置为研究示意。",
+        "title": "从箭底确认 24 型",
+        "detail": "两台 LE-9 排成一列。四枚 SRB-3 中有一对与这条线对齐，另一对与其正交。",
         "partId": "engine",
-        "sourceUrl": "https://www.mhi.com/business/products-services/space-defense/launch-service/launch-vehicles"
+        "sourceUrl": "https://www.jaxa.jp/projects/files/youtube/h3f8/jaxa_doc01_20251220.pdf#page=18"
+      },
+      {
+        "title": "由长罩向下量",
+        "detail": "整箭 63 m，L 型整流罩长 16.4 m。以最低喷口为基准，罩底约在 46.6 m 处。",
+        "partId": "fairing",
+        "sourceUrl": "https://www.rocket.jaxa.jp/rocket/h3/faring.html"
+      },
+      {
+        "title": "助推器与液体级的尺度",
+        "detail": "TF2 新闻包中的系列参数表列出助推器约 15 m、一级约 37 m、二级约 12 m。上面级的喷管伸入级间。",
+        "partId": "boosters",
+        "sourceUrl": "https://www.rocket.jaxa.jp/rocket/h3/tf2_special/file/H3TF2_PressKit.pdf#page=30"
+      },
+      {
+        "title": "两级贮箱次序相反",
+        "detail": "JAXA 剖视图把一级液氢箱放在液氧箱下方。到了二级，液氧箱靠近 LE-5B-3 发动机，液氢箱在上。",
+        "partId": "tank",
+        "sourceUrl": "https://www.jaxa.jp/projects/pr/model/files/p_h3_2025.pdf"
+      },
+      {
+        "title": "七号机采用宽罩",
+        "detail": "JAXA 对七号机的标注为 24W。发动机台数和助推器数量相同，末尾字母对应不同罩体。",
+        "partId": "fairing",
+        "sourceUrl": "https://www.jaxa.jp/projects/files/youtube/h3f6/jaxa_doc01_20260513-a.pdf#page=10"
       }
     ],
     "uncertainties": [
-      "该模型固定 24L，不代表 H3-30S、22L 或24W；每种构型须保留各自版本。",
-      "一级绝热色块、助推器连接位置和箱体比例未从制造图逐项测量。"
+      "SRB-3 技术页标注计划值 14.6 m，系列规格表按整米列为 15 m。安装轴距、分离接头和零件轮廓仍按示意处理。",
+      "24L 是系列方案图。七号机为 24W，采用宽整流罩。TF1 与 TF2 的照片也不能直接代替长罩构型图。"
     ],
     "sources": [
       {
-        "title": "MHI Technical Review Vol.62 No.4 · Continued Evolution of H3，2025",
-        "url": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
+        "title": "JAXA · H3 长短整流罩",
+        "url": "https://www.rocket.jaxa.jp/rocket/h3/faring.html"
       },
       {
-        "title": "MHI · Launch Vehicles",
-        "url": "https://www.mhi.com/business/products-services/space-defense/launch-service/launch-vehicles"
+        "title": "JAXA · SRB-3 主要参数，计划值",
+        "url": "https://www.rocket.jaxa.jp/rocket/h3/srb3.html"
+      },
+      {
+        "title": "JAXA · H3 三种构型底视图，第 18 页",
+        "url": "https://www.jaxa.jp/projects/files/youtube/h3f8/jaxa_doc01_20251220.pdf#page=18"
+      },
+      {
+        "title": "JAXA · H3 结构剖视图",
+        "url": "https://www.jaxa.jp/projects/pr/model/files/p_h3_2025.pdf"
+      },
+      {
+        "title": "JAXA · TF2 新闻包系列构型表，第 30 页",
+        "url": "https://www.rocket.jaxa.jp/rocket/h3/tf2_special/file/H3TF2_PressKit.pdf#page=30"
+      },
+      {
+        "title": "JAXA · 七号机 24W 飞行构型，第 10 页",
+        "url": "https://www.jaxa.jp/projects/files/youtube/h3f6/jaxa_doc01_20260513-a.pdf#page=10"
       }
     ]
   },
   "parts": [
     {
       "id": "fairing",
-      "name": "L型长整流罩",
-      "description": "本模型选择长整流罩；短整流罩对应不同总高。",
+      "name": "L 型长整流罩",
+      "description": "L 型长罩高 16.4 m，整箭总长约 63 m。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
+      "sourceUrl": "https://www.rocket.jaxa.jp/rocket/h3/faring.html"
     },
     {
       "id": "stage-1",
@@ -77,10 +99,10 @@
     },
     {
       "id": "boosters",
-      "name": "四枚SRB-3",
-      "description": "24L构型的固体助推器，零或两枚属于其他配置。",
+      "name": "四枚 SRB-3",
+      "description": "四枚 SRB-3 中有两枚与两台 LE-9 的连线共线。各枚采用固定喷管。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
+      "sourceUrl": "https://www.jaxa.jp/projects/files/youtube/h3f8/jaxa_doc01_20251220.pdf#page=18"
     },
     {
       "id": "engine",
@@ -92,9 +114,9 @@
     {
       "id": "tank",
       "name": "低温贮箱",
-      "description": "液氧与液氢分舱，内部管路及箱底为工程示意。",
+      "description": "一级液氧箱在上，二级液氢箱在上。可结合剖视图辨别不同颜色代表的分舱。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.mhi.com/technology/review/pdf/e624/e624120.pdf"
+      "sourceUrl": "https://www.jaxa.jp/projects/pr/model/files/p_h3_2025.pdf"
     }
   ]
 }

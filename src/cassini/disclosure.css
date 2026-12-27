@@ -1,0 +1,38 @@
+.cg-disclosure {
+  scroll-margin-top: 78px;
+  border-bottom: 1px solid #aeb5b2;
+}
+.cg-disclosure h2 > button {
+  display: flex;
+  width: 100%;
+  gap: 15px;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #253749;
+  cursor: pointer;
+  font-size: clamp(20px, 2vw, 29px);
+  font-weight: 650;
+  line-height: 1.3;
+  padding: 20px 2px;
+  letter-spacing: -.04em;
+}
+.cg-disclosure h2 > button:hover { color: #935039; }
+.cg-disclosure h2 > button small {
+  display: block;
+  color: #526370;
+  letter-spacing: .02em;
+  margin-top: 4px;
+  font: 400 13px/1.5 var(--sans, sans-serif);
+}
+.cg-disclosure h2 > button svg { color: #995635; flex: none; }
+.cg-disclosure h2 > button span { flex: 1; }
+.cg-disclosure h2 > button em { font: 14px/1.4 Consolas, monospace; }
+.cg-disclosure h2 > button[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+.cg-disclosure > p[role="status"] { font-size: 14px; padding-bottom: 20px; }
+@media(max-width: 580px) {
+  .cg-disclosure h2 > button { gap: 10px; padding: 16px 0; }
+  .cg-disclosure h2 > button small { font-size: 12px; }
+  .cg-disclosure h2 > button em { display:none; }
+}

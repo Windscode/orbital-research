@@ -8,6 +8,8 @@ export interface SoftwareFieldNote {
   output: string
   check: string
   limit: string
+  status: string
+  reviewedOn: string
   sources: { label: string; url: string }[]
   files?: { label: string; path: string }[]
 }

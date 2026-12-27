@@ -5,6 +5,10 @@ export interface ResearchMedia {
   sourceUrl:string; assetUrl:string; kind:MediaKind; licenseNote:string;
   verifiedOn:string; vehicleIds?:string[]; lessonIds?:string[]; missionIds?:string[];
   focus?:string; fit?:'cover'|'contain'; rightsUrl?:string; studyHref?:string;
+  studyLabel?:string; sourceTitle?:string; instrument?:string; record?:string;
+  capturedOn?:string|null; publishedOn?:string; captureNote?:string;
+  observationDate?:string; releaseDate?:string; date?:string; photojournalId?:string;
+  thumbnail?:string; screen?:string; width?:number; height?:number;
 }
 const documents=import.meta.glob('../research/media-*.json',{eager:true,import:'default'});
 const editorialOrder=['sdo-may14-flare','viking-12a001-bb1','insight-seis-shield','webb-lights-out-inspection','apollo11-eagle-descent','clipper-array-deployed','landsat7-pearl-delta-scene','diagram-six-dof-coupling'];

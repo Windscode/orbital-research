@@ -2,16 +2,43 @@ import * as THREE from 'three'
 import sharp from 'sharp'
 
 const viewpoints = {
-  'osiris-rex': [1.65, 1.72, 1.18],
-  dawn: [0.48, 1.28, 1.82],
-  juno: [0.44, 2.8, 1.4],
+  'mercury': [2.09, 1.39, 2.79],
+  'gemini': [1.92, 1.59, 3.08],
+  'starliner': [-2.32, 1.68, 2.47],
+  'dragon-2': [2.816, 2.2, 0.97],
+  'orion': [-2.92, 2.16, 0.77],
+  'apollo-lm': [1.55, 1.15, 3.3],
+  euclid:[2.13,2.57,-3.8],
+  'space-shuttle':[2.60,2.30,2.18],
+  'apollo-csm':[-1.85,2.43,2.37],
+  jwst:[1.95,1.47,3.61],
+  hubble:[-2.28,2.75,2.87],
+  shenzhou:[1.34,2.12,3.51],
+  mro:[.84,1.87,2.27],
+  tianzhou:[1.67,2.1,4.6],'tiangong-2':[-1.85,2.65,4.6],
+  iss:[.72,1.32,3.32],
+  tiangong:[.65,2.9,2.2],
+  'tianwen-2':[1.86,1.99,2.26],
+  bepicolombo: [-2.2, -3.6, 2.5],
+  lro: [-1.36, 2.66, 2.08],
+  ladee: [1.15,.76,2.22],
+  'queqiao-2': [1.42,1.78,2.31],
+  odyssey: [1.94,1.21,2.91],
+  'lageos-1': [1.47,1.66,1.18],
+  'osiris-rex': [1.10, 2.70, -2.45],
+  dawn: [2.30, 2.50, -1.80],
+  juno: [0.55, 2.48, 1.55],
   kepler: [1.12, 1.23, 2.54],
-  lucy: [0.54, 2.1, 1.35],
-  insight: [0.68, 1.68, 2.03],
+  lucy: [.28,3.18,-1.79],
+  insight: [-.24,2.07,2.63],
+  cassini: [2.01, .95, 2.70],
+  'new-horizons': [2.765, 1.21, 1.66],
   huygens: [1.62, 1.25, 2.22],
-  'mars-express': [1.82, 1.48, 0.9],
-  'venus-express': [-1.29, 1.26, 2.02],
-  gaia: [2.05, 1.55, 1.55],
+  'mars-express': [1.04, -.965, -3.7],
+  'venus-express': [1.5, 1.65, 1.58],
+  rosetta: [1.83, 1.87, -1.65],
+  'voyager-1':[1.26,1.41,2.44],galileo:[-2.11,1.07,1.24],
+  gaia: [0.7, 1.65, 3.68],
   planck: [0.7, 1.4, 2.43],
   herschel: [1.6, 1.06, 2.05],
 }
@@ -22,38 +49,62 @@ const viewpoints = {
 export async function writeScienceFlightPortrait(built, id, filename) {
   const view = viewpoints[id]
   if (!view) return false
-  const image = await rasterPortrait(built, built.meshes, view, 1120, 896)
-  // At a true 40 m radar span the Mars Express bus occupies very few pixels.
+  // Keep Huygens' upper rim clear of the descent-module cutaway.
+  const image = await rasterPortrait(built, built.meshes, view, 1120, 896, false, id==='huygens' ? 62 : 0)
+  // Each MARSIS arm alone extends 20 m. Enlarge the bus separately.
   // Huygens, by contrast, completely conceals its landing module before entry.
   const detail = {
+    'mercury': {"label":"MA-6   /   RETROPACK","groups":["heatshield","propulsion"],"view":[0.27,-3.33,0.82]},
+    juno: {label:'MWR   /   1.25-22 GHz',groups:['body','vault','hga','propulsion','mwr','junocam','optics','trackers','particles'],view:[.85,.47,2.9]},
+    'gaia': {"label":"FOCAL PLANE   /   106 CCD","groups":["focal-plane"],"view":[0,0,3.5],"internal":true},
+    'gemini': {"label":"GT VIII   /   ESP","groups":["service","eva","propulsion","oams-8"],"view":[0.64,-3.31,1.17]},
+    'starliner': {"label":"CFT   /   AFT ARRAY","groups":["service","solar","propulsion","escape"],"view":[0.52,-3.45,0.85]},
+    'dragon-2': {label:'CREW-13   /   IDSS',groups:['docking'],view:[1.1,3,.5]},
+    'orion': {label:'ARTEMIS II   /   REENTRY',groups:['crew','docking','heatshield'],view:[-2.6,1.05,1.35]},
+    'apollo-lm': {label: 'LM-5   /   ASCENT', groups: ['stage-2', 'docking', 'communications', 'rcs'], view: [1.48, 1.3, 2.84]},
+    euclid: {label:'VIS  /  36 CCDs',groups:['vis','fgs'],view:[-3.8,-.46,-1.4],internal:true},
+    'apollo-csm': {label:'CSM-107   /   CELLS',groups:['equipment'],view:[-2.20,1.43,-2.82],internal:true},
+    hubble: {label:'SM4   /   2009.05',groups:['cos','stis','acs','nicmos','wfc3','avionics','fps','trackers'],view:[1.62,-3.52,1.61],internal:true},
+    'osiris-rex': {label:'TAGSAM',groups:['tagsam-head'],view:[1.30,-1.50,-2.00]},
+    dawn: {label:'IPS   /   FT1–3',groups:['body','vir','fc','grand','ion-thrusters'],view:[1.60,0.18,3.40]},
+    lucy: {label:'IPP   /   2023.11.01',groups:['pointing-platform','llorri','ltes','lralph','ttcam'],view:[.21,1.1,-2.16]},
+    rosetta: {label:'PHILAE',groups:['payload','philae'],view:[.45,-1.13,-2.38]},
+    'voyager-1': {label:'SCAN PLATFORM',groups:['instruments'],view:[1.09,1.07,2.06]},
+    galileo: {label:'HGA   /   1993',groups:['antenna'],view:[.91,1.14,2.65]},
+    shenzhou: {label:'REENTRY',groups:['crew','seats','recovery','heatshield'],view:[1.14,.63,-2.1]},
+    bepicolombo: {label: 'MIO',groups: ['payload','mio-antenna'], view: [1.14,.8,2.7]},
     'mars-express': {
       label: 'ORBITER',
-      groups: ['bus', 'solar', 'hga', 'hrsc'],
-      view: [-1.1, 1.15, 2.1],
+      groups: ['bus','hga','hrsc','hrsc-src','radar-box','propulsion','adcs','relay','omega','pfs','spicam','vmc','aspera'],
+      view: [1.38, 1.84, -2.62],
     },
+    cassini: {label: 'ISS   /   NAC + WAC', groups: ['instruments', 'filters'], view: [-.72,.38,1.05], omit:['camera-readout']},
+    'new-horizons': {label:'LORRI   /   208 mm',groups:['mirrors'],view:[1.65,.79,1.06],omit:['CCD-flex']},
     huygens: {
       label: 'DESCENT MODULE',
       groups: ['descent-module', 'disr', 'fore-inlets', 'relay', 'instrument-deck'],
-      view: [1.6, 0.94, 1.5],
+      view: [1.09, -.89, 1.98],
     },
   }[id]
   const output = sharp(image).resize(800, 640)
   if (detail) {
-    const meshes = built.meshes.filter((mesh) => detail.groups.includes(mesh.userData.partId))
-    const closeup = await rasterPortrait(built, meshes, detail.view, 246, 138)
+    const meshes = built.meshes.filter((mesh) => detail.groups.includes(mesh.userData.partId) && !detail.omit?.includes(mesh.name))
+    const closeup = await rasterPortrait(built, meshes, detail.view, 246, 138, detail.internal)
     const label = Buffer.from(
       `<svg width="248" height="163" xmlns="http://www.w3.org/2000/svg"><rect x=".5" y=".5" width="247" height="162" rx="2" fill="#101d2d" stroke="#5b6f79"/><path d="M11 143h13" stroke="#d8b57a"/><text x="31" y="148" fill="#d8c6ae" font-family="Consolas,monospace" font-size="13" letter-spacing=".9">${detail.label}</text></svg>`,
     )
+    const top=id==='bepicolombo'||id==='osiris-rex'||id==='cassini'?452:18
+    const left=id==='cassini'||id==='apollo-lm'||id==='new-horizons'||id==='orion'||id==='starliner'||id==='juno'?527:25
     output.composite([
-      { input: label, left: 25, top: 18 },
-      { input: closeup, left: 26, top: 19 },
+      { input: label, left, top },
+      { input: closeup, left:left+1, top: top+1 },
     ])
   }
   await output.webp({ quality: 91 }).toFile(filename)
   return true
 }
 
-async function rasterPortrait(built, selectedMeshes, view, width, height) {
+async function rasterPortrait(built, selectedMeshes, view, width, height, includeInternal = false, shiftY = 0) {
   const eye = new THREE.Vector3(...view).normalize()
   const horizontal = new THREE.Vector3(0, 1, 0).cross(eye).normalize()
   const vertical = eye.clone().cross(horizontal).normalize()
@@ -68,7 +119,7 @@ async function rasterPortrait(built, selectedMeshes, view, width, height) {
   built.root.updateMatrixWorld(true)
 
   const meshes = selectedMeshes
-    .filter((m) => m.userData.layer !== 'internal')
+    .filter((m) => includeInternal || m.userData.layer !== 'internal')
     .map((mesh) => {
       const geometry = mesh.geometry,
         position = geometry.getAttribute('position')
@@ -112,7 +163,7 @@ async function rasterPortrait(built, selectedMeshes, view, width, height) {
   for (const { mesh, points, normals } of meshes) {
     for (let i = 0; i < points.length; i += 3) {
       points[i] = width / 2 + (points[i] - cx) * scale
-      points[i + 1] = height / 2 - (points[i + 1] - cy) * scale
+      points[i + 1] = height / 2 + shiftY - (points[i + 1] - cy) * scale
     }
     const index = mesh.geometry.index?.array,
       faces = index?.length ?? points.length / 3

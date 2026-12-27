@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
 import {
   Box,
   BookOpen,
@@ -7,10 +14,11 @@ import {
   ExternalLink,
   Download,
 } from 'lucide-react'
-import type { Vehicle } from './types'
+import vehicles from 'virtual:orbital-fleet'
 import { assetUrl } from './assetUrl'
 import { objectAddress } from './agencyData'
-import MissionTurntable from './MissionTurntable'
+import LageosExhibit from './optics/LageosExhibit'
+const MissionTurntable = lazy(() => import('./MissionTurntable'))
 import {
   europeanCount,
   filterMissions,
@@ -30,13 +38,15 @@ function initial() {
   }
 }
 export default function MissionIndex({
-  vehicles,
+  navigation,
+  turning,
   onModel,
   onRead,
 }: {
-  vehicles: Vehicle[]
-  onModel: (v: Vehicle) => void
-  onRead: (v: Vehicle) => void
+  navigation: ReactNode
+  turning: boolean
+  onModel: (v: { id: string }) => void
+  onRead: (v: { id: string }) => void
 }) {
   const [state, setState] = useState(initial),
     [limit, more] = useState(12)
@@ -52,7 +62,7 @@ export default function MissionIndex({
       removeEventListener('popstate', sync)
     }
   }, [])
-  const rows = useMemo(() => missionIndex(vehicles), [vehicles]),
+  const rows = useMemo(() => missionIndex(vehicles), []),
     fields = [...new Set(rows.map((r) => r.field))]
   const score = (r: (typeof rows)[number]) =>
     Number(!!r.vehicle) + Number(!!r.nasa.length) + Number(!!r.esa.length)
@@ -77,6 +87,7 @@ export default function MissionIndex({
     const p = read()
     p.set('exhibit', 'index')
     p.delete('model')
+    p.delete('assembly')
     p.delete('part')
     for (const [k, v] of [
       ['find', next.query],
@@ -92,11 +103,8 @@ export default function MissionIndex({
   }
   return (
     <section className="mission-index">
-      <header className="mi-head">
-        <div>
-          <small>ORBITAL / FLIGHT COLLECTION</small>
-          <h1>飞行器图鉴</h1>
-        </div>
+      <header className="fleet-top">
+        {navigation}
         <div className="mi-lookup">
           <label>
             <Search size={20} />
@@ -105,20 +113,45 @@ export default function MissionIndex({
               value={state.query}
               onChange={(e) => change({ query: e.target.value }, true)}
               aria-label="跨馆检索型号和构型"
-              placeholder="搜索任务、型号或构型"
+              placeholder={'检索 ' + rows.length + ' 组'}
             />
           </label>
-          <p>
-            本站拆解 {vehicles.length}　 NASA 原件 {nasaCount}　 ESA 发布{' '}
-            {europeanCount}
-          </p>
         </div>
       </header>
-      {!screening && <MissionTurntable />}
+      {!screening &&
+        (turning ? (
+          <Suspense fallback={<p role="status">正在载入构型转台…</p>}>
+            <MissionTurntable />
+          </Suspense>
+        ) : (
+          <LageosExhibit />
+        ))}
       <div className="mi-shelf">
         <header>
-          <h2>型号与构型</h2>
-          <output aria-live="polite">{filtered.length} 组</output>
+          <div className="mi-counts">
+            <h2>
+              型号索引 <output aria-live="polite">{filtered.length} 组</output>
+            </h2>
+            <p>
+              本站模型 {vehicles.length}　NASA 原件 {nasaCount}　ESA 发布{' '}
+              {europeanCount}
+            </p>
+          </div>
+          {screening && (
+            <button
+              className="mi-reset"
+              onClick={() =>
+                change({
+                  query: '',
+                  field: '',
+                  source: 'all',
+                  sort: 'coverage',
+                })
+              }
+            >
+              清除筛选
+            </button>
+          )}
           <label>
             <span>任务领域</span>
             <select
@@ -164,7 +197,7 @@ export default function MissionIndex({
                   src={assetUrl(
                     r.nasa[0]?.preview ||
                       (r.vehicle
-                        ? '/models/' + r.id + '.webp'
+                        ? '/images/fleet-v26/' + r.id + '.webp'
                         : r.esa[0].preview),
                   )}
                   loading="lazy"

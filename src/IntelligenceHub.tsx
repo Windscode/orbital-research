@@ -18,6 +18,7 @@ import { SourceFlow } from './IntelligencePlates'
 import { useIntelligenceDeskRoute } from './intelligenceDeskRoute'
 import './intelligence-desk.css'
 import './journal-spread.css'
+import './mission-register.css'
 import {
   intelligenceSources,
   matchesSource,
@@ -201,7 +202,7 @@ export default function IntelligenceHub({
     <div className="intelligence-hub-v9 id-desk">
       <header className="id-mast">
         <div>
-          <span>ORBITAL  /  MISSION JOURNAL</span>
+          <span>Mission Journal</span>
           <h1>{tab==='sources'?'情报来源库':tab==='missions'?'任务沿革':tab==='maintenance'?'情报资料维护':'研究情报'}</h1>
         </div>
         <div className="id-edition">

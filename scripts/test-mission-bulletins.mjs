@@ -69,6 +69,9 @@ for(const query of manifest.queries){
 }
 for(const swath of manifest.swaths){
  const r=read(folder+swath.file),t=r.TemporalExtent.RangeDateTime,p=r.DataGranule;
+ const id=swath.stream==='nrt'?'G4433983519-LANCEMODIS':'G4433869102-LAADS';
+ assert.equal(swath.file,id+'.json');
+ assert.equal(swath.url,'https://cmr.earthdata.nasa.gov/search/concepts/'+id+'/1.umm_json');
  assert.equal(sha(swath.file),swath.sha256);
  assert.equal(r.CollectionReference.ShortName,'MOD021KM');
  assert.equal(r.CollectionReference.Version,swath.stream==='nrt'?'6.1NRT':'6.1');
@@ -79,6 +82,27 @@ for(const swath of manifest.swaths){
  assert.ok(Date.parse(p.ProductionDateTime)<=Date.parse(manifest.fetchedAt));
  assert.ok(p.Identifiers.some(id=>id.IdentifierType==='ProducerGranuleId'&&id.Identifier.includes('.A2026335.')));
  assert.ok(statSync(new URL(folder+swath.file,root)).size>0);
+}
+// Historical access can change. Validate both snapshots offline, with the
+// precise revision and original address retained even for the LANCE 404.
+const revisit=read(folder+'comparison-2026-12-26.json');
+assert.equal(revisit.queriedOn,'2026-12-26');
+assert.deepEqual(revisit.point,manifest.point);
+assert.deepEqual(revisit.interval,manifest.interval);
+for(const q of revisit.queries){
+ const prior=manifest.queries.find(x=>x.platform===q.platform);
+ assert.equal(q.url,prior.url);
+ assert.equal(sha(q.file),q.sha256);
+ const oldIds=new Set(read(folder+prior.file).feed.entry.map(x=>x.id));
+ const all=read(folder+q.file).feed.entry;
+ assert.equal(all.length,q.hits);
+ const additions=all.filter(x=>!oldIds.has(x.id));
+ assert.deepEqual(additions.map(x=>x.time_start.slice(0,10)),['2026-11-30','2026-12-01']);
+ const tile=revisit.tiles.find(t=>t.platform===q.platform);
+ assert.equal(tile.file,additions[1].id+'.json');
+ assert.equal(sha(tile.file),tile.sha256);
+ const record=read(folder+tile.file);
+ assert.equal(record.DataGranule.ProductionDateTime,q.platform==='Terra'?'2026-12-07T12:38:34.000Z':'2026-12-03T03:19:35.000Z');
 }
 const lunar=bulletin.missions.find(m=>m.id==='change6-nils');
 const lunarBrief=briefs.find(b=>b.id===lunar.briefing);

@@ -79,6 +79,38 @@ for (let i = 0; i < 223; i++) {
   assert.equal(Number(csv[i].split(',')[5]), sum)
   assert(Math.abs(sum - sample.sap[i]) < 0.00518)
 }
+const { measureTess } = loadTypeScript('src/tessPhotometry.ts')
+const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9)
+const official = measureTess(sample, sample.mask, false)
+near(official.local.outer, 45884.66416168213)
+near(official.local.inner, 45400.30335235596)
+near(official.local.delta, 1.0556050004407735)
+near(official.ref.delta, 1.0556061333809597)
+assert.equal(official.local.rel.length, 223)
+const brightening = measureTess(sample, [76], true)
+near(brightening.local.delta, -77.70367528518445)
+near(brightening.ref.delta, 1.0583747603772564)
+assert.equal(brightening.local.rel.length, 223)
+assert.ok(brightening.sum.some((v) => v < 0))
+for (const i of [87, 98, 109]) {
+  const selected = measureTess(sample, [i], false)
+  assert.deepEqual(selected.sum, sample.pixels.map((row) => row[i]))
+  assert.equal(selected.local.outer > 0, i === 87)
+  assert.ok(selected.local.inner < 0)
+  assert.equal(selected.local.valid, false)
+  assert.ok(Number.isNaN(selected.local.delta))
+  assert.deepEqual(selected.local.rel, [])
+  assert.deepEqual(selected.ref, official.ref)
+}
+const empty = measureTess(sample, [], false)
+assert.equal(empty.local.valid, false)
+assert.ok(empty.sum.every(Number.isNaN))
+assert.deepEqual(empty.local.rel, [])
+assert.deepEqual(empty.ref, official.ref)
+const zero = measureTess({ ...sample, pixels: sample.pixels.map(() => [0]) }, [0], false)
+assert.equal(zero.local.outer, 0)
+assert.equal(zero.local.valid, false)
+assert.deepEqual(zero.local.rel, [])
 const { studies, studySearchEntries } = loadTypeScript('src/studyCatalog.ts')
 const entries = studySearchEntries([
   {
@@ -98,7 +130,7 @@ assert(
     .searchText.includes('sample alias'),
 )
 console.log(
-  'PASS: 26,983 native pixel values, two light curves, aperture, sampling IDs, CSV and full study search.',
+  'PASS: 26,983 native pixel values, both curves, signed/empty apertures, sampling IDs, CSV and full study search.',
 )
 
 const glb = await readFile('public/models/tess.glb')

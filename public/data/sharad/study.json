@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "id": "7858301",
+  "date": "2023-05-02",
+  "count": 6292,
+  "lines": 3600,
+  "stepUs": 0.0375,
+  "noiseOffset": 266,
+  "smoothingWindow": 201,
+  "datumLine": 1800,
+  "distanceKm": 2907.293158468132,
+  "startUtc": "2023-05-02T11:22:41.660Z",
+  "endUtc": "2023-05-02T11:37:52.004Z",
+  "meanNoise": 6.145737912399667e-05,
+  "peakMeanDb": 25.78263345433061,
+  "paperGainDb": 9,
+  "peakOffsets": [
+    1026,
+    442,
+    511,
+    593,
+    723,
+    807,
+    2190
+  ],
+  "histogram": {
+    "predicted": {
+      "signalDb": -19.622834779245974,
+      "noiseDb": -42.64823159779054,
+      "localDb": 23.025396818544557
+    },
+    "optimized": {
+      "signalDb": -16.331626189240904,
+      "noiseDb": -42.634870371034914,
+      "localDb": 26.303244181794017
+    },
+    "predicted267": {
+      "signalDb": -19.622834779245974,
+      "noiseDb": -42.661613051692775,
+      "localDb": 23.03877827244679
+    },
+    "roundedUp": {
+      "signalDb": -16.331626189240904,
+      "noiseDb": -42.62282955155056,
+      "localDb": 26.291203362309663
+    }
+  },
+  "comparisons": {
+    "zero": {
+      "count": 6292,
+      "uniqueFootprints": 6211,
+      "vlrMeanDb": 25.789853535435576,
+      "referenceMeanDb": 16.83008050329099,
+      "gainDb": 8.959773032144588,
+      "medianSeparationKm": 2.9231671183470116,
+      "maxSeparationKm": 7.720583252303821,
+      "segments": [
+        {
+          "id": "5725702",
+          "startIndex": 0,
+          "endIndex": 1714,
+          "count": 1715,
+          "gainDb": 10.261522225154177
+        },
+        {
+          "id": "7822602",
+          "startIndex": 1715,
+          "endIndex": 1924,
+          "count": 210,
+          "gainDb": 7.76484082694352
+        },
+        {
+          "id": "2028301",
+          "startIndex": 1925,
+          "endIndex": 6291,
+          "count": 4367,
+          "gainDb": 8.506014364198808
+        }
+      ]
+    },
+    "moderate": {
+      "count": 4257,
+      "uniqueFootprints": 4226,
+      "vlrMeanDb": 24.87304443832343,
+      "referenceMeanDb": 20.23270052523221,
+      "gainDb": 4.640343913091218,
+      "medianSeparationKm": 0.4147289944457283,
+      "maxSeparationKm": 9.83162505891079,
+      "segments": [
+        {
+          "id": "8020401",
+          "startIndex": 0,
+          "endIndex": 2709,
+          "count": 2710,
+          "gainDb": 5.329308880066184
+        },
+        {
+          "id": "7787101",
+          "startIndex": 2710,
+          "endIndex": 4256,
+          "count": 1547,
+          "gainDb": 3.433430493244964
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "commonCount": 4257,
+    "commonZeroDb": 8.491859652822052,
+    "commonModerateDb": 4.640343913091218,
+    "zero267Db": 8.972810262861586,
+    "moderate267Db": 4.666038630010609,
+    "zeroFullWindowDb": 8.906303886349594,
+    "moderateFullWindowDb": 4.608544163627424,
+    "zeroFullWindowCount": 5892,
+    "moderateFullWindowCount": 3956
+  },
+  "observations": [
+    {
+      "id": "7858301",
+      "rollDeg": 120,
+      "count": 6292,
+      "startUtc": "2023-05-02T11:22:41.660Z",
+      "endUtc": "2023-05-02T11:37:52.004Z",
+      "meanNoise": 6.145737912399667e-05
+    },
+    {
+      "id": "5725702",
+      "rollDeg": 0,
+      "count": 7702,
+      "startUtc": "2018-10-13T23:51:37.625Z",
+      "endUtc": "2018-10-14T00:10:26.453Z",
+      "meanNoise": 5.928696234924434e-05
+    },
+    {
+      "id": "7822602",
+      "rollDeg": 0,
+      "count": 4520,
+      "startUtc": "2023-04-04T17:28:42.352Z",
+      "endUtc": "2023-04-04T17:39:40.958Z",
+      "meanNoise": 5.235743038204507e-05
+    },
+    {
+      "id": "2028301",
+      "rollDeg": 0,
+      "count": 7436,
+      "startUtc": "2010-11-23T22:17:40.150Z",
+      "endUtc": "2010-11-23T22:35:31.653Z",
+      "meanNoise": 4.7100576614521775e-05
+    },
+    {
+      "id": "8020401",
+      "rollDeg": 28,
+      "count": 2880,
+      "startUtc": "2023-09-05T20:33:06.130Z",
+      "endUtc": "2023-09-05T20:40:04.386Z",
+      "meanNoise": 4.8363625966077154e-05
+    },
+    {
+      "id": "7787101",
+      "rollDeg": 28,
+      "count": 1914,
+      "startUtc": "2023-03-07T23:49:19.760Z",
+      "endUtc": "2023-03-07T23:53:56.449Z",
+      "meanNoise": 5.9544118589622874e-05
+    }
+  ],
+  "preview": {
+    "radar": "radar.webp",
+    "clutter": "clutter.webp",
+    "zero": "zero.webp",
+    "moderate": "moderate.webp",
+    "width": 3146,
+    "height": 1000,
+    "firstLine": 900,
+    "lastLine": 2899,
+    "minDb": -3,
+    "maxDb": 24,
+    "clutterLog10Floor": -13.847304013041079,
+    "clutterLog10Max": -11.645265323132767
+  },
+  "profiles": {
+    "tracesPerFile": 128,
+    "firstLine": 900,
+    "lastLine": 2899,
+    "files": [
+      "profiles/000.bin",
+      "profiles/001.bin",
+      "profiles/002.bin",
+      "profiles/003.bin",
+      "profiles/004.bin",
+      "profiles/005.bin",
+      "profiles/006.bin",
+      "profiles/007.bin",
+      "profiles/008.bin",
+      "profiles/009.bin",
+      "profiles/010.bin",
+      "profiles/011.bin",
+      "profiles/012.bin",
+      "profiles/013.bin",
+      "profiles/014.bin",
+      "profiles/015.bin",
+      "profiles/016.bin",
+      "profiles/017.bin",
+      "profiles/018.bin",
+      "profiles/019.bin",
+      "profiles/020.bin",
+      "profiles/021.bin",
+      "profiles/022.bin",
+      "profiles/023.bin",
+      "profiles/024.bin",
+      "profiles/025.bin",
+      "profiles/026.bin",
+      "profiles/027.bin",
+      "profiles/028.bin",
+      "profiles/029.bin",
+      "profiles/030.bin",
+      "profiles/031.bin",
+      "profiles/032.bin",
+      "profiles/033.bin",
+      "profiles/034.bin",
+      "profiles/035.bin",
+      "profiles/036.bin",
+      "profiles/037.bin",
+      "profiles/038.bin",
+      "profiles/039.bin",
+      "profiles/040.bin",
+      "profiles/041.bin",
+      "profiles/042.bin",
+      "profiles/043.bin",
+      "profiles/044.bin",
+      "profiles/045.bin",
+      "profiles/046.bin",
+      "profiles/047.bin",
+      "profiles/048.bin",
+      "profiles/049.bin"
+    ],
+    "clipped": 124,
+    "totalSamples": 12584000
+  },
+  "sources": [
+    {
+      "title": "Putzig 等（2025）· 图 4 与附录",
+      "url": "https://doi.org/10.3847/PSJ/addbe1"
+    },
+    {
+      "title": "公开稿 · 图 4、图 A1 与辐射测量方法",
+      "url": "https://arxiv.org/abs/2505.21810"
+    },
+    {
+      "title": "Campbell 等（2024）· PDS4 美国版雷达图",
+      "url": "https://doi.org/10.17189/7v1b-4b31"
+    },
+    {
+      "title": "Campbell 与 Phillips（2021）· 雷达图 V2",
+      "url": "https://doi.org/10.17189/yb1w-f075"
+    },
+    {
+      "title": "Christoffersen 等（2021）· 地表杂波模拟",
+      "url": "https://doi.org/10.17189/nbdh-2k53"
+    },
+    {
+      "title": "PDS · 美国版聚焦雷达图处理说明",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/document/rgram_processing.htm"
+    },
+    {
+      "title": "PDS · 地表杂波模拟用户指南",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/document/userguide.pdf"
+    },
+    {
+      "title": "PDS · 7858301 雷达图标签",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0785xx/s_07858301_rgram.xml"
+    },
+    {
+      "title": "PDS · 足迹与时刻原表",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0785xx/s_07858301_geom.tab"
+    },
+    {
+      "title": "PDS · 天底回波与首返位置表",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0785xx/s_07858301/s_07858301_rtrn.csv"
+    },
+    {
+      "title": "PDS · 左、右及合成杂波模拟标签",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0785xx/s_07858301/s_07858301_sim.xml"
+    }
+  ],
+  "method": [
+    "沿迹按 GEOM 的火心纬度和东经定位。用半径 3,389.5 km 的球面逐段累加足迹间距。时刻取自原表，不能按首末时刻均分。",
+    "原表 Column 从 1 开始，延迟行从 0 开始。NadirLine 给出天底预测，FirstLine 给出首返预测。以天底预测为中心，上下各查 3 行，在实测功率的 7 个样点中取最大值。",
+    "相邻延迟行相隔 0.0375 μs。附录指定在峰前约 10 μs 取噪声，未给出取整方式。本次上移 266 行，即 9.975 μs，可按原精度复现图 A1 的六个均值。另算 267 行，即 10.0125 μs，检验敏感性。",
+    "直方图用每迹的噪声功率，计算 10 log₁₀(Ps/Pn)。沿迹曲线先求该景所有 Pn 的线性均值，再转为分贝。两种均值的含义不同。",
+    "各景分别在 dB 序列上作居中 201 迹移动平均，两端仅取实际覆盖的样点。对照景须覆盖当前火心纬度，再在候选景中找球面距离最近的足迹。逐对相减后在共同范围求平均。",
+    "预览中每个像素对应相邻 2 迹和 2 行。实测取线性功率均值后相对全景平均噪声转成 dB，显示 −3 至 24 dB。模拟取合成平面，在对数尺度上按正值的第 10 百分位至最大值映射灰度，再取每格内最高亮度。",
+    "两幅对照雷达图按 VLR1 足迹重排各景实测列，逐景除以该景平均噪声，再对线性比值分格取平均。纵向保留各列原始水准面基准，未对齐地表峰。图 4 展示近轨片段，未公开逐列取样表，本站拼接边界由配对规则确定。",
+    "约 28° 组到第 4,257 迹为止。之后逐迹记录为空。预览最右侧的有效格只含 1 迹，透明度通道为 128，后续空格为 0，不作功率读数。"
+  ],
+  "limits": [
+    "各轨采集于不同时间，足迹也有间距。差值还受地形、散射特性和观测条件影响，不能单独归因于滚转角。约 28° 组只覆盖部分轨段。相邻移动窗重叠，部分对照足迹复用，配对数不能当成独立样本数。",
+    "论文给出的观测南端为 36.04°S。本次读取的 PDS 美国版雷达图共 6,292 迹，末迹为 35.5194°S。页面按原表定位，未向南延长。",
+    "论文未列逐迹配对表和端点处理细节。本文对照的是论文取整后的 9 dB，并保留本站的配对、噪声取整和端点规则。",
+    "模拟用于检查地表散射的可能到时，亮度不能作为标定功率，不能直接从实测图里减去模拟图。模拟横轨宽 90 km，论文指出 VLR1 还能接收来自单侧 45 km 以外的杂波。缺少对应亮纹不能单独证明地下反射。",
+    "延迟第 1800 行对齐 MOLA 火星水准面。行差表示双程时延，换算层厚还需要介质传播速度和几何条件。7 格局部峰可能触及搜索边界。",
+    "网页剖面保留原始延迟行 900–2899。逐迹测量曲线按 0.25 dB 量化，超出 −12 至 51.75 dB 的值在两端截断。噪声、7 格实测和相同行的模拟指标另存原始单精度值。"
+  ]
+}

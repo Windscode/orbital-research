@@ -26,7 +26,7 @@ try{
  for(const scenario of Object.keys(estimatorScenarios)){
   const result=runEstimator(scenario);for(const p of result.trace)assert.ok(p.p00>0&&p.p11>0&&p.p00*p.p11-p.p01*p.p01>0);
   const file=path.join(temp,scenario+'.json');writeFileSync(file,JSON.stringify(estimationPacket(result)));
-  const ref=JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',['public/repro/estimation_reference.py',file],{encoding:'utf8'}));
+  const ref=JSON.parse(execFileSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),['public/repro/estimation_reference.py',file],{encoding:'utf8'}));
   for(const value of Object.values(ref.comparison))assert.ok(value<1e-7);
  }
 }finally{assert.ok(path.resolve(temp).startsWith(path.resolve(tmpdir())+path.sep)&&path.basename(temp).startsWith('orbital-estimation-v16-'));rmSync(temp,{recursive:true,force:true});}

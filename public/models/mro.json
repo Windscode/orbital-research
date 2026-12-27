@@ -5,45 +5,83 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "mro",
-    "configuration": "双翼、通信反射面与雷达臂展开的轨道器",
-    "reviewedOn": "2026-10-26",
+    "configuration": "太阳翼双轴置零，通信天线取 2023 年 5 月 2 日 11:30 UTC 的方向。两者组合用于比较结构。",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "复核专属双太阳翼、主天线和仪器面",
-      "补充 SHARAD 展开长度及电子箱与天线的区别"
+      "校准两侧转轴、八个翼面角点与四个天线参考点",
+      "重建 SHARAD 双臂、各光学载荷与三组推进器",
+      "按结构核区别翼面位置与任务手册的外形尺寸"
     ],
     "features": [
       {
-        "title": "SHARAD 双管天线",
-        "detail": "约 10 m 天线由两根约 5 m 可折叠管组成，独立于雷达电子箱。",
-        "partId": "instruments",
-        "sourceUrl": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/science-instruments/"
+        "title": "先分清转轴和角点",
+        "detail": "底座距整器原点的 X 分量为 ±1.144 m。两侧的翼轴都偏出横向，不能直接把轴长相加当成翼尖间距。",
+        "partId": "solar",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_struct_v11.cmt"
       },
       {
-        "title": "通信反射面",
-        "detail": "JPL 给出 3 m 偏置抛物面主反射镜、椭球副反射器与馈源；可见口径与太阳翼跨度不是同一尺寸。",
+        "title": "哪一面装电池",
+        "detail": "局部 +Z 指向有电池片的一面。负 X 侧比自己的底座多转半圈。模型按公开总数与总面积示意铺片。",
+        "partId": "solar-mx",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/fk/mro_v17.tf"
+      },
+      {
+        "title": "雷达为什么要滚转",
+        "detail": "SHARAD 天线在背向常规成像方向的一侧。改变滚转角和附属结构的位置，能改变朝地面方向的增益。",
+        "partId": "sharad",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/nasa-mars-orbiter-learns-new-moves-after-nearly-20-years-in-space/"
+      },
+      {
+        "title": "三米级反射面",
+        "detail": "JPL 说明主反射面为偏置抛物面，副反射面为椭球面，直径 0.45 m。几何示意没有电磁校准。",
         "partId": "antenna",
         "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/MRO_092106.pdf"
       },
       {
-        "title": "对地光学与雷达",
-        "detail": "HiRISE 等成像载荷与 SHARAD 探测机制不同；本图保留各功能包络。",
-        "partId": "instruments",
-        "sourceUrl": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/science-instruments/"
+        "title": "看向火星的光轴",
+        "detail": "HiRISE 的真实光轴、像素视线和机体 +Z 由不同的参考系表示。选择部件可以查看 0.5 m 口径与整机尺寸的差别。",
+        "partId": "hirise",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/fk/mro_v17.tf"
       }
     ],
     "uncertainties": [
-      "科学载荷完整显示，不代表全部仪器当前同时工作。",
-      "机内箱体、散热面和推进分组只表达系统功能。",
-      "保留模型的天线馈源仍为简化，未复原偏置光路及副反射器。"
+      "原点在分离面，非瞬时质心。显示时绕机体 Z 转过 180°，方便与参考系文件的正视图对照。",
+      "每翼 3,744 枚电池片、覆盖 9.5 m²。39 × 48 × 2 是本模型选用的排法，接线、铰接缝和边框为示意。",
+      "SHARAD 臂长、HiRISE 外形和主镜口径约束局部比例。臂座、仪器安装点、内部设备和喷口位置仍属近似。",
+      "太阳翼零位由参考系文件给出，天线朝向另取一次实测重建。此模型不代表某个时刻的完整飞行状态。"
     ],
     "sources": [
       {
-        "title": "NASA · MRO 科学仪器",
+        "title": "NASA/JPL · MRO launch press kit",
+        "url": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+      },
+      {
+        "title": "NASA · MRO science instruments",
         "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/science-instruments/"
       },
       {
         "title": "NASA/JPL DESCANSO · MRO 通信系统设计",
         "url": "https://descanso.jpl.nasa.gov/DPSummary/MRO_092106.pdf"
+      },
+      {
+        "title": "JPL NAIF · MRO 结构核 v1.1 图纸和位置表",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_struct_v11.cmt"
+      },
+      {
+        "title": "JPL NAIF · MRO 参考系 v1.7",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/fk/mro_v17.tf"
+      },
+      {
+        "title": "NASA JPL · 120° 大幅滚转与雷达观测",
+        "url": "https://www.jpl.nasa.gov/news/nasa-mars-orbiter-learns-new-moves-after-nearly-20-years-in-space/"
+      },
+      {
+        "title": "Putzig 等 · The Planetary Science Journal，图 4 与附录",
+        "url": "https://doi.org/10.3847/PSJ/addbe1"
+      },
+      {
+        "title": "PDS · SHARAD 7858301 逐迹几何表",
+        "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0785xx/s_07858301_geom.tab"
       }
     ]
   },
@@ -51,51 +89,100 @@
     {
       "id": "body",
       "name": "轨道器平台",
-      "description": "设备平台与隔热外表的功能包络。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+      "description": "外表按任务图中的分层平台、设备区及隔热包覆重建，角落和进深近似。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+      "evidence": "工程示意"
     },
     {
       "id": "solar",
-      "name": "双太阳翼",
-      "description": "两翼构型与约 13.6 m 总跨度；光伏有效面积不能由展示网格直接计数。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+      "name": "正 X 太阳翼 · SAPX",
+      "description": "以 NAIF −74313 对应的转轴为原点定位四个翼面角点。检查底座 15° 偏角对横向包络的影响。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_struct_v11.cmt",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar-mx",
+      "name": "负 X 太阳翼 · SAMX",
+      "description": "零位时局部 Y、Z 轴相对底座翻转 180°，因此两片电池面朝同一侧。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/fk/mro_v17.tf",
+      "evidence": "公开结构"
     },
     {
       "id": "antenna",
-      "name": "高增益天线",
-      "description": "3 m 口径外观；波束和反射面精度未建模。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+      "name": "高增益与低增益天线",
+      "description": "主反射面、两副低增益天线和转轴有独立参考点。模型采用偏置曲面和 0.45 m 副反射面，馈源、焦距和支架位置近似。",
+      "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/MRO_092106.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "sharad",
+      "name": "SHARAD 雷达",
+      "description": "两根约 5 m 的展开臂横跨平台背侧。靠近机体的电子箱、卷收部位和长臂各自承担不同功能。",
+      "sourceUrl": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/science-instruments/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hirise",
+      "name": "HiRISE 成像系统",
+      "description": "镜筒按约 1.6 m 长、约 0.9 m 外径绘制，指向采用光轴参考系。前端 0.5 m 圆面用于表达口径，未重建镜内光路。",
+      "sourceUrl": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/science-instruments/",
+      "evidence": "公开结构"
     },
     {
       "id": "instruments",
-      "name": "六类科学载荷",
-      "description": "分区显示成像、光谱、辐射计与雷达功能，不代表同时工作的实时状态。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/science-instruments/"
+      "name": "CTX、MARCI 与导航相机",
+      "description": "CTX 提供高分辨率照片的地形背景，MARCI 观察大范围天气。导航相机曾为接近火星时的独立演示服务。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "crism",
+      "name": "CRISM 光谱仪",
+      "description": "0.10 m 望远镜口径与扫描机构示意。仪器在 2023 年 4 月结束运行，外形仍随平台保留。",
+      "sourceUrl": "https://www.jhuapl.edu/destinations/instruments/crism",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "mcs",
+      "name": "MCS 大气探测仪",
+      "description": "双望远镜口径各为 4 cm，转台能改变观测方向。图中角度固定。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "relay",
+      "name": "Electra 中继天线",
+      "description": "UHF 参考点相对平台原点为 (0.37, −1.32, 1.71) m，配合火星地面任务收发数据。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_struct_v11.cmt",
+      "evidence": "公开结构"
     },
     {
       "id": "propulsion",
-      "name": "轨道与姿态推进",
-      "description": "喷口布局只作为功能示意，不以默认喷口数宣称真实发动机总数。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+      "name": "推进与姿控",
+      "description": "按六台 170 N、六台 22 N 与八台 0.9 N 分组。喷口位置与倾角为示意。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tank",
+      "name": "推进剂与增压气体",
+      "description": "联氨与氦气分开储存。内部分组、罐形、容积和连接仅用于说明功能。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+      "evidence": "工程示意"
     },
     {
       "id": "avionics",
-      "name": "数据与姿态电子学",
-      "description": "机内功能块而非真实线路板复原。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+      "name": "电子设备与蓄电池",
+      "description": "两个镍氢电池组在日食段供电，机内元件用几何包络表示。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+      "evidence": "工程示意"
     },
     {
       "id": "frame",
-      "name": "承力与仪器安装区",
-      "description": "未提供材料、连接刚度及真实模态参数。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf"
+      "name": "主承力结构",
+      "description": "中央框架连接仪器区、天线底座和分离平面。杆件、板厚和接头未按结构载荷重建。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/03/44746_mro-launch.pdf",
+      "evidence": "工程示意"
     }
   ]
 }

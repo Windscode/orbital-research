@@ -1,0 +1,278 @@
+.lu-flight {
+  justify-content: space-between;
+}
+.lu-world {
+  position: relative;
+  flex: 1;
+  min-height: clamp(365px, 34vw, 540px);
+  display: grid;
+  background: radial-gradient(ellipse at 40% 47%, #273741, #10191f 76%);
+  isolation: isolate;
+  overflow: hidden;
+}
+.lu-world canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.lu-world canvas:active {
+  cursor: grabbing;
+}
+.lu-world > span,
+.lu-world > small {
+  pointer-events: none;
+  position: absolute;
+  padding: 5px 8px;
+  background: #0f1b22a3;
+  color: #bfced7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.lu-world > span {
+  display: flex;
+  gap: 15px;
+  top: 8px;
+  left: 12px;
+  font-family: var(--mono);
+}
+.lu-world > span b {
+  color: white;
+}
+.lu-world > small {
+  bottom: 8px;
+  right: 12px;
+  font-family: inherit;
+  font-size: 12px;
+}
+.lu-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 14px;
+  background: var(--lu-night);
+}
+.lu-loading img {
+  width: min(320px, 60%);
+  max-height: 68%;
+  object-fit: contain;
+}
+.lu-page .lu-loading button {
+  color: var(--lu-mint);
+}
+.lu-flight-key,
+.lu-flight-marks,
+.lu-chart-key,
+.lu-reticle {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.lu-flight-key {
+  padding: 13px 24px 0;
+  font-size: 13px;
+  color: #b3c1c8;
+}
+.lu-flight-key b {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lu-flight-key b::before {
+  content: '';
+  width: 19px;
+  height: 2px;
+  background: var(--lu-mint);
+}
+.lu-flight-key b + b::before {
+  height: 10px;
+  width: 10px;
+  border: 1.5px solid var(--lu-amber);
+  border-radius: 50%;
+  background: none;
+}
+.lu-flight-key span {
+  margin-left: auto;
+}
+.lu-flight .lu-player select {
+  background: var(--lu-night);
+  color: white;
+  border: 1px solid #485761;
+  padding: 4px 6px;
+  border-radius: 0;
+  font: 14px var(--mono);
+  min-height: 34px;
+}
+.lu-flight-marks {
+  padding: 0 20px 22px;
+  gap: 5px;
+}
+.lu-flight-marks button {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: #d5e2e6;
+  background: #202d35;
+  padding: 9px 5px;
+  text-align: center;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+}
+.lu-flight-marks button small {
+  font-size: 12px;
+  color: #aec1c9;
+}
+.lu-flight-marks button:is(:hover, [aria-pressed='true']) {
+  color: white;
+  background: #2a414a;
+  border-color: var(--lu-mint);
+}
+.lu-reticle {
+  gap: 19px;
+}
+.lu-reticle > svg {
+  display: block;
+  width: 40%;
+  max-width: 155px;
+  aspect-ratio: 1;
+  margin-left: -2%;
+}
+.lu-reticle > div {
+  display: grid;
+  gap: 4px;
+}
+.lu-reticle strong {
+  font: 550 clamp(22px, 2.4vw, 34px) / 1.25 var(--mono);
+  color: var(--lu-teal);
+  letter-spacing: -0.045em;
+}
+.lu-reticle small {
+  font-size: 12px;
+  color: var(--lu-hint);
+}
+.lu-reticle p {
+  color: var(--lu-ink);
+  font-size: 15px;
+}
+.lu-trials button {
+  flex: 1;
+  padding-inline: 6px;
+}
+.lu-chart-section {
+  border-top: 1px solid var(--lu-line);
+  padding-block: 28px 12px;
+}
+.lu-chart-key {
+  flex-wrap: wrap;
+  margin: 22px 0;
+  gap: 16px 30px;
+}
+.lu-chart-key button {
+  gap: 10px;
+  line-height: 1.65;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+.lu-chart-key button:is([aria-pressed='true'], :hover) {
+  border-color: currentColor;
+}
+.lu-chart-key b {
+  font: 550 16px var(--mono);
+}
+.lu-chart-key span {
+  color: var(--lu-hint);
+  font: 13px var(--mono);
+}
+.lu-chart-wrap {
+  margin: 28px 12px 34px 0;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 14px;
+}
+.lu-chart-wrap > div {
+  position: relative;
+  height: clamp(195px, 18vw, 265px);
+}
+.lu-chart-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+.lu-chart-wrap span {
+  font: 12px var(--mono);
+  position: absolute;
+  color: var(--lu-hint);
+}
+.lu-chart-wrap > div:first-child span {
+  right: 0;
+  transform: translateY(-50%);
+}
+.lu-chart-wrap > div:nth-child(2) span {
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+}
+@media (max-width: 920px) {
+  .lu-flight + .lu-inspector {
+    display: flex;
+    align-items: stretch;
+  }
+  .lu-world {
+    min-height: 402px;
+  }
+  .lu-chart-key {
+    gap: 10px 18px;
+  }
+}
+@media (max-width: 600px) {
+  .lu-world {
+    min-height: clamp(262px, 79vw, 402px);
+  }
+  .lu-flight-key {
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+  .lu-flight-marks {
+    padding: 0 12px 14px;
+  }
+  .lu-flight-marks button {
+    font-size: 12px;
+  }
+  .lu-flight-marks button small {
+    font-size: 11px;
+  }
+  .lu-player select {
+    max-width: 68px;
+  }
+  .lu-chart-key {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .lu-chart-key button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .lu-chart-key b {
+    font-size: 14px;
+  }
+  .lu-chart-wrap {
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .lu-chart-wrap span {
+    font-size: 11px;
+  }
+  .lu-chart-wrap > div:nth-child(2) span:nth-child(odd) {
+    display: none;
+  }
+}

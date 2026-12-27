@@ -1,0 +1,1958 @@
+{
+  "reviewedOn": "2026-12-26",
+  "scope": "逐项复核既有 69 个型号的关键参数、飞行构型或任务节点。核查日与任务发生日分开记录，未获确认的状态保留在各条说明中。",
+  "entries": [
+    {
+      "id": "falcon-9",
+      "reviewedOn": "2026-12-26",
+      "subject": "标准整流罩与箭体直径",
+      "finding": "SpaceX 2025 年用户指南给出 70 m 总高、两级 3.66 m 箭体直径和 13.2 m 标准罩高度。产品页将筒径取整为 3.7 m。一级九台发动机合计起飞推力 7,605 kN。",
+      "boundary": "70 m 包含两级、级间段和整流罩，不适用于载人龙飞船组合体。回收条件下的任务运力须另核。",
+      "sources": [
+        {
+          "title": "SpaceX · Falcon Payload User’s Guide（2025 年 5 月，PDF 第 19–20 页）",
+          "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "electron",
+      "reviewedOn": "2026-12-26",
+      "subject": "整箭湿质量与目标轨道",
+      "finding": "产品页列湿质量 13,000 kg，2025 财年 10-K 报告列起飞质量约 14,000 kg。V8 用户指南第 12 页的载荷点为 500 km 太阳同步轨道 200 kg。",
+      "boundary": "两份资料没有把质量差逐项拆到硬件与加注量。V8 把 Kick Stage 单列，带 2.5 m 标准罩的组合体全长 18 m。近地轨道能力不能直接套到太阳同步轨道。",
+      "sources": [
+        {
+          "title": "Rocket Lab · Electron 产品规格",
+          "url": "https://rocketlabcorp.com/launch/electron/"
+        },
+        {
+          "title": "Rocket Lab · Electron Payload User’s Guide V8",
+          "url": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
+        },
+        {
+          "title": "Rocket Lab · 2025 财年 Form 10-K，Electron 一节",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm"
+        }
+      ],
+      "changed": [
+        "publicData",
+        "verifiedOn",
+        "dimensions",
+        "systems"
+      ]
+    },
+    {
+      "id": "ariane-6",
+      "reviewedOn": "2026-12-26",
+      "subject": "四助推器与长整流罩",
+      "finding": "2026 年 2 月 12 日的 VA267 是 Ariane 64 首飞，搭载 32 颗 Amazon Leo 卫星。装 20 m 长罩时全箭高 62 m。此次发射资料列出约 800 t 起飞质量。",
+      "boundary": "VA267 的四枚助推器各长 22 m、直径 3.4 m，装 P120C。其他批次也可能在相同外包络中换用 P160C。罩体外径 5.4 m 与载荷净空应分开取值。",
+      "sources": [
+        {
+          "title": "ESA · First Ariane 6 with four boosters launched",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2026/02/First_Ariane_6_with_four_boosters_launched"
+        },
+        {
+          "title": "ESA · Ariane 6: what’s it made of?",
+          "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_6_what_s_it_made_of"
+        },
+        {
+          "title": "ArianeGroup · VA267 长罩与此前 14 m 罩的整箭高度对照",
+          "url": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/"
+        },
+        {
+          "title": "ArianeGroup · VA267 发射资料第 4 页",
+          "url": "https://www.ariane.group/app/uploads/2026/02/LAUNCH-KIT-VA267-EN_FINAL.pdf#page=4"
+        },
+        {
+          "title": "ArianeGroup · Ariane 6 各级结构与推进剂贮箱",
+          "url": "https://www.ariane.group/en/space-transportation/ariane-6/"
+        }
+      ],
+      "changed": [
+        "status",
+        "systems",
+        "verifiedOn",
+        "dimensions",
+        "sources"
+      ]
+    },
+    {
+      "id": "sls-block-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "Block 1 与裸芯级的高度",
+      "finding": "NASA 参考指南分别列出 Block 1 组合体高 98.3 m、芯级高 64.6 m。芯级装四台 RS-25，配两枚五段式固体助推器。Artemis II 乘组已于 2026 年 4 月 10 日返回。",
+      "boundary": "芯级从前裙量至 RS-25 喷口平面。图示采用 Artemis I，LVSA 部分包覆 ICPS。Artemis II 的返回日期指飞船溅落。",
+      "sources": [
+        {
+          "title": "NASA · SLS Reference Guide 2022，PDF 第 8 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
+        },
+        {
+          "title": "NASA · Space Launch System",
+          "url": "https://www.nasa.gov/reference/space-launch-system/"
+        },
+        {
+          "title": "NASA · Artemis II 乘组返回地球，2026 年 4 月 10 日",
+          "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+        },
+        {
+          "title": "NASA · Orion Reference Guide，组合体高度，第 12 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf#page=12"
+        }
+      ],
+      "changed": [
+        "status",
+        "verifiedOn",
+        "dimensions",
+        "sources",
+        "systems"
+      ]
+    },
+    {
+      "id": "sputnik-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "信标停发与再入",
+      "finding": "1957 年 10 月 4 日发射。苏联公布球径 58 cm、质量 83.6 kg，两台发射器的载频分别为 20.005 和 40.002 MHz。NASA 记录电池于 10 月 26 日耗尽，卫星到次年 1 月 4 日才再入。",
+      "boundary": "载频与球径取自当时公告。停发后仍可跟踪轨道，信号记录不能覆盖整个在轨期。",
+      "sources": [
+        {
+          "title": "NASA 历史档案 · 关于第一颗人造卫星的公告",
+          "url": "https://www.nasa.gov/history/sputnik/14.html"
+        },
+        {
+          "title": "NASA · 65 Years Ago: Sputnik Ushers in the Space Age",
+          "url": "https://www.nasa.gov/history/65-years-ago-sputnik-ushers-in-the-space-age/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "explorer-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "卫星长度与三种截止时间",
+      "finding": "NASA 给出长度 203 cm、直径 15.9 cm，质量约 14 kg。1958 年 5 月 23 日最后一次通信，1970 年 3 月 31 日再入。",
+      "boundary": "粒子实验的可用数据在 1958 年 3 月已结束。分辨实验数据、通信和在轨寿命时，还要保留发射日期所用的美国当地时区。",
+      "sources": [
+        {
+          "title": "NASA · Explorer 1 Fast Facts",
+          "url": "https://www.nasa.gov/missions/explorer/explorer-1-fast-facts/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "vostok-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "返回舱和航天员分别着陆",
+      "finding": "ESA 记载，飞船降至约 7 km 时舱盖抛离，约 2 s 后加加林弹射。返回舱的主伞在约 2.5 km 高度展开。",
+      "boundary": "约 2.5 km 对应舱体主伞。航天员另用个人伞，两个落点与着陆时刻应分别处理。",
+      "sources": [
+        {
+          "title": "ESA · The flight of Vostok 1",
+          "url": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "mercury",
+      "reviewedOn": "2026-12-26",
+      "subject": "乘员舱与逃逸塔分开量取",
+      "finding": "NASA 图注给出的舱体长约 2 m、直径 1.9 m。固定在舱顶圆柱段上的逃逸塔另长 5.8 m。六次载人飞行兼有亚轨道和轨道任务。 三圈轨道手册将制动包和天线罩计入 131.57 in 的轨道构型基准长度。",
+      "boundary": "舱体长度按图注的公制约数保留。这里展示入轨后的单人飞船，不能把塔长计入在轨尺寸。 约 2 m 是图注的舱体量级，缺少端点定义。MA-6 再入时保留了制动包。",
+      "sources": [
+        {
+          "title": "NASA · Mercury Spacecraft",
+          "url": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+        },
+        {
+          "title": "NASA · Project Mercury",
+          "url": "https://www.nasa.gov/project-mercury/"
+        },
+        {
+          "title": "NASA · MA-6 飞行故障和热盾信号复查",
+          "url": "https://www.nasa.gov/missions/project-mercury/mercury-atlas-6/"
+        },
+        {
+          "title": "NASA · John Glenn 飞行总结与水星飞船系统",
+          "url": "https://ntrs.nasa.gov/api/citations/19620007576/downloads/19620007576.pdf"
+        },
+        {
+          "title": "NASA · Mercury-Atlas 6，Friendship 7",
+          "url": "https://www.nasa.gov/mission/mercury-atlas-6-friendship-7/"
+        },
+        {
+          "title": "McDonnell · SEDR 104-3 三圈轨道构型手册，1962 年 5 月修订本",
+          "url": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+        },
+        {
+          "title": "NASA · 水星飞船再入气动热研究，附录 B 头部几何",
+          "url": "https://ntrs.nasa.gov/api/citations/19670020040/downloads/19670020040.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "verifiedOn",
+        "publicData",
+        "sources",
+        "systems"
+      ]
+    },
+    {
+      "id": "gemini",
+      "reviewedOn": "2026-12-26",
+      "subject": "首飞、首次载人与首次对接",
+      "finding": "Gemini III 于 1965 年 3 月 23 日完成该系列首次载人飞行。1966 年 3 月 16 日，Gemini VIII 与 Agena 目标飞行器完成首次在轨对接，任务随后提前结束。 交会型手册图 2-3 分列轨道构型 219.03 in 和发射构型 226.84 in。8 号飞船为计划中的出舱活动携带了支持背包。",
+      "boundary": "1965 年是首次载人飞行的年份。交会与对接各有完成条件，目标飞行器不计入双子座飞船的外形。 载入设备不等于执行出舱。OAMS 8 号和再入姿控的同号喷口属于不同系统。",
+      "sources": [
+        {
+          "title": "NASA · Project Gemini",
+          "url": "https://www.nasa.gov/gemini/"
+        },
+        {
+          "title": "NASA · Gemini III",
+          "url": "https://www.nasa.gov/mission/gemini-iii/"
+        },
+        {
+          "title": "NASA · Gemini VIII",
+          "url": "https://www.nasa.gov/mission/gemini-viii/"
+        },
+        {
+          "title": "NASA · 双子座 8 号任务报告 MSC-G-R-66-4，Apollo Journals 存档",
+          "url": "https://apollojournals.org/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+        },
+        {
+          "title": "McDonnell · SEDR 300 第二卷，交会和对接构型手册",
+          "url": "https://www.ibiblio.org/apollo/Documents/GeminiManualVol2.pdf"
+        },
+        {
+          "title": "NASA · 试飞资料包 66-52，Gemini 8",
+          "url": "https://ntrs.nasa.gov/api/citations/19660026037/downloads/19660026037.pdf"
+        },
+        {
+          "title": "NASA · 双子座首次对接与失控经过",
+          "url": "https://www.nasa.gov/missions/gemini/gemini-viii/geminis-first-docking-turns-to-wild-ride-in-orbit/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "dimensions",
+        "systems"
+      ]
+    },
+    {
+      "id": "apollo-csm",
+      "reviewedOn": "2026-12-26",
+      "subject": "Apollo 11 指令舱与服务舱的独立尺寸",
+      "finding": "Apollo 11 任务资料列出指令舱底径 12 ft 10 in、高 11 ft 5 in，服务舱直径相同、高 24 ft 7 in。数据册图 2-10 的对接面与喷口中心站位相差 388.95 in。",
+      "boundary": "Apollo 204 档案列 CM 高 10 ft 7 in，H 系列结构图另列 SM 高 24 ft 2 in。端点差异未核清，保留 11 号原数并按共同站位装配。",
+      "sources": [
+        {
+          "title": "NASA · Apollo 11 Press Kit，PDF 第 90、92 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+        },
+        {
+          "title": "NASA · Apollo 204 历史档案，The Apollo Spacecraft",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/spacecraft.html"
+        },
+        {
+          "title": "NASA · CSM/LM 操作数据册 III，图 2-2 至 2-10、表 4.1-1",
+          "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+        },
+        {
+          "title": "NASA · 阿波罗 11 号月轨分离实拍 AS11-37-5445",
+          "url": "https://science.nasa.gov/resource/apollo-11-command-and-service-modules/"
+        },
+        {
+          "title": "北美罗克韦尔与 NASA · Apollo Spacecraft News Reference，H 系列参考册（ibiblio 存档）",
+          "url": "https://www.ibiblio.org/apollo/Documents/CSM_News_Reference_H_Missions.pdf"
+        },
+        {
+          "title": "NASA · Block II 操作手册第一卷，1970 年 1 月修订版（ibiblio 存档）",
+          "url": "https://www.ibiblio.org/apollo/Documents/Apollo%20Operations%20Handbook%20Block%20II%20Spacecraft%20Volume%201%20Jan%201970.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "apollo-lm",
+      "reviewedOn": "2026-12-26",
+      "subject": "鹰号的脚盘跨度、接地探杆与月面构型",
+      "finding": "Apollo 11 资料列出组合高 22 ft 11 in，着陆架对角宽 31 ft。用 2 × 167.57 in 加脚盘直径 37 in，得 372.14 in，约 9.452 m。LM-5 在前腿取消探杆并加装四面喷流挡板。",
+      "boundary": "31 ft 是相对脚盘的外缘跨度。任务照片中的入土量、倾斜和探杆弯折不在名义水平构型内。相邻批次的结构参考限于手册列明的共用关系和近似罐位。",
+      "sources": [
+        {
+          "title": "NASA · Apollo 11 Press Kit，PDF 第 100–109 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+        },
+        {
+          "title": "NASA · Apollo’s Lunar Module Bridged Technological Leap to the Moon",
+          "url": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+        },
+        {
+          "title": "NASA · Apollo 11 任务报告，附录 A.2 和着陆分析",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "title": "NASA TN D-6850 · 登月舱着陆架，正文第 6–8 页及图 4–8",
+          "url": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf"
+        },
+        {
+          "title": "格鲁曼 · Apollo News Reference，登月舱结构、推进与天线",
+          "url": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
+        },
+        {
+          "title": "NASA · CSM/LM 操作数据册 III，图 2-12 至 2-14",
+          "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "saturn-v",
+      "reviewedOn": "2026-12-26",
+      "subject": "登月火箭与空间站运载构型",
+      "finding": "阿波罗组合体高 363 ft，约 110.6 m。MSFC-MAN-503 把一级 33 ft 筒径与 63 ft 含翼展宽分列。阿波罗任务使用三级，1973 年改用两级运送 Skylab。",
+      "boundary": "363 ft 折合约 111 m，属于同一尺寸的不同取整结果。载荷与级数改变后不宜沿用这一总高。",
+      "sources": [
+        {
+          "title": "NASA · What Was the Saturn V?",
+          "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+        },
+        {
+          "title": "NASA · Apollo 11 Press Kit，PDF 第 116 至 119 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+        },
+        {
+          "title": "NASA · Apollo 航天器坐标与级间站位，图 2-3",
+          "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+        },
+        {
+          "title": "NASA · MSFC-MAN-503，含尾翼最大展宽，第 13 页",
+          "url": "https://ntrs.nasa.gov/api/citations/19750063889/downloads/19750063889.pdf#page=13"
+        },
+        {
+          "title": "NASA · F-1 喷口原型尺寸，第 6 页和图 2、6",
+          "url": "https://ntrs.nasa.gov/api/citations/19670030895/downloads/19670030895.pdf#page=6"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "soyuz",
+      "reviewedOn": "2026-12-26",
+      "subject": "现代三舱飞船的展开翼展",
+      "finding": "ESA 给出的飞船长 7.2 m、直径 2.7 m、太阳翼展开宽 10.6 m，最多载三人。NASA 远征 74 记录中包括 2026 年 7 月 14 日联盟 MS-29 的发射与对接。",
+      "boundary": "1967 年 4 月 23 日标记系列首次载人飞行。三舱布局和展开尺寸取自现代型概览，不能直接倒推首飞时的质量和乘员配置。",
+      "sources": [
+        {
+          "title": "ESA · The Russian Soyuz spacecraft",
+          "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+        },
+        {
+          "title": "NASA · Expedition 74，Soyuz MS-29 发射与对接记录",
+          "url": "https://www.nasa.gov/mission/expedition-74/"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "space-shuttle",
+      "reviewedOn": "2026-12-26",
+      "subject": "轨道器尺寸与整个航天飞机机队",
+      "finding": "机队共飞行 135 次。NASA 概述列出轨道器长 122 ft、翼展 78 ft，OV-103 图纸标出 37.04 m 与 23.80 m。STS-135 的任务照片显示接近空间站时拉斐尔仍在舱内。",
+      "boundary": "共用轮廓取自发现号图纸，任务装载取自亚特兰蒂斯号末次飞行。135 次是全机队总数，轨道器尺寸只量单机。",
+      "sources": [
+        {
+          "title": "NASA · The Space Shuttle，Orbiter 数据表",
+          "url": "https://www.nasa.gov/reference/the-space-shuttle/"
+        },
+        {
+          "title": "NASA · Space Shuttle，任务历史",
+          "url": "https://www.nasa.gov/space-shuttle/"
+        },
+        {
+          "title": "NASA · 轨道器技术存档 OV-103，图 4、5、7、10–13",
+          "url": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+        },
+        {
+          "title": "NASA · 航天飞机主发动机，HAER 图 2",
+          "url": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-main-engine-drawings.pdf"
+        },
+        {
+          "title": "NASA · 亚特兰蒂斯号飞向空间站，图 ISS028-E-015811",
+          "url": "https://www.nasa.gov/history/10-years-ago-sts-135-the-space-shuttles-grand-finale/"
+        },
+        {
+          "title": "NASA · STS-135 任务与乘组",
+          "url": "https://www.nasa.gov/mission/sts-135/"
+        },
+        {
+          "title": "NASA · STS-135 飞行资料，第 75–83 页（Wikimedia Commons 存档）",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/NASA_STS-135_press_kit.pdf"
+        },
+        {
+          "title": "NASA · 货舱门与散热板，§2、§2.2.4、§2.3.2",
+          "url": "https://ntrs.nasa.gov/api/citations/19920011434/downloads/19920011434.pdf"
+        },
+        {
+          "title": "NASA · STS-114 资料，机翼前缘热防护",
+          "url": "https://www.nasa.gov/wp-content/uploads/2023/05/112301main-114-pk-july05.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn",
+        "dimensions",
+        "sources",
+        "systems"
+      ]
+    },
+    {
+      "id": "mir",
+      "reviewedOn": "2026-12-26",
+      "subject": "核心舱的可居住容积",
+      "finding": "NASA 档案给出和平号核心舱长 13.1 m、质量 20.4 t、可居住容积 90 m³。首个舱段于 1986 年 2 月发射，空间站于 2001 年 3 月 23 日再入。",
+      "boundary": "90 m³ 是核心舱的可居住空间，与全站容积、舱段的几何包络体积均有区别。",
+      "sources": [
+        {
+          "title": "NASA · Shuttle–Mir 历史档案，Mir Space Station",
+          "url": "https://www.nasa.gov/history/SP-4225/mir/mir.htm"
+        },
+        {
+          "title": "NASA · 20 Years Ago: Space Station Mir Reenters Earth’s Atmosphere",
+          "url": "https://www.nasa.gov/history/20-years-ago-space-station-mir-reenters-earths-atmosphere/"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "iss",
+      "reviewedOn": "2026-12-26",
+      "subject": "桁架长度、太阳翼跨度与后续增装",
+      "finding": "NASA 分别给出全站跨度约 109 m、桁架长 94 m、加压舱段主轴长约 67 m。2026 年 11 月 5 日，第八组卷展式太阳翼在 3B 通道安装并展开。",
+      "boundary": "模型以 Prichal 接入后的共同站体为参照，叠加 2021、2023、2026 年各时点已安装的两组、六组和八组卷展翼。传统翼继续保留，翼面朝向及全站瞬时功率无法据图确定。",
+      "sources": [
+        {
+          "title": "NASA · International Space Station Facts and Figures",
+          "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        },
+        {
+          "title": "NASA · Spacewalkers Install Final Roll-Out Solar Array",
+          "url": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "hubble",
+      "reviewedOn": "2026-12-26",
+      "subject": "光学口径与单陀螺观测",
+      "finding": "NASA 给出主镜直径 2.4 m、次镜直径 30.5 cm。2024 年 6 月 14 日，哈勃转入单陀螺模式后恢复日常科学观测，另有一台可用陀螺留作备用。",
+      "boundary": "2009 年维修后的硬件布局与 2024 年的工作模式分别记录。单陀螺模式描述投入测量的数量，不能据此重算整机的陀螺安装数。",
+      "sources": [
+        {
+          "title": "NASA · Hubble Optics",
+          "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+        },
+        {
+          "title": "NASA · Hubble Restarts Science in New Pointing Mode",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-restarts-science-in-new-pointing-mode/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "jwst",
+      "reviewedOn": "2026-12-26",
+      "subject": "遮阳板展开尺度、发射质量与 L2 轨道",
+      "finding": "NASA 给出五层遮阳板展开尺寸 21.197 × 14.162 m。ESA 列出的 6200 kg 包括燃料和运载火箭适配器。望远镜在距地球约 150 万千米的日地 L2 附近绕日运行。",
+      "boundary": "遮阳板外廓不等于集光口径。150 万千米是 L2 所在距离的量级，不能当成望远镜的恒定地心距离。",
+      "sources": [
+        {
+          "title": "NASA · Webb’s Sunshield",
+          "url": "https://science.nasa.gov/mission/webb/webbs-sunshield/"
+        },
+        {
+          "title": "ESA/Webb · Fact Sheet",
+          "url": "https://esawebb.org/about/general/fact-sheet/"
+        },
+        {
+          "title": "NASA · Webb’s Orbit at Sun-Earth Lagrange Point 2",
+          "url": "https://science.nasa.gov/asset/webb/webbs-orbit-at-sun-earth-lagrange-point-2-l2/"
+        }
+      ],
+      "changed": [
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "voyager-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "一光日里程碑与仪器状态快照",
+      "finding": "NASA 确认，旅行者一号于 2026 年 11 月 18 日达到距地球一光日的位置，约 259 亿千米。4 月 17 日的状态表列出磁强计 MAG 和等离子体波仪 PWS 开启。",
+      "boundary": "一光日对应单程光行时间。11 月的距离通报没有更新 4 月的开关表，不能把两个时点并成实时遥测。",
+      "sources": [
+        {
+          "title": "NASA · Where Are Voyager 1 and 2 Now? 仪器状态表",
+          "url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/"
+        },
+        {
+          "title": "NASA · Voyager 1 Makes History Reaching One Light-Day From Earth",
+          "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "cassini",
+      "reviewedOn": "2026-12-26",
+      "subject": "轨道器尺寸、组合发射质量与分离时间",
+      "finding": "NASA 列出的轨道器高 6.7 m、宽 4 m。发射质量 5712 kg 含燃料、惠更斯和适配器。ESA 记录惠更斯于 2004 年 12 月 25 日 02:00 UTC 分离。",
+      "boundary": "4 m 是 NASA 轨道器规格表的宽度，未将伸展臂计作全展跨度。NASA 简表的 12 月 24 日未标时区，分离时刻采用 ESA 明示的 UTC。",
+      "sources": [
+        {
+          "title": "NASA · Cassini Quick Facts",
+          "url": "https://science.nasa.gov/mission/cassini/quick-facts/"
+        },
+        {
+          "title": "ESA · Huygens begins its final journey into the unknown",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/cassini-huygens/huygens-begins-its-final-journey-into-the-unknown"
+        },
+        {
+          "title": "NASA · Cassini End of Mission Timeline",
+          "url": "https://science.nasa.gov/mission/cassini/grand-finale/cassini-end-of-mission-timeline/"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "galileo",
+      "reviewedOn": "2026-12-26",
+      "subject": "木星轨道器与大气探测器的质量",
+      "finding": "NASA 任务页列出的轨道器质量为 2223 kg，其中推进剂 925 kg。大气探测器另列 339 kg、直径 127 cm、高 91 cm。轨道器于 2003 年 9 月 21 日受控进入木星大气。",
+      "boundary": "339 kg 沿用抵达任务资料。早期档案另列探测器和接口部件的质量，不能简单相加以重建抵达状态。",
+      "sources": [
+        {
+          "title": "NASA · Galileo，Orbiter 与 Atmospheric Probe 规格",
+          "url": "https://science.nasa.gov/mission/galileo/"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "new-horizons",
+      "reviewedOn": "2026-12-26",
+      "subject": "飞掠时点与远程唤醒确认",
+      "finding": "新视野号于 2015 年 7 月 14 日飞掠冥王星，2019 年 1 月 1 日飞掠 Arrokoth。2026 年 6 月 23 日地面确认探测器结束 321 天休眠，信号单程传输约 8 小时 52 分。",
+      "boundary": "唤醒确认日按地面接收记录。休眠期间仍有每周信标，确认时的传播时延也只适用于当时的地面距离。",
+      "sources": [
+        {
+          "title": "NASA · New Horizons，关键任务日期",
+          "url": "https://science.nasa.gov/mission/new-horizons/"
+        },
+        {
+          "title": "NASA · New Horizons Spacecraft Wakes from Hibernation in Good Health",
+          "url": "https://science.nasa.gov/missions/new-horizons/nasas-new-horizons-spacecraft-wakes-from-hibernation-in-good-health/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "parker-solar-probe",
+      "reviewedOn": "2026-12-26",
+      "subject": "热盾尺度与第 30 次近日飞越",
+      "finding": "热盾直径约 2.4 m、厚约 115 mm。2026 年 12 月 1 日完成第 30 次近日飞越，这是第九次抵达距太阳表面约 380 万英里的高度。12 月 5 日地面收到正常信标。",
+      "boundary": "380 万英里约合 610 万千米，以太阳表面为起点。信标确认系统状态，科学观测数据另行回传。",
+      "sources": [
+        {
+          "title": "NASA · Traveling to the Sun: Why Won’t Parker Solar Probe Melt?",
+          "url": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+        },
+        {
+          "title": "NASA · Parker Solar Probe Marks 30th Solar Encounter",
+          "url": "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "rosetta",
+      "reviewedOn": "2026-12-26",
+      "subject": "单翼面积、双翼跨度与分离实拍",
+      "finding": "ESA 给出每翼面积约 32 m²、各有五块板，两侧翼尖相距约 32 m。2014 年 11 月 12 日 10:23 GMT 的 OSIRIS 照片中可见菲莱的三条支腿已经展开。",
+      "boundary": "32 m² 按单翼计，32 m 按整器计。照片时间是母船相机的记录时刻，不能当作菲莱释放时刻。",
+      "sources": [
+        {
+          "title": "ESA · The Rosetta orbiter",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/The_Rosetta_orbiter"
+        },
+        {
+          "title": "ESA · Philae’s landing through Rosetta’s eye",
+          "url": "https://blogs.esa.int/rosetta/2014/11/13/philaes-landing-through-rosettas-eye/"
+        },
+        {
+          "title": "Bibring 等 · The Rosetta Lander (“Philae”) Investigations",
+          "url": "https://link.springer.com/article/10.1007/s11214-006-9138-2"
+        },
+        {
+          "title": "ESA · Rosetta，任务里程碑",
+          "url": "https://rosetta.esa.int/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "bepicolombo",
+      "reviewedOn": "2026-12-26",
+      "subject": "Mio 分离与 MOSIF 判断修订",
+      "finding": "ESA 记录，Mio 于 2026 年 12 月 9 日 23:47 CET 在距水星表面 8847 km 处独立飞行，折合 22:47 UTC。12 月 18 日的后续判读认为遮阳罩 MOSIF 仍连在 MPO 上。",
+      "boundary": "Mio 与 MOSIF 分属两次分离事件。最初的遮阳罩分离遥测与后续间接观测不符，此处沿用 ESA 修订判断，后续构型仍需新通告。",
+      "sources": [
+        {
+          "title": "ESA · Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+        },
+        {
+          "title": "ESA · Latest updates: BepiColombo’s arrival at Mercury，12 月 18 日更新",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+        }
+      ],
+      "changed": []
+    },
+    {
+      "id": "juice",
+      "reviewedOn": "2026-12-26",
+      "subject": "地球借力与太阳阵展开后的外廓",
+      "finding": "日方任务组列出发射收拢尺寸 4.09 × 2.86 × 4.35 m、在轨展开尺寸 16.8 × 27.1 × 13.7 m。ESA 记录 2026 年 9 月 28 日地球飞掠使航向偏转约 20°。",
+      "boundary": "飞掠增速来自引力辅助。ESA 报道的 3.5 km/s 不应作为推进器脉冲直接计入推进剂预算。",
+      "sources": [
+        {
+          "title": "JAXA 宇宙科学研究所 · JUICE-JAPAN SpaceCraft",
+          "url": "https://juice.stp.isas.jaxa.jp/spacecraft_en/"
+        },
+        {
+          "title": "ESA · Successful Earth flyby improves Juice’s course to Jupiter",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/juice/successful-earth-flyby-improves-juice-s-course-to-jupiter"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "dragon-2",
+      "reviewedOn": "2026-12-26",
+      "subject": "载人任务席位与货舱分离",
+      "finding": "NASA 给出最多七人设计能力，执行 NASA 任务时载员上限为四人。2026 年 10 月 1 日发射的 Crew-13 搭载四人。非加压货舱外表面分设太阳阵与散热器，再入前抛离。 执行任务的是 Grace 号。接近照片可见鼻锥开启，前舱壁有四台 Draco。",
+      "boundary": "载员能力需按任务配置取值。轨道机动的 Draco 与八台应急逃逸用 SuperDraco 分属两套用途。 8.1 m 总高和 4 m 舱径用于校准闭合构型，未将尾翼宽度计入舱径。",
+      "sources": [
+        {
+          "title": "NASA · Commercial Crew Program Press Kit，Dragon Design and Development",
+          "url": "https://www.nasa.gov/commercial-crew-program-press-kit/"
+        },
+        {
+          "title": "NASA · SpaceX Crew-13 Launches to International Space Station",
+          "url": "https://www.nasa.gov/news-release/nasas-spacex-crew-13-launches-to-international-space-station/"
+        },
+        {
+          "title": "NASA · Crew-13 任务与 Grace 号的飞行记录",
+          "url": "https://www.nasa.gov/missions/station/commercial-crew/what-you-need-to-know-about-nasas-spacex-crew-13-mission/"
+        },
+        {
+          "title": "NASA · ISS075-E-0157532，Crew-13 接近和谐号节点舱",
+          "url": "https://images.nasa.gov/details/iss075e0157532"
+        },
+        {
+          "title": "SpaceX · Dragon 尺寸、推进与回收系统",
+          "url": "https://www.spacex.com/vehicles/dragon/"
+        },
+        {
+          "title": "NASA · Crew-5 硬件说明，前舱壁四台 Draco",
+          "url": "https://www.nasa.gov/blogs/commercialcrew/2022/07/21/nasa-spacex-provide-crew-5-hardware-operations-status/"
+        },
+        {
+          "title": "NASA · SuperDraco 逃逸发动机四组布置",
+          "url": "https://www.nasa.gov/image-article/crew-dragons-superdraco-engines-fire/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "dimensions",
+        "systems"
+      ]
+    },
+    {
+      "id": "starliner",
+      "reviewedOn": "2026-12-26",
+      "subject": "载人试飞与下一次无人验证",
+      "finding": "NASA 给出乘员舱直径 4.56 m。2024 年载人试飞的飞船于 9 月 7 日 UTC 无人着陆。NASA 2026 年 12 月 14 日公告将 Starliner-1 列为无人低轨工程验证任务。 波音列出两舱组合高度 5 m。服务舱有 28 台姿控推力器、20 台轨道机动推力器与 4 台逃逸发动机。",
+      "boundary": "公告给出的最早窗口为 2027 年 1 月，正式发射日期尚未确定。计划窗口不能作发射实绩或载人运输认证。 模型按 CFT 进站装载量取外形。推力器总数不代表试飞期间的实时可用数。",
+      "sources": [
+        {
+          "title": "NASA · What’s Inside Starliner",
+          "url": "https://www.nasa.gov/blogs/commercialcrew/2024/06/01/nasas-boeing-crew-flight-test-hatch-closed-whats-inside-starliner-2/"
+        },
+        {
+          "title": "NASA · Starliner Lands in New Mexico",
+          "url": "https://www.nasa.gov/blogs/spacestation/2024/09/07/starliner-lands-in-new-mexico/"
+        },
+        {
+          "title": "NASA · NASA Invites Media to Boeing’s Starliner Launch，2026 年 12 月 14 日",
+          "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/"
+        },
+        {
+          "title": "Boeing · Starliner 舱段和推进规格",
+          "url": "https://www.boeing.com/space/starliner"
+        },
+        {
+          "title": "Boeing · Starliner Reporter’s Notebook 总体图",
+          "url": "https://www.boeing.com/content/dam/microsites/static/space/starliner/launch/documents/Starliner_Notebook.pdf"
+        },
+        {
+          "title": "NASA · Starliner 试飞调查报告，§4.5.1 服务舱姿控系统",
+          "url": "https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf"
+        },
+        {
+          "title": "Boeing · Calypso 的 CFT 飞行日志",
+          "url": "https://www.boeing.com/space/starliner/crew-flight-test"
+        },
+        {
+          "title": "NASA · CFT 进站，ISS071-E-170983",
+          "url": "https://images.nasa.gov/details/iss071e170983"
+        },
+        {
+          "title": "NASA · 试飞返回时六个气囊充气与主伞减速",
+          "url": "https://www.nasa.gov/blogs/boeing-crew-flight-test/2024/09/07/starliner-spacecraft-airbags-inflate-for-landing/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "dimensions",
+        "systems"
+      ]
+    },
+    {
+      "id": "orion",
+      "reviewedOn": "2026-12-26",
+      "subject": "乘员舱外形与载人绕月实绩",
+      "finding": "NASA 2026 年规格表列出乘员舱直径 5 m、高 3.35 m，太阳翼展开宽约 18.9 m。Artemis II 的四名乘员于 2026 年 4 月 10 日美国太平洋夏令时在圣迭戈外海溅落。 服务舱 33 台动力设备和乘员舱 12 台返回推力器分别统计。",
+      "boundary": "EFT-1、Artemis II 属于不同飞行构型。Artemis II 任务历时近十天，不能从中推定全部任务的自主飞行极限。 展开宽度沿相对翼轴量取。单列高度与组合高度分开引用。",
+      "sources": [
+        {
+          "title": "NASA · Orion by the Numbers，2026 年版 PDF 第 2 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf"
+        },
+        {
+          "title": "NASA · Artemis II 乘组返回地球",
+          "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+        },
+        {
+          "title": "NASA · Artemis II Reference Guide，PDF 第 84–103 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
+        },
+        {
+          "title": "NASA · Artemis II 初步月球科学报告，图 3.4、3.5",
+          "url": "https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/Artemis%20II_Preliminary%20Science%20Report.pdf"
+        },
+        {
+          "title": "ESA · Artemis II 欧洲服务舱发动机",
+          "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/European_Service_Module_engines_powering_Artemis_II"
+        },
+        {
+          "title": "NASA NTRS · 欧洲服务舱主结构、散热器与贮箱",
+          "url": "https://ntrs.nasa.gov/api/citations/20190025235/downloads/20190025235.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "dimensions",
+        "systems"
+      ]
+    },
+    {
+      "id": "starship",
+      "reviewedOn": "2026-12-26",
+      "subject": "V3 高度的取整与试飞批次",
+      "finding": "SpaceX 2026 年 6 月公开文件将星舰全高列为 124.4 m、直径为 9 m。2026 年 5 月 22 日的第 12 次飞行试验是星舰和 Super Heavy V3 的首次飞行。",
+      "boundary": "设计页把助推级和飞船高度取整为 72 m 与 52 m，模型按 124 m 定标。不能据此反推 124.4 m 表中的级间尺寸。具体运载量要查对应任务。",
+      "sources": [
+        {
+          "title": "SpaceX · 2026 年 6 月 5 日公开说明书，Starship Overview",
+          "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf#page=111"
+        },
+        {
+          "title": "SpaceX · Starship’s Twelfth Flight Test",
+          "url": "https://www.spacex.com/launches/starship-flight-12"
+        },
+        {
+          "title": "SpaceX · Starship 与 Super Heavy 分级尺寸",
+          "url": "https://www.spacex.com/vehicles/starship?lv=true"
+        },
+        {
+          "title": "SpaceX · Introducing Starship V3，2026 年 5 月技术更新",
+          "url": "https://www.spacex.com/updates"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "falcon-heavy",
+      "reviewedOn": "2026-12-26",
+      "subject": "三芯级总宽与一级推力",
+      "finding": "SpaceX 将 12.2 m 注明为组合总宽，高度 70 m，近地轨道公开运力 63 800 kg。用户指南列明三个芯级共 27 台发动机，起飞总推力为 22 819 kN。",
+      "boundary": "12.2 m 是总宽，单筒为 3.66 m。图示三芯回收状态取自 2019 年 Arabsat-6A 任务。整组起飞推力沿用厂家直接列值，以免逐台相乘带入取整尾差。",
+      "sources": [
+        {
+          "title": "SpaceX · Falcon Payload User’s Guide，2025 年版 PDF 第 18 页",
+          "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+        },
+        {
+          "title": "SpaceX · 2026 年 6 月 5 日公开说明书，运载火箭规格对照表",
+          "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf"
+        },
+        {
+          "title": "SpaceX · Arabsat-6A 发射记录",
+          "url": "https://www.spacex.com/launches/arabsat6a"
+        },
+        {
+          "title": "NASA · 2019 年 4 月 11 日三芯回收任务",
+          "url": "https://science.nasa.gov/image-article/apod-2019-april-20-falcon-heavy-launch-close-up/"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "new-glenn",
+      "reviewedOn": "2026-12-26",
+      "subject": "一级回收和二级工作分开记录",
+      "finding": "首飞 NG-1 于 2025 年 1 月入轨，一级在下降中损失。NG-2 于同年 11 月部署 ESCAPADE 并回收一级。FAA 在 2026 年 5 月公布 NG-3 调查结论，确认二级工作时推力异常。",
+      "boundary": "图示按 NG-2 的 7×2 构型处理，区分七米罩与后续 9×4 方案的 8.7 m 罩。NG-3 飞行调查结案与后续发射是否完成是两件事。",
+      "sources": [
+        {
+          "title": "Blue Origin · New Glenn Reaches Orbit",
+          "url": "https://www.blueorigin.com/news/new-glenn-ng-1-mission"
+        },
+        {
+          "title": "Blue Origin · New Glenn Launches NASA’s ESCAPADE, Lands Fully Reusable Booster",
+          "url": "https://www.blueorigin.com/news/new-glenn-launches-nasa-escapade-lands-fully-reusable-booster"
+        },
+        {
+          "title": "FAA · FAA Closes Blue Origin NG-3 Mishap Investigation，2026 年 5 月 22 日",
+          "url": "https://www.faa.gov/newsroom/statements/general-statements"
+        },
+        {
+          "title": "Blue Origin · New Glenn 构型与一级回收组件",
+          "url": "https://www.blueorigin.com/new-glenn"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "shenzhou",
+      "reviewedOn": "2026-12-26",
+      "subject": "神舟九号的质量上限与手控对接",
+      "finding": "国家航天局给出神舟九号全长 9 m、最大舱段直径 2.8 m、起飞质量不大于 8130 kg。2012 年 6 月 24 日与天宫一号手控对接，6 月 29 日三名航天员安全返回。",
+      "boundary": "8130 kg 是神舟九号的上限值。此次对接对象是天宫一号，不能据此推定后续空间站轮换飞船的发射质量。",
+      "sources": [
+        {
+          "title": "国家航天局 · 神舟九号",
+          "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794318/content.html"
+        },
+        {
+          "title": "中国载人航天工程 · 中国载人航天首次手控交会对接成功",
+          "url": "https://www.cmse.gov.cn/fxrw/tgyhyszjh/rwjx/201206/t20120626_23247.html"
+        },
+        {
+          "title": "中国载人航天工程 · 天宫一号与神舟九号载人交会对接任务圆满成功",
+          "url": "https://www.cmse.gov.cn/fxrw/tgyhyszjh/dtyw_621/201206/t20120629_23119.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "tianzhou",
+      "reviewedOn": "2026-12-26",
+      "subject": "货运能力与推进剂补加能力",
+      "finding": "天舟一号全长 10.6 m，最大舱径 3.35 m，翼展 14.9 m。对比上行能力约 6 t、补加能力约 2 t 和第三次试验一组贮箱约 250 kg 的不同口径。",
+      "boundary": "两项能力针对不同任务功能，公告未给出在同次飞行中同时达到上限的证明，不能相加为实际交付量。",
+      "sources": [
+        {
+          "title": "中国载人航天工程 · 天舟一号货运飞船安全运抵海南文昌航天发射场",
+          "url": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+        },
+        {
+          "title": "中国载人航天工程 · 天舟一号发射六周年",
+          "url": "https://www.cmse.gov.cn/xwzx/202304/t20230420_53298.html"
+        },
+        {
+          "title": "中国载人航天工程 · 天舟一号受控离轨",
+          "url": "https://www.cmse.gov.cn/xwzx/yzjz/201709/t20170922_45098.html"
+        },
+        {
+          "title": "中国载人航天工程 · 第三次补加的组数、数量和流程",
+          "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201709/t20170916_39731.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "systems",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "tiangong",
+      "reviewedOn": "2026-12-26",
+      "subject": "天和核心舱与三舱空间站的时间基准",
+      "finding": "天和总长 16.6 m、舱体最大直径 4.2 m。2022 年 11 月 3 日梦天转位后形成三舱 T 字基本构型。2026 年 11 月 28 日，神舟二十三号与二十四号航天员完成在轨交接。",
+      "boundary": "天和尺寸不含问天、梦天和来访飞船。交接日期说明持续使用情况，展示仍取 2022 年基本构型。",
+      "sources": [
+        {
+          "title": "中国载人航天工程 · 梦天实验舱完成转位，空间站 T 字基本构型组装完成",
+          "url": "https://www.cmse.gov.cn/xwzx/202211/t20221103_51224.html"
+        },
+        {
+          "title": "中国载人航天工程 · 天和核心舱，在轨稳定运行五周年",
+          "url": "https://www.cmse.gov.cn/xwzx/202604/t20260429_57436.html"
+        },
+        {
+          "title": "中国载人航天工程 · 神舟二十三号和神舟二十四号航天员完成在轨交接",
+          "url": "https://www.cmse.gov.cn/xwzx/202611/t20261128_57909.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "tianwen-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "环绕器载荷与星际天体成像",
+      "finding": "环绕器配备七类科学仪器。国家航天局 2026 年 5 月 20 日介绍，任务团队于 2025 年 9 月 30 日至 10 月 3 日对 3I/ATLAS 开展三次成像观测。",
+      "boundary": "观测来自火星轨道上的环绕器，不能归入祝融号巡视数据。研究结果发布日与图像采集日相隔数月。",
+      "sources": [
+        {
+          "title": "国家空间科学数据中心 · 天问一号",
+          "url": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+        },
+        {
+          "title": "国家航天局 · 天问一号成功观测到星际天体的尘埃活动",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10749788/content.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "zhurong",
+      "reviewedOn": "2026-12-26",
+      "subject": "驶离平台与累计巡视里程",
+      "finding": "祝融号于 2021 年 5 月 22 日 10:40 北京时间驶离平台。国家航天局 2023 年 4 月 24 日资料记载已巡视探测 358 个火星日，行驶 1921 m，发布时仍在休眠。",
+      "boundary": "巡视时间以火星日计。引用的休眠状态带有明确发布日期，现有依据不足以确认此后是否恢复通信或新增里程。",
+      "sources": [
+        {
+          "title": "国家航天局 · “祝融号”火星车成功驶上火星表面",
+          "url": "https://www.cnsa.gov.cn/n6759533/c6812046/content.html"
+        },
+        {
+          "title": "国家航天局、中国科学院 · 联合发布中国首次火星探测火星全球影像图",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10010282/n10010308/c10015468/content.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "change-3",
+      "reviewedOn": "2026-12-26",
+      "subject": "软着陆与玉兔驶抵月面的时差",
+      "finding": "嫦娥三号于 2013 年 12 月 14 日软着陆。次日 04:35 北京时间，玉兔沿转移机构驶抵月面。国家航天局另列着陆器四种科学仪器。",
+      "boundary": "着陆器落月和巡视器驶抵月面分别记时。四种仪器仅计着陆器，玉兔载荷另计。",
+      "sources": [
+        {
+          "title": "国家航天局 · 嫦娥三号探测器",
+          "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794310/content.html"
+        },
+        {
+          "title": "国家航天局 · 嫦娥三号着陆器与巡视器分离，玉兔号顺利抵达月面",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6770734/content.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "change-5",
+      "reviewedOn": "2026-12-26",
+      "subject": "近月采样、返回器着陆与轨道器拓展任务",
+      "finding": "2020 年 12 月 1 日 23:11 北京时间，嫦娥五号在月球正面着陆。返回器于 12 月 17 日 01:59 着陆，19 日的样品交接公告初测约 1731 g。2021 年 3 月，国家航天局宣布轨道器已进入日地 L1 附近周期轨道。",
+      "boundary": "约 1731 g 是样品初测质量。返回器着陆后，轨道器仍有独立的拓展任务，不能以同一终点结束四器的轨迹。",
+      "sources": [
+        {
+          "title": "国家航天局 · 嫦娥五号探测器实施动力下降并成功着陆",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6810683/content.html"
+        },
+        {
+          "title": "国家航天局 · 嫦娥五号探测器完成我国首次地外天体采样返回任务",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810873/content.html"
+        },
+        {
+          "title": "国家航天局 · 嫦娥五号任务月球样品交接仪式在京举行",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810939/content.html"
+        },
+        {
+          "title": "国家航天局 · 嫦娥五号轨道器进入日地 L1 点轨道开展拓展试验",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6811425/content.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "change-6",
+      "reviewedOn": "2026-12-26",
+      "subject": "月背中继、返回器着陆与样品称量",
+      "finding": "2024 年 6 月 2 日 06:23，在鹊桥二号中继支持下，着陆器和上升器组合体着陆于月背南极–艾特肯盆地。6 月 25 日 14:07 返回器着陆，6 月 28 日交接公告列出样品质量 1935.3 g。",
+      "boundary": "两次着陆采用北京时间。1935.3 g 为采回的月球样品质量，不能作为样品容器总质量或月面钻取量。",
+      "sources": [
+        {
+          "title": "国家航天局 · 嫦娥六号着陆月背南极–艾特肯盆地",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
+        },
+        {
+          "title": "国家航天局 · 嫦娥六号任务圆满成功实现世界首次月球背面采样返回",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
+        },
+        {
+          "title": "国家航天局 · 嫦娥六号带回 1935.3 克月球样品",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10567320/content.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "long-march-5",
+      "reviewedOn": "2026-12-26",
+      "subject": "标准总长与加长整流罩任务",
+      "finding": "航天科技集团列出的基线总长 56.97 m、起飞质量约 867 t，芯级直径 5 m，四枚助推器直径各 3.35 m。2023 年遥感四十一号任务首次改用直径 5.2 m、高 18.5 m 的整流罩。",
+      "boundary": "标准罩直径 5.2 m，高约 12.2 m。18.5 m 是后续任务新罩的自身高度，不能直接加到包含原罩的 56.97 m 上，也不能据此外推长征五号 B 的总高。",
+      "sources": [
+        {
+          "title": "中国航天科技集团 · 长征五号",
+          "url": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html"
+        },
+        {
+          "title": "中国航天科技集团 · 长征五号运载火箭成功发射遥感四十一号卫星",
+          "url": "https://file.spacechina.com/n25/n2014789/n2414549/c4004875/content.html"
+        },
+        {
+          "title": "国家航天局转载 · 数说长五，2019-12-30（功能交叉核对）",
+          "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6808556/content.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "dimensions",
+        "systems"
+      ]
+    },
+    {
+      "id": "hayabusa2",
+      "reviewedOn": "2026-12-26",
+      "subject": "采样返回后飞掠 Torifune 的两种距离",
+      "finding": "JAXA 记录，隼鸟二号本体于 2026 年 7 月 5 日 18:30 日本时间飞掠 Torifune。后续分析给出距小行星中心约 744 m，距表面约 400 m，相对速度约 5.3 km/s。",
+      "boundary": "7 月 6 日速报尚未确定最近距离，后列数值取自任务团队复盘。小行星外形不规则，不能按平均半径简单换算表面高度。",
+      "sources": [
+        {
+          "title": "JAXA DARTS · Hayabusa2 任务与硬件",
+          "url": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+        },
+        {
+          "title": "JAXA · Asteroid Torifune flyby results，7 月 6 日速报",
+          "url": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20260706_rev_en.pdf#page=3"
+        },
+        {
+          "title": "JAXA ISAS · Threading the needle，隼鸟二号飞掠复盘",
+          "url": "https://cosmos.isas.jaxa.jp/threading-the-needle-the-team-that-turned-hayabusa2-into-a-record-breaking-flyby-spacecraft/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "slim",
+      "reviewedOn": "2026-12-26",
+      "subject": "目标位置、接地点与数据开放程度",
+      "finding": "JAXA 初步分析把接地点估计在目标以东约 55 m。月面运行于 2024 年 8 月 23 日完成关闭流程。核查时 DARTS 已介绍 MBC 的十片带通滤光片，数据集清单仍标记为准备中。",
+      "boundary": "100 m 是精度目标，55 m 是估计接地点与目标点的偏移。下降中途的导航误差另有定义，数据目录状态也不能代表全部论文附件的可用性。",
+      "sources": [
+        {
+          "title": "JAXA · SLIM 着陆结果，推定接地点示意",
+          "url": "https://www.jaxa.jp/projects/files/youtube/ml_slim_lev1_lev2/jaxa_doc01_20240125-a.pdf#page=16"
+        },
+        {
+          "title": "JAXA · 2024 年 9 月例行记者会，SLIM 运行结束",
+          "url": "https://global.jaxa.jp/about/president/presslec/202409.html"
+        },
+        {
+          "title": "JAXA DARTS · SLIM Instrument 与 Dataset List",
+          "url": "https://darts.isas.jaxa.jp/en/missions/slim"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "h3",
+      "reviewedOn": "2026-12-26",
+      "subject": "H3-24L 与同系列短整流罩构型",
+      "finding": "JAXA 给出长整流罩构型总长 63 m，短整流罩构型 57 m。24L 全备质量 575 t，芯级直径 5.2 m，二级装一台 LE-5B-3。",
+      "boundary": "24L 的 L 表示 16.4 m 长罩。七号机配套 HTV-X 使用 24W 宽罩。2023、2024 年试飞是系列里程碑，均不能直接作为本方案的实测尺寸。",
+      "sources": [
+        {
+          "title": "JAXA 宇宙运输技术部门 · H3 ロケット諸元",
+          "url": "https://www.rocket.jaxa.jp/rocket/h3/system.html"
+        },
+        {
+          "title": "JAXA · 2024 年 3 月例行记者会，H3 第二次试飞",
+          "url": "https://global.jaxa.jp/about/president/presslec/202403.html"
+        },
+        {
+          "title": "JAXA · H3 长短整流罩",
+          "url": "https://www.rocket.jaxa.jp/rocket/h3/faring.html"
+        },
+        {
+          "title": "JAXA · SRB-3 主要参数，计划值",
+          "url": "https://www.rocket.jaxa.jp/rocket/h3/srb3.html"
+        },
+        {
+          "title": "JAXA · 七号机 24W 飞行构型，第 10 页",
+          "url": "https://www.jaxa.jp/projects/files/youtube/h3f6/jaxa_doc01_20260513-a.pdf#page=10"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "systems"
+      ]
+    },
+    {
+      "id": "chandrayaan-3",
+      "reviewedOn": "2026-12-26",
+      "subject": "Vikram 的两组含车质量",
+      "finding": "ISRO 任务页给出着陆器模块 1752 kg，发射手册列 1749.86 kg，两者均含 26 kg 的 Pragyan。手册另列着陆器本体尺寸 2000 × 2000 × 1166 mm。",
+      "boundary": "两份文件相差 2.14 kg，尚无足够依据将差值归为特定部件或消耗品。巡视器已计入，两组数值均不能再加 26 kg。",
+      "sources": [
+        {
+          "title": "ISRO · Chandrayaan-3 Details，Mass",
+          "url": "https://www.isro.gov.in/Chandrayaan3_Details.html"
+        },
+        {
+          "title": "ISRO · LVM3-M4 / Chandrayaan-3 发射手册，PDF 第 6 页",
+          "url": "https://www.isro.gov.in/media_isro/pdf/Missions/LVM3/LVM3M4_Chandrayaan3_brochure.pdf"
+        },
+        {
+          "title": "ISRO · Chandrayaan-3 “Hop” Experiment Reveals Hidden Lunar Secrets",
+          "url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan_3Hop_Experiment_Reveals.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "mangalyaan",
+      "reviewedOn": "2026-12-26",
+      "subject": "发射质量与失联后的任务终止判读",
+      "finding": "URSC 给出起飞质量 1337 kg，一侧太阳阵含三片电池板。ISRO 向议会说明，2022 年 4 月长时间食后失联，9 月 27 日宣布任务结束。",
+      "boundary": "推进剂耗尽是任务方在失联后的分析判断。没有对应的末次直接测量，不能给出确切剩余质量或耗尽时刻。",
+      "sources": [
+        {
+          "title": "ISRO URSC · Mars Orbiter Mission",
+          "url": "https://www.ursc.gov.in/interplanetary/html/mars.jsp"
+        },
+        {
+          "title": "印度空间部 · 2022 年冬季议会答复，Mars Orbiter Mission",
+          "url": "https://www.isro.gov.in/media_isro/pdf/docs/UsefulLinks/ParliamentQuestions/Parliament_Winter_Session_2022.pdf#page=38"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "luna-9",
+      "reviewedOn": "2026-12-26",
+      "subject": "月面自动站与整器的两组质量记录",
+      "finding": "DLR 任务页列出整器 1538 kg、着陆器 99 kg。NASA《Beyond Earth》列出整器 1583.7 kg、直径约 58 cm 的自动站 99.8 kg。NASA 两版编年都记录末次通信结束于 1966 年 2 月 6 日 22:55 UT。",
+      "boundary": "整器两条记录相差 45.7 kg，资料未解释差异。按原表成组保留，不能把转移组合体质量用于月面自动站。",
+      "sources": [
+        {
+          "title": "DLR · Luna 9",
+          "url": "https://raumfahrtmissionen.dlr.de/missionen-von-a-bis-z/89-luna-9"
+        },
+        {
+          "title": "NASA · Deep Space Chronicle，PDF 第 65 页",
+          "url": "https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf"
+        },
+        {
+          "title": "NASA · Beyond Earth，Luna 9，PDF 第 75 至 76 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "venera-7",
+      "reviewedOn": "2026-12-26",
+      "subject": "微弱地表信号与环境测量",
+      "finding": "DLR 记录整器质量 1180 kg，触地后继续传输近 23 分钟。NASA 编年细分为信号处理后辨出的 22 分 58 秒，地表温度约 475 ± 20 °C，压力约 90 ± 15 atm。",
+      "boundary": "环境测量带有不确定度。估算地表压力、耐压设计值和结构破坏外压分别对应不同问题。",
+      "sources": [
+        {
+          "title": "DLR · Venera 7",
+          "url": "https://raumfahrtmissionen.dlr.de/missionen-von-a-bis-z/198-venera-7"
+        },
+        {
+          "title": "NASA · Beyond Earth，Venera 7，PDF 第 114 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "mariner-4",
+      "reviewedOn": "2026-12-26",
+      "subject": "火星飞掠后的图像完整性",
+      "finding": "NASA 记录水手四号回传 21 幅完整图像和第 22 幅的 22 行。展开宽度 6.88 m，太阳阵面积约 6.3 m²，火星距离下设计输出约 310 W。通信维持至 1967 年 12 月 31 日。",
+      "boundary": "按完整图计数时应把最后的 22 行单列。1965 年的火星飞掠也没有立即结束整个任务的通信。",
+      "sources": [
+        {
+          "title": "NASA · Mariner 4 任务记录",
+          "url": "https://science.nasa.gov/mission/mariner-4/"
+        },
+        {
+          "title": "NASA NSSDCA · Mariner 4 Specifications",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/mars/m4spec.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "pioneer-10",
+      "reviewedOn": "2026-12-26",
+      "subject": "末次可解码遥测与末次弱信号",
+      "finding": "NASA 说明先驱者十号最后一次回传可解码遥测是在 2002 年 4 月 27 日，最后一次收到信号是 2003 年 1 月 23 日。当时单程传播约 11 小时 20 分。2006 年 3 月 4 日最后一次联络尝试未成功。",
+      "boundary": "2003 年的末次信号不能用来填补 2002 年以后的工程遥测。最后主动呼叫日也不能当作成功通信日。",
+      "sources": [
+        {
+          "title": "NASA · Pioneer 10，末次通信记录",
+          "url": "https://science.nasa.gov/mission/pioneer-10/"
+        },
+        {
+          "title": "NASA · Pioneer 10 Sends Last Signal",
+          "url": "https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "tiros-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "双相机存储与可用气象图像",
+      "finding": "NASA 列出卫星直径 42 in、高 19 in、质量 270 lb，两台电视相机各配一台磁带记录器。NOAA 统计 78 天运行期内获得 19 389 幅可用照片。",
+      "boundary": "记录器允许在地面站不可见时保存影像。可用照片数未包含全部无效图像，不能据此反推相机的固定帧率。",
+      "sources": [
+        {
+          "title": "NASA · TIROS-I，任务配置与运行天数",
+          "url": "https://science.nasa.gov/mission/tiros/"
+        },
+        {
+          "title": "NOAA NESDIS · Celebrating the World’s First Meteorological Satellite: TIROS-1",
+          "url": "https://www.nesdis.noaa.gov/news/celebrating-the-worlds-first-meteorological-satellite-tiros-1"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "telstar-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "椭圆轨道的单位换算与跨洋窗口",
+      "finding": "NASA 记载初始轨道约为 3503 × 593 英里。按每英里 1.609344 km 换算，远近地点高度约为 5638 × 954 km，单次跨洋广播窗口约 18 分钟。",
+      "boundary": "轨道高度按原文近似值换算后取整。18 分钟取决于两岸同时可见的轨段，与整圈轨道周期不同。",
+      "sources": [
+        {
+          "title": "NASA · Telstar Opened Era of Global Satellite Television",
+          "url": "https://www.nasa.gov/history/telstar-opened-era-of-global-satellite-television/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "landsat-1",
+      "reviewedOn": "2026-12-26",
+      "subject": "原始空间分辨率与交付像元间距",
+      "finding": "NASA 将 Landsat 1 的空间分辨率列作 80 m。USGS 的 MSS Collection 2 Level-1 采用 60 m 输出像元间距，Landsat 1 的反射波段编号为 4 至 7。整星高约 3 m，翼展约 4 m。",
+      "boundary": "输出网格更密并不增加原始观测细节。对比不同年代的影像时仍需识别传感器、处理级别和重采样方法。",
+      "sources": [
+        {
+          "title": "NASA · Landsat 1，传感器与任务时间表",
+          "url": "https://science.nasa.gov/mission/landsat-1/"
+        },
+        {
+          "title": "USGS · Landsat 1，平台规格",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-1"
+        },
+        {
+          "title": "USGS EROS · Landsat 1–5 MSS Collection 2 Level-1 Data",
+          "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-landsat-archives-landsat-1-5-multispectral-scanner"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "viking-1-lander",
+      "reviewedOn": "2026-12-26",
+      "subject": "着陆质量与两台地震仪的不同结局",
+      "finding": "PDS 记录 Viking 着陆器着陆后约 610 kg，本体宽约 1.5 m，标称离地间隙约 22 cm。Viking 1 的地震仪未展开，Viking 2 的仪器正常工作。NASA 将 Viking 1 的通信中断记为 1982 年 11 月 11 日。",
+      "boundary": "610 kg 对应着陆后状态。检索地震数据时要核对着陆器编号，不能给 Viking 1 标注 Viking 2 的观测。",
+      "sources": [
+        {
+          "title": "NASA PDS · Archive of Viking Lander 1 and 2 EDR Images，平台说明",
+          "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
+        },
+        {
+          "title": "NASA · Viking 1，着陆器运行时间线",
+          "url": "https://science.nasa.gov/mission/viking-1/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "mro",
+      "reviewedOn": "2026-12-26",
+      "subject": "整器在役与单台光谱仪退役",
+      "finding": "JPL 任务页列 MRO 为在役，NASA 给出的含燃料发射质量为 2180 kg。负责 CRISM 的约翰斯·霍普金斯大学应用物理实验室记录，该光谱仪已于 2023 年 4 月 4 日关闭。",
+      "boundary": "载荷清单保留出厂配置。轨道器仍可执行观测和中继任务，不能据此推断每台科学仪器仍在采集新数据。",
+      "sources": [
+        {
+          "title": "NASA JPL · Mars Reconnaissance Orbiter，任务状态",
+          "url": "https://www.jpl.nasa.gov/missions/mars-reconnaissance-orbiter-mro/"
+        },
+        {
+          "title": "NASA · Mars Reconnaissance Orbiter，发射规格",
+          "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/"
+        },
+        {
+          "title": "Johns Hopkins APL · CRISM，仪器运行结束记录",
+          "url": "https://www.jhuapl.edu/destinations/instruments/crism"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "euclid",
+      "reviewedOn": "2026-12-26",
+      "subject": "巡天数据发布批次与单镜口径",
+      "finding": "ESA 记载 Euclid 以 1.2 m 望远镜收光。Q2 于 2026 年 6 月 24 日发布，11 月 12 日发布 DR1-Foundation，覆盖超过十亿个天体，包含强引力透镜目录。",
+      "boundary": "DR1-Foundation 是第一批主要数据。发布日历将 DR1-Complete 另列为未来批次，不能把尚待发布的产品算入当前可用清单。",
+      "sources": [
+        {
+          "title": "ESA · Euclid’s instruments",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_instruments"
+        },
+        {
+          "title": "Caltech · Euclid Data Release Timeline",
+          "url": "https://euclid.caltech.edu/page/data-release-timeline"
+        },
+        {
+          "title": "ESA · Explore Euclid’s largest-ever catalogue of cosmic lenses",
+          "url": "https://www.esa.int/media/about-us/directorates/science/euclid/explore-euclid-s-largest-ever-catalogue-of-cosmic-lenses"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "tess",
+      "reviewedOn": "2026-12-26",
+      "subject": "单相机入瞳、拼接视场与确认统计",
+      "finding": "NASA 的 TESS 技术页将单相机入瞳直径列为 10.5 cm，焦比 f/1.4。四台相机同时覆盖约 24° × 96°。2026 年 10 月 8 日，团队统计由 TESS 发现且已确认的系外行星为 1008 颗。",
+      "boundary": "1008 颗是指定日期的已确认发现数。候选体另计，不能把这个数当成第 2 扇区的观测目标数。",
+      "sources": [
+        {
+          "title": "NASA HEASARC · TESS Telescope Information",
+          "url": "https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html"
+        },
+        {
+          "title": "NASA TESS Science Support Center · TESS reaches 1,000 confirmed exoplanets!",
+          "url": "https://heasarc.gsfc.nasa.gov/docs/tess/tess-reaches-1000-confirmed-exoplanets.html"
+        }
+      ],
+      "changed": [
+        "status",
+        "dimensions",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "osiris-rex",
+      "reviewedOn": "2026-12-26",
+      "subject": "贝努样品称量与母船后续拍摄",
+      "finding": "返回舱于 2023 年 9 月 24 日着陆。NASA 于 2024 年 2 月公布贝努样品共 121.6 g。母船转入 OSIRIS-APEX 后，PolyCam 在 2025 年 8 月 21 日开始拍摄地球海面反光。 复核 SamCam 第 69 幅起始时刻为 2020 年 10 月 20 日 21:49:48.852 UTC。工程图标明取样头底板外径 32 cm。",
+      "boundary": "样品质量仅指收集到的贝努物质。母船已释放返回舱，2026 年 12 月公布的地球影像也不能标为当月采集。 双翼平展用于同尺比较。接触阶段的翼轴记录和质心轨迹不能替代取样头离地高度。",
+      "sources": [
+        {
+          "title": "NASA · OSIRIS-REx In Depth",
+          "url": "https://science.nasa.gov/mission/osiris-rex/in-depth/"
+        },
+        {
+          "title": "NASA · NASA Announces OSIRIS-REx Bulk Sample Mass",
+          "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/"
+        },
+        {
+          "title": "NASA · Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
+          "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/"
+        },
+        {
+          "title": "PDS · SamCam 第 69 幅校准反射率产品及 XML 标签",
+          "url": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214948S882_sam_iofL2pan5.tar.gz"
+        },
+        {
+          "title": "Walsh 等 · 环形收集器尺寸与接触垫，图 1",
+          "url": "https://ntrs.nasa.gov/api/citations/20220006342/downloads/Dworkin.assessing.STI.pdf#page=7"
+        },
+        {
+          "title": "JPL NAIF · OSIRIS-REx v14 坐标系与三组标称取样臂姿态",
+          "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/fk/orx_v14.tf"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn",
+        "dimensions",
+        "systems"
+      ]
+    },
+    {
+      "id": "dawn",
+      "reviewedOn": "2026-12-26",
+      "subject": "离子推进与姿态控制的不同工质",
+      "finding": "NASA 列出整器翼展 19.7 m、高增益天线直径 1.52 m。任务后期，黎明号仅靠肼维持指向。NASA 把耗尽日期记为 2018 年 10 月 31 日，11 月 1 日宣布任务结束。 结构核角点跨距为 19.7358 m。JPL 天线图给出 1.524 m 口径和 0.4699 m 焦距。",
+      "boundary": "肼用于姿态控制，离子推进另用氙。机上没有肼余量的实时液位计，耗尽时间来自任务团队的工程判断。 三台发动机采用标称安装方向，48° 是侧发动机相对中央轴的夹角。",
+      "sources": [
+        {
+          "title": "NASA · Dawn Spacecraft，推进与指向控制",
+          "url": "https://science.nasa.gov/mission/dawn/technology/spacecraft/"
+        },
+        {
+          "title": "NASA · Dawn End of Mission",
+          "url": "https://science.nasa.gov/mission/dawn/toolkit/end-of-mission/"
+        },
+        {
+          "title": "JPL NAIF · Dawn 结构点与翼板角点表",
+          "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/spk/dawn_struct_v1.bsp.lbl"
+        },
+        {
+          "title": "JPL NAIF · Dawn 坐标核 v16，发动机与相机标称轴",
+          "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/fk/dawn_v16.tf"
+        },
+        {
+          "title": "JPL · 天线口径、焦距与馈源，图 2-3",
+          "url": "https://descanso.jpl.nasa.gov/DPSummary/090924dawn-FinalCorrex--update5G.pdf#page=42"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn",
+        "dimensions",
+        "sources",
+        "systems"
+      ]
+    },
+    {
+      "id": "juno",
+      "reviewedOn": "2026-12-26",
+      "subject": "自旋周期与磁场采样率",
+      "finding": "JPL 资料列出巡航 1 rpm、科学运行 2 rpm、主发动机机动 5 rpm。磁强计论文列出固有采样率每秒 64 个磁场矢量。按科学运行标称转速，平台每 30 秒转一周。",
+      "boundary": "每转约 1920 个矢量是单套磁强计按固有采样率连续工作的计算值。仪器可在轨重设，归档采样间隔须查看实际产品。",
+      "sources": [
+        {
+          "title": "NASA JPL · Jupiter Orbit Insertion Press Kit，Juno Spacecraft",
+          "url": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+        },
+        {
+          "title": "Connerney 等 · The Juno Magnetic Field Investigation，NASA NTRS",
+          "url": "https://ntrs.nasa.gov/citations/20170004856"
+        },
+        {
+          "title": "NASA JPL · Juno，任务状态",
+          "url": "https://www.jpl.nasa.gov/missions/juno/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "kepler",
+      "reviewedOn": "2026-12-26",
+      "subject": "K2 观测开端与开普勒退役流程",
+      "finding": "NASA 记录，K2 于 2014 年 5 月 30 日开始采集数据。2018 年 10 月 30 日宣布燃料耗尽并启动退役，11 月 15 日晚向飞船下达最后一组断开通信的指令。",
+      "boundary": "K2 沿用同一航天器，不能作为第二台望远镜计数。停止科学工作、宣布退役与收到最后指令是不同的时间节点。",
+      "sources": [
+        {
+          "title": "NASA · Kepler / K2 In Depth",
+          "url": "https://science.nasa.gov/mission/kepler/in-depth/"
+        },
+        {
+          "title": "NASA · Goodnight Kepler: Final Commands for Space Telescope",
+          "url": "https://science.nasa.gov/universe/exoplanets/goodnight-kepler-final-commands-for-space-telescope/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "lucy",
+      "reviewedOn": "2026-12-26",
+      "subject": "名义翼展与未锁定太阳翼",
+      "finding": "NASA 尺寸表列名义翼展 15.82 m，单翼直径 7.3 m。团队 2023 年 1 月判断一翼已展开超过 98%，受张力约束但未锁定。2025 年 4 月 20 日飞掠 Donaldjohanson 时距其约 650 英里。",
+      "boundary": "展开比例来自当时的工程估计，不能按比例缩放整机翼展。展示保留 2023 年 Dinkinesh 阶段，后续飞掠不会自动更新模型的锁定状态。",
+      "sources": [
+        {
+          "title": "NASA · The Lucy Spacecraft",
+          "url": "https://science.nasa.gov/mission/lucy/spacecraft/"
+        },
+        {
+          "title": "NASA · Lucy Mission Suspending Further Solar Array Deployment Activities",
+          "url": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/"
+        },
+        {
+          "title": "NASA · Lucy Reveals Wobbling, Peanut-Shaped Asteroid",
+          "url": "https://science.nasa.gov/missions/lucy/nasas-lucy-reveals-wobbling-peanut-shaped-asteroid/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "insight",
+      "reviewedOn": "2026-12-26",
+      "subject": "地表设备部署与最后通信",
+      "finding": "NASA 列出甲板直径 1.56 m、机械臂长度 1.8 m。防风隔热罩于 2019 年 2 月 2 日，即 Sol 66，部署到测震仪上方。最后通信发生在 2022 年 12 月 15 日，JPL 于 21 日公布退役。",
+      "boundary": "Sol 66 指火星当地任务日。罩体部署、测震仪放置和最后一次收到飞船信号要分别标记，通信终点也不能代替每种科学记录的末端。",
+      "sources": [
+        {
+          "title": "NASA · InSight Spacecraft",
+          "url": "https://science.nasa.gov/mission/insight/spacecraft/"
+        },
+        {
+          "title": "NASA · InSight Deploys Its Wind and Thermal Shield",
+          "url": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+        },
+        {
+          "title": "NASA JPL · NASA Retires InSight Mars Lander Mission After Years of Science",
+          "url": "https://www.jpl.nasa.gov/news/nasa-retires-insight-mars-lander-mission-after-years-of-science/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "huygens",
+      "reviewedOn": "2026-12-26",
+      "subject": "惠更斯分离及进入组件的用途",
+      "finding": "ESA 记录，惠更斯于 2004 年 12 月 25 日 02:00 UTC 与卡西尼分离，2005 年 1 月 14 日进入土卫六大气。整套进入装置宽 2.7 m，下降过程中依次使用三具降落伞。",
+      "boundary": "外部进入组件承担热防护和减速。内部下降舱另有尺寸，2.7 m 不能当作着陆后舱体直径。",
+      "sources": [
+        {
+          "title": "ESA · Huygens spacecraft",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+        },
+        {
+          "title": "ESA · Huygens begins its final journey into the unknown",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/cassini-huygens/huygens-begins-its-final-journey-into-the-unknown"
+        },
+        {
+          "title": "NASA · Cassini Quick Facts，Huygens Probe",
+          "url": "https://science.nasa.gov/mission/cassini/quick-facts/"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "mars-express",
+      "reviewedOn": "2026-12-26",
+      "subject": "MARSIS 天线展开与地形产品取数日期",
+      "finding": "MARSIS 的两根偶极臂各长 20 m，另有垂直的 7 m 单极臂。第三根杆于 2005 年 6 月 17 日展开，19 日首次试发射。ESA 在 2026 年 11 月发布的 Tharsis Tholus 地形图采用当年 6 月 15 日第 28331 圈的数据。",
+      "boundary": "三根杆不能首尾相加得到单一跨度。地形图属于影像测绘产品，不能标为地下雷达回波。",
+      "sources": [
+        {
+          "title": "ESA · Mars Express radar ready to work",
+          "url": "https://www.esa.int/Newsroom/Press_Releases/Mars_Express_radar_ready_to_work"
+        },
+        {
+          "title": "ESA · Topographic map of Tharsis Tholus on Mars",
+          "url": "https://www.esa.int/media/about-us/directorates/science/space-science/topographic-map-of-tharsis-tholus-on-mars"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "venus-express",
+      "reviewedOn": "2026-12-26",
+      "subject": "同一太阳阵在两种日距下的发电量",
+      "finding": "ESA 规格表列出太阳阵面积 5.7 m²，近地球标称输出 800 W，近金星 1100 W。两面高增益天线直径分别为 1.3 和 0.3 m。2014 年 11 月 28 日失去完整通信，之后只恢复过不稳定的部分链路。",
+      "boundary": "发电量按规定位置列示。通信异常后仍收到过有限信息，不能把首次失去完整通信的时间作为大气再入或撞击时刻。",
+      "sources": [
+        {
+          "title": "ESA · Venus Express，The spacecraft",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/venus-express/the-spacecraft"
+        },
+        {
+          "title": "ESA · Venus Express goes gently into the night",
+          "url": "https://www.esa.int/Newsroom/Press_Releases/Venus_Express_goes_gently_into_the_night"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "gaia",
+      "reviewedOn": "2026-12-26",
+      "subject": "观测停止、关机与 DR4 覆盖期",
+      "finding": "盖亚于 2025 年 1 月 15 日结束科学观测，3 月 27 日收到最后一组地面指令。ESA 于 2026 年 12 月 2 日发布 DR4，涵盖约 66 个月的观测。",
+      "boundary": "DR4 的观测截止于 2020 年 1 月 20 日，未覆盖后续全部科学运行期。目录发布日期不能替代源数据历元。",
+      "sources": [
+        {
+          "title": "ESA · Gaia 任务时间线",
+          "url": "https://www.esa.int/missions/about-us/directorates/science/gaia"
+        },
+        {
+          "title": "ESA · The final commands are sent to Gaia",
+          "url": "https://www.esa.int/media/the-final-commands-are-sent-to-gaia"
+        },
+        {
+          "title": "ESA · Gaia unveils two-billion-star map of our galaxy and beyond",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "planck",
+      "reviewedOn": "2026-12-26",
+      "subject": "高低频仪器有各自的观测终点",
+      "finding": "ESA 记载，HFI 在 2012 年 1 月耗尽液氦并完成巡天。LFI 继续科学观测至 2013 年 10 月 3 日，19 日关闭，23 日发送整器最后一条指令。",
+      "boundary": "2013 年 10 月的终点只适用于仍在运行的低频仪器和卫星平台。不同频段的可用时段需按各自的巡天记录选取。",
+      "sources": [
+        {
+          "title": "ESA · Last command sent to ESA’s Planck space telescope",
+          "url": "https://www.esa.int/Newsroom/Press_Releases/Last_command_sent_to_ESA_s_Planck_space_telescope"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "verifiedOn"
+      ]
+    },
+    {
+      "id": "herschel",
+      "reviewedOn": "2026-12-26",
+      "subject": "主镜有效口径与液氦耗尽后的运行",
+      "finding": "任务论文给出主镜物理直径 3.5 m、有效口径 3.28 m，副镜直径 30.8 cm。ESA 于 2013 年 4 月 29 日确认液氦耗尽，6 月 17 日 12:25 GMT 发出最后一条指令。",
+      "boundary": "有效口径受副镜尺寸限制。4 月结束的是低温科学观测，之后平台仍用于工程试验和处置操作。",
+      "sources": [
+        {
+          "title": "Pilbratt 等 · Herschel Space Observatory，表 1",
+          "url": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+        },
+        {
+          "title": "ESA · Herschel closes its eyes on the Universe",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+        },
+        {
+          "title": "ESA · Herschel ends operations as orbiting testbed",
+          "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-ends-operations-as-orbiting-testbed"
+        }
+      ],
+      "changed": [
+        "status",
+        "publicData",
+        "sources",
+        "verifiedOn"
+      ]
+    }
+  ]
+}

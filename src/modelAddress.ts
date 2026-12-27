@@ -1,12 +1,15 @@
-export function modelAddress(context: string, id?: string, part?: string) {
+export function modelAddress(context: string, id?: string, part?: string, assembly?:string) {
   const [path, query] = (context || '#/vehicles').split('?')
   const p = new URLSearchParams(query)
+  const phase = assembly ?? (p.get('model')===id?p.get('assembly'):null)
+  p.delete('assembly')
   p.delete('read')
   p.delete('model')
   p.delete('part')
   if (id) {
     p.set('model', id)
     if (part) p.set('part', part)
+    if (phase) p.set('assembly',phase)
   }
   return path + (p.size ? '?' + p : '')
 }

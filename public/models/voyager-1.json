@@ -5,49 +5,91 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "voyager-1",
-    "configuration": "外行星任务历史硬件构型，附电天线与磁场探头位置",
-    "reviewedOn": "2026-12-02",
+    "configuration": "旅行者 1 号外行星飞越阶段的展开硬件 · 五台遥感仪器共用扫描平台",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "替换圆筒探测器模板为十边形平台和大口径天线",
-      "三台 RTG 沿同一支臂串列，科学扫描平台与磁强计臂分开",
-      "电天线和磁强计臂可分别选中、剖切与拆开，补入内外两处低场磁强计。"
+      "按伸杆接口重算低场测头间距，补出支承架上的两个高场测头。",
+      "把三台串列电源、两根电场天线、扫描平台与固定的粒子仪器分开。",
+      "主反射面上方依次画出双频馈源、选频副反射面和低增益天线。"
     ],
     "features": [
       {
         "title": "十边形设备平台",
-        "detail": "NASA 将平台描述为十边形盒体，各边容纳电子设备舱。",
+        "detail": "从地球一侧看，舱号顺时针递增。机体 +Y 轴穿过第 3 舱，−Y 轴穿过第 8 舱。外壳和热控百叶窗只标出结构关系。",
         "partId": "body",
-        "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
+        "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/catalog/insthost.cat"
       },
       {
-        "title": "三台串列 RTG",
-        "detail": "三台电源在一条展开臂上首尾排列，避免做成三根独立竖筒。",
-        "partId": "service",
-        "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
-      },
-      {
-        "title": "天线与扫描平台",
-        "detail": "3.7 m 高增益天线和侧向扫描平台是不同部件；科学臂与远伸磁强计臂分别表达。",
+        "title": "主反射面与双频馈源",
+        "detail": "JPL 通信报告给出 3.66 m 口径。副反射面对 X 波段反射、对 S 波段透射，同一个主反射面因而能配合两套馈源。NASA 概览四舍五入为 3.7 m。",
         "partId": "antenna",
-        "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
+        "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=30"
+      },
+      {
+        "title": "串列三台电源",
+        "detail": "每台含散热翅外径约 0.40 m，长度约 0.58 m。金属外壳和翅片把没有转换成电能的热量送入太空。",
+        "partId": "service",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf#page=38"
+      },
+      {
+        "title": "科学臂上的粒子仪器",
+        "detail": "PLS 的三只法拉第杯大致朝向地球，第四只从侧面采样。它用电流测粒子分布，PWS 则以两根长天线接收变化的电场。",
+        "partId": "particles",
+        "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=18"
+      },
+      {
+        "title": "双轴扫描平台",
+        "detail": "选窄角相机作参考。按坐标核旋转其余仪器各自的 +Z 轴，广角相机轴相差约 0.040°。整个平台只选了一个便于查看的方向。",
+        "partId": "instruments",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/fk/vg1_v02.tf"
+      },
+      {
+        "title": "低场磁强计与伸杆",
+        "detail": "仪器论文以伸杆与航天器的连接处为起点。外测头距接口约 13 m，内测头距接口约为全长的 0.57，即约 7.4 m。",
+        "partId": "mag",
+        "sourceUrl": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mag/maginst.htm"
+      },
+      {
+        "title": "支承架上的高场测头",
+        "detail": "仪器团队给出的两只高场测头间距约为 1 m。模型在三角支架左右两侧各放一个，未对准真实敏感轴。",
+        "partId": "high-field",
+        "sourceUrl": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mag/maginst.htm"
       },
       {
         "title": "两根电场天线",
-        "detail": "两根单极天线的轴线相交成 90°，各长 10 米，在电气上构成偶极输入。通信大天线单独选取。",
+        "detail": "PWS 用两路电压之差测电场。低频下作平衡偶极接收时的有效长度约 7 m，不能把两段导体长度直接相加作为电场换算分母。",
         "partId": "pws",
         "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
       },
       {
-        "title": "同一伸展臂上的两个测头",
-        "detail": "两个低场磁强计按 6:13 的沿臂距离比定位。可沿格架观察靠内的测头和臂末端测头。",
-        "partId": "mag",
-        "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
+        "title": "金唱片与托座",
+        "detail": "1977 年的总装照片记录了工程师固定保护盖的工作。这里只按外形区分盘片与盖板，未复刻盖面刻线或唱片内容。",
+        "partId": "record",
+        "sourceUrl": "https://science.nasa.gov/photojournal/voyager-installing-the-golden-record/"
+      },
+      {
+        "title": "舱内电子设备和寻星器",
+        "detail": "对照 JPL 总图上的设备舱和两台老人星跟踪器。电子设备的摆放、接插件及线束只用于分辨功能区域。",
+        "partId": "avionics",
+        "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=18"
+      },
+      {
+        "title": "姿控与轨迹修正",
+        "detail": "总图只画出可见的部分喷口。模型保留总数，并将喷口分组方便查看，未用示意朝向反算控制力矩。",
+        "partId": "propulsion",
+        "sourceUrl": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mission/mission.htm"
+      },
+      {
+        "partId": "record-cover",
+        "title": "金唱片保护盖",
+        "detail": "NASA 的 PIA21740 照片记录了为旅行者 1 号固定保护盖时的装配状态。导览的移开距离仅为说明三层结构，飞行中没有揭盖动作。",
+        "sourceUrl": "https://science.nasa.gov/photojournal/voyager-installing-the-golden-record/"
       }
     ],
     "uncertainties": [
-      "磁强计臂长度为显示比例，未恢复实际柔性和格架杆件尺寸。",
-      "历史成像载荷仍显示在模型中，不宣称其目前工作。",
-      "电天线保留夹角及相对磁强计臂的长度比，为看清部件加粗了杆径。接头、实际安装方位及线束不具备测量精度。"
+      "NASA 入门页将低场测头距机身写作约 6 m、13 m。仪器论文从伸杆接口量起，内测头约为全长的 0.57。JPL 伸杆报告也给约 7 m、13 m。模型采用仪器论文的基准。",
+      "PWS 单极天线按实长绘制，杆径为显示加粗。两根电天线的安装面、格架节距、机内设备、管线和隔热层均作简化。电源臂及科学臂按概览的量级布置，端点定义有不确定性。",
+      "扫描平台整体朝向为示意，仪器相对轴线取 VG1_V02。这里保留历史硬件，当前通电状态要另查任务日志。导出的 GLB 每米换成 0.55 展示单位。"
     ],
     "sources": [
       {
@@ -61,65 +103,149 @@
       {
         "title": "NASA · Voyager 磁强计位置与仪器分类",
         "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
+      },
+      {
+        "title": "NASA/JPL · Voyager 1 平台坐标与十个设备舱",
+        "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/catalog/insthost.cat"
+      },
+      {
+        "title": "JPL · Voyager Telecommunications，第 1-2 图，伸展臂与仪器位置",
+        "url": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=18"
+      },
+      {
+        "title": "JPL · Voyager Telecommunications，第 3.4 节，反射面与双频馈源",
+        "url": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=30"
+      },
+      {
+        "title": "JPL/NAIF · VG1_V02，扫描平台、窄角与广角相机光轴",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/fk/vg1_v02.tf"
+      },
+      {
+        "title": "NASA PDS · 双自由度扫描台、粒子仪器与推进器",
+        "url": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mission/mission.htm"
+      },
+      {
+        "title": "NASA PDS · PLS 四只法拉第杯",
+        "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/catalog/plsinst.cat"
+      },
+      {
+        "title": "NASA PDS · PWS 接收电压与 7.07 m 有效长度",
+        "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/catalog/pwsinst.cat"
+      },
+      {
+        "title": "NASA PDS · PRA 单极天线与接收链",
+        "url": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/catalog/prainst.cat"
+      },
+      {
+        "title": "Ness 等 · 第 5.1 节，磁强计伸杆接口与内外测头",
+        "url": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mag/maginst.htm"
+      },
+      {
+        "title": "David C. Miller / JPL · 伸杆结构和实物照片，图 1 至 7",
+        "url": "https://ntrs.nasa.gov/api/citations/19790013181/downloads/19790013181.pdf#page=62"
+      },
+      {
+        "title": "NASA · 多百瓦级电源的外形尺寸，图 8",
+        "url": "https://ntrs.nasa.gov/api/citations/20120000731/downloads/20120000731.pdf#page=10"
+      },
+      {
+        "title": "NASA · MHW 电源的六片径向翅片",
+        "url": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf#page=38"
+      },
+      {
+        "title": "NASA/JPL · 1977 年金唱片保护盖总装照片",
+        "url": "https://science.nasa.gov/photojournal/voyager-installing-the-golden-record/"
+      },
+      {
+        "title": "NASA · 金唱片与保护盖",
+        "url": "https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "电子设备平台",
-      "description": "承载计算、通信和工程设备。",
+      "name": "十边形设备平台",
+      "description": "十个设备舱沿外周排列。高增益天线朝向机体 −Z，科学臂和电源臂分别沿 +Y 和 −Y 方向伸出。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+      "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/catalog/insthost.cat"
     },
     {
       "id": "antenna",
-      "name": "高增益天线",
-      "description": "在远距离保持对地通信链路。",
+      "name": "主反射面与双频馈源",
+      "description": "沿主反射面中轴可依次看到 X 波段馈源、选频副反射面、S 波段馈源和低增益天线。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+      "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=30"
     },
     {
       "id": "service",
-      "name": "三台 RTG 电源",
-      "description": "将放射性衰变热转换为电能，不使用太阳翼。",
+      "name": "串列三台电源",
+      "description": "三台 MHW 型放射性同位素热电机依次装在一根臂上，电路并联。每台外壳有六片径向散热翅。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf#page=38"
+    },
+    {
+      "id": "particles",
+      "name": "科学臂上的粒子仪器",
+      "description": "沿格架经过低能带电粒子仪 LECP、宇宙线仪 CRS 和等离子体谱仪 PLS，最外端才是可转动的扫描平台。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=18"
     },
     {
       "id": "instruments",
-      "name": "科学扫描平台",
-      "description": "侧向伸展臂末端安装可转动的扫描平台，历史成像设备随平台指向目标。",
+      "name": "双轴扫描平台",
+      "description": "两台相机与紫外光谱仪、红外干涉光谱仪和光偏振计共用同一个指向机构。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/voyager/spacecraft/"
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/fk/vg1_v02.tf"
     },
     {
-      "id": "propulsion",
-      "name": "姿态推进器",
-      "description": "保持指向并执行姿态调整。",
+      "id": "mag",
+      "name": "低场磁强计与伸杆",
+      "description": "两只低场测头沿三角形格架分开。对比内外读数有助于估计机体产生的磁场。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+      "sourceUrl": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mag/maginst.htm"
     },
     {
-      "id": "avionics",
-      "name": "姿态与平台控制",
-      "description": "协调指向及仪器平台动作。",
+      "id": "high-field",
+      "name": "支承架上的高场测头",
+      "description": "另两只高场磁强计装在机体旁的支承架上。它们和长杆上的低场测头在不同位置测量。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/"
+      "sourceUrl": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mag/maginst.htm"
     },
     {
       "id": "pws",
-      "name": "PWS / PRA 电天线",
-      "description": "两根 10 米单极天线互成直角，由等离子体波和行星射电天文实验共用。PWS 记录两输入间随时间变化的电信号。",
+      "name": "两根电场天线",
+      "description": "两根各长约 10 m 的单极天线成直角。PRA 和 PWS 共用它们，电信号的组合方法不同。",
       "evidence": "公开结构",
       "sourceUrl": "https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm"
     },
     {
-      "id": "mag",
-      "name": "磁强计伸展臂及双低场探头",
-      "description": "两个低场测头距机身约 6 米和 13 米。沿臂分置有助于区分随距离衰减的航天器杂散磁场与周围磁场。",
+      "id": "record",
+      "name": "金唱片与托座",
+      "description": "盘片直径约 30 cm。导览沿法向移开盖板，露出金色盘片和下方的托座。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
+      "sourceUrl": "https://science.nasa.gov/photojournal/voyager-installing-the-golden-record/"
+    },
+    {
+      "id": "avionics",
+      "name": "舱内电子设备和寻星器",
+      "description": "十边形外壳内示意不同设备的安装空间，机身下方标出两处寻星器开口。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf#page=18"
+    },
+    {
+      "id": "propulsion",
+      "name": "姿控与轨迹修正",
+      "description": "十六个小推力器共用肼推进系统。关闭或调整某一路时，姿态保持和轨迹修正都要考虑。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds.nasa.gov/data/vg1-j-pos-6-summ-s3coords-v1.1/vg_1501/document/mission/mission.htm"
+    },
+    {
+      "id": "record-cover",
+      "name": "金唱片保护盖",
+      "description": "盖板与唱片一起固定在舱壁。可在模型中单独移开，查看其下的盘片。",
+      "sourceUrl": "https://science.nasa.gov/photojournal/voyager-installing-the-golden-record/",
+      "evidence": "公开结构"
     }
   ]
 }

@@ -5,41 +5,43 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "venus-express",
-    "configuration": "金星科学运行构型 · 带散热条的双翼及互成侧向的两面高增益天线",
-    "reviewedOn": "2026-12-03",
+    "configuration": "金星快车科学运行构型 · 两面高增益天线、展开的磁强计与双翼",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "把两只不同尺寸的通信天线、冷面、四路 VMC 和两路 VIRTIS 接口从同系列平台中独立出来。"
+      "将主、辅高增益天线分别放在 +X 和 +Z 安装面，按机体坐标中的两条名义指向修正反射面。两条轴线夹角约 170°。",
+      "按总装照片分出每翼两块板、每板两个电气分区，以及光伏列之间的反射区。将冷侧散热器、磁强计和星敏感器单独建模。",
+      "在 −Z 面增加主发动机和离子分析仪，保留四台主用、四台备用的小推力器及两只推进剂贮箱。"
     ],
     "features": [
       {
-        "title": "金色多层隔热包覆的平台",
-        "detail": "沿用 Express 系列的机体方案，因太阳热流而更换外覆层。仪器观测方向、冷面和通信面共同约束姿态。",
+        "title": "隔热外罩和平台",
+        "detail": "工程报告给出 23 层隔热材料和三个蓄电池组。模型以单层起伏表面表示隔热层，在平台内部标出三个电池组件。",
         "partId": "bus",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+        "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
       },
       {
-        "title": "带散热间隔的砷化镓电池翼",
-        "detail": "两翼的电池之间留有铝条散热。ESA 说明铝条约占整个翼面的一半，通电电池面积与翼面的外部轮廓面积须分别理解。",
+        "title": "双翼四板与反射条",
+        "detail": "全器 1,056 个三结电池单元与浅色反射带交替排列。展开试验照片可见每板六列深色电池。每列 44 个单元是按总数等分的示意，不能当作串并联接线图。",
         "partId": "solar",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+        "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
       },
       {
-        "title": "主高增益天线",
-        "detail": "1.3 m 固定反射面承担大部分对地传输。它在模型中与侧面较小的天线分别可选。",
+        "title": "主高增益天线 · HGA1",
+        "detail": "主天线承担大部分对地传输。它的轴线大致沿 +X，正面能看到副反射面和支架。位置和反射面深度仅示意，名义指向单独按坐标核确定。",
         "partId": "hga-1",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/fk/VEX_V11.TF"
       },
       {
-        "title": "辅助高增益天线",
-        "detail": "直径 0.30 m，装在另一侧面。ESA 的使用说明给出对地距离小于 0.78 AU 的近距通信情形。",
+        "title": "辅助高增益天线 · HGA2",
+        "detail": "两块安装面互相垂直，两条名义波束轴却相差 170°。较小的天线可用于距地球小于 0.78 AU 的近距通信时段，同时为冷面避光留出姿态选择。",
         "partId": "hga-2",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/fk/VEX_V11.TF"
       },
       {
-        "title": "冷面辐射散热板",
-        "detail": "仪器红外探测器对热环境敏感。任务扩大了散热面积，并安排机体姿态以避开冷面的日照。图中只标散热区域。",
+        "title": "侧壁与冷面散热器",
+        "detail": "在 −X 面寻找 VIRTIS 和 PFS 的专用散热器，再看 +X 主天线下方与两侧的反射片。散热器位置会约束可采用的对地通信姿态。",
         "partId": "radiators",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft"
+        "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
       },
       {
         "title": "VMC 四通道相机",
@@ -52,11 +54,48 @@
         "detail": "VIRTIS-M 获取空间位置与波长组成的数据立方；VIRTIS-H 提供高光谱分辨测量。读取 M 通道定标说明时应同时看像素掩膜与观测几何。",
         "partId": "virtis",
         "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13"
+      },
+      {
+        "partId": "propulsion",
+        "title": "主发动机和八台姿控推进器",
+        "detail": "主发动机用于大幅改变速度，系统设计表给出的推力为 414 N。八个小喷口按主备成对示意，喷口角度和安装架尺寸不参与轨控计算。",
+        "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
+      },
+      {
+        "partId": "tank",
+        "title": "双贮箱和增压气瓶",
+        "detail": "推进剂采用双组元方案。模型用并列球形罐表现两条供给路径，罐体形状和管线走向不用于测量容积或计算剩余推进剂。",
+        "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
+      },
+      {
+        "partId": "attitude",
+        "title": "双星敏感器与姿态设备",
+        "detail": "从冷侧看，两根遮光筒分别向 +Y 与 −Y 展开约 15°。它们用于测量姿态，和低增益通信天线的用途不同。",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/fk/VEX_V11.TF"
+      },
+      {
+        "partId": "mag",
+        "title": "磁强计与一米伸杆",
+        "detail": "展开后的杆轴沿 +Z。比较内外读数可帮助识别航天器本身造成的磁场扰动。传感器外壳和固定箍只表示位置。",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/MAG/VEX-V-Y-MAG-4-EXT2-V1.0/DOCUMENT/ZHANGAL-MAG-ESA-SP1295.PDF#page=3"
+      },
+      {
+        "partId": "spicav",
+        "title": "SPICAV 与 PFS 安装区",
+        "detail": "这组几何用来区分装上飞船的设备与实际可获得的观测。PFS 只标机械安装区，不能由其外形推断存在可用的金星光谱。",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/venus-express/flying-over-the-cloudy-world-science-updates-from-venus-express"
+      },
+      {
+        "partId": "aspera",
+        "title": "ASPERA-4 粒子仪",
+        "detail": "找到侧面的扫描主机后，转到 −Z 面寻找独立的 IMA。两个机箱都属于 ASPERA-4。扫描角度、孔径和外形采用代表性位置。",
+        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/ASPERA4/VEX-SUN-ASPERA4-4-SWM-V1.0/DOCUMENT/VEX_ASP_IRF_EAICD_V2_0.PDF#page=12"
       }
     ],
     "uncertainties": [
-      "平台外廓取 ESA 规格表，任务论文给出的近方形机身为约 1.7 × 1.7 × 1.4 m；本文保留两种出处，不据以确定设备安装公差。",
-      "按公开总面积、翼展与热控方式示意翼面。铝条分区、片数、仪器坐标与散热片边界未由制造图恢复。"
+      "机体按 ESA 规格表的 1.5 × 1.8 × 1.4 m 画出。系统设计报告另有 1.7 × 1.7 × 1.4 m 的概略口径。早期结构核存在数值尺度不一致，未用它确定绝对尺寸。",
+      "主、辅天线按固定架名义方向绘制。含安装偏差的坐标核给出约 169.88°，不能由这两个角度推算实际增益或波束覆盖。",
+      "太阳翼正面从机体 +X 朝 +Z 转 36° 便于查看。该角度、隔热层折痕、管线、设备外罩和内部布局均为示意。每米换成 0.55 展示单位。"
     ],
     "sources": [
       {
@@ -98,43 +137,63 @@
       {
         "title": "ESA 原始三维外观 · 金星快车",
         "url": "https://scifleet.esa.int/downloads/venus_express/venus_express.obj"
+      },
+      {
+        "title": "ESA SP-1295 · 金星快车系统设计及总装照片，图 2、3、9a、9b",
+        "url": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
+      },
+      {
+        "title": "ESA SPICE · VEX_V11，天线、星敏感器与磁强计坐标系（FK）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/fk/VEX_V11.TF"
+      },
+      {
+        "title": "Zhang 等 · MAG 的一米伸杆和内外两个传感器",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/MAG/VEX-V-Y-MAG-4-EXT2-V1.0/DOCUMENT/ZHANGAL-MAG-ESA-SP1295.PDF#page=3"
+      },
+      {
+        "title": "ESA · ASPERA-4 观测数据和仪器结构说明",
+        "url": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/ASPERA4/VEX-SUN-ASPERA4-4-SWM-V1.0/DOCUMENT/VEX_ASP_IRF_EAICD_V2_0.PDF#page=12"
+      },
+      {
+        "title": "ESA · 金星快车仪器运行情况与 PFS 扫描镜故障",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/venus-express/flying-over-the-cloudy-world-science-updates-from-venus-express"
       }
     ]
   },
   "parts": [
     {
       "id": "bus",
-      "name": "金色多层隔热包覆的平台",
-      "description": "沿用 Express 系列的机体方案，因太阳热流而更换外覆层。仪器观测方向、冷面和通信面共同约束姿态。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "name": "隔热外罩和平台",
+      "description": "金色多层隔热层包覆箱体。相同的 Express 平台外形之下，金星任务的热设计和火星任务不同。",
+      "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf",
       "evidence": "公开结构"
     },
     {
       "id": "solar",
-      "name": "带散热间隔的砷化镓电池翼",
-      "description": "两翼的电池之间留有铝条散热。ESA 说明铝条约占整个翼面的一半，通电电池面积与翼面的外部轮廓面积须分别理解。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "name": "双翼四板与反射条",
+      "description": "总翼展约 8 m。两翼各两块板，每块板再分成两个电气分区。",
+      "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf",
       "evidence": "公开结构"
     },
     {
       "id": "hga-1",
-      "name": "主高增益天线",
-      "description": "1.3 m 固定反射面承担大部分对地传输。它在模型中与侧面较小的天线分别可选。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "name": "主高增益天线 · HGA1",
+      "description": "1.3 m 双频卡塞格伦天线固定在 +X 面。主轴从 +X 向 +Z 偏约 5°。",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/fk/VEX_V11.TF",
       "evidence": "公开结构"
     },
     {
       "id": "hga-2",
-      "name": "辅助高增益天线",
-      "description": "直径 0.30 m，装在另一侧面。ESA 的使用说明给出对地距离小于 0.78 AU 的近距通信情形。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "name": "辅助高增益天线 · HGA2",
+      "description": "0.30 m 的 X 频段偏置馈源天线装在 +Z 面，名义指向从 −X 向 +Z 偏约 5°。",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/fk/VEX_V11.TF",
       "evidence": "公开结构"
     },
     {
       "id": "radiators",
-      "name": "冷面辐射散热板",
-      "description": "仪器红外探测器对热环境敏感。任务扩大了散热面积，并安排机体姿态以避开冷面的日照。图中只标散热区域。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/The_spacecraft",
+      "name": "侧壁与冷面散热器",
+      "description": "两侧近太阳翼根部有白色散热区，主天线下方有热控板，−X 冷面另有专用散热器。",
+      "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf",
       "evidence": "公开结构"
     },
     {
@@ -150,6 +209,48 @@
       "description": "VIRTIS-M 获取空间位置与波长组成的数据立方；VIRTIS-H 提供高光谱分辨测量。读取 M 通道定标说明时应同时看像素掩膜与观测几何。",
       "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/VIRTIS/VEX-V-VIRTIS-2-3-EXT2-V2.0/DOCUMENT/VIRTIS_M_CALIBRATION.PDF#page=13",
       "evidence": "公开结构"
+    },
+    {
+      "id": "propulsion",
+      "name": "主发动机和八台姿控推进器",
+      "description": "主发动机位于发射接口一侧。两组小推进器各四台，每台额定 10 N。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
+    },
+    {
+      "id": "tank",
+      "name": "双贮箱和增压气瓶",
+      "description": "系统报告列出两个各 267 L 的推进剂贮箱，以及为系统增压的氦气瓶。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://sci.esa.int/documents/34571/36233/1567256526094-SivacWeb.pdf"
+    },
+    {
+      "id": "attitude",
+      "name": "双星敏感器与姿态设备",
+      "description": "两只星敏感器位于 −X 面，名义视轴相差约 30°。飞船靠反作用轮和小推力器控制指向。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/fk/VEX_V11.TF"
+    },
+    {
+      "id": "mag",
+      "name": "磁强计与一米伸杆",
+      "description": "一个传感器靠近科学仪器面，另一个伸到约一米长的碳纤维杆端。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/MAG/VEX-V-Y-MAG-4-EXT2-V1.0/DOCUMENT/ZHANGAL-MAG-ESA-SP1295.PDF#page=3"
+    },
+    {
+      "id": "spicav",
+      "name": "SPICAV 与 PFS 安装区",
+      "description": "SPICAV 的光谱组件和旁边的 PFS 机箱分开表示。PFS 指向扫描镜在调试中卡住。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/venus-express/flying-over-the-cloudy-world-science-updates-from-venus-express"
+    },
+    {
+      "id": "aspera",
+      "name": "ASPERA-4 粒子仪",
+      "description": "电子与中性粒子传感器共用扫描主机。离子质量分析仪 IMA 则在另一安装面。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/VENUS-EXPRESS/ASPERA4/VEX-SUN-ASPERA4-4-SWM-V1.0/DOCUMENT/VEX_ASP_IRF_EAICD_V2_0.PDF#page=12"
     }
   ]
 }

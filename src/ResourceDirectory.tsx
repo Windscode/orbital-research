@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ChevronDown,
+  ArrowUpRight,
+  Check,
+  GitCompareArrows,
   Search,
   SlidersHorizontal,
   X,
 } from 'lucide-react'
 import ToolSelectionGuide, { toolTasks } from './ToolSelectionGuide'
-import { accessLabels, resourceAccess } from './resourceAccess'
-import { rankResearchSearch } from './researchSearch'
+import { accessLabels } from './resourceAccess'
+import { comparisons } from './softwareComparisons'
+import { selectSoftware, softwareIndex } from './softwareSelection'
 import { isApplicationEvidence } from './UsageEvidence'
 import {
   directoryCategories as categories,
@@ -21,71 +25,17 @@ import { taskDirectoryHash } from './toolDirectoryRoute'
 import {assetUrl} from './assetUrl'
 import InstrumentGallery from './InstrumentGallery'
 import SoftwareMatrix, {SoftwareSpectrum} from './SoftwareMatrix'
-import {fieldNoteFor} from './softwareFieldData'
 import { SoftwareRecord } from './SoftwareRegister'
 import './software-atlas.css'
 import './research-plates.css'
 import './instrument-room.css'
+import './software-selection.css'
+
+const SoftwareComparison = lazy(() => import('./SoftwareComparison'))
 
 const pageSize = 18
 const taskIds = toolTasks.map((task) => task.id)
-function comparisonSources(resource: Resource) {
-  const evidence = resource.usageEvidence ?? []
-  const applications = evidence.filter(isApplicationEvidence)
-  if (applications.length)
-    return (
-      <ul>
-        {applications.map((e) => (
-          <li key={e.sourceUrl}>
-            <a href={e.sourceUrl} target="_blank" rel="noreferrer">
-              {e.organization} · {e.evidenceType}
-            </a>
-            <p>{e.context}</p>
-          </li>
-        ))}
-      </ul>
-    )
-  const platform = evidence.filter((e) => e.evidenceType === '相关软件平台案例')
-  if (platform.length)
-    return (
-      <>
-        任务资料确认使用所属软件平台，未明确是否用了此附加模块。
-        <ul>
-          {platform.map((e) => (
-            <li key={e.sourceUrl}>
-              <a href={e.sourceUrl} target="_blank" rel="noreferrer">
-                {e.organization}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  return (
-    <ul>
-      {evidence.map((e) => (
-        <li key={e.sourceUrl}>
-          <a href={e.sourceUrl} target="_blank" rel="noreferrer">
-            {e.organization} · {e.evidenceType}
-          </a>
-          <p>{e.context}</p>
-        </li>
-      ))}
-    </ul>
-  )
-}
-const comparisonRows: {
-  name: string
-  value: (r: Resource) => React.ReactNode
-}[] = [
-  { name: '工程阶段', value: (r) => r.workflow?.join(' / ') || r.category },
-  { name: '输入', value: (r) => r.inputs || '参见原始文档' },
-  { name: '输出', value: (r) => r.outputs || '参见原始文档' },
-  { name: '许可', value: (r) => r.license },
-  { name: '语言与接口', value: (r) => r.language },
-  { name: '适用边界', value: (r) => r.limitations || '参见原始文档' },
-  { name: '应用资料', value: comparisonSources },
-]
+
 export default function ResourceDirectory({
   navigation,
   resources,
@@ -114,6 +64,7 @@ export default function ResourceDirectory({
   const searchRef = useRef<HTMLInputElement>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [asideOpen, setAsideOpen] = useState(false)
+  const [viewingComparison, setViewingComparison] = useState(showCompare)
   const comparisonRef = useRef<HTMLElement>(null)
   const focusComparison = () => {
     comparisonRef.current?.focus({ preventScroll: true })
@@ -123,7 +74,14 @@ export default function ResourceDirectory({
     })
   }
   useEffect(() => {
-    if (showCompare) focusComparison()
+    const panel = comparisonRef.current
+    if (!showCompare || !panel) return
+    if (!new URLSearchParams(location.hash.split('?')[1]).has('read')) focusComparison()
+    const observer = new IntersectionObserver(([entry]) => setViewingComparison(entry.isIntersecting), {
+      rootMargin: '-80px 0px 0px 0px',
+    })
+    observer.observe(panel)
+    return () => observer.disconnect()
   }, [showCompare])
   useEffect(() => {
     if (lastTask.current === task) return
@@ -198,42 +156,9 @@ export default function ResourceDirectory({
     writeState(defaults, compare, showCompare)
   }
   const selectedTask = toolTasks.find((t) => t.id === task)
-  const filtered = resources.filter(
-    (r) =>
-      (!selectedTask || selectedTask.tools.includes(r.id)) &&
-      (filters.depth === '全部内容' ||
-        (filters.depth === '含操作步骤'
-          ? !!r.starterWorkflow?.length
-          : !r.starterWorkflow?.length)) &&
-      (filters.category === '全部' || r.category === filters.category) &&
-      (filters.access === '全部许可' ||
-        accessLabels[resourceAccess(r)] === filters.access) &&
-      (!filters.applications || r.usageEvidence?.some(isApplicationEvidence)),
-  )
-  const results = rankResearchSearch(
-    filtered.map((r) => ({
-      ...r,
-      label: r.kind,
-      searchText: [
-        r.id,
-        r.category,
-        r.kind,
-        r.details,
-        r.language,
-        r.license,
-        r.inputs,
-        r.outputs,
-        r.limitations,
-        fieldNoteFor(r.id)?.caseTitle,
-        fieldNoteFor(r.id)?.question,
-        ...(r.starterWorkflow || []),
-        ...(r.selectionQuestions || []),
-        ...r.tags,
-        ...(r.workflow || []),
-        ...(r.usageEvidence || []).map((e) => e.organization + ' ' + e.context),
-      ].join(' '),
-    })),
-    filters.query,
+  const index = useMemo(() => softwareIndex(resources, isApplicationEvidence), [resources])
+  const { results, matrix, spectrum, examples, applications, taskCount } = useMemo(
+    () => selectSoftware(index, filters, selectedTask?.tools), [index, filters, selectedTask],
   )
   const comparing = compare
     .map((id) => resources.find((r) => r.id === id))
@@ -244,20 +169,24 @@ export default function ResourceDirectory({
       : [...compare, id].slice(0, 3)
     writeState(filters, next, next.length >= 2 && showCompare)
   }
-  const hasFilters = Object.keys(defaults).some(
-    (k) =>
-      filters[k as keyof typeof defaults] !==
-      defaults[k as keyof typeof defaults],
+  const active = (Object.keys(defaults) as (keyof DirectoryFilters)[]).filter(
+    (key) => filters[key] !== defaults[key],
   )
-  const taskResources = selectedTask
-    ? resources.filter((r) => selectedTask.tools.includes(r.id))
-    : resources
+  const hasFilters = active.length > 0
+  function revealResults() {
+    requestAnimationFrame(() => {
+      listRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      listRef.current?.focus({ preventScroll: true })
+    })
+  }
   function jumpToList() {
     listRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
     searchRef.current?.focus({ preventScroll: true })
   }
   function chartFilter(category: string, access: string) {
     writeState({ ...filters, category, access }, compare, showCompare)
+    setAsideOpen(false)
+    revealResults()
   }
   return (
     <div className="software-atlas">
@@ -266,7 +195,10 @@ export default function ResourceDirectory({
         className={'sw-header' + (selectedTask ? ' sw-header-compact' : '')}
       >
         <div className="sw-overview">
-          <div className="sw-mast-title"><span>ORBITAL  /  ENGINEERING CATALOGUE</span><h1>{selectedTask ? selectedTask.title : '工程软件与数据'}</h1></div>
+          <div className="sw-mast-title">
+            <h1>{selectedTask ? selectedTask.title : '工程软件与数据'}</h1>
+            <span>ENGINEERING CATALOGUE</span>
+          </div>
           {navigation}
           {selectedTask && (
             <div className="sw-task-heading-tools">
@@ -291,14 +223,41 @@ export default function ResourceDirectory({
                 </select>
               </label>
               <button onClick={jumpToList}>
-                查看 {taskResources.length} 项工具
+                查看 {taskCount} 项工具
               </button>
             </div>
           )}
         </div>
 
       </header>
-      {!selectedTask&&<nav className="sw-specimens" aria-label="按工程样本进入软件实例"><div><small>FILE READER</small><h2>从原文件开始</h2></div><a href="#/resources?bench=jpl-vicar"><img src={assetUrl('/data/software-v25/iss-iof.webp')} alt=""/><span><small>VICAR　/　行星影像</small><strong>读卡西尼的相机底片</strong></span><b>↗</b></a><a href="#/resources?bench=gaia-archive"><img src={assetUrl('/images/software-v25/m67-field.webp')} alt=""/><span><small>Gaia Archive　/　星表</small><strong>在 M67 选一组恒星</strong></span><b>↗</b></a><a href="#/resources?bench=pynastran"><img src={assetUrl('/images/software-marks/pynastran.webp')} alt=""/><span><small>pyNastran　/　结构输入</small><strong>从壳单元读出质量</strong></span><b>↗</b></a></nav>}
+      {!selectedTask&&<nav className="sw-specimens" aria-label="按工程样本进入软件实例"><div className="sw-ask-task"><label>按工作任务
+        <select aria-label="按工作任务选择工具" value="all" onChange={e=>{location.hash=taskDirectoryHash(location.hash,e.target.value)}}>
+        <option value="all">选择研究问题</option>
+        {toolTasks.map(t=><option key={t.id} value={t.id}>{t.title}</option>)}
+        </select></label></div><a href="#/resources?bench=jpl-vicar"><img src={assetUrl('/data/software-v25/iss-iof.webp')} alt=""/><span><small>VICAR　/　行星影像</small><strong>读卡西尼的相机底片</strong></span><b>↗</b></a><a href="#/resources?bench=gaia-archive"><img src={assetUrl('/images/software-v25/m67-field.webp')} alt=""/><span><small>Gaia Archive　/　星表</small><strong>在 M67 选一组恒星</strong></span><b>↗</b></a><a href="#/resources?bench=pynastran"><img src={assetUrl('/images/software-marks/pynastran.webp')} alt=""/><span><small>pyNastran　/　结构输入</small><strong>从壳单元读出质量</strong></span><b>↗</b></a></nav>}
+      {!selectedTask && (
+        <nav className="sw-presets" aria-label="工程应用对照示例">
+          <span><GitCompareArrows size={17} />任务中的工具分工</span>
+          {comparisons.map((preset) => (
+            <a key={preset.id} href={toolDirectoryHash(location.hash, filters, preset.tools, true)}
+              onClick={() => { if (showCompare) focusComparison() }}>
+              {preset.title} <ArrowUpRight size={14} />
+            </a>
+          ))}
+        </nav>
+      )}
+      {showCompare && comparing.length >= 2 && (
+        <section ref={comparisonRef} tabIndex={-1} className="sw-comparison" aria-label="工具能力对比">
+          <Suspense fallback={<p role="status">正在加载工具对比…</p>}>
+            <SoftwareComparison resources={resources} comparing={comparing} onRead={onRead}
+              update={(next) => writeState(filters, next, true)}
+              close={() => {
+                writeState(filters, compare, false)
+                revealResults()
+              }} />
+          </Suspense>
+        </section>
+      )}
       <ToolSelectionGuide
         selected={task}
         resources={resources}
@@ -321,11 +280,11 @@ export default function ResourceDirectory({
         >
           <section>
             <header>
-              <h2>领域分布</h2>
-              <span>{taskResources.length} 项</span>
+              <h2>领域与使用条件</h2>
+              <span>{matrix.length} 项</span>
             </header>
             <SoftwareMatrix
-              resources={taskResources}
+              resources={matrix}
               filters={filters}
               choose={chartFilter}
             />
@@ -356,6 +315,7 @@ export default function ResourceDirectory({
         </aside>
         <section
           ref={listRef}
+          tabIndex={-1}
           className="sw-directory"
           aria-label="软件与数据索引"
         >
@@ -370,7 +330,8 @@ export default function ResourceDirectory({
                 <input
                   ref={searchRef}
                   aria-label="搜索工具与数据"
-                  placeholder="搜工具、文件格式或机构"
+                  type="search"
+                  placeholder="搜名称、机构或样本文件"
                   value={filters.query}
                   onChange={(e) => filter('query', e.target.value)}
                 />
@@ -385,7 +346,23 @@ export default function ResourceDirectory({
               </button>
             </div>
           </header>
-          <SoftwareSpectrum resources={taskResources} category={filters.category} choose={value=>filter('category',value)}/>
+          <div className="sw-quick" role="group" aria-label="按资料类型筛选">
+            <button
+              aria-pressed={filters.depth === '有工程实例'}
+              disabled={!examples && filters.depth !== '有工程实例'}
+              onClick={() => filter('depth', filters.depth === '有工程实例' ? defaults.depth : '有工程实例')}
+            >
+              {filters.depth === '有工程实例' && <Check size={15} />}工程实例 <b>{examples}</b>
+            </button>
+            <button
+              aria-pressed={filters.applications}
+              disabled={!applications && !filters.applications}
+              onClick={() => filter('applications', !filters.applications)}
+            >
+              {filters.applications && <Check size={15} />}应用记录 <b>{applications}</b>
+            </button>
+          </div>
+          <SoftwareSpectrum resources={spectrum} category={filters.category} choose={value=>filter('category',value)}/>
           {filtersOpen && (
             <div className="sw-selectors">
               <label>
@@ -419,7 +396,7 @@ export default function ResourceDirectory({
                   value={filters.depth}
                   onChange={(e) => filter('depth', e.target.value)}
                 >
-                  {['全部内容', '含操作步骤', '资源索引'].map((d) => (
+                  {['全部内容', '有工程实例', '含操作步骤', '资源索引'].map((d) => (
                     <option key={d}>{d}</option>
                   ))}
                 </select>
@@ -441,20 +418,15 @@ export default function ResourceDirectory({
           )}
           {hasFilters && (
             <div className="sw-active">
-              <span>
-                {[
-                  filters.category !== '全部' && filters.category,
-                  filters.access !== '全部许可' && filters.access,
-                  filters.depth !== '全部内容' && filters.depth,
-                  filters.applications && '含机构应用资料',
-                  filters.query && '“' + filters.query + '”',
-                ]
-                  .filter(Boolean)
-                  .join(' / ')}
-              </span>
-              <button type="button" onClick={reset}>
-                清除目录筛选 <X size={13} />
-              </button>
+              {active.map((key) => {
+                const label = key === 'applications' ? '含应用记录' : key === 'query' ? '“' + filters.query + '”' : filters[key]
+                return (
+                  <button key={key} aria-label={'移除条件 ' + label} onClick={() => filter(key, defaults[key])}>
+                    <span>{label}</span><X size={13} />
+                  </button>
+                )
+              })}
+              <button type="button" onClick={reset}>清除目录筛选</button>
             </div>
           )}
           <div className="sw-records">
@@ -491,85 +463,28 @@ export default function ResourceDirectory({
           )}
         </section>
       </div>
-      {compare.length > 0 && (
-        <div className="comparison-dock" aria-label="已选对比工具">
-          <div className="resource-selected-tools">
+      {compare.length > 0 && !(showCompare && viewingComparison) && (
+        <div className="sw-compare-dock" role="region" aria-label="已选对比工具">
+          <div>
             {comparing.map((r) => (
-              <button
-                key={r.id}
-                aria-label={'从对比移除' + r.title}
-                onClick={() => toggleCompare(r.id)}
-              >
-                {r.title}
-                <X size={12} />
+              <button key={r.id} title={'从对比移除 ' + r.title}
+                aria-label={'从对比移除' + r.title} onClick={() => toggleCompare(r.id)}>
+                <span>{r.title}</span><X size={14} />
               </button>
             ))}
           </div>
           {compare.length < 2 ? (
-            <span className="tool-comparison-hint">再选一个工具即可对比</span>
+            <span role="status">再选一项即可对比</span>
           ) : (
-            <button
-              className="button primary"
-              onClick={() =>
-                showCompare
-                  ? focusComparison()
-                  : writeState(filters, compare, true)
-              }
-            >
+            <button className="sw-show-compare"
+              onClick={() => showCompare ? focusComparison() : writeState(filters, compare, true)}>
               比较 {compare.length} 个工具
             </button>
           )}
-          <button
-            className="icon-button"
-            aria-label="清空工具对比"
-            onClick={() => writeState(filters, [], false)}
-          >
-            <X size={17} />
+          <button aria-label="清空工具对比" title="清空工具对比" onClick={() => writeState(filters, [], false)}>
+            <X size={18} />
           </button>
         </div>
-      )}
-      {showCompare && comparing.length >= 2 && (
-        <section
-          ref={comparisonRef}
-          tabIndex={-1}
-          aria-label="工具能力对比"
-          className="atlas-comparison tool-compare-panel"
-        >
-          <div>
-            <h3>工具能力对比</h3>
-            <button
-              className="icon-button"
-              onClick={() => writeState(filters, compare, false)}
-              aria-label="关闭工具对比"
-            >
-              <X size={18} />
-            </button>
-          </div>
-          <div className="comparison-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">选型依据</th>
-                  {comparing.map((r) => (
-                    <th scope="col" key={r.id}>
-                      {r.title}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row) => (
-                  <tr key={row.name}>
-                    <th scope="row">{row.name}</th>
-                    {comparing.map((r) => (
-                      <td key={r.id}>{row.value(r)}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
       )}
     </div>
   )

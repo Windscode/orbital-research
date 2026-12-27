@@ -36,3 +36,20 @@
 /public/data/project-bearing/* -text -whitespace
 /public/data/change6-nils/* -text -whitespace
 /public/data/tool-atlas/* -text -whitespace
+
+/public/data/sharad/** -text -whitespace
+/public/data/lro/** -text -whitespace
+/public/data/bepi/** -text -whitespace
+/public/data/themis/** -text -whitespace
+/public/data/polar/** -text -whitespace
+/research/esa-probe-frames-v26.json -text -whitespace
+/public/data/lucy/** -text -whitespace
+/public/data/insight/** -text -whitespace
+/public/data/osiris/** -text -whitespace
+/public/data/cassini-rss-geometry/** -text -whitespace
+/public/data/jwst/** -text -whitespace
+/public/data/huygens-disr/** -text -whitespace
+/public/data/hrsc/** -text -whitespace
+/public/data/pluto/** -text -whitespace
+/public/data/junocam/** -text -whitespace
+/public/data/gaia/** -text -whitespace

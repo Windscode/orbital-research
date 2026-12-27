@@ -21,7 +21,7 @@ export default function ObservingIssue() {
   return (
     <>
       <nav className="issue-shelf" aria-label="观测专题选刊">
-        <span>观测选刊</span>
+        <a href="#/home">← 研究首页</a><span>观测选刊</span>
         {[
           { id: 'saturn', label: '土星环', Icon: Disc3 },
           { id: 'bennu', label: '贝努取样', Icon: Aperture },

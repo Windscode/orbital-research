@@ -1,0 +1,16 @@
+.tc-head {display: flex; gap: 3px; border-bottom: 1px solid #c8cfcf; margin-top: 24px}
+.tc-head button {display:flex; align-items:baseline;flex-wrap:wrap; padding: 12px 16px; font: 600 17px var(--font-mono,monospace);border:0;border-bottom: 3px solid transparent; color:#4f636e;background:none; gap:6px}
+.tc-head button span {font: 500 14px var(--font-sans,sans-serif)}
+.tc-head button[aria-pressed=true]{border-color:#ba4d1c;color:#172a35;background:#fff}
+.tc-readout{font-size:14px;line-height:1.6}
+.terra-check-table td.tc-new {background:#ffebd7}
+.terra-check-table td.tc-new a{color:#933b12;font-weight:600}
+.terra-current .terra-check-table td a{display:block;padding-block:6px}
+.tc-tile-bars {display:grid;gap:22px;padding:18px;background:#fff;border:1px solid #d9dfdf;margin-bottom:28px;color:#162932}
+.tc-tile-bars>div>div:not(.tc-duration) {display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.tc-tile-bars time,.tc-tile-bars small,.tc-tile-bars a {font-size:13px;line-height:1.6}
+.tc-tile-bars a {text-underline-offset:3px}
+.tc-duration{margin:10px 0 6px;background:repeating-linear-gradient(to right,#eaf0f1 0 calc(100% / 7 - 1px),#b4bfc7 calc(100% / 7 - 1px) calc(100% / 7));height:12px;}
+.tc-duration>div{background:#0d6574;height:100%}
+.tc-tile-bars>div:nth-child(2) .tc-duration>div{background:#c45928}
+@media(max-width:480px){.tc-head button{font-size:15px;padding:10px 8px}.tc-head button span{font-size:13px}.terra-current .terra-check-table{font-size:12px}}

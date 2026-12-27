@@ -1,25 +1,20 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, CalendarClock, Clock3 } from 'lucide-react'
-import bulletin from '../research/mission-bulletins-v20.json'
-import type { Briefing, Source } from './types'
+import {missions, missionHref, missionSources, hasSupersedingEvent} from './missionChronology'
+import type { Briefing } from './types'
 import { assetUrl } from './assetUrl'
 import './mission-bulletins.css'
 
-const sources: Record<string, Source> = bulletin.sources
+const sources = missionSources
 const kinds: Record<string, string> = {
   confirmed: '飞行或观测记录',
   published: '机构公告',
   planned: '计划窗口',
-  checked: '本次复核',
+  checked: '资料快照',
 }
-export const missionHref = (id: string) =>
-  '#/intelligence?view=missions&mission=' + encodeURIComponent(id)
-export const briefingMissions = new Map(
-  bulletin.missions.map((m) => [m.briefing, m.id]),
-)
 const selectedMission = () =>
   new URLSearchParams(window.location.hash.split('?')[1]).get('mission') ||
-  bulletin.missions[0].id
+  missions[0].id
 
 function EvidenceLink({ id }: { id: string }) {
   const source = sources[id]
@@ -44,9 +39,8 @@ export default function MissionBulletinLog({
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
-  const mission = bulletin.missions.find((item) => item.id === id)
-  const brief =
-    mission && briefings.find((item) => item.id === mission.briefing)
+  const mission = missions.find((item) => item.id === id)
+  const readings=(mission?.briefings||[]).map(id=>briefings.find(b=>b.id===id)).filter((b):b is Briefing=>!!b)
   return (
     <section className="mission-log" aria-labelledby="mission-log-title">
       <header className="mission-log-intro">
@@ -58,7 +52,7 @@ export default function MissionBulletinLog({
         </div>
         <small>
           <CalendarClock size={15} aria-hidden="true" />
-          核查于 {bulletin.reviewedOn}（香港时间）
+          {mission?'本条更新于 '+mission.reviewedOn:'共 '+missions.length+' 个任务'}
         </small>
       </header>
       <label className="mission-log-select">
@@ -75,7 +69,7 @@ export default function MissionBulletinLog({
               选择任务
             </option>
           )}
-          {bulletin.missions.map((item) => (
+          {missions.map((item) => (
             <option value={item.id} key={item.id}>
               {item.name} · {item.scope}
             </option>
@@ -84,7 +78,7 @@ export default function MissionBulletinLog({
       </label>
       <div className="mission-log-workspace">
         <nav className="mission-log-selector" aria-label="选择任务沿革">
-          {bulletin.missions.map((item) => (
+          {missions.map((item) => (
             <a
               key={item.id}
               className={mission?.id === item.id ? 'active' : ''}
@@ -164,14 +158,14 @@ export default function MissionBulletinLog({
                 按日期查阅
               </h4>
               <ol>
-                {mission.entries.map((entry) => (
+                {mission.entries.map((entry,i) => (
                   <li
                     className={'mission-log-row ' + entry.kind}
                     key={entry.date + '-' + entry.title}
                   >
                     <div className="mission-log-date">
                       <time dateTime={entry.date}>{entry.label}</time>
-                      <small>{kinds[entry.kind]}</small>
+                      <small>{hasSupersedingEvent(mission,i)?'当时的计划':kinds[entry.kind]}</small>
                     </div>
                     <div className="mission-log-event">
                       <h5>{entry.title}</h5>
@@ -187,12 +181,7 @@ export default function MissionBulletinLog({
               </ol>
             </div>
             <footer>
-              {brief && (
-                <button type="button" onClick={() => onRead(brief)}>
-                  阅读完整档案
-                  <ArrowRight size={15} aria-hidden="true" />
-                </button>
-              )}
+              {readings.map(b=><button type="button" key={b.id} onClick={()=>onRead(b)}>{b.title}<ArrowRight size={15} aria-hidden="true"/></button>)}
               {mission.related && (
                 <a href={mission.related.href}>
                   {mission.related.label}

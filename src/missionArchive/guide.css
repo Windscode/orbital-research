@@ -1,0 +1,90 @@
+.plate-board {position:relative}
+.plate-board .plate-annotate {
+  position:absolute;
+  left:12px;
+  bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:#f8fbff;
+  background:#090f17d9;
+  border:1px solid #ffffff47;
+  border-radius:4px;
+  min-width:38px;
+  min-height:36px;
+  padding:7px 12px;
+  font-size:13px;
+}
+.plate-board .plate-annotate[aria-expanded=true] {color:#151d26;background:#eef2f6;padding:0}
+.plate-board .plate-annotate:hover {border-color:var(--plate-orange)}
+.plate-markers {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.plate-markers button {
+  position:absolute;
+  width:44px;
+  height:44px;
+  transform:translate(-50%,-50%);
+  color:#f5f8fb;
+  pointer-events:auto;
+}
+.plate-markers button::before {
+  content:'';
+  position:absolute;
+  inset:5px;
+  border-radius:50%;
+  border:2px solid currentColor;
+  box-shadow:0 0 0 1px #09121fbb,inset 0 0 0 1px #09121fbb;
+}
+.plate-markers button span {
+  position:absolute;
+  right:-3px;
+  top:-3px;
+  width:21px;
+  height:21px;
+  border:1px solid #0e1520;
+  border-radius:50%;
+  font:700 14px/19px var(--display);
+  background:#f4f6f8;
+  color:#0b1119;
+}
+.plate-markers button[aria-pressed=true],.plate-markers button:hover {color:#ff8e54}
+.plate-markers button[aria-pressed=true] span,.plate-markers button:hover span {background:#ff8e54}
+.plate-annotation {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:14px;
+  align-items:center;
+  background:#182635;
+  padding:14px 16px;
+}
+.plate-annotation p {
+  font:400 15px/1.65 var(--text);
+  color:#e0e7ee;
+  margin:0;
+}
+.plate-annotation strong {font-weight:600;color:var(--plate-orange);margin-right:12px}
+.plate-annotation button {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  white-space:nowrap;
+  gap:3px;
+  color:#fff;
+}
+.plate-annotation button:hover {color:var(--plate-orange)}
+@media(max-width:620px) {
+  .plate-screen .plate-board:has(.plate-markers) .plate-image>span {bottom:5px;padding:4px 8px}
+  .plate-board .plate-annotate {left:7px;bottom:7px;gap:5px;padding:6px 8px;font-size:12px}
+  .plate-markers button::before {inset:10px}
+  .plate-markers button span {width:17px;height:17px;line-height:15px;font-size:12px;right:1px;top:1px}
+  .plate-annotation {align-items:start;padding:11px 12px;gap:4px;position:relative}
+  .plate-annotation p {font-size:14px;grid-column:1/-1}
+  .plate-annotation strong {display:block;margin:0 58px 8px 0}
+  .plate-annotation button {position:absolute;top:1px;right:8px;font-size:13px}
+}

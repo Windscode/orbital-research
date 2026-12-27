@@ -5,52 +5,109 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "gaia",
-    "configuration": "科学扫描期 · 遮阳裙展开、双视场共享焦面",
-    "reviewedOn": "2026-12-03",
+    "configuration": "科学扫描期 · 双视场、十镜与共用焦面",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "将十二片遮阳框、开孔热罩、共用光学台、两面主镜和分用途的 106 块探测器分别建模。"
+      "将两条名义视线穿过窗口后分别引向对侧主镜，沿两路各六次反射到达 AF7 第三、第五行。",
+      "从任务论文毫米图校核 106 个器件的位置，保留两片波前传感器、错位的光谱阵列和每片的实际像元区尺度。",
+      "将光学台改为 17 段组成的近八边形环，分开外部双层遮阳裙、光伏板与相控阵。"
     ],
     "features": [
       {
-        "title": "十二折遮阳裙",
-        "detail": "地面照片可逐片看到展开支架。圆裙挡住直射阳光，朝阳的一侧也承载部分光伏片；余下的光伏片在服务舱底部。",
-        "partId": "sunshield",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
-      },
-      {
-        "title": "服务舱与相控阵下行天线",
-        "detail": "底部的相控阵负责传回科学数据，平台还承担姿态、时钟、电子设备与供能功能。天线无需通过一面摆动的抛物面来指向地球。",
-        "partId": "bus",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module"
-      },
-      {
-        "title": "带两个入光开口的隔热罩",
-        "detail": "热罩隔离望远镜与外界热扰动。两个开口绕自旋轴相隔 106.5°，允许同时测量天空中相距较远的恒星。",
+        "title": "隔热罩与双窗口",
+        "detail": "两条视线平行于自旋赤道面。隔热罩留出两个入光口和焦面暖端散热器开口，保护内部光学系统。",
         "partId": "thermal-tent",
-        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
       },
       {
         "title": "碳化硅环形光学台",
-        "detail": "两架望远镜的镜组装在共同的六边形碳化硅光学台上。温度与几何稳定性直接关系到跨两个视场的角度测量。",
+        "detail": "两架望远镜共用直径约 3 米的近八边形环。环由 17 段烧结碳化硅钎焊而成，科学观测时由三组 V 形支腿隔热支撑。",
         "partId": "optical-bench",
         "sourceUrl": "https://arxiv.org/abs/1609.04153"
       },
       {
-        "title": "两架共享焦面的望远镜",
-        "detail": "转动模型可对比两面狭长主镜的指向。光路经过多次反射后合并，焦面的下游科学 CCD 可由两架望远镜共同使用。",
-        "partId": "telescopes",
+        "title": "前视凹主镜 M1",
+        "detail": "前视望远镜接收先扫过的星光。主镜处的矩形入瞳沿扫描方向宽 1.45 米，跨扫描方向高 0.50 米。",
+        "partId": "primary-p",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "前视凸次镜 M2",
+        "detail": "次镜位于入光口下方。它的调焦与对准机构可调五个自由度，光束离开凸面后先形成一个中间像。",
+        "partId": "secondary-p",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "前视凹三镜 M3",
+        "detail": "中间像之后的发散光束到达凹三镜。它与前两块曲面镜组成一套离轴三反消像散望远镜。",
+        "partId": "tertiary-p",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "后视凹主镜 M1′",
+        "detail": "从另一窗口入射的平行光落在这块主镜上。106.5° 量的是两条标称视线，不能直接拿两块倾斜镜面的法线相减。",
+        "partId": "primary-f",
         "sourceUrl": "https://arxiv.org/abs/1609.04153"
       },
       {
-        "title": "106 块 CCD 拼接焦面",
-        "detail": "14 块天区映射器、62 块天体测量 CCD、蓝红各 7 块、速度光谱 12 块，另有 2 块波前与 2 块基本角监测器。器件用途决定星表中有哪些测量。",
+        "title": "后视凸次镜 M2′",
+        "detail": "两套可独立调整的次镜共用下游波前测量。支架、驱动件排列和行程未作制造级复原。",
+        "partId": "secondary-f",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "后视凹三镜 M3′",
+        "detail": "后视也在次镜与三镜之间形成中间像。跟踪折转路线可以看到，光束在三镜之后才进入两路共用的仪器。",
+        "partId": "tertiary-f",
+        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "出瞳合束镜 M4 与 M4′",
+        "detail": "两片小平面镜各接收一路光，法线相对中线各倾约 26.63°，把两片天空送向共用折转镜。",
+        "partId": "combiner",
+        "sourceUrl": "https://www.oato.inaf.it/biblioteca/pdf/TechRep137_Busonero.pdf"
+      },
+      {
+        "title": "共用折转镜 M5 与 M6",
+        "detail": "最后两次平面反射使光束离开原先的高度，避开遮挡。每路经过六次反射，两路总共只需十块镜子。",
+        "partId": "relay",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "共用焦面与 106 块 CCD",
+        "detail": "14 块 SM 寻星、62 块 AF 测角、7 块 BP 与 7 块 RP 测色、12 块 RVS 用于测速光谱，其余为 2 块 WFS 和 2 块 BAM。第四行的 AF9 位置留给 WFS2。",
         "partId": "focal-plane",
-        "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+        "sourceUrl": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/29477280/aa28990_16.pdf"
+      },
+      {
+        "title": "服务舱与两类推进器",
+        "detail": "轨道机动使用两套互为备份的双组元推进器，精密扫描靠微牛级冷气推力连续修正姿态。喷口的相对位置为示意。",
+        "partId": "bus",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "十四面相控阵天线",
+        "detail": "位于向日面。十四个斜面各有两列子阵，每列六个辐射单元。电子调相控制波束方向，避免转动大口径天线干扰扫描。",
+        "partId": "phased-array",
+        "sourceUrl": "https://arxiv.org/abs/1609.04153"
+      },
+      {
+        "title": "双层遮阳裙与十二框架",
+        "detail": "十二副碳纤维框架各有两个根部铰点，展开 90° 后支撑遮阳裙。背阳面让两台望远镜免受日照造成的剧烈温变。",
+        "partId": "sunshield",
+        "sourceUrl": "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/"
+      },
+      {
+        "title": "朝阳面的两处光伏阵列",
+        "detail": "翻到天线一侧，能看到随遮阳裙展开的光伏板与固定在舱底的光伏板。电池分格、数量与有效面积仅示意。",
+        "partId": "solar",
+        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings"
       }
     ],
     "uncertainties": [
-      "焦面按用途与行列展示，模块间距和每片 CCD 的真实像元结构省略。光学台与镜片支承为示意。",
-      "公开的 106.5° 基本角为标称值。真实解算需要随时间变化的基本角校正与卫星扫描姿态。"
+      "光路约束取标称基本角、入瞳、等效焦距和焦面参考点。镜位、曲率与支架是一组满足中心光线和近轴条件的示意解，不能用来估计飞行像差或光学质量。",
+      "焦面节距按公布图 1 的刻度拟合，器件中心只读到毫米量级。颜色区分用途，棱镜、色散光路和电荷门控电极未复原。",
+      "真实天体测量还需要卫星姿态、基本角变化、门控与随时间变化的几何标定。模型不指示某个观测时刻的在轨姿态。"
     ],
     "sources": [
       {
@@ -88,51 +145,154 @@
       {
         "title": "ESA 原始三维外观 · 盖亚天体测量卫星",
         "url": "https://scifleet.esa.int/downloads/gaia/gaia.obj"
+      },
+      {
+        "title": "ESA · Gaia 任务时间线",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/gaia"
+      },
+      {
+        "title": "ESA · The final commands are sent to Gaia",
+        "url": "https://www.esa.int/media/the-final-commands-are-sent-to-gaia"
+      },
+      {
+        "title": "ESA · Gaia unveils two-billion-star map of our galaxy and beyond",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+      },
+      {
+        "title": "ESA / DPAC · DR4 任务文档，Korsch 镜序与各器件位置",
+        "url": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html"
+      },
+      {
+        "title": "Crowley 等 · A&A 595 A6 图 1，毫米坐标下的 106 片 CCD",
+        "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/29477280/aa28990_16.pdf"
+      },
+      {
+        "title": "Bastian · DPAC 参考系第 7 版 §4.2.5 与 §4.3.3，两视场与焦平面原点",
+        "url": "https://dms.cosmos.esa.int/COSMOS/doc_fetch.php?id=358698"
+      },
+      {
+        "title": "Lindegren 等 · 天体测量解 §3.4，名义观测线和几何标定",
+        "url": "https://arxiv.org/abs/1112.4139"
+      },
+      {
+        "title": "INAF 都灵天文台技术报告 137 · M4 两镜倾角与共用折转镜",
+        "url": "https://www.oato.inaf.it/biblioteca/pdf/TechRep137_Busonero.pdf"
+      },
+      {
+        "title": "ESA / DPAC · DR4 历元天体测量字段与过境编号解码",
+        "url": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html"
+      },
+      {
+        "title": "ESA · 双视场与镜组动画、主体横向尺度",
+        "url": "https://www.esa.int/media/gaia-telescope"
       }
     ]
   },
   "parts": [
     {
-      "id": "sunshield",
-      "name": "十二折遮阳裙",
-      "description": "地面照片可逐片看到展开支架。圆裙挡住直射阳光，朝阳的一侧也承载部分光伏片；余下的光伏片在服务舱底部。",
-      "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "bus",
-      "name": "服务舱与相控阵下行天线",
-      "description": "底部的相控阵负责传回科学数据，平台还承担姿态、时钟、电子设备与供能功能。天线无需通过一面摆动的抛物面来指向地球。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Service_module",
-      "evidence": "公开结构"
-    },
-    {
       "id": "thermal-tent",
-      "name": "带两个入光开口的隔热罩",
-      "description": "热罩隔离望远镜与外界热扰动。两个开口绕自旋轴相隔 106.5°，允许同时测量天空中相距较远的恒星。",
-      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "name": "隔热罩与双窗口",
+      "description": "两条视线平行于自旋赤道面。隔热罩留出两个入光口和焦面暖端散热器开口，保护内部光学系统。",
+      "sourceUrl": "https://arxiv.org/abs/1609.04153",
       "evidence": "公开结构"
     },
     {
       "id": "optical-bench",
       "name": "碳化硅环形光学台",
-      "description": "两架望远镜的镜组装在共同的六边形碳化硅光学台上。温度与几何稳定性直接关系到跨两个视场的角度测量。",
+      "description": "两架望远镜共用直径约 3 米的近八边形环。环由 17 段烧结碳化硅钎焊而成，科学观测时由三组 V 形支腿隔热支撑。",
       "sourceUrl": "https://arxiv.org/abs/1609.04153",
       "evidence": "公开结构"
     },
     {
-      "id": "telescopes",
-      "name": "两架共享焦面的望远镜",
-      "description": "转动模型可对比两面狭长主镜的指向。光路经过多次反射后合并，焦面的下游科学 CCD 可由两架望远镜共同使用。",
+      "id": "primary-p",
+      "name": "前视凹主镜 M1",
+      "description": "前视望远镜接收先扫过的星光。主镜处的矩形入瞳沿扫描方向宽 1.45 米，跨扫描方向高 0.50 米。",
+      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "secondary-p",
+      "name": "前视凸次镜 M2",
+      "description": "次镜位于入光口下方。它的调焦与对准机构可调五个自由度，光束离开凸面后先形成一个中间像。",
+      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tertiary-p",
+      "name": "前视凹三镜 M3",
+      "description": "中间像之后的发散光束到达凹三镜。它与前两块曲面镜组成一套离轴三反消像散望远镜。",
+      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "primary-f",
+      "name": "后视凹主镜 M1′",
+      "description": "从另一窗口入射的平行光落在这块主镜上。106.5° 量的是两条标称视线，不能直接拿两块倾斜镜面的法线相减。",
+      "sourceUrl": "https://arxiv.org/abs/1609.04153",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "secondary-f",
+      "name": "后视凸次镜 M2′",
+      "description": "两套可独立调整的次镜共用下游波前测量。支架、驱动件排列和行程未作制造级复原。",
+      "sourceUrl": "https://arxiv.org/abs/1609.04153",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "tertiary-f",
+      "name": "后视凹三镜 M3′",
+      "description": "后视也在次镜与三镜之间形成中间像。跟踪折转路线可以看到，光束在三镜之后才进入两路共用的仪器。",
+      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "combiner",
+      "name": "出瞳合束镜 M4 与 M4′",
+      "description": "两片小平面镜各接收一路光，法线相对中线各倾约 26.63°，把两片天空送向共用折转镜。",
+      "sourceUrl": "https://www.oato.inaf.it/biblioteca/pdf/TechRep137_Busonero.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "relay",
+      "name": "共用折转镜 M5 与 M6",
+      "description": "最后两次平面反射使光束离开原先的高度，避开遮挡。每路经过六次反射，两路总共只需十块镜子。",
       "sourceUrl": "https://arxiv.org/abs/1609.04153",
       "evidence": "公开结构"
     },
     {
       "id": "focal-plane",
-      "name": "106 块 CCD 拼接焦面",
-      "description": "14 块天区映射器、62 块天体测量 CCD、蓝红各 7 块、速度光谱 12 块，另有 2 块波前与 2 块基本角监测器。器件用途决定星表中有哪些测量。",
-      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GEDR3/Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html",
+      "name": "共用焦面与 106 块 CCD",
+      "description": "14 块 SM 寻星、62 块 AF 测角、7 块 BP 与 7 块 RP 测色、12 块 RVS 用于测速光谱，其余为 2 块 WFS 和 2 块 BAM。第四行的 AF9 位置留给 WFS2。",
+      "sourceUrl": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/29477280/aa28990_16.pdf",
       "evidence": "公开结构"
+    },
+    {
+      "id": "bus",
+      "name": "服务舱与两类推进器",
+      "description": "轨道机动使用两套互为备份的双组元推进器，精密扫描靠微牛级冷气推力连续修正姿态。喷口的相对位置为示意。",
+      "sourceUrl": "https://arxiv.org/abs/1609.04153",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "phased-array",
+      "name": "十四面相控阵天线",
+      "description": "位于向日面。十四个斜面各有两列子阵，每列六个辐射单元。电子调相控制波束方向，避免转动大口径天线干扰扫描。",
+      "sourceUrl": "https://arxiv.org/abs/1609.04153",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "sunshield",
+      "name": "双层遮阳裙与十二框架",
+      "description": "十二副碳纤维框架各有两个根部铰点，展开 90° 后支撑遮阳裙。背阳面让两台望远镜免受日照造成的剧烈温变。",
+      "sourceUrl": "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "朝阳面的两处光伏阵列",
+      "description": "翻到天线一侧，能看到随遮阳裙展开的光伏板与固定在舱底的光伏板。电池分格、数量与有效面积仅示意。",
+      "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Gaia_spreads_its_wings",
+      "evidence": "工程示意"
     }
   ]
 }

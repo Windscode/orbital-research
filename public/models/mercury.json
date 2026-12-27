@@ -5,35 +5,67 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "mercury",
-    "configuration": "轨道飞行构型；逃逸塔已分离",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Mercury-Atlas 6 · Friendship 7 友谊 7 号，1962 年 2 月 20 日在轨观察，制动前",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "取消类似现代飞船的通用长服务舱",
-      "增加锥体蒙皮分区、顶部回收圆筒和底部制动包"
+      "区分 NASA 图片说明的舱体长度与手册在轨构型的全长。按图 1-3、1-4 重建舱壁站位、天线罩、热盾与制动包。",
+      "分开侧舱门、前上方观察窗和下方潜望镜，恢复单人座椅、仪表和两套姿控系统。",
+      "保留制动喷管罩和三条固定带。分离用小火箭与离轨制动火箭同在尾包，用途不同。"
     ],
     "features": [
       {
-        "title": "锥舱与回收段",
-        "detail": "乘员锥舱上接窄圆筒；本构型不显示发射阶段使用的逃逸塔。",
+        "title": "先区分舱门与观察窗",
+        "detail": "右侧大舱门用于进出，上方独立的观察窗用于向外观察。窗的外层贴合锥面。",
         "partId": "crew",
-        "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+        "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
       },
       {
-        "title": "钝底热盾",
-        "detail": "热盾独立位于乘员舱宽底，剖视时可检查与压力舱的关系。",
+        "title": "从腿托到头枕",
+        "detail": "座椅让航天员弯膝躺坐。手柄在右手一侧，约束带从肩部和腰部跨过身体。",
+        "partId": "cabin",
+        "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+      },
+      {
+        "title": "从航天员视角看仪表",
+        "detail": "主仪表位于视线前方，左右控制台向内折。隔离后可观察控制台背后的设备空间。",
+        "partId": "avionics",
+        "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+      },
+      {
+        "title": "第二条对地视线",
+        "detail": "物镜通过舱底的开口伸出。右侧的连接杆与舱门同步动作，图中采用在轨观察姿态。",
+        "partId": "periscope",
+        "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+      },
+      {
+        "title": "在天线罩上找光学开口",
+        "detail": "天线罩内有两套地平扫描器和减速伞。下方圆筒收纳主伞与备用伞。",
+        "partId": "service",
+        "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+      },
+      {
+        "title": "两套供给系统，十八个喷口",
+        "detail": "自动系统十二个喷口，手动系统六个。格伦报告指出，飞行中曾因偏航控制异常切换控制方式。",
+        "partId": "rcs",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19620007576/downloads/19620007576.pdf"
+      },
+      {
+        "title": "警报为什么改变了返回步骤",
+        "detail": "地面收到热盾夹具释放信号，决定再入时保留制动包及固定带。飞行后确认这是一条错误信号。",
         "partId": "heatshield",
-        "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+        "sourceUrl": "https://www.nasa.gov/missions/project-mercury/mercury-atlas-6/"
       },
       {
-        "title": "制动包",
-        "detail": "底部包件含用于减速的制动火箭；示意突出三只逆向火箭，不等同于完整六火箭包。",
+        "title": "三台分离火箭，三台制动火箭",
+        "detail": "小喷管已用于入轨分离。三台较大的制动火箭在点火前覆有保护罩。",
         "partId": "propulsion",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4319.pdf"
+        "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
       }
     ],
     "uncertainties": [
-      "制动包也包含分离火箭，本模型未逐喷口还原。",
-      "回收圆筒内的降落伞折叠、绳索与弹射件未建模。"
+      "三圈轨道构型手册的修订时间晚于 MA-6。站位和通用系统按手册复原，具体任务状态以 NASA 飞行记录为准。",
+      "制动喷管保护罩与支架轮廓、天线端部小件、座椅和仪表位置按图估计。端部凸件计入后模型轴向包络约 3.44 m。",
+      "MA-6 飞行中收到热盾夹具警报。实际再入时保留制动包，未按常规流程提前抛离。事后查明是指示异常。"
     ],
     "sources": [
       {
@@ -43,44 +75,85 @@
       {
         "title": "NASA SP-4319 · Mercury 制动火箭包",
         "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4319.pdf"
+      },
+      {
+        "title": "NASA · MA-6 飞行故障和热盾信号复查",
+        "url": "https://www.nasa.gov/missions/project-mercury/mercury-atlas-6/"
+      },
+      {
+        "title": "NASA · John Glenn 飞行总结与水星飞船系统",
+        "url": "https://ntrs.nasa.gov/api/citations/19620007576/downloads/19620007576.pdf"
+      },
+      {
+        "title": "NASA · Mercury-Atlas 6，Friendship 7",
+        "url": "https://www.nasa.gov/mission/mercury-atlas-6-friendship-7/"
+      },
+      {
+        "title": "McDonnell · SEDR 104-3 三圈轨道构型手册，1962 年 5 月修订本",
+        "url": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+      },
+      {
+        "title": "NASA · 水星飞船再入气动热研究，附录 B 头部几何",
+        "url": "https://ntrs.nasa.gov/api/citations/19670020040/downloads/19670020040.pdf"
       }
     ]
   },
   "parts": [
     {
       "id": "crew",
-      "name": "单人压力舱",
-      "description": "乘员在有限空间内完成整个飞行任务。",
+      "name": "单人舱与观察窗",
+      "description": "右侧舱门供航天员进出。前上方只有一处观察窗，外窗沿锥面弯曲，内窗采用多层玻璃。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+      "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
     },
     {
       "id": "heatshield",
-      "name": "钝底烧蚀热盾",
-      "description": "主要再入迎风防护面。",
+      "name": "热盾与着水缓冲裙",
+      "description": "烧蚀热盾覆盖钝端。收纳的缓冲裙位于热盾和压力舱之间，着水前热盾下移，拉开缓冲裙。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+      "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
     },
     {
       "id": "propulsion",
-      "name": "制动火箭组件",
-      "description": "为轨道返回提供制动能力，装置仅作功能位置示意。",
+      "name": "分离火箭与制动包",
+      "description": "发射后由三台小火箭帮助飞船与火箭分离。三台较大的制动火箭负责离轨。图中保留未点火制动喷管的金属保护罩。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+      "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
     },
     {
       "id": "avionics",
-      "name": "飞行监测与姿态控制",
-      "description": "支持飞船姿态和任务状态监视。",
+      "name": "驾驶仪表与设备舱",
+      "description": "指针仪表朝向座椅，两侧是控制面板、设备盒与供氧装置。仪表类型和分区按公开图示，不对应某时刻的读数。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+      "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
     },
     {
       "id": "service",
-      "name": "降落伞与回收设备",
-      "description": "完成大气减速后的着水回收。",
+      "name": "回收舱与天线罩",
+      "description": "回收舱装有主伞和备用伞。顶端天线罩内有减速伞、通信天线和两套地平扫描器。白色环带是天线介质窗。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/image-article/mercury-spacecraft/"
+      "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+    },
+    {
+      "id": "cabin",
+      "name": "贴身座椅与手柄",
+      "description": "按航天员体形制成的座椅承托躯干与弯曲的双腿。肩带和腰带将身体约束在座椅中，右侧可操作控制手柄。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
+    },
+    {
+      "id": "rcs",
+      "name": "过氧化氢姿控系统",
+      "description": "自动系统和手动系统使用各自的推进剂供应与喷口。俯仰、偏航喷口位于圆筒段，滚转喷口位于热盾边缘。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19620007576/downloads/19620007576.pdf"
+    },
+    {
+      "id": "periscope",
+      "name": "伸出的导航潜望镜",
+      "description": "潜望镜的物镜筒从座椅下方伸出。航天员能在仪表下方的圆形屏上观察地球，辅助判断姿态与漂移。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://reentrygame.com/officialManuals/MercuryFamiliarizationManual20May1962.pdf"
     }
   ]
 }

@@ -5,58 +5,102 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "insight",
-    "configuration": "Elysium Planitia 地表台站 · 两翼展开、SEIS 与防风隔热罩在地面",
-    "reviewedOn": "2026-12-03",
+    "configuration": "火星埃律西昂平原 · S0173a 目录 P 到时，2019-05-23 02:22:59 UTC",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "把地震仪、罩体和系缆独立分组，保留三脚垫与两圆翼，并使仪器能在透视和拆解模式单独观察。"
+      "以 21 个测绘参考点和结构核重建甲板、双侧气象桅杆、天线与地面载荷的相对位置。",
+      "在同一时刻复核部署臂关节、相机及铲口方向。将地震仪、防风罩、热流探针支架和甲板下的辐射计分组。"
     ],
     "features": [
       {
-        "title": "仪器甲板与 RISE 天线",
-        "detail": "展开后双翼横跨约 6 m，中央甲板直径约 1.56 m。两支风温传感器与 RISE 喇叭天线分开建模，用于区分本地气象和直达地球的无线电测量。",
+        "title": "仪器甲板与空固定座",
+        "detail": "部署后，白色气压进气口露在原防风罩座的中央。六个标志点由结构核定位，甲板边线、支架和线束参照图纸与自拍布置。",
         "partId": "body",
-        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+        "sourceUrl": "https://science.nasa.gov/resource/insights-dusty-selfie/"
       },
       {
-        "title": "三支腿与脚垫",
-        "detail": "三处支承将平台固定在地表。当地坡度与触地后的压缩量决定甲板实际高度。",
+        "title": "三支腿和承力脚垫",
+        "detail": "三只脚垫通过压缩支柱和斜撑承载。图中用经过机体下方测绘点的当地水平面估算着地高度，未逐脚拟合地形。",
         "partId": "legs",
         "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
       },
       {
-        "title": "双圆形太阳翼",
-        "detail": "可从上方看清电池阵列的辐射式纹理。火星沙尘积累改变供能，不能从几何面积直接读出实际发电。",
+        "title": "电子设备舱与通信",
+        "detail": "甲板下的保温舱内有两组锂离子电池、计算机和载荷电子设备。甲板上的直立筒罩内是 UHF 螺旋天线，用来联系火星轨道器。",
+        "partId": "equipment",
+        "sourceUrl": "https://atmos.nmsu.edu/data_and_services/atmospheres_data/INSIGHT/DOCS/InSight_PIP_final-2015_Redacted.pdf"
+      },
+      {
+        "title": "下降发动机和推力器",
+        "detail": "12 台下降发动机在甲板下方。4 个边缘组件各有一大一小两台推力器，分别用于轨道修正与姿控。喷管角度和管路仅作示意。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+      },
+      {
+        "title": "两面扇折太阳翼",
+        "detail": "每面翼有十个扇区，单翼直径按着陆资料取 2.15 m。展开试验照用来辨认电池条和留空。沙尘覆盖和实际发电量需另查遥测。",
         "partId": "solar",
-        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+        "sourceUrl": "https://science.nasa.gov/photojournal/insight-lander-in-mars-surface-configuration/"
       },
       {
-        "title": "仪器部署臂与相机",
-        "detail": "1.8 m 长的 IDA 将仪器从甲板移至地面。腕部附近的相机协助选择和确认部署位置。",
+        "title": "RISE 东、西天线",
+        "detail": "两支中增益喇叭用 X 波段直连地球。测绘表给的是各安装环最低点，建模先恢复环心，再按坐标核的天线轴放置。",
+        "partId": "rise",
+        "sourceUrl": "https://doi.org/10.1029/2020EA001248"
+      },
+      {
+        "title": "气压、风温和磁场",
+        "detail": "双侧 TWINS 桁架托着温度与风速探头。甲板进气口连向内部压力传感器，磁力仪装在边缘下方。这些记录可帮助识别环境噪声。",
+        "partId": "apss",
+        "sourceUrl": "https://doi.org/10.1029/2020EA001248"
+      },
+      {
+        "title": "仪器部署臂 IDA",
+        "detail": "肩部方位和俯仰、肘、腕共四个运动关节。姿态来自相邻记录的插值。抓具连接点可由结构核复算，五指抓具沿当地重力方向示意悬挂。",
         "partId": "ida",
-        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/ck/insight_ida_enc_190331_190629_v2.bc"
       },
       {
-        "title": "罩内的 SEIS 地震仪",
-        "detail": "传感器装在与地面接触的调平装置上。数据集中 U、V、W 是仪器轴，要恢复地理方向需要该时段的台站元数据。",
+        "title": "臂上 IDC 与下视 ICC",
+        "detail": "IDC 装在肘腕之间，随前臂朝向抓取区。ICC 固定在甲板南缘下方。两台相机的节点位置来自结构核，光轴取各自坐标系的 +Z。",
+        "partId": "cameras",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/fk/insight_v05.tf"
+      },
+      {
+        "title": "罩内地震仪 SEIS",
+        "detail": "三只调平脚让仪器接触地面。罩内有甚宽频和短周期传感器，复算 U、V、W 分量要读取相应时段的 StationXML，不能从外壳推断安装方向。",
         "partId": "seis",
         "sourceUrl": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm"
       },
       {
-        "title": "独立防风隔热罩 WTS",
-        "detail": "单独隐藏圆顶和裙边后就能看见里面的地震仪。罩体减弱风和温度变化对观测的影响。",
+        "title": "防风隔热罩 WTS",
+        "detail": "独立支脚托起圆顶。金色裙边和链甲随地面起伏，减小风和温度变化的影响。罩体与地震仪的地面参考点水平相差约 6.5 cm。",
         "partId": "wts",
-        "sourceUrl": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+        "sourceUrl": "https://www.seis-insight.eu/en/53-public/l-instrument-seis"
       },
       {
-        "title": "仪器与着陆器之间的缆线",
-        "detail": "展开的缆线向地震仪供电并传回数据。实物影像可以辨认走线方向，图中转折和弯曲为示意。",
+        "title": "HP³ 初始部署支架",
+        "detail": "安放在地面的支架包括导向筒、系缆盒和脚垫。采用初次部署的测绘点，保留提起支架前的构型。图中不推定探针的地下深度。",
+        "partId": "hp3",
+        "sourceUrl": "https://science.nasa.gov/photojournal/hp3-on-the-martian-surface/"
+      },
+      {
+        "title": "甲板下的 HP³ 辐射计",
+        "detail": "辐射计留在着陆器上，以近、远两处视场测量地表亮温。两组视线来自仪器核，壳体位置和探测器间距为示意。",
+        "partId": "rad",
+        "sourceUrl": "https://doi.org/10.1029/2020EA001086"
+      },
+      {
+        "title": "两条仪器系缆",
+        "detail": "宽带状系缆从甲板通往罩内地震仪。另一条工程系缆连接 HP³ 支架。布线转折和地面松弛段参考影像，不表示张力。",
         "partId": "tether",
-        "sourceUrl": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
+        "sourceUrl": "https://science.nasa.gov/resource/insights-dusty-selfie/"
       }
     ],
     "uncertainties": [
-      "地面上 SEIS 相对机体的示意位置、支腿压缩量、机械臂关节角与缆线路由未以立体像对重建。",
-      "档案重点为 SEIS 部署，地表不展示热流探针的入土形态。模型坐标轴也没有标成火星地理坐标。"
+      "P 到时只用作复算时间。关节姿态在相隔逾 7 天的记录间插值。自由悬挂的抓具末端、支腿压缩量、护罩裙边、缆线和积尘状态均为示意。",
+      "甲板轴与地理方向存在差别。地面参考点、抓钩和探针帽各有定义。模型采用 HP³ 初次部署位置，未使用第 407 个火星日的探针帽坐标，也未反演地下深度。",
+      "甲板上保留仪器移走后的空座。舱内布局、支撑件和辐射计位置仅按工程图示意。仪器视场方向不能替代响应定标或地面温度测量。"
     ],
     "sources": [
       {
@@ -68,7 +112,7 @@
         "url": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
       },
       {
-        "title": "NASA/JPL · SEIS 地面影像 PIA23177",
+        "title": "NASA/JPL · PIA23177，SEIS 上方的防风罩和抓具",
         "url": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
       },
       {
@@ -94,58 +138,163 @@
       {
         "title": "NASA · 对照用的原始三维外观模型",
         "url": "https://science.nasa.gov/resource/insight-lander-3d-model/"
+      },
+      {
+        "title": "NASA JPL · NASA Retires InSight Mars Lander Mission After Years of Science",
+        "url": "https://www.jpl.nasa.gov/news/nasa-retires-insight-mars-lander-mission-after-years-of-science/"
+      },
+      {
+        "title": "Golombek 等 · 洞察号着陆点与仪器测绘，表 2",
+        "url": "https://doi.org/10.1029/2020EA001248"
+      },
+      {
+        "title": "InSight 工程团队 · 载荷实施计划，图 3.1-1、4.3.1-1、4.4.2-1",
+        "url": "https://atmos.nmsu.edu/data_and_services/atmospheres_data/INSIGHT/DOCS/InSight_PIP_final-2015_Redacted.pdf"
+      },
+      {
+        "title": "NAIF · 着陆器、机械臂、相机和天线坐标系",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/fk/insight_v05.tf"
+      },
+      {
+        "title": "NAIF · 着陆器和机械臂结构位置核",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/spk/insight_struct_v01.bsp"
+      },
+      {
+        "title": "NAIF · IDA 关节编码器姿态核，2019-03-31 至 06-29",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/ck/insight_ida_enc_190331_190629_v2.bc"
+      },
+      {
+        "title": "NAIF · HP³ 辐射计近、远视场多边形",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/ik/insight_hp3_rad_v04.ti"
+      },
+      {
+        "title": "Mueller 等 · HP³ 辐射计几何与辐射定标",
+        "url": "https://doi.org/10.1029/2020EA001086"
+      },
+      {
+        "title": "SEIS 团队 · 防风罩、裙边与调平装置",
+        "url": "https://www.seis-insight.eu/en/53-public/l-instrument-seis"
+      },
+      {
+        "title": "NASA/JPL · PIA23203，仪器移至地面后的甲板",
+        "url": "https://science.nasa.gov/resource/insights-dusty-selfie/"
+      },
+      {
+        "title": "NASA/JPL · PIA19664，地面展开试验",
+        "url": "https://science.nasa.gov/photojournal/insight-lander-in-mars-surface-configuration/"
+      },
+      {
+        "title": "NASA/JPL · PIA23046，机械臂放下热流探针支架",
+        "url": "https://science.nasa.gov/photojournal/hp3-on-the-martian-surface/"
+      },
+      {
+        "title": "DLR · 2019 年 6 月的探针支架提起计划与停锤记录",
+        "url": "https://www.dlr.de/en/latest/news/2019/02/20190605_robotic-arm-will-raise-the-support-structure-and-help-the-mole-hammer"
+      },
+      {
+        "title": "NASA · 供外观比较的三维文件",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/resources/gltf_files/24880_InSight_deployed.glb"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "仪器甲板与 RISE 天线",
-      "description": "展开后双翼横跨约 6 m，中央甲板直径约 1.56 m。两支风温传感器与 RISE 喇叭天线分开建模，用于区分本地气象和直达地球的无线电测量。",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/",
+      "name": "仪器甲板与空固定座",
+      "description": "部署后，白色气压进气口露在原防风罩座的中央。六个标志点由结构核定位，甲板边线、支架和线束参照图纸与自拍布置。",
+      "sourceUrl": "https://science.nasa.gov/resource/insights-dusty-selfie/",
       "evidence": "公开结构"
     },
     {
       "id": "legs",
-      "name": "三支腿与脚垫",
-      "description": "三处支承将平台固定在地表。当地坡度与触地后的压缩量决定甲板实际高度。",
+      "name": "三支腿和承力脚垫",
+      "description": "三只脚垫通过压缩支柱和斜撑承载。图中用经过机体下方测绘点的当地水平面估算着地高度，未逐脚拟合地形。",
       "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "equipment",
+      "name": "电子设备舱与通信",
+      "description": "甲板下的保温舱内有两组锂离子电池、计算机和载荷电子设备。甲板上的直立筒罩内是 UHF 螺旋天线，用来联系火星轨道器。",
+      "sourceUrl": "https://atmos.nmsu.edu/data_and_services/atmospheres_data/INSIGHT/DOCS/InSight_PIP_final-2015_Redacted.pdf",
       "evidence": "公开结构"
     },
     {
+      "id": "propulsion",
+      "name": "下降发动机和推力器",
+      "description": "12 台下降发动机在甲板下方。4 个边缘组件各有一大一小两台推力器，分别用于轨道修正与姿控。喷管角度和管路仅作示意。",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/",
+      "evidence": "工程示意"
+    },
+    {
       "id": "solar",
-      "name": "双圆形太阳翼",
-      "description": "可从上方看清电池阵列的辐射式纹理。火星沙尘积累改变供能，不能从几何面积直接读出实际发电。",
-      "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/",
+      "name": "两面扇折太阳翼",
+      "description": "每面翼有十个扇区，单翼直径按着陆资料取 2.15 m。展开试验照用来辨认电池条和留空。沙尘覆盖和实际发电量需另查遥测。",
+      "sourceUrl": "https://science.nasa.gov/photojournal/insight-lander-in-mars-surface-configuration/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "rise",
+      "name": "RISE 东、西天线",
+      "description": "两支中增益喇叭用 X 波段直连地球。测绘表给的是各安装环最低点，建模先恢复环心，再按坐标核的天线轴放置。",
+      "sourceUrl": "https://doi.org/10.1029/2020EA001248",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "apss",
+      "name": "气压、风温和磁场",
+      "description": "双侧 TWINS 桁架托着温度与风速探头。甲板进气口连向内部压力传感器，磁力仪装在边缘下方。这些记录可帮助识别环境噪声。",
+      "sourceUrl": "https://doi.org/10.1029/2020EA001248",
       "evidence": "公开结构"
     },
     {
       "id": "ida",
-      "name": "仪器部署臂与相机",
-      "description": "1.8 m 长的 IDA 将仪器从甲板移至地面。腕部附近的相机协助选择和确认部署位置。",
-      "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/",
+      "name": "仪器部署臂 IDA",
+      "description": "肩部方位和俯仰、肘、腕共四个运动关节。姿态来自相邻记录的插值。抓具连接点可由结构核复算，五指抓具沿当地重力方向示意悬挂。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/ck/insight_ida_enc_190331_190629_v2.bc",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cameras",
+      "name": "臂上 IDC 与下视 ICC",
+      "description": "IDC 装在肘腕之间，随前臂朝向抓取区。ICC 固定在甲板南缘下方。两台相机的节点位置来自结构核，光轴取各自坐标系的 +Z。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/fk/insight_v05.tf",
       "evidence": "公开结构"
     },
     {
       "id": "seis",
-      "name": "罩内的 SEIS 地震仪",
-      "description": "传感器装在与地面接触的调平装置上。数据集中 U、V、W 是仪器轴，要恢复地理方向需要该时段的台站元数据。",
+      "name": "罩内地震仪 SEIS",
+      "description": "三只调平脚让仪器接触地面。罩内有甚宽频和短周期传感器，复算 U、V、W 分量要读取相应时段的 StationXML，不能从外壳推断安装方向。",
       "sourceUrl": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm",
       "evidence": "公开结构"
     },
     {
       "id": "wts",
-      "name": "独立防风隔热罩 WTS",
-      "description": "单独隐藏圆顶和裙边后就能看见里面的地震仪。罩体减弱风和温度变化对观测的影响。",
-      "sourceUrl": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/",
+      "name": "防风隔热罩 WTS",
+      "description": "独立支脚托起圆顶。金色裙边和链甲随地面起伏，减小风和温度变化的影响。罩体与地震仪的地面参考点水平相差约 6.5 cm。",
+      "sourceUrl": "https://www.seis-insight.eu/en/53-public/l-instrument-seis",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hp3",
+      "name": "HP³ 初始部署支架",
+      "description": "安放在地面的支架包括导向筒、系缆盒和脚垫。采用初次部署的测绘点，保留提起支架前的构型。图中不推定探针的地下深度。",
+      "sourceUrl": "https://science.nasa.gov/photojournal/hp3-on-the-martian-surface/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "rad",
+      "name": "甲板下的 HP³ 辐射计",
+      "description": "辐射计留在着陆器上，以近、远两处视场测量地表亮温。两组视线来自仪器核，壳体位置和探测器间距为示意。",
+      "sourceUrl": "https://doi.org/10.1029/2020EA001086",
       "evidence": "公开结构"
     },
     {
       "id": "tether",
-      "name": "仪器与着陆器之间的缆线",
-      "description": "展开的缆线向地震仪供电并传回数据。实物影像可以辨认走线方向，图中转折和弯曲为示意。",
-      "sourceUrl": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/",
-      "evidence": "公开结构"
+      "name": "两条仪器系缆",
+      "description": "宽带状系缆从甲板通往罩内地震仪。另一条工程系缆连接 HP³ 支架。布线转折和地面松弛段参考影像，不表示张力。",
+      "sourceUrl": "https://science.nasa.gov/resource/insights-dusty-selfie/",
+      "evidence": "工程示意"
     }
   ]
 }

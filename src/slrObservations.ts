@@ -26,7 +26,9 @@ function numeric(row: Row, index: number) {
 
 function observation(row: Row): Observation {
   if (numeric(row, 4) !== 2) throw new Error('本次实验需要以地面发射时刻为历元的记录');
-  return { raw: row.line, lineNumber: row.lineNumber, seconds: numeric(row, 1), flightSeconds: numeric(row, 2) };
+  const seconds = numeric(row, 1), flightSeconds = numeric(row, 2);
+  if (seconds < 0 || seconds >= 86400 || flightSeconds <= 0) throw new Error(`CRD 第 ${row.lineNumber} 行历元或双程光时超出范围`);
+  return { raw: row.line, lineNumber: row.lineNumber, seconds, flightSeconds };
 }
 
 export function readSession(text: string) {
@@ -40,7 +42,9 @@ export function readSession(text: string) {
     return found;
   };
   const config = first('C0'), station = first('H2'), satellite = first('H3'), header = first('H4');
-  if (first('H1').fields[2] !== '2' || satellite.fields[2] !== '7603901' || numeric(header, 20) !== 2 || !of('H8').length || !of('H9').length) {
+  const kind = numeric(header, 1);
+  if (first('H1').fields[2] !== '2' || satellite.fields[2] !== '7603901' || numeric(header, 20) !== 2 ||
+      ![0, 1].includes(kind) || of('H4').length !== 1 || !of('H8').length || !of('H9').length) {
     throw new Error('档案与 LAGEOS-1 双程观测格式不符');
   }
   const points: NormalPoint[] = of('11').map(row => ({
@@ -48,6 +52,20 @@ export function readSession(text: string) {
     rmsPs: numeric(row, 7), returnPercent: numeric(row, 11),
   }));
   const met = of('20').map(row => ({ seconds: numeric(row, 1), hPa: numeric(row, 2), kelvin: numeric(row, 3), humidity: numeric(row, 4) }));
+  const shots = of('10').map(observation);
+  // These snapshots each cover one UTC day and one H4 session. CRD types
+  // 0 and 1 require different records. Never treat a missing row as zero.
+  if (kind === 1 ? !points.length || shots.length : !shots.length || points.length) {
+    throw new Error('CRD 观测记录缺失或与 H4 类型不符');
+  }
+  const samples = kind === 1 ? points : shots;
+  if (samples.some((s, i) => i > 0 && s.seconds <= samples[i - 1].seconds) ||
+      points.some(p => p.windowSeconds <= 0 || !Number.isInteger(p.returns) || p.returns < 1 ||
+        p.rmsPs < 0 || p.returnPercent < 0 || p.returnPercent > 100)) {
+    throw new Error('CRD 历元顺序或标准点字段异常');
+  }
+  if (!met.length || met.some(m => m.seconds < 0 || m.seconds >= 86400 || m.hPa <= 0 ||
+      m.kelvin <= 0 || m.humidity < 0 || m.humidity > 100)) throw new Error('CRD 气象记录缺失或超出范围');
   const calibration = of('41').map(row => ({
     seconds: numeric(row, 1), delayPs: numeric(row, 7), span: numeric(row, 16), lineNumber: row.lineNumber,
   }));
@@ -58,7 +76,7 @@ export function readSession(text: string) {
     date: header.fields.slice(2, 5).map((n, i) => i ? n.padStart(2, '0') : n).join('-'),
     header: header.line, tropo: numeric(header, 15), centerOfMass: numeric(header, 16),
     stationDelay: numeric(header, 18), passRmsPs: numeric(first('50'), 2),
-    points, shots: of('10').map(observation), met, calibration,
+    points, shots, met, calibration,
   };
 }
 
@@ -80,4 +98,30 @@ export function closestIndex<T extends {seconds: number}>(rows: T[], seconds: nu
 export function binShots(point: NormalPoint, shots: Shot[]) {
   const start = Math.floor(point.seconds / point.windowSeconds) * point.windowSeconds;
   return { start, end: start + point.windowSeconds, shots: shots.filter(row => row.seconds >= start && row.seconds < start + point.windowSeconds) };
+}
+
+/** Validate this four-file experiment before it enters the shared cache.
+ * Counts and correction flags describe these deliveries, not CRD in general. */
+export function checkedObservations(data: Dataset) {
+  const pointCounts = {greenbelt: 11, tsukuba: 6, simosato: 5};
+  for (const station of stations) {
+    const session = data.normal[station.id];
+    const sessions = station.id === 'simosato' ? [session, data.full] : [session];
+    if (session.points.length !== pointCounts[station.id] || sessions.some(s =>
+      s.code !== station.code || s.pad !== station.pad || s.date !== archiveDate ||
+      s.tropo !== 0 || s.centerOfMass !== 0 || s.stationDelay !== 1)) {
+      throw new Error('CRD 站号、日期、标准点数量或改正标志不符');
+    }
+  }
+  const {shots} = data.full;
+  const covered = new Set<Shot>();
+  for (const p of data.normal.simosato.points) {
+    const bin = binShots(p, shots);
+    if (p.windowSeconds !== 120 || bin.shots.length !== p.returns || !bin.shots.some(s => s.seconds === p.seconds)) {
+      throw new Error('下里标准点与全速率回波未能按窗口和发射历元配对');
+    }
+    bin.shots.forEach(s => covered.add(s));
+  }
+  if (shots.length !== 89 || covered.size !== shots.length) throw new Error('下里全速率档案覆盖不完整');
+  return data;
 }

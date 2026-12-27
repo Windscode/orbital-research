@@ -439,6 +439,42 @@
       "label": "星表交叉匹配",
       "domain": "methods",
       "level": 2
+    },
+    {
+      "id": "lunar-limb",
+      "label": "月缘与视线",
+      "domain": "orbits",
+      "level": 2
+    },
+    {
+      "id": "state-interpolation",
+      "label": "星历插值",
+      "domain": "foundations",
+      "level": 2
+    },
+    {
+      "id": "relay-storage",
+      "label": "中继与缓存",
+      "domain": "systems",
+      "level": 2
+    },
+    {
+      "id": "laser-epochs",
+      "label": "激光测距历元",
+      "domain": "methods",
+      "level": 2
+    },
+    {
+      "id": "wheel-authority",
+      "label": "轮组控制能力",
+      "domain": "gnc",
+      "level": 3
+    },
+    {
+      "id": "energy-envelope",
+      "label": "轨道储能缺口",
+      "domain": "propulsion",
+      "level": 2
     }
   ],
   "edges": [
@@ -1863,6 +1899,192 @@
       "to": "observability",
       "type": "validation",
       "reason": "缺少自行解的源仍有天球位置，筛查时分别计数。"
+    },
+    {
+      "from": "eclipse-illumination",
+      "to": "lunar-limb",
+      "type": "prerequisite",
+      "reason": "先区分点目标与有角直径的日面，再选事件边界。"
+    },
+    {
+      "from": "frames-and-time",
+      "to": "lunar-limb",
+      "type": "prerequisite",
+      "reason": "只有同一参考系、同一历元的向量才能直接相减。"
+    },
+    {
+      "from": "lunar-limb",
+      "to": "relay-storage",
+      "type": "coupling",
+      "reason": "第一段链路可见时，第二段链路可能仍被月球遮挡。"
+    },
+    {
+      "from": "lunar-limb",
+      "to": "power-systems",
+      "type": "coupling",
+      "reason": "把日照状态送入太阳阵列的功率模型。"
+    },
+    {
+      "from": "lunar-limb",
+      "to": "geometry-reconstruction",
+      "type": "validation",
+      "reason": "实际山脊和球形边缘的交点可以不同。"
+    },
+    {
+      "from": "lunar-limb",
+      "to": "state-interpolation",
+      "type": "validation",
+      "reason": "用未参与拟合的轨道状态检查事件附近的几何重建。"
+    },
+    {
+      "from": "frames-and-time",
+      "to": "state-interpolation",
+      "type": "prerequisite",
+      "reason": "端点需要同一坐标系、原点和连续时标。"
+    },
+    {
+      "from": "differential-equations",
+      "to": "state-interpolation",
+      "type": "prerequisite",
+      "reason": "位置对时间的导数给出端点切线约束。"
+    },
+    {
+      "from": "state-interpolation",
+      "to": "orbit-data-messages",
+      "type": "coupling",
+      "reason": "产品格式描述了星历的时间间隔与插值约定。"
+    },
+    {
+      "from": "state-interpolation",
+      "to": "verification-uncertainty",
+      "type": "validation",
+      "reason": "用留出的状态核对数值重建误差。"
+    },
+    {
+      "from": "state-interpolation",
+      "to": "real-time-hil",
+      "type": "coupling",
+      "reason": "将低频状态供给高频显示或控制时，插值与外推的时间方向不同。"
+    },
+    {
+      "from": "communications-link",
+      "to": "relay-storage",
+      "type": "prerequisite",
+      "reason": "先把链路预算转换为可用速率，再估传输量。"
+    },
+    {
+      "from": "mission-architecture",
+      "to": "relay-storage",
+      "type": "prerequisite",
+      "reason": "区分直达、同步中继与允许存储转发的任务架构。"
+    },
+    {
+      "from": "relay-storage",
+      "to": "ground-operations",
+      "type": "coupling",
+      "reason": "地面排班决定几何可见窗口能用掉多少。"
+    },
+    {
+      "from": "relay-storage",
+      "to": "event-time-reconstruction",
+      "type": "validation",
+      "reason": "同一包的生成、发射和验收需要各自的时间戳。"
+    },
+    {
+      "from": "relay-storage",
+      "to": "power-systems",
+      "type": "coupling",
+      "reason": "高功率回传与充电窗口需要共用时间表。"
+    },
+    {
+      "from": "frames-and-time",
+      "to": "laser-epochs",
+      "type": "prerequisite",
+      "reason": "统一发射、反射和接收所用的时标。"
+    },
+    {
+      "from": "data-provenance",
+      "to": "laser-epochs",
+      "type": "prerequisite",
+      "reason": "从 CRD 文件头辨认测站、目标和处理状态。"
+    },
+    {
+      "from": "laser-epochs",
+      "to": "orbit-determination",
+      "type": "validation",
+      "reason": "测站与卫星的几何距离是构造观测残差的基础。"
+    },
+    {
+      "from": "laser-epochs",
+      "to": "event-time-reconstruction",
+      "type": "coupling",
+      "reason": "双程光时在两个站端事件之间定义。"
+    },
+    {
+      "from": "laser-epochs",
+      "to": "mass-properties",
+      "type": "coupling",
+      "reason": "光学反射面到质心的偏置与卫星的质量分布有关。"
+    },
+    {
+      "from": "attitude-control",
+      "to": "wheel-authority",
+      "type": "prerequisite",
+      "reason": "从期望姿态到控制器给出的力矩请求。"
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "wheel-authority",
+      "type": "prerequisite",
+      "reason": "用列向量与矩阵秩判断瞬时方向覆盖。"
+    },
+    {
+      "from": "wheel-authority",
+      "to": "fdir",
+      "type": "validation",
+      "reason": "从执行机构的残差和停用标志识别故障后的可用轮组。"
+    },
+    {
+      "from": "wheel-authority",
+      "to": "ground-operations",
+      "type": "coupling",
+      "reason": "把卸载与机动放到不打断观测的时段。"
+    },
+    {
+      "from": "wheel-authority",
+      "to": "mass-properties",
+      "type": "coupling",
+      "reason": "给定可实现的力矩后，还需要转动惯量才能估计角加速度。"
+    },
+    {
+      "from": "power-systems",
+      "to": "energy-envelope",
+      "type": "prerequisite",
+      "reason": "区分太阳阵列输出、储能和配电损耗。"
+    },
+    {
+      "from": "lunar-limb",
+      "to": "energy-envelope",
+      "type": "prerequisite",
+      "reason": "以两次日心过零之间的时长估算阴影用电。"
+    },
+    {
+      "from": "energy-envelope",
+      "to": "thermal-control",
+      "type": "coupling",
+      "reason": "日照和阴影会改变热负荷与加热器开机时间。"
+    },
+    {
+      "from": "energy-envelope",
+      "to": "relay-storage",
+      "type": "validation",
+      "reason": "转发大量积压数据会改变用电时序。"
+    },
+    {
+      "from": "energy-envelope",
+      "to": "uncertainty-quantification",
+      "type": "coupling",
+      "reason": "轨道阴影时长、退化与负载不确定性共同决定容量余量。"
     }
   ],
   "paths": [
@@ -2192,6 +2414,55 @@
         "frames-and-time",
         "data-provenance",
         "catalogue-crossmatch"
+      ]
+    },
+    {
+      "id": "shadow-and-storage",
+      "title": "环月一圈的光照和电量",
+      "description": "从重建星历出发，求出影时间，再看一块电池能否跨过阴影。",
+      "nodeIds": [
+        "frames-and-time",
+        "state-interpolation",
+        "eclipse-illumination",
+        "lunar-limb",
+        "power-systems",
+        "energy-envelope"
+      ]
+    },
+    {
+      "id": "delay-and-delivery",
+      "title": "月背信号什么时候能收齐",
+      "description": "沿两段链路逐段跟踪一份数据，分清看见、收到、转发和交付。",
+      "nodeIds": [
+        "mission-architecture",
+        "communications-link",
+        "lunar-limb",
+        "relay-storage",
+        "event-time-reconstruction"
+      ]
+    },
+    {
+      "id": "ranging-to-orbit",
+      "title": "从一行回波到一条轨道",
+      "description": "对齐测站时钟和反射历元，读出斜距，再检查拟合与星历重建的偏差。",
+      "nodeIds": [
+        "frames-and-time",
+        "data-provenance",
+        "laser-epochs",
+        "orbit-determination",
+        "state-interpolation",
+        "verification-uncertainty"
+      ]
+    },
+    {
+      "id": "pointing-after-loss",
+      "title": "反作用轮失效后的指向能力",
+      "description": "在机体坐标中分配力矩，逐只排除故障轮，检查剩余轴向的控制余量。",
+      "nodeIds": [
+        "attitude-kinematics",
+        "attitude-control",
+        "wheel-authority",
+        "fdir"
       ]
     }
   ]

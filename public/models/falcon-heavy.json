@@ -5,47 +5,59 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "falcon-heavy",
-    "configuration": "Falcon Heavy · 三芯级 · 标准整流罩功能示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Falcon Heavy · 2019 年 Arabsat-6A 三芯回收构型 · 标准罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "两侧助推器改成完整 Falcon 芯级，增加各自九台发动机、圆钝头锥和回收附件。",
-      "一级发动机总数改为 27 台，同时保持中央芯级与上面级的层级关系。",
-      "增加助推器连接结构、三芯级贮箱及独立上面级真空喷管。"
+      "按标准罩组合体校准 70 m 高度与 12.2 m 总宽，中央和侧芯级直径均为 3.66 m。",
+      "三芯各装四条收拢支腿和四面栅格舵，侧芯级以鼻锥收尾。",
+      "分开三组九机喷口，并设置上下两处侧向连接。"
     ],
     "features": [
       {
-        "title": "三芯级而非小型助推器",
-        "detail": "中央芯级与两侧助推器使用同一尺寸量级。三组九机布局共同组成 27 台一级发动机；助推器不再画成通用固体助推器。",
+        "title": "三枚芯级都装有回收附件",
+        "detail": "以 2019 年 4 月 11 日发射的 Arabsat-6A 为参照。两枚侧芯级回到陆地，中央芯级在海上平台着陆。",
+        "partId": "stage-1",
+        "sourceUrl": "https://science.nasa.gov/image-article/apod-2019-april-20-falcon-heavy-launch-close-up/"
+      },
+      {
+        "title": "两处连接与独立鼻锥",
+        "detail": "用户指南图 2-2 下方说明侧芯级在发动机安装段与中央芯级液氧箱前端连接。两枚侧芯上端是鼻锥。",
         "partId": "boosters",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "上面级与整流罩",
-        "detail": "用户指南说明其上面级和整流罩与 Falcon 9 共用。本图选择标准整流罩，不代表所有任务均采用该高度包络。",
-        "partId": "stage-2",
+        "title": "27 个起飞喷口",
+        "detail": "沿箭底看可以分辨三组九机阵列。一个芯级只计九台。二级单台真空发动机单独放在上面级分组内。",
+        "partId": "engine",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "助推器与芯级接口",
-        "detail": "侧芯级有头锥、连接段、收拢支腿及栅格舵。连接点位置和杆件截面仅表达连接关系。",
-        "partId": "boosters",
-        "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
-      },
-      {
-        "title": "分开的推进剂系统",
-        "detail": "三组一级贮箱在剖视与拆分时独立可辨。没有加入未经证实的跨芯级推进剂输送系统。",
-        "partId": "tank",
-        "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+        "title": "70 m 高与 12.2 m 宽",
+        "detail": "三芯并联增加宽度。12.2 m 为组合体外宽，带标准整流罩的两级组合体高 70 m。",
+        "partId": "fairing",
+        "sourceUrl": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf"
       }
     ],
     "uncertainties": [
-      "侧芯级是否回收、中央芯级是否安装回收附件取决于任务，本模型不是某次发射的逐件复刻。",
-      "侧芯级连接刚度、内部加强结构与质量分布未公开完整数据。"
+      "2019 年任务用于选择回收附件。三芯返回各自着陆点，不代表中央芯级后续海运状态。",
+      "连接杆、喷管中心距和侧芯级鼻锥高度均为估算。各任务实际运力随轨道和回收条件变化。"
     ],
     "sources": [
       {
-        "title": "SpaceX · Falcon User's Guide；Falcon Heavy 概述与发动机布局图",
+        "title": "官方历史 / 结构补充 · Falcon Heavy",
         "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+      },
+      {
+        "title": "NASA · 2019 年 4 月 11 日三芯回收任务",
+        "url": "https://science.nasa.gov/image-article/apod-2019-april-20-falcon-heavy-launch-close-up/"
+      },
+      {
+        "title": "SpaceX · 2026 年 6 月 5 日公开说明书，运载火箭规格对照表",
+        "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf"
+      },
+      {
+        "title": "SpaceX · Arabsat-6A 发射记录",
+        "url": "https://www.spacex.com/launches/arabsat6a"
       }
     ]
   },
@@ -60,16 +72,16 @@
     {
       "id": "stage-1",
       "name": "中央芯级",
-      "description": "在侧芯级分离后继续推进，任务状态独立管理。",
+      "description": "中央芯级上端通过级间段连接二级。图示任务三芯都返回，中央芯也装收拢支腿与栅格舵。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/falcon-heavy/"
+      "sourceUrl": "https://science.nasa.gov/image-article/apod-2019-april-20-falcon-heavy-launch-close-up/"
     },
     {
       "id": "boosters",
       "name": "两枚侧芯级",
-      "description": "与中央芯级并联工作，按任务配置分离并回收或消耗。",
+      "description": "每枚侧芯级均有独立鼻锥和九台发动机，在尾部发动机安装段与中央芯级液氧箱前端附近连接。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/falcon-heavy/"
+      "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
     },
     {
       "id": "stage-2",
@@ -80,10 +92,10 @@
     },
     {
       "id": "engine",
-      "name": "27台Merlin",
-      "description": "三个芯级合计27台；模型engineCount为单芯级9台，侧芯级各自配置。",
+      "name": "27 台 Merlin",
+      "description": "三芯各九台 Merlin，共 27 台。上面级另有一台真空型 Merlin。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/falcon-heavy/"
+      "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
     },
     {
       "id": "tank",

@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2017-04-22T12:23:00+08:00",
+    "visit": 1,
+    "kind": "join",
+    "title": "首次对接",
+    "detail": "与天宫二号连接后，设置组合体状态，对通道复压并检漏。",
+    "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201704/t20170428_39723.html"
+  },
+  {
+    "at": "2017-04-27T19:07:00+08:00",
+    "visit": 1,
+    "kind": "transfer",
+    "title": "第一次补加完成",
+    "detail": "约五天内完成检漏、气体回收、输送、吹除等步骤。",
+    "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201704/t20170428_39723.html"
+  },
+  {
+    "at": "2017-06-15T18:28:00+08:00",
+    "visit": 1,
+    "kind": "transfer",
+    "title": "第二次补加完成",
+    "detail": "约两天。燃料与氧化剂分别补加。此时组合体已运行 54 天。",
+    "url": "https://www.cmse.gov.cn/xwzx/yzjz/201706/t20170615_45090.html"
+  },
+  {
+    "at": "2017-06-19T09:37:00+08:00",
+    "visit": 1,
+    "kind": "leave",
+    "title": "绕飞试验开始",
+    "detail": "天舟撤退并绕至另一侧。通报给出试验开始时刻，未细分解锁的瞬间。",
+    "url": "https://www.cmse.gov.cn/xwzx/yzjz/201706/t20170619_45091.html"
+  },
+  {
+    "at": "2017-06-19T14:55:00+08:00",
+    "visit": 2,
+    "kind": "join",
+    "title": "第二次对接完成",
+    "detail": "由天宫后向 5 km 绕至前向 5 km，再接近并对接。",
+    "url": "https://www.cmse.gov.cn/xwzx/yzjz/201706/t20170619_45091.html"
+  },
+  {
+    "at": "2017-06-21T09:16:00+08:00",
+    "visit": 2,
+    "kind": "leave",
+    "title": "分离指令",
+    "detail": "撤至前向 120 m 停泊。09:47 撤离后进入独立运行。",
+    "url": "https://www.cmse.gov.cn/xwzx/yzjz/201706/t20170621_45092.html"
+  },
+  {
+    "at": "2017-09-12T23:58:00+08:00",
+    "visit": 3,
+    "kind": "join",
+    "title": "自主快速交会对接完成",
+    "detail": "天舟一号结束独立飞行，第三次与天宫二号对接。",
+    "url": "https://www.cmse.gov.cn/xwzx/202304/t20230420_53298.html"
+  },
+  {
+    "at": "2017-09-16T20:17:00+08:00",
+    "visit": 3,
+    "kind": "transfer",
+    "title": "第三次补加完成",
+    "detail": "约三天。根据双方余量和后续需求，只向一组贮箱补加约 250 kg。",
+    "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201709/t20170916_39731.html"
+  },
+  {
+    "at": "2017-09-17T16:15:00+08:00",
+    "visit": 3,
+    "kind": "leave",
+    "title": "最后一次分离",
+    "detail": "退至后向 120 m。确认正常后撤离，继续开展拓展试验。",
+    "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201709/t20170917_39732.html"
+  }
+]

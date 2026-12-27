@@ -30,7 +30,7 @@ const shuffled=structuredClone(data);[shuffled.cases[0].points[0],shuffled.cases
 const corrupt=structuredClone(data);corrupt.cases[0].points[50].y+=.001;assert.throws(()=>validateAeroDataset(corrupt));assert.throws(()=>integratePressure(c10.points,10,3));
 const temp=await mkdtemp(path.join(tmpdir(),'orbital-aero-v13-'));
 try{
- execFileSync(process.platform==='win32'?'python':'python3',['public/repro/naca0012_reference.py',root,'--json',path.join(temp,'reference.json')],{encoding:'utf8'});
+ execFileSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),['public/repro/naca0012_reference.py',root,'--json',path.join(temp,'reference.json')],{encoding:'utf8'});
  const independent=JSON.parse(await readFile(path.join(temp,'reference.json'),'utf8'));assert.equal(independent.length,21);
  for(const r of independent){const c=data.cases.find(c=>c.alpha_deg===r.alpha_deg),got=integratePressure(c.points,c.alpha_deg,r.stride);near(got.cl,r.CLp);near(got.cd,r.CDp);}
 }finally{const resolved=path.resolve(temp);assert.ok(resolved.startsWith(path.resolve(tmpdir())+path.sep)&&path.basename(resolved).startsWith('orbital-aero-v13-'));await rm(resolved,{recursive:true,force:true});}

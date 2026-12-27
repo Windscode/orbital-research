@@ -4,10 +4,10 @@ import type {IntelligenceSource} from './intelligenceLibrary';
 
 const entries=report.entries;
 const openCount=entries.filter(x=>x.outcome==='opened').length;
-const corrected:Record<string,string>={'esa-news':'旧新闻稿入口转到了媒体活动预告，现指向任务新闻。',jaxa:'旧页面依赖脚本跳转，现直接打开年度发布目录。',nssc:'旧域名未返回页面，现指向国家空间科学中心正在更新的主页。'};
+const corrected:Record<string,string>={'rocket-lab':'改为企业现行更新目录，12 月 23 日的发射稿可从目录进入。','orekit-news':'本次批量检查遇到访问验证。已另行查阅项目公告和 Maven Central 的构建清单。','esa-news':'旧新闻稿入口转到了媒体活动预告，现指向任务新闻。',jaxa:'旧页面依赖脚本跳转，现直接打开年度发布目录。',nssc:'旧域名未返回页面，现指向国家空间科学中心正在更新的主页。'};
 function resultText(entry:typeof entries[number]){
  if(entry.outcome==='opened')return '已读取页面标题';
- if(entry.code===200)return '返回验证页，需在浏览器复核';
+ if(entry.code===200)return '标题缺失或返回验证页，需另行复核';
  if(entry.code===429)return '站点限制了访问频率（429）';
  if(entry.code===403)return '站点限制直接读取（403）';
  return entry.code?'此次请求返回 HTTP '+entry.code:'此次请求未取得页面';

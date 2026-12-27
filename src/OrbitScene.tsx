@@ -1,42 +1,288 @@
-import {useEffect,useRef,useState} from 'react';
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {assetUrl} from './assetUrl';
-import {EARTH_RADIUS,orbitElements} from './orbit';
-import {EARTH_ROTATION,missionState,rotatePerifocal,type MissionOrbit,type Vector3} from './orbitMission';
+import {useEffect, useRef, useState} from 'react'
+import * as THREE from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {assetUrl} from './assetUrl'
+import {EARTH_RADIUS, orbitElements} from './orbit'
+import {EARTH_ROTATION, missionState, rotatePerifocal, type MissionOrbit, type Vector3} from './orbitMission'
+import type {TransferGuides} from './orbitTransfer'
 
-const sceneVector=(p:Vector3)=>new THREE.Vector3(p[0]/EARTH_RADIUS,p[2]/EARTH_RADIUS,-p[1]/EARTH_RADIUS);
-export default function OrbitScene({config,time,comparison,equator=true,vectors=true,circularGuides=false,view='oblique'}:{config:MissionOrbit;time:number;comparison?:MissionOrbit;equator?:boolean;vectors?:boolean;circularGuides?:boolean;view?:string}){
- const host=useRef<HTMLDivElement>(null),current=useRef({time,equator,vectors,view});current.current={time,equator,vectors,view};
- const api=useRef<(view:string)=>void>(()=>{});const [error,setError]=useState('');
- useEffect(()=>api.current(view),[view]);
- useEffect(()=>{
-  const el=host.current;if(!el)return;let renderer:THREE.WebGLRenderer;
-  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch{setError('当前浏览器没有提供 WebGL；地面轨迹、状态数据与其他实验仍可使用。');return;}
-  setError('');renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;renderer.domElement.setAttribute('aria-label','可旋转的三维地球与轨道；蓝线为当前轨道，金点为当前状态');renderer.domElement.setAttribute('role','img');el.appendChild(renderer.domElement);
-  const scene=new THREE.Scene();scene.background=new THREE.Color('#071323');
-  const camera=new THREE.PerspectiveCamera(38,1,.01,300);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=1.3;controls.maxDistance=90;controls.enablePan=false;
-  scene.add(new THREE.AmbientLight('#d6e6ff',2));const light=new THREE.DirectionalLight('#fff4dc',2.3);light.position.set(-4,5,8);scene.add(light);
-  const texture=new THREE.TextureLoader().load(assetUrl('/images/lab/earth-blue-marble-2004-07.webp'),()=>dirty=true);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  const globe=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshStandardMaterial({map:texture,roughness:1,metalness:0}));scene.add(globe);
-  const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.023,64,48),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,uniforms:{},vertexShader:'varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n; varying vec3 v; void main(){float a=pow(1.-abs(dot(n,v)),3.)*.42;gl_FragColor=vec4(.17,.49,1.,a);}'}));scene.add(atmosphere);
-  const starPositions=new Float32Array(480*3);let seed=19571004;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};for(let n=0;n<480;n++){const z=2*rand()-1,phi=rand()*2*Math.PI,r=80;starPositions.set([Math.sqrt(1-z*z)*Math.cos(phi)*r,z*r,Math.sqrt(1-z*z)*Math.sin(phi)*r],n*3);}const stars=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(starPositions,3)),new THREE.PointsMaterial({color:'#7690b1',size:.07,sizeAttenuation:true,transparent:true,opacity:.55}));scene.add(stars);
-  const line=(points:THREE.Vector3[],color:string,dashed=false)=>{const geometry=new THREE.BufferGeometry().setFromPoints(points),material=dashed?new THREE.LineDashedMaterial({color,dashSize:.09,gapSize:.065,transparent:true,opacity:.7}):new THREE.LineBasicMaterial({color,transparent:true,opacity:.95});const object=new THREE.Line(geometry,material);if(dashed)object.computeLineDistances();scene.add(object);return object;};
-  const o=orbitElements(config.perigee,config.apogee),orbitPoints=(c:MissionOrbit)=>{const e=orbitElements(c.perigee,c.apogee);return Array.from({length:361},(_,i)=>{const E=i/360*Math.PI*2;return sceneVector(rotatePerifocal([e.a*(Math.cos(E)-e.e),e.a*Math.sqrt(1-e.e*e.e)*Math.sin(E),0],c));});};line(orbitPoints(config),'#80b5ff');if(comparison)line(orbitPoints(comparison),'#f3ba73',true);if(circularGuides){line(orbitPoints({...config,apogee:config.perigee}),'#749b8f',true);line(orbitPoints({...config,perigee:config.apogee}),'#7186a2',true);}
-  const equatorLine=line(Array.from({length:129},(_,i)=>new THREE.Vector3(Math.cos(i/128*Math.PI*2)*1.005,0,-Math.sin(i/128*Math.PI*2)*1.005)),'#758ba7',true);
-  const equatorPlane=new THREE.Mesh(new THREE.RingGeometry(1.025,Math.max(1.4,o.ra/EARTH_RADIUS),128),new THREE.MeshBasicMaterial({color:'#48688c',side:THREE.DoubleSide,transparent:true,opacity:.055,depthWrite:false}));equatorPlane.rotation.x=Math.PI/2;scene.add(equatorPlane);
-  const orbitPlane=new THREE.Group();const axisPoints=Array.from({length:65},(_,i)=>sceneVector(rotatePerifocal([Math.cos(i/64*Math.PI*2)*o.rp,Math.sin(i/64*Math.PI*2)*o.rp,0],config)));orbitPlane.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(axisPoints),new THREE.LineBasicMaterial({color:'#294761',transparent:true,opacity:.35})));scene.add(orbitPlane);
-  const markerSize=Math.max(.026,Math.min(.065,o.ra/EARTH_RADIUS*.012));const marker=new THREE.Mesh(new THREE.SphereGeometry(markerSize,16,12),new THREE.MeshBasicMaterial({color:'#ffd29a'}));scene.add(marker);
-  for(const M of [0,180]){const p=sceneVector(missionState({...config,meanAnomaly:M},0).position);const apsis=new THREE.Mesh(new THREE.SphereGeometry(markerSize*.64,12,8),new THREE.MeshBasicMaterial({color:M?'#899fc1':'#dce9ff'}));apsis.position.copy(p);scene.add(apsis);}
-  const drop=line([new THREE.Vector3(),new THREE.Vector3()],'#e3b978',true);const velocity=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(),.45,'#9ed9bf',.09,.045);scene.add(velocity);
-  let dirty=true,alive=true,raf=0,lastTime=NaN;
-  const fit=(name:string)=>{const extent=o.ra/EARTH_RADIUS,halfFov=Math.min(19*Math.PI/180,Math.atan(Math.tan(19*Math.PI/180)*camera.aspect)),d=Math.max(3.45,extent*1.08/Math.sin(halfFov)),direction=name==='north'?new THREE.Vector3(.001,1,0):name==='equator'?new THREE.Vector3(1,.03,1):new THREE.Vector3(1.15,.7,1.55);camera.up.set(0,1,0);camera.position.copy(direction.normalize().multiplyScalar(d));controls.target.set(0,0,0);controls.update();dirty=true;};api.current=fit;
-  const resize=()=>{if(!el.clientWidth||!el.clientHeight)return;renderer.setSize(el.clientWidth,el.clientHeight,false);camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();fit(current.current.view);};const observer=new ResizeObserver(resize);observer.observe(el);resize();
-  const lost=(e:Event)=>{e.preventDefault();setError('图形上下文已中断；切换实验页签后可重新载入。');};renderer.domElement.addEventListener('webglcontextlost',lost);
-  const animate=()=>{if(!alive)return;raf=requestAnimationFrame(animate);if(document.hidden)return;const state=current.current;if(state.time!==lastTime){const s=missionState(config,state.time),p=sceneVector(s.position);globe.rotation.y=EARTH_ROTATION*state.time;marker.position.copy(p);const coords=drop.geometry.getAttribute('position') as THREE.BufferAttribute;coords.setXYZ(0,p.x,p.y,p.z);const surface=p.clone().normalize();coords.setXYZ(1,surface.x,surface.y,surface.z);coords.needsUpdate=true;drop.computeLineDistances();velocity.position.copy(p);velocity.setDirection(sceneVector(s.velocity).normalize());velocity.setLength(Math.max(.28,Math.min(.8,s.speed/10)),.08,.04);lastTime=state.time;dirty=true;}
-   if(equatorLine.visible!==state.equator||velocity.visible!==state.vectors)dirty=true;equatorLine.visible=equatorPlane.visible=state.equator;velocity.visible=drop.visible=state.vectors;
-   if(controls.update()||dirty){renderer.render(scene,camera);dirty=false;}};raf=requestAnimationFrame(animate);
-  return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();controls.dispose();renderer.domElement.removeEventListener('webglcontextlost',lost);scene.traverse(object=>{const m=object as THREE.Mesh;if(m.geometry)m.geometry.dispose();if(m.material){for(const material of Array.isArray(m.material)?m.material:[m.material])material.dispose();}});texture.dispose();renderer.dispose();renderer.domElement.remove();};
- },[config,comparison,circularGuides]);
- return <div className="orbital-scene" ref={host}>{error&&<div className="orbital-scene-error" role="status">{error}</div>}</div>;
+const sceneVector = (p: Vector3) => new THREE.Vector3(p[0], p[2], -p[1]).divideScalar(EARTH_RADIUS)
+const sky = '#0a1421', orbitBlue = '#80bcff', gold = '#ffbc7e', mint = '#81dac5'
+
+type Props = {
+  config: MissionOrbit
+  time: number
+  comparison?: MissionOrbit
+  transfer?: TransferGuides
+  equator?: boolean
+  vectors?: boolean
+  view?: string
+  resetView?: number
+}
+
+function points(c: MissionOrbit, start = 0, span = 2 * Math.PI) {
+  const {a, e} = orbitElements(c.perigee, c.apogee)
+  const b = a * Math.sqrt(1 - e * e)
+  return Array.from({length: 361}, (_, i) => {
+    const E = start + i / 360 * span
+    return sceneVector(rotatePerifocal([a * (Math.cos(E) - e), b * Math.sin(E), 0], c))
+  })
+}
+
+function dispose(object: THREE.Object3D) {
+  object.traverse(child => {
+    const mesh = child as THREE.Mesh
+    mesh.geometry?.dispose()
+    if (Array.isArray(mesh.material)) mesh.material.forEach(m => m.dispose())
+    else mesh.material?.dispose()
+  })
+  object.clear()
+}
+
+function makeLine(points: THREE.Vector3[], color: string, dash = 0) {
+  const material = dash
+    ? new THREE.LineDashedMaterial({color, dashSize: dash, gapSize: .58 * dash})
+    : new THREE.LineBasicMaterial({color})
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material)
+  if (dash) line.computeLineDistances()
+  return line
+}
+
+function makeMarker(color: string) {
+  return new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({color}))
+}
+
+export default function OrbitScene(props: Props) {
+  const host = useRef<HTMLDivElement>(null)
+  const [error, setError] = useState('')
+  const update = useRef<(state: Props) => void>(() => {})
+
+  // Keep a single renderer, texture and controls instance across slider changes.
+  useEffect(() => {
+    const el = host.current
+    if (!el) return
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({antialias: true, alpha: false})
+    } catch {
+      setError('三维视图需要 WebGL。图表、数值计算和导出仍可使用。')
+      return
+    }
+    setError('')
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    renderer.outputColorSpace = THREE.SRGBColorSpace
+    const canvas = renderer.domElement
+    canvas.setAttribute('role', 'img')
+    el.appendChild(canvas)
+    const scene = new THREE.Scene()
+    scene.background = new THREE.Color(sky)
+    const camera = new THREE.OrthographicCamera(-2, 2, 2, -2, .1, 200)
+    camera.position.set(0, 0, 50)
+    const controls = new OrbitControls(camera, canvas)
+    controls.enablePan = false
+    controls.minZoom = .45
+    controls.maxZoom = 12
+
+    let request = 0, alive = true, state: Props | undefined, extent = 1
+    const geometry = new THREE.Group()
+    scene.add(geometry)
+    const marker = makeMarker('#ffdd96')
+    const radial = makeLine([new THREE.Vector3(), new THREE.Vector3()], gold)
+    radial.frustumCulled = false
+    const velocity = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), .3, mint)
+    scene.add(marker, radial, velocity)
+    const overlayMarkers: THREE.Mesh[] = []
+    let direction = new THREE.Vector3(0, 1, 0)
+    let bounds: THREE.Vector3[] = []
+
+    const draw = () => {
+      if (!alive || request) return
+      request = requestAnimationFrame(() => {
+        request = 0
+        // Keep the symbolic points and direction arrow readable at either LEO or GEO scale.
+        const px = (camera.top - camera.bottom) / (camera.zoom * Math.max(el.clientHeight, 1))
+        marker.scale.setScalar(5 * px)
+        overlayMarkers.forEach(m => m.scale.setScalar(3.4 * px))
+        velocity.setLength(41 * px, 10 * px, 6 * px)
+        renderer.render(scene, camera)
+      })
+    }
+    controls.addEventListener('change', draw)
+    scene.add(new THREE.AmbientLight('#cadbf5', 1.9))
+    const light = new THREE.DirectionalLight('#fff1d7', 2.05)
+    light.position.set(-4, 5, 8)
+    scene.add(light)
+    const texture = new THREE.TextureLoader().load(assetUrl('/images/lab/earth-blue-marble-2004-07.webp'), draw)
+    texture.colorSpace = THREE.SRGBColorSpace
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshStandardMaterial({map: texture, roughness: 1}))
+    const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.022, 64, 48), new THREE.ShaderMaterial({
+      transparent: true, side: THREE.BackSide, depthWrite: false,
+      vertexShader: 'varying float v; void main(){v=abs(normalize(normalMatrix*normal).z);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'varying float v; void main(){gl_FragColor=vec4(.23,.58,1.,pow(1.-v,3.)*.55);}',
+    }))
+    scene.add(globe, atmosphere)
+    const equator = makeLine(Array.from({length: 241}, (_, i) => {
+      const a = Math.PI * i / 120
+      return new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(1.003)
+    }), '#bbd3ec', .048)
+    const plane = new THREE.Mesh(new THREE.CircleGeometry(1, 128), new THREE.MeshBasicMaterial({
+      color: '#89a9d6', side: THREE.DoubleSide, transparent: true, opacity: .075, depthWrite: false,
+    }))
+    plane.rotation.x = -Math.PI / 2
+    scene.add(equator, plane)
+
+    function resize() {
+      if (!el?.clientWidth || !el.clientHeight) return
+      const {clientWidth: width, clientHeight: height} = el
+      renderer.setSize(width, height, false)
+      const aspect = width / height
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion)
+      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion)
+      // Fit projected extents including the Earth. Rotation remains manual after fitting.
+      let halfHeight = 1.025 + Math.abs(controls.target.dot(up))
+      let halfWidth = 1.025 + Math.abs(controls.target.dot(right))
+      for (const p of bounds) {
+        const offset = p.clone().sub(controls.target)
+        halfWidth = Math.max(halfWidth, Math.abs(offset.dot(right)))
+        halfHeight = Math.max(halfHeight, Math.abs(offset.dot(up)))
+      }
+      camera.top = Math.max(halfHeight, halfWidth / aspect) * 1.13
+      camera.bottom = -camera.top
+      camera.right = camera.top * aspect
+      camera.left = -camera.right
+      camera.updateProjectionMatrix()
+      draw()
+    }
+
+    function rebuild({config, comparison, transfer}: Props) {
+      dispose(geometry)
+      overlayMarkers.length = 0
+      bounds = []
+      const {ra, a, e} = orbitElements(config.perigee, config.apogee)
+      extent = ra / EARTH_RADIUS
+      plane.scale.setScalar(Math.max(1.25, extent))
+      const addLine = (path: THREE.Vector3[], color: string, dash = 0) => {
+        bounds.push(...path)
+        const line = makeLine(path, color, dash)
+        geometry.add(line)
+        // A subdued segment through the globe maintains the orbit's visual continuity.
+        const hidden = line.clone()
+        hidden.material = line.material.clone()
+        hidden.material.transparent = true
+        hidden.material.opacity = .21
+        hidden.material.depthFunc = THREE.GreaterDepth
+        hidden.material.depthWrite = false
+        geometry.add(hidden)
+      }
+      const dot = (position: THREE.Vector3, color: string) => {
+        const m = makeMarker(color)
+        m.position.copy(position)
+        geometry.add(m)
+        overlayMarkers.push(m)
+      }
+      if (transfer) {
+        const {from, to, initialInclination, finalInclination, coastTime} = transfer
+        const circle = (height: number, inclination: number, color: string) => {
+          addLine(points({...config, perigee: height, apogee: height, inclination}), color, .08 * (1 + height / EARTH_RADIUS))
+        }
+        circle(from, initialInclination, mint)
+        circle(to, finalInclination, gold)
+        if (coastTime) {
+          const arc = points(config, from > to ? Math.PI : 0, Math.PI)
+          addLine(arc, orbitBlue)
+          dot(arc[0], mint)
+          dot(arc.at(-1)!, gold)
+        }
+      } else {
+        const path = points(config)
+        addLine(path, orbitBlue)
+        if (comparison) {
+          const rotated = points(comparison)
+          addLine(rotated, gold, extent * .067)
+          if (e > 0) {
+            dot(path[0], orbitBlue)
+            dot(rotated[0], gold)
+          }
+        } else if (e > 0) {
+          dot(path[0], '#dfebff')
+          dot(path[180], '#a0b6d4')
+        }
+      }
+      const offset = camera.position.clone().sub(controls.target)
+      // Use the ellipse center in single-orbit mode, preserving the Earth at the focus.
+      const center = !transfer && !comparison
+        ? sceneVector(rotatePerifocal([-a * e, 0, 0], config))
+        : new THREE.Box3().setFromPoints(bounds).getCenter(new THREE.Vector3())
+      controls.target.copy(center)
+      camera.position.copy(center).add(offset)
+      controls.update()
+      canvas.setAttribute('aria-label', transfer
+        ? '可旋转的初始圆轨道、目标圆轨道与选定的转移弧'
+        : comparison ? '可旋转的初始轨道与漂移后轨道' : '可旋转的地球与当前轨道，金点为当前位置')
+    }
+
+    update.current = next => {
+      const {config, time, vectors = true, equator: showEquator = true} = next
+      const changed = state?.config !== config || state.comparison !== next.comparison || state.transfer !== next.transfer
+      if (changed) rebuild(next)
+      const reset = !state || state.view !== next.view || state.resetView !== next.resetView
+      if (reset) {
+        direction = next.view === 'north' ? new THREE.Vector3(0, 1, .000001)
+          : next.view === 'equator' ? new THREE.Vector3(1, 0, 1)
+          : next.view === 'nodes' ? new THREE.Vector3(1, 0, 0)
+          : next.transfer ? new THREE.Vector3(.2, .85, 1.38)
+          : new THREE.Vector3(1.15, .8, 1.55)
+        camera.position.copy(controls.target).addScaledVector(direction.normalize(), 50)
+        camera.zoom = 1
+        controls.update()
+      }
+      if (changed || reset) resize()
+      if (changed || state?.time !== time) {
+        const s = missionState(config, time)
+        const point = sceneVector(s.position)
+        marker.position.copy(point)
+        const coords = radial.geometry.getAttribute('position') as THREE.BufferAttribute
+        coords.setXYZ(0, point.x, point.y, point.z)
+        const surface = point.clone().normalize()
+        coords.setXYZ(1, surface.x, surface.y, surface.z)
+        coords.needsUpdate = true
+        velocity.position.copy(point)
+        velocity.setDirection(sceneVector(s.velocity).normalize())
+        globe.rotation.y = EARTH_ROTATION * time
+      }
+      marker.visible = !next.comparison
+      equator.visible = plane.visible = showEquator
+      velocity.visible = radial.visible = vectors && !next.comparison
+      state = next
+      draw()
+    }
+
+    const observer = new ResizeObserver(resize)
+    observer.observe(el)
+    const lost = (event: Event) => {
+      event.preventDefault()
+      setError('图形上下文已中断。图表与读数仍会更新。')
+    }
+    const restored = () => { setError(''); draw() }
+    canvas.addEventListener('webglcontextlost', lost)
+    canvas.addEventListener('webglcontextrestored', restored)
+    return () => {
+      alive = false
+      update.current = () => {}
+      cancelAnimationFrame(request)
+      observer.disconnect()
+      controls.removeEventListener('change', draw)
+      controls.dispose()
+      canvas.removeEventListener('webglcontextlost', lost)
+      canvas.removeEventListener('webglcontextrestored', restored)
+      dispose(scene)
+      texture.dispose()
+      renderer.dispose()
+      canvas.remove()
+    }
+  }, [])
+
+  useEffect(() => update.current(props), [props])
+  return <div className="orbital-scene" ref={host}>{error && <div className="orbital-scene-error" role="status">{error}</div>}</div>
 }

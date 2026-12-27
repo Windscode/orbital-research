@@ -3,14 +3,16 @@ import { Antenna, CalendarDays } from 'lucide-react'
 import type { Briefing } from './types'
 import { intelligenceSources, sourceRoles } from './intelligenceLibrary'
 
-export const dateOf = (b: Briefing) => b.publishedOn || b.date
+import {clocks, journalDate, type JournalClock} from './journalDates'
 
 export function ArchiveCalendar({
   briefings,
+  clock,
   period,
   choose,
 }: {
   briefings: Briefing[]
+  clock: JournalClock
   period: string
   choose: (p: string) => void
 }) {
@@ -19,19 +21,19 @@ export function ArchiveCalendar({
   )
   const counts = new Map<string, number>()
   for (const b of briefings) {
-    const month = dateOf(b).slice(0, 7)
+    const month = journalDate(b,clock).slice(0, 7)
     counts.set(month, (counts.get(month) || 0) + 1)
   }
-  const years = [...new Set(briefings.map((b) => dateOf(b).slice(0, 4)))]
+  const years = [...new Set(briefings.map((b) => journalDate(b,clock).slice(0, 4)))]
     .sort()
     .reverse()
   return (
-    <aside className="id-calendar" aria-label="按情报发布年月筛选">
+    <aside className="id-calendar" aria-label={'按情报'+clocks[clock].label+'年月筛选'}>
       <div className="id-subhead">
         <CalendarDays size={17} />
-        <h3>发布月历</h3>
+        <h3>{clocks[clock].label}月历</h3>
       </div>
-      <p>按来源发布日期统计本站收录篇数。</p>
+      <p>{clocks[clock].hint}</p>
       <div className="id-cal-axis" aria-hidden="true">
         <span />
         {months.map((m) => (

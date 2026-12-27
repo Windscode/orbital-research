@@ -1,0 +1,104 @@
+{
+  "vehicleId": "queqiao-2",
+  "name": "鹊桥二号 Queqiao-2",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "queqiao-2",
+    "configuration": "嫦娥六号任务阶段 · 环月大椭圆轨道，伞天线展开",
+    "reviewedOn": "2026-12-26",
+    "changes": [
+      "区分月面链路与地面链路的反射面，保持两者的口径比例。",
+      "拆分太阳翼、数据处理组件和储能组件。"
+    ],
+    "features": [
+      {
+        "title": "对月伞状天线",
+        "detail": "4.2 m 反射面的网面采用镀金钼丝。建模时应把它的接收方向和对地跟踪方向作为两个独立约束。",
+        "partId": "lunar-dish",
+        "sourceUrl": "https://news.bjd.com.cn/2024/03/20/10725955.shtml"
+      },
+      {
+        "title": "对地双轴天线",
+        "detail": "小反射面通过两轴机构跟踪地面站。对地视线要经过地月几何、局部遮挡和机构可达范围的共同检验。",
+        "partId": "earth-dish",
+        "sourceUrl": "https://news.bjd.com.cn/2024/03/20/10725955.shtml"
+      },
+      {
+        "title": "两翼太阳电池阵",
+        "detail": "伞天线及其骨架可能遮挡部分电池串。不能只算整翼的入射余弦，还要考虑遮挡落在哪些串上。",
+        "partId": "solar",
+        "sourceUrl": "https://jdse.bit.edu.cn/sktcxb/article/doi/10.3724/j.issn.2096-9287.2026.20250127?viewType=HTML"
+      }
+    ],
+    "uncertainties": [
+      "两副反射面按约 7∶1 的口径比表达。网面用不透明曲面代替，支撑肋、太阳翼分段、舱体及内部机箱为示意。",
+      "按嫦娥六号期间的构型和轨道介绍，未使用实时站点计划与姿态数据。"
+    ],
+    "sources": [
+      {
+        "title": "国家航天局 · 发射与 24 小时使命轨道",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10488507/content.html"
+      },
+      {
+        "title": "央视新闻客户端 / 京报网 · 两副天线与科学仪器",
+        "url": "https://news.bjd.com.cn/2024/03/20/10725955.shtml"
+      },
+      {
+        "title": "《深空探测学报》· 供配电技术指标与遮挡分析",
+        "url": "https://jdse.bit.edu.cn/sktcxb/article/doi/10.3724/j.issn.2096-9287.2026.20250127?viewType=HTML"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "中继卫星平台",
+      "description": "主结构支承中继、供配电与科学载荷。此处仅按公开外观表示相对位置，未将展开包络当作星体尺寸。",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10488507/content.html",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "lunar-dish",
+      "name": "对月伞状天线",
+      "description": "4.2 m 反射面的网面采用镀金钼丝。建模时应把它的接收方向和对地跟踪方向作为两个独立约束。",
+      "sourceUrl": "https://news.bjd.com.cn/2024/03/20/10725955.shtml",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "earth-dish",
+      "name": "对地双轴天线",
+      "description": "小反射面通过两轴机构跟踪地面站。对地视线要经过地月几何、局部遮挡和机构可达范围的共同检验。",
+      "sourceUrl": "https://news.bjd.com.cn/2024/03/20/10725955.shtml",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "两翼太阳电池阵",
+      "description": "伞天线及其骨架可能遮挡部分电池串。不能只算整翼的入射余弦，还要考虑遮挡落在哪些串上。",
+      "sourceUrl": "https://jdse.bit.edu.cn/sktcxb/article/doi/10.3724/j.issn.2096-9287.2026.20250127?viewType=HTML",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "payload",
+      "name": "科学载荷组合",
+      "description": "任务还携带极紫外相机、阵列中性原子成像仪和月球轨道 VLBI 试验子系统。图中用集中组件提示载荷分区。",
+      "sourceUrl": "https://jdse.bit.edu.cn/sktcxb/cn/article/id/fb2fc69d-9b20-4186-8187-b013a053ea86",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "relay",
+      "name": "数据处理与存储",
+      "description": "前端调度、固态存储和对地下行面对不同吞吐要求。内部处理速率不能当作送到地面的有效数据率。方盒仅表示数据处理功能。",
+      "sourceUrl": "https://jdse.bit.edu.cn/sktcxb/cn/article/doi/10.3724/j.issn.2096-9287.2026.20250043",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "battery",
+      "name": "储能组件",
+      "description": "公开指标给出一组锂离子电池。计算可支撑的任务时长还要引入实际母线电压、效率、允许放电深度和负载时序。",
+      "sourceUrl": "https://jdse.bit.edu.cn/sktcxb/article/doi/10.3724/j.issn.2096-9287.2026.20250127?viewType=HTML",
+      "evidence": "工程示意"
+    }
+  ]
+}

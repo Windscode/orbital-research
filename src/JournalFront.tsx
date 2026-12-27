@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, CalendarDays } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, BookOpen, CalendarDays } from 'lucide-react'
 import type { Briefing } from './types'
 import { assetUrl } from './assetUrl'
-import { dateOf } from './IntelligencePlates'
+import { dateOf } from './journalDates'
 import archive from '../research/media-editorial-v23.json'
 import bulletin from '../research/mission-bulletins-v20.json'
 import './research-plates.css'
+import JournalCover from './bepi/JournalCover'
 
 const stages = [
   {
@@ -40,6 +41,8 @@ const channels = [
 ]
 const params = () => new URLSearchParams(location.hash.split('?')[1])
 const readSelection = () => ({
+  hera: stages.some(s=>s.key===params().get('observation')),
+  sequence:params().get('sequence'),
   stage: Math.max(
     0,
     stages.findIndex((s) => s.key === params().get('observation')),
@@ -56,7 +59,7 @@ export default function JournalFront({
   briefings: Briefing[]
   onRead: (b: Briefing) => void
 }) {
-  const [{ stage, channel }, setSelection] = useState(readSelection)
+  const [{ stage, channel, hera, sequence }, setSelection] = useState(readSelection)
   useEffect(() => {
     const sync = () => setSelection(readSelection())
     addEventListener('hashchange', sync)
@@ -65,12 +68,23 @@ export default function JournalFront({
   function choose(index: number, band = 0) {
     const p = params()
     p.delete('read')
-    if (index === 0) p.delete('observation')
-    else p.set('observation', stages[index].key)
+    p.delete('sequence')
+    p.set('observation', stages[index].key)
     if (index === 2 && band) p.set('channel', channels[band].key)
     else p.delete('channel')
     location.hash = '/intelligence' + (p.size ? '?' + p : '')
-    setSelection({ stage: index, channel: band })
+    setSelection(readSelection())
+  }
+  function chooseSequence(key:string) {
+    const p = params()
+    for(const name of ['read','observation','channel']) p.delete(name)
+    p.set('sequence',key)
+    history.replaceState(history.state, '', '#/intelligence?'+p)
+    setSelection(readSelection())
+  }
+  function search(){
+    document.querySelector<HTMLElement>('.id-filter-bar input')?.focus({preventScroll:true})
+    document.querySelector('.id-archive-head')?.scrollIntoView({block:'start',behavior:'instant'})
   }
   const scene = stages[stage],
     photo = archive.find((p) => p.id === scene.photo)
@@ -79,8 +93,13 @@ export default function JournalFront({
   const story = briefings.find((b) => b.id === mission.briefing)
   const record = bulletin.sources[published.source as keyof typeof bulletin.sources]
   const latest = [...briefings].sort((a, b) => dateOf(b).localeCompare(dateOf(a))).slice(0, 3)
-  return (
-    <div className="edition-front">
+  const alternate=hera?{
+    href:'#/intelligence',src:'/images/plates/capture.webp',label:'BepiColombo',title:'Mio 已离开，遮阳罩呢？'
+  }:{
+    href:'#/intelligence?observation=channels',src:archive.find(p=>p.id==='hera-maxwell')!.src,label:'Hera',title:'两次曝光，相隔 11 秒'
+  }
+  return (<>
+    {hera?<div className="edition-front">
       <section className={'mission-feature feature-' + scene.key} aria-label="Hera 任务图册">
         <div className="edition-photo">
           {photo ? (
@@ -168,14 +187,21 @@ export default function JournalFront({
         ))}
         <button
           className="edition-all"
-          onClick={() => {
-            document.querySelector<HTMLElement>('.id-filter-bar input')?.focus()
-            document.querySelector('.id-archive-head')?.scrollIntoView({ block: 'start' })
-          }}
+          onClick={search}
         >
           检索全部 {briefings.length} 篇简报
         </button>
       </aside>
-    </div>
+    </div>:<JournalCover sequence={sequence} choose={chooseSequence}/>}
+    <nav className="more-plates" aria-label="更多任务图版">
+      <a href={alternate.href}>
+        <img src={assetUrl(alternate.src)} alt=""/><span><small>{alternate.label}</small><b>{alternate.title}</b></span><ArrowUpRight size={16}/>
+      </a>
+      <a href="#/intelligence?read=briefing%2Fgaia-dr4-release">
+        <img src={assetUrl('/images/software-v25/m67-field.webp')} alt=""/><span><small>Gaia DR4</small><b>新星表发布，怎样找回旧编号？</b></span><ArrowUpRight size={16}/>
+      </a>
+      <button type="button" onClick={search}>检索 {briefings.length} 篇简报 <ArrowDown size={16}/></button>
+    </nav>
+   </>
   )
 }

@@ -35,10 +35,11 @@ export function parseResearchHash(hash:string){
   const page=path.split('/')[0]||'home',read=new URLSearchParams(query).get('read')||'';
   return {page,read};
 }
-export function researchHash(page:string,detail:Detail|null,context=''){
+export type ReaderTarget = {kind:'about'} | {kind:Exclude<Detail['kind'],'about'>;item:{id:string}};
+export function researchHash(page:string,detail:ReaderTarget|null,context=''){
   const params=new URLSearchParams(parseResearchHash(context).page===page?context.split('?')[1]:'');
   params.delete('read');
-  if(detail){params.delete('model');params.delete('part');}
+  if(detail){params.delete('model');params.delete('part');params.delete('assembly');}
   if(detail)params.set('read',detail.kind==='about'?'about':`${detail.kind}/${detail.item.id}`);
   return `#/${page}${params.size?'?'+params.toString():''}`;
 }

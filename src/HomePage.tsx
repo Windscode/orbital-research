@@ -1,285 +1,85 @@
-import { useState } from 'react'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Box,
-  Database,
-  Expand,
-  Layers3,
-  Search,
-} from 'lucide-react'
-import './observatory-home.css'
-import './field-home.css'
-import ObservingIssue from './ObservingIssue'
-import './observatory-cover.css'
-import { assetUrl } from './assetUrl'
-import homePhotos from '../research/home-photographs.json'
-import type {ResearchMedia} from './media'
-import { useMediaViewer } from './MediaContext'
+import {lazy, Suspense, useState} from 'react'
+import {ArrowRight, ArrowUpRight, Box, ChevronRight, Library, Network, Scan, Search, Wrench} from 'lucide-react'
+import {assetUrl} from './assetUrl'
+import LunarCover from './lunar/LunarCover'
+import './front.css'
 
-const paths = [
-  {
-    title: '知识星图',
-    description: '追踪先修、耦合与验证关系',
-    href: '#/knowledge?view=graph',
-    image: '/images/editorial-v23/goldstone-dss14.webp', Icon: BookOpen,
-  },
-  {
-    title: '软件与数据',
-    description: '查询输入、输出和使用实例',
-    href: '#/resources',
-    image: '/images/instruments/su2-mach.webp', Icon: Layers3,
-  },
-  {
-    title: '飞行器档案',
-    description: '查构型，拆解三维部件',
-    href: '#/vehicles',
-    image:'/images/editorial-v23/hubble-release.webp', Icon: Box,
-  },
-  {
-    title: '情报来源',
-    description: '任务机构、研究论文与数据发布',
-    href: '#/intelligence?view=sources',
-    image:'/images/editorial-v23/hera-maxwell.webp', Icon: Database,
-  },
+const ProfileCover=lazy(()=>import('./relay/ProfileCover'))
+const ObservationArchive = lazy(()=>import('./ObservationArchive'))
+type Props = { briefings:{id:string;date:string;title:string}[];onSearch:()=>void;archive:boolean }
+type Feature = [href:string,photo:string,credit:string,tag:string,title:string,detail:string]
+const collections: {title:string; items:Feature[]}[] = [
+  {title:'任务观测',items:[
+    ['home?edition=saturn','/images/saturn-v25/jewel.webp','NASA / JPL-Caltech / SSI / Cornell','CASSINI  ·  RSS','穿过土星环的电波','用两个频段的接收功率，辨认 B 环深处的噪声门限。'],
+    ['home?edition=soho','/data/soho-recovery/42089368.webp','SOHO / ESA & NASA · EIT 304 Å','SOHO  ·  EIT','失联后的第一批太阳影像','比对五份极紫外曝光，找回日冕和相机留下的空白。'],
+    ['home?edition=bennu','/images/bennu-v24/samcam-070.webp','NASA / Goddard / University of Arizona','OSIRIS-REx  ·  SAMCAM','贝努采样，触地前后','沿相机的曝光序列观察碎石移动，逐点读取标定像元。'],
+  ]},
+  {title:'计算实验',items:[
+    ['research?view=data','/images/instruments/mro-groundtrack.webp','本站绘制 · Horizons / NAIF / USGS','MRO  ·  ORBIT','火星轨道能预报多远','从同一个初态开始积分，用 289 组星历逐项复核误差。'],
+    ['research?view=data&case=naca0012','/images/instruments/su2-mach.webp','SU2 马赫数图版 · 实验使用 NASA TMR 压力数据','NACA 0012  ·  CFD','压力积分与气动力','沿翼面把压力还原成力，比较三个迎角下的积分结果。'],
+    ['lab?experiment=light-time','/images/editorial-v23/goldstone-dss14.webp','NASA / JPL-Caltech','VOYAGER 1  ·  DSN','一光日的距离','从地心接收时刻回算起点，比较同刻距离与信号实际行程。'],
+  ]},
+  {title:'工程实践',items:[
+    ['project?section=swing-inertia','/data/project-swing/experiment.webp','Gabl 等 / University of Edinburgh','AEROSPACESIMUE  ·  惯量','摆架的六次自由振荡','把模型的质量属性和公开试验的周期、惯量逐一配对。'],
+    ['resources?bench=jpl-vicar','/data/software-v25/iss-iof.webp','NASA / JPL / PDS','VICAR  ·  标定','一张底片，两种读数','对照卡西尼的原始计数和标定后的辐亮度因子。'],
+    ['vehicles?exhibit=scale','/images/bennu-v24/osiris-rex-array-test.webp','NASA / OSIRIS-REx','SOLAR ARRAY  ·  构型','太阳翼展开后有多宽？','从包装尺寸到展开跨度，先确定量的是哪两个端点。'],
+  ]},
 ]
-
-const desk = [
-  {
-    href: '#/vehicles?read=vehicle%2Fvoyager-1',
-    label: '飞行器档案 / Voyager 1',
-    title: '星际空间里的一段电场记录',
-    body: '对照宽带频谱与研究团队标记的谱线，看看怎样区分航天器自身的干扰和周围的等离子体。',
-    image: '/data/voyager-pws/voyager-testing.webp',
-    alt: '1977 年旅行者探测器在空间模拟设施中进行试验',
-    credit: 'NASA / JPL-Caltech · 旅行者地面试验',
-    kind: 'voyager',
-  },
-  {
-    href: '#/resources?task=telemetry-packets',
-    label: '工具与数据 / CTIM',
-    title: '从一包字节读到仪器字段',
-    body: '打开 LASP 的实测包流，按任务字典边界读取字段，再比较在轨科学产品给出的两种太阳辐照度。',
-    image: '/data/ctim-telemetry/radiometer.webp',
-    alt: 'CTIM 任务使用的微型太阳辐射计芯片',
-    credit: 'NIST / Nathan Tomlin · 辐射计芯片',
-    kind: 'ctim',
-  },
-  {
-    href: '#/project?section=bearing-test',
-    label: '个人项目 / AerospaceSimUE',
-    title: '销孔钢板在峰值前后',
-    body: '在公开试验曲线上找到两次 120 kN，查看相机与试验机测量的位置，再核对有限元求解实际停在哪一步。',
-    image: '/data/project-bearing/instrument.webp',
-    alt: '钢板销孔试验的加载装置与光学测量区域',
-    credit: 'Studer & Taras · 2024 年试验装置',
-    kind: 'bearing',
-  },
-]
-function ReadingDesk() {
-  return (
-    <div className="home-fieldnotes">
-      {desk.map((item) => (
-        <article className={'fieldnote ' + item.kind} key={item.href}>
-          <a href={item.href}>
-            <figure>
-              <img src={assetUrl(item.image)} alt={item.alt} loading="lazy" />
-              <figcaption>{item.credit}</figcaption>
-            </figure>
-            <div className="fieldnote-copy">
-              <small>{item.label}</small>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              <ArrowUpRight size={18} />
-            </div>
-          </a>
-        </article>
-      ))}
+function FeatureShelf(){
+  const [index,pick]=useState(0)
+  return <section className="front-features" aria-labelledby="front-heading">
+    <header>
+      <h2 id="front-heading">研究精选</h2>
+      <div role="group" aria-label="切换研究精选">
+        {collections.map((c,i)=><button key={c.title} onClick={()=>pick(i)} aria-pressed={i===index}>{c.title}</button>)}
+      </div>
+      <a href="#/research">全部专题 <ArrowRight size={17}/></a>
+    </header>
+    <div className="front-film">
+      {collections[index].items.map(([href,src,credit,tag,title,detail])=><a key={href} href={'#/'+href}>
+        <figure><img src={assetUrl(src)} alt="" loading="lazy"/><figcaption>{credit}</figcaption></figure>
+        <span>{tag}</span><h3>{title} <ArrowUpRight size={19}/></h3><p>{detail}</p>
+      </a>)}
     </div>
-  )
+  </section>
 }
-const archiveGroups = [
-  {
-    label: '观测文件',
-    items: [
-      ['空间测光', 'TESS：一颗恒星的 28 个像元', '#/research?view=tess'],
-      [
-        '太阳与地球',
-        '2024 年 5 月的耀斑与地磁暴',
-        '#/research?view=space-weather',
-      ],
-      ['行星地震', 'InSight 的三通道地震记录', '#/resources?task=mars-seis'],
-      [
-        '地球观测',
-        '珠江三角洲的一景漏扫影像',
-        '#/research?view=data&case=landsat7',
-      ],
-      [
-        '原始观测',
-        'Galileo 木星大气的压力与温度',
-        '#/research?view=data&case=galileo-asi',
-      ],
-    ],
-  },
-  {
-    label: '任务档案',
-    items: [
-      ['任务日志', 'SOHO 失联以后的八个恢复节点', '#/research?view=soho'],
-      [
-        '任务跟踪',
-        'Hera 两种相机所见的小行星',
-        '#/intelligence?view=missions&mission=hera',
-      ],
-      [
-        '火星表面',
-        '维京一号最早的两张地面影像',
-        '#/vehicles?read=vehicle%2Fviking-1-lander',
-      ],
-      ['任务通话', '鹰号下降时的五次计算机告警', '#/research?view=apollo11'],
-      [
-        '彗星影像',
-        '在双叶彗核的阴影中寻找菲莱',
-        '#/vehicles?read=vehicle%2Frosetta',
-      ],
-      [
-        '光学系统',
-        '哈勃维修前后的光路与成像',
-        '#/vehicles?read=vehicle%2Fhubble',
-      ],
-    ],
-  },
-  {
-    label: '轨道实验',
-    items: [
-      ['惯量试验', '摆架的六次自由振荡', '#/project?section=swing-inertia'],
-      ['光行时间', '旅行者 1 号与一光日的距离', '#/lab?experiment=light-time'],
-      [
-        '卫星测地',
-        '下里的单发回波与标准点',
-        '#/lab?experiment=laser-ranging&station=simosato&point=3',
-      ],
-      ['地面轨迹', '比较轨道与地面轨迹', '#/lab'],
-      ['数值积分', '以开普勒解检查步长误差', '#/lab?experiment=numerical'],
-    ],
-  },
+
+const atlasLinks = [
+  {name:'知识图谱',detail:'按先修知识、学科耦合和验证方法浏览',href:'knowledge?view=graph',Icon:Network},
+  {name:'飞行器档案',detail:'对照任务实拍、三维部件和公开尺寸',href:'vehicles',Icon:Box},
+  {name:'工具与数据',detail:'从工程问题查找软件与原始文件',href:'resources',Icon:Wrench},
+  {name:'影像图鉴',detail:'放大细节，查看拍摄条件与图像出处',href:'images',Icon:Scan},
+  {name:'来源库',detail:'追踪机构发布、论文与数据产品',href:'intelligence?view=sources',Icon:Library},
 ]
-function ArchiveShelf() {
-  const [active, setActive] = useState(0)
-  return (
-    <>
-      <div className="archive-selector" role="group" aria-label="查找往期研究">
-        {archiveGroups.map((g, i) => (
-          <button
-            key={g.label}
-            aria-pressed={active === i}
-            onClick={() => setActive(i)}
-          >
-            {g.label}
-          </button>
-        ))}
-      </div>
-      {archiveGroups[active].items.map(([tag, title, href]) => (
-        <a className="journal17-row" key={href} href={href}>
-          <span>{tag}</span>
-          <strong>{title}</strong>
-          <ArrowUpRight size={15} />
-        </a>
-      ))}
-    </>
-  )
-}
-export default function HomePage({
-  briefings,
-  onSearch,
-}: {
-  briefings: { id: string; date: string; title: string }[]
-  onSearch: () => void
-}) {
-  const openMedia = useMediaViewer()
-  const gallery=(homePhotos as ResearchMedia[]).map(m=>({...m,src:assetUrl(m.src)}))
-  return (
-    <div className="home-v16 journal17 observatory-home">
-      <ObservingIssue />
-      <nav className="home16-paths" aria-label="选择研究入口">
-        {paths.map(({ title, description, href, image, Icon }) => (
-          <a href={href} key={href}>
-            <div className="home-route-photo"><img src={assetUrl(image)} alt="" width="130" height="80" loading="lazy"/><Icon size={14}/></div>
-            <div>
-              <strong>{title}</strong>
-              <span>{description}</span>
-            </div>
-            <ArrowUpRight size={15} />
-          </a>
-        ))}
-      </nav>
-      <section className="journal17-desk">
-        <header>
-          <h2>观测与试验</h2>
-          <button onClick={onSearch}>
-            <Search size={16} />
-            站内检索
-          </button>
-        </header>
-        <ReadingDesk />
-      </section>
-      <div className="journal17-lower">
-        <section>
-          <header>
-            <h2>研究情报</h2>
-            <a href="#/intelligence">
-              全部情报 <ArrowRight size={14} />
-            </a>
-          </header>
-          {briefings.map((b) => (
-            <a
-              className="journal17-row"
-              key={b.id}
-              href={'#/intelligence?read=briefing%2F' + b.id}
-            >
-              <time>{b.date.replaceAll('-', '.')}</time>
-              <strong>{b.title}</strong>
-              <ArrowUpRight size={15} />
-            </a>
-          ))}
-        </section>
-        <section>
-          <header>
-            <h2>往期研究</h2>
-            <a href="#/research">
-              研究索引 <ArrowRight size={14} />
-            </a>
-          </header>
-          <ArchiveShelf />
-        </section>
-      </div>
-      <section className="home16-images">
-        <header className="home16-section-heading">
-          <div>
-            <h2>任务影像</h2>
-          </div>
-          <a href="#/images">
-            影像图鉴
-            <ArrowUpRight size={16} />
-          </a>
-        </header>
+export default function HomePage({archive,briefings,onSearch}:Props){
+  if(archive) return <Suspense fallback={<p role="status" className="issue-loading">正在打开观测专刊…</p>}>
+    <ObservationArchive briefings={briefings} onSearch={onSearch}/>
+  </Suspense>
+  return <div className="mission-home">
+    <LunarCover/>
+    <FeatureShelf/>
+    <section className="front-engineering">
+      <div className="front-project">
         <div>
-          {gallery.map((m) => (
-            <button key={m.id} onClick={() => openMedia(m, gallery)}>
-              <div>
-                <img src={m.src} alt={m.alt} loading="lazy" />
-              </div>
-              <h3>
-                {m.title}
-                <Expand size={15} />
-              </h3>
-              <p>
-                {m.credit} · {m.kind}
-              </p>
-            </button>
-          ))}
+          <small>个人工程项目 <i/> C++20 & UE5</small>
+          <h2>AerospaceSimUE</h2>
+          <p>采样了八次，地面为什么只收到七条？沿着装配、仿真时钟和回传记录，检查哪一步改变了试验结果。</p>
+          <a href="#/project">查阅项目 <ArrowUpRight size={17}/></a>
         </div>
+        <a href="#/project?section=reception" aria-label="在合成地形上对照两次接收"><Suspense fallback={null}><ProfileCover/></Suspense><span>地面接收 · 合成试验 <ArrowUpRight size={15}/></span></a>
+      </div>
+    </section>
+    <div className="front-journal">
+      <section><header><h2>研究情报</h2><a href="#/intelligence">全部情报 <ArrowRight size={17}/></a></header>
+        {briefings.map(b=><a href={'#/intelligence?read=briefing%2F'+b.id} key={b.id}>
+          <time dateTime={b.date}>{b.date.replaceAll('-','.')}</time><h3>{b.title}</h3><ArrowUpRight size={19}/>
+        </a>)}
+      </section>
+      <section><header><h2>研究索引</h2><button onClick={onSearch}><Search size={16}/> 搜索全站</button></header>
+        {atlasLinks.map(({name,detail,href,Icon})=><a href={'#/'+href} key={name}>
+          <Icon size={20}/><strong>{name}</strong><span>{detail}</span><ChevronRight size={16}/>
+        </a>)}
       </section>
     </div>
-  )
+  </div>
 }

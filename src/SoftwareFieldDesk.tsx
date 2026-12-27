@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BookOpen, CheckCheck, Download, ExternalLink, FileInput, Wrench } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import { fieldHref, fieldNotes, type SoftwareFieldNote } from './softwareFieldData'
@@ -6,6 +6,8 @@ import { items as plates, plateAddress } from './instrumentPlates'
 import type { Resource } from './types'
 import FieldSample from './SoftwareFieldSample'
 import './software-field.css'
+import './field/desk.css'
+import {updateField} from './field/state'
 
 const tabs = [
   { id: 'input', label: '输入', Icon: FileInput },
@@ -48,14 +50,38 @@ export default function SoftwareFieldDesk({
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [id])
+  const [query, setQuery] = useState(()=>String(history.state?.fieldFilter??''))
+  const paper=useRef<HTMLElement>(null)
+  const last=useRef(id)
+  useEffect(()=>{
+    if(last.current!==id && paper.current && paper.current.getBoundingClientRect().top<72 && !history.state?.orbitalFieldReturn)
+      paper.current.scrollIntoView({block:'start',behavior:'instant'})
+    last.current=id
+  },[id])
+  useEffect(()=>{
+    if(history.state?.fieldFilter!==query)history.replaceState({...history.state,fieldFilter:query},'',location.href)
+  },[query,id])
+  const nav=useRef<HTMLElement>(null)
+  useEffect(()=>{
+    const list=nav.current
+    const selected=list?.querySelector<HTMLElement>('a[aria-current="page"]')
+    if(!list||!selected||!list.clientHeight)return
+    const y=selected.getBoundingClientRect().top-list.getBoundingClientRect().top
+    if(y<0||y+selected.offsetHeight>list.clientHeight)list.scrollTop+=y-list.clientHeight*.32
+  },[id,query])
   if (!note) return null
   const tool = resources.find((r) => r.id === note.id)
   const plate = plates.find((p) => p.resourceIds.includes(note.id))
-  const groups = [...new Set(fieldNotes.map((n) => n.family))]
+  const tokens=query.trim().toLowerCase().split(/\s+/)
+  const related=fieldNotes.filter(n=>{
+    const term=resources.find(r=>r.id===n.id)
+    const input=[n.id,n.family,n.caseTitle,n.question,term?.title,term?.tags.join(' ')].join(' ').toLowerCase()
+    return tokens.every(q=>input.includes(q))
+  })
+  const groups = [...new Set(related.map((n) => n.family))]
   const pickStep = (value: Step) => {
     setStep(value)
-    const url = fieldHref(note.id) + (value === 'input' ? '' : '&step=' + value)
-    history.replaceState(history.state, '', url)
+    updateField({step:value==='input'?'':value})
   }
   const linkName = (n: SoftwareFieldNote) => resources.find((r) => r.id === n.id)?.title || n.id
   return (
@@ -72,7 +98,7 @@ export default function SoftwareFieldDesk({
           <header>
             <BookOpen size={19} />
             <h2>实例索引</h2>
-            <span>{fieldNotes.length}</span>
+            <span>{related.length} / {fieldNotes.length}</span>
           </header>
           <label className="field-mobile-picker">
             切换实例
@@ -90,26 +116,28 @@ export default function SoftwareFieldDesk({
               ))}
             </select>
           </label>
-          <nav aria-label="按软件查工程实例">
+          <div className="field-name-search"><input type="search" placeholder="搜索工具或问题" aria-label="搜索工程实例" value={query}
+           onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery('')}>清除</button>}</div>
+          <nav ref={nav} aria-label="按软件查工程实例">
+            {!groups.length&&<p>没有匹配的实例，试试任务或数据格式。</p>}
             {groups.map((g) => (
               <section key={g}>
                 <h3>{g}</h3>
-                {fieldNotes
-                  .filter((n) => n.family === g)
+                {related.filter((n) => n.family === g)
                   .map((n) => (
                     <a
                       key={n.id}
                       href={fieldHref(n.id)}
                       aria-current={n.id === note.id ? 'page' : undefined}
                     >
-                      {linkName(n)}
+                      <span>{linkName(n)}</span><small>{n.caseTitle}</small>
                     </a>
                   ))}
               </section>
             ))}
           </nav>
         </aside>
-        <article className="field-paper">
+        <article className="field-paper" ref={paper}>
           <div className="field-paper-head">
             <div>
               <span>
@@ -155,6 +183,7 @@ export default function SoftwareFieldDesk({
             )}
           </div>
           <FieldSample key={note.id} note={note} />
+          <aside className="field-attestation"><strong>核验记录 · {note.reviewedOn}</strong><p>{note.status}</p></aside>
           {plate && (
             <a className="field-plate-link" href={plateAddress(plate.id, false)}>
               <img src={assetUrl('/' + plate.image)} alt="" />

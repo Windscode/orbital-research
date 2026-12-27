@@ -1,0 +1,134 @@
+{
+  "vehicleId": "lageos-1",
+  "name": "LAGEOS-1 激光测地卫星",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "lageos-1",
+    "configuration": "在轨测地构型 · 两个半球共 426 枚角反射器",
+    "reviewedOn": "2026-12-26",
+    "changes": [
+      "按阵列表生成 426 个独立沉孔。依据图 3 与表 2 的 α 角转动每枚棱镜，并单列四枚锗反射器。",
+      "石英背面的二面角采用 90° 加 1.25 角秒的标称值。入射口径 38.1 mm，顶点到端面 27.8384 mm。",
+      "两半铝壳内部留出黄铜芯与连接螺柱的轴孔。隐藏一侧铝壳可以检查安装位置。"
+    ],
+    "features": [
+      {
+        "title": "第一半球 · 铝壳",
+        "detail": "从赤道附近向极点数，有十圈孔位。第一圈和第二圈各有 32 枚反射器，错开半个角间距，可以装得更密。",
+        "partId": "north",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9"
+      },
+      {
+        "title": "第二半球 · 铝壳",
+        "detail": "另一半球保持相同的圈数和各圈纬度绝对值。拆开后可以看见赤道结合面及芯体所占空间。",
+        "partId": "south",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58"
+      },
+      {
+        "title": "第一半球 · 212 枚石英棱镜",
+        "detail": "213 个孔位中，极点安装一枚锗棱镜。其余每枚都建了圆形端面、侧壁和三个背面。沿各棱线看，棱镜的方位并不相同。",
+        "partId": "north-optics",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9"
+      },
+      {
+        "title": "第二半球 · 210 枚石英棱镜",
+        "detail": "在这半球的第三圈，31 个位置中有三个专用于红外反射器。选中石英组后可辨认其间的空位。",
+        "partId": "south-optics",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9"
+      },
+      {
+        "title": "4 枚锗反射器",
+        "detail": "第一半球的极点有一枚，第二半球第三圈的 1、11、21 号位置各有一枚。可见光下呈暗色，有助于识别球体方位。",
+        "partId": "infrared",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9"
+      },
+      {
+        "title": "圆柱形黄铜芯",
+        "detail": "把较重的材料放进铝壳，保持较小的迎风面积质量比。质心改正还涉及回波脉形，不能直接用球半径代替。",
+        "partId": "core",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58"
+      },
+      {
+        "title": "轴向连接螺柱",
+        "detail": "装配图给出沿两极连线穿过芯体的黄铜连接件。模型按 19.05 mm 公称直径表达，螺纹与压紧件从略。",
+        "partId": "stud",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58"
+      }
+    ],
+    "uncertainties": [
+      "轨道与质量取 ILRS 现行表。历史装配图的总质量 410.9 kg 与 ILRS 条目不同，仅引用该图的结构尺寸。",
+      "孔位与棱镜方位按 1978 年设计资料重建。绕轴角按表 2 中两半球交替、每次增加 47° 再按 120° 周期折回的规律推算。该规律不说明实际安装顺序。",
+      "原图只标注部分配合尺寸。内腔倒角、压环截面、深孔余量和轴端紧固件均为示意，未重建安装耳和螺纹。"
+    ],
+    "sources": [
+      {
+        "title": "NASA NTRS · 角反射器阵列，表 1、表 2 与安装剖面",
+        "url": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9"
+      },
+      {
+        "title": "NASA NTRS · LAGEOS 物理特性与装配图 2",
+        "url": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58"
+      },
+      {
+        "title": "ILRS · LAGEOS-1 与 2 的轨道和质量对照",
+        "url": "https://ilrs.gsfc.nasa.gov/missions/satellite_missions/current_missions/lag1_general.html"
+      },
+      {
+        "title": "NASA NTRS · 角锥规格、折射率及标称二面角",
+        "url": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=8"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "north",
+      "name": "第一半球 · 铝壳",
+      "description": "从赤道附近向极点数，有十圈孔位。第一圈和第二圈各有 32 枚反射器，错开半个角间距，可以装得更密。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "south",
+      "name": "第二半球 · 铝壳",
+      "description": "另一半球保持相同的圈数和各圈纬度绝对值。拆开后可以看见赤道结合面及芯体所占空间。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "north-optics",
+      "name": "第一半球 · 212 枚石英棱镜",
+      "description": "213 个孔位中，极点安装一枚锗棱镜。其余每枚都建了圆形端面、侧壁和三个背面。沿各棱线看，棱镜的方位并不相同。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "south-optics",
+      "name": "第二半球 · 210 枚石英棱镜",
+      "description": "在这半球的第三圈，31 个位置中有三个专用于红外反射器。选中石英组后可辨认其间的空位。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "infrared",
+      "name": "4 枚锗反射器",
+      "description": "第一半球的极点有一枚，第二半球第三圈的 1、11、21 号位置各有一枚。可见光下呈暗色，有助于识别球体方位。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19780017949/downloads/19780017949.pdf#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "core",
+      "name": "圆柱形黄铜芯",
+      "description": "把较重的材料放进铝壳，保持较小的迎风面积质量比。质心改正还涉及回波脉形，不能直接用球半径代替。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "stud",
+      "name": "轴向连接螺柱",
+      "description": "装配图给出沿两极连线穿过芯体的黄铜连接件。模型按 19.05 mm 公称直径表达，螺纹与压紧件从略。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19790015288/downloads/19790015288.pdf#page=58",
+      "evidence": "公开结构"
+    }
+  ]
+}

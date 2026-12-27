@@ -1,20 +1,11 @@
+import './laser-ranging.css'
 import {useEffect, useRef, useState} from 'react';
 import {ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight} from 'lucide-react';
-import {cachedResource} from './cachedResource';
-import {archiveDate, clockTime, closestIndex, rangeKm, readSession, recordSource, rmsMm, snapshotFile, stations} from './slrObservations';
-import type {Dataset, StationId} from './slrObservations';
+import {observations,folder} from './slrData';
+import {archiveDate, clockTime, closestIndex, rangeKm, recordSource, rmsMm, stations} from './slrObservations';
+import type {StationId} from './slrObservations';
 import LaserRangeChart from './LaserRangeChart';
-import {Calibration, folder, LaserSources, PulseWindow, StationComparison, StationPositionCase} from './LaserRangeEvidence';
-
-async function loadRecord(id: StationId | 'simosato-full') {
-  const response = await fetch(folder + snapshotFile(id));
-  if (!response.ok) throw new Error(`无法读取 ${snapshotFile(id)}`);
-  return readSession(await response.text());
-}
-const observations = cachedResource<Dataset>(async () => {
-  const [greenbelt, tsukuba, simosato, full] = await Promise.all([loadRecord('greenbelt'), loadRecord('tsukuba'), loadRecord('simosato'), loadRecord('simosato-full')]);
-  return {normal: {greenbelt, tsukuba, simosato}, full};
-});
+import {Calibration, LaserSources, PulseWindow, StationComparison, StationPositionCase} from './LaserRangeEvidence';
 
 function selectionFromHash() {
   const params = new URLSearchParams(location.hash.split('?')[1]);
@@ -94,6 +85,7 @@ export default function LaserRanging() {
     {station.id === 'simosato' ? <PulseWindow key={point.seconds} point={point} shots={data.full.shots}/> :
       <section className="slr-pulse-invite"><div><small>日本 · 下里测站</small><h3>从一个标准点追到单发回波</h3><p>下里的五个窗口分别收录 2、4、18、29 和 36 次回波。打开第三个窗口，可直接对照同一发射时刻的全速率记录和标准点。</p></div><button onClick={() => select('simosato',2,true)}>检查这 18 次回波 <ArrowDownRight size={16}/></button></section>}
     <StationComparison data={data} open={(id,i) => select(id,i,true)}/>
+    <aside className="lab-observation-note"><div><small>LAGEOS-1 · 光学结构</small><h2>一束光如何返回测站？</h2><p>取球面上一枚 38.1 mm 的棱镜，改变光源方位，沿三个背面跟踪同一束光。</p></div><a href="#/lab?experiment=corner-cube">跟踪光路 <ArrowUpRight size={15}/></a></aside>
     <StationPositionCase/>
     <LaserSources/>
   </article>;

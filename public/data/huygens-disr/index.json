@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "format": "uint24le",
+  "frame": "HUYGENS_PROBE",
+  "toolkit": "CSPICE_N0067",
+  "spiceypy": "8.4.0",
+  "titanRadiiKm": [
+    2575.15,
+    2574.78,
+    2574.47
+  ],
+  "sphereRadiusKm": 2574.8,
+  "bundle": "urn:nasa:pds:hp_disr::1.0",
+  "doi": "10.17189/rx1a-ek51",
+  "credit": "ESA/NASA/JPL/University of Arizona, DISR team, NASA PDS Atmospheres Node",
+  "captures": {
+    "near": {
+      "id": "near",
+      "startUtc": "2005-01-14T11:19:41.960Z",
+      "stopUtc": "2005-01-14T11:19:41.995Z",
+      "nativeSeconds": [
+        7760.9604,
+        7760.9949
+      ],
+      "altitudeKm": 5.3,
+      "predictedKm": 5.96,
+      "exposureMs": 34.5,
+      "azimuthDeg": [
+        305.95,
+        306.18
+      ],
+      "solarAzimuthDeg": [
+        168.97,
+        168.74
+      ],
+      "eastTiltDeg": [
+        0.0,
+        0.0
+      ],
+      "rpm": -1.19,
+      "lampState": "0000",
+      "frames": {
+        "SLI": {
+          "offsetBytes": 0,
+          "band": "SLI",
+          "number": 620,
+          "width": 128,
+          "height": 256,
+          "lid": "urn:nasa:pds:hp_disr:data_raw:image_0620_07761_s_5300_m",
+          "instrument": -150101,
+          "frame": "HUYGENS_DISR_SLI",
+          "boresight": [
+            -0.3338068592338,
+            0.0,
+            0.9426414910922
+          ],
+          "depressionDeg": 19.5,
+          "halfWidthDeg": 12.8,
+          "halfHeightDeg": 25.5,
+          "corners": [
+            [
+              -0.6926926913042,
+              0.2008822312387,
+              0.6926926913042
+            ],
+            [
+              -0.6926926913042,
+              -0.2008822312387,
+              0.6926926913042
+            ],
+            [
+              0.1023976922089,
+              -0.2008822312387,
+              0.9742489629468
+            ],
+            [
+              0.1023976922089,
+              0.2008822312387,
+              0.9742489629468
+            ]
+          ],
+          "min": 1798,
+          "max": 291776,
+          "p01": 141106,
+          "p99": 264496,
+          "missing": 0,
+          "saturated": 0,
+          "excludedRows": [
+            1,
+            256
+          ],
+          "tableUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0620_07761_S_5300_M.TAB",
+          "labelUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0620_07761_S_5300_M.LBL",
+          "xmlUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0620_07761_S_5300_M.xml",
+          "recordBytes": 1030,
+          "tableOffset": 3090,
+          "sha256": "da1664634cd3689a95824efb60559b2b0fcda889cbd90a6ef374ed9122322640"
+        },
+        "MRI": {
+          "offsetBytes": 98304,
+          "band": "MRI",
+          "number": 619,
+          "width": 176,
+          "height": 256,
+          "lid": "urn:nasa:pds:hp_disr:data_raw:image_0619_07761_s_5300_m",
+          "instrument": -150102,
+          "frame": "HUYGENS_DISR_MRI",
+          "boresight": [
+            -0.8571673007021,
+            0.0,
+            0.5150380749101
+          ],
+          "depressionDeg": 59.0,
+          "halfWidthDeg": 10.55,
+          "halfHeightDeg": 15.0,
+          "corners": [
+            [
+              -0.9460749146944,
+              0.1770536580844,
+              0.2712826163708
+            ],
+            [
+              -0.9460749146944,
+              -0.1770536580844,
+              0.2712826163708
+            ],
+            [
+              -0.6836836018231,
+              -0.1770536580844,
+              0.7079750947294
+            ],
+            [
+              -0.6836836018231,
+              0.1770536580844,
+              0.7079750947294
+            ]
+          ],
+          "min": 3144,
+          "max": 164340,
+          "p01": 111280,
+          "p99": 149044,
+          "missing": 0,
+          "saturated": 0,
+          "excludedRows": [
+            1,
+            256
+          ],
+          "tableUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0619_07761_S_5300_M.TAB",
+          "labelUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0619_07761_S_5300_M.LBL",
+          "xmlUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0619_07761_S_5300_M.xml",
+          "recordBytes": 1414,
+          "tableOffset": 4242,
+          "sha256": "b14ec7ee4440adf5aaa0afd746a70f9895d2c640212b4d7934c54ca3eddeadb7"
+        },
+        "HRI": {
+          "offsetBytes": 233472,
+          "band": "HRI",
+          "number": 621,
+          "width": 160,
+          "height": 256,
+          "lid": "urn:nasa:pds:hp_disr:data_raw:image_0621_07761_s_5300_m",
+          "instrument": -150103,
+          "frame": "HUYGENS_DISR_HRI",
+          "boresight": [
+            -0.970295726276,
+            0.0,
+            0.2419218955997
+          ],
+          "depressionDeg": 76.0,
+          "halfWidthDeg": 4.8,
+          "halfHeightDeg": 7.6,
+          "corners": [
+            [
+              -0.9903432841537,
+              0.0829478584407,
+              0.1110847978425
+            ],
+            [
+              -0.9903432841537,
+              -0.0829478584407,
+              0.1110847978425
+            ],
+            [
+              -0.9265723724924,
+              -0.0829478584407,
+              0.3668559544479
+            ],
+            [
+              -0.9265723724924,
+              0.0829478584407,
+              0.3668559544479
+            ]
+          ],
+          "min": 196220,
+          "max": 340428,
+          "p01": 259308,
+          "p99": 274848,
+          "missing": 0,
+          "saturated": 0,
+          "excludedRows": [
+            1,
+            256
+          ],
+          "tableUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0621_07761_S_5300_M.TAB",
+          "labelUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0621_07761_S_5300_M.LBL",
+          "xmlUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0621_07761_S_5300_M.xml",
+          "recordBytes": 1286,
+          "tableOffset": 3858,
+          "sha256": "5348b9ca9d8bb942bd9474709230cbb47c04df8cddac7ab57fe513e837f0465f"
+        }
+      },
+      "bytes": 356352,
+      "sha256": "9209f2a8f902b09443b667d10529eca59851cd9465269b3a7a90f8f13103690a"
+    },
+    "high": {
+      "id": "high",
+      "startUtc": "2005-01-14T10:57:16.380Z",
+      "stopUtc": "2005-01-14T10:57:16.406Z",
+      "nativeSeconds": [
+        6415.3804,
+        6415.4064
+      ],
+      "altitudeKm": 12.672,
+      "predictedKm": 13.949,
+      "exposureMs": 26.0,
+      "azimuthDeg": [
+        265.11,
+        265.36
+      ],
+      "solarAzimuthDeg": [
+        209.63,
+        209.39
+      ],
+      "eastTiltDeg": [
+        -0.1,
+        -0.1
+      ],
+      "rpm": -1.41,
+      "lampState": "0000",
+      "frames": {
+        "SLI": {
+          "offsetBytes": 0,
+          "band": "SLI",
+          "number": 467,
+          "width": 128,
+          "height": 256,
+          "lid": "urn:nasa:pds:hp_disr:data_raw:image_0467_06415_s_013_km",
+          "instrument": -150101,
+          "frame": "HUYGENS_DISR_SLI",
+          "boresight": [
+            -0.3338068592338,
+            0.0,
+            0.9426414910922
+          ],
+          "depressionDeg": 19.5,
+          "halfWidthDeg": 12.8,
+          "halfHeightDeg": 25.5,
+          "corners": [
+            [
+              -0.6926926913042,
+              0.2008822312387,
+              0.6926926913042
+            ],
+            [
+              -0.6926926913042,
+              -0.2008822312387,
+              0.6926926913042
+            ],
+            [
+              0.1023976922089,
+              -0.2008822312387,
+              0.9742489629468
+            ],
+            [
+              0.1023976922089,
+              0.2008822312387,
+              0.9742489629468
+            ]
+          ],
+          "min": 1968,
+          "max": 318811,
+          "p01": 137736,
+          "p99": 286999,
+          "missing": 0,
+          "saturated": 0,
+          "excludedRows": [
+            1,
+            256
+          ],
+          "tableUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0467_06415_S_013_KM.TAB",
+          "labelUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0467_06415_S_013_KM.LBL",
+          "xmlUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0467_06415_S_013_KM.xml",
+          "recordBytes": 1030,
+          "tableOffset": 3090,
+          "sha256": "dfe572e9abe0c35d8ee6dc83c937b97234ddb9b85992c8022f087caa8443c69c"
+        },
+        "MRI": {
+          "offsetBytes": 98304,
+          "band": "MRI",
+          "number": 466,
+          "width": 176,
+          "height": 256,
+          "lid": "urn:nasa:pds:hp_disr:data_raw:image_0466_06415_s_013_km",
+          "instrument": -150102,
+          "frame": "HUYGENS_DISR_MRI",
+          "boresight": [
+            -0.8571673007021,
+            0.0,
+            0.5150380749101
+          ],
+          "depressionDeg": 59.0,
+          "halfWidthDeg": 10.55,
+          "halfHeightDeg": 15.0,
+          "corners": [
+            [
+              -0.9460749146944,
+              0.1770536580844,
+              0.2712826163708
+            ],
+            [
+              -0.9460749146944,
+              -0.1770536580844,
+              0.2712826163708
+            ],
+            [
+              -0.6836836018231,
+              -0.1770536580844,
+              0.7079750947294
+            ],
+            [
+              -0.6836836018231,
+              0.1770536580844,
+              0.7079750947294
+            ]
+          ],
+          "min": 3272,
+          "max": 153522,
+          "p01": 112868,
+          "p99": 141908,
+          "missing": 0,
+          "saturated": 0,
+          "excludedRows": [
+            1,
+            256
+          ],
+          "tableUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0466_06415_S_013_KM.TAB",
+          "labelUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0466_06415_S_013_KM.LBL",
+          "xmlUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0466_06415_S_013_KM.xml",
+          "recordBytes": 1414,
+          "tableOffset": 4242,
+          "sha256": "2a95405c6831b3f13887455a90e8de701fa2626277cc7b5573d455edf361f08e"
+        },
+        "HRI": {
+          "offsetBytes": 233472,
+          "band": "HRI",
+          "number": 468,
+          "width": 160,
+          "height": 256,
+          "lid": "urn:nasa:pds:hp_disr:data_raw:image_0468_06415_s_013_km",
+          "instrument": -150103,
+          "frame": "HUYGENS_DISR_HRI",
+          "boresight": [
+            -0.970295726276,
+            0.0,
+            0.2419218955997
+          ],
+          "depressionDeg": 76.0,
+          "halfWidthDeg": 4.8,
+          "halfHeightDeg": 7.6,
+          "corners": [
+            [
+              -0.9903432841537,
+              0.0829478584407,
+              0.1110847978425
+            ],
+            [
+              -0.9903432841537,
+              -0.0829478584407,
+              0.1110847978425
+            ],
+            [
+              -0.9265723724924,
+              -0.0829478584407,
+              0.3668559544479
+            ],
+            [
+              -0.9265723724924,
+              0.0829478584407,
+              0.3668559544479
+            ]
+          ],
+          "min": 213320,
+          "max": 329120,
+          "p01": 260347,
+          "p99": 278721,
+          "missing": 0,
+          "saturated": 0,
+          "excludedRows": [
+            1,
+            256
+          ],
+          "tableUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0468_06415_S_013_KM.TAB",
+          "labelUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0468_06415_S_013_KM.LBL",
+          "xmlUrl": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0468_06415_S_013_KM.xml",
+          "recordBytes": 1286,
+          "tableOffset": 3858,
+          "sha256": "b2ce0212531ecf493e9219b3da89fdca0d230abbd77dfe34f72c5b00eae90048"
+        }
+      },
+      "bytes": 356352,
+      "sha256": "b0d6f2c9fd0eaf3c507f6992e63f3b30a79aa04ba4009043a11162d0e936a772"
+    }
+  },
+  "inputs": [
+    {
+      "url": "https://spiftp.esac.esa.int/data/SPICE/HUYGENS/kernels/fk/HUYGENS_V02.TF",
+      "bytes": 22436,
+      "sha256": "75d427fafeca67afeead3cb0e0556174c3b6010de8abecfb2dddaed6571c0b2b"
+    },
+    {
+      "url": "https://spiftp.esac.esa.int/data/SPICE/HUYGENS/kernels/ik/HUYGENS_DISR_V02.TI",
+      "bytes": 7838,
+      "sha256": "b3a2aa213463b874fff3b1dfafb575ecf7c88b9784d0874adf6e07548d362eec"
+    },
+    {
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+      "bytes": 131226,
+      "sha256": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0466_06415_S_013_KM.LBL",
+      "bytes": 83992,
+      "sha256": "66cb114e856eb61dd0db52f04560b65fb644d6f20836aa9a7c6d29a027cccac9"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0466_06415_S_013_KM.TAB",
+      "bytes": 366226,
+      "sha256": "f517eb8c3756d1312d4574349ea2f7094b4a72b6ea568687584f6565dfb3adbf"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0466_06415_S_013_KM.xml",
+      "bytes": 76168,
+      "sha256": "fd5bfa3a5c6bd097fe0f1c4ca256736a5c66794168135ee62d65b1f4b2a785f9"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0467_06415_S_013_KM.LBL",
+      "bytes": 63304,
+      "sha256": "94032966cbfab5a734843a5dd81cb682b350ca24e229ef296c0b67c0d5fa86d7"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0467_06415_S_013_KM.TAB",
+      "bytes": 266770,
+      "sha256": "154db6505b29ac7c1902398683e3206d059510a66e07dfe85b7f966223156cb7"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0467_06415_S_013_KM.xml",
+      "bytes": 56776,
+      "sha256": "52554b31af28b937f8348396879b54cd4e4d0566c17b947e759fa2d7493ef51c"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0468_06415_S_013_KM.LBL",
+      "bytes": 77096,
+      "sha256": "93e4b318b51d48c7520583f4a604d15e781914497c540926aa3a3e2dbfa5586d"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0468_06415_S_013_KM.TAB",
+      "bytes": 333074,
+      "sha256": "107a6abcd0ddf9e73823abc7cae8932d16fe69bc603b32f614802e613478c692"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_04XX/IMAGE_0468_06415_S_013_KM.xml",
+      "bytes": 69704,
+      "sha256": "fa4c907701746c67aaea90748900d12598f55e87c281c1e11bbb6840a6232e01"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0619_07761_S_5300_M.LBL",
+      "bytes": 83992,
+      "sha256": "0ddab534878c853a4d5fa4849ea3cb79be7a0f6e3f049413d3b667385f85766c"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0619_07761_S_5300_M.TAB",
+      "bytes": 366226,
+      "sha256": "318ca7ef5838d6633415cb46f6d4573431eb2c8b5bf1e967fd5a9596b9f4a11c"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0619_07761_S_5300_M.xml",
+      "bytes": 76168,
+      "sha256": "7fcc66c91a309853b91888e10cfa0ffd67f555e83d244c26b0d85886e3585f12"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0620_07761_S_5300_M.LBL",
+      "bytes": 63304,
+      "sha256": "97f26f8403e8ab5d97a69bb6b5c9f363d709c0eeef86637170eb70e9d478b60a"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0620_07761_S_5300_M.TAB",
+      "bytes": 266770,
+      "sha256": "ee0b69e19b8a6aa476661e11132526a3ad3ad5f6e64a279c12e8d77fbb60beac"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0620_07761_S_5300_M.xml",
+      "bytes": 56776,
+      "sha256": "b3e09513975ae65a175907b925c1085f6ec1ae31f9c124fdd45c71dd9889bd29"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0621_07761_S_5300_M.LBL",
+      "bytes": 77096,
+      "sha256": "6129ccbc7a4bd6c137b7f70cbbc05ab1d2498cbe041951f894ae03bf0c387024"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0621_07761_S_5300_M.TAB",
+      "bytes": 333074,
+      "sha256": "e3eabb3c2ab9266da2851789a3d1e17dcc5f6aebf32d826d01c6c91356ca0f3f"
+    },
+    {
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0621_07761_S_5300_M.xml",
+      "bytes": 69704,
+      "sha256": "c6da467d5eea74f5560e7690206a70c9574a03f7a2e8caff0a8a5c1407f12df1"
+    }
+  ]
+}

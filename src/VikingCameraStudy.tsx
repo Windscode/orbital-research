@@ -14,13 +14,13 @@ function PixelInspector({frame}: {frame: Frame}) {
   const media = collection.find(item => item.id === frame.mediaId)!;
   const openMedia = useMediaViewer();
   const picture = useRef<HTMLImageElement>(null);
-  const [context, setContext] = useState<CanvasRenderingContext2D | null>(null);
+  const [pixels, setPixels] = useState<Uint8Array | null>(null);
   const [point, setPoint] = useState<Point>(frame.landmarks[0]);
   const [bright, setBright] = useState(false);
   const [failed, setFailed] = useState(false);
   const id = useId();
   const missing = frame.missingColumns.some(column => column === point.x);
-  const dn = context?.getImageData(point.x - 1, point.y - 1, 1, 1).data[0];
+  const dn = pixels?.[(point.y - 1) * frame.width + point.x - 1];
 
   function loadPixels() {
     const image = picture.current;
@@ -31,13 +31,30 @@ function PixelInspector({frame}: {frame: Frame}) {
     const canvas = document.createElement('canvas');
     canvas.width = frame.width;
     canvas.height = frame.height;
-    const pixels = canvas.getContext('2d', {willReadFrequently: true});
-    if (!pixels) {
+    const context = canvas.getContext('2d');
+    if (!context) {
       setFailed(true);
       return;
     }
-    pixels.drawImage(image, 0, 0);
-    setContext(pixels);
+    try {
+      context.drawImage(image, 0, 0);
+      // Read the unfiltered source once. Reject a rescaled, recoloured or
+      // otherwise incompatible raster before reporting any camera codes.
+      const {data} = context.getImageData(0, 0, frame.width, frame.height);
+      const gray = new Uint8Array(frame.width * frame.height);
+      let sum = 0;
+      for (let i = 0; i < gray.length; i++) {
+        const offset = 4 * i, value = data[offset];
+        if (value % 4 || value !== data[offset + 1] || value !== data[offset + 2] ||
+            data[offset + 3] !== 255) throw new Error('影像编码与 EDR 不符');
+        gray[i] = value;
+        sum += value;
+      }
+      if (sum !== frame.checksum) throw new Error('灰度和与 EDR 不符');
+      setPixels(gray);
+    } catch {
+      setFailed(true);
+    }
   }
 
   function pickPoint(event: PointerEvent<HTMLImageElement>) {

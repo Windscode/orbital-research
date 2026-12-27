@@ -1,0 +1,521 @@
+{
+  "doi": "10.3847/PSJ/addbe1",
+  "inputs": [
+    {
+      "name": "s_07858301_rgram.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0785xx/s_07858301_rgram.xml",
+      "bytes": 11290,
+      "sha256": "3f4edfcb56c800331f752068fcf4d41c12819783b501c463f3b6d5717dbbf02c"
+    },
+    {
+      "name": "s_07858301_geom.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0785xx/s_07858301_geom.xml",
+      "bytes": 12042,
+      "sha256": "94e5b228bc2fce7ba4d0054b122f15ab81419bf01c488a2bcc368302a12db82d"
+    },
+    {
+      "name": "s_07858301_rtrn.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0785xx/s_07858301/s_07858301_rtrn.xml",
+      "bytes": 13962,
+      "sha256": "4f182739257756475829a86bb9869f6297837ca426712564281f7011aab55f01"
+    },
+    {
+      "name": "s_07858301_geom.tab",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0785xx/s_07858301_geom.tab",
+      "bytes": 629200,
+      "sha256": "326c751da3730c855bb8407173f871396930c89dbef04724ae9d9e3e46cdcb03"
+    },
+    {
+      "name": "s_07858301_rtrn.csv",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0785xx/s_07858301/s_07858301_rtrn.csv",
+      "bytes": 670186,
+      "sha256": "1b11f2af6b2ec0d259ff1604fc9ffbbc8dc0d181f09168a034a97bc3f19e0141"
+    },
+    {
+      "name": "s_07858301_rgram.img",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0785xx/s_07858301_rgram.img",
+      "bytes": 90604800,
+      "sha256": "74f77de13e504f71d8fe9bc07a7b07d12084e52ebfc4863d9c65052fdf9bf39a"
+    },
+    {
+      "name": "s_07858301_sim.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0785xx/s_07858301/s_07858301_sim.xml",
+      "bytes": 16020,
+      "sha256": "79e28c819aa07fb2570e0d2f3b67e93396d786ff5c4d6f920283add58b780dbb"
+    },
+    {
+      "name": "s_07858301_sim.img",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0785xx/s_07858301/s_07858301_sim.img",
+      "bytes": 271814400,
+      "sha256": "89806ef2a1630f33bae3663b06e75f289e2be350905cc5ceca9dcc5c12b75fe4"
+    },
+    {
+      "name": "s_05725702_rgram.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0572xx/s_05725702_rgram.xml",
+      "bytes": 11290,
+      "sha256": "94e8cb5535b003f59e2cd821345034909c0e05edef575940b6702f36a5016921"
+    },
+    {
+      "name": "s_05725702_geom.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0572xx/s_05725702_geom.xml",
+      "bytes": 12042,
+      "sha256": "4fb86e6ada508924a40733b0c84561a85a83515d18553fdc2fdf05dd0fff59ba"
+    },
+    {
+      "name": "s_05725702_rtrn.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0572xx/s_05725702/s_05725702_rtrn.xml",
+      "bytes": 13658,
+      "sha256": "7d27e31cc6e08725b910803c62c454b6ec329e8b92a86663c26d64325e1d2804"
+    },
+    {
+      "name": "s_05725702_geom.tab",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0572xx/s_05725702_geom.tab",
+      "bytes": 770200,
+      "sha256": "88630ac925d0a14855290cb26587c0b46fcb521838c2e78d1b772f4415b30f04"
+    },
+    {
+      "name": "s_05725702_rtrn.csv",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0572xx/s_05725702/s_05725702_rtrn.csv",
+      "bytes": 820597,
+      "sha256": "0c1407a5df7c5f29f30ab7b8392a6a1a8e93c54f11b1c412c2eacb680d94a85d"
+    },
+    {
+      "name": "s_05725702_rgram.img",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0572xx/s_05725702_rgram.img",
+      "bytes": 110908800,
+      "sha256": "13c9fd99e5a8d36caef30f7a9f9b07bfb6cc288a49d00217af3c4030818f4c26"
+    },
+    {
+      "name": "s_07822602_rgram.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0782xx/s_07822602_rgram.xml",
+      "bytes": 11283,
+      "sha256": "24cf23b58e32d5764d5bd7775e8fabba31499640ce7e496a087e3ea6b40c564d"
+    },
+    {
+      "name": "s_07822602_geom.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0782xx/s_07822602_geom.xml",
+      "bytes": 12035,
+      "sha256": "fedcb66c593052c90ae85c1671f06d95cb6edc51e4b5eef3dad2cf32cd7cba63"
+    },
+    {
+      "name": "s_07822602_rtrn.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0782xx/s_07822602/s_07822602_rtrn.xml",
+      "bytes": 13955,
+      "sha256": "34db1a3a745b2b7e2123344eb55f60169bc30025e1dd945671cc0b86d8fc29b1"
+    },
+    {
+      "name": "s_07822602_geom.tab",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0782xx/s_07822602_geom.tab",
+      "bytes": 452000,
+      "sha256": "0d33dcfde5d66f6cba6e1a5bd591e74e833022f0eb43156387f660896227b711"
+    },
+    {
+      "name": "s_07822602_rtrn.csv",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0782xx/s_07822602/s_07822602_rtrn.csv",
+      "bytes": 480122,
+      "sha256": "ac6c60b0dae45450c110f8186858b8c0734ab9e1e30736230a53063763d2e183"
+    },
+    {
+      "name": "s_07822602_rgram.img",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0782xx/s_07822602_rgram.img",
+      "bytes": 65088000,
+      "sha256": "b4421834528f30efb11fb21a65a4da7dcfaf3f4fd05e3502800c9eb9c633911a"
+    },
+    {
+      "name": "s_02028301_rgram.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0202xx/s_02028301_rgram.xml",
+      "bytes": 11290,
+      "sha256": "5c0cab21b24f357596d5c179c3fac30f4ffc2e1ce97d055d709f502b18ae1e63"
+    },
+    {
+      "name": "s_02028301_geom.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0202xx/s_02028301_geom.xml",
+      "bytes": 12042,
+      "sha256": "f000dee2f46a3bacb2808a4c5a0c2ae2e9ad3cc65383b5f5d2967b51536a5b16"
+    },
+    {
+      "name": "s_02028301_rtrn.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0202xx/s_02028301/s_02028301_rtrn.xml",
+      "bytes": 13658,
+      "sha256": "b8999801dca6e38422f836c79cb4f73433326aeedb6d5d24da8b7e246fc66c1c"
+    },
+    {
+      "name": "s_02028301_geom.tab",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0202xx/s_02028301_geom.tab",
+      "bytes": 743600,
+      "sha256": "701b3a99ec207e570a8c62215c4ebf69c5b54f1af04bd61546568d90bf7f2f1c"
+    },
+    {
+      "name": "s_02028301_rtrn.csv",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0202xx/s_02028301/s_02028301_rtrn.csv",
+      "bytes": 794557,
+      "sha256": "a5b673929d954ffd1a3299b072a03bf7741f6b3674f91e9fc6100e772ae30d5c"
+    },
+    {
+      "name": "s_02028301_rgram.img",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0202xx/s_02028301_rgram.img",
+      "bytes": 107078400,
+      "sha256": "b0563dddd2e9f42d085b9c39bc520552393c651d916ba5141708800c305aee20"
+    },
+    {
+      "name": "s_08020401_rgram.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0802xx/s_08020401_rgram.xml",
+      "bytes": 11283,
+      "sha256": "70b6659e50a941dbbfb18a7b6d9065b5eb9005941f34df46ac442c24098c5f0c"
+    },
+    {
+      "name": "s_08020401_geom.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0802xx/s_08020401_geom.xml",
+      "bytes": 12035,
+      "sha256": "9e19806507d0a700b366c019e1543f6b8656ab7350fc3ad51a82db2a244090ea"
+    },
+    {
+      "name": "s_08020401_rtrn.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0802xx/s_08020401/s_08020401_rtrn.xml",
+      "bytes": 13651,
+      "sha256": "04eff43e23b7c796af94cc927a05760aa55496f327901acac5baf4ad9da934d0"
+    },
+    {
+      "name": "s_08020401_geom.tab",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0802xx/s_08020401_geom.tab",
+      "bytes": 288000,
+      "sha256": "8380c95f57ce186e610403b23a9d5130a562d6ca629403fc1d0ca68b6b8f9fae"
+    },
+    {
+      "name": "s_08020401_rtrn.csv",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0802xx/s_08020401/s_08020401_rtrn.csv",
+      "bytes": 304642,
+      "sha256": "f727943a4f5a50014d443c8d1805296da48e78b8048910df4adbc7ccb968be15"
+    },
+    {
+      "name": "s_08020401_rgram.img",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0802xx/s_08020401_rgram.img",
+      "bytes": 41472000,
+      "sha256": "163762b2a318269e6d34f671a0bbc374c2e93558f9e0f646007de767f6baad40"
+    },
+    {
+      "name": "s_07787101_rgram.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0778xx/s_07787101_rgram.xml",
+      "bytes": 11284,
+      "sha256": "6d8061c22c0b643a4015a1c6864175b05759d3946f4cf37a881475740888e67b"
+    },
+    {
+      "name": "s_07787101_geom.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0778xx/s_07787101_geom.xml",
+      "bytes": 12036,
+      "sha256": "998a5a01dea5f8c00140830147d132788ba9b2f147aab59e2abdfd549a6a7c13"
+    },
+    {
+      "name": "s_07787101_rtrn.xml",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0778xx/s_07787101/s_07787101_rtrn.xml",
+      "bytes": 13956,
+      "sha256": "0d1fbb07385924ed86420617a731fd30a28dfd7cdc2ef6a143dfdbd9e6640d79"
+    },
+    {
+      "name": "s_07787101_geom.tab",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/geom/s_0778xx/s_07787101_geom.tab",
+      "bytes": 191400,
+      "sha256": "698f543e1d92b177accdc68c938c19355c854ed0aca2229b052dd67f87cffb2c"
+    },
+    {
+      "name": "s_07787101_rtrn.csv",
+      "url": "https://pds-geosciences.wustl.edu/mro/urn-nasa-pds-mro_sharad_simulations/data/s_0778xx/s_07787101/s_07787101_rtrn.csv",
+      "bytes": 205312,
+      "sha256": "736357fc7443fd66d4d7dd36cf5f9815bf53b95d18006003bb0a09fa50a37400"
+    },
+    {
+      "name": "s_07787101_rgram.img",
+      "url": "https://pds-geosciences.wustl.edu/mro/mro-m-sharad-5-radargram-v2/mrosh_2101/data/rgram/s_0778xx/s_07787101_rgram.img",
+      "bytes": 27561600,
+      "sha256": "9e7a415634d1ff26b1055e8233dbfb65f7c246cf7262136efbb5727ced205949"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "study.json",
+      "bytes": 10933,
+      "sha256": "d1d5601046767eacbc512b7683e5a84941bd3fbeb88caa99482b04f8235981b9"
+    },
+    {
+      "name": "traces.bin",
+      "bytes": 956396,
+      "sha256": "eaaf4ed736f53bd6f2a6d55d630cc55f666fe00a833bbcb80fdb85edd8e26bda"
+    },
+    {
+      "name": "radar.webp",
+      "bytes": 1126170,
+      "sha256": "b19f52bab355492f146afd2335891eb68cb0102dbddd1048467550df6e230212"
+    },
+    {
+      "name": "clutter.webp",
+      "bytes": 166044,
+      "sha256": "954dabffa1d8c325f474fbca1e3788d399caa850306a9b6598ef37b15bd31e5a"
+    },
+    {
+      "name": "zero.webp",
+      "bytes": 1081220,
+      "sha256": "bc461d218a3c12c3edd3e71fb16b11bd2a18c46bf4bcdf917993b9a336cf23b5"
+    },
+    {
+      "name": "moderate.webp",
+      "bytes": 671074,
+      "sha256": "78ac44c0563c0bf8e0ca073ba1d0fb37e1b60042811e7079563156a88a9ed3f9"
+    },
+    {
+      "name": "profiles/000.bin",
+      "bytes": 227502,
+      "sha256": "c5ca17b38ef1aa48d6d88dbc21104342321a0c3f1f93f835f8abbdc2afeea1d1"
+    },
+    {
+      "name": "profiles/001.bin",
+      "bytes": 232703,
+      "sha256": "b821e73c1f4463d296859657faa5455daefe70b33a69ec677f123f30b3516e77"
+    },
+    {
+      "name": "profiles/002.bin",
+      "bytes": 236762,
+      "sha256": "174d32522198467bb79cd58a165a747bd7652c7befc549ebc0e2ee3d00ee5cfa"
+    },
+    {
+      "name": "profiles/003.bin",
+      "bytes": 238058,
+      "sha256": "1f026c408f60efe73275b57245bcdb266387d2e79aaca8d06aa988ef6eb81b60"
+    },
+    {
+      "name": "profiles/004.bin",
+      "bytes": 239387,
+      "sha256": "d18250e07044dfeb0439e63ebc0efe7cd166c2cea1869650a74465d1b3f3d982"
+    },
+    {
+      "name": "profiles/005.bin",
+      "bytes": 238257,
+      "sha256": "d97415d7ba3edbb3e3f21d47e5ff0314bc796e6ee470e98f2f2458815c840ab0"
+    },
+    {
+      "name": "profiles/006.bin",
+      "bytes": 236468,
+      "sha256": "0f136a03fb1a0e410466b5d3b2e15889334dbe3284b26c4b08be3d31e43186fc"
+    },
+    {
+      "name": "profiles/007.bin",
+      "bytes": 238911,
+      "sha256": "b894f4bf0c3a5619c0a422963d33dc915aeb64b2cfe9f977e5e9cff37f30a793"
+    },
+    {
+      "name": "profiles/008.bin",
+      "bytes": 240057,
+      "sha256": "614564e520134b48e56bd482a118a2a843a2bcb33a3c6668b16f4ff7036bf3f1"
+    },
+    {
+      "name": "profiles/009.bin",
+      "bytes": 238698,
+      "sha256": "b4b624d5a648a11cf35a925b4f5ec0266c3e16c709e5286c043675723e3ded10"
+    },
+    {
+      "name": "profiles/010.bin",
+      "bytes": 236969,
+      "sha256": "e2ac6f5b6b67ddbe1fc05d08e286966425cf494b0eafbeed6ffbbd6d50ad702b"
+    },
+    {
+      "name": "profiles/011.bin",
+      "bytes": 236892,
+      "sha256": "488932aec6d8d80c9509c249f35513b33e7caba1346978b6fbfe7ae8322f63b7"
+    },
+    {
+      "name": "profiles/012.bin",
+      "bytes": 244755,
+      "sha256": "e7a1cbd8a3bdafdf7c630bb450dc758e240f4a4105bc153f37ab9cea2285b51a"
+    },
+    {
+      "name": "profiles/013.bin",
+      "bytes": 236631,
+      "sha256": "b5c087cb139da01303e4ed0e4749f990f1740fc1d250326ea01fe8c40a89b912"
+    },
+    {
+      "name": "profiles/014.bin",
+      "bytes": 243135,
+      "sha256": "afe416a81318deb165c696b15c1a323b42b551f9828eb69cf16125ee1e916fe9"
+    },
+    {
+      "name": "profiles/015.bin",
+      "bytes": 248606,
+      "sha256": "6261abf83ff7b27882bfaff0e7b0ebf12bc1ad7fc21cbb85a1f742247298dcbc"
+    },
+    {
+      "name": "profiles/016.bin",
+      "bytes": 239850,
+      "sha256": "04e1472d0988941dd0cf7fd2b157e484724fcb8f05a13aa4599cffc679d3bab8"
+    },
+    {
+      "name": "profiles/017.bin",
+      "bytes": 239493,
+      "sha256": "64e3c1bcc593c0cd80425833441222089e60bd79c89293d36ad66a6bc6bdf990"
+    },
+    {
+      "name": "profiles/018.bin",
+      "bytes": 245712,
+      "sha256": "c162c9b42feddfe7aef06c5472edb83c0f6c24efdd5de372177344683ad71706"
+    },
+    {
+      "name": "profiles/019.bin",
+      "bytes": 250299,
+      "sha256": "9122581ecc67c9abca957614ec8ece01e6b7e4632d5f5ecf1b5acfd3810cfb5e"
+    },
+    {
+      "name": "profiles/020.bin",
+      "bytes": 253071,
+      "sha256": "d30f92f7cb28ca0f9dd56b0c49e3c0da2775065cb2b864308353e960df771121"
+    },
+    {
+      "name": "profiles/021.bin",
+      "bytes": 251996,
+      "sha256": "49393b1bf516fb08078db2ba662692ea8a8268b67cdec26cb8486785028f941c"
+    },
+    {
+      "name": "profiles/022.bin",
+      "bytes": 256670,
+      "sha256": "db38fb0df2605d1672ae1ae672f508f6ee70ce017a2a27323807e59931780ed9"
+    },
+    {
+      "name": "profiles/023.bin",
+      "bytes": 248913,
+      "sha256": "54fd59647ec0e4e04b27a95f4cb4ccd75136ee67c71cff3d5e57ea3b69b058f8"
+    },
+    {
+      "name": "profiles/024.bin",
+      "bytes": 254690,
+      "sha256": "9badfac42839638413feea78c66c63f5ce72e094900f676cca5eca0b0c662f64"
+    },
+    {
+      "name": "profiles/025.bin",
+      "bytes": 259422,
+      "sha256": "500fe56d9cd443d3be0321a6e043498a254f6023135d6d5bdb9807071456a5e5"
+    },
+    {
+      "name": "profiles/026.bin",
+      "bytes": 255860,
+      "sha256": "84720b231912564130945888f63f9e9076f71bca8759af697a02870343b48db0"
+    },
+    {
+      "name": "profiles/027.bin",
+      "bytes": 259275,
+      "sha256": "699ccdc923172f39cabe161f9ff86f5ad020eb1e34c9b96a14b82e48aa29a64b"
+    },
+    {
+      "name": "profiles/028.bin",
+      "bytes": 253350,
+      "sha256": "84a510be26e5dde138e99826041f742615929f176e1975d88c2f46dd3b3b701f"
+    },
+    {
+      "name": "profiles/029.bin",
+      "bytes": 255703,
+      "sha256": "78a62275a980b6a71b4ddd7ae93ef19cec13d274244d8a56e0739332157cdeb9"
+    },
+    {
+      "name": "profiles/030.bin",
+      "bytes": 266183,
+      "sha256": "84bd317576ea5ca5f17cf4068e8f4ba6b097256ec24bbadddba648dcd4287d3c"
+    },
+    {
+      "name": "profiles/031.bin",
+      "bytes": 266932,
+      "sha256": "0e29aa85edf2c962b8419e4d55a1a99ea08094bdf9f4fcb572bc4de91bb28a02"
+    },
+    {
+      "name": "profiles/032.bin",
+      "bytes": 260982,
+      "sha256": "17bd2a4bc67c3e7cffa86c3616850badeaad4403e750057e93f6b210f775fd14"
+    },
+    {
+      "name": "profiles/033.bin",
+      "bytes": 254128,
+      "sha256": "2c099e21506499b57ea58a7cd209ed6b39614561d1c9576fcf980512328b0d11"
+    },
+    {
+      "name": "profiles/034.bin",
+      "bytes": 247999,
+      "sha256": "205d09df9376ff4f3bf9d41b3c93abafa1b9e9e9097bc0684947b4e6b56e67cf"
+    },
+    {
+      "name": "profiles/035.bin",
+      "bytes": 254733,
+      "sha256": "b6ca32a2b043b8d4aafdf624e4a14f5fd5653d63132f0d5d371617856973a025"
+    },
+    {
+      "name": "profiles/036.bin",
+      "bytes": 258407,
+      "sha256": "35ab41a4bd75e18b8f94316ac59b602bf4dfeaa9db2606eb861e7db34aabb609"
+    },
+    {
+      "name": "profiles/037.bin",
+      "bytes": 262785,
+      "sha256": "ac7ca50a7a0d832da1c467682274173a50e6054dc616ba113d5ddb140a2092fe"
+    },
+    {
+      "name": "profiles/038.bin",
+      "bytes": 262717,
+      "sha256": "edc85e78eff65183bec7f32fc3f1b8e726ad2d680416fe3e3daaa3d22334a668"
+    },
+    {
+      "name": "profiles/039.bin",
+      "bytes": 267092,
+      "sha256": "0c113e92edf9bd6128e532cd7348956a766687b0b30f667ba8ed3f246f776314"
+    },
+    {
+      "name": "profiles/040.bin",
+      "bytes": 262238,
+      "sha256": "e60c29396d142381c5ec148ef2fd1fae029456b8464621b49a6c691e39822a90"
+    },
+    {
+      "name": "profiles/041.bin",
+      "bytes": 262296,
+      "sha256": "cebe2e6db13e3f5729a08640dcf5d079c3f8fd1047b86a280fd4382b51f334a4"
+    },
+    {
+      "name": "profiles/042.bin",
+      "bytes": 255335,
+      "sha256": "25a199ec5b4856867fb9c5ecd3c6bc9fddef6f58ff167a9edc67accca497fc4f"
+    },
+    {
+      "name": "profiles/043.bin",
+      "bytes": 258305,
+      "sha256": "2652f3deaaa24d3b8f459296394d64e907f09e11b0954f3609e28b1c630bea68"
+    },
+    {
+      "name": "profiles/044.bin",
+      "bytes": 254435,
+      "sha256": "66dc4aa6183014ab822c409f7b7db42733118ab9c1302f596c29408b528f72dd"
+    },
+    {
+      "name": "profiles/045.bin",
+      "bytes": 255772,
+      "sha256": "22680d60508823f2c4335639dff7a978065157383818bc28374fc248026850b5"
+    },
+    {
+      "name": "profiles/046.bin",
+      "bytes": 261558,
+      "sha256": "3b16d4bf8bde61171ce9eb314b66e7df6eaa1e21c5ad2a2bbfb5d789150a5477"
+    },
+    {
+      "name": "profiles/047.bin",
+      "bytes": 257365,
+      "sha256": "fdf21bbc82451d7cfa79940278ac4b750daa658fc919e9fe1ce5d8f8cb04237c"
+    },
+    {
+      "name": "profiles/048.bin",
+      "bytes": 257572,
+      "sha256": "2fcedc3df0cc4cefb6e9b10dc9d20e80272dd875b88243484aa92a0c90615328"
+    },
+    {
+      "name": "profiles/049.bin",
+      "bytes": 39319,
+      "sha256": "faede3118836b559eeb995e92bd14960d6504f7740b7cf5f360cc9c9a631dff9"
+    }
+  ],
+  "credit": "NASA PDS Geosciences Node / MRO SHARAD / Campbell et al. (2024) / Christoffersen et al. (2021)",
+  "versions": {
+    "numpy": "2.5.2",
+    "pillow": "12.3.0",
+    "zlib": "1.3.1.zlib-ng"
+  }
+}

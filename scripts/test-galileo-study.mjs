@@ -19,7 +19,7 @@ for(const [channel,file] of [['pressure','d04p1.tab'],['temperature','d05t1.tab'
   for(const si of [true,false]){
    const got=summarizeObservations(observations(data,channel,si).slice(start-1,end));
    const args=['public/repro/galileo_asi_reference.py',root+file,'--channel',channel,'--start',String(start),'--end',String(end),...(si?[]:['--alternate-unit'])];
-   const reference=JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',args,{encoding:'utf8'}));
+   const reference=JSON.parse(execFileSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),args,{encoding:'utf8'}));
    for(const key of ['count','duration','delta','endpointRate','timeMean','sampleMean','min','max','minInterval','maxInterval'])near(got[key],reference.summary[key]);
    assert.deepEqual(got.first,reference.summary.first);assert.deepEqual(got.last,reference.summary.last);
   }

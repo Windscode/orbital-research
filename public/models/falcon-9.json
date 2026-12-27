@@ -5,47 +5,51 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "falcon-9",
-    "configuration": "Falcon 9 Block 5 · 标准整流罩 · 支腿与栅格舵收拢示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Falcon 9 Block 5 · 标准整流罩 · 一级回收构型",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "按照细长双级箭体重做轮廓，区分黑色级间段与直径更大的整流罩。",
-      "一级九机按中央一台、外围八台组织；二级增加单台真空喷管。",
-      "增加收拢支腿、栅格舵格栅、两级贮箱与航电环。"
+      "按用户指南将两级箭体直径统一到 3.66 m，喷管出口至罩尖为 70 m。",
+      "根据图 2-1 区分黑色级间段与二级箭体，真空喷管伸入级间。",
+      "调开外圈八个喷口，为四面栅格舵和四条收拢支腿增加铰接点。"
     ],
     "features": [
       {
-        "title": "标准整流罩",
-        "detail": "采用 5.2 m 外径、13.2 m 总高的公开包络；下部过渡与弧形头部按示意曲面构造。它不是延长整流罩，也不是 Dragon 构型。",
+        "title": "标准罩的尺寸基准",
+        "detail": "整流罩高 13.2 m，外径 5.2 m。按 70 m 总高往下量，罩体从距发动机出口约 56.8 m 处开始。",
         "partId": "fairing",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "两级推进布局",
-        "detail": "区分一级九台 Merlin 与二级单台真空发动机。发动机安装空间、外管路及喷管形状为观察功能而简化。",
+        "title": "九台与一台",
+        "detail": "从箭底看，一台 Merlin 居中，另外八台围成一圈。选择二级可以看到单台真空型 Merlin 的大喷管。",
         "partId": "engine",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "回收附件",
-        "detail": "显示一级四条收拢支腿及四面收拢栅格舵；这张装配图不把着陆展开状态与在箭整流罩混在一起。",
-        "partId": "legs",
+        "title": "黑色级间段",
+        "detail": "指南图 2-1 把黑色筒段画在一级液氧箱前方。分离面在筒段前端，筒内给二级真空喷管留出空间。",
+        "partId": "stage-1",
         "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
       },
       {
-        "title": "贮箱与级间段",
-        "detail": "剖切后可分别识别两级推进剂容器。颜色只用于辨认，液位、隔板位置与容积不能从网格反推。",
-        "partId": "tank",
-        "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+        "title": "发射姿态的回收附件",
+        "detail": "四条支腿贴在尾段，四面栅格舵收在一级上端附近。载荷整流罩仍在箭上。",
+        "partId": "legs",
+        "sourceUrl": "https://www.spacex.com/vehicles/falcon-9/"
       }
     ],
     "uncertainties": [
-      "几何沿用档案 70 m 高度与 3.7 m 芯级直径，级间段、喷管和贮箱纵向位置没有逐项图纸约束。",
-      "网格表现标准运载构型；任务特定的整流罩、热防护、回收方案和载荷需要另建版本。"
+      "第一级关机前的推进剂余量受任务与回收策略影响，图中贮箱只表示分舱。",
+      "级间位置依据厂商示意图估算。罩体外径包含结构厚度，不能当作载荷净空。"
     ],
     "sources": [
       {
-        "title": "SpaceX · Falcon User's Guide，2025-05-09；§2、§4.1",
+        "title": "SpaceX · Falcon User's Guide（文件版 2025-05-09）",
         "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+      },
+      {
+        "title": "SpaceX · Falcon 9 公开规格",
+        "url": "https://www.spacex.com/vehicles/falcon-9/"
       }
     ]
   },
@@ -53,9 +57,9 @@
     {
       "id": "fairing",
       "name": "整流罩",
-      "description": "保护载荷穿越大气层；内部可用包络见用户指南。",
+      "description": "标准罩从锥形过渡段底部量起，高 13.2 m，外径 5.2 m。载荷可用范围另查用户指南。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/falcon-9/"
+      "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
     },
     {
       "id": "stage-1",
@@ -67,9 +71,9 @@
     {
       "id": "stage-2",
       "name": "二级箭体",
-      "description": "单台真空优化Merlin执行入轨与后续机动。",
+      "description": "二级的一台真空型 Merlin 伸入黑色级间段，分离面位于级间段前端。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/falcon-9/"
+      "sourceUrl": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
     },
     {
       "id": "engine",

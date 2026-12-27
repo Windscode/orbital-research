@@ -1,8 +1,122 @@
 # 轨研 ORBITAL
 
-个人航天仿真研究网站。整理建模方法、工程工具、公开任务资料，并记录 AerospaceSimUE 项目的架构、实现与验证范围。
+个人航天仿真研究站。用任务团队公开的观测、轨迹、图纸和实验记录，检验一个工程判断。
 
-[在线研究站](https://windscode.github.io/orbital-research/) · [源代码](https://github.com/Windscode/orbital-research) · v25.0.0 · 2026-12-03
+[进入研究站](https://windscode.github.io/orbital-research/) · [按问题选专题](https://windscode.github.io/orbital-research/#/research) · [本版验收](docs/V26_ACCEPTANCE.md) · [源码](https://github.com/Windscode/orbital-research) · v26.0.0 · 2026-12-27
+
+## 从一次测量开始
+
+| 问题 | 在浏览器里试一次 | 数据与方法 |
+| --- | --- | --- |
+| 月球背面飞行的 LRO，先见太阳还是先见地球？ | [定位到遮挡附近](https://windscode.github.io/orbital-research/#/lab?experiment=lro&t=2310)，改变球面半径。记录太阳、地球分别露出的时刻。 | [LRO 重建星历与地形](public/repro/lro_pass.py) |
+| 为什么三次观测的拟合残差很小，还是量不准距离？ | [选中露西号飞离时的三次曝光](https://windscode.github.io/orbital-research/#/research?view=lucy&section=stereo&ids=3682,3685,3694&pick=3694)，把最后一幅的卫星中心移动一个像素，再用九幅做同一次扰动。 | [交会、曝光与相机指向](docs/LUCY_V26.md) |
+| 韦布调镜以后，星光去哪了？ | [比较两幅实测波前](https://windscode.github.io/orbital-research/#/lab?experiment=webb)，先固定测光半径改变波长，再单独替换一片主镜的数据。 | [光程差、衍射与几何光路](docs/WEBB_V26.md) |
+| 采样接触前，两张照片里能找到同一块石头吗？ | [选择一个局部窗口](https://windscode.github.io/orbital-research/#/research?view=bennu&section=pairs&pair=69&patch=22)，检查匹配度。改用接触后的帧，寻找失效的对应关系。 | [相机、形状模型与惯性测量](docs/BENNU_V26.md) |
+| 火箭总高和直径能说明助推器的安装方式吗？ | [把长征五号和阿丽亚娜 6 放在同一标尺上](https://windscode.github.io/orbital-research/#/vehicles?exhibit=scale&axis=height&pair=long-march-5,ariane-6&level=1&cut=1)，沿箭体移动截面，核对芯级和助推器。 | [尺寸口径与几何校核](docs/LAUNCHER_REVIEW_V26.md) |
+| 数据采到了，为什么地面没有收到？ | [重放一次合成过站](https://windscode.github.io/orbital-research/#/lab?experiment=relay&case=pass)，改变站高与码率，逐帧查通视、排队和实际接收量。 | [AerospaceSimUE 公开技术解读](https://windscode.github.io/orbital-research/#/project?section=architecture-study) |
+
+这些链接保留了观测、时刻或实验条件。专题内的文件表和复算说明给出输入版本、坐标约定与误差来源。阅读记录和笔记保存在设备上。
+
+[历史专题复核](docs/STUDY_REVIEW_V26.md) · [知识笔记审校](docs/KNOWLEDGE_REVIEW_V26.md) · [研究情报审校](docs/BRIEFING_REVIEW_V26.md) · [既有实验检查](docs/LEGACY_LAB_REVIEW_V26.md) · [资料署名](THIRD_PARTY_NOTICES.md)
+
+## 内容与功能
+
+| 模块 | 当前内容 |
+| --- | --- |
+| 知识库 | 71 篇笔记、71 个图谱节点、268 条关系、27 条学习路线。按问题检索笔记，可从正文定位到图谱 |
+| 工具与数据 | 131 项工程软件、数据服务与开放档案。37 份工程实例，51 项工具标注公开应用依据，另有原生文件、工具对比与输出图版 |
+| 研究情报 | 49 条技术分析，80 个维护来源，覆盖机构、企业、论文、软件数据与专业媒体。支持来源关注、筛选、关联与提案 |
+| 飞行器档案 | 76 型历史与现代任务选编，公开参数、系统说明、参数推断与不确定性 |
+| 三维结构 | 76 件可拆 GLB 配有预览和构型记录，结构特征关联部件与来源。支持正交观察、三向剖切、部件隐藏、隔离、拆分与视图导出。另有 NASA 馆藏原件 73 份与 ESA 官方外部构型文件 44 件。三类资料按任务归并为 143 组 |
+| 影像图鉴 | 105 幅图，包括 80 幅实拍或任务发布图、7 幅官方示意、4 幅观测数据图、12 幅技术图解和 2 幅生成概念图 |
+| 个人项目 | 由时间、几何、热量与接收四个问题进入架构。另有销孔承压试验的双分支曲线、四次求解和光学标距。FloWave 摆架六次振荡与两档实体网格的惯量对照。三代板卡归档的 36 路端点与 22 路区间能量对读、11 个可定位测点。七件材料温度场的六次历史运行、装配输入摘要错配与可下载样本。另有 6 个架构层、7 个流程步骤、9 个技术专题、5 个场景、35 条实现说明、6 组历史验证记录；材料来源与自由伸长计算、完整装配载入、双温场换热、完整液体场和接触专题 |
+| 交互实验室 | 12 项实验，包括月背遮挡、火星亮温、韦布波前、角锥反射、在轨补加与中继接收。三座 ILRS 测站的 22 个标准点与下里站 89 次单发记录。旅行者 1 号几何距离与接收光行时的 13 组地心星历，另有六种轨道预设、六参数编辑、NASA 地球纹理、三维传播与地面轨迹；霍曼升轨与平面变化预算；一阶 J₂ 漂移示意；Euler / RK4 / Verlet 误差与收敛验证 |
+| 研究方案 | 5 组实施方案、20 项人工检查步骤；关联知识、工具与任务档案 |
+| 任务与系统专题 | SOHO 恢复事件、地面热模型与五份 EIT 文件。Apollo 11 的五次程序告警，逐次对照 NASA 报告、地空通话与 MIT 工程备忘录。Europa Clipper：三个科学问题、九种仪器与无线电科学、四项工程取舍、六个任务节点、三类现有资料；27 项来源及任务图版 |
+| 公开数据研究 | Landsat 7 的两块五波段原网格窗口、Swift XRT 两份 FITS 的事件与光变。另有 Galileo ASI：829 行压力/温度、实际采样时间、单位转换与选区统计；NACA 0012 三工况共 1539 个压力点、逐面元积分与采样敏感性；MRO 289 个 Horizons 状态、轨道投影与数值误差；均提供原文件、校验清单和独立 Python 复算 |
+| 文章内计算 | 五观测加权最小二乘；NASA 三网格 GCI；两自由度模态截断反例；Apollo 11 两舱质量、重心和惯量重构 |
+| 计算算例 | 两热容换热、单面辐射、Sputnik 质量分布；解析对照、稳定性、功率预算、惯性张量、JSON/CSV 和独立 Python 复算 |
+| 研究路线 | 6 个跨学科问题，18 个模型层级、24 个研究步骤、131 项跨目录引用；真实任务影像、输入检查、验收条件与资料包导出 |
+| 阅读工作台 | 53 个跨栏目研究案例、6 组连读指引、按材料找资料、全站搜索、深链接、章节目录、字号切换、书签、笔记、已读状态与本地备份恢复 |
+
+首页使用真实任务影像。阅读页面采用浅色背景，图谱、轨道与三维工作区采用深色背景。页面适配手机、平板和桌面；内容目录、数值实验、项目深度页与 Three.js 按需加载。
+
+## 本地运行
+
+开发与构建需要 Node.js 22 和 npm。测试还需要 Python 3。可设置 PYTHON 指向本机解释器。离线回归使用已保存的样本。重新获取原始观测与 SPICE 核时，按各专题说明另外安装科学计算依赖并预留缓存空间。
+
+~~~bash
+npm ci
+npm run dev
+~~~
+
+访问 http://127.0.0.1:5173/ 。Windows 可运行 Start-Orbital.cmd；按 Ctrl+C 停止服务。
+
+~~~bash
+npm test
+npm run build
+npm run check:bundle
+npm run preview
+~~~
+
+构建产物位于 dist/；预览地址 http://127.0.0.1:4173/ 。Vite 使用相对 base，静态图片、字体、延迟模块、Worker 和 GLB 均支持 GitHub Pages 的项目子目录。页面路由使用 hash，无需服务器重写。
+
+## 部署
+
+main 分支每次推送后，GitHub Actions 依次安装锁定依赖、运行检查、构建、检查入口体积，并发布 dist/ 到 GitHub Pages。工作流位于 .github/workflows/pages.yml，Pages 来源设为 GitHub Actions。需要重新运行时，可使用 Actions 的手动触发入口。
+
+Pages 只部署静态网站，没有服务器、账户或数据库。书签与研究笔记保存在当前浏览器；本地开发站与公开站属于不同来源，迁移记录时使用知识库中的导出与恢复功能。
+
+## 数据与源码组织
+
+- src/：React / TypeScript 界面、Three.js 几何、阅读状态、搜索与数值计算。
+- research/learning.json、knowledge-graph.json：知识内容与依赖图谱。
+- research/library.json：工具与数据选型条目。
+- research/vehicles.json、briefings.json：任务档案与研究情报。
+- research/intelligence-sources-v9.json、intelligence-maintenance-v9.json：共享来源库、搜集模板、纳入条件及更新记录。
+- research/orbital-lab-v9.json：轨道实验公式、独立基准、坐标约定与 11 项原始资料。
+- research/orbit-imagery-v9.json：NASA 地球底图的来源、署名、处理与映射记录。
+- research/model-research-v8.json：56 型构型核对、结构特征与近似范围；其来源分组记录同时保留。
+- research/project-deep-dive.json：AerospaceSimUE 深度审查及相对路径证据索引。
+- research/project-deep-dive-sources.json：源码读取范围及证据等级。
+- research/project-reassessment-v10.json：本轮源码复核、案例、验证矩阵与历史记录的修订依据。
+- research/research-dossiers-v10.json：六个跨学科研究专题、来源候选与调查结论。
+- research/content-additions-v10.json：知识和工具扩充的完整来源核查记录。
+- research/media-*.json：逐图说明、来源、署名与使用条件。
+- research/*review*.json、source-availability*.json：不同轮次的核查记录；较早记录是历史快照。
+- public/data/ 和 public/repro/ 保存观测裁窗、读数、清单与复算程序。
+- research/project-public-review-v26.json 记录个人项目的公开范围和复核方法。
+- public/images/、public/fonts/、public/models/：离线资源、字体许可、GLB、模型来源 JSON 与 WebP 预览。
+- scripts/：内容契约、图谱、数值、模型、导航、恢复和构建体积检查。
+
+更改目录数据后，dev、test 和 build 的前置步骤会自动更新首页子集。更改模型或部件资料后，重新导出并运行相应回归。下面以单独重绘水星飞船为例。渲染环境使用 Python 3.13 和 bpy 5.3.1。多型变化时逐型指定 ID，并在更新图像后核对相应机位。
+
+~~~bash
+npm run models:export
+python scripts/render-fleet.py --series portraits --shot mercury
+node scripts/test-fleet-portraits.mjs --record mercury
+npm test
+~~~
+
+## 资料与验证范围
+
+资料以官方文档、机构档案、论文与项目仓库为主要来源。核查日不代表所有链接当前仍可访问；内容变更应保留构型、版本、日期和证据来源。
+
+三维模型是外部构型与功能级内部结构示意，不能当作实测 CAD、制造图纸或完整质量账本。例如 ISS 选用 2011 年主要总装构型，Galileo 表达高增益天线未能正常展开的状态，SLIM 表达设计着陆姿态。没有混用这些任务的后续状态。导出的 GLB 坐标经过展示归一化，不代表实物米制尺寸；剖切开口不生成实体封盖，不能直接进行质量或有限元计算。逐型说明见构型记录。
+
+AerospaceSimUE 页来自只读源码和历史记录审查。本次没有构建或运行 UE 仿真；记录明确区分源码已实现、已读测试代码、历史验证和后续研究。本站不分发 UE 项目的源代码与大型资产。网页仅展示适合公开的技术说明和脱敏摘录。
+
+轨道观察与数值积分采用点质量二体引力，数值台使用有限精度开普勒参考解；另有圆轨道霍曼升轨、平面变化预算及一阶 J₂ 平均方向漂移示意。它们没有完整摄动力传播、阻力、第三体、有限推力或任务级误差预算。测试验证结构、接口、有限几何、误差行为和状态恢复，不能替代独立科学审查或真实任务验证。
+
+## 资源使用条件
+
+第三方照片、任务图、字体和依赖分别适用原作者的许可，见 [资源署名与使用条件](THIRD_PARTY_NOTICES.md) 及对应清单。公开仓库不自动赋予第三方内容额外使用权。
+
+本仓库暂未为原创代码指定统一开源许可证。尤其 ESA 的 Euclid 图像适用 ESA Standard Licence，不能视为公有领域或由代码许可证覆盖。
+
+## 版本沿革
+
+下文记录各版交付时的页面与数量，插图为当时存档。当前入口和适用条件请参照上文。
 
 ![土星环观测台、飞行构型转台、M67 星区双图与卡西尼相机读片](docs/screenshots/v25-observatory.jpg)
 
@@ -49,30 +163,6 @@
 - [卫星激光测距](https://windscode.github.io/orbital-research/#/lab?experiment=laser-ranging)支持按测站和单发记录查看，六份[任务沿革](https://windscode.github.io/orbital-research/#/intelligence?view=missions)区分事件历元、公告发布和产品归档。
 - 研究列表支持收藏，全站检索与专题索引使用同一组案例。笔记草稿在同一浏览器标签页内可恢复。
 
-## 内容与功能
-
-| 模块 | 当前内容 |
-| --- | --- |
-| 知识库 | 65 篇笔记、65 个图谱节点、237 条关系、23 条学习路线。按问题检索笔记，可从正文定位到图谱 |
-| 工具与数据 | 123 项工程软件、数据服务与开放档案。27 份工程实例、28 个项目标识、97 处实例来源，另有原生文件、工具对比与输出图版 |
-| 研究情报 | 37 条技术分析，73 个维护来源，覆盖机构、企业、论文、软件数据与专业媒体。支持来源关注、筛选、关联与提案 |
-| 飞行器档案 | 69 型历史与现代任务选编，公开参数、系统说明、参数推断与不确定性 |
-| 三维结构 | 69 件可拆 GLB 配有预览和构型记录，274 项结构特征关联部件与来源。支持正交观察、三向剖切、部件隐藏、隔离、拆分与视图导出。另有 NASA 馆藏原件 73 份与 ESA 官方外部构型文件 44 件 |
-| 影像图鉴 | 92 幅图，包括 67 幅实拍或任务发布图、7 幅官方示意、4 幅观测数据图、12 幅技术图解和 2 幅生成概念图 |
-| 个人项目 | 销孔承压试验的双分支曲线、四次求解和光学标距。FloWave 摆架六次振荡与两档实体网格的惯量对照。三代板卡归档的 36 路端点与 22 路区间能量对读、11 个可定位测点。七件材料温度场的六次历史运行、装配输入摘要错配与可下载样本。另有 6 个架构层、7 个流程步骤、9 个技术专题、5 个场景、35 条实现说明、6 组历史验证记录；材料来源与自由伸长计算、完整装配载入、双温场换热、完整液体场和接触专题 |
-| 轨道实验室 | 三座 ILRS 测站的 22 个标准点与下里站 89 次单发记录。旅行者 1 号几何距离与接收光行时的 13 组地心星历，另有六种轨道预设、六参数编辑、NASA 地球纹理、三维传播与地面轨迹；霍曼升轨与平面变化预算；一阶 J₂ 漂移示意；Euler / RK4 / Verlet 误差与收敛验证 |
-| 研究方案 | 5 组实施方案、20 项人工检查步骤；关联知识、工具与任务档案 |
-| 任务与系统专题 | SOHO 恢复事件、地面热模型与五份 EIT 文件。Apollo 11 的五次程序告警，逐次对照 NASA 报告、地空通话与 MIT 工程备忘录。Europa Clipper：三个科学问题、九种仪器与无线电科学、四项工程取舍、六个任务节点、三类现有资料；24 项来源及四幅官方影像 |
-| 公开数据研究 | Landsat 7 的两块五波段原网格窗口、Swift XRT 两份 FITS 的事件与光变。另有 Galileo ASI：829 行压力/温度、实际采样时间、单位转换与选区统计；NACA 0012 三工况共 1539 个压力点、逐面元积分与采样敏感性；MRO 289 个 Horizons 状态、轨道投影与数值误差；均提供原文件、校验清单和独立 Python 复算 |
-| 文章内计算 | 五观测加权最小二乘；NASA 三网格 GCI；两自由度模态截断反例；Apollo 11 两舱质量、重心和惯量重构 |
-| 计算算例 | 两热容换热、单面辐射、Sputnik 质量分布；解析对照、稳定性、功率预算、惯性张量、JSON/CSV 和独立 Python 复算 |
-| 研究路线 | 6 个跨学科问题，18 个模型层级、24 个研究步骤、131 项跨目录引用；真实任务影像、输入检查、验收条件与资料包导出 |
-| 阅读工作台 | 35 个跨栏目研究案例、按材料找资料、全站搜索、深链接、章节目录、字号切换、书签、笔记、已读状态与本地备份恢复 |
-
-首页使用真实任务影像。阅读页面采用浅色背景，图谱、轨道与三维工作区采用深色背景。页面适配手机、平板和桌面；内容目录、数值实验、项目深度页与 Three.js 按需加载。
-
-第 8 版的构型研究覆盖 44 型采用重新编写的专属几何，12 型保留已有专属几何并更新共用细节、材质和观察功能。档案卡片可在实际模型投影与任务照片之间切换。构型资料区列出选用的年份/任务状态、文献特征与未知项，可以定位到对应部件。新增笔记涵盖公开影像重建、质量与惯量、网格检查，配套 NASA 3D Resources、MeshLab、ParaView、OCCT 和 CGAL 条目。
-
 ## v19 · 观测与工程记录（2026 年 11 月 20 日）
 
 | 入口 | 可检查的材料 |
@@ -117,7 +207,7 @@
 
 首页改为任务专题、工程记录和资料追踪优先，合并重复的算例推广。研究区增加“任务解读”，并将公开数据和计算实验分别导航；手机导航压缩为两行。阅读器的动态内容现在能够进入章节目录。
 
-[Europa Clipper 专题](https://windscode.github.io/orbital-research/#/research?view=mission) 从科学问题组织内容，交互查看九种仪器的分工、联合解释和观测边界，再讨论辐射防护、太阳翼、雷达及通信指向。四幅 NASA 官方影像保留完整画面与署名。时间轴区分已完成事件和未来计划；地球借力日期存在官方信息差异，显示到月份。SUDA 地面定标、SPICE 几何和任务说明各自标注用途及可用范围。此版未新增 Clipper 三维模型。
+[Europa Clipper 专题](https://windscode.github.io/orbital-research/#/research?view=mission) 从科学问题组织内容，交互查看九种仪器的分工、联合解释和观测边界，再讨论辐射防护、太阳翼、雷达及通信指向。四幅 NASA 官方影像保留完整画面与署名。原版并列地球借力计划。第 26 版按 [NASA 事后通报](https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/) 更新为 2026-12-03 20:14 UTC。SUDA 地面定标、SPICE 几何和任务说明各自标注用途及可用范围。此版未新增 Clipper 三维模型。
 
 [Swift 档案解读](https://windscode.github.io/orbital-research/#/intelligence?read=briefing%2Fswift-science-mission-end-2026) 更新再入确认，并提供观测包目录阅读器、XRT 文件约定、GTI、处理依赖和 CALDB 版本说明。NEO Surveyor 情报改为科学目标与遮光供电组件的系统解读。新增 HEASARC 资源和维护来源；这些内容基于官方文档，未下载 FITS 或运行 HEASoft。
 
@@ -202,72 +292,3 @@ npm run research:packet -- --topic "月面热控"
 npm run check:mission
 npm run check:intelligence
 ~~~
-
-## 本地运行
-
-需要 Node.js 22 和 npm。
-
-~~~bash
-npm ci
-npm run dev
-~~~
-
-访问 http://127.0.0.1:5173/ 。Windows 可运行 Start-Orbital.cmd；按 Ctrl+C 停止服务。
-
-~~~bash
-npm test
-npm run build
-npm run check:bundle
-npm run preview
-~~~
-
-构建产物位于 dist/；预览地址 http://127.0.0.1:4173/ 。Vite 使用相对 base，静态图片、字体、延迟模块、Worker 和 GLB 均支持 GitHub Pages 的项目子目录。页面路由使用 hash，无需服务器重写。
-
-## 部署
-
-main 分支每次推送后，GitHub Actions 依次安装锁定依赖、运行检查、构建、检查入口体积，并发布 dist/ 到 GitHub Pages。工作流位于 .github/workflows/pages.yml，Pages 来源设为 GitHub Actions。需要重新运行时，可使用 Actions 的手动触发入口。
-
-Pages 只部署静态网站，没有服务器、账户或数据库。书签与研究笔记保存在当前浏览器；本地开发站与公开站属于不同来源，迁移记录时使用知识库中的导出与恢复功能。
-
-## 数据与源码组织
-
-- src/：React / TypeScript 界面、Three.js 几何、阅读状态、搜索与数值计算。
-- research/learning.json、knowledge-graph.json：知识内容与依赖图谱。
-- research/library.json：工具与数据选型条目。
-- research/vehicles.json、briefings.json：任务档案与研究情报。
-- research/intelligence-sources-v9.json、intelligence-maintenance-v9.json：共享来源库、搜集模板、纳入条件及更新记录。
-- research/orbital-lab-v9.json：轨道实验公式、独立基准、坐标约定与 11 项原始资料。
-- research/orbit-imagery-v9.json：NASA 地球底图的来源、署名、处理与映射记录。
-- research/model-research-v8.json：56 型构型核对、结构特征与近似范围；其来源分组记录同时保留。
-- research/project-deep-dive.json：AerospaceSimUE 深度审查及相对路径证据索引。
-- research/project-deep-dive-sources.json：源码读取范围及证据等级。
-- research/project-reassessment-v10.json：本轮源码复核、案例、验证矩阵与历史记录的修订依据。
-- research/research-dossiers-v10.json：六个跨学科研究专题、来源候选与调查结论。
-- research/content-additions-v10.json：知识和工具扩充的完整来源核查记录。
-- research/media-*.json：逐图说明、来源、署名与使用条件。
-- research/*review*.json、source-availability*.json：不同轮次的核查记录；较早记录是历史快照。
-- public/images/、public/fonts/、public/models/：离线资源、字体许可、GLB、模型来源 JSON 与 WebP 预览。
-- scripts/：内容契约、图谱、数值、模型、导航、恢复和构建体积检查。
-
-更改目录数据后，dev、test 和 build 的前置步骤会自动更新首页子集。更改模型或部件资料后运行：
-
-~~~bash
-npm run models:export
-npm test
-~~~
-
-## 资料与验证范围
-
-资料以官方文档、机构档案、论文与项目仓库为主要来源。核查日不代表所有链接当前仍可访问；内容变更应保留构型、版本、日期和证据来源。
-
-三维模型是外部构型与功能级内部结构示意，不能当作实测 CAD、制造图纸或完整质量账本。例如 ISS 选用 2011 年主要总装构型，Galileo 表达高增益天线未能正常展开的状态，SLIM 表达设计着陆姿态。没有混用这些任务的后续状态。导出的 GLB 坐标经过展示归一化，不代表实物米制尺寸；剖切开口不生成实体封盖，不能直接进行质量或有限元计算。逐型说明见构型记录。
-
-AerospaceSimUE 页来自只读源码和历史记录审查。本次没有构建或运行 UE 仿真；记录明确区分源码已实现、已读测试代码、历史验证和后续研究。本站不分发 UE 项目的源代码与大型资产。路径仅用于相对 UE5 工作区定位证据，不是可访问的源码链接。
-
-轨道观察与数值积分采用点质量二体引力，数值台使用有限精度开普勒参考解；另有圆轨道霍曼升轨、平面变化预算及一阶 J₂ 平均方向漂移示意。它们没有完整摄动力传播、阻力、第三体、有限推力或任务级误差预算。测试验证结构、接口、有限几何、误差行为和状态恢复，不能替代独立科学审查或真实任务验证。
-
-## 资源使用条件
-
-第三方照片、任务图、字体和依赖分别适用原作者的许可，见 [资源署名与使用条件](THIRD_PARTY_NOTICES.md) 及对应清单。公开仓库不自动赋予第三方内容额外使用权。
-
-本仓库暂未为原创代码指定统一开源许可证。尤其 ESA 的 Euclid 图像适用 ESA Standard Licence，不能视为公有领域或由代码许可证覆盖。

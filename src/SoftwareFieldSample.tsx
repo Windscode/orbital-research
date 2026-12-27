@@ -3,6 +3,10 @@ import { FileText } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 import type { SoftwareFieldNote } from './softwareFieldData'
 
+const LunarFile=lazy(()=>import('./field/LunarFile'))
+const MarsFile=lazy(()=>import('./field/MarsFile'))
+const RangingFile=lazy(()=>import('./field/RangingFile'))
+const SystemCheck=lazy(()=>import('./field/SystemCheck'))
 const NativeFileInstrument = lazy(() => import('./NativeFileInstruments'))
 
 function PanelReadout({ raw }: { raw: string }) {
@@ -152,6 +156,10 @@ export default function FieldSample({ note }: { note: SoftwareFieldNote }) {
       })
     return () => controller.abort()
   }, [file])
+  const rig=['spiceypy','cosmographia','lroc-quickmap','moon-data-cn'].includes(note.id)?<LunarFile id={note.id}/>:
+    ['jmars','mars-ode'].includes(note.id)?<MarsFile/>:note.id==='ilrs-edc'?<RangingFile/>:
+    ['ansys-stk','nasa-ion','comsol-multiphysics'].includes(note.id)?<SystemCheck id={note.id}/>:null
+  if(rig)return <Suspense fallback={<p role="status">准备数据样本…</p>}>{rig}</Suspense>
   if (['jpl-vicar','rms-opus','gaia-archive','cds-aladin','stilts'].includes(note.id)) return <Suspense fallback={<p role="status">正在打开样本…</p>}><NativeFileInstrument id={note.id}/></Suspense>
   if (!file) return null
   return (

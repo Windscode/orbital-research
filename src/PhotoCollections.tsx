@@ -1,65 +1,28 @@
+import { ChevronDown } from 'lucide-react'
 import type { ResearchMedia } from './media'
-import { assetUrl } from './assetUrl'
+import { archiveHash, collections, selectPhotographs } from './missionArchive/archive'
 import './photo-collections.css'
-const collections = [
-  {
-    id: 'saturn',
-    label: '土星与环带',
-    photo: '/images/saturn-v25/portrait.webp',
-    test: (m: ResearchMedia) =>
-      m.id.startsWith('saturn-') && m.id.endsWith('-v25'),
-  },
-  {
-    id: 'esa',
-    label: '欧洲科学飞行器',
-    photo: '/images/european-v25/huygens-shell.webp',
-    test: (m: ResearchMedia) => m.id.startsWith('europe-'),
-  },
-  {
-    id: 'bennu',
-    label: '贝努与取样器',
-    photo: '/images/bennu-v24/osiris-rex-array-test.webp',
-    test: (m: ResearchMedia) =>
-      m.vehicleIds?.includes('osiris-rex') ||
-      m.missionIds?.includes('osiris-rex') ||
-      m.id.includes('bennu'),
-  },
-]
-export function photoSelection() {
-  const id = new URLSearchParams(location.hash.split('?')[1]).get('collection')
-  return collections.find((c) => c.id === id)?.id || ''
-}
-export function selectPhotographs(media: ResearchMedia[], id: string) {
-  const c = collections.find((c) => c.id === id)
-  return c ? media.filter(c.test) : media
-}
-export default function PhotoCollections({
-  id,
-  items,
-}: {
-  id: string
-  items: ResearchMedia[]
-}) {
-  return (
-    <nav className="archive-drawers" aria-label="按任务图集筛选">
-      <a href="#/images" aria-current={!id ? 'page' : undefined}>
-        <small>摄影档案</small>
-        <strong>全部影像</strong>
-        <span>{items.length} 幅</span>
-      </a>
-      {collections.map((c) => (
-        <a
-          key={c.id}
-          href={'#/images?collection=' + c.id}
-          aria-current={id === c.id ? 'page' : undefined}
-        >
-          <img src={assetUrl(c.photo)} alt="" />
-          <div>
-            <strong>{c.label}</strong>
-            <span>{selectPhotographs(items, c.id).length} 幅</span>
-          </div>
-        </a>
-      ))}
-    </nav>
-  )
+
+export default function PhotoCollections({ id, items }: { id: string; items: ResearchMedia[] }) {
+  const tabs = collections.map(c => ({
+    ...c, count: selectPhotographs(items, c.id).length,
+    href: archiveHash(location.hash, { collection: c.id, image: '', compare: false }),
+  }))
+
+  return <nav className="plates-collections" aria-label="按任务图集筛选">
+    <div>
+      {tabs.map(c => <a href={c.href} key={c.id} aria-current={id === c.id ? 'page' : undefined}>
+        {c.label} <small>{c.count}</small>
+      </a>)}
+    </div>
+    <label>
+      <select aria-label="选择任务图集" value={id} onChange={event => {
+        const tab = tabs.find(c => c.id === event.target.value)
+        if (tab) location.hash = tab.href
+      }}>
+        {tabs.map(c => <option key={c.id} value={c.id}>{c.label}　{c.count}</option>)}
+      </select>
+      <ChevronDown size={15} aria-hidden="true"/>
+    </label>
+  </nav>
 }

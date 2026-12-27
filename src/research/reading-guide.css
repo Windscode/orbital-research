@@ -1,0 +1,265 @@
+.ri-guides {
+  display: grid;
+  grid-template-columns: minmax(196px, 21%) minmax(0, 1fr);
+  column-gap: clamp(24px, 3.75vw, 66px);
+  margin-bottom: 48px;
+  border-top: 1px solid var(--ri-line);
+  padding-top: 25px;
+}
+.ri-guides nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: start;
+  gap: 4px;
+  position: sticky;
+  top: 94px;
+}
+.ri-guides nav button {
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 16px;
+  text-align: left;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #3a5060;
+  border-top: 1px solid var(--ri-line);
+}
+.ri-guides nav button span {
+  font: 13px var(--mono);
+  color: #6b7886;
+}
+.ri-guides nav button:hover {
+  background: #e2e8ea;
+}
+.ri-guides nav button[aria-pressed='true'] {
+  background: #152435;
+  color: #fff;
+}
+.ri-guides nav button[aria-pressed='true'] span {
+  color: #ffb076;
+}
+.ri-guides nav label {
+  display: none;
+}
+.ri-essay {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background: #101c2a;
+  color: white;
+}
+.ri-essay header {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  padding: clamp(25px, 3vw, 56px);
+}
+.ri-essay header span {
+  font: 600 13px var(--mono);
+  color: #ffb076;
+}
+.ri-essay header h2 {
+  font-size: clamp(25px, 2.36vw, 40px);
+  line-height: 1.46;
+  letter-spacing: -0.035em;
+  margin: 15px 0 0;
+  text-wrap: balance;
+  color: #fff;
+}
+.ri-essay figure {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  min-height: clamp(178px, 19vw, 310px);
+  position: relative;
+  overflow: hidden;
+}
+.ri-essay img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ri-essay .is-render {
+  object-fit: contain;
+  padding: 15px;
+}
+.ri-essay figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 6px 10px;
+  font: 11px/1.45 var(--mono);
+  color: #e4edf5;
+  background: #0d1927df;
+}
+.ri-guides ol {
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+.ri-guides li {
+  display: grid;
+  grid-template-columns: clamp(46px, 5.5vw, 94px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--ri-line);
+}
+.ri-guides h3 {
+  font-size: clamp(20px, 1.56vw, 26px);
+  margin: 0;
+  color: var(--ri-ink);
+}
+.ri-guides p {
+  font-size: 15px;
+  color: #445668;
+  line-height: 1.8;
+  margin: 9px 0 13px;
+  max-width: 44em;
+}
+.ri-guide-content a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 640;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #225773;
+}
+.ri-guide-content a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ri-guide-content a span {
+  flex: none;
+  font-size: 12px;
+  color: #617384;
+  padding-right: 9px;
+  border-right: 1px solid var(--ri-line);
+}
+.ri-guide-content a svg {
+  flex: none;
+}
+.ri-count {
+  font: 500 clamp(22px, 2.15vw, 36px) / 1.16 var(--mono);
+  color: #b14b20;
+  letter-spacing: -0.045em;
+}
+.ri-guide-content footer {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  justify-content: space-between;
+  background: #e6ecec;
+  padding: 24px;
+  margin: 24px 0;
+}
+.ri-guide-content footer a {
+  flex: none;
+  max-width: 36%;
+}
+.ri-guide-content footer p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+@media (max-width: 920px) {
+  .ri-guides {
+    display: block;
+    padding-top: 15px;
+  }
+  .ri-guides nav {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .ri-guides nav button {
+    padding: 12px 8px;
+    gap: 8px;
+    font-size: 14px;
+    border: none;
+  }
+}
+@media (max-width: 650px) {
+  .ri-guides nav {
+    display: block;
+  }
+  .ri-guides nav button {
+    display: none;
+  }
+  .ri-guides nav label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+    color: #526476;
+  }
+  .ri-guides nav select {
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--ri-line);
+    color: var(--ri-ink);
+    border-radius: 0;
+    background: #fff;
+    padding: 11px 34px 11px 12px;
+    appearance: none;
+  }
+  .ri-guides nav svg {
+    position: absolute;
+    right: 12px;
+    pointer-events: none;
+  }
+  .ri-essay {
+    display: flex;
+    flex-direction: column;
+  }
+  .ri-essay figure {
+    min-height: 154px;
+    height: 41vw;
+    max-height: 214px;
+  }
+  .ri-essay header {
+    padding: 20px;
+  }
+  .ri-essay header h2 {
+    margin: 10px 0 0;
+    font-size: 23px;
+  }
+  .ri-essay header span {
+    font-size: 12px;
+  }
+  .ri-guides li {
+    grid-template-columns: 34px minmax(0, 1fr) 32px;
+    gap: 6px;
+    padding: 21px 0;
+  }
+  .ri-guides li > .ri-flag {
+    margin-top: -6px;
+  }
+  .ri-guides li p {
+    font-size: 14px;
+    margin-right: -25px;
+  }
+  .ri-guide-content li a {
+    margin-right: -30px;
+    font-size: 14px;
+  }
+  .ri-guide-content li a span {
+    display: none;
+  }
+  .ri-guide-content footer {
+    display: block;
+    padding: 20px;
+  }
+  .ri-guide-content footer a {
+    margin-top: 16px;
+    max-width: none;
+  }
+}

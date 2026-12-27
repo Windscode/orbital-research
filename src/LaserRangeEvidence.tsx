@@ -1,10 +1,11 @@
 import {useState} from 'react';
 import {ArrowDownToLine, ArrowUpRight} from 'lucide-react';
+import {folder} from './slrData';
 import {assetUrl} from './assetUrl';
 import {binShots, clockTime, closestIndex, fullRateArchive, rangeKm, recordSource, rmsMm, snapshotFile, stations} from './slrObservations';
 import type {Dataset, NormalPoint, Session, Shot} from './slrObservations';
 
-export const folder = assetUrl('/data/lageos-slr/');
+
 const signed = (n: number, digits: number) => (n > 0 ? '+' : '') + n.toFixed(digits);
 
 export function Calibration({session}: {session: Session}) {

@@ -1,35 +1,67 @@
 [
   {
     "id": "space-shuttle",
-    "configuration": "轨道器在轨构型 · 货舱门打开；不包含外贮箱和助推器",
-    "reviewedOn": "2026-10-26",
+    "configuration": "亚特兰蒂斯号 OV-104 · STS-135，2011 年 7 月 10 日接近国际空间站，货舱门已展开",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "以水平轨道器替换纵置圆筒，补出机头、双三角翼、垂尾和机腹热防护。",
-      "打开货舱并分离两扇舱门、货舱底板和示例载荷；尾部保留三台主发动机及两侧 OMS/RCS 舱。"
+      "依据轨道器正投影图重绘双三角翼、机身截面、四片升降副翼和垂尾，区分机身下表面隔热瓦与机翼前缘碳碳复合材料。",
+      "按接近空间站的影像放置拉斐尔后勤舱、轻型载架、对接系统、机械臂和检查长杆。货舱门每侧可见四块散热板。",
+      "分开前姿控舱、两侧轨道机动舱和主发动机，内部显示双层乘员区、贮箱与主机供给部件。"
     ],
     "features": [
       {
-        "title": "三台主发动机",
-        "detail": "尾部三台主发动机用于上升；真空机动由两侧 OMS/RCS 舱承担。模型将两种推进系统分组，避免把主发动机当作在轨变轨发动机。",
-        "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+        "title": "从六块前风挡找到工作位",
+        "detail": "转至机头，可见六块前风挡。向上辨认两扇顶窗，再到货舱一侧找两扇后窗。飞行甲板后部是操纵机械臂的观察位置。",
+        "partId": "crew",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
       },
       {
-        "title": "开放货舱",
-        "detail": "货舱布置于机体中段，舱门开启后能够查看载荷区。这里的载荷箱为功能占位，不对应某次飞行任务。",
+        "title": "判断载荷是否已经移交",
+        "detail": "拉斐尔仍横卧在舱后段。轻型载架的下方是机器人加注实验，上方适配板尚空，等待回程接收空间站拆下的氨泵。",
         "partId": "payload",
-        "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/NASA_STS-135_press_kit.pdf"
       },
       {
-        "title": "双三角翼与垂尾",
-        "detail": "轨道器具有机翼升降副翼和垂直尾翼方向舵/减速板，模型补出主要控制面边界。",
+        "title": "沿两条舱边辨认设备",
+        "detail": "从机尾向机头看，左舷收拢加拿大机械臂，右舷固定检查长杆。右舷前方另伸出一副 Ku 波段天线。",
+        "partId": "payload",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19970022250/downloads/19970022250.pdf"
+      },
+      {
+        "title": "展开的舱门也承担散热",
+        "detail": "观察货舱两侧的弧形门，每扇有四块散热板。前方两块可再展开。门的开度和散热板自身的展开角是两个独立量。",
         "partId": "frame",
-        "sourceUrl": "https://www.nasa.gov/centers-and-facilities/langley/the-aeronautics-of-the-space-shuttle/"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19920011434/downloads/19920011434.pdf"
+      },
+      {
+        "title": "区别三台主机与两台轨道机动发动机",
+        "detail": "从机尾看，三只大钟形喷管按上一下二排列，两个较小喷管分列上方两侧。对接前的相对运动由姿控喷口细调。",
+        "partId": "engine",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "前舱怎样参与平移",
+        "detail": "观察舱顶、前面与两侧成组的开口。前后推力器相对质心有不同力臂，可以通过组合点火控制合力和力矩。",
+        "partId": "forward-rcs",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "在尾舱找两套推进设备",
+        "detail": "沿白色侧舱向后看。轨道机动发动机旁的深色喷口块可向多个方向喷气，轨道机动和姿态控制共用侧舱空间。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "沿两侧前缘追踪高温区",
+        "detail": "机鼻帽和机翼前缘都是局部高热流区。翼上小分段按每侧 22 块表示，接缝位置只作示意。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/05/112301main-114-pk-july05.pdf"
       }
     ],
     "uncertainties": [
-      "模型未重建隔热瓦数量、机翼厚度分布与精确气动外形。",
-      "舱内设备和载荷是示意体，不是某一架轨道器的舱内 CAD。"
+      "机身和翼展采用 NASA 的发现号 OV-103 共用轮廓图。亚特兰蒂斯号的任务设备参考 STS-135 影像，个体改装、隔热瓦缝和翼型均有简化。",
+      "舱门取手册全开标称角。载荷支点、散热板姿态、喷口轴线和机内设备按资料示意，不能据此判断实际间隙、推力方向或再入热流。",
+      "在轨状态收起起落架。图纸上从跑道量到垂尾的高度包含起落架，不能直接与本模型高度比较。"
     ],
     "sources": [
       {
@@ -39,53 +71,283 @@
       {
         "title": "NASA · 航天飞机气动控制面",
         "url": "https://www.nasa.gov/centers-and-facilities/langley/the-aeronautics-of-the-space-shuttle/"
+      },
+      {
+        "title": "NASA · 轨道器技术存档 OV-103，图 4、5、7、10–13",
+        "url": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "NASA · 航天飞机主发动机，HAER 图 2",
+        "url": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-main-engine-drawings.pdf"
+      },
+      {
+        "title": "NASA · 亚特兰蒂斯号飞向空间站，图 ISS028-E-015811",
+        "url": "https://www.nasa.gov/history/10-years-ago-sts-135-the-space-shuttles-grand-finale/"
+      },
+      {
+        "title": "NASA · STS-135 任务与乘组",
+        "url": "https://www.nasa.gov/mission/sts-135/"
+      },
+      {
+        "title": "NASA · STS-135 飞行资料，第 75–83 页（Wikimedia Commons 存档）",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/NASA_STS-135_press_kit.pdf"
+      },
+      {
+        "title": "NASA · 货舱门与散热板，§2、§2.2.4、§2.3.2",
+        "url": "https://ntrs.nasa.gov/api/citations/19920011434/downloads/19920011434.pdf"
+      },
+      {
+        "title": "NASA · STS-114 资料，机翼前缘热防护",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/05/112301main-114-pk-july05.pdf"
+      },
+      {
+        "title": "NASA · Ku 波段天线，右舷前部位置",
+        "url": "https://ntrs.nasa.gov/api/citations/19970022250/downloads/19970022250.pdf"
       }
     ]
   },
   {
     "id": "iss",
-    "configuration": "2011 年主要总装构型示意 · 八组传统太阳翼；不表示当前 iROSA 改装状态",
-    "reviewedOn": "2026-10-26",
+    "configuration": "2026 年 11 月 5 日 · 八组传统主翼与八组卷展翼，常驻舱段按 Prichal 接入后的布局",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "区分加压舱段、综合桁架、太阳翼和热控散热器，取消等距重复舱段。",
-      "按八组传统翼面组织中央桅杆和双电池毯，补出 Kibo、Columbus、Cupola 等位置关系。"
+      "以命运号为参照重建两侧节点、实验舱和俄段连接。把宁静号、穹顶舱及其附属舱放在团结号左舷一侧。",
+      "区分综合桁架的 11 个横向分段和 Z1，分别制作主散热翼、光伏散热器及三套机械臂。",
+      "在八组原有主翼上按供电通道分批加装卷展翼。比较 2021、2023、2026 年时只切换已完成的安装批次。"
     ],
     "features": [
       {
-        "title": "综合桁架",
-        "detail": "横向主桁架为太阳阵列、散热器和外部载荷提供安装基础；它与中央加压舱段并非同一结构。",
-        "partId": "frame",
-        "sourceUrl": "https://www.nasa.gov/international-space-station/integrated-truss-structure/"
-      },
-      {
-        "title": "八组传统太阳翼",
-        "detail": "电源系统采用八组主太阳翼。模型固定为早期总装参考构型；后续 iROSA 增强阵列没有混入这个历史状态。",
-        "partId": "solar",
-        "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
-      },
-      {
-        "title": "中央实验舱群",
-        "detail": "轴向舱段与横向实验舱组成可通行的加压空间；模型用不同长度和接口方向区分实验舱、节点舱和气闸。",
+        "title": "沿主轴找两条横向通道",
+        "detail": "面朝站体前方时，希望号和宁静号都在左舷，哥伦布号和探索号气闸都在右舷。横跨站体的主桁架架在命运号上方。",
         "partId": "body",
-        "sourceUrl": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+      },
+      {
+        "title": "为什么两端环心错开",
+        "detail": "PMA 的两端环保持平行，中心相差约 0.71 米。顺着前向和天顶两个转接段，可以分辨深色的 PMA 和末端浅色的国际对接适配器。",
+        "partId": "docking",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+      },
+      {
+        "title": "在舱外更换实验件",
+        "detail": "日本实验舱的主机械臂可以移动暴露平台上的载荷。更精细的任务还可配接小臂，模型只画出主臂。",
+        "partId": "kibo",
+        "sourceUrl": "https://iss.jaxa.jp/en/kibo/about/kibo/rms/"
+      },
+      {
+        "title": "哪一面能直接接触空间环境",
+        "detail": "舱内实验使用加压环境。Bartolomeo 等舱外平台面向空间，观测方向与遮挡还取决于安装点。图中设备只示意占位。",
+        "partId": "columbus",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Bartolomeo_heading_for_space_to_join_Columbus"
+      },
+      {
+        "title": "先通过哪一扇门",
+        "detail": "航天员先从设备舱进入人员气闸。内门将气闸与站内空气隔开，出舱时只需给这个小舱降压。模型保留了两个不同直径的压力段。",
+        "partId": "quest",
+        "sourceUrl": "https://www.nasa.gov/mission/sts-104/"
+      },
+      {
+        "title": "同一座舱为什么会换位置",
+        "detail": "莱昂纳多舱在 2015 年从团结号对地口移到宁静号前向口。早期装配图不一定适合核对后来的停泊位置。",
+        "partId": "tranquility",
+        "sourceUrl": "https://www.nasa.gov/international-space-station/permanent-multipurpose-module/"
+      },
+      {
+        "title": "从地球一侧看向穹顶",
+        "detail": "正对圆窗时，六扇侧窗环绕在外。它们扩大了斜向视野，便于观察机械臂操作与来访飞船。防护盖开度为示意。",
+        "partId": "cupola",
+        "sourceUrl": "https://www.esa.int/ga/articles/about-us/directorates/human-and-robotic-exploration/low-earth-orbit/international-space-station/node-3-cupola/cupola"
+      },
+      {
+        "title": "为什么曙光号的翼面像手风琴",
+        "detail": "曙光号原有太阳翼曾部分收拢，给主散热器展开让出空间。它和星辰号的供电翼都不属于美方桁架的八条供电通道。",
+        "partId": "russian",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20250002285/downloads/ISS%20MMOD%20paper%20final%202025-03-04%20v8.pdf#page=3"
+      },
+      {
+        "title": "沿对地方向找新增接口",
+        "detail": "球形节点有一面接到科学号，另五面朝外。科学号旁的欧洲机械臂长约 11.3 米，两端都能与基座连接。",
+        "partId": "nauka",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2019/09/Wrist_of_European_Robotic_Arm"
+      },
+      {
+        "title": "编号为什么跳过 2",
+        "detail": "早期方案给 P2、S2 留了推进器的位置。俄方舱段承担推进任务后，这两段从设计中删去。由中央的 S0 向外，两侧都按 1、3、4、5、6 排列。",
+        "partId": "frame",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=77"
+      },
+      {
+        "title": "从旋转关节向站心找磁谱仪",
+        "detail": "在右舷内侧桁架的天顶面寻找带圆口的仪器。固定在 S3 的载荷不会随外侧太阳翼一起绕主桁架转动。",
+        "partId": "instruments",
+        "sourceUrl": "https://www.nasa.gov/international-space-station/alpha-magnetic-spectrometer-ams-02/"
+      },
+      {
+        "title": "臂长不等于覆盖半径",
+        "detail": "图中一端接在桁架前侧的移动基座上。关节弯曲、基座位置和周围结构都会影响末端能否到达目标。",
+        "partId": "canadarm",
+        "sourceUrl": "https://www.asc-csa.gc.ca/eng/iss/mobile-base/"
+      },
+      {
+        "title": "数白色翼面的横缝",
+        "detail": "三列各八片，一侧共二十四片。转动整侧散热翼会改变它与太阳、地球和站体其他部分之间的辐射换热。",
+        "partId": "radiators",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf#page=14"
+      },
+      {
+        "title": "怎样从白色翼面辨认热控回路",
+        "detail": "把视线移到大太阳翼根部，七片沿一条窄带排列。与靠近站心的三列主散热翼相比，这些散热器离电源设备更近。",
+        "partId": "pvr",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=237"
+      },
+      {
+        "title": "先找桅杆，再数电池毯",
+        "detail": "两条电池毯共用一根桅杆，合为一组主翼。取参考姿态从天顶俯视，前向一排从左到右为 4B、2A、3A、1B，另一排为 2B、4A、1A、3B。",
+        "partId": "solar",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170001359/downloads/20170001359.pdf#page=5"
+      },
+      {
+        "title": "对准最外侧的两条通道",
+        "detail": "新翼架在旧翼迎光侧，根部连接到原有机构。对比两种翼面的宽度与倾角，能看到旧翼仍有一部分露在外面。",
+        "partId": "irosa-2021",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
+      },
+      {
+        "title": "同一批翼跨过站心",
+        "detail": "第二批分别接到左右两侧的内排光伏组件。在图示角度下，一组朝前，另一组朝后。外段桁架旋转后，前后关系也会随之改变。",
+        "partId": "irosa-2022",
+        "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2022/12/22/nasa-spacewalkers-install-stations-fourth-roll-out-solar-array/"
+      },
+      {
+        "title": "还剩哪两组没有加装",
+        "detail": "在六组状态下，P4 的 2A 与 S6 的 3B 只露出原来的双毯和桅杆。比较时保持视角不变，容易找出这两处。",
+        "partId": "irosa-2023",
+        "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2023/06/15/nasa-spacewalkers-finish-installing-roll-out-solar-array/"
+      },
+      {
+        "title": "为什么不能直接相加",
+        "detail": "卷展翼与原翼共用通道，新增翼面会遮住部分旧电池毯。估算升级增益还要考虑遮挡和原翼衰减，不能把两者额定值直接相加。",
+        "partId": "irosa-2026",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
       }
     ],
     "uncertainties": [
-      "未包含来访飞船及每个外部实验装置，不代表某一天的完整驻留清单。",
-      "机械臂与散热器角度用于阅读结构关系；舱段距离和阵列角度不是测绘值。"
+      "供电通道的前后排列采用 NASA 影像工作图第 5 页。外侧桁架和翼根可转动，参考朝向仅用于辨认通道。铁红色区分卷展翼，蓝灰色标记旧电池毯。",
+      "模型保留主要接口和大致比例。分段边界、支架厚度、线束、受压结构内部和外载荷只作示意。桁架与太阳翼没有按当时的姿态遥测转动。",
+      "加拿大臂、欧洲机械臂和希望号主臂均采用固定示意姿态。未复原欧洲机械臂启用过程、日方可拆小臂或 2023 年俄段舱外设备转移。"
     ],
     "sources": [
       {
-        "title": "NASA · 国际空间站总装构件",
-        "url": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
-      },
-      {
-        "title": "NASA · 国际空间站综合桁架结构",
+        "title": "NASA · 综合桁架与 108.5 m 横向跨度",
         "url": "https://www.nasa.gov/international-space-station/integrated-truss-structure/"
       },
       {
-        "title": "NASA · 国际空间站尺寸与电源阵列",
-        "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        "title": "NASA · 站体装配图与俄段折翼，第 1、3 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20250002285/downloads/ISS%20MMOD%20paper%20final%202025-03-04%20v8.pdf#page=3"
+      },
+      {
+        "title": "NASA · 2010 年参考手册，舱段尺寸与接口，第 47 至 62 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+      },
+      {
+        "title": "NASA · 2010 年参考手册，PMA-2 至星辰号后端的测量口径",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=102"
+      },
+      {
+        "title": "NASA · 主翼供电通道与站体方位参照图，第 5 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20170001359/downloads/20170001359.pdf#page=5"
+      },
+      {
+        "title": "NASA · STS-117 太阳翼桅杆与电池毯",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/05/169469main-sts-117-press-kit-final.pdf#page=50"
+      },
+      {
+        "title": "NASA · 卷展翼支架与倾角示意，第 5 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
+      },
+      {
+        "title": "NASA · P6 上的 2B 与 4B 两次展开",
+        "url": "https://www.nasa.gov/blogs/spacestation/2021/06/25/spacewalkers-complete-second-roll-out-solar-array-installation/"
+      },
+      {
+        "title": "NASA · 左舷 4A 完成第四组安装",
+        "url": "https://www.nasa.gov/blogs/spacestation/2022/12/22/nasa-spacewalkers-install-stations-fourth-roll-out-solar-array/"
+      },
+      {
+        "title": "NASA · 第 87 次美国出舱与 S4 的 1A 通道",
+        "url": "https://www.nasa.gov/blogs/stationreport/2023/06/09/iss-daily-summary-report-6-09-2023/"
+      },
+      {
+        "title": "NASA · 第六组装在 1B 通道及新旧翼尺寸",
+        "url": "https://www.nasa.gov/blogs/spacestation/2023/06/15/nasa-spacewalkers-finish-installing-roll-out-solar-array/"
+      },
+      {
+        "title": "NASA · 第七组卷展翼与 2A 通道",
+        "url": "https://www.nasa.gov/blogs/spacestation/2026/10/29/spacewalkers-install-roll-out-solar-arrays-for-power-generation/"
+      },
+      {
+        "title": "NASA · 第八组卷展翼装在 3B 通道",
+        "url": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/"
+      },
+      {
+        "title": "NASA · Prichal 接到科学号对地端",
+        "url": "https://www.nasa.gov/blogs/spacestation/2021/11/26/russias-new-docking-module-arrives-at-station/"
+      },
+      {
+        "title": "NASA · 舱外主动热控的主散热器单元，第 14 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf#page=14"
+      },
+      {
+        "title": "NASA · 运行手册，光伏散热器展开序列和单片尺寸",
+        "url": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=237"
+      },
+      {
+        "title": "加拿大航天局 · Canadarm2 尺寸与关节",
+        "url": "https://www.asc-csa.gc.ca/eng/iss/canadarm2/data-sheet.asp"
+      },
+      {
+        "title": "加拿大航天局 · 移动基座与桁架轨道",
+        "url": "https://www.asc-csa.gc.ca/eng/iss/mobile-base/"
+      },
+      {
+        "title": "JAXA · 希望号主机械臂与小型精细臂",
+        "url": "https://iss.jaxa.jp/en/kibo/about/kibo/rms/"
+      },
+      {
+        "title": "ESA · 哥伦布号舱外的 Bartolomeo 平台",
+        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Bartolomeo_heading_for_space_to_join_Columbus"
+      },
+      {
+        "title": "ESA · 欧洲机械臂的对称结构与基座",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2019/09/Wrist_of_European_Robotic_Arm"
+      },
+      {
+        "title": "ESA · 穹顶舱窗形状、尺寸与防护盖",
+        "url": "https://www.esa.int/ga/articles/about-us/directorates/human-and-robotic-exploration/low-earth-orbit/international-space-station/node-3-cupola/cupola"
+      },
+      {
+        "title": "NASA · 国际对接适配器外形与传感装置",
+        "url": "https://www.nasa.gov/missions/station/meet-the-international-docking-adapter/"
+      },
+      {
+        "title": "NASA · 阿尔法磁谱仪在 S3 的安装记录",
+        "url": "https://www.nasa.gov/international-space-station/alpha-magnetic-spectrometer-ams-02/"
+      },
+      {
+        "title": "NASA · 从俄段拍摄宁静号的四个附属舱",
+        "url": "https://www.nasa.gov/image-article/view-of-beam-other-modules-from-space-station-window/"
+      },
+      {
+        "title": "NASA · 莱昂纳多舱 2015 年移位",
+        "url": "https://www.nasa.gov/international-space-station/permanent-multipurpose-module/"
+      },
+      {
+        "title": "NASA · STS-104 安装气闸与储气罐",
+        "url": "https://www.nasa.gov/mission/sts-104/"
+      },
+      {
+        "title": "NASA · 运行手册，为什么没有 P2 和 S2",
+        "url": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=77"
       }
     ]
   },
@@ -134,37 +396,119 @@
   },
   {
     "id": "tiangong",
-    "configuration": "2022 年三舱 T 字基本构型 · 保留天和原始太阳翼位置",
-    "reviewedOn": "2026-10-26",
+    "configuration": "2022 年 11 月 3 日梦天转位后 · 天和原位双翼与三舱 T 字基本构型",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重建天和轴向核心与问天、梦天两侧实验舱，取消 ISS 式横贯桁架。",
-      "在实验舱远端布置两对大太阳翼，并补出对接方向、机械臂和外部设备平台。"
+      "依据带尺寸的三舱侧视图划分节点舱、工作段、气闸及资源段。两侧实验舱各自连接到节点舱。",
+      "分别建立问天的人员气闸与梦天的货物气闸，保留后者外层载荷舱的承力路径和两块展开平台。",
+      "六片柔性翼分成两种尺寸。大小机械臂单独显示，按三舱建造顺序拆分附件。"
     ],
     "features": [
       {
-        "title": "三舱 T 字连接",
-        "detail": "天和为主轴，问天和梦天连接在节点舱的两侧。该结构为左右实验舱提供近似对称的布局。",
+        "title": "小柱段与大柱段",
+        "detail": "从节点舱沿主轴看，先是较细的舱体，再过渡到直径 4.2 米的大柱段。识别分段时以图 2 的轮廓为准。",
         "partId": "body",
-        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+        "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
       },
       {
-        "title": "实验舱远端太阳翼",
-        "detail": "两实验舱的太阳翼安装在 T 字横向远端，配合对日定向机构降低相互遮挡；示意角度不代表实际在轨姿态。",
+        "title": "找出两座实验舱的停泊口",
+        "detail": "从天和后端沿前向看，问天在站体右侧，梦天在左侧。两舱先后使用前向对接口，转位后各自停泊在侧面。",
+        "partId": "docking",
+        "sourceUrl": "https://www.cmse.gov.cn/hdjl/bszjhd/bjzl/202301/t20230117_52275.html"
+      },
+      {
+        "title": "后向通道穿过资源舱",
+        "detail": "图 2 的资源舱与后向通道在轴向有重叠。计算天和总长时，不能把两段长度重复相加。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+      },
+      {
+        "title": "天和的两片短翼",
+        "detail": "沿主轴找到两侧翼根，再与实验舱远端的大翼比较。两类太阳翼的展开面积不同，电池片有效面积还需另查。",
         "partId": "solar",
         "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
       },
       {
-        "title": "在轨操作机构",
-        "detail": "大小机械臂支持外部操作；模型以关节和杆件表达其功能链，不推断实际驱动器参数。",
+        "title": "机械臂如何换支点",
+        "detail": "两端都有末端执行器。一端固定后，另一端可到达下一个适配器。折臂姿势只示意这种连接关系。",
         "partId": "frame",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+        "sourceUrl": "https://www.cast.cn/news/7091"
+      },
+      {
+        "title": "问天的工作与备份功能",
+        "detail": "工作舱提供驻留和实验空间。平台系统可备份核心舱的多项管理控制功能，舱外另设专用人员气闸。",
+        "partId": "wentian",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "方形平台中的圆形舱门",
+        "detail": "从对地面识别圆形人员出舱口，侧面可见载荷接口。接口总数表示安装能力，各面位置和占用情况按示意处理。",
+        "partId": "wt-airlock",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "问天尾桁架",
+        "detail": "图 3 给出了资源舱在整段中的位置。对日定向装置位于远端，太阳翼打开后与收拢图中的轮廓不同。",
+        "partId": "wt-resource",
+        "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
+      },
+      {
+        "title": "展开面积与发电面积",
+        "detail": "双翼全部展开后翼展超过 55 米。计算光伏输出时还需有效电池面积、入射角、效率和阴影时间。",
+        "partId": "wt-solar",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "两臂分别安装",
+        "detail": "画面将小臂单独布置在问天外壁，便于比较两臂的长度和关节分布。组合臂作业需要另行对接。",
+        "partId": "wt-arm",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "实验舱为何长短相同而分段不同",
+        "detail": "问天和梦天的总长都是 17.9 米。对照图 3 与图 4，梦天在工作舱和资源舱之间留出了更长的载荷舱段。",
+        "partId": "mengtian",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+      },
+      {
+        "title": "货物从哪里出舱",
+        "detail": "隐藏外层载荷舱可看到内部气闸及方形外门。载荷在封闭气闸内完成隔离和泄压，外门开启后才移交机械臂。",
+        "partId": "mt-airlock",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51364.html"
+      },
+      {
+        "title": "外壳如何容纳另一座舱",
+        "detail": "结构载荷通过外层载荷舱传递。两块展开平台增加可用面积，也给货物出舱口让出空间。",
+        "partId": "mt-platform",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
+      },
+      {
+        "title": "识别资源舱起点",
+        "detail": "沿梦天工作舱向外看，先经过载荷舱的弧形承力结构，才到资源舱。不要把内层气闸的末端直接当成舱段分界。",
+        "partId": "mt-resource",
+        "sourceUrl": "https://spj.science.org/doi/10.34133/space.0035"
+      },
+      {
+        "title": "两副大翼相隔多远",
+        "detail": "两个实验舱朝相反方向延伸，各自尾端的翼根相距约 40 米。该距离与单舱双翼的展开翼展是两个方向的量。",
+        "partId": "mt-solar",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
       }
     ],
     "uncertainties": [
-      "固定展示 2022 年基本构型，未混合后续天和太阳翼转移及来访飞船。",
-      "太阳翼面积、内部设备和推进器安装坐标没有逐件图纸约束。"
+      "基准日期限定三舱的连接关系。模型只展示留轨舱段，未复原同一时刻的飞船、展开进度、机械臂姿势或载荷清单。",
+      "各舱总长与最大直径有公开标注。节点中心、分段边界和支架位置按图估读，接口内部、设备柜和推进器布置作功能示意。",
+      "神舟十六号绕飞照片用于检查翼面分片和轮廓。太阳翼厚度、折痕、带状分区、支杆与朝向都经过简化。"
     ],
     "sources": [
+      {
+        "title": "国家航天局 · 天宫三个舱段的轴向尺寸与主要系统",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+      },
+      {
+        "title": "CMSE · 2022年11月3日T字构型组装完成",
+        "url": "https://www.cmse.gov.cn/xwzx/202211/t20221103_51224.html"
+      },
       {
         "title": "中国载人航天 · 三舱 T 字构型与实验舱布置",
         "url": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html"
@@ -174,8 +518,64 @@
         "url": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html"
       },
       {
-        "title": "国家航天局 · 天宫空间站的设计与应用前景",
-        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10087703/content.html"
+        "title": "王翔等 · 天宫空间站设计与应用前景，图 1–4",
+        "url": "https://spj.science.org/doi/10.34133/space.0035"
+      },
+      {
+        "title": "中国载人航天工程 · 天和核心舱发射任务",
+        "url": "https://www.cmse.gov.cn/fxrw/kjzthhxcrw/zhxw/202104/t20210429_47774.html"
+      },
+      {
+        "title": "中国载人航天工程 · 问天前向对接与侧向转位",
+        "url": "https://www.cmse.gov.cn/xwzx/202210/t20221010_50908.html"
+      },
+      {
+        "title": "中国载人航天工程 · 建造进展与左右停泊顺序",
+        "url": "https://www.cmse.gov.cn/hdjl/bszjhd/bjzl/202301/t20230117_52275.html"
+      },
+      {
+        "title": "中国载人航天工程 · 问天气闸、柔性翼与小机械臂",
+        "url": "https://www.cmse.gov.cn/xwzx/202207/t20220729_50472.html"
+      },
+      {
+        "title": "航天科技集团五院罗文成 · 问天出舱口朝向与用途",
+        "url": "https://www.12371.cn/2022/07/26/ARTI1658791456857461.shtml"
+      },
+      {
+        "title": "中国载人航天工程 · 梦天货物气闸与载荷转移机构",
+        "url": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51364.html"
+      },
+      {
+        "title": "北京日报 · 梦天货物气闸双门与对地出口",
+        "url": "https://xinwen.bjd.com.cn/content/s63619f51e4b01802174581e8.html"
+      },
+      {
+        "title": "中国空间技术研究院 · 王翔谈双自由度太阳翼设计",
+        "url": "https://www.cast.cn/news/7701"
+      },
+      {
+        "title": "中国航天科技集团 · 问天发射与五院 T 字构型示意图",
+        "url": "https://www.spacechina.com/n25/n2014789/n2414549/c3584392/content.html"
+      },
+      {
+        "title": "中国载人航天工程 · 大机械臂尺度与末端捕获",
+        "url": "https://www.cmse.gov.cn/xwzx/202401/t20240108_54902.html"
+      },
+      {
+        "title": "《载人航天》 · 空间站机械臂一体化关节设计与试验验证",
+        "url": "https://www.cmse.gov.cn/dmt/cbw/zrht/2022nian/2022dwq/202302/t20230224_52842.html"
+      },
+      {
+        "title": "中国空间技术研究院 · 大机械臂关节与爬行原理",
+        "url": "https://www.cast.cn/news/7091"
+      },
+      {
+        "title": "中国载人航天工程 · 神舟十六号绕飞全貌照片",
+        "url": "https://www.cmse.gov.cn/dmt/tj/tkyxz/202311/t20231127_54719.html"
+      },
+      {
+        "title": "中国载人航天工程 · 舱外巡检中的翼面和暴露平台",
+        "url": "https://www.cmse.gov.cn/xwzx/202306/t20230608_53862.html"
       }
     ]
   },
@@ -439,40 +839,119 @@
   },
   {
     "id": "apollo-lm",
-    "configuration": "Apollo 登月舱月面展开构型 · 下降级与上升级保留",
-    "reviewedOn": "2026-10-26",
+    "configuration": "阿波罗 11 号 · 鹰号 LM-5，1969 年 7 月 20 日着陆后，首次出舱前",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "保留已有的切角下降级、多面体上升级、四足前梯、双三角窗和十六个 RCS 喷口。",
-      "补充构型阅读依据，区分乘员工作区、下降/上升推进及顶置对接界面。"
+      "取脚盘接地面为高度零点。按着陆架报告和脚盘直径复算外缘跨度，保留九级舷梯及三处探杆连接点。",
+      "分开展示两套主推进、四组姿控、下降级挡板、站立工位和上部对接通道。三角窗和舷梯参照 AS11-40-5866。",
+      "按阿波罗 11 号任务报告保留早期实验包和折叠设备台。后续任务的核燃料罐、完整实验阵列和月球车不在此构型中。"
     ],
     "features": [
       {
-        "title": "分离的上升与下降级",
-        "detail": "下降发动机负责减速着陆，上升级携乘员重新进入月轨交会。爆炸分解可以观察两级接口，但不重建分离机构。",
+        "title": "为什么只有三根探杆",
+        "detail": "舷梯所在的 +Z 腿没有探杆，避免弯折后妨碍下梯。查看另外三只脚盘侧面的接头与短弯段。",
+        "partId": "legs",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf"
+      },
+      {
+        "title": "看挡板属于哪一级",
+        "detail": "沿姿控喷口向下看，四面挡板的支杆连在下降级上。这项防护在阿波罗 10 号以后加入。",
+        "partId": "stage-1",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+      },
+      {
+        "title": "从舱门认出前方",
+        "detail": "方形舱门在中央，两扇三角窗的尖端朝下。下方是出舱平台，左右两侧舱罩向外伸出的长度不同。",
         "partId": "stage-2",
-        "sourceUrl": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+        "sourceUrl": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5866"
       },
       {
-        "title": "三角窗与前舱门",
-        "detail": "三角形前窗用于着陆观察，前舱门服务出入月面；顶置观察窗支持交会。",
+        "title": "切到舱内看站姿",
+        "detail": "两条深色脚垫分列仪表板两侧，扶手前端装有手柄。中段凸起的圆罩盖住上升发动机。",
         "partId": "crew",
-        "sourceUrl": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
       },
       {
-        "title": "四组姿态喷口",
-        "detail": "上升级配置四组、每组四个 RCS 喷口。模型保留十六喷口的功能拓扑，喷管安装角未按制造图复刻。",
+        "title": "上下两台主发动机",
+        "detail": "下方大喷口用于受控下降，上方小喷口在月面起飞时工作。对照隔热罩里面四只下降级贮箱和两只上升级球罐。",
         "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+      },
+      {
+        "title": "看清横向喷口的错位",
+        "detail": "四组各有上下两个共轴喷口。沿舱顶向下看，横向喷口的有效力臂各向内收 4.6 in。",
+        "partId": "rcs",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+      },
+      {
+        "title": "从观察窗找到对接靶",
+        "detail": "头顶小窗、舱顶十字靶和通道中央的锥形受口分别承担观察、瞄准和机械导入。",
+        "partId": "docking",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/aoh_lm-6_vol1.pdf"
+      },
+      {
+        "title": "分清两副抛物面",
+        "detail": "有四根支杆和副镜的是交会雷达。偏向另一侧、采用交叉偶极馈源的是可转向 S 波段天线。",
+        "partId": "communications",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
+      },
+      {
+        "title": "找月面仪器的起点",
+        "detail": "前侧 MESA 设备台与后侧科学设备舱位于斜对角。两处仍然关闭，此时地震仪和反射器还没有布放。",
+        "partId": "experiments",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
       }
     ],
     "uncertainties": [
-      "多个 Apollo 任务具有设备与载荷差异，模型不代表某次任务的完整月面载荷。",
-      "舱内控制台、登月后的支腿压缩量和防护材料厚度保持示意。"
+      "脚盘与名义水平面相切。现场的坡度、月壤下陷、支柱压缩和探杆折弯各不相同。模型仅示探杆接头和短弯段。",
+      "总高采用 22 ft 11 in。模型用脚盘底面及升起的 VHF 天线顶端作两端，天线基座高度和两副反射面的指向按示意设置。",
+      "LM-6 手册用于共用机构与象限位置，LM-8 贮箱表用于近似罐位。LM-5 的参照点、外形和任务设备另由阿波罗 11 号资料核对。",
+      "隔热膜折痕、仪表支架、供给管线和实验设备包装均经过简化。剖面适合核对相对位置，不能据此计算容积或载荷余量。"
     ],
     "sources": [
       {
         "title": "NASA · 登月舱窗口、舱门与推进系统",
         "url": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+      },
+      {
+        "title": "NASA · Apollo 11 Press Kit，PDF 第 100–109 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+      },
+      {
+        "title": "NASA · Apollo 11 任务报告，附录 A.2 和着陆分析",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+      },
+      {
+        "title": "NASA TN D-6850 · 登月舱着陆架，正文第 6–8 页及图 4–8",
+        "url": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf"
+      },
+      {
+        "title": "格鲁曼 · Apollo News Reference，登月舱结构、推进与天线",
+        "url": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
+      },
+      {
+        "title": "NASA · CSM/LM 操作数据册 III，图 2-12 至 2-14",
+        "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+      },
+      {
+        "title": "NASA JSC · AS11-40-5866，奥尔德林通过舱口",
+        "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5866"
+      },
+      {
+        "title": "NASA · 鹰号分离后的下降级及舱后设备架",
+        "url": "https://science.nasa.gov/resource/the-eagle-prepares-to-land/"
+      },
+      {
+        "title": "NASA · Apollo 11 月面日志，123:21:33 收回舱外通信天线",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.launch.html"
+      },
+      {
+        "title": "格鲁曼 · LM-6 操作手册，图 1-2 至 1-6 及下降级四象限",
+        "url": "https://www.ibiblio.org/apollo/Documents/aoh_lm-6_vol1.pdf"
+      },
+      {
+        "title": "NASA TN D-7084 · Lunar Module Structural Subsystem，1973",
+        "url": "https://ntrs.nasa.gov/api/citations/19730010174/downloads/19730010174.pdf?attachment=true"
       }
     ]
   },
@@ -621,58 +1100,102 @@
   },
   {
     "id": "insight",
-    "configuration": "Elysium Planitia 地表台站 · 两翼展开、SEIS 与防风隔热罩在地面",
-    "reviewedOn": "2026-12-03",
+    "configuration": "火星埃律西昂平原 · S0173a 目录 P 到时，2019-05-23 02:22:59 UTC",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "把地震仪、罩体和系缆独立分组，保留三脚垫与两圆翼，并使仪器能在透视和拆解模式单独观察。"
+      "以 21 个测绘参考点和结构核重建甲板、双侧气象桅杆、天线与地面载荷的相对位置。",
+      "在同一时刻复核部署臂关节、相机及铲口方向。将地震仪、防风罩、热流探针支架和甲板下的辐射计分组。"
     ],
     "features": [
       {
-        "title": "仪器甲板与 RISE 天线",
-        "detail": "展开后双翼横跨约 6 m，中央甲板直径约 1.56 m。两支风温传感器与 RISE 喇叭天线分开建模，用于区分本地气象和直达地球的无线电测量。",
+        "title": "仪器甲板与空固定座",
+        "detail": "部署后，白色气压进气口露在原防风罩座的中央。六个标志点由结构核定位，甲板边线、支架和线束参照图纸与自拍布置。",
         "partId": "body",
-        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+        "sourceUrl": "https://science.nasa.gov/resource/insights-dusty-selfie/"
       },
       {
-        "title": "三支腿与脚垫",
-        "detail": "三处支承将平台固定在地表。当地坡度与触地后的压缩量决定甲板实际高度。",
+        "title": "三支腿和承力脚垫",
+        "detail": "三只脚垫通过压缩支柱和斜撑承载。图中用经过机体下方测绘点的当地水平面估算着地高度，未逐脚拟合地形。",
         "partId": "legs",
         "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
       },
       {
-        "title": "双圆形太阳翼",
-        "detail": "可从上方看清电池阵列的辐射式纹理。火星沙尘积累改变供能，不能从几何面积直接读出实际发电。",
+        "title": "电子设备舱与通信",
+        "detail": "甲板下的保温舱内有两组锂离子电池、计算机和载荷电子设备。甲板上的直立筒罩内是 UHF 螺旋天线，用来联系火星轨道器。",
+        "partId": "equipment",
+        "sourceUrl": "https://atmos.nmsu.edu/data_and_services/atmospheres_data/INSIGHT/DOCS/InSight_PIP_final-2015_Redacted.pdf"
+      },
+      {
+        "title": "下降发动机和推力器",
+        "detail": "12 台下降发动机在甲板下方。4 个边缘组件各有一大一小两台推力器，分别用于轨道修正与姿控。喷管角度和管路仅作示意。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/"
+      },
+      {
+        "title": "两面扇折太阳翼",
+        "detail": "每面翼有十个扇区，单翼直径按着陆资料取 2.15 m。展开试验照用来辨认电池条和留空。沙尘覆盖和实际发电量需另查遥测。",
         "partId": "solar",
-        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+        "sourceUrl": "https://science.nasa.gov/photojournal/insight-lander-in-mars-surface-configuration/"
       },
       {
-        "title": "仪器部署臂与相机",
-        "detail": "1.8 m 长的 IDA 将仪器从甲板移至地面。腕部附近的相机协助选择和确认部署位置。",
+        "title": "RISE 东、西天线",
+        "detail": "两支中增益喇叭用 X 波段直连地球。测绘表给的是各安装环最低点，建模先恢复环心，再按坐标核的天线轴放置。",
+        "partId": "rise",
+        "sourceUrl": "https://doi.org/10.1029/2020EA001248"
+      },
+      {
+        "title": "气压、风温和磁场",
+        "detail": "双侧 TWINS 桁架托着温度与风速探头。甲板进气口连向内部压力传感器，磁力仪装在边缘下方。这些记录可帮助识别环境噪声。",
+        "partId": "apss",
+        "sourceUrl": "https://doi.org/10.1029/2020EA001248"
+      },
+      {
+        "title": "仪器部署臂 IDA",
+        "detail": "肩部方位和俯仰、肘、腕共四个运动关节。姿态来自相邻记录的插值。抓具连接点可由结构核复算，五指抓具沿当地重力方向示意悬挂。",
         "partId": "ida",
-        "sourceUrl": "https://science.nasa.gov/mission/insight/spacecraft/"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/ck/insight_ida_enc_190331_190629_v2.bc"
       },
       {
-        "title": "罩内的 SEIS 地震仪",
-        "detail": "传感器装在与地面接触的调平装置上。数据集中 U、V、W 是仪器轴，要恢复地理方向需要该时段的台站元数据。",
+        "title": "臂上 IDC 与下视 ICC",
+        "detail": "IDC 装在肘腕之间，随前臂朝向抓取区。ICC 固定在甲板南缘下方。两台相机的节点位置来自结构核，光轴取各自坐标系的 +Z。",
+        "partId": "cameras",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/fk/insight_v05.tf"
+      },
+      {
+        "title": "罩内地震仪 SEIS",
+        "detail": "三只调平脚让仪器接触地面。罩内有甚宽频和短周期传感器，复算 U、V、W 分量要读取相应时段的 StationXML，不能从外壳推断安装方向。",
         "partId": "seis",
         "sourceUrl": "https://pds-geosciences.wustl.edu/missions/insight/seis.htm"
       },
       {
-        "title": "独立防风隔热罩 WTS",
-        "detail": "单独隐藏圆顶和裙边后就能看见里面的地震仪。罩体减弱风和温度变化对观测的影响。",
+        "title": "防风隔热罩 WTS",
+        "detail": "独立支脚托起圆顶。金色裙边和链甲随地面起伏，减小风和温度变化的影响。罩体与地震仪的地面参考点水平相差约 6.5 cm。",
         "partId": "wts",
-        "sourceUrl": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
+        "sourceUrl": "https://www.seis-insight.eu/en/53-public/l-instrument-seis"
       },
       {
-        "title": "仪器与着陆器之间的缆线",
-        "detail": "展开的缆线向地震仪供电并传回数据。实物影像可以辨认走线方向，图中转折和弯曲为示意。",
+        "title": "HP³ 初始部署支架",
+        "detail": "安放在地面的支架包括导向筒、系缆盒和脚垫。采用初次部署的测绘点，保留提起支架前的构型。图中不推定探针的地下深度。",
+        "partId": "hp3",
+        "sourceUrl": "https://science.nasa.gov/photojournal/hp3-on-the-martian-surface/"
+      },
+      {
+        "title": "甲板下的 HP³ 辐射计",
+        "detail": "辐射计留在着陆器上，以近、远两处视场测量地表亮温。两组视线来自仪器核，壳体位置和探测器间距为示意。",
+        "partId": "rad",
+        "sourceUrl": "https://doi.org/10.1029/2020EA001086"
+      },
+      {
+        "title": "两条仪器系缆",
+        "detail": "宽带状系缆从甲板通往罩内地震仪。另一条工程系缆连接 HP³ 支架。布线转折和地面松弛段参考影像，不表示张力。",
         "partId": "tether",
-        "sourceUrl": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
+        "sourceUrl": "https://science.nasa.gov/resource/insights-dusty-selfie/"
       }
     ],
     "uncertainties": [
-      "地面上 SEIS 相对机体的示意位置、支腿压缩量、机械臂关节角与缆线路由未以立体像对重建。",
-      "档案重点为 SEIS 部署，地表不展示热流探针的入土形态。模型坐标轴也没有标成火星地理坐标。"
+      "P 到时只用作复算时间。关节姿态在相隔逾 7 天的记录间插值。自由悬挂的抓具末端、支腿压缩量、护罩裙边、缆线和积尘状态均为示意。",
+      "甲板轴与地理方向存在差别。地面参考点、抓钩和探针帽各有定义。模型采用 HP³ 初次部署位置，未使用第 407 个火星日的探针帽坐标，也未反演地下深度。",
+      "甲板上保留仪器移走后的空座。舱内布局、支撑件和辐射计位置仅按工程图示意。仪器视场方向不能替代响应定标或地面温度测量。"
     ],
     "sources": [
       {
@@ -684,7 +1207,7 @@
         "url": "https://science.nasa.gov/resource/insight-deploys-its-wind-and-thermal-shield/"
       },
       {
-        "title": "NASA/JPL · SEIS 地面影像 PIA23177",
+        "title": "NASA/JPL · PIA23177，SEIS 上方的防风罩和抓具",
         "url": "https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/"
       },
       {
@@ -710,63 +1233,122 @@
       {
         "title": "NASA · 对照用的原始三维外观模型",
         "url": "https://science.nasa.gov/resource/insight-lander-3d-model/"
+      },
+      {
+        "title": "NASA JPL · NASA Retires InSight Mars Lander Mission After Years of Science",
+        "url": "https://www.jpl.nasa.gov/news/nasa-retires-insight-mars-lander-mission-after-years-of-science/"
+      },
+      {
+        "title": "Golombek 等 · 洞察号着陆点与仪器测绘，表 2",
+        "url": "https://doi.org/10.1029/2020EA001248"
+      },
+      {
+        "title": "InSight 工程团队 · 载荷实施计划，图 3.1-1、4.3.1-1、4.4.2-1",
+        "url": "https://atmos.nmsu.edu/data_and_services/atmospheres_data/INSIGHT/DOCS/InSight_PIP_final-2015_Redacted.pdf"
+      },
+      {
+        "title": "NAIF · 着陆器、机械臂、相机和天线坐标系",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/fk/insight_v05.tf"
+      },
+      {
+        "title": "NAIF · 着陆器和机械臂结构位置核",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/spk/insight_struct_v01.bsp"
+      },
+      {
+        "title": "NAIF · IDA 关节编码器姿态核，2019-03-31 至 06-29",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/ck/insight_ida_enc_190331_190629_v2.bc"
+      },
+      {
+        "title": "NAIF · HP³ 辐射计近、远视场多边形",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/INSIGHT/kernels/ik/insight_hp3_rad_v04.ti"
+      },
+      {
+        "title": "Mueller 等 · HP³ 辐射计几何与辐射定标",
+        "url": "https://doi.org/10.1029/2020EA001086"
+      },
+      {
+        "title": "SEIS 团队 · 防风罩、裙边与调平装置",
+        "url": "https://www.seis-insight.eu/en/53-public/l-instrument-seis"
+      },
+      {
+        "title": "NASA/JPL · PIA23203，仪器移至地面后的甲板",
+        "url": "https://science.nasa.gov/resource/insights-dusty-selfie/"
+      },
+      {
+        "title": "NASA/JPL · PIA19664，地面展开试验",
+        "url": "https://science.nasa.gov/photojournal/insight-lander-in-mars-surface-configuration/"
+      },
+      {
+        "title": "NASA/JPL · PIA23046，机械臂放下热流探针支架",
+        "url": "https://science.nasa.gov/photojournal/hp3-on-the-martian-surface/"
+      },
+      {
+        "title": "DLR · 2019 年 6 月的探针支架提起计划与停锤记录",
+        "url": "https://www.dlr.de/en/latest/news/2019/02/20190605_robotic-arm-will-raise-the-support-structure-and-help-the-mole-hammer"
+      },
+      {
+        "title": "NASA · 供外观比较的三维文件",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/resources/gltf_files/24880_InSight_deployed.glb"
       }
     ]
   },
   {
     "id": "huygens",
-    "configuration": "入大气前装配 · 含可抛离背罩、前盾及独立下降舱",
-    "reviewedOn": "2026-12-03",
+    "configuration": "惠更斯号 · 进入土卫六大气前的完整外壳，可依次移开背罩与前盾",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "分开前盾、背罩和下降平台，并将五组电池、侧视 DISR、腹部开口及两支中继天线分别画出。"
+      "按 NASA 剖面相切条件重画前盾，重建较窄的背罩、热控贴片和伞舱开口。卡西尼号侧挂的探测器共用这套外壳。",
+      "把前穹面、实验平台和上平台分层，补充支承、五组电池、36 片导流叶片、底部采样通道与两支中继天线。",
+      "按 ESA 仪器核分别定向三路成像窗口。通过 0619 至 0621 帧可对读同一曝光下的三个视场。"
     ],
     "features": [
       {
-        "title": "前防热罩",
-        "detail": "宽底锥罩先承受进入大气时的热流；脱落后，探头才直接暴露在下降气流中。盾的宽缘可与装配照片核对。",
+        "title": "球锥前防热罩",
+        "detail": "NASA 图 B-1 给出头部曲率半径 1.25 m、半锥角 59.8° 和肩部半径 5 cm。用相切圆弧接出轮廓，前体轴向高度约 0.62 m。",
         "partId": "front-shield",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Huygens_spacecraft"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20090022173/downloads/20090022173.pdf#page=37"
       },
       {
         "title": "背罩与伞舱开口",
-        "detail": "背罩与前盾共同包住下降舱。引导伞牵开背罩，主伞开始工作；稍后才抛掉前防热罩。",
+        "detail": "先移开背罩就能看到朝上的两支中继天线。中央开口对应伞具部署位置，模型未铺开伞衣。",
         "partId": "back-cover",
         "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
       },
       {
         "title": "下降舱与周向导流叶片",
-        "detail": "圆弧形前体和锥形后体围住实验平台；周圈 36 片倾斜叶片参与决定伞下降段的转动。实际转向还受伸出物影响。",
+        "detail": "观察前穹面边缘的叶片、顶部三处吊挂点和平台间的支承杆。单看叶片朝向无法判断整段下降时的转速。",
         "partId": "descent-module",
-        "sourceUrl": "https://psaftp.esac.esa.int/pub/mirror/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+        "sourceUrl": "https://archives.esac.esa.int/psa/ftp/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
       },
       {
         "title": "实验平台与五组电池",
-        "detail": "平台底面装有五组银色电池及长条形电源调节与分配单元。地面试验照片中的三个红色小盖保护传感器，模型绘出飞行时开放的感测端。",
+        "detail": "把前穹面与平台拆开，可以辨认电池组间的导线和采样通道。承载大部分仪器的实验平台厚 73 mm，支承伞具的上平台厚 25 mm。",
         "partId": "instrument-deck",
         "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_main_experiment_platform"
       },
       {
-        "title": "DISR 成像与光谱传感头",
-        "detail": "侧面的相机分别朝水平、中等与较陡俯角取像。低空照明灯为近地表光谱测量提供已知光源。",
+        "title": "DISR 三路成像窗口",
+        "detail": "在同一次曝光中，侧视相机能看到地平线附近，另两路看向较近地面。用 0619 至 0621 三张原始数表对读。名义光轴与飞行件中心像素标定略有不同。",
         "partId": "disr",
-        "sourceUrl": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/Huygens/DISR.html"
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/HUYGENS/kernels/ik/HUYGENS_DISR_V02.TI"
       },
       {
         "title": "底部实验开口",
-        "detail": "前穹面为气相色谱质谱仪 GCMS、气溶胶采集与热解器 ACP、表面科学组件 SSP 提供采样或接触通道。每个开口的截面为识别示意。",
+        "detail": "从前盾下方朝上看，逐一对照 ESA 前穹面装配照。三套装置测量对象不同，开口形状仅用来区分位置。",
         "partId": "fore-inlets",
         "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_Descent_Module2"
       },
       {
         "title": "两支上行中继天线",
-        "detail": "装配图可见两个朝上的辐射单元。它们将下降测量传给卡西尼，地面接收的科学影像属于这条中继链。",
+        "detail": "对比移开背罩前后的视图。天线数量说明有两条发射通道，单凭模型不能判断轨道器实际收到了哪些记录。",
         "partId": "relay",
         "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/1998/01/Huygens_final_configuration"
       }
     ],
     "uncertainties": [
-      "模型止于下降舱本体。三段伞具、吊绳形状和真实大气中的摆动可在 ESA 分离构型资料中对照。",
-      "盾壳曲线和仪器窗口相对位置为按照片重建的示意，未使用飞行件制造图；底部材料色不用于温度或成分判断。"
+      "前盾剖面由球锥参数重建。背罩、采样口、支承和传感头的装配位置依照照片及剖面图示意，未使用飞行件制造图。",
+      "成像窗口的方向采用名义光轴。镜头直径、窗口间距和外壳颜色只供辨识，未用来计算逐像素落点。",
+      "未展开三段伞具、吊绳或模拟大气中的摆动。风洞试验表明，伸出的天线等部件也影响下降自旋。"
     ],
     "sources": [
       {
@@ -816,6 +1398,38 @@
       {
         "title": "ESA 原始三维外观 · 惠更斯稳定伞",
         "url": "https://scifleet.esa.int/downloads/huygens_pc/huygens_pc.obj"
+      },
+      {
+        "title": "NASA · 惠更斯进入组件球锥剖面，图 B-1",
+        "url": "https://ntrs.nasa.gov/api/citations/20090022173/downloads/20090022173.pdf#page=37"
+      },
+      {
+        "title": "ESA · 下降舱两层平台、旋转叶片和热控贴片",
+        "url": "https://archives.esac.esa.int/psa/ftp/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=9"
+      },
+      {
+        "title": "ESA · 与母船相连的分离机构",
+        "url": "https://archives.esac.esa.int/psa/ftp/CASSINI-HUYGENS/HUYGENS_HK/HP-SSA-HK-2-3-V1.0/DOCUMENT/PUBLICATIONS/JONES1997.PDF#page=8"
+      },
+      {
+        "title": "ESA SPICE · 惠更斯舱体和各个相机的坐标系",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/HUYGENS/kernels/fk/HUYGENS_V02.TF"
+      },
+      {
+        "title": "ESA SPICE · DISR 三个成像视场和名义瞄准方向",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/HUYGENS/kernels/ik/HUYGENS_DISR_V02.TI"
+      },
+      {
+        "title": "DISR 成像标定报告 · 实际中心像素方向",
+        "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/document/DISR_CALIBRATION_DOCUMENTS/IMAGERS/IMAGE_CALIBRATION_DOC/IMAGE_CALIBRATION_DOCUMENT.PDF#page=20"
+      },
+      {
+        "title": "PDS · DISR 下降观测档案",
+        "url": "https://doi.org/10.17189/rx1a-ek51"
+      },
+      {
+        "title": "PDS · 0619 帧的曝光、重建高度与几何记录",
+        "url": "https://atmos.nmsu.edu/PDS/data/PDS4/Huygens/hpdisr_bundle/data_raw/IMAGER/TABLE_FORMAT/IMAGE_06XX/IMAGE_0619_07761_S_5300_M.LBL"
       }
     ]
   }

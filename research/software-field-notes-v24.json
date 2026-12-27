@@ -1,5 +1,371 @@
 [
   {
+    "id": "spiceypy",
+    "caseTitle": "月缘露出太阳后，等多久能看见地球中心？",
+    "family": "月球任务几何",
+    "question": "太阳中心和地球中心先后从月缘升起。若把第一次出现的亮边也当成中心，时差会改变多少？",
+    "input": "准备 2026 年 9 月 2 日 00:30 UTC 起的两小时，目标为 LRO（−85），相对月心，月固系 MOON_ME_DE421。下载下方 Python 脚本，在空目录中运行。脚本会核对六个核文件和一份 LOLA 格网的 SHA-256。",
+    "operation": "安装 numpy、pillow 和 spiceypy，运行 python lro_pass.py。先用 spkezr 取轨道，再让 gfoclt 以 LRO 为观测者。月球为前景，太阳或地球为背景，均用 NONE。以点目标配 ANY 搜中心，以椭球配 FULL 搜最后一次完全覆盖的终点。",
+    "output": "太阳中心在起点后 6,321.178 s 复现，地球中心在 6,776.882 s 复现，相隔 455.704 s。若两者都取完全覆盖结束，间隔约 444.155 s。两个差值对应不同观测定义。",
+    "check": "先对比 orbit.json 第 121 行状态样本，确认 X 约 −239.569 km。再到 control.json 的 reference 下按同一种判据取两个区间的右端。搜索步长应能分开相邻短事件，收紧求根容差无法补回漏掉的事件。",
+    "limit": "球形月缘、瞬时几何、无光行时。能看到地球中心仍需核对具体台站、天线指向、排班和链路预算。小数用于实现间对照。",
+    "status": "本站运行 SpiceyPy 8.4.0 与 CSPICE N0067，保存 241 个状态采样、240 个中点和两组遮挡窗口。",
+    "sources": [
+      {
+        "label": "SpiceyPy · 发行与许可",
+        "url": "https://pypi.org/project/spiceypy/"
+      },
+      {
+        "label": "开发组 · 函数手册",
+        "url": "https://spiceypy.readthedocs.io/en/latest/"
+      },
+      {
+        "label": "NAIF · 实操课",
+        "url": "https://naif.jpl.nasa.gov/naif/lessons.html"
+      },
+      {
+        "label": "CSPICE · gfoclt",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/gfoclt_c.html"
+      },
+      {
+        "label": "Annex 等 · JOSS 2020",
+        "url": "https://doi.org/10.21105/joss.02050"
+      },
+      {
+        "label": "NAIF · LRO 任务归档",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/"
+      },
+      {
+        "label": "NASA SVS · LRO 彩色与高程格网",
+        "url": "https://svs.gsfc.nasa.gov/4720/"
+      }
+    ],
+    "reviewedOn": "2026-12-26",
+    "files": [
+      {
+        "label": "月固系状态 · JSON",
+        "path": "data/lro/orbit.json"
+      },
+      {
+        "label": "SPICE 对照与高程 · JSON",
+        "path": "data/lro/control.json"
+      }
+    ]
+  },
+  {
+    "id": "mars-ode",
+    "caseTitle": "在同一片火星台地找出可比较的两景",
+    "family": "红外遥感",
+    "question": "检索结果都覆盖目标中心，逐像元比较时还剩多大的共同区域？",
+    "input": "以 40.75° N、350.54° E 附近为查询范围。ODE 指定 MARS、ODY、THEMIS 和 IRPBT1。目录中的 query 字段给出请求地址，五组元数据保留 UTC、地方时、太阳黄经及原件散列。",
+    "operation": "先按地方时配对午后与凌晨，再缩小太阳黄经差。选 2009 年 12 月 6 日 I35393009PBT 与 12 日 I35462033PBT。从 Product_files 取 Type 为 Product 的 IMG，核实两个标签的 BAND_NUMBER 都是 9。运行 python themis_pair.py --check-ode。",
+    "output": "图心标称间距 100 m，241 × 181 网格共 43,621 点。去掉任一景的空值后，还能比较 36,605 点，约占 83.9%。图心格点分别读到 244.914712 K 和 186.503970 K。",
+    "check": "两份文件的中央经线分别为 350° 和 351°，不能照抄行列号。图心应落在午后第 915 行第 306 列、凌晨第 1,332 行第 467 列，原始整数分别是 129 和 135。先排除零值，再分别换算。",
+    "limit": "这是两次独立过境，季节、地方时、观测条件和定位误差都要保留。网格共点只表示按各自标签投影到同一坐标，未通过地面控制点精配准。",
+    "status": "本站已查询 ODE，下载五份 PDS3 原件，核对文件与数据区校验值。GDAL 复读全部原始矩阵，PROJ 独立核对五个局部网格。",
+    "sources": [
+      {
+        "label": "PDS · Mars ODE",
+        "url": "https://ode.rsl.wustl.edu/mars/"
+      },
+      {
+        "label": "PDS · ODE REST",
+        "url": "https://ode.rsl.wustl.edu/Mars/pagehelp/Content/Additional_Resources/ODE_REST_API.htm"
+      },
+      {
+        "label": "Mars ODE · IRPBT1 产品定义",
+        "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Mars_Odyssey/THEMIS/ODTGEO/IR/IRPBT1.htm"
+      },
+      {
+        "label": "ASU · THEMIS Geometry SIS，第 34–35 页",
+        "url": "https://pds-imaging.jpl.nasa.gov/software/geometry.pdf"
+      },
+      {
+        "label": "IRPBT1 · PDS 数据集 DOI",
+        "url": "https://doi.org/10.17189/1520259"
+      },
+      {
+        "label": "USGS · ISIS 2 投影参数约定",
+        "url": "https://isis.astrogeology.usgs.gov/Isis2/html/key_defs.html"
+      }
+    ],
+    "reviewedOn": "2026-12-26",
+    "files": [
+      {
+        "label": "五次观测的产品目录 · JSON",
+        "path": "data/themis/catalog.json"
+      },
+      {
+        "label": "午后 · 原始 DN",
+        "path": "data/themis/I35393009PBT.bin"
+      },
+      {
+        "label": "凌晨 · 原始 DN",
+        "path": "data/themis/I35462033PBT.bin"
+      }
+    ]
+  },
+  {
+    "id": "jmars",
+    "caseTitle": "看两束红外足迹能否跨过同一座山",
+    "family": "红外遥感",
+    "question": "两幅图里同一个亮点都偏热吗？屏幕上的颜色和真正在比较的物理量如何对应？",
+    "input": "在 Mars 底图定位东经 350.54°、北纬 40.75° 附近。添加 THEMIS Stamp Layer，先用 IR 筛选，再分开检查 2009 年 12 月的午后和凌晨两次过境。",
+    "operation": "在 Stamp 表里核对 I35393009 与 I35462033。打开轮廓，比较有效条带方向，记下当地时间和太阳黄经。筛选时注意 JMARS 手册的 HH.MM 与 ODE 的十进制小时。将两个观测号交给 Mars ODE，在 IRPBT1 层级查找对应文件。",
+    "output": "两景的地方时约 15:15 与 03:25，太阳黄经分别为 19.842° 和 22.496°。在本站选 11 × 11 配对窗口，西南坡的 A − B 均值约 64.48 K，东北坡约 45.12 K。",
+    "check": "切换独立色阶和统一温标，再查同一格点的 DN、比例因子与偏移。当地时间 15.247 十进制小时约等于 15:15，不能把小数点后的数字照读成分钟。",
+    "limit": "展示的是归档影像的复查路线。渲染亮度、整景平均温度和局部亮温有不同含义。公开图层检索也不等同于向任务提交指令。",
+    "status": "本站依据 JMARS 图层文档整理操作步骤，结果来自经 ODE 核对的 PDS 原件。没有运行任务团队版或把本站热图当成 JMARS 截图。",
+    "sources": [
+      {
+        "label": "ASU · JMARS",
+        "url": "https://jmars.asu.edu/"
+      },
+      {
+        "label": "THEMIS Stamp Layer · 字段和单位",
+        "url": "https://jmars.asu.edu/thermal-emission-imaging-system-themis-stamp-layer"
+      },
+      {
+        "label": "ASU · 影像目标规划记录",
+        "url": "https://themis.asu.edu/node/5418"
+      },
+      {
+        "label": "JMARS · THEMIS 团队版",
+        "url": "https://jmars.asu.edu/getting-started/themis-team"
+      },
+      {
+        "label": "JMARS · 源码与许可",
+        "url": "https://jmars.asu.edu/open_source"
+      },
+      {
+        "label": "Mars ODE · IRPBT1 产品定义",
+        "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Mars_Odyssey/THEMIS/ODTGEO/IR/IRPBT1.htm"
+      }
+    ],
+    "reviewedOn": "2026-12-26",
+    "files": [
+      {
+        "label": "五次观测的产品目录 · JSON",
+        "path": "data/themis/catalog.json"
+      }
+    ]
+  },
+  {
+    "id": "ilrs-edc",
+    "caseTitle": "在两份 CRD 里找同一束脉冲",
+    "family": "跟踪与测量",
+    "question": "同一发射历元出现在两份文件中，为何飞行时间能差 99 皮秒？",
+    "input": "取下里站 SISL 7838 对 LAGEOS‑1（7603901）的 2026 年 12 月 1 日记录。标准点编号 1186419，全速率编号 1169452。先检查 H4 的双程标志，再看 10 和 11 行的历元事件标志 2。",
+    "operation": "取标准点中以秒计的日内时间，用该点的 120 s 窗长从 UTC 零点向下对齐。按左闭右开区间数全速率回波，找到与标准点发射时刻相同的那一行。从单发飞行时间减去标准点值。",
+    "output": "第一窗为第 45,720 至 45,840 秒，有 2 个回波。同历元差为 +99 ps，折合单程斜距约 +14.84 mm。最后一窗有 36 个回波，同历元差是 +248 ps。",
+    "check": "五个窗口的记录数依次为 2、4、18、29 和 36，合计 89。将四份 CRD 与校验脚本放在一起，运行 python lageos_ranging.py --check-upstream，可重新比较 EDC 页面里的 Data 文本。",
+    "limit": "同历元差可用于检查配对和换算。它既包含测量散布也受制于标准点的构造，不能直接当成轨道误差。尚未重做测站的趋势拟合或解算卫星质心轨道。",
+    "status": "已逐字核对 EDC 的四份观测文本，并用 Python Decimal 和浏览器独立核算窗口与同历元差。",
+    "sources": [
+      {
+        "label": "EDC · 全速率数据",
+        "url": "https://edc.dgfi.tum.de/en/data/frd/"
+      },
+      {
+        "label": "EDC · CRD 2.0 字段检查",
+        "url": "https://edc.dgfi.tum.de/en/oc/crd/v2/"
+      },
+      {
+        "label": "下里站 · 标准点 1186419",
+        "url": "https://edc.dgfi.tum.de/en/data/npt2/1186419/"
+      },
+      {
+        "label": "下里站 · 全速率 1169452",
+        "url": "https://edc.dgfi.tum.de/en/data/frd2/1169452/"
+      },
+      {
+        "label": "格林贝尔特 · 标准点",
+        "url": "https://edc.dgfi.tum.de/en/data/npt2/1186330/"
+      },
+      {
+        "label": "筑波 · 标准点",
+        "url": "https://edc.dgfi.tum.de/en/data/npt2/1186399/"
+      }
+    ],
+    "reviewedOn": "2026-12-26",
+    "files": [
+      {
+        "label": "下里站 · 标准点",
+        "path": "data/lageos-slr/simosato-20261201.crd"
+      },
+      {
+        "label": "下里站 · 全速率",
+        "path": "data/lageos-slr/simosato-full-20261201.crd"
+      },
+      {
+        "label": "格林贝尔特 · 标准点",
+        "path": "data/lageos-slr/greenbelt-20261201.crd"
+      },
+      {
+        "label": "筑波 · 标准点",
+        "path": "data/lageos-slr/tsukuba-20261201.crd"
+      }
+    ]
+  },
+  {
+    "id": "nasa-ion",
+    "caseTitle": "总下行容量充足，为何仍丢掉 60 MB？",
+    "family": "跟踪与测量",
+    "question": "地面站还有许多空余时间，能补回中继缓存满时丢弃的数据吗？",
+    "input": "先用本站连续流量模型确定量级。中继从第 0 分钟起以 4 Mbit/s 入站 12 分钟，第 15 分钟起以 24 Mbit/s 下行 6 分钟，缓存限额 300 MB。采用十进制单位，速率指有效载荷。",
+    "operation": "先算到达、发出、积压与丢弃量。再设计 ION 对照试验，记录版本和分段方式，分别配置两跳方向、可用时段、端点和消息寿命。给每条记录加上顺序号和源时间，比较接收端的完整消息编号。",
+    "output": "上行共 360 MB，首个下行窗口开始前已超过限额。第 600 s 缓存占满，随后丢弃 60 MB。第 1,000 s 已发出全部留存数据 300 MB。若上限增至 360 MB，连续模型会在第 1,020 s 发完。",
+    "check": "下行名义容量为 1,080 MB，无法消除前一阶段的溢出。逐时刻检查到达量等于发出量、剩余量和丢弃量之和。实际节点还要查元数据、协议头、持久化占用与过期策略。",
+    "limit": "本站只给连续净载荷的容量下界。没有运行 ION 或模拟整包接纳、拥塞策略、重传、协议开销和光行时。真实站点的配置与任务计划需要另外核验。",
+    "status": "本站流量试验通过逐秒守恒核验。协议配置步骤依据 JPL 的部署指南，未把连续流量输出作为 ION 日志。",
+    "sources": [
+      {
+        "label": "JPL · ION-DTN",
+        "url": "https://github.com/nasa-jpl/ION-DTN"
+      },
+      {
+        "label": "ION 4.1.4-b.1 · 部署指南",
+        "url": "https://ion-dtn.readthedocs.io/en/ion-open-source-4.1.4-b.1/ION-Deployment-Guide/"
+      },
+      {
+        "label": "NASA · DTN 任务应用记录",
+        "url": "https://www.nasa.gov/technology/space-comms/delay-disruption-tolerant-networking-mission-resources/"
+      },
+      {
+        "label": "Bundle Protocol v7 · RFC 9171",
+        "url": "https://www.rfc-editor.org/rfc/rfc9171.html"
+      },
+      {
+        "label": "JPL · 随附许可",
+        "url": "https://github.com/nasa-jpl/ION-DTN/blob/integration/license.txt"
+      }
+    ],
+    "reviewedOn": "2026-12-26"
+  },
+  {
+    "id": "cosmographia",
+    "caseTitle": "轨道画出来了，为什么还不能画相机视锥？",
+    "family": "月球任务几何",
+    "question": "只拿到环月轨道文件时，画面里哪些几何关系可以核验，哪些仍然缺资料？",
+    "input": "列出已取得的 LRO 轨道 SPK、行星 SPK、月球自转和框架文件、闰秒表和天体常数。以 2026 年 9 月 2 日 01:30 UTC 为检查点。浏览器下方的 JSON 是状态对照表。",
+    "operation": "按 NAIF 目录模板把核清单与对象定义分开。trajectory 采用 Spice，目标为 LRO（−85），以 MOON 为轨迹中心。第一轮只核对位置。需要真实指向时，先用 SCLK、CK、FK 和 IK 建立姿态与载荷链，再确定三维模型相对 bodyFrame 的固定转角。",
+    "output": "该时刻在 MOON_ME_DE421 中的位置约为 (−239.569, 272.171, −1805.239) km，距参考球约 103.892 km。仅凭随附状态表能验证这一层位置，无法确定相机绕视轴转角。",
+    "check": "把时刻前后各挪 30 s，确认运动方向。若画面相差固定角度，检查模型坐标轴。若某段时间突然失去姿态，再查时钟转换和 CK 分段覆盖。不能用朝向月心的替代姿态证明实际成像。",
+    "limit": "对照表是数值样本，不能直接当作 Cosmographia 的 catalog 载入。本站没有装载 LRO 的实测姿态与每次曝光记录。",
+    "status": "轨迹读数由本站运行的 CSPICE 核对。场景构造依据 NAIF 用户指南，未在 Cosmographia 中回放。",
+    "sources": [
+      {
+        "label": "NAIF · 下载与许可",
+        "url": "https://naif.jpl.nasa.gov/naif/cosmographia.html"
+      },
+      {
+        "label": "NAIF · 目录模板与 Cassini 示例",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/cosmographia/doc/usersguide/CosmographiaUsersGuide.pdf"
+      },
+      {
+        "label": "NAIF · LRO 任务归档",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/"
+      },
+      {
+        "label": "NAIF · SPK 结构",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html"
+      }
+    ],
+    "reviewedOn": "2026-12-26",
+    "files": [
+      {
+        "label": "月固系状态 · JSON",
+        "path": "data/lro/orbit.json"
+      }
+    ]
+  },
+  {
+    "id": "lroc-quickmap",
+    "caseTitle": "从月面剖面回到轨道高度",
+    "family": "月球任务几何",
+    "question": "同一时刻，轨道表给 103.89 km，地形剖面却给约 107.80 km，差值从哪里来？",
+    "input": "取 LRO 于 01:30 UTC 的星下点，南纬约 78.6431°、东经 131.3548°。本站参考球半径 1,737.4 km，地形为 NASA SVS 16 像元每度的 LOLA 栅格。",
+    "operation": "在月图切到极区附近合适的投影。用 Draw & Search 的 Path 画一条经过目标点的短剖线。保存高程来源、端点与剖面方向。另用下方滑块沿真实轨迹移动，检查本站同一时刻的径向高差。",
+    "output": "星下点地面低于参考球约 3,908 m。103.892 km 减去 −3.908 km，得到约 107.800 km 的径向离地高度。负高程会让两者的差距增大。",
+    "check": "先把高程的零面和经纬基准对齐，再检查沿线步长和像素中心偏移。若在陡峭地段，先把高分辨率剖面降到相似的空间尺度再比较。",
+    "limit": "地图服务所用数据可能与本站冻结栅格不同。沿月心方向的净高不能代表到最近山坡的最短距离，也无法独自判断天线视线遮挡。",
+    "status": "数值来自本站对星历和 LOLA 的独立取样。QuickMap 路径操作按文档整理，没有将这些读数归给在线服务。",
+    "sources": [
+      {
+        "label": "LROC · QuickMap",
+        "url": "https://quickmap.im-ldi.com/"
+      },
+      {
+        "label": "QuickMap · Draw & Search",
+        "url": "https://docs.quickmap.io/toolbar/2-query/"
+      },
+      {
+        "label": "LROC · 三维视图与图层",
+        "url": "https://lroc.im-ldi.com/images/977"
+      },
+      {
+        "label": "NAIF · LRO 任务归档",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/"
+      },
+      {
+        "label": "NASA SVS · LRO 彩色与高程格网",
+        "url": "https://svs.gsfc.nasa.gov/4720/"
+      }
+    ],
+    "reviewedOn": "2026-12-26",
+    "files": [
+      {
+        "label": "月固系状态 · JSON",
+        "path": "data/lro/orbit.json"
+      },
+      {
+        "label": "SPICE 对照与高程 · JSON",
+        "path": "data/lro/control.json"
+      }
+    ]
+  },
+  {
+    "id": "moon-data-cn",
+    "caseTitle": "两张月图的像元，覆盖同样大的地面吗？",
+    "family": "月球任务几何",
+    "question": "月球高纬区的格网按每度像元数描述，东西和南北的实际间距有何差别？",
+    "input": "选 131.3548° E、78.6431° S 附近，先把任务、载荷、数据级别和范围写入查找记录。以 LRO 轨迹上的这个点作为跨目录的共同位置。本站用半径 1,737.4 km 的球面做尺度练习。",
+    "operation": "用“数据查询”按产品类型或载荷检索。分别记录网格投影、像元间距、经度方向、纬度类型、参考球及单位。对等经纬格网，沿纬线的每格弧长要乘当地纬度的余弦。",
+    "output": "以本站 16 像元每度的 LOLA 栅格为例，在目标纬度南北约 1.895 km 一格，东西约 0.373 km 一格。将另一份产品投到合适的局部坐标系后，再决定共同网格的步长。",
+    "check": "先找可靠控制点确认经纬方向，再检查高差是否有固定偏置。改变共同采样间距并重算坡度，观察峰值是否由一个网格的尺度主导。",
+    "limit": "这里用 LOLA 检查角分辨率的物理尺度，没有给出嫦娥二号产品的实测配准结果。极区投影和不同高程零面需要单独处理。",
+    "status": "核查月图的检索字段和国家航天局产品说明，未进入账户或复制需申请的数据。页面数值仅使用公开 LRO 样本。",
+    "sources": [
+      {
+        "label": "国家天文台 · 月图浏览",
+        "url": "https://moon.bao.ac.cn/Moon/index/index.html"
+      },
+      {
+        "label": "国家航天局 · 嫦娥二号地形图产品",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6802900/content.html"
+      },
+      {
+        "label": "国家航天局 · 数据管理办法原文",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758839/c6805196/content.html"
+      },
+      {
+        "label": "NASA SVS · LRO 彩色与高程格网",
+        "url": "https://svs.gsfc.nasa.gov/4720/"
+      }
+    ],
+    "reviewedOn": "2026-12-26",
+    "files": [
+      {
+        "label": "月固系状态 · JSON",
+        "path": "data/lro/orbit.json"
+      },
+      {
+        "label": "SPICE 对照与高程 · JSON",
+        "path": "data/lro/control.json"
+      }
+    ]
+  },
+  {
     "id": "pynastran",
     "caseTitle": "从四个节点读出一块板的质量",
     "family": "结构与耦合",
@@ -1021,5 +1387,63 @@
         "path": "data/software-v25/sources.json"
       }
     ]
+  },
+  {
+    "id": "ansys-stk",
+    "caseTitle": "天线抬高后，访问窗口能多交付几条记录？",
+    "family": "条件与边界",
+    "question": "一次“可见”从哪一刻开始计时？几何可见、链路可用与文件完整接收分别由什么决定？",
+    "input": "准备平台轨迹和台站位置，固定地形数据来源、参考水准面、站点高度、仰角门限与信号方向。本站另用 36 s 合成轨迹作量级检查，天线高 8 m，仰角门限 6°，净速率 128 kbit/s。",
+    "operation": "在 STK 选定对象对，先计算无遮挡条件，再依次加站点仰角、地形或方位仰角掩码。记录各约束生效后的区间。固定光行时、信号方向和采样设置，将可用时段交给链路与消息层，扣除建立连接和中断时间。",
+    "output": "本站合成剖面中，8 m 桅杆的几何可用时间为 23.4 s，扣除建链后 22.6 s。传输 361,600 B，收到七条完整记录和第八条的 25,600 B。升至 36 m 后可用时间增至 26.0 s，八条均收齐。",
+    "check": "分别导出各个条件的起止时刻与持续时间。若仰角合格却未通过，检查哪条地形射线最先穿过山脊。若窗口相同而接收数不同，再看首包就绪时间、建链开销与末包残量。",
+    "limit": "本站使用单剖面、局部平面与 0.1 s 采样，省略真实地球几何、射频传播与调制编码。结果是条件传递演示，不能作为 STK 的精度基准或 ELSA-d 的任务性能。",
+    "status": "已运行本站独立的合成剖面与接收模型。STK 步骤按照 Ansys 手册整理，未运行 STK。客户使用记录与此教学算例相互独立。",
+    "sources": [
+      {
+        "label": "STK · Access 与约束",
+        "url": "https://help.agi.com/stk/Content/stk/WhatisAccess.htm"
+      },
+      {
+        "label": "STK · AzEl Mask 与仰角定义",
+        "url": "https://help.agi.com/stk/Content/stk/constraints-01.htm"
+      },
+      {
+        "label": "STK · 光行时和计算设置",
+        "url": "https://help.agi.com/stk/content/stk/CompSettings.htm"
+      },
+      {
+        "label": "Astroscale · ELSA-d 轨道与通信分析记录",
+        "url": "https://ansys.synopsys.com/ko-kr/blog/space-debris-an-environmental-crisis"
+      }
+    ],
+    "reviewedOn": "2026-12-26"
+  },
+  {
+    "id": "comsol-multiphysics",
+    "caseTitle": "同一圈热流重复六次，温度也会重复吗？",
+    "family": "条件与边界",
+    "question": "轨道输入已周期化，是否就能把最后一圈当作热稳态？",
+    "input": "先看 COMSOL 6.3 的 1U 卫星示例，400 km 圆轨道、绕指向星下点的轴旋转。区分太阳直射、行星反照和红外辐射。另取本站简化算例，每圈 5,400 s，日照 3,600 s，内部耗散 55 W。",
+    "operation": "官方模型先求一圈轨道热载荷，将其周期延拓给固体传热。检查太阳电池的等效边界和光电转化，避免同一份辐照同时成为吸收热和输出电能。导出每个外表面的净吸收功率，逐圈按相位对齐，比较同一位置的温度。",
+    "output": "本站两节点模型的日照吸收为 43.552 W，地球红外输入 16.590 W。步长 30 s 时第六圈结束设备约 321.83 K，散热面约 271.44 K。末两圈还有约 1.88 K 的同相位差。",
+    "check": "先检查每圈输入积分、辐射散失与两节点储能变化。再同时做时间步求精和多圈收敛检查。能量可以闭合得很好，系统仍可能在从初温向稳定周期过渡。",
+    "limit": "官方示例是空间分布模型。本站用预设日照和两个等温节点，省略行星反照、复杂形状和太阳电池电转换。两者适合比较检查方法，无法据此要求温度数值一致。",
+    "status": "已运行本站两节点算例，并用独立隐式积分参照核对。COMSOL 部分依据官方 6.3 示例，未运行商业求解器。",
+    "sources": [
+      {
+        "label": "COMSOL 6.3 · 1U 卫星模型与求解步骤",
+        "url": "https://doc.comsol.com/6.3/doc/com.comsol.help.models.heat.spacecraft_thermal_analysis/spacecraft_thermal_analysis.html"
+      },
+      {
+        "label": "COMSOL · Spacecraft Thermal Analysis",
+        "url": "https://www.comsol.com/model/spacecraft-thermal-analysis-109811"
+      },
+      {
+        "label": "COMSOL · 可变反照率与行星红外输入",
+        "url": "https://www.comsol.com/model/orbit-thermal-loads-109801"
+      }
+    ],
+    "reviewedOn": "2026-12-26"
   }
 ]

@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import { ArrowDownToLine, ArrowUpRight, Radio, ScanLine } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, ChevronDown, Orbit, Radio, ScanLine } from 'lucide-react'
 import metadata from '../research/saturn-rings-v25.json'
 import photographs from '../research/media-saturn-v25.json'
 import { assetUrl } from './assetUrl'
@@ -14,6 +14,9 @@ import {
 } from './ringSignals'
 import { usePublicData } from './usePublicData'
 import './ring-observatory.css'
+import './cassini/disclosure.css'
+
+const CassiniGeometry = lazy(() => import('./cassini/CassiniGeometry'))
 
 const regions = [
   { id: 'wide', label: '整片主环', lo: 73700, hi: 144980 },
@@ -39,6 +42,7 @@ function locationState() {
       region.hi,
     ),
     band: (p.get('band') === 'S' ? 'S' : 'X') as Band,
+    geometry: p.get('geometry') === '1',
     quantity: (p.get('field') === 'tau' ? 'tau' : 'power') as Quantity,
   }
 }
@@ -98,6 +102,14 @@ function SignalReader({ data }: { data: RingTrace }) {
   const [state, setState] = useState(locationState),
     [image, setImage] = useState(0)
   const drag = useRef(false)
+  const arrivedAtGeometry = useRef(state.geometry)
+  const geometryBlock = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (arrivedAtGeometry.current) {
+      arrivedAtGeometry.current = false
+      geometryBlock.current?.scrollIntoView({ block: 'start' })
+    }
+  }, [])
   useEffect(() => {
     const sync = () => setState(locationState())
     addEventListener('hashchange', sync)
@@ -124,6 +136,7 @@ function SignalReader({ data }: { data: RingTrace }) {
       field: next.quantity,
       zone: next.region.id,
     })
+    if (next.geometry) p.set('geometry', '1')
     history.replaceState(history.state, '', '#/research?' + p)
   }
   const row = data.rows[traceIndex(radius, data)]
@@ -391,6 +404,26 @@ function SignalReader({ data }: { data: RingTrace }) {
             </dl>
           )}
         </div>
+      </section>
+      <section className="cg-disclosure" ref={geometryBlock}>
+        <h2>
+          <button type="button" aria-expanded={state.geometry}
+            onClick={() => change({ geometry: !state.geometry })}>
+            <Orbit aria-hidden="true" size={23} />
+            <span>追踪一束电波<small>从卡西尼号到堪培拉 · 重算穿环位置与天线指向</small></span>
+            <em>{fmtKm(radius)} km</em>
+            <ChevronDown size={21} aria-hidden="true"/>
+          </button>
+        </h2>
+        {state.geometry && (
+          <Suspense fallback={<p role="status">正在打开观测几何图…</p>}>
+            <CassiniGeometry
+              radius={radius} lo={lo} hi={hi} band={band} rows={data.rows}
+              onRadius={(radius) => change({ radius })}
+              onBand={(band) => change({ band })}
+            />
+          </Suspense>
+        )}
       </section>
       <section className="rss-notebook">
         <div>

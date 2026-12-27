@@ -5,60 +5,149 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "hubble",
-    "configuration": "2009 年 5 月 SM4 后：第三代刚性太阳翼、径向 WFC3、轴向 COS 与三台精细导星传感器。",
-    "reviewedOn": "2026-11-18",
+    "configuration": "2009 年 5 月 STS-125 维修后。孔径门开启，第三代刚性翼展开，WFC3、COS 及尾部软捕获机构在位。",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "在主镜上开放中央通光孔并补入中空遮光筒，按公开直径统一主镜、次镜、后部舱体和太阳翼的相对尺度。",
-      "径向相机、轴向光谱仪与后罩可以单独查看。WFC3 取光镜处于光轴上，图中用独立的拆分方向区分两台仪器的舱位。",
-      "后罩内的三个径向占位表示 FGS，替代了原先未指明设备身份的示意盒。"
+      "以 13.2 m 主体、4.3 m 后罩直径和 2.4 m 主镜为共同尺度，按技术文献区分次镜裸镜、外壳和主镜中央开孔。",
+      "恢复轴向四舱、径向四舱、三条独立星敏视线和两层遮光结构。收集天体光线的光路与指向测量使用的独立开口可分别检查。",
+      "按 2009 年维修完成后的实拍区分阵列、天线、扶手与后端软捕获装置。"
     ],
     "features": [
       {
-        "title": "经主镜中央孔到达仪器的光束",
-        "detail": "2.4 m 主镜把光反射到 0.305 m 次镜，返回的光束穿过主镜中心。两镜保留公开直径之比，中央孔与镜面曲率为显示示意。",
-        "partId": "instruments",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+        "title": "入口遮光罩与前筒",
+        "detail": "四米长的入口罩内有十道挡光环。其后约四米的前筒外有四根磁力矩棒，周向相隔 90°。金色扶手供舱外作业使用。",
+        "partId": "body",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       },
       {
-        "title": "WFC3 的取光镜和径向舱位",
-        "detail": "相机位于后罩靠前的一圈。取光镜把望远镜中心视场折转约 90° 送入相机。在“径向抽出 WFC3”中可用滑块只移动这台相机。",
-        "partId": "wfc3",
-        "sourceUrl": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
+        "title": "孔径门与铰链",
+        "detail": "外表面反射阳光，内侧涂黑。手册给出的最大开角为 105°，图中从闭合平面绕铰链转过这个角度。",
+        "partId": "aperture-door",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       },
       {
-        "title": "COS 接替 COSTAR 的轴向舱位",
-        "detail": "2009 年第三次出舱取出 COSTAR 并装入 COS。选择“轴向抽出 COS”可保持后罩和径向仪器留在原位，沿光轴方向查看光谱仪的舱位。",
-        "partId": "cos",
-        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+        "title": "设备舱与半环形仪器设备段",
+        "detail": "环形设备舱有十个编号舱位和两处耳轴支座。靠前的半环形舱段装有光学组件相关电子设备，外部盖板及锁扣按布置关系示意。",
+        "partId": "equipment",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       },
       {
-        "title": "可接近的后部仪器舱",
-        "detail": "SM4 手册图 5-7 区分径向与轴向进入的舱门，给出后罩外形约长 3.5 m、直径 4.3 m。图中用可单独隐藏的外罩表示这一区域。",
+        "title": "后罩与维修舱口",
+        "detail": "长约 3.5 m，直径约 4.3 m。−V3 一侧的矩形舱口对应径向相机，下面的三个开口通向固定式星敏感器。切换至内部可移去外罩。",
         "partId": "aft-shroud",
         "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       },
       {
+        "title": "三台固定式星敏感器",
+        "detail": "在导星前提供姿态信息。一台朝 −V3，另两台的视线共面，后倾约 45°，分居 V1/V3 平面两侧，各偏约 30°。罩壳上的两个长孔适应斜向视线。",
+        "partId": "trackers",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/19940031106"
+      },
+      {
+        "title": "软捕获机构 SCM",
+        "detail": "安装在尾端隔板，三组锁爪扣住既有固定销，供未来任务交会捕获。此处仅表示接口外形，环内没有人员转移通道。",
+        "partId": "scm",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/05/331922main-sts125-presskit-050609.pdf"
+      },
+      {
+        "title": "主镜、次镜与中央孔",
+        "detail": "入射光先由 2.4 m 主镜反射至 281 mm 次镜，再穿过主镜直径 600 mm 的中央开孔。两镜顶点相距约 4.91 m，返回的光束在仪器一侧会聚。",
+        "partId": "instruments",
+        "sourceUrl": "https://www.stsci.edu/files/live/sites/www/files/home/hst/instrumentation/focus-and-pointing/documentation/_documents/Lallo-OE2012.pdf"
+      },
+      {
+        "title": "计量桁架与主镜支撑",
+        "detail": "48 根杆件和三道环保持主次镜的位置。主镜背面的反力板设 15 根径向梁，24 个镜面调整执行器排成两圈。次镜由三对执行器调节。",
+        "partId": "frame",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      },
+      {
+        "title": "主遮光筒",
+        "detail": "直径约 2.7 m，长约 4.8 m，与镜间桁架同轴。隐藏这一组可从侧面分辨主镜中央遮光锥和次镜周围向外张开的遮光结构。",
+        "partId": "baffles",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      },
+      {
+        "title": "WFC3 径向相机",
+        "detail": "位于 −V3 方向。光轴上的 45° 取光镜把光束折向外侧的相机，通道选择镜再为一次曝光选定 UVIS 或 IR 通道。图中大块弧面为外置散热器。",
+        "partId": "wfc3",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20030053443"
+      },
+      {
         "title": "三台精细导星传感器",
-        "detail": "三台传感器与 WFC3 同处径向层。此处保留三个占位及相互分隔，未绘制各传感器内部的干涉光学。",
+        "detail": "与 WFC3 共处径向层。三台 FGS 通过主光学系统接收导星光线，同一时刻通常由两台跟踪。它们与直接透过后罩看天的固定式星敏感器分工不同。",
         "partId": "avionics",
+        "sourceUrl": "https://hst-docs.stsci.edu/hsp/the-hubble-space-telescope-primer-for-cycle-35/hst-primer-system-overview"
+      },
+      {
+        "title": "宇宙起源光谱仪 COS",
+        "detail": "2009 年取代 COSTAR 所在的轴向舱位，测量紫外光谱。主科学孔径的视直径为 2.5 角秒。轴向抽出可与径向更换的 WFC3 对照。",
+        "partId": "cos",
+        "sourceUrl": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
+      },
+      {
+        "title": "空间望远镜成像光谱仪 STIS",
+        "detail": "2009 年经舱外维修恢复使用。轴向仪器接收偏离主光轴的视场，图中仪器端板与旁侧电子盒仅示意维修操作面。",
+        "partId": "stis",
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+      },
+      {
+        "title": "高级巡天相机 ACS",
+        "detail": "与 COS 共处轴向层。2009 年修复后恢复了宽场通道。模型标出相机所在象限，未复原滤镜、探测器或修复电路。",
+        "partId": "acs",
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+      },
+      {
+        "title": "近红外相机和多目标光谱仪 NICMOS",
+        "detail": "SM4 构型图仍列有这台轴向仪器。保留安装位置只表示硬件仍在望远镜上，不能由此推断某次观测可调用它。",
+        "partId": "nicmos",
+        "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+      },
+      {
+        "title": "焦面支撑结构与速率传感器",
+        "detail": "四台轴向科学仪器共用支承框架。−V3 侧还安装三套速率传感器单元和固定式星敏感器。支承和安装锁按接口关系简化。",
+        "partId": "fps",
         "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       },
       {
         "title": "第三代刚性太阳翼",
-        "detail": "SM3B 于 2002 年换装两翼共八个刚性面板。每翼公开外形约 7.1 × 2.6 m，图中的框架、铰接间隙和电池片网格为辨识而简化。",
+        "detail": "两翼绕 V2 方向的轴转动，每翼四块刚性面板。砷化镓电池在图中按阵列分区表示，刚性框架改善了此前柔性翼通过昼夜边界时的热致振动问题。",
         "partId": "solar",
         "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
+      },
+      {
+        "title": "高增益与低增益天线",
+        "detail": "两根高增益天线桅杆沿 ±V3 展开，双轴支座可使抛物面天线指向跟踪与数据中继卫星。前后各有一副低增益天线。",
+        "partId": "antenna",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
       }
     ],
     "uncertainties": [
-      "本图用于分辨镜面、舱位与取光方向。镜面光学处方、中央孔直径、仪器绝对方位和间隙均无尺寸标定。",
-      "仪器层选取 WFC3、COS 和三处导星传感器占位。SM4 后同处后罩的 ACS、STIS、NICMOS 可见于手册构型图，本模型未逐台复原。",
-      "拆分是沿显示轴的平移，实际维修使用舱门、安装锁与机械臂。各部件的工作状态需另查观测日期的遥测和仪器记录。"
+      "模型以 2009 年 5 月的安装清单为基准。1993 年装入的 WFPC2 和 COSTAR 在这次维修中取回。2024 年的单陀螺模式另列于运行记录。",
+      "主镜直径、开孔、次镜及镜间距取论文与调查报告中的标称量。面形用 1990 年表 E-2 作几何参照，未按某次曝光标定。模型未追迹各仪器内部光路。",
+      "轴向仪器按 SM4 图 5-16 中的焦面象限表示。舱体间隙、星敏感器开口位置、桁架接头、阵列和天线转角按工程图与照片简化。拆分方向只用于查看。",
+      "主体长度不含开启的孔径门、突出天线和新增捕获机构。第三代翼板取 NASA 电源页的 7.1 × 2.6 m，任务概览另有 7.54 × 2.44 m 的表述。"
     ],
     "sources": [
       {
+        "title": "官方任务 / 技术资料 · Hubble · 哈勃空间望远镜",
+        "url": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
+      },
+      {
+        "title": "NASA · Hubble Electrical Power，Solar Arrays / Batteries",
+        "url": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
+      },
+      {
+        "title": "NASA 光学故障调查报告 · 1990",
+        "url": "https://ntrs.nasa.gov/citations/19910003124"
+      },
+      {
         "title": "NASA · 哈勃的主镜与次镜",
         "url": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+      },
+      {
+        "title": "NASA · STS-125 维修记录",
+        "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
       },
       {
         "title": "SM4 技术手册 · 图 1-2、5-7",
@@ -73,78 +162,165 @@
         "url": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
       },
       {
-        "title": "NASA · STS-125 维修记录",
-        "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/"
+        "title": "STScI · Lallo 2012，图 3 与表 1，光学布局及裸镜尺寸",
+        "url": "https://www.stsci.edu/files/live/sites/www/files/home/hst/instrumentation/focus-and-pointing/documentation/_documents/Lallo-OE2012.pdf"
       },
       {
-        "title": "NASA · 第三代太阳翼",
-        "url": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
+        "title": "NASA · STS-125 Press Kit，SCM、COS 与 WFC3 外包络",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/05/331922main-sts125-presskit-050609.pdf"
+      },
+      {
+        "title": "NASA NTRS 20030053443 · WFC3 的 −V3 径向位置与散热器",
+        "url": "https://ntrs.nasa.gov/citations/20030053443"
+      },
+      {
+        "title": "NASA NTRS 19940031106 · 三台固定式星敏感器视轴与标定",
+        "url": "https://ntrs.nasa.gov/citations/19940031106"
+      },
+      {
+        "title": "NASA · STS-125 维修实拍，含径向开口 S125E007225",
+        "url": "https://www.nasa.gov/history/15-years-ago-sts-125-the-final-hubble-servicing-mission/"
+      },
+      {
+        "title": "NASA · 2009 年维修结束后的哈勃",
+        "url": "https://science.nasa.gov/image-detail/nasa-hubble/"
+      },
+      {
+        "title": "STScI · HST Primer 35，轴系、仪器与焦面示意",
+        "url": "https://hst-docs.stsci.edu/hsp/the-hubble-space-telescope-primer-for-cycle-35/hst-primer-system-overview"
+      },
+      {
+        "title": "NASA · SM4 软捕获装置及其安装位置",
+        "url": "https://www.nasa.gov/wp-content/uploads/2019/05/206046main_sm4_scm.pdf"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "前筒与孔径门",
-      "description": "前端开口让光线进入望远镜。打开的孔径门与前筒共组，后部仪器舱壳体可单独隐藏。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      "name": "入口遮光罩与前筒",
+      "description": "四米长的入口罩内有十道挡光环。其后约四米的前筒外有四根磁力矩棒，周向相隔 90°。金色扶手供舱外作业使用。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "aperture-door",
+      "name": "孔径门与铰链",
+      "description": "外表面反射阳光，内侧涂黑。手册给出的最大开角为 105°，图中从闭合平面绕铰链转过这个角度。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "equipment",
+      "name": "设备舱与半环形仪器设备段",
+      "description": "环形设备舱有十个编号舱位和两处耳轴支座。靠前的半环形舱段装有光学组件相关电子设备，外部盖板及锁扣按布置关系示意。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "公开结构"
     },
     {
       "id": "aft-shroud",
-      "name": "后部仪器舱外罩",
-      "description": "轴向科学仪器装在后舱内。靠前与设备段交界处，WFC3 与三台 FGS 分占径向舱位。手册给出后罩长约 3.5 m、直径约 4.3 m。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      "name": "后罩与维修舱口",
+      "description": "长约 3.5 m，直径约 4.3 m。−V3 一侧的矩形舱口对应径向相机，下面的三个开口通向固定式星敏感器。切换至内部可移去外罩。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "trackers",
+      "name": "三台固定式星敏感器",
+      "description": "在导星前提供姿态信息。一台朝 −V3，另两台的视线共面，后倾约 45°，分居 V1/V3 平面两侧，各偏约 30°。罩壳上的两个长孔适应斜向视线。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/19940031106",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "scm",
+      "name": "软捕获机构 SCM",
+      "description": "安装在尾端隔板，三组锁爪扣住既有固定销，供未来任务交会捕获。此处仅表示接口外形，环内没有人员转移通道。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/05/331922main-sts125-presskit-050609.pdf",
+      "evidence": "公开结构"
     },
     {
       "id": "instruments",
-      "name": "主镜、次镜与中央通光孔",
-      "description": "入射光先抵达 2.4 m 主镜，再由前方直径 0.305 m 的次镜反射，经主镜中央开孔进入仪器区域。镜面、中央遮光筒和次镜支架可一同观察。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+      "name": "主镜、次镜与中央孔",
+      "description": "入射光先由 2.4 m 主镜反射至 281 mm 次镜，再穿过主镜直径 600 mm 的中央开孔。两镜顶点相距约 4.91 m，返回的光束在仪器一侧会聚。",
+      "sourceUrl": "https://www.stsci.edu/files/live/sites/www/files/home/hst/instrumentation/focus-and-pointing/documentation/_documents/Lallo-OE2012.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "frame",
+      "name": "计量桁架与主镜支撑",
+      "description": "48 根杆件和三道环保持主次镜的位置。主镜背面的反力板设 15 根径向梁，24 个镜面调整执行器排成两圈。次镜由三对执行器调节。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "baffles",
+      "name": "主遮光筒",
+      "description": "直径约 2.7 m，长约 4.8 m，与镜间桁架同轴。隐藏这一组可从侧面分辨主镜中央遮光锥和次镜周围向外张开的遮光结构。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "公开结构"
     },
     {
       "id": "wfc3",
       "name": "WFC3 径向相机",
-      "description": "侧向安装的 WFC3 由 45° 取光镜接收望远镜中心视场。可选 UVIS 或 IR 通道一次进行一种曝光。图中舱体用于辨认取光方向和相机位置。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://hst-docs.stsci.edu/wfc3dhb/chapter-1-wfc3-instruments/1-1-instrument-overview"
-    },
-    {
-      "id": "cos",
-      "name": "COS 轴向光谱仪",
-      "description": "COS 接替 COSTAR 所占的轴向舱。其主科学孔径为 2.5 角秒视直径，供大部分观测使用。模型仅显示仪器外包络与后端面板。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos"
+      "description": "位于 −V3 方向。光轴上的 45° 取光镜把光束折向外侧的相机，通道选择镜再为一次曝光选定 UVIS 或 IR 通道。图中大块弧面为外置散热器。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20030053443",
+      "evidence": "公开结构"
     },
     {
       "id": "avionics",
-      "name": "三处精细导星传感器舱",
-      "description": "SM4 后，三台 FGS 与 WFC3 位于后罩和设备段相接的径向层。灰色块表示三个传感器的占位。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf"
+      "name": "三台精细导星传感器",
+      "description": "与 WFC3 共处径向层。三台 FGS 通过主光学系统接收导星光线，同一时刻通常由两台跟踪。它们与直接透过后罩看天的固定式星敏感器分工不同。",
+      "sourceUrl": "https://hst-docs.stsci.edu/hsp/the-hubble-space-telescope-primer-for-cycle-35/hst-primer-system-overview",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cos",
+      "name": "宇宙起源光谱仪 COS",
+      "description": "2009 年取代 COSTAR 所在的轴向舱位，测量紫外光谱。主科学孔径的视直径为 2.5 角秒。轴向抽出可与径向更换的 WFC3 对照。",
+      "sourceUrl": "https://hst-docs.stsci.edu/cosihb/chapter-3-description-and-performance-of-the-cos-optics/3-1-the-optical-design-of-cos",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "stis",
+      "name": "空间望远镜成像光谱仪 STIS",
+      "description": "2009 年经舱外维修恢复使用。轴向仪器接收偏离主光轴的视场，图中仪器端板与旁侧电子盒仅示意维修操作面。",
+      "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "acs",
+      "name": "高级巡天相机 ACS",
+      "description": "与 COS 共处轴向层。2009 年修复后恢复了宽场通道。模型标出相机所在象限，未复原滤镜、探测器或修复电路。",
+      "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-4/",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "nicmos",
+      "name": "近红外相机和多目标光谱仪 NICMOS",
+      "description": "SM4 构型图仍列有这台轴向仪器。保留安装位置只表示硬件仍在望远镜上，不能由此推断某次观测可调用它。",
+      "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "fps",
+      "name": "焦面支撑结构与速率传感器",
+      "description": "四台轴向科学仪器共用支承框架。−V3 侧还安装三套速率传感器单元和固定式星敏感器。支承和安装锁按接口关系简化。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "工程示意"
     },
     {
       "id": "solar",
-      "name": "双太阳翼",
-      "description": "2002 安装的第三代刚性太阳翼，两翼共八块；每翼公开尺寸约 7.1 × 2.6 m，展示保留外形比例，框架厚度为示意。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/"
+      "name": "第三代刚性太阳翼",
+      "description": "两翼绕 V2 方向的轴转动，每翼四块刚性面板。砷化镓电池在图中按阵列分区表示，刚性框架改善了此前柔性翼通过昼夜边界时的热致振动问题。",
+      "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/",
+      "evidence": "公开结构"
     },
     {
       "id": "antenna",
-      "name": "通信天线",
-      "description": "通过中继和地面链路传回观测数据。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/hubble/overview/about-hubble/"
-    },
-    {
-      "id": "frame",
-      "name": "光学组件的支撑框架",
-      "description": "内部支撑把主镜与前方的次镜保持在相对位置。杆件仅标记这一连接关系，截面和实际节点坐标未在模型中标定。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/design/optics/"
+      "name": "高增益与低增益天线",
+      "description": "两根高增益天线桅杆沿 ±V3 展开，双轴支座可使抛物面天线指向跟踪与数据中继卫星。前后各有一副低增益天线。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2012/06/327688main_09_sm4_media_guide_rev1.pdf",
+      "evidence": "公开结构"
     }
   ]
 }

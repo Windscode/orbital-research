@@ -1,4 +1,17 @@
+import {buildFerry} from './ferryModels';
+import {buildEagle} from './crew/eagle';
+import {buildShenzhou} from './shenzhouModel';
+import {buildIss} from './issModel';
+import {buildTiangong} from './tiangongModel';
+import {buildTianwen2} from './tianwen2Model';
+import {buildMro} from './mroModel';
+import {buildBepiColombo} from './bepiColomboModel';
+import {buildLunarMissions} from './lunarMissions';
+import {buildLageos} from './lageosModel';
+import {buildOdyssey} from './odysseyModel';
 import {buildTess} from './tessModel';
+import {buildWebb} from './webbModel';
+import {buildEuclid} from './euclidModel';
 import {buildScienceFlight} from './scienceFlightModels';
 import {buildEuropeanScience} from './europeanScienceModels';
 import * as THREE from 'three';
@@ -77,7 +90,7 @@ export function buildVehicleModel(vehicle:Vehicle, clip:THREE.Plane):BuiltModel 
 
   const id=vehicle.id.toLowerCase(),kind=model.kind;
   const context={vehicle,model,available,group,mesh,box,cylinder,sphere,rod,ring,electronics,engine,solar,antenna,detailRod,face,loft,SILVER,DARK,GOLD,BLUE,GREEN};
-  const reviewed=buildEuropeanScience(context)||buildScienceFlight(context)||buildTess(context)||buildRocketModel(context)||buildSpacecraftModel(context)||buildSurfaceModel(context);
+  const reviewed=buildFerry(context)||buildShenzhou(context)||buildIss(context)||buildTiangong(context)||buildTianwen2(context)||buildMro(context)||buildBepiColombo(context)||buildLunarMissions(context)||buildLageos(context)||buildOdyssey(context)||buildEuropeanScience(context)||buildScienceFlight(context)||buildTess(context)||buildRocketModel(context)||buildSpacecraftModel(context)||buildSurfaceModel(context);
   if(reviewed){
     // Individual, source-reviewed configurations are built in separate modules.
   }else if(id==='tiros-1'){
@@ -141,26 +154,8 @@ export function buildVehicleModel(vehicle:Vehicle, clip:THREE.Plane):BuiltModel 
     const av=group('avionics',new THREE.Vector3(0,1.3,-1));electronics(av,.05,6,.55);
     const ant=group('antenna',new THREE.Vector3(-.7,1.5,-.8));antenna(ant,.6,.38,0);detailRod(ant,[.7,.2,-.2],[.7,1.1,-.2],.016);
     const frame=group('frame',new THREE.Vector3(0,-.8,-1));mesh(frame,new THREE.CylinderGeometry(.96,.96,.06,6),DARK,[0,-.17,0]);
-  }else if(id==='mro'){
-    // Mars Reconnaissance Orbiter: two solar wings and 3 m high-gain dish.
-    const body=group('body',new THREE.Vector3(-1.5,0,0));box(body,[1.3,1.7,1.15],[0,0,0],GOLD,true);box(body,[1.36,.6,1.2],[0,-.6,0],SILVER,true);
-    const sol=group('solar',new THREE.Vector3(1.6,0,1));for(const side of [-1,1]){detailRod(sol,[side*.65,.1,0],[side*1.4,.1,0],.05);solar(sol,side*2.6,.1,2.6,1.55);}
-    const ant=group('antenna',new THREE.Vector3(0,1.6,0));antenna(ant,1.1,.86);detailRod(ant,[-.45,.8,0],[0,1.1,0],.04);
-    const ins=group('instruments',new THREE.Vector3(1.5,-.4,0));cylinder(ins,.23,1.4,[.48,-.1,.6],DARK);cylinder(ins,.18,.03,[.48,-.82,.6],'#739bb7');box(ins,[.3,.5,.35],[-.4,-.4,.64],SILVER);detailRod(ins,[0,-.6,0],[0,-.6,2.8],.014);detailRod(ins,[0,-.6,0],[0,-.6,-2.8],.014);
-    const prop=group('propulsion',new THREE.Vector3(0,-1.4,0));for(let i=0;i<6;i++){const a=i*Math.PI/3;engine(prop,.09,-.9,Math.cos(a)*.4,Math.sin(a)*.4);}
-    const av=group('avionics',new THREE.Vector3(-1,1,-1));electronics(av,.3,8,.43);
-    const frame=group('frame',new THREE.Vector3(0,-.8,1));box(frame,[1.1,.07,1],[0,-.68,0],DARK);for(const x of [-.5,.5])detailRod(frame,[x,-.65,-.4],[x,.7,.4],.03);
   }else if(id==='euclid'){
-    // ESA Euclid: two modules, single telescope aperture and fixed side shield.
-    // Fixed side photovoltaics replace the generic telescope's deployable wings.
-    const body=group('body',new THREE.Vector3(-1.5,0,0));box(body,[1.4,.7,1.4],[0,-.8,0],SILVER,true);cylinder(body,.68,1.7,[0,.4,0],SILVER,.72,true);ring(body,.73,1.25,DARK);
-    const ins=group('instruments',new THREE.Vector3(0,1.6,0));cylinder(ins,.53,.05,[0,.9,0],'#758fa2');cylinder(ins,.15,.08,[0,1.05,0],DARK);for(let i=0;i<3;i++){const a=i*Math.PI*2/3;detailRod(ins,[0,1.05,0],[Math.cos(a)*.58,1.1,Math.sin(a)*.58],.014);}box(ins,[.55,.35,.5],[0,-.25,0],GOLD);
-    const shield=group('heatshield',new THREE.Vector3(0,.3,-1.5));box(shield,[2.15,2.8,.07],[0,.17,-.85],SILVER,true);for(const x of [-.9,.9])detailRod(shield,[x,-1.2,-.75],[x,1.55,-.75],.025);
-    const sol=group('solar',new THREE.Vector3(0,0,-2));box(sol,[2.05,2.6,.025],[0,.17,-.902],BLUE,true);for(let i=0;i<9;i++)box(sol,[.012,2.6,.03],[-1+i*.25,.17,-.92],'#6886a2');for(let j=0;j<8;j++)box(sol,[2.05,.012,.03],[0,-1.1+j*.36,-.92],'#6886a2');
-    const prop=group('propulsion',new THREE.Vector3(1.5,-1,0));for(const x of [-.53,.53])engine(prop,.09,-1.15,x);sphere(prop,.3,[0,-.72,0],GOLD);
-    const av=group('avionics',new THREE.Vector3(-1,-1,.8));electronics(av,-.68,6,.48);
-    const ant=group('antenna',new THREE.Vector3(1,0,1.2));antenna(ant,-.65,.25,.9);
-    const frame=group('frame',new THREE.Vector3(0,-1.4,0));box(frame,[1.25,.07,1.25],[0,-1.05,0],DARK);
+    buildEuclid(context);
   }else if(kind==='rocket'){
     const height=8;const r=Math.max(.19,Math.min(.7,model.diameter/model.height*height/2));
     const stages=Math.min(3,Math.max(1,model.stages||2));
@@ -182,20 +177,12 @@ export function buildVehicleModel(vehicle:Vehicle, clip:THREE.Plane):BuiltModel 
     const tank=group('service',new THREE.Vector3(1.1,.3,0));for(let i=0;i<3;i++)cylinder(tank,.16,.65,[(i-1)*.34,-.45,0],GOLD);
     const instruments=group('instruments',new THREE.Vector3(0,.7,1.1));box(instruments,[.6,.25,.45],[0,.65,0],DARK);
     const frame=group('frame',new THREE.Vector3(0,-.5,1.5));cylinder(frame,.92,.08,[0,-.2,0],DARK);
-  }else if(kind==='cylinder-satellite'&&id==='tianzhou'){
-    const body=group('body',new THREE.Vector3(-1.5,0,0));cylinder(body,.8,2.6,[0,.35,0],SILVER,.8,true);cylinder(body,.8,.4,[0,1.85,0],SILVER,.4,true);
-    const payload=group('payload',new THREE.Vector3(1.5,.4,0));for(let i=0;i<8;i++)box(payload,[.4,.45,.4],[(i%2?1:-1)*.36,-.6+Math.floor(i/2)*.55,0],i%2?GOLD:GREEN);
-    const service=group('service',new THREE.Vector3(0,-1.7,0));cylinder(service,.66,.8,[0,-1.35,0],SILVER,.66,true);for(const x of [-.3,.3])engine(service,.15,-1.75,x);
-    const docking=group('docking',new THREE.Vector3(0,1.7,0));cylinder(docking,.28,.2,[0,2.13,0],DARK);
-    const sol=group('solar',new THREE.Vector3(1.6,0,1));solar(sol,-2,-1.2,2.5,1);solar(sol,2,-1.2,2.5,1);
-    const tank=group('tank',new THREE.Vector3(-1.5,-1,0));for(const x of [-.3,.3])sphere(tank,.25,[x,-1.3,0],GOLD);
-    const av=group('avionics',new THREE.Vector3(0,1.2,1));electronics(av,1.2,6,.5);
   }else if(kind==='cylinder-satellite'){
     const body=group('body',new THREE.Vector3(-1.1,0,0));cylinder(body,.4,3.5,[0,0,0],model.color,.4,true);mesh(body,new THREE.ConeGeometry(.4,.65,48),SILVER,[0,2.08,0],true);ring(body,.4,-1);ring(body,.4,.8);
     const a=group('antenna',new THREE.Vector3(1.1,.7,0));for(let i=0;i<4;i++){const t=i*Math.PI/2;rod(a,new THREE.Vector3(0,.7,0),new THREE.Vector3(Math.cos(t)*1.6,.7,Math.sin(t)*1.6),.012);}
     const av=group('avionics',new THREE.Vector3(0,1.5,0));electronics(av,.7,4,.2);const ins=group('instruments',new THREE.Vector3(1,.3,0));cylinder(ins,.25,.7,[0,.1,0],GOLD);const p=group('frame',new THREE.Vector3(0,-1.2,0));cylinder(p,.3,.1,[0,-1.45,0],DARK);const t=group('service',new THREE.Vector3(1,-.6,0));cylinder(t,.3,.7,[0,-.7,0],GREEN);
   }else if(kind==='capsule'||kind==='apollo'){
-    const soviet=/soyuz|shenzhou|vostok/.test(id),vostok=id.includes('vostok'),mercury=id.includes('mercury');const seatCount=model.crewCount||(/vostok|mercury/.test(id)?1:id.includes('gemini')?2:/dragon|orion/.test(id)?4:3);
+    const soviet=/soyuz|vostok/.test(id),vostok=id.includes('vostok'),mercury=id.includes('mercury');const seatCount=model.crewCount||(/vostok|mercury/.test(id)?1:id.includes('gemini')?2:/dragon|orion/.test(id)?4:3);
     const body=group('body',new THREE.Vector3(-1.6,.3,0));if(vostok)sphere(body,1,[0,.7,0],SILVER,true);else cylinder(body,1.05,1.2,[0,.7,0],model.color,.35,true);
     const crew=group('crew',new THREE.Vector3(1.5,.5,0));for(let i=0;i<seatCount;i++){const seatX=(i-(seatCount-1)/2)*Math.min(.48,1.3/seatCount);const seat=box(crew,[.3,.5,.4],[seatX,.55,0],'#c58456');seat.rotation.x=-.3;sphere(crew,.12,[seatX,.9,-.1],SILVER);}box(crew,[1.1,.25,.12],[0,.8,.43],DARK);
     const heat=group('heatshield',new THREE.Vector3(0,-1.5,0));cylinder(heat,1.06,.12,[0,.08,0],DARK);
@@ -220,73 +207,7 @@ export function buildVehicleModel(vehicle:Vehicle, clip:THREE.Plane):BuiltModel 
     const payload=group('payload',new THREE.Vector3(0,1,1.3));cylinder(payload,.35,2.5,[0,.2,0],GOLD);const crew=group('crew',new THREE.Vector3(0,2,.6));box(crew,[.6,.8,.5],[0,1.8,0],GREEN);const heat=group('heatshield',new THREE.Vector3(0,0,-1.4));box(heat,[.85,4.5,.12],[0,-.2,-.48],DARK);
     const engines=group('engine',new THREE.Vector3(0,-2,0));engine(engines,.25,-2.4,-.35);engine(engines,.25,-2.4,.35);engine(engines,.25,-2.4,0,.35);const av=group('avionics',new THREE.Vector3(1.3,1.5,0));electronics(av,1.5,5,.35);
   }else if(id==='apollo-lm'){
-    // NASA Apollo operations handbooks / exterior photographs: deployed LM.
-    // +Z is the forward hatch and ladder; the astronauts stand in the cabin.
-    const descent=group('stage-1',new THREE.Vector3(0,-1,0));
-    const outline:[number,number][]=[[-.72,1.10],[.72,1.10],[1.10,.72],[1.10,-.72],[.72,-1.10],[-.72,-1.10],[-1.10,-.72],[-1.10,.72]];
-    const descentRing=(y:number,scale=1):Point3[]=>outline.map(([x,z])=>[x*scale,y,z*scale]);
-    loft(descent,[descentRing(-.76),descentRing(-.12),descentRing(-.045,.97)],'#bc9453',true).name='descent-octagonal-envelope';
-    // Dark thermal panels and narrow borders expose the eight-sided envelope.
-    for(let i=0;i<outline.length;i++){
-      const [ax,az]=outline[i],[bx,bz]=outline[(i+1)%outline.length];
-      const inset=(t:number,y:number):Point3=>[(ax+(bx-ax)*t)*1.004,y,(az+(bz-az)*t)*1.004];
-      face(descent,[inset(.08,-.19),inset(.92,-.19),inset(.92,-.64),inset(.08,-.64)],i%2?'#c6a467':'#333c3a',true);
-      detailRod(descent,[ax,-.11,az],[bx,-.11,bz],.012,'#e0be79',true);
-    }
-    const ascent=group('stage-2',new THREE.Vector3(0,1.3,0));
-    const cabinRing=(y:number,front:number,width:number,rear:number):Point3[]=>[
-      [-width*.70,y,front],[width*.70,y,front],[width,y,front*.32],[width*.88,y,-rear*.65],
-      [width*.45,y,-rear],[-width*.45,y,-rear],[-width*.92,y,-rear*.65],[-width,y,front*.30]
-    ];
-    loft(ascent,[cabinRing(.02,.72,.72,.63),cabinRing(.56,.89,.88,.75),cabinRing(1.26,.60,.70,.67),cabinRing(1.48,.31,.48,.48)],'#b9c0bd',true).name='ascent-faceted-cabin';
-    for(const sign of [-1,1]){
-      const pod:Point3[][]=[-.37,.31].map(z=>[[sign*.66,.08,z],[sign*1.02,.20,z],[sign*1.08,.73,z],[sign*.83,1.04,z],[sign*.60,.67,z]] as Point3[]);
-      loft(ascent,pod,sign<0?'#bda06a':'#404b48',true).name='ascent-equipment-fairing';
-      face(ascent,[[sign*.02,.74,.815],[sign*.65,.68,.865],[sign*.62,1.23,.626]],'#252f30',true);
-      const window:Point3[]=[[sign*.14,.84,.791],[sign*.58,.79,.815],[sign*.51,1.16,.658]];
-      face(ascent,window,'#142f3a',true).name='triangular-forward-window';
-      for(let j=0;j<3;j++)detailRod(ascent,window[j],window[(j+1)%3],.013,'#d8dcd0',true);
-    }
-    // Forward rectangular EVA hatch below the two sloping triangular windows.
-    face(ascent,[[-.27,.12,.903],[.27,.12,.903],[.27,.65,.903],[-.27,.65,.903]],'#7d8880',true).name='forward-eva-hatch';
-    for(const sign of [-1,1])detailRod(ascent,[sign*.28,.11,.912],[sign*.28,.66,.912],.013,SILVER,true);
-    detailRod(ascent,[-.28,.66,.912],[.28,.66,.912],.013,SILVER,true);detailRod(ascent,[-.28,.11,.912],[.28,.11,.912],.013,SILVER,true);
-    detailRod(ascent,[.13,.35,.934],[.22,.35,.934],.017,DARK,true);
-    // Four reaction-control quads; nozzle axes are functional rather than surveyed.
-    for(const sx of [-1,1])for(const sz of [-1,1]){
-      const center=new THREE.Vector3(sx*.96,.88,sz*.49);box(ascent,[.16,.19,.16],center.toArray() as Point3,'#d6c7a0',true);
-      for(const direction of [new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0),new THREE.Vector3(sx,0,0),new THREE.Vector3(0,0,sz)]){
-        const nozzle=mesh(ascent,new THREE.CylinderGeometry(.067,.026,.13,12),DARK,center.clone().addScaledVector(direction,.13).toArray() as Point3,true);
-        nozzle.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);nozzle.name='rcs-nozzle';
-      }
-    }
-    detailRod(ascent,[-.63,1.20,-.20],[-.77,1.77,-.20],.025);
-    const dishProfile=Array.from({length:9},(_,i)=>new THREE.Vector2(i*.033,.14*(i/8)**2));
-    const dish=mesh(ascent,new THREE.LatheGeometry(dishProfile,24),SILVER,[-.77,1.78,-.16],true);dish.rotation.x=Math.PI/2;dish.name='steerable-antenna-schematic';
-    detailRod(ascent,[0,1.37,.39],[0,1.75,.54],.021);
-    const radarProfile=Array.from({length:9},(_,i)=>new THREE.Vector2(i*.026,.09*(i/8)**2));
-    const radar=mesh(ascent,new THREE.LatheGeometry(radarProfile,24),SILVER,[0,1.78,.54],true);radar.rotation.x=Math.PI/2;radar.name='rendezvous-radar-antenna';
-    detailRod(ascent,[.56,1.25,-.25],[.72,1.91,-.25],.012);detailRod(ascent,[.58,1.86,-.25],[.86,1.86,-.25],.009);
-    const docking=group('docking',new THREE.Vector3(0,2.1,0));
-    mesh(docking,new THREE.CylinderGeometry(.22,.28,.17,24),SILVER,[0,1.55,-.08],true);mesh(docking,new THREE.CylinderGeometry(.17,.17,.025,24),DARK,[0,1.647,-.08]);
-    face(ascent,[[.10,1.34,.501],[.29,1.34,.501],[.27,1.455,.349],[.10,1.455,.349]],'#213c46',true).name='overhead-docking-window';
-    const legs=group('legs',new THREE.Vector3(1.1,-1.0,.8));
-    for(let i=0;i<4;i++){
-      const angle=i*Math.PI/2,radial=new THREE.Vector3(Math.sin(angle),0,Math.cos(angle)),tangent=new THREE.Vector3(Math.cos(angle),0,-Math.sin(angle));
-      const at=(r:number,y:number,side=0):Point3=>radial.clone().multiplyScalar(r).addScaledVector(tangent,side).setY(y).toArray() as Point3;
-      detailRod(legs,at(.91,-.18),at(2.12,-1.42),.055,'#b6a67d');
-      detailRod(legs,at(1.31,-.59),at(1.78,-1.07),.067,'#d8c690');
-      for(const side of [-.55,.55])detailRod(legs,at(.72,-.66,side),at(2.02,-1.31),.025,'#aeb2a2');
-      const foot=mesh(legs,new THREE.CylinderGeometry(.25,.30,.065,24),SILVER,at(2.12,-1.465));foot.name='landing-footpad';
-    }
-    box(legs,[.73,.055,.47],[0,.015,1.15],'#9e9e83');
-    for(const side of [-.22,.22])detailRod(legs,[side,-.02,1.29],[side,-1.32,2.055],.022,'#c6b897');
-    for(let i=0;i<9;i++){const t=i/8;detailRod(legs,[-.22,-.08-t*1.18,1.326+t*.694],[.22,-.08-t*1.18,1.326+t*.694],.018,SILVER).name='ladder-rung';}
-    const engines=group('engine',new THREE.Vector3(0,-1.7,0));engine(engines,.36,-.69);engine(engines,.21,.04,0,-.13);
-    const crew=group('crew',new THREE.Vector3(1.4,1.4,0));
-    box(crew,[.99,.045,.64],[0,.16,.10],DARK);box(crew,[.89,.27,.10],[0,.79,.39],'#344f52');
-    for(const sign of [-1,1]){detailRod(crew,[sign*.33,.21,.13],[sign*.33,.68,.18],.014,SILVER);box(crew,[.26,.16,.025],[sign*.24,.82,.455],'#90a59b');}
-    crew.userData.geometryEvidence='illustrative cabin volume; no reconstructed internal layout';
+    buildEagle(context)
   }else if(id==='luna-9'){
     // Landed spherical capsule with four open stabilizing petals, not landing legs.
     const body=group('body',new THREE.Vector3(-1.2,0,0));
@@ -349,67 +270,13 @@ export function buildVehicleModel(vehicle:Vehicle, clip:THREE.Plane):BuiltModel 
     if(model.solarPanels){const sol=group('solar',new THREE.Vector3(1.5,0,-1));if(id==='chandrayaan-3'){const panel=box(sol,[1.6,.8,.035],[0,.4,.72],BLUE);for(let j=0;j<6;j++)box(sol,[.012,.8,.04],[-.75+j*.3,.4,.72],SILVER);}else{solar(sol,-1.6,.8,1.2,1.5);solar(sol,1.6,.8,1.2,1.5);}}
     if(id.includes('apollo')){const crew=group('crew',new THREE.Vector3(0,2.1,0));box(crew,[1.3,1.1,1.1],[0,1.3,0],SILVER,true);box(crew,[.45,.35,.05],[-.35,1.5,.58],BLUE);box(crew,[.45,.35,.05],[.35,1.5,.58],BLUE);}
   }else if(id==='jwst'){
-    // NASA OTE / sunshield publications constrain counts and broad proportions.
-    // Membrane gaps, mirror thickness and optical curvature are exaggerated.
-    const instruments=group('instruments',new THREE.Vector3(0,1.15,0));
-    const mirrorY=1.54,mirrorZ=-.87,pitch=.29;let segment=0;
-    for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){
-      if(Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))>2||(!q&&!r))continue;
-      const x=Math.sqrt(3)*pitch*(q+r/2),y=1.5*pitch*r,depth=.025*(x*x+y*y);
-      const h=mesh(instruments,new THREE.CylinderGeometry(.281,.281,.045,6),segment%3===0?'#d2a84c':'#e0ba62',[x,mirrorY+y,mirrorZ+depth],true);
-      h.rotation.set(Math.PI/2+y*.035,-x*.035,0);h.name='primary-mirror-segment-'+String(++segment).padStart(2,'0');
-      h.userData.feature='primary-mirror-segment';
-      const backing=mesh(instruments,new THREE.CylinderGeometry(.277,.277,.065,6),DARK,[x,mirrorY+y,mirrorZ-.075+depth]);backing.rotation.x=Math.PI/2;
-    }
-    const aos=mesh(instruments,new THREE.CylinderGeometry(.08,.17,.42,16),'#18242b',[0,mirrorY,mirrorZ+.19],true);aos.rotation.x=Math.PI/2;aos.name='aft-optics-baffle';
-    box(instruments,[1.04,.83,.44],[0,1.19,-1.27],GOLD,true).name='science-instrument-enclosure';
-    for(const x of [-.34,0,.34])box(instruments,[.23,.28,.21],[x,1.18,-1.31],'#536766');
-    const frame=group('frame',new THREE.Vector3(-1.2,.5,-.75));
-    const secondary:Point3=[0,mirrorY,1.62];
-    for(const anchor of [[0,2.54,-.94],[-.91,.84,-.94],[.91,.84,-.94]] as Point3[]){const strut=detailRod(frame,anchor,secondary,.025,'#788784');strut.name='secondary-mirror-support-arm';}
-    const secondaryHousing=mesh(frame,new THREE.CylinderGeometry(.155,.155,.08,32),DARK,[0,mirrorY,1.65]);secondaryHousing.rotation.x=Math.PI/2;
-    const secondaryMirror=mesh(instruments,new THREE.CylinderGeometry(.139,.139,.012,32),'#d5af59',[0,mirrorY,1.603],true);secondaryMirror.rotation.x=Math.PI/2;secondaryMirror.name='round-secondary-mirror';
-    for(const sign of [-1,1]){
-      detailRod(frame,[sign*.84,.68,-1.05],[sign*.84,2.37,-1.05],.035,DARK);
-      detailRod(frame,[sign*1.0,1.18,-1.05],[0,2.42,-1.05],.028,DARK);
-      detailRod(frame,[sign*1.0,1.18,-1.05],[0,.62,-1.05],.028,DARK);
-    }
-    detailRod(frame,[0,-1.04,-.87],[0,.75,-.87],.105,'#bfc4b7');
-    const shield=group('heatshield',new THREE.Vector3(0,-.65,.95));
-    const perimeter:[number,number][]=[[0,-3.65],[1.73,-2.40],[2.69,-.10],[1.96,1.55],[0,4.40],[-1.96,1.55],[-2.69,-.10],[-1.73,-2.40]];
-    const foilColors=['#ab8f84','#a6abb3','#b5b8c2','#c4c2c5','#d5d2cb'];
-    for(let layer=0;layer<5;layer++){
-      const scale=1-layer*.022,baseY=-.52+layer*.085;
-      const outer=perimeter.map(([x,z]):Point3=>[x*scale,baseY+.02+layer*.025+(Math.abs(x)>2?.02:0),z*scale]);
-      const inner=perimeter.map(([x,z]):Point3=>[x*scale*.32,baseY-.035,z*scale*.32]);
-      const positions:number[]=[];const push=(a:Point3,b:Point3,c:Point3)=>positions.push(...a,...b,...c);
-      for(let i=0;i<8;i++){const next=(i+1)%8;push([0,baseY-.035,0],inner[i],inner[next]);push(inner[i],outer[i],outer[next]);push(inner[i],outer[next],inner[next]);}
-      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.computeVertexNormals();
-      const foil=mesh(shield,geo,foilColors[layer],[0,0,0],true);foil.name='sunshield-membrane-'+(layer+1);foil.userData.feature='sunshield-membrane';
-      for(let i=0;i<8;i++)detailRod(shield,outer[i],outer[(i+1)%8],.007,foilColors[layer],true);
-    }
-    for(const tip of [[0,-.60,-3.65],[2.69,-.60,-.10],[0,-.60,4.40],[-2.69,-.60,-.10]] as Point3[])detailRod(frame,[0,-.62,-.30],tip,.028,'#7b8383');
-    const body=group('body',new THREE.Vector3(0,-1.0,-.9));
-    const bus=mesh(body,new THREE.CylinderGeometry(.68,.74,.61,8),GOLD,[0,-.99,-.63],true);bus.rotation.y=Math.PI/8;bus.name='warm-spacecraft-bus';
-    for(const sign of [-1,1])box(body,[.035,.34,.61],[sign*.673,-.98,-.63],'#c9c9b9',true);
-    box(body,[.56,.31,.46],[0,-.98,-.63],'#527179');
-    for(const sign of [-1,1]){const thruster=mesh(body,new THREE.CylinderGeometry(.027,.075,.15,12),DARK,[sign*.53,-1.36,-.43]);thruster.name='platform-thruster-schematic';}
-    const solarGroup=group('solar',new THREE.Vector3(1.15,-.55,0));
-    box(solarGroup,[2.31,.028,.65],[1.85,-1.44,-.62],BLUE).name='single-deployed-solar-array';
-    for(let j=0;j<=4;j++)box(solarGroup,[.016,.035,.66],[.695+j*2.31/4,-1.44,-.62],'#8ca7b0');
-    for(let j=0;j<=3;j++)box(solarGroup,[2.31,.035,.008],[1.85,-1.44,-.945+j*.65/3],'#53758b');
-    detailRod(solarGroup,[.54,-1.33,-.62],[.84,-1.44,-.62],.025);
-    const ant=group('antenna',new THREE.Vector3(.8,-1.25,.7));
-    detailRod(ant,[.42,-1.14,-.20],[.78,-1.54,.17],.025);
-    const dishPoints=Array.from({length:11},(_,i)=>new THREE.Vector2(i*.026,.12*(i/10)**2));
-    const dish=mesh(ant,new THREE.LatheGeometry(dishPoints,24),SILVER,[.78,-1.58,.17]);dish.rotation.z=Math.PI;dish.name='warm-side-communications-antenna';
+    buildWebb(context);
   }else if(kind==='telescope'){
-    const webb=/jwst|webb/.test(id);const body=group('body',new THREE.Vector3(-1.5,0,0));
+    const body=group('body',new THREE.Vector3(-1.5,0,0));
     const instruments=group('instruments',new THREE.Vector3(1.3,.7,0));
-    if(webb){for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){if(Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))>2||(!q&&!r))continue;const h=mesh(instruments,new THREE.CylinderGeometry(.265,.265,.05,6),GOLD,[Math.sqrt(3)*.275*(q+r/2),1.5*.275*r+.6,0]);h.rotation.x=Math.PI/2;}rod(instruments,new THREE.Vector3(0,1,0),new THREE.Vector3(0,1,1.3),.03);box(instruments,[.3,.25,.1],[0,1,1.3],SILVER);const shield=group('heatshield',new THREE.Vector3(0,-.8,1.2));for(let j=0;j<5;j++){const foil=box(shield,[3.4-j*.08,.015,2.1-j*.08],[0,-.75+j*.05,0],j%2?SILVER:'#879697',true);foil.rotation.y=Math.PI/4;}box(body,[.7,.5,.7],[0,-1.15,0],GOLD,true);}
-    else {cylinder(body,.8,3.6,[0,0,0],SILVER,.8,true);cylinder(body,.82,.2,[0,1.85,0],DARK);const mirror=cylinder(instruments,.7,.12,[0,-1,0],'#94afbb');electronics(instruments,-1.4,8,.55);ring(body,.81,1.3);ring(body,.81,-1.3);}
-    const sol=group('solar',new THREE.Vector3(1.6,0,1));if(!webb){solar(sol,-2.1,0,2.3,1);solar(sol,2.1,0,2.3,1);}else{solar(sol,1.7,-1.4,1.4,.9);rod(sol,new THREE.Vector3(.3,-1.4,0),new THREE.Vector3(1.1,-1.4,0),.025);}
-    const av=group('avionics',new THREE.Vector3(0,-1.3,0));electronics(av,-1.1,5,.4);const ant=group('antenna',new THREE.Vector3(0,1.3,-1));antenna(ant,webb?-1.8:-1.5,.35,.4);const propulsion=group('propulsion',new THREE.Vector3(0,-1.8,0));engine(propulsion,.2,-1.8);
+    cylinder(body,.8,3.6,[0,0,0],SILVER,.8,true);cylinder(body,.82,.2,[0,1.85,0],DARK);cylinder(instruments,.7,.12,[0,-1,0],'#94afbb');electronics(instruments,-1.4,8,.55);ring(body,.81,1.3);ring(body,.81,-1.3);
+    const sol=group('solar',new THREE.Vector3(1.6,0,1));solar(sol,-2.1,0,2.3,1);solar(sol,2.1,0,2.3,1);
+    const av=group('avionics',new THREE.Vector3(0,-1.3,0));electronics(av,-1.1,5,.4);const ant=group('antenna',new THREE.Vector3(0,1.3,-1));antenna(ant,-1.5,.35,.4);const propulsion=group('propulsion',new THREE.Vector3(0,-1.8,0));engine(propulsion,.2,-1.8);
     const frame=group('frame',new THREE.Vector3(-1.1,0,1.4));rod(frame,new THREE.Vector3(0,-1,0),new THREE.Vector3(0,1,0),.07);
   }else if(id==='mariner-4'){
     // Eight-sided bus, four pinwheel solar wings, one scan-platform TV camera.

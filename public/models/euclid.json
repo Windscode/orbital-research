@@ -5,103 +5,426 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "euclid",
-    "configuration": "固定遮阳板与单望远镜观测构型",
-    "reviewedOn": "2026-10-26",
+    "configuration": "日地 L2 科学观测构型。固定遮阳板、展开天线、VIS 快门打开，NISP 取 Y 波段测光示意。",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "复核固定太阳电池遮阳板，保留无展开双翼的构型",
-      "补充单光路到 VIS / NISP 的仪器关系"
+      "区分镜坯、入瞳、偏心孔与光阑，按总览图 5–7 分开前后两腔。",
+      "复核 1.756 m 主次镜间距、三面折转镜及出瞳分光方向。给可见光和近红外各建一套焦面与读出组件。",
+      "按飞行仪器图 8 保留双轮及 RGS270，分开装机数量与可用观测模式。",
+      "复核 Q2 与 DR1-Foundation 实际发布时间和数据范围。"
     ],
     "features": [
       {
-        "title": "1.2 m 望远镜",
-        "detail": "单望远镜收光后经分色部件送往 VIS 和 NISP，不是两台独立外置望远镜。",
+        "title": "M1 主镜与偏心孔",
+        "detail": "入射光在直径 1.2 m 的入瞳内到达主镜。次镜把光折回，穿过较小的偏心孔。孔边还有独立光阑。",
         "partId": "instruments",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_instruments"
+        "sourceUrl": "https://www.mersen.com/sites/default/files/files_imported/gs-sic-primary-mirror-euclid-telescope-icso-2016-mersen.pdf"
       },
       {
-        "title": "组合遮阳供电板",
-        "detail": "固定组合模块同时遮挡太阳并供电，区别于 Webb 的五层展开薄膜。",
+        "title": "M2 凸面次镜与调焦机构",
+        "detail": "次镜可沿轴向调焦并调节两个方向的倾斜。镜背三处作动支点只示意调节关系。",
+        "partId": "secondary",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "三根支臂与六根支杆",
+        "detail": "三根窄臂在镜筒口内悬持次镜，外圈通过六根斜杆连回基板。只有窄臂的平均投影进入面积公式。",
+        "partId": "frame",
+        "sourceUrl": "https://us.mersen.com/sites/default/files/files_imported/gs-full-sic-euclid-s-very-large-telescope-icso-2018-mersen.pdf"
+      },
+      {
+        "title": "碳化硅基板",
+        "detail": "前腔安放主次镜，背面悬挂折转光路和两台仪器。基板中心保留贯通的折返光孔。",
+        "partId": "baseplate",
+        "sourceUrl": "https://us.mersen.com/sites/default/files/files_imported/gs-full-sic-euclid-s-very-large-telescope-icso-2018-mersen.pdf"
+      },
+      {
+        "title": "FoM1、视场光阑、FoM2 与 M3",
+        "detail": "两面平面镜将光路折进基板平面，镀层抑制波长小于约 0.5 μm 的光。第三面有光焦度的镜子 M3 把光送往出瞳。",
+        "partId": "relays",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "出瞳分色片",
+        "detail": "近红外光透射进入 NISP，可见光反射向 FoM3。模型用青色标出这块直径 117 mm 的部件。",
+        "partId": "dichroic",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "FoM3 可见光折转镜",
+        "detail": "第三面折转镜镀银，改变可见光的传播方向，使 VIS 靠近散热器。它与曲面镜 M3 承担不同任务。",
+        "partId": "vis-fold",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "VIS 6 × 6 焦面",
+        "detail": "每块 CCD 分成四个读出象限。36 块合成 144 个象限，背面连接 12 个前端读出单元。",
+        "partId": "vis",
+        "sourceUrl": "https://cris.unibo.it/retrieve/handle/11585/1016898/71c35279-52c9-4f9b-819f-e10545668c40/cropper_2025.pdf"
+      },
+      {
+        "title": "FGS 精细导星",
+        "detail": "四块导星 CCD 与 VIS 焦面共用支架，工作时由一对探测器测量精细姿态。位置按装配图示意。",
+        "partId": "fgs",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "VIS 读出快门与校准灯",
+        "detail": "VIS 有独立的快门和校准单元。图中快门叶片停在光路旁，轴线和开角为示意。",
+        "partId": "vis-shutter",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "NISP 准直镜与相机镜组",
+        "detail": "入射端准直镜将各个天体的光束近似准直，光经转轮后由三片式相机镜组会聚到近红外焦面。",
+        "partId": "nisp",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "NISP 滤光轮",
+        "detail": "三个直径 130 mm 的滤光片对应 Y、J、H 波段。另一个位置完全透空，还有一个暗位。此处用 Y 波段示意测光。",
+        "partId": "nisp-filters",
+        "sourceUrl": "https://cris.unibo.it/retrieve/a837f952-8eee-4a03-a295-19bc3e94a218/jahnke_2025.pdf"
+      },
+      {
+        "title": "NISP 光栅棱镜轮",
+        "detail": "轮上有三块红端和一块蓝端光栅棱镜及一个透空位。测光时把透空位置于光路中。RGS270 保留安装状态，巡天不用它。",
+        "partId": "nisp-grisms",
+        "sourceUrl": "https://cris.unibo.it/retrieve/a837f952-8eee-4a03-a295-19bc3e94a218/jahnke_2025.pdf"
+      },
+      {
+        "title": "NISP 4 × 4 焦面",
+        "detail": "每片探测器有 2040 × 2040 个感光像元，周围的参考边框供读出校准。模型按任务论文图 10 估计阵列节距。",
+        "partId": "nisp-array",
+        "sourceUrl": "https://cris.unibo.it/retrieve/a837f952-8eee-4a03-a295-19bc3e94a218/jahnke_2025.pdf"
+      },
+      {
+        "title": "前腔遮光筒",
+        "detail": "白色筒体兼作热辐射面。内壁和筒口抑制杂散光，内环间距与加强筋按图示意。",
+        "partId": "baffle",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "仪器散热面",
+        "detail": "背向太阳的一侧有 NISP 大型散热面。模型以白色板区分仪器散热面与外围隔热层。",
+        "partId": "radiators",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "后腔与隔热层",
+        "detail": "遮住服务舱及这一层即可检查后腔。外包络按总装照片估计，局部隔热层留缝未复原。",
+        "partId": "cavity",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "固定遮阳板与三道挡光刃",
+        "detail": "固定板为冷端遮挡直射日光。上缘三道挡光刃减少衍射进筒口的日光。",
         "partId": "heatshield",
-        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Euclid_gains_solar_power_and_protection"
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
       },
       {
-        "title": "平台与载荷模块",
-        "detail": "服务模块支撑仪器载荷，太阳电池位于组合遮阳结构的太阳侧。",
+        "title": "朝阳侧电池阵",
+        "detail": "电池阵固定在遮阳板的另一面。三列分区参考 ESA 外观图，电池串和接线属于示意。",
         "partId": "solar",
-        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Euclid_gains_solar_power_and_protection"
+        "sourceUrl": "https://www.esa.int/media/euclid-s-sunny-side"
+      },
+      {
+        "title": "服务舱与安装环",
+        "detail": "服务舱在下方承接载荷，筒口朝向模型 +Y，太阳板朝 +Z。下端安装环用作发射高度的起点。",
+        "partId": "body",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "暖端电子箱与飞轮",
+        "detail": "飞轮执行转向，科学曝光时让飞轮停转以减少微振动。机箱位置和热连接仅示意。",
+        "partId": "avionics",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "三台星敏光学头",
+        "detail": "星敏器装在服务舱上，提供惯性姿态基准。实际安装指向和视场没有标定。",
+        "partId": "trackers",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "中央肼箱与四只氮气瓶",
+        "detail": "肼供化学推进，氮气供微推力系统。只表达数量与功能，容积、压力和管路按示意处理。",
+        "partId": "tank",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_fuelled_for_launch"
+      },
+      {
+        "title": "轨道控制与精细指向",
+        "detail": "十个肼推力器服务轨道机动，六个冷气微推力器在科学观测中精细调姿。喷口朝向和冗余管路为示意。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_fuelled_for_launch"
+      },
+      {
+        "title": "70 cm 高增益天线",
+        "detail": "从机身下方伸出的天线向地球下传科学数据。为免影响稳定指向，天线在转向期间调整。",
+        "partId": "antenna",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
       }
     ],
     "uncertainties": [
-      "主镜曲率、分色光路和探测器阵列没有按光学处方复原。",
-      "板件厚度、散热涂层与连接刚度不由展示模型给出。"
+      "模型控制发射包络、镜件尺寸、主次镜间距和探测器取样。前后腔方位、镜面曲率、偏心量、折转角、支点和分光位置是装配示意。",
+      "模型验证一条参考通道能依次穿过指定镜件。色散、像差、衍射、散射、热漂移和 PSF 必须另用光学与热模型计算。",
+      "转轮相位、滤片排列和高增益天线指向用来说明工作方式，不对应指定曝光或实时姿态。模型未复原加热管路、包覆展开图和推进器标定方向。",
+      "DR1-Foundation 已发布。涉及后续形状测量和选择函数的分析应检查实际发布版本及质量标记。"
     ],
     "sources": [
       {
-        "title": "ESA · Euclid 望远镜与仪器",
+        "title": "ESA · Euclid overview",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_overview"
+      },
+      {
+        "title": "ESA · VIS 与 NISP 仪器",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_instruments"
       },
       {
-        "title": "ESA · Euclid 太阳电池遮阳板安装",
+        "title": "ESA · Euclid 太阳电池与遮阳板安装",
         "url": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Euclid_gains_solar_power_and_protection"
+      },
+      {
+        "title": "ESA · Euclid 在轨调试",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Follow_Euclid_s_first_months_in_space"
+      },
+      {
+        "title": "Euclid Consortium · Q2 发布与数据说明",
+        "url": "https://www.euclid-ec.org/science/q2/"
+      },
+      {
+        "title": "Euclid 团队论文 · Structural-thermal-optical performance",
+        "url": "https://doi.org/10.1051/0004-6361/202557524"
+      },
+      {
+        "title": "NASA/IPAC · Euclid data release timeline",
+        "url": "https://euclid.caltech.edu/page/data-release-timeline"
+      },
+      {
+        "title": "ESA · Explore Euclid’s largest-ever catalogue of cosmic lenses",
+        "url": "https://www.esa.int/media/about-us/directorates/science/euclid/explore-euclid-s-largest-ever-catalogue-of-cosmic-lenses"
+      },
+      {
+        "title": "Euclid Collaboration · Mellier 等，A&A 697 A1（2025），表 2、图 5–12 及第 3 节",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf"
+      },
+      {
+        "title": "Mersen / Airbus · 2018 ICSO 表 2 与图 3–8，SiC 镜体与支撑结构",
+        "url": "https://us.mersen.com/sites/default/files/files_imported/gs-full-sic-euclid-s-very-large-telescope-icso-2018-mersen.pdf"
+      },
+      {
+        "title": "Mersen / Airbus · 2016 ICSO 第 VII 节表 II，飞行件待抛光镜坯",
+        "url": "https://www.mersen.com/sites/default/files/files_imported/gs-sic-primary-mirror-euclid-telescope-icso-2016-mersen.pdf"
+      },
+      {
+        "title": "Euclid Collaboration · Scaramella 等，2022 宽巡天，第 4 页入瞳与遮挡计算",
+        "url": "https://cris.unibo.it/retrieve/handle/11585/903571/7ea2ce30-7b5a-4880-bafb-dcec89e2bb1c/Euclid_preparation.pdf"
+      },
+      {
+        "title": "Euclid Collaboration · Cropper 等，A&A 697 A2（2025），VIS 表 2 与图 9",
+        "url": "https://cris.unibo.it/retrieve/handle/11585/1016898/71c35279-52c9-4f9b-819f-e10545668c40/cropper_2025.pdf"
+      },
+      {
+        "title": "Euclid Collaboration · Jahnke 等，A&A 697 A3（2025），NISP 光机与图 8 转轮",
+        "url": "https://cris.unibo.it/retrieve/a837f952-8eee-4a03-a295-19bc3e94a218/jahnke_2025.pdf"
+      },
+      {
+        "title": "ESA · Euclid’s sunny side，固定电池面和天线展开位置示意",
+        "url": "https://www.esa.int/media/euclid-s-sunny-side"
+      },
+      {
+        "title": "ESA · 整流罩合罩前的 Euclid，发射外形尺寸",
+        "url": "https://www.esa.int/media/euclid-encapsulated-in-falcon-9-fairing-en-266275"
+      },
+      {
+        "title": "ESA · Euclid fuelled for launch，推进器与贮箱数量",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_fuelled_for_launch"
+      },
+      {
+        "title": "Euclid Consortium · 银河核球九个相邻视场的观测与发布",
+        "url": "https://www.euclid-ec.org/behind-the-scenes-euclid-galactic-bulge-survey-q2/"
+      },
+      {
+        "title": "ESA / Euclid Consortium · DR1-Foundation 数据说明，第 1 版",
+        "url": "https://euclid.esac.esa.int/dr/dr1/expsup/master.html"
       }
     ]
   },
   "parts": [
     {
-      "id": "body",
-      "name": "载荷与服务模块",
-      "description": "两个主要模块的功能分区；机内安装与外罩厚度是示意。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_overview"
-    },
-    {
       "id": "instruments",
-      "name": "1.2 m 望远镜、VIS 与 NISP",
-      "description": "单主镜和两条观测通道的功能表示，不复原光学处方。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_instruments"
+      "name": "M1 主镜与偏心孔",
+      "description": "入射光在直径 1.2 m 的入瞳内到达主镜。次镜把光折回，穿过较小的偏心孔。孔边还有独立光阑。",
+      "sourceUrl": "https://www.mersen.com/sites/default/files/files_imported/gs-sic-primary-mirror-euclid-telescope-icso-2016-mersen.pdf",
+      "evidence": "公开结构"
     },
     {
-      "id": "solar",
-      "name": "太阳侧电池板",
-      "description": "固定遮阳板上的太阳电池面，不使用左右双伸展翼。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Euclid_gains_solar_power_and_protection"
-    },
-    {
-      "id": "heatshield",
-      "name": "固定遮阳结构",
-      "description": "保护载荷的单侧组合遮阳板；不是可展开五层薄膜。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Videos/2022/06/Euclid_gains_solar_power_and_protection"
-    },
-    {
-      "id": "propulsion",
-      "name": "精细指向与轨道控制",
-      "description": "冷气及轨道控制功能区；喷口的比例与具体安装仅示意。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Follow_Euclid_s_first_months_in_space"
-    },
-    {
-      "id": "antenna",
-      "name": "通信天线",
-      "description": "通信分区；不反推真实波束、馈源和回转机构参数。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_overview"
-    },
-    {
-      "id": "avionics",
-      "name": "服务电子学",
-      "description": "数据处理、供电与测控功能块，非真实内部布局。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_overview"
+      "id": "secondary",
+      "name": "M2 凸面次镜与调焦机构",
+      "description": "次镜可沿轴向调焦并调节两个方向的倾斜。镜背三处作动支点只示意调节关系。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
     },
     {
       "id": "frame",
-      "name": "载荷支撑结构",
-      "description": "只表示光学和平台之间的支承关系，不提供真实热变形刚度。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://doi.org/10.1051/0004-6361/202557524"
+      "name": "三根支臂与六根支杆",
+      "description": "三根窄臂在镜筒口内悬持次镜，外圈通过六根斜杆连回基板。只有窄臂的平均投影进入面积公式。",
+      "sourceUrl": "https://us.mersen.com/sites/default/files/files_imported/gs-full-sic-euclid-s-very-large-telescope-icso-2018-mersen.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "baseplate",
+      "name": "碳化硅基板",
+      "description": "前腔安放主次镜，背面悬挂折转光路和两台仪器。基板中心保留贯通的折返光孔。",
+      "sourceUrl": "https://us.mersen.com/sites/default/files/files_imported/gs-full-sic-euclid-s-very-large-telescope-icso-2018-mersen.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "relays",
+      "name": "FoM1、视场光阑、FoM2 与 M3",
+      "description": "两面平面镜将光路折进基板平面，镀层抑制波长小于约 0.5 μm 的光。第三面有光焦度的镜子 M3 把光送往出瞳。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "dichroic",
+      "name": "出瞳分色片",
+      "description": "近红外光透射进入 NISP，可见光反射向 FoM3。模型用青色标出这块直径 117 mm 的部件。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vis-fold",
+      "name": "FoM3 可见光折转镜",
+      "description": "第三面折转镜镀银，改变可见光的传播方向，使 VIS 靠近散热器。它与曲面镜 M3 承担不同任务。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vis",
+      "name": "VIS 6 × 6 焦面",
+      "description": "每块 CCD 分成四个读出象限。36 块合成 144 个象限，背面连接 12 个前端读出单元。",
+      "sourceUrl": "https://cris.unibo.it/retrieve/handle/11585/1016898/71c35279-52c9-4f9b-819f-e10545668c40/cropper_2025.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "fgs",
+      "name": "FGS 精细导星",
+      "description": "四块导星 CCD 与 VIS 焦面共用支架，工作时由一对探测器测量精细姿态。位置按装配图示意。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "vis-shutter",
+      "name": "VIS 读出快门与校准灯",
+      "description": "VIS 有独立的快门和校准单元。图中快门叶片停在光路旁，轴线和开角为示意。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "nisp",
+      "name": "NISP 准直镜与相机镜组",
+      "description": "入射端准直镜将各个天体的光束近似准直，光经转轮后由三片式相机镜组会聚到近红外焦面。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "nisp-filters",
+      "name": "NISP 滤光轮",
+      "description": "三个直径 130 mm 的滤光片对应 Y、J、H 波段。另一个位置完全透空，还有一个暗位。此处用 Y 波段示意测光。",
+      "sourceUrl": "https://cris.unibo.it/retrieve/a837f952-8eee-4a03-a295-19bc3e94a218/jahnke_2025.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "nisp-grisms",
+      "name": "NISP 光栅棱镜轮",
+      "description": "轮上有三块红端和一块蓝端光栅棱镜及一个透空位。测光时把透空位置于光路中。RGS270 保留安装状态，巡天不用它。",
+      "sourceUrl": "https://cris.unibo.it/retrieve/a837f952-8eee-4a03-a295-19bc3e94a218/jahnke_2025.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "nisp-array",
+      "name": "NISP 4 × 4 焦面",
+      "description": "每片探测器有 2040 × 2040 个感光像元，周围的参考边框供读出校准。模型按任务论文图 10 估计阵列节距。",
+      "sourceUrl": "https://cris.unibo.it/retrieve/a837f952-8eee-4a03-a295-19bc3e94a218/jahnke_2025.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "baffle",
+      "name": "前腔遮光筒",
+      "description": "白色筒体兼作热辐射面。内壁和筒口抑制杂散光，内环间距与加强筋按图示意。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "radiators",
+      "name": "仪器散热面",
+      "description": "背向太阳的一侧有 NISP 大型散热面。模型以白色板区分仪器散热面与外围隔热层。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cavity",
+      "name": "后腔与隔热层",
+      "description": "遮住服务舱及这一层即可检查后腔。外包络按总装照片估计，局部隔热层留缝未复原。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "heatshield",
+      "name": "固定遮阳板与三道挡光刃",
+      "description": "固定板为冷端遮挡直射日光。上缘三道挡光刃减少衍射进筒口的日光。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "朝阳侧电池阵",
+      "description": "电池阵固定在遮阳板的另一面。三列分区参考 ESA 外观图，电池串和接线属于示意。",
+      "sourceUrl": "https://www.esa.int/media/euclid-s-sunny-side",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "body",
+      "name": "服务舱与安装环",
+      "description": "服务舱在下方承接载荷，筒口朝向模型 +Y，太阳板朝 +Z。下端安装环用作发射高度的起点。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "avionics",
+      "name": "暖端电子箱与飞轮",
+      "description": "飞轮执行转向，科学曝光时让飞轮停转以减少微振动。机箱位置和热连接仅示意。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "trackers",
+      "name": "三台星敏光学头",
+      "description": "星敏器装在服务舱上，提供惯性姿态基准。实际安装指向和视场没有标定。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "tank",
+      "name": "中央肼箱与四只氮气瓶",
+      "description": "肼供化学推进，氮气供微推力系统。只表达数量与功能，容积、压力和管路按示意处理。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_fuelled_for_launch",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "propulsion",
+      "name": "轨道控制与精细指向",
+      "description": "十个肼推力器服务轨道机动，六个冷气微推力器在科学观测中精细调姿。喷口朝向和冗余管路为示意。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_fuelled_for_launch",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "antenna",
+      "name": "70 cm 高增益天线",
+      "description": "从机身下方伸出的天线向地球下传科学数据。为免影响稳定指向，天线在转向期间调整。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/403851864/aa50810-24.pdf",
+      "evidence": "公开结构"
     }
   ]
 }

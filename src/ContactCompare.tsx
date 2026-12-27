@@ -11,14 +11,13 @@ export default function ContactCompare() {
   return (
     <section className="contact-compare">
       <header>
-        <small>IMAGE ARCHIVE / SAMCAM</small>
-        <h1>影像图鉴</h1>
+        <small>OSIRIS-REx · SamCam</small>
         <h2>
-          接触前后的
+          贝努取样，接触前后的
           <br />
           <em>{delta.toFixed(3)} 秒</em>
         </h2>
-        <p>采样盘边缘的亮石在第二幅里移动了。把分界线拖过盘沿，比较两次曝光里的碎石和阴影。</p>
+        <p>沿取样盘边缘找到一块亮石，拖动分界线，比较两次曝光中它的位置和阴影。</p>
         <div className="compare-times">
           <div>
             <i />
@@ -33,11 +32,11 @@ export default function ContactCompare() {
           2020.10.20 UTC · 原相机视场。航天器也在移动，两幅影像保留各自的拍摄视角。
         </p>
         <div className="compare-links">
-          <a href={'#/home?exposure=' + (film.sample.frameIndex + 1)}>
+          <a href={'#/home?edition=bennu&exposure=' + (film.sample.frameIndex + 1)}>
             <Film size={15} />
             查看整段连拍
           </a>
-          <a href={'#/home?exposure=' + (film.sample.frameIndex + 1) + '&view=pixels'}>
+          <a href={'#/home?edition=bennu&exposure=' + (film.sample.frameIndex + 1) + '&view=pixels'}>
             <Focus size={15} />
             读取像元
           </a>

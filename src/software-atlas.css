@@ -1039,3 +1039,28 @@
     min-height: 217px;
   }
 }
+
+.sw-task-reader .task-route{display:flex;margin:16px 0 20px;flex-wrap:wrap;align-items:stretch;gap:1px;background:#3a4d5b;border:1px solid #304859}
+.sw-task-reader .task-route a{display:flex;flex-direction:column;justify-content:space-between;min-width:148px;flex:1;gap:10px;padding:14px;background:#13293a;color:white;text-decoration:none;transition:background-color .15s ease}
+.sw-task-reader .task-route a:hover,.sw-task-reader .task-route a:focus-visible{background:#2e4d64}
+.task-route span{color:#b6cede;font:500 12px/1.55 var(--display);overflow-wrap:anywhere}
+.task-route strong{font:540 15px/1.55 var(--text);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.task-route svg{flex-shrink:0;color:#f7935e}
+.sw-task-reader .task-route a:last-child strong{color:#ffba8c}
+.software-atlas .sw-specimens{grid-template-columns:minmax(170px,.68fr) repeat(3,minmax(0,1fr));background:#f7f9fa}
+.sw-specimens .sw-ask-task label{color:#415767;font:500 12px/1.4 var(--text)}
+.sw-specimens .sw-ask-task select{display:block;margin:3px 0 0;padding:5px 6px;min-height:32px;width:100%;background:white;border-radius:3px;color:var(--ink);border:1px solid #b2c1c9;cursor:pointer;font:580 14px var(--text)}
+.software-atlas .sw-specimens a small{color:#496174;font:500 11.5px/1.5 var(--text);letter-spacing:.005em}
+@media(max-width:950px){
+ .software-atlas .sw-specimens{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .software-atlas .sw-specimens>*:nth-child(3){border-left:0}
+}
+@media(max-width:640px){
+ .sw-task-reader .task-route{display:grid;grid-template-columns:1fr 1fr}
+ .sw-task-reader .task-route a{min-width:0;gap:6px;padding:12px}
+ .task-route strong{font-size:14px}
+ .sw-task-reader .task-route a:nth-child(odd):last-child{grid-column:1/-1}
+ .software-atlas .sw-specimens{grid-template-columns:minmax(0,1fr)}
+ .sw-specimens .sw-ask-task label{display:flex;align-items:center;gap:14px;font-size:14px}
+ .sw-specimens .sw-ask-task select{flex:1;min-width:0;min-height:38px;margin:0}
+}

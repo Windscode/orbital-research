@@ -5,35 +5,67 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "space-shuttle",
-    "configuration": "轨道器在轨构型 · 货舱门打开；不包含外贮箱和助推器",
-    "reviewedOn": "2026-10-26",
+    "configuration": "亚特兰蒂斯号 OV-104 · STS-135，2011 年 7 月 10 日接近国际空间站，货舱门已展开",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "以水平轨道器替换纵置圆筒，补出机头、双三角翼、垂尾和机腹热防护。",
-      "打开货舱并分离两扇舱门、货舱底板和示例载荷；尾部保留三台主发动机及两侧 OMS/RCS 舱。"
+      "依据轨道器正投影图重绘双三角翼、机身截面、四片升降副翼和垂尾，区分机身下表面隔热瓦与机翼前缘碳碳复合材料。",
+      "按接近空间站的影像放置拉斐尔后勤舱、轻型载架、对接系统、机械臂和检查长杆。货舱门每侧可见四块散热板。",
+      "分开前姿控舱、两侧轨道机动舱和主发动机，内部显示双层乘员区、贮箱与主机供给部件。"
     ],
     "features": [
       {
-        "title": "三台主发动机",
-        "detail": "尾部三台主发动机用于上升；真空机动由两侧 OMS/RCS 舱承担。模型将两种推进系统分组，避免把主发动机当作在轨变轨发动机。",
-        "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+        "title": "从六块前风挡找到工作位",
+        "detail": "转至机头，可见六块前风挡。向上辨认两扇顶窗，再到货舱一侧找两扇后窗。飞行甲板后部是操纵机械臂的观察位置。",
+        "partId": "crew",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
       },
       {
-        "title": "开放货舱",
-        "detail": "货舱布置于机体中段，舱门开启后能够查看载荷区。这里的载荷箱为功能占位，不对应某次飞行任务。",
+        "title": "判断载荷是否已经移交",
+        "detail": "拉斐尔仍横卧在舱后段。轻型载架的下方是机器人加注实验，上方适配板尚空，等待回程接收空间站拆下的氨泵。",
         "partId": "payload",
-        "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/NASA_STS-135_press_kit.pdf"
       },
       {
-        "title": "双三角翼与垂尾",
-        "detail": "轨道器具有机翼升降副翼和垂直尾翼方向舵/减速板，模型补出主要控制面边界。",
+        "title": "沿两条舱边辨认设备",
+        "detail": "从机尾向机头看，左舷收拢加拿大机械臂，右舷固定检查长杆。右舷前方另伸出一副 Ku 波段天线。",
+        "partId": "payload",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19970022250/downloads/19970022250.pdf"
+      },
+      {
+        "title": "展开的舱门也承担散热",
+        "detail": "观察货舱两侧的弧形门，每扇有四块散热板。前方两块可再展开。门的开度和散热板自身的展开角是两个独立量。",
         "partId": "frame",
-        "sourceUrl": "https://www.nasa.gov/centers-and-facilities/langley/the-aeronautics-of-the-space-shuttle/"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19920011434/downloads/19920011434.pdf"
+      },
+      {
+        "title": "区别三台主机与两台轨道机动发动机",
+        "detail": "从机尾看，三只大钟形喷管按上一下二排列，两个较小喷管分列上方两侧。对接前的相对运动由姿控喷口细调。",
+        "partId": "engine",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "前舱怎样参与平移",
+        "detail": "观察舱顶、前面与两侧成组的开口。前后推力器相对质心有不同力臂，可以通过组合点火控制合力和力矩。",
+        "partId": "forward-rcs",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "在尾舱找两套推进设备",
+        "detail": "沿白色侧舱向后看。轨道机动发动机旁的深色喷口块可向多个方向喷气，轨道机动和姿态控制共用侧舱空间。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "沿两侧前缘追踪高温区",
+        "detail": "机鼻帽和机翼前缘都是局部高热流区。翼上小分段按每侧 22 块表示，接缝位置只作示意。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/05/112301main-114-pk-july05.pdf"
       }
     ],
     "uncertainties": [
-      "模型未重建隔热瓦数量、机翼厚度分布与精确气动外形。",
-      "舱内设备和载荷是示意体，不是某一架轨道器的舱内 CAD。"
+      "机身和翼展采用 NASA 的发现号 OV-103 共用轮廓图。亚特兰蒂斯号的任务设备参考 STS-135 影像，个体改装、隔热瓦缝和翼型均有简化。",
+      "舱门取手册全开标称角。载荷支点、散热板姿态、喷口轴线和机内设备按资料示意，不能据此判断实际间隙、推力方向或再入热流。",
+      "在轨状态收起起落架。图纸上从跑道量到垂尾的高度包含起落架，不能直接与本模型高度比较。"
     ],
     "sources": [
       {
@@ -43,6 +75,38 @@
       {
         "title": "NASA · 航天飞机气动控制面",
         "url": "https://www.nasa.gov/centers-and-facilities/langley/the-aeronautics-of-the-space-shuttle/"
+      },
+      {
+        "title": "NASA · 轨道器技术存档 OV-103，图 4、5、7、10–13",
+        "url": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
+      },
+      {
+        "title": "NASA · 航天飞机主发动机，HAER 图 2",
+        "url": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-main-engine-drawings.pdf"
+      },
+      {
+        "title": "NASA · 亚特兰蒂斯号飞向空间站，图 ISS028-E-015811",
+        "url": "https://www.nasa.gov/history/10-years-ago-sts-135-the-space-shuttles-grand-finale/"
+      },
+      {
+        "title": "NASA · STS-135 任务与乘组",
+        "url": "https://www.nasa.gov/mission/sts-135/"
+      },
+      {
+        "title": "NASA · STS-135 飞行资料，第 75–83 页（Wikimedia Commons 存档）",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/NASA_STS-135_press_kit.pdf"
+      },
+      {
+        "title": "NASA · 货舱门与散热板，§2、§2.2.4、§2.3.2",
+        "url": "https://ntrs.nasa.gov/api/citations/19920011434/downloads/19920011434.pdf"
+      },
+      {
+        "title": "NASA · STS-114 资料，机翼前缘热防护",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/05/112301main-114-pk-july05.pdf"
+      },
+      {
+        "title": "NASA · Ku 波段天线，右舷前部位置",
+        "url": "https://ntrs.nasa.gov/api/citations/19970022250/downloads/19970022250.pdf"
       }
     ]
   },
@@ -50,44 +114,51 @@
     {
       "id": "crew",
       "name": "前机身乘员舱",
-      "description": "提供驾驶、生活与任务操作空间。",
+      "description": "飞行甲板前排为指令长和驾驶员，后方可设两个座位。下层有储物、生活和转入气闸的空间。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
     },
     {
       "id": "payload",
-      "name": "中部货舱",
-      "description": "装载卫星、实验设施或空间站组件。",
+      "name": "货舱载荷与操作设备",
+      "description": "前方为外置气闸与对接机构。后段装有拉斐尔后勤舱和轻型载架，机械臂与检查长杆收在两侧。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/NASA_STS-135_press_kit.pdf"
     },
     {
       "id": "engine",
       "name": "尾部主发动机",
-      "description": "上升阶段使用外贮箱供给的推进剂。",
+      "description": "三台主机在上升阶段使用外贮箱供应的液氢和液氧。进入轨道后，外贮箱已分离。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-main-engine-drawings.pdf"
     },
     {
       "id": "propulsion",
-      "name": "轨道机动与姿控",
-      "description": "负责真空中的轨道修正与姿态控制。",
+      "name": "尾部轨道机动与姿控",
+      "description": "两侧尾舱各装一台轨道机动发动机、12 台主姿控推力器和 2 台微调推力器。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
     },
     {
       "id": "heatshield",
       "name": "机腹与翼前缘热防护",
-      "description": "抵御再入热环境；材料分区仅为说明。",
+      "description": "再入时机鼻帽和机翼前缘承受高热流。增强碳碳复合材料用于这些高温区，机腹大部由隔热瓦覆盖。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/05/112301main-114-pk-july05.pdf"
     },
     {
       "id": "frame",
       "name": "机翼与承力机身",
-      "description": "提供有翼再入与跑道着陆所需的结构和气动布局。",
+      "description": "机翼根部向前延伸。每侧后缘有两片升降副翼，垂尾后缘兼作方向舵和减速板，机腹襟翼位于主机下方。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/reference/the-space-shuttle/"
+      "sourceUrl": "https://www.nasa.gov/centers-and-facilities/langley/the-aeronautics-of-the-space-shuttle/"
+    },
+    {
+      "id": "forward-rcs",
+      "name": "前姿控舱",
+      "description": "前姿控舱位于驾驶舱前方，独立贮存推进剂。前、后喷口分组点火，可改变姿态或作相对平移。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf"
     }
   ]
 }

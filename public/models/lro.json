@@ -1,0 +1,142 @@
+{
+  "vehicleId": "lro",
+  "name": "LRO 月球勘测轨道器",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "lro",
+    "configuration": "月面观测构型 · 单侧太阳翼展开",
+    "reviewedOn": "2026-12-26",
+    "changes": [
+      "根据发射资料调整单侧三片式太阳翼与天线相对尺度。",
+      "把相机、激光高度计、雷达和数据记录器分开选择。"
+    ],
+    "features": [
+      {
+        "title": "星体与热控表面",
+        "detail": "机身维持面向月面的姿态，热管把设备余热送往背月散热面。金色隔热层与散热面承担不同的热控功能。",
+        "partId": "bus",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26"
+      },
+      {
+        "title": "三片刚性太阳翼",
+        "detail": "三片翼板在同一侧展开。4.27 m 是跨三片的总宽度，3.20 m 是向外伸出的尺度。两者相乘得到的外包矩形面积包含切角和非电池区域。",
+        "partId": "solar",
+        "sourceUrl": "https://lroc.im-ldi.com/assets/LRO_LCROSS_presskit-fbbb29c3140d49833db055ce649a8f7a77a0070f883c869f57d5bdb961e5f042.pdf#page=10"
+      },
+      {
+        "title": "高增益天线与伸杆",
+        "detail": "活动反射面为高速科学数据回传提供指向。较低速的指令与工程遥测使用 S 波段。即使地球已露出月缘，仍要确认转台、地面站和链路余量。",
+        "partId": "hga",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26"
+      },
+      {
+        "title": "LROC 双窄角与广角相机",
+        "detail": "两支平行的 NAC 负责窄幅细节，旁边较小的 WAC 提供更大范围的背景。先找同一区域的覆盖范围，再考虑不同尺度能否配准。",
+        "partId": "lroc",
+        "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=LRO-L-LROC-5-RDR-V1.0"
+      },
+      {
+        "title": "LOLA 激光高度计",
+        "detail": "由发射和回波之间的光行时求斜距。要得到月面高程，还须知道脉冲时刻的轨道、姿态、仪器安装关系与参考半径。",
+        "partId": "lola",
+        "sourceUrl": "https://science.nasa.gov/mission/lro/spacecraft-and-instruments/"
+      },
+      {
+        "title": "中子探测与热辐射观测",
+        "detail": "LEND 记录中子环境，Diviner 测量热辐射。寻找潜在冷阱时，两者提供含氢与热环境的不同证据，单靠阴影图无法判定有冰。",
+        "partId": "sensors",
+        "sourceUrl": "https://science.nasa.gov/mission/lro/spacecraft-and-instruments/"
+      },
+      {
+        "title": "Mini-RF 雷达面板",
+        "detail": "偏置的平板属于雷达载荷。它主动照射月面，并从回波研究散射特征，与面向地球的通信天线用途不同。",
+        "partId": "mini-rf",
+        "sourceUrl": "https://science.nasa.gov/mission/lro/spacecraft-and-instruments/"
+      }
+    ],
+    "uncertainties": [
+      "展开尺度采用发射资料。早期布局图与发射版本不同，翼板边框、铰链与切角作示意处理。",
+      "功率与容量来自任务设计，不能当作本次飞行的电池状态或遥测。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · LRO/LCROSS 发射资料，第 10 页",
+        "url": "https://lroc.im-ldi.com/assets/LRO_LCROSS_presskit-fbbb29c3140d49833db055ce649a8f7a77a0070f883c869f57d5bdb961e5f042.pdf#page=10"
+      },
+      {
+        "title": "Chin 等 · 仪器布局图 14 与初始设计的能源和通信预算",
+        "url": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26"
+      },
+      {
+        "title": "NASA · 七项载荷与平台规格",
+        "url": "https://science.nasa.gov/mission/lro/spacecraft-and-instruments/"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "星体与热控表面",
+      "description": "机身维持面向月面的姿态，热管把设备余热送往背月散热面。金色隔热层与散热面承担不同的热控功能。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "三片刚性太阳翼",
+      "description": "三片翼板在同一侧展开。4.27 m 是跨三片的总宽度，3.20 m 是向外伸出的尺度。两者相乘得到的外包矩形面积包含切角和非电池区域。",
+      "sourceUrl": "https://lroc.im-ldi.com/assets/LRO_LCROSS_presskit-fbbb29c3140d49833db055ce649a8f7a77a0070f883c869f57d5bdb961e5f042.pdf#page=10",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga",
+      "name": "高增益天线与伸杆",
+      "description": "活动反射面为高速科学数据回传提供指向。较低速的指令与工程遥测使用 S 波段。即使地球已露出月缘，仍要确认转台、地面站和链路余量。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "lroc",
+      "name": "LROC 双窄角与广角相机",
+      "description": "两支平行的 NAC 负责窄幅细节，旁边较小的 WAC 提供更大范围的背景。先找同一区域的覆盖范围，再考虑不同尺度能否配准。",
+      "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=LRO-L-LROC-5-RDR-V1.0",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "lola",
+      "name": "LOLA 激光高度计",
+      "description": "由发射和回波之间的光行时求斜距。要得到月面高程，还须知道脉冲时刻的轨道、姿态、仪器安装关系与参考半径。",
+      "sourceUrl": "https://science.nasa.gov/mission/lro/spacecraft-and-instruments/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "sensors",
+      "name": "中子探测与热辐射观测",
+      "description": "LEND 记录中子环境，Diviner 测量热辐射。寻找潜在冷阱时，两者提供含氢与热环境的不同证据，单靠阴影图无法判定有冰。",
+      "sourceUrl": "https://science.nasa.gov/mission/lro/spacecraft-and-instruments/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "mini-rf",
+      "name": "Mini-RF 雷达面板",
+      "description": "偏置的平板属于雷达载荷。它主动照射月面，并从回波研究散射特征，与面向地球的通信天线用途不同。",
+      "sourceUrl": "https://science.nasa.gov/mission/lro/spacecraft-and-instruments/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "avionics",
+      "name": "记录器与姿控组件",
+      "description": "示意数据先写入记录器、待通信窗口再回放的过程。轮组和记录器只说明功能与所占空间，未复原安装坐标。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "tank",
+      "name": "推进系统占位",
+      "description": "轨道调整与角动量卸载需要推进剂。球形容器仅用于展示机体剖面中的空间关系，不能由图推断数量、容积和剩余推进剂。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2024/01/lro-space-science-paper.pdf#page=26",
+      "evidence": "工程示意"
+    }
+  ]
+}

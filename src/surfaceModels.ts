@@ -1,11 +1,12 @@
 import * as THREE from 'three';
+import {buildShuttle} from './crew/shuttle';
 import type {ModelBuilderContext, Point3} from './modelTypes';
 
 /** Documented configuration topology; dimensions and internal packages remain illustrative. */
 export function buildSurfaceModel(c:ModelBuilderContext):boolean {
   const {vehicle,group,mesh,box,cylinder,sphere,detailRod,face,loft,engine,SILVER,DARK,GOLD,BLUE,GREEN}=c;
   const id=vehicle.id;
-  if(!['space-shuttle','iss','mir','tiangong','zhurong','change-3','change-5','change-6','slim','chandrayaan-3'].includes(id))return false;
+  if(!['space-shuttle','mir','zhurong','change-3','change-5','change-6','slim','chandrayaan-3'].includes(id))return false;
   const v=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z);
   const named=(m:THREE.Mesh,name:string)=>{m.name=name;return m;};
   const module=(g:THREE.Group,a:Point3,b:Point3,r:number,name:string,color=SILVER)=>{
@@ -36,39 +37,6 @@ export function buildSurfaceModel(c:ModelBuilderContext):boolean {
   };
   const camera=(g:THREE.Group,p:Point3,r=.065)=>{const m=cylinder(g,r,.11,p,DARK);m.rotation.x=Math.PI/2;const lens=disk(g,[p[0],p[1],p[2]+.07],r*.7,[0,0,1],'#759db6','camera-aperture');lens.scale.y=.3;};
 
-  if(id==='iss'){
-    // 2011 major assembly topology: eight legacy SAWs, each with two blankets.
-    const body=group('body',v(0,.7,0));
-    module(body,[0,0,-3.0],[0,0,-1.85],.24,'Zvezda-service-module');
-    module(body,[0,0,-1.75],[0,0,-.8],.30,'Zarya-functional-cargo-block','#b4c3ba');
-    module(body,[0,0,-.7],[0,0,-.05],.30,'Unity-node');
-    module(body,[0,0,.05],[0,0,1.15],.33,'Destiny-laboratory');
-    module(body,[0,0,1.25],[0,0,1.8],.32,'Harmony-node');
-    module(body,[-.35,0,1.48],[-1.5,0,1.48],.31,'Kibo-pressurized-module');
-    module(body,[.35,0,1.48],[1.25,0,1.48],.27,'Columbus-laboratory');
-    module(body,[.35,0,-.38],[1.25,0,-.38],.29,'Tranquility-node');
-    module(body,[1,0,-.38],[1,-.35,-.38],.17,'Cupola');
-    module(body,[-.32,0,-.38],[-.85,0,-.38],.23,'Quest-airlock');
-    const frame=group('frame',v(0,1.35,0));
-    for(let i=-10;i<=10;i++){const x=i*.48;for(const y of [.48,.78])for(const z of [-.17,.17])if(i<10)detailRod(frame,[x,y,z],[x+.48,y,z],.025,SILVER,true);
-      for(const z of [-.17,.17]){detailRod(frame,[x,.48,z],[x,.78,z],.018,SILVER,true);if(i<10)detailRod(frame,[x,.48,z],[x+.48,.78,z],.016,SILVER,true);}}
-    for(const x of [-1.6,1.6])for(let j=0;j<3;j++){const radiator=box(frame,[.43,.025,1.8],[x+(j-1)*.48,.52,-1.35],'#e4e9e6',true);radiator.rotation.z=x<0?-.22:.22;radiator.name='thermal-control-radiator';}
-    const solar=group('solar',v(0,0,1.4));
-    for(const x of [-4.25,-2.95,2.95,4.25])for(const sign of [-1,1]){
-      const z=sign*1.95;detailRod(solar,[x,.64,sign*.20],[x,.64,sign*3.65],.022,GOLD,true).name='legacy-solar-array-mast';
-      for(const side of [-1,1])panel(solar,[x+side*.24,.65,z],.43,3.1,'legacy-solar-blanket','#8c633f');
-    }
-    const docking=group('docking',v(0,-.65,1));
-    disk(docking,[0,0,1.94],.21,[0,0,1],DARK,'forward-pressurized-mating-adapter');
-    disk(docking,[0,0,-3.12],.17,[0,0,1],DARK,'aft-russian-docking-port');
-    module(docking,[0,-.25,-1.15],[0,-.65,-1.15],.13,'nadir-docking-module');
-    const ins=group('instruments',v(-1.1,.7,0));
-    box(ins,[.7,.09,.72],[-1.85,0,1.48],SILVER,true).name='Kibo-exposed-facility';
-    box(ins,[.5,.4,.45],[-1.1,.84,-.05],GOLD,true).name='external-experiment-package';
-    for(const [a,b] of [[[.2,.35,.7],[.8,1.4,.65]],[[.8,1.4,.65],[1.6,1.2,1.25]],[[1.6,1.2,1.25],[1.9,.7,1.6]]] as [Point3,Point3][]){detailRod(ins,a,b,.045,SILVER,true);sphere(ins,.075,b,DARK,true);}
-    const crew=group('crew',v(0,-1.2,0));
-    for(const z of [-2.5,-1.2,.35,.85]){box(crew,[.15,.32,.25],[-.13,0,z],GREEN);box(crew,[.15,.32,.25],[.13,0,z],GOLD);}return true;
-  }
   if(id==='mir'){
     const body=group('body',v(0,0,1));
     module(body,[0,0,-1.9],[0,0,.55],.4,'Mir-core-module');
@@ -91,56 +59,7 @@ export function buildSurfaceModel(c:ModelBuilderContext):boolean {
     const prop=group('propulsion',v(0,-1,-.6));for(const side of [-1,1]){const e=cylinder(prop,.10,.25,[side*.24,0,-2.94],DARK,.05);e.rotation.x=Math.PI/2;e.name='aft-thruster-schematic';}
     const crew=group('crew',v(-1,-.6,0));for(const z of [-1.4,-.7,0]){box(crew,[.2,.42,.35],[-.18,0,z],GREEN);box(crew,[.2,.35,.35],[.18,0,z],GOLD);}return true;
   }
-  if(id==='tiangong'){
-    const body=group('body',v(0,0,1));
-    module(body,[0,0,.35],[0,0,2.35],.37,'Tianhe-large-diameter-section');
-    module(body,[0,0,2.35],[0,0,2.95],.27,'Tianhe-resource-section');
-    sphere(body,.39,[0,0,0],SILVER,true).name='Tianhe-node';
-    const ins=group('instruments',v(0,.9,0));
-    for(const side of [-1,1]){module(ins,[side*.4,0,0],[side*2.4,0,0],.35,side<0?'Wentian-laboratory':'Mengtian-laboratory');module(ins,[side*2.4,0,0],[side*3.1,0,0],.25,side<0?'Wentian-airlock-resource-end':'Mengtian-cargo-airlock-end');box(ins,[.5,.06,.55],[side*1.8,-.36,0],DARK,true).name='external-payload-platform';}
-    const solar=group('solar',v(0,0,-1.3));
-    for(const x of [-3.1,3.1])for(const side of [-1,1]){detailRod(solar,[x,0,0],[x,0,side*3],.022,GOLD);panel(solar,[x,0,side*1.8],.85,2.8,'laboratory-flexible-solar-wing');}
-    for(const side of [-1,1]){detailRod(solar,[side*.25,0,2.6],[side*1.1,0,2.6],.02);panel(solar,[side*1.5,0,2.6],1.7,.62,'Tianhe-original-solar-wing-2022');}
-    const dock=group('docking',v(0,-.7,-.7));disk(dock,[0,0,-.47],.22,[0,0,1],DARK,'forward-docking-port');disk(dock,[0,0,3.1],.19,[0,0,1],DARK,'aft-cargo-docking-port');disk(dock,[0,-.44,0],.21,[0,1,0],DARK,'radial-crew-docking-port');
-    const prop=group('propulsion',v(.7,-.8,1));for(const x of [-.22,.22]){const e=cylinder(prop,.08,.18,[x,0,3.0],DARK,.04);e.rotation.x=Math.PI/2;e.name='orbit-thruster-schematic';}for(const x of [-.28,.28])disk(prop,[x,-.21,2.65],.045,[0,-1,0],'#7c91a8','electric-thruster-functional-marker');
-    const frame=group('frame',v(-1,.8,0));for(const [a,b] of [[[.36,.15,1.45],[.7,1,1.0]],[[.7,1,1.0],[1.5,1,.7]],[[1.5,1,.7],[1.8,.45,.35]]] as [Point3,Point3][]){detailRod(frame,a,b,.047,SILVER,true);sphere(frame,.075,b,DARK,true);}return true;
-  }
-  if(id==='space-shuttle'){
-    // Orbiter only, orbit configuration with open doors, +Z nose and +Y dorsal.
-    const frame=group('frame',v(1.4,0,0));
-    const sections:[number,number,number,number][]=[[-2.8,.58,-.24,.61],[-1.9,.62,-.26,.65],[1.25,.53,-.20,.61],[2.1,.43,-.15,.73],[2.8,.22,-.13,.42],[3.1,.04,-.04,.10]];
-    const shell=sections.map(([z,w,b,t])=>[[-w,b,z],[w,b,z],[w,t*.42,z],[w*.70,t,z],[-w*.70,t,z],[-w,t*.42,z]] as Point3[]);
-    // Sidewalls are separate from payload bay; cutting them reveals interior racks.
-    loft(frame,[shell[0],shell[1]],'#e2e5dc',true).name='orbiter-aft-fuselage';
-    loft(frame,shell.slice(2),'#e2e5dc',true).name='orbiter-forward-fuselage';
-    for(const s of [-1,1])face(frame,[[s*.62,-.26,-1.9],[s*.53,-.20,1.25],[s*.53,.53,1.25],[s*.62,.55,-1.9]],'#e2e5dc',true).name='open-bay-sidewall';
-    for(const s of [-1,1]){
-      const wing:Point3[]=[[s*.50,-.17,1.0],[s*2.35,-.20,-2.4],[s*.50,-.19,-2.65]];
-      face(frame,wing,'#e4e6df',true).name='double-delta-wing';
-      face(frame,[[s*.50,-.16,1.0],[s*1.02,-.18,.2],[s*2.35,-.19,-2.4],[s*2.23,-.19,-2.36]],DARK,true).name='reinforced-carbon-leading-edge';
-      detailRod(frame,[s*.7,-.18,-2.31],[s*2.12,-.18,-2.31],.016,DARK,true).name='elevon-hinge-line';
-    }
-    face(frame,[[-.035,.5,-2.75],[-.035,1.94,-2.5],[-.035,1.46,-1.22],[-.035,.55,-.95]],'#e2e5dc',true).name='vertical-stabilizer';
-    face(frame,[[.035,.5,-2.75],[.035,1.94,-2.5],[.035,1.46,-1.22],[.035,.55,-.95]],'#e2e5dc',true);
-    detailRod(frame,[0,1.89,-2.49],[0,.64,-2.74],.024,DARK,true).name='rudder-speed-brake-seam';
-    const heat=group('heatshield',v(0,-1.1,0));
-    loft(heat,sections.map(([z,w,b])=>[[-w,b-.018,z],[w,b-.018,z],[w*.85,b-.07,z],[-w*.85,b-.07,z]] as Point3[]),DARK,true).name='orbiter-belly-thermal-protection';
-    for(const s of [-1,1])face(heat,[[s*.5,-.214,.95],[s*2.35,-.23,-2.4],[s*.5,-.24,-2.65]],DARK,true);
-    const crew=group('crew',v(0,1.3,1.1));
-    box(crew,[.60,.36,.73],[0,.30,1.82],GREEN).name='flight-deck-functional-volume';
-    for(const x of [-.22,.22]){face(crew,[[x-.12,.72,1.93],[x+.12,.72,1.93],[x+.09,.53,2.28],[x-.09,.53,2.28]],'#173644',true).name='cockpit-forward-window';box(crew,[.16,.16,.24],[x,.41,1.98],DARK);}
-    box(crew,[.55,.21,.7],[0,.01,1.8],GOLD).name='middeck-functional-volume';
-    const payload=group('payload',v(0,1.5,0));
-    box(payload,[1.04,.10,2.9],[0,.25,-.4],DARK).name='payload-bay-floor';
-    for(const s of [-1,1]){const door=box(payload,[.66,.035,3.0],[s*.92,.75,-.35],'#e1e8e3',true);door.rotation.z=-s*.42;door.name='open-payload-bay-door';for(let j=0;j<7;j++)box(payload,[.58,.04,.018],[s*.92,.79,-1.70+j*.45],SILVER,true);}
-    for(const z of [-1.5,-.75,0,.75]){detailRod(payload,[-.49,.28,z],[.49,.28,z],.025,SILVER);}
-    box(payload,[.65,.60,.85],[0,.60,-.45],GOLD).name='illustrative-payload-envelope';
-    const main=group('engine',v(0,0,-1.6));
-    for(const p of [[-.29,.12,-2.9],[.29,.12,-2.9],[0,.58,-2.9]] as Point3[]){const points=[new THREE.Vector2(.08,0),new THREE.Vector2(.07,-.10),new THREE.Vector2(.12,-.22),new THREE.Vector2(.23,-.43)];const m=mesh(main,new THREE.LatheGeometry(points,32),DARK,p);m.rotation.x=Math.PI/2;m.name='space-shuttle-main-engine';}
-    const prop=group('propulsion',v(1.1,.9,-.5));
-    for(const s of [-1,1]){box(prop,[.30,.32,.9],[s*.52,.57,-2.28],SILVER,true).name='OMS-RCS-pod';const nozzle=mesh(prop,new THREE.CylinderGeometry(.12,.05,.25,20),DARK,[s*.52,.58,-2.85]);nozzle.rotation.x=-Math.PI/2;nozzle.name='OMS-engine';for(const z of [-2.1,-2.45])disk(prop,[s*.68,.59,z],.038,[s,0,0],DARK,'RCS-aperture');}
-    return true;
-  }
+  if(id==='space-shuttle')return buildShuttle(c);
   if(id==='zhurong'){
     const body=group('body',v(0,.85,0));
     box(body,[1.25,.55,1.55],[0,.15,0],GOLD,true).name='Zhurong-gold-body';

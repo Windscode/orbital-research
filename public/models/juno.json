@@ -5,52 +5,109 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "juno",
-    "configuration": "木星科学运行外形 · 三翼展开，仪器随平台自旋，磁强计占一组太阳翼外端",
-    "reviewedOn": "2026-12-03",
+    "configuration": "三翼展开的自旋平台 · 采用静态安装参考轴，主发动机护盖打开以便观察",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "以 4+4+3 太阳翼区分不对称翼端，按 10∶12 标定两处磁场传感器的径向位置。"
+      "以一号翼的两米磁场基线定位内外探头，补入开孔夹层板与四个独立的星敏镜筒。",
+      "按六路微波天线尺寸和安装轴区分两组阵面，补入机腹电场偶极子、四组姿控喷口和共轴通信天线。",
+      "展开钛舱与贮箱的内部结构。JunoCam 可单独拆看四条滤片，结合木卫三数据核对三色读出。"
     ],
     "features": [
       {
         "title": "六边形双层平台",
-        "detail": "机体绕穿过高增益天线的轴自旋。固定安装的相机和其他仪器随之轮流扫过目标。",
+        "detail": "沿分离环中心朝天线看，可以区分三面太阳翼根部与三面仪器安装区。隔热层折纹和紧固点是示意。",
         "partId": "body",
         "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
       },
       {
-        "title": "三组太阳翼",
-        "detail": "11 块面板分成 4、4、3 块。有三块面板的一翼外侧接磁强计伸杆，从轴向视图最容易看清；地面试验原片把这组阵列记为 1 号。",
-        "partId": "solar",
-        "sourceUrl": "https://images.nasa.gov/details/KSC-2011-3989"
+        "title": "推进剂与增压气瓶",
+        "detail": "切到内部模式，检查六个球形贮箱怎样围绕承力筒布置。氦瓶的长径比、管路与贮箱的具体方位仅示意。",
+        "partId": "tanks",
+        "sourceUrl": "https://www.missionjuno.swri.edu/launch?show=hs_launch_story_amount-of-fuel"
       },
       {
-        "title": "双磁强计与翼端桁架",
-        "detail": "两套磁强计分别距机体中心约 10 m 和 12 m。每处的传感器组还带有用于姿态确定的光学部件。",
+        "title": "钛制电子防护舱",
+        "detail": "平壁按约 1 cm 厚度建立。透视可见板卡空间，卡件数量与屏蔽缝没有按飞行件复原。",
+        "partId": "vault",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/juno-armored-up-to-go-to-jupiter/"
+      },
+      {
+        "title": "三组太阳翼",
+        "detail": "展开方位相隔 120°。四段翼以约 9 m 长、2.65 m 宽的公开数值为参照，蓝色网格表示电池串的走向。",
+        "partId": "solar",
+        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/facts/"
+      },
+      {
+        "title": "双磁强计与开孔支板",
+        "detail": "两个 FGM 的位置采用结构核估计点。支板上有减重开口，四台星敏相机从另外四处开孔向背面观测。",
         "partId": "mag",
         "sourceUrl": "https://ntrs.nasa.gov/citations/20170004856"
       },
       {
+        "title": "磁强计星敏相机",
+        "detail": "从靠机身的一端读起，内侧是 C、D，外侧是 A、B。相机轴取自 FK 的静态对准值，热弯曲随时间变化。",
+        "partId": "asc",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
+      },
+      {
         "title": "轴向高增益天线",
-        "detail": "大反射面沿自旋轴指向。载荷视线与天线轴的关系使通信指向和成像几何需分别处理。",
+        "detail": "高增益天线兼顾 X 和 Ka 波段。模型分开标定口径中心和波束方向，省略馈源内部与真实反射面型误差。",
         "partId": "hga",
+        "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Juno_DESCANSO_Post121106H--Compact.pdf#page=37"
+      },
+      {
+        "title": "主发动机与四组姿控推力器",
+        "detail": "为看清主喷管，模型把防护盖画在打开位置。十二个小喷口沿 FK 的名义轴安装，不表示某次点火指令。",
+        "partId": "propulsion",
         "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
       },
       {
-        "title": "钛制电子防护舱",
-        "detail": "电子系统置于机体中央的钛制屏蔽舱中。打开透视或独立显示，可以定位其相对平台的关系。",
-        "partId": "vault",
-        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+        "title": "Waves 偶极子与搜索线圈",
+        "detail": "探杆每臂分三段，根部相隔 9 cm。支臂所在平面与后甲板成 45°，旁边另有测量磁场波动的短线圈。",
+        "partId": "waves",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-017-0396-y"
+      },
+      {
+        "title": "六副微波辐射计天线",
+        "detail": "A1、A2 各有 25 个贴片，A3 到 A5 各有 64 道缝隙，A6 使用波纹喇叭。两安装面的法线相差 120°。",
+        "partId": "mwr",
+        "sourceUrl": "https://public.websites.umich.edu/~atreya/Articles/Janssen_et_al._MWR_2017_SSR.pdf#page=21"
       },
       {
         "title": "侧视 JunoCam",
-        "detail": "利用自旋在连续时刻获取窄条影像。将相邻色带拼成整幅图前，需要考虑每条的时刻和观察方向。",
+        "detail": "镜筒方向采用相机公共坐标系的 +Z 轴。投影到具体一行时，还要计入主点偏移、畸变和当时的姿态。",
         "partId": "junocam",
-        "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/ik/juno_junocam_v03.ti"
+      },
+      {
+        "title": "滤色条与 CCD，放大示意",
+        "detail": "芯片平面按 7.4 µm 像元放大 12 倍，滤带中心距为 157、155、155 个像元。厚度和接插件只作示意。",
+        "partId": "junocam-ccd",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/ik/juno_junocam_v03.ti"
+      },
+      {
+        "title": "红外与紫外仪器",
+        "detail": "图中采用 JIRAM 成像通道与 UVS 基座的参考方向。真实扫描镜角和曝光时刻需要另查。",
+        "partId": "optics",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
+      },
+      {
+        "title": "星敏与太阳敏感器",
+        "detail": "两只 SRU 相机分列在上甲板边缘，镜筒夹角按 FK 设置。外壳、支座和遮光筒的长度为示意。",
+        "partId": "trackers",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
+      },
+      {
+        "title": "JADE 与 JEDI 粒子仪器",
+        "detail": "分开观察四个 JADE 和三个 JEDI 的安装方向。小孔只标志参考轴，实际接收范围还取决于扇区和能量。",
+        "partId": "particles",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
       }
     ],
     "uncertainties": [
       "NASA 为展开宽度给出“超过 20 m”。探头的 10 m、12 m 是相对机体中心的径向距离，不能据此定义量测翼展。",
-      "模型的桁架线径、防护舱内件和相机指向只用于识别；还原具体帧的天球视线需要实际姿态和仪器核。"
+      "结构 SPK 给出估计点。舱内件、仪器支座、支板外廓及展开间隙按资料图简化，芯片平面放大 12 倍，天线细杆加粗。",
+      "固定轴可用于比较各仪器的名义朝向。重放一次观测还要查实际姿态、扫描机构状态、时标与光学标定。"
     ],
     "sources": [
       {
@@ -88,6 +145,46 @@
       {
         "title": "NASA · 对照用的原始三维外观模型",
         "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Juno%20%28A%29"
+      },
+      {
+        "title": "JPL · 朱诺号关键尺寸与供电阵列",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/juno/facts/"
+      },
+      {
+        "title": "SwRI · 发射前的推进剂贮箱",
+        "url": "https://www.missionjuno.swri.edu/launch?show=hs_launch_story_amount-of-fuel"
+      },
+      {
+        "title": "JPL · 辐射环境和钛舱壁",
+        "url": "https://www.jpl.nasa.gov/news/juno-armored-up-to-go-to-jupiter/"
+      },
+      {
+        "title": "JPL DESCANSO · Juno Telecommunications，第 2 章通信天线",
+        "url": "https://descanso.jpl.nasa.gov/DPSummary/Juno_DESCANSO_Post121106H--Compact.pdf#page=37"
+      },
+      {
+        "title": "Janssen 等 · MWR 天线特性表 4",
+        "url": "https://public.websites.umich.edu/~atreya/Articles/Janssen_et_al._MWR_2017_SSR.pdf#page=21"
+      },
+      {
+        "title": "Kurth 等 · Waves 电场偶极子和磁感应线圈",
+        "url": "https://link.springer.com/article/10.1007/s11214-017-0396-y"
+      },
+      {
+        "title": "NAIF · Juno 机体、星敏及科学载荷的坐标系，FK v12",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
+      },
+      {
+        "title": "NAIF · 结构 SPK 估计点的标签与覆盖时间",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/spk/juno_struct_v01.bsp.lbl"
+      },
+      {
+        "title": "NAIF · JunoCam 色带与曝光时标，IK v03",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/ik/juno_junocam_v03.ti"
+      },
+      {
+        "title": "NASA PDS · 2021 年 6 月 7 日木卫三飞掠，34C00003 标签",
+        "url": "https://planetarydata.jpl.nasa.gov/img/data/juno/JNOJNC_0018/DATA/EDR/JUPITER/ORBIT_34/JNCE_2021158_34C00003_V01.LBL"
       }
     ]
   },
@@ -95,44 +192,107 @@
     {
       "id": "body",
       "name": "六边形双层平台",
-      "description": "机体绕穿过高增益天线的轴自旋。固定安装的相机和其他仪器随之轮流扫过目标。",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/",
-      "evidence": "公开结构"
+      "description": "沿高增益天线轴转动时，机身侧面安装的多台仪器轮流扫向目标。六边形的上下两层甲板围住贮箱。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
     },
     {
-      "id": "solar",
-      "name": "三组太阳翼",
-      "description": "11 块面板分成 4、4、3 块。有三块面板的一翼外侧接磁强计伸杆，从轴向视图最容易看清；地面试验原片把这组阵列记为 1 号。",
-      "sourceUrl": "https://images.nasa.gov/details/KSC-2011-3989",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "mag",
-      "name": "双磁强计与翼端桁架",
-      "description": "两套磁强计分别距机体中心约 10 m 和 12 m。每处的传感器组还带有用于姿态确定的光学部件。",
-      "sourceUrl": "https://ntrs.nasa.gov/citations/20170004856",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "hga",
-      "name": "轴向高增益天线",
-      "description": "大反射面沿自旋轴指向。载荷视线与天线轴的关系使通信指向和成像几何需分别处理。",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/",
-      "evidence": "公开结构"
+      "id": "tanks",
+      "name": "推进剂与增压气瓶",
+      "description": "四个球形贮箱装联氨，两个装氧化剂。靠近上甲板还有两个较小的氦气瓶。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.missionjuno.swri.edu/launch?show=hs_launch_story_amount-of-fuel"
     },
     {
       "id": "vault",
       "name": "钛制电子防护舱",
-      "description": "电子系统置于机体中央的钛制屏蔽舱中。打开透视或独立显示，可以定位其相对平台的关系。",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/",
-      "evidence": "公开结构"
+      "description": "钛板围合在上甲板与天线之间，削弱高能粒子对舱内电子设备的影响。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/juno-armored-up-to-go-to-jupiter/"
+    },
+    {
+      "id": "solar",
+      "name": "三组太阳翼",
+      "description": "一号翼的三段电池板后接磁强计支板。另外两翼各有四段，沿自旋轴可以数出共十一段。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/facts/"
+    },
+    {
+      "id": "mag",
+      "name": "双磁强计与开孔支板",
+      "description": "三段短翼的末端接一块渐窄的夹层支板。两处磁强计距自旋轴约 10 m 和 12 m，便于比对平台自身的磁场干扰。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20170004856"
+    },
+    {
+      "id": "asc",
+      "name": "磁强计星敏相机",
+      "description": "内外两个光学平台各有一对星敏相机，从支板开孔看向背阳侧，用于确定磁场测量的姿态。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
+    },
+    {
+      "id": "hga",
+      "name": "轴向高增益天线",
+      "description": "直径 2.5 m 的主反射面配有副反射面。旁边是中增益与前向低增益天线，后甲板另有低增益天线。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://descanso.jpl.nasa.gov/DPSummary/Juno_DESCANSO_Post121106H--Compact.pdf#page=37"
+    },
+    {
+      "id": "propulsion",
+      "name": "主发动机与四组姿控推力器",
+      "description": "中央为 LEROS-1b 主发动机，外围四个姿控组件各有三只喷口。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/"
+    },
+    {
+      "id": "waves",
+      "name": "Waves 偶极子与搜索线圈",
+      "description": "机腹的两根电场探杆各长 2.728 m，夹角 120°。两端连线平行于机体 Y 轴，长约 4.82 m。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-017-0396-y"
+    },
+    {
+      "id": "mwr",
+      "name": "六副微波辐射计天线",
+      "description": "一面是 0.6 GHz 的大方阵，另一面安装 1.25 到 22 GHz 五路天线。相同视线在两面扫过的时间不同。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://public.websites.umich.edu/~atreya/Articles/Janssen_et_al._MWR_2017_SSR.pdf#page=21"
     },
     {
       "id": "junocam",
       "name": "侧视 JunoCam",
-      "description": "利用自旋在连续时刻获取窄条影像。将相邻色带拼成整幅图前，需要考虑每条的时刻和观察方向。",
-      "sourceUrl": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-hires.pdf#page=65",
-      "evidence": "公开结构"
+      "description": "侧壁上的广角相机利用自旋扫过目标。一次读出的三条可见光色带同时覆盖不同方向。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/ik/juno_junocam_v03.ti"
+    },
+    {
+      "id": "junocam-ccd",
+      "name": "滤色条与 CCD，放大示意",
+      "description": "四条滤片依次对应甲烷、蓝、绿、红。每条读出 128 行，沿短边留有不读出的间隔。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/ik/juno_junocam_v03.ti"
+    },
+    {
+      "id": "optics",
+      "name": "红外与紫外仪器",
+      "description": "在 JunoCam 一侧可以找到 JIRAM 红外成像光谱仪和 UVS 紫外光谱仪。两者各有自己的指向。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
+    },
+    {
+      "id": "trackers",
+      "name": "星敏与太阳敏感器",
+      "description": "机身星敏相机和自旋太阳敏感器提供平台姿态信息。翼端磁强计另有四台星敏相机。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
+    },
+    {
+      "id": "particles",
+      "name": "JADE 与 JEDI 粒子仪器",
+      "description": "三组 JADE 电子探头分布在机身周围，另设离子探头。JEDI 可从三个方向测量更高能粒子。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/fk/juno_v12.tf"
     }
   ]
 }

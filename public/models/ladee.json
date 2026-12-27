@@ -1,0 +1,122 @@
+{
+  "vehicleId": "ladee",
+  "name": "LADEE 月球大气与尘埃探测器",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "ladee",
+    "configuration": "科学观测阶段 · 贴体太阳电池板与光通信终端",
+    "reviewedOn": "2026-12-26",
+    "changes": [
+      "复原八面分层平台与 30 块贴体电池板。",
+      "把科学仪器、光通信终端和推进舱分开，保留散热模块。"
+    ],
+    "features": [
+      {
+        "title": "八角形复合材料平台",
+        "detail": "结构沿轴向分层。载荷模块让仪器向外伸出，扩展段给推进系统留出空间，顶部逐渐收窄。",
+        "partId": "bus",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15"
+      },
+      {
+        "title": "贴体太阳电池板",
+        "detail": "30 块硅电池板绕机体分布，转动机体会改变受光的面。功率预算要依次计算各面的正向投影，不能把所有法向都当作朝向太阳。",
+        "partId": "cells",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=5"
+      },
+      {
+        "title": "三种科学测量",
+        "detail": "NMS 采样中性粒子，UVS 观测光谱，LDEX 记录尘埃撞击。示意开口帮助辨认测量方向，具体视场需查仪器文件。",
+        "partId": "science",
+        "sourceUrl": "https://science.nasa.gov/mission/ladee/ladee-science-and-instruments/"
+      },
+      {
+        "title": "LLCD 光通信终端",
+        "detail": "与地球上的光学站建立窄光束双向链路。下行演示最高达到 622 Mbit/s，实际传输量还取决于天气和捕获、跟踪的时间。",
+        "partId": "laser",
+        "sourceUrl": "https://www.nasa.gov/mission/lunar-laser-communications-demonstration-llcd/"
+      },
+      {
+        "title": "顶部散热模块",
+        "detail": "顶部组件承载部分航电、电气设备和姿态传感器。外逸层探测、测姿与热控各自对视向有要求。",
+        "partId": "radiator",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15"
+      },
+      {
+        "title": "主推力器与姿控喷管",
+        "detail": "大喷管用于轨道机动，周边四个小喷管支持姿态控制和角动量管理。主推力和姿控推力采用不同量级。",
+        "partId": "propulsion",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15"
+      }
+    ],
+    "uncertainties": [
+      "发射资料第 5 页同时列出宽度 4.74 ft 和 1.85 m，前者折合约 1.445 m。两者不一致，此处保留公制原文，模型按图版比例近似。",
+      "板数及喷管数量可核对，板间布线、各层高度、光学终端指向和储箱开口均为示意。"
+    ],
+    "sources": [
+      {
+        "title": "NASA · LADEE 发射资料，第 5、14–16 页",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=5"
+      },
+      {
+        "title": "NASA Ames · 模块分解图与推进系统，第 15 页",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15"
+      },
+      {
+        "title": "NASA · 任务分期、轨道与结束方式",
+        "url": "https://science.nasa.gov/mission/ladee/"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "八角形复合材料平台",
+      "description": "结构沿轴向分层。载荷模块让仪器向外伸出，扩展段给推进系统留出空间，顶部逐渐收窄。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cells",
+      "name": "贴体太阳电池板",
+      "description": "30 块硅电池板绕机体分布，转动机体会改变受光的面。功率预算要依次计算各面的正向投影，不能把所有法向都当作朝向太阳。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=5",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "science",
+      "name": "三种科学测量",
+      "description": "NMS 采样中性粒子，UVS 观测光谱，LDEX 记录尘埃撞击。示意开口帮助辨认测量方向，具体视场需查仪器文件。",
+      "sourceUrl": "https://science.nasa.gov/mission/ladee/ladee-science-and-instruments/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "laser",
+      "name": "LLCD 光通信终端",
+      "description": "与地球上的光学站建立窄光束双向链路。下行演示最高达到 622 Mbit/s，实际传输量还取决于天气和捕获、跟踪的时间。",
+      "sourceUrl": "https://www.nasa.gov/mission/lunar-laser-communications-demonstration-llcd/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "radiator",
+      "name": "顶部散热模块",
+      "description": "顶部组件承载部分航电、电气设备和姿态传感器。外逸层探测、测姿与热控各自对视向有要求。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "propulsion",
+      "name": "主推力器与姿控喷管",
+      "description": "大喷管用于轨道机动，周边四个小喷管支持姿态控制和角动量管理。主推力和姿控推力采用不同量级。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tanks",
+      "name": "推进模块内部",
+      "description": "分层显示推进剂与增压容器，依据模块示意图表达相邻关系。不同颜色用来区分容器，未指认工质。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/ladee-press-kit-08292013.pdf#page=15",
+      "evidence": "工程示意"
+    }
+  ]
+}

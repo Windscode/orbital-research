@@ -1,0 +1,23 @@
+.obc {margin:32px 0;padding:clamp(14px,3vw,30px);background:#131f2a;color:#e8edf1;border-radius:5px}
+.obc header>div:first-child {font-weight:650;font-size:20px}
+.obc p,.obc small {font-size:14px;line-height:1.8;color:#c1d0dc}
+.obc [role=group]{display:flex;flex-wrap:wrap;gap:5px}
+.obc button {padding:10px 16px;min-height:40px;color:#eef2f5;border:1px solid #556a80;border-radius:4px;font-size:14px}
+.obc button[aria-pressed=true]{background:#f0f3f4;color:#0c202a}
+.obc button:hover,.obc button:focus-visible{border-color:#ffb574}
+.obc .obc-rule{color:#ffd1af}
+.obc-builds {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));background:#364654;gap:1px;margin:16px 0;padding:1px}
+.obc-builds>div{display:grid;gap:10px;background:#1a2936;padding:17px;align-content:start}
+.obc-builds span,.obc output,.obc footer,.obc details {font-size:14px;line-height:1.6}
+.obc code {font:500 14px/1.6 var(--font-mono,monospace);color:#fafbf8;overflow-wrap:anywhere}
+.obc-builds code {margin:3px 0;white-space:pre-wrap}
+.obc mark{background:#ffd0a9;color:#371600;margin-left:2px;padding:2px}
+.obc output {color:#ffab75;font-weight:600}
+.obc output[data-compatible=true]{color:#8cd5b9}
+.obc footer {display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px}
+.obc :is(footer,details) a {display:inline-flex;align-items:center;gap:6px;color:#d5edf9;text-underline-offset:3px}
+.obc details{border-top:1px solid #384c5c;margin-top:16px;padding-top:14px}
+.obc details summary{cursor:pointer}
+.obc details code {font-size:13px}
+.obc details>div code{display:block;color:#c1d0dc;margin:4px 0 12px}
+@media(max-width:480px){.obc [role=group]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.obc button{padding-inline:8px}.obc-builds>div{padding:12px}.obc-builds code{font-size:13px}}

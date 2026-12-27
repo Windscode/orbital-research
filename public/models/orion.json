@@ -5,35 +5,74 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "orion",
-    "configuration": "乘员舱与欧洲服务舱结构研究构型；四翼展开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "阿耳忒弥斯 2 号 · Integrity，2026 年 4 月，乘员舱与欧洲服务舱相连，四翼展开",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "宽底乘员舱、独立热盾和服务舱分层",
-      "改为 X 形四条三片太阳翼"
+      "按 NASA 2026 年参数表校准乘员舱直径、组合高度和相对太阳翼的跨度，保留在轨转接段。",
+      "按任务手册分开乘员舱的 12 台返回推力器和服务舱的 33 台发动机。剖面展示四只推进剂贮箱与气水供给。",
+      "按科学报告图 3.4、3.5 调整六扇舱窗和翼端相机。内部参照四人乘坐状态，顶部保持舱盖关闭。"
     ],
     "features": [
       {
-        "title": "四翼三片布局",
-        "detail": "欧洲服务舱有四条太阳翼，每翼三片，区别于双翼飞船。",
-        "partId": "solar",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Orion/European_Service_Module_Power"
-      },
-      {
-        "title": "宽底热盾",
-        "detail": "乘员舱底部热盾独立建组，热盾下方服务舱不是返回舱的一部分。",
-        "partId": "heatshield",
-        "sourceUrl": "https://www.nasa.gov/reference/crew-module/"
-      },
-      {
-        "title": "舱门与前端",
-        "detail": "侧舱门、顶部接口与压力舱分别表达；顶部附件不代表所有 Artemis 任务完全相同。",
+        "title": "六扇窗分布在哪",
+        "detail": "从侧舱门看向舱顶。四扇前窗供乘员观察，两个舱盖各带一扇窗。科学报告图 3.4 逐一标出位置。",
         "partId": "crew",
-        "sourceUrl": "https://www.nasa.gov/reference/crew-module/"
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/Artemis%20II_Preliminary%20Science%20Report.pdf"
+      },
+      {
+        "title": "从侧舱门向内看",
+        "detail": "左边两席共用三台显示器。两侧扶手位置有旋转控制器，平移控制器靠近显示台。",
+        "partId": "cabin",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
+      },
+      {
+        "title": "上端舱盖里藏着什么",
+        "detail": "舱盖留有观察窗。外部前舱盖分离后，才为减速伞和主伞腾出展开空间。",
+        "partId": "docking",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
+      },
+      {
+        "title": "辨认两种热防护",
+        "detail": "底面烧蚀块与侧面的反光背壳瓦材料不同。底面按 186 块示意组合，接缝走向经过简化。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
+      },
+      {
+        "title": "找出美国与欧洲舱段的接合处",
+        "detail": "上部宽环连接乘员舱。下部散热器同时构成外层防护，内部纵梁承载姿控组件和翼根。",
+        "partId": "service",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170009574/downloads/20170009574.pdf"
+      },
+      {
+        "title": "只数欧洲服务舱的喷口",
+        "detail": "从尾部找主机和八个成对的辅助喷口，再沿侧壁数六组姿控。乘员舱还保留另一套返回姿控。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/European_Service_Module_engines_powering_Artemis_II"
+      },
+      {
+        "title": "沿相对两翼量跨度",
+        "detail": "每片翼分三段，翼根可倾转和跟踪太阳。用相对翼轴量取标称展开宽度，避免读取屏幕投影。",
+        "partId": "solar",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf"
+      },
+      {
+        "title": "中央两只氦瓶用来做什么",
+        "detail": "高压氦气为推进剂系统增压。四只推进剂箱位于外圈，舱内生活用水和供气另有独立储存。",
+        "partId": "tanks",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20205004791/downloads/ESM_HMT_Presentation_Final.pdf"
+      },
+      {
+        "title": "从翼尖回望乘员舱",
+        "detail": "任务科学报告图 3.5 标出翼端与舱内相机。飞越月球时，3 号翼端相机取得了不经过舱窗的影像。",
+        "partId": "cameras",
+        "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/Artemis%20II_Preliminary%20Science%20Report.pdf"
       }
     ],
     "uncertainties": [
-      "对接端为系统研究示意，特定任务的安装状态需查任务资料。",
-      "热盾格块、内骨架、推进剂储箱和服务舱包覆没有制造级尺寸。"
+      "前后两舱的单列高度之和比组合高度多 0.24 m。模型把这段差值安排在热盾与转接段交界，实际装配基准尚未复测。",
+      "太阳翼按名义展开宽度平放，方位从俯视图估读。前窗、相机视线与座椅为示意位置，未还原某次成像时刻的太阳角和舱内活动状态。",
+      "服务舱六组姿控及四只推进剂贮箱参考欧洲舱公开结构和首飞论文。返回推力器朝向参考早期控制图，未取得本架机各喷管的安装角。",
+      "背壳瓦和热盾块的数量有任务资料，边界、缝宽和表面颜色由模型简化。回收伞只表示收纳关系。"
     ],
     "sources": [
       {
@@ -43,51 +82,112 @@
       {
         "title": "NASA · Orion 乘员舱、热盾与舱门",
         "url": "https://www.nasa.gov/reference/crew-module/"
+      },
+      {
+        "title": "NASA · Artemis II Reference Guide，PDF 第 84–103 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
+      },
+      {
+        "title": "NASA · Artemis II 初步月球科学报告，图 3.4、3.5",
+        "url": "https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/Artemis%20II_Preliminary%20Science%20Report.pdf"
+      },
+      {
+        "title": "ESA · Artemis II 欧洲服务舱发动机",
+        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/European_Service_Module_engines_powering_Artemis_II"
+      },
+      {
+        "title": "NASA NTRS · 欧洲服务舱主结构、散热器与贮箱",
+        "url": "https://ntrs.nasa.gov/api/citations/20190025235/downloads/20190025235.pdf"
+      },
+      {
+        "title": "NASA · Orion By the Numbers（2026）",
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf"
+      },
+      {
+        "title": "NASA Glenn · 服务舱热质传递分析，PDF 第 3 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20205004791/downloads/ESM_HMT_Presentation_Final.pdf"
+      },
+      {
+        "title": "NASA Glenn · Artemis I 服务舱推进系统表现，图 1",
+        "url": "https://ntrs.nasa.gov/api/citations/20240003648/downloads/382_BELAIR_ARTEMIS_I_ENGINE_PERFORMANCE_FINAL.pdf"
+      },
+      {
+        "title": "NASA NTRS · 乘员舱姿控与着水方向控制，2010 年方案",
+        "url": "https://ntrs.nasa.gov/api/citations/20100016332/downloads/20100016332.pdf"
+      },
+      {
+        "title": "NASA NTRS · 服务舱六根纵梁、台板与蜂窝夹层",
+        "url": "https://ntrs.nasa.gov/api/citations/20170009574/downloads/20170009574.pdf"
+      },
+      {
+        "title": "NASA · Orion Reference Guide，通用通信和导航系统",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf"
       }
     ]
   },
   "parts": [
     {
       "id": "crew",
-      "name": "乘员舱",
-      "description": "四人深空任务的生活与控制空间。",
+      "name": "乘员舱与返回姿控",
+      "description": "银色背壳覆盖七件焊接件组成的承压舱。侧面大舱门带观察窗，四扇前窗分布在操纵工位上方。返回用的十二台推力器随乘员舱保留。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/humans-in-space/orion-spacecraft/orion-overview/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
     },
     {
       "id": "service",
-      "name": "欧洲服务舱",
-      "description": "提供电力、推进、热控及乘员消耗品。",
+      "name": "转接段与欧洲服务舱",
+      "description": "乘员舱转接段通过脐带接口传送电力、数据和流体。下方是欧洲服务舱，外部八块散热器环绕六根纵梁。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/humans-in-space/orion-spacecraft/orion-overview/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190025235/downloads/20190025235.pdf"
     },
     {
       "id": "solar",
-      "name": "四组太阳翼",
-      "description": "向服务舱供电；展开位置在图中归一化。",
+      "name": "太阳翼与双轴翼根",
+      "description": "四片翼各有三个约 2 m 见方的面板。翼根有两个转动自由度。18.9 m 沿相对两片翼的中心线量取。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/humans-in-space/orion-spacecraft/orion-overview/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
     },
     {
       "id": "heatshield",
-      "name": "返回热盾",
-      "description": "保护乘员舱高速再入，内部层厚未复刻。",
+      "name": "烧蚀热盾",
+      "description": "186 块 Avcoat 贴合在底部曲面上。再入时材料烧蚀带走热量，模型按数量分块，实际接缝需查专用图纸。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/humans-in-space/orion-spacecraft/orion-overview/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
     },
     {
       "id": "propulsion",
-      "name": "主推进与姿控",
-      "description": "承担深空机动和姿态控制。",
+      "name": "服务舱推进系统",
+      "description": "尾部一台主机与八台辅助发动机承担变轨任务。六个侧面组件各有四台推力器，其中两组负责滚转。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/humans-in-space/orion-spacecraft/orion-overview/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20240003648/downloads/382_BELAIR_ARTEMIS_I_ENGINE_PERFORMANCE_FINAL.pdf"
     },
     {
       "id": "docking",
-      "name": "顶部连接区",
-      "description": "用于任务相关对接和舱口通行，细节为结构示意。",
+      "name": "顶部舱盖与回收伞",
+      "description": "顶部舱盖带观察窗。前舱盖下方收纳三具主伞、两具减速伞、三具引导伞和三具前舱盖分离伞。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/humans-in-space/orion-spacecraft/orion-overview/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
+    },
+    {
+      "id": "cabin",
+      "name": "四座与操纵台",
+      "description": "从侧舱门向里看，指令长和驾驶员在左边，任务专家席在右边。三块显示器位于操纵工位前方，中间一块由两人共用。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf"
+    },
+    {
+      "id": "tanks",
+      "name": "推进剂与气水贮箱",
+      "description": "双 X 形隔板分隔四只推进剂贮箱，两只高压氦瓶位于中央。靠近上端的四只储气瓶与另四只水箱承担乘组供给。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190025235/downloads/20190025235.pdf"
+    },
+    {
+      "id": "cameras",
+      "name": "翼端与导航相机",
+      "description": "四片太阳翼各有一台朝向飞船的相机。舱盖相机用于近距离操作，转接段的光学导航相机利用地球和月球的影像辅助定位。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/Artemis%20II_Preliminary%20Science%20Report.pdf"
     }
   ]
 }

@@ -5,85 +5,180 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "dragon-2",
-    "configuration": "Crew Dragon 近距交会构型；鼻锥打开、货舱连接",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Crew-13 · Grace 号，2026 年 10 月 1 日接近国际空间站和谐号节点舱前向端口",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重做圆弧锥舱与长圆筒货舱",
-      "增加半侧太阳电池、尾翼、侧部推进器和打开鼻锥"
+      "依据本次任务入站照片呈现鼻锥打开状态。将鼻锥做成绕铰臂转动的部件，闭合状态复测标称总高。",
+      "把 16 台轨道机动推力器与 8 台逃逸发动机分开。新增对接通道、三片导向瓣与十二个锁钩工位。",
+      "按四人飞行布置座椅、显示台与约束支架。货舱保持中空，太阳电池和散热器分列筒壁两侧。"
     ],
     "features": [
       {
-        "title": "密封舱与非密封货舱",
-        "detail": "下方 trunk 属于非密封货物与结构支持区，返回大气前分离。",
-        "partId": "service",
-        "sourceUrl": "https://www.nasa.gov/commercial-crew-program-press-kit/"
+        "title": "从鼻锥底面看铰臂",
+        "detail": "接近空间站时鼻锥保持打开，露出对接端和前舱壁推力器。NASA 图像 ISS075-E-0157532 记录了这次接近。",
+        "partId": "nose",
+        "sourceUrl": "https://images.nasa.gov/details/iss075e0157532"
       },
       {
-        "title": "货舱表面供电",
-        "detail": "太阳电池覆盖货舱的一半外表面，不采用 Dragon 1 的可展开双太阳翼。",
-        "partId": "service",
-        "sourceUrl": "https://www.nasa.gov/commercial-crew-program-press-kit/"
-      },
-      {
-        "title": "对接端与逃逸推进",
-        "detail": "对接端在打开的鼻锥下；侧部推进器是载人型重要特征，不与货运型混用。",
+        "title": "先导向，再锁紧",
+        "detail": "内环三片导向瓣间隔 120°，外圈对应十二处锁钩。软捕获和硬连接承担不同的对接阶段。",
         "partId": "docking",
+        "sourceUrl": "https://internationaldockingstandard.com/download/IDSS_IDD_Revision_E.pdf"
+      },
+      {
+        "title": "对接时需要哪些视线",
+        "detail": "前部测量设备和舱门一起由鼻锥保护。开启后，传感器得以观察目标端口。",
+        "partId": "avionics",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/10/commercial_crew_press_kit_2.pdf"
+      },
+      {
+        "title": "沿侧舱门找到两扇窗",
+        "detail": "机身两侧轮廓并非直线圆锥。侧门两侧各有一扇观察窗，前端另有通道与舱门。",
+        "partId": "crew",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/10/commercial_crew_press_kit_2.pdf"
+      },
+      {
+        "title": "四席与三联屏",
+        "detail": "从侧面看四组座椅支撑和脚踏。中间两席共用前方显示台。公开任务资料将 Crew-13 的实际搭载人数列为四人。",
+        "partId": "cabin",
+        "sourceUrl": "https://www.nasa.gov/missions/station/commercial-crew/what-you-need-to-know-about-nasas-spacex-crew-13-mission/"
+      },
+      {
+        "title": "从鼻锥下数出四台",
+        "detail": "前部四个 Draco 喷口位于对接环外侧，和舱侧的十二台共同承担姿态与轨道机动。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.nasa.gov/blogs/commercialcrew/2022/07/21/nasa-spacex-provide-crew-5-hardware-operations-status/"
+      },
+      {
+        "title": "沿外壁找四组双机",
+        "detail": "每个侧面整流罩内有两台 SuperDraco。与小推力 Draco 的数量、方向和用途分别核对。",
+        "partId": "escape",
+        "sourceUrl": "https://www.nasa.gov/image-article/crew-dragons-superdraco-engines-fire/"
+      },
+      {
+        "title": "沿圆周观察两种外表面",
+        "detail": "一侧为深色太阳电池，转到另一面可见散热器。飞船利用货舱供电和排热，返回前将其抛离。",
+        "partId": "service",
         "sourceUrl": "https://www.nasa.gov/commercial-crew-program-press-kit/"
+      },
+      {
+        "title": "返回舱底面与伞包",
+        "detail": "拆开货舱，观察底部热盾与回收设备。减速伞和主伞都随乘员舱返回。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
       }
     ],
     "uncertainties": [
-      "本图明确选择 Crew Dragon，不代表 Cargo Dragon 的尾翼和推进配置。",
-      "喷口口径、乘员座椅间距和货舱有效容积并非 CAD 参数。"
+      "鼻锥按单轴示意张开 105°。实机开度、铰链复合轨迹、锁止和驱动时序没有公开测量依据。展开后模型轴向包络约 9.28 m，不能与闭合总高混用。",
+      "舱体曲线、尾翼外伸、侧面喷口角度和机外传感器方向参考通用图纸与入站实拍。遮挡区域的相对位置是近似值。",
+      "IDSS 规定了对接接口。捕获环行程、执行器、锁钩驱动、座椅和伞包为示意。飞行器各次任务的货舱载荷和航电改型另行核对。"
     ],
     "sources": [
       {
         "title": "NASA · Commercial Crew Press Kit / Crew Dragon",
         "url": "https://www.nasa.gov/commercial-crew-program-press-kit/"
+      },
+      {
+        "title": "NASA · Crew-13 任务与 Grace 号的飞行记录",
+        "url": "https://www.nasa.gov/missions/station/commercial-crew/what-you-need-to-know-about-nasas-spacex-crew-13-mission/"
+      },
+      {
+        "title": "NASA · ISS075-E-0157532，Crew-13 接近和谐号节点舱",
+        "url": "https://images.nasa.gov/details/iss075e0157532"
+      },
+      {
+        "title": "SpaceX · Dragon 尺寸、推进与回收系统",
+        "url": "https://www.spacex.com/vehicles/dragon/"
+      },
+      {
+        "title": "NASA · Crew-5 硬件说明，前舱壁四台 Draco",
+        "url": "https://www.nasa.gov/blogs/commercialcrew/2022/07/21/nasa-spacex-provide-crew-5-hardware-operations-status/"
+      },
+      {
+        "title": "NASA · SuperDraco 逃逸发动机四组布置",
+        "url": "https://www.nasa.gov/image-article/crew-dragons-superdraco-engines-fire/"
+      },
+      {
+        "title": "NASA · 商业载人计划资料包，PDF 第 20–21 页结构图",
+        "url": "https://www.nasa.gov/wp-content/uploads/2015/10/commercial_crew_press_kit_2.pdf"
+      },
+      {
+        "title": "NASA · 2026 年 10 月 1 日 Crew-13 对接实况",
+        "url": "https://www.nasa.gov/blogs/spacestation/2026/10/01/dragon-docks-bringing-spacex-crew-13-to-station/"
+      },
+      {
+        "title": "NASA · SpaceX 载人龙飞船操纵台实拍，2020 年 11 月第 3 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2015/05/november_lagniappe_v3.pdf"
+      },
+      {
+        "title": "IDSS · 国际对接系统标准接口文件 E 版，图 3.1.1.1 与 3.2.2.1",
+        "url": "https://internationaldockingstandard.com/download/IDSS_IDD_Revision_E.pdf"
       }
     ]
   },
   "parts": [
     {
       "id": "crew",
-      "name": "加压乘员舱",
-      "description": "容纳乘员与加压货物；模型座位仅表示四人任务示意。",
+      "name": "加压舱与侧舱门",
+      "description": "侧舱门两旁是乘员观察窗，前舱门另有观察窗。加压舱外侧保留推进设备和服务区。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/10/commercial_crew_press_kit_2.pdf"
     },
     {
       "id": "service",
-      "name": "Trunk非加压货舱",
-      "description": "位于返回舱后方，承担非加压货物及部分资源功能。",
+      "name": "非加压货舱与尾翼",
+      "description": "圆筒货舱一半覆盖太阳电池，另一半布置散热器。外侧四片尾翼在逃逸时有助于稳定飞船。返回前整个货舱与乘员舱分离。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/10/commercial_crew_press_kit_2.pdf"
     },
     {
       "id": "heatshield",
-      "name": "再入热防护",
-      "description": "保护可返回舱，材料厚度与分区不按真实制造数据绘制。",
+      "name": "热盾与回收伞",
+      "description": "底部热盾保护返回舱。减速伞先稳定下降姿态，四具主伞随后减速。伞包以收纳体积表示。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
     },
     {
       "id": "docking",
-      "name": "顶部对接机构",
-      "description": "用于与国际空间站对接，鼻锥按阶段打开。",
+      "name": "对接环与前舱门",
+      "description": "鼻锥掀开后露出对接通道。软捕获环装有三片导向瓣，外侧硬连接环有十二个锁钩工位。几何按国际对接接口标准示意。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
+      "sourceUrl": "https://internationaldockingstandard.com/download/IDSS_IDD_Revision_E.pdf"
     },
     {
       "id": "propulsion",
-      "name": "Draco推进器",
-      "description": "轨道姿态与平移控制；具体推力方向组合需专门资料。",
+      "name": "轨道机动 Draco",
+      "description": "十六台 Draco 负责轨道机动和姿态调整。四台在前舱壁，另十二台分布在舱体侧面。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
     },
     {
       "id": "avionics",
-      "name": "航电与自主交会",
-      "description": "感知相对状态并管理飞行事件，内部机柜为工程示意。",
+      "name": "交会传感器与航电",
+      "description": "导航传感器与前舱壁推力器共用鼻锥下的空间。图中仅表示观察方向与航电安装区，未按实物标定光学系统。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.spacex.com/vehicles/dragon/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/10/commercial_crew_press_kit_2.pdf"
+    },
+    {
+      "id": "nose",
+      "name": "鼻锥和铰臂",
+      "description": "鼻锥在轨打开，露出对接机构、导航设备和前端 Draco。再入前需要关上，开合行程以实拍姿态为参照。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2026/10/01/dragon-docks-bringing-spacex-crew-13-to-station/"
+    },
+    {
+      "id": "cabin",
+      "name": "乘组座椅与触控屏",
+      "description": "Crew-13 使用四席。并排座椅上方是三块触控显示屏，配有独立实体开关。座椅支架与屏幕位置参照公开照片。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/05/november_lagniappe_v3.pdf"
+    },
+    {
+      "id": "escape",
+      "name": "逃逸系统 SuperDraco",
+      "description": "八台 SuperDraco 分成四对，沿乘员舱下部外壁布置，提供发射逃逸所需的大推力。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/image-article/crew-dragons-superdraco-engines-fire/"
     }
   ]
 }

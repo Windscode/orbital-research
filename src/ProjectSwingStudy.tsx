@@ -128,7 +128,7 @@ function LoadedCase({data}:{data:SwingRecord}) {
     <div className="sw-specimen-study"><figure><a href={asset('specimen.webp')} target="_blank" rel="noreferrer">
       <img src={asset('specimen.webp')} loading="lazy" width="1400" height="1050" alt="FloWave 实验室中，红色开口六角试件放在摆架底部的横梁上。"/></a>
       <figcaption>摆架底部的开口六角试件。原数据集的 Example.jpeg，经缩放转码。 <a href={data.geometry} target="_blank" rel="noreferrer">Gabl 等，2021 ↗</a></figcaption></figure>
-      <div className="sw-specimens">{s.sets.map(item=><article key={item.id}><h4>{item.id} · 力臂 {item.lever.toFixed(2)} m</h4>
+      <div className="swing-specimens">{s.sets.map(item=><article key={item.id}><h4>{item.id} · 力臂 {item.lever.toFixed(2)} m</h4>
         <strong>{number(item.height*1000,1)} <small>mm</small></strong><p>{item.settings} 个砝码设置，最大 {item.maxMass.toFixed(1)} kg。相对均匀模型 {signed(item.height*1000-calculated,2)} mm。</p></article>)}</div></div>
     <p className="sw-note">表 4 的 C4 把以上 {s.pooledSettings} 个设置合并拟合，重心为 {number(s.pooledHeight*1000,1)} mm。C2 的偏差约 8.43 mm。三组同时改变了力臂和砝码设置，确定偏差原因还需控制其中一项。这里比较试件重心，六次自由摆记录对应装仪器的空摆架。</p>
   </section>;

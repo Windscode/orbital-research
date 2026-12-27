@@ -1,29 +1,232 @@
-import {useEffect,useMemo,useState} from 'react';
-import {ArrowDownToLine,Pause,Play,RotateCcw,SlidersHorizontal} from 'lucide-react';
-import OrbitViewport, {OrbitProfile} from './OrbitViewport';
-import {assetUrl} from './assetUrl';
-import {EARTH_RADIUS,orbitElements} from './orbit';
-import {defaultMission,groundTrack,missionReport,missionState,subSatellite,type MissionOrbit} from './orbitMission';
-import {Assumptions,Field,Metric,number,save} from './orbitLabUI';
-const presets=[
- {id:'leo',name:'近地倾斜轨道',code:'LEO',height:'400 km · 51.6°',summary:'观察纬度覆盖与每圈西移的地面轨迹。',config:{...defaultMission}},
- {id:'sso',name:'近太阳同步',code:'SSO',height:'700 km · 98.19°',summary:'逆行倾角提供向东的轨道面漂移；在 J₂ 页检查其速率。',config:{...defaultMission,perigee:700,apogee:700,inclination:98.18798}},
- {id:'geo',name:'赤道同步轨道',code:'GEO',height:'35,786 km · 0°',summary:'恒星日周期与地球自转抵消，星下点保持在近固定经度。',config:{...defaultMission,perigee:35786.035931,apogee:35786.035931,inclination:0,raan:0}},
- {id:'gto',name:'地球转移椭圆',code:'GTO',height:'400 × 35,786 km',summary:'近地点快速通过，远地点速度降低；对照变轨页的两次脉冲。',config:{...defaultMission,apogee:35786,inclination:28.5,argPerigee:15}},
- {id:'molniya',name:'高椭圆轨道',code:'HEO',height:'600 × 39,700 km',summary:'近地点幅角为 270°，观察北半球远地点附近较长的停留。',config:{...defaultMission,perigee:600,apogee:39700,inclination:63.43495,argPerigee:270}},
- {id:'polar',name:'极轨观测',code:'POLAR',height:'800 km · 90°',summary:'轨道面经过两极；简化地面轨迹仍因地球自转而移动。',config:{...defaultMission,perigee:800,apogee:800,inclination:90,raan:0}},
-];
-function GroundTrack({config,time,duration}:{config:MissionOrbit;time:number;duration:number}){
- const tracks=useMemo(()=>groundTrack(config,duration).map(points=>points.map(p=>`${(p.longitude+180)*2.5},${(90-p.latitude)*2.5}`).join(' ')),[config,duration]),point=subSatellite(missionState(config,time).position,time);
- return <section className="ground-track"><header><div><span className="lab-kicker">EARTH-FIXED / GROUND TRACK</span><h3>地面轨迹 · 三个轨道周期</h3></div><span>地心纬度 / 东经为正</span></header><svg viewBox="0 0 900 450" role="img" aria-label="三个轨道周期的星下点轨迹，跨日期变更线处断开；金点为当前时刻"><image href={assetUrl('/images/lab/earth-blue-marble-2004-07.webp')} width="900" height="450" opacity=".43"/>{[-120,-60,0,60,120].map(l=><g key={l}><path d={`M${(l+180)*2.5} 0V450`} stroke="#b6cbe329"/><text x={(l+180)*2.5+5} y="24" fill="#c4d4e8" fontSize="11">{l}°</text></g>)}{[-60,-30,0,30,60].map(l=><g key={l}><path d={`M0 ${(90-l)*2.5}H900`} stroke="#b6cbe329"/><text x="8" y={(90-l)*2.5-5} fill="#d5dfed" fontSize="11">{l}°</text></g>)}{tracks.map((points,i)=><polyline key={i} points={points} fill="none" stroke="#91c3ff" strokeWidth="2"/>)}<circle cx={(point.longitude+180)*2.5} cy={(90-point.latitude)*2.5} r="9" fill="#ffcf90" fillOpacity=".2"/><circle cx={(point.longitude+180)*2.5} cy={(90-point.latitude)*2.5} r="4" fill="#ffe0ae"/></svg><footer><span>绘制 0–3T，{number(duration/3600,2)} 小时 · 无地面站或覆盖足迹计算</span><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noreferrer">NASA Earth Observatory · 2004 年 7 月合成底图 ↗</a></footer></section>;
+import {useEffect, useMemo, useState} from 'react'
+import {ArrowDownToLine, Pause, Play, RotateCcw} from 'lucide-react'
+import {OrbitProfile} from './OrbitViewport'
+import OrbitPane, {OrbitNotes} from './OrbitPane'
+import {assetUrl} from './assetUrl'
+import {EARTH_RADIUS, orbitElements} from './orbit'
+import {defaultMission, sunSynchronousInclination, type MissionOrbit} from './orbitMission'
+import {
+  groundTrackCSV, longitudeStep, observation, observationReport, orbitEvents,
+  projectedTrack, synchronousAltitude,
+} from './orbitObservation'
+import {Field, Metric, number, save} from './orbitLabUI'
+
+const presets = [
+  {id: 'leo', name: '近地倾斜轨道', code: 'LEO', height: '400 km · 51.6°', config: defaultMission},
+  {id: 'sso', name: '近太阳同步', code: 'SSO', height: '700 km · 98.19°',
+    config: {...defaultMission, perigee: 700, apogee: 700, inclination: sunSynchronousInclination(700, 700)!}},
+  {id: 'geo', name: '赤道同步轨道', code: 'GEO', height: '35,786 km · 0°',
+    config: {...defaultMission, perigee: synchronousAltitude, apogee: synchronousAltitude, inclination: 0, raan: 0}},
+  {id: 'gto', name: '地球转移椭圆', code: 'GTO', height: '400 × 35,786 km',
+    config: {...defaultMission, apogee: 35786, inclination: 28.5, argPerigee: 15}},
+  {id: 'molniya', name: '高椭圆轨道', code: 'HEO', height: '600 × 39,700 km',
+    config: {...defaultMission, perigee: 600, apogee: 39700, inclination: 63.43495, argPerigee: 270}},
+  {id: 'polar', name: '极轨观测', code: 'POLAR', height: '800 km · 90°',
+    config: {...defaultMission, perigee: 800, apogee: 800, inclination: 90, raan: 0}},
+]
+
+function clock(time: number) {
+  const n = Math.round(time)
+  return [Math.floor(n / 3600), Math.floor(n / 60) % 60, n % 60].map(x => String(x).padStart(2, '0')).join(':')
 }
-export default function OrbitObservatory(){
- const [config,setConfig]=useState<MissionOrbit>({...defaultMission}),[selected,setSelected]=useState('leo'),[time,setTime]=useState(0),[running,setRunning]=useState(false),[rate,setRate]=useState(300),[view,setView]=useState('oblique'),[equator,setEquator]=useState(true),[vectors,setVectors]=useState(true),[message,setMessage]=useState('');
- const o=useMemo(()=>orbitElements(config.perigee,config.apogee),[config]),duration=o.period*3,state=missionState(config,time),point=subSatellite(state.position,time);
- useEffect(()=>{if(!running)return;let id=0,last=0,accumulated=0;const tick=(now:number)=>{if(last&&!document.hidden)accumulated+=Math.min((now-last)/1000,.1);last=now;if(accumulated>=1/30){const dt=accumulated;accumulated=0;setTime(t=>Math.min(duration,t+dt*rate));}id=requestAnimationFrame(tick);};id=requestAnimationFrame(tick);return()=>cancelAnimationFrame(id);},[running,rate,duration]);
- useEffect(()=>{if(time>=duration&&running)setRunning(false);},[time,duration,running]);
- const update=(patch:Partial<MissionOrbit>)=>{setRunning(false);setTime(0);setSelected('custom');setConfig(c=>({...c,...patch}));};
- const choose=(id:string)=>{const p=presets.find(p=>p.id===id)!;setConfig({...p.config});setSelected(id);setTime(0);setRunning(false);};
- const exportCSV=()=>{const rows=Array.from({length:721},(_,i)=>{const t=i/720*duration,s=missionState(config,t),p=subSatellite(s.position,t);return [t,...s.position,...s.velocity,p.latitude,p.longitude].map(v=>v.toPrecision(12)).join(',');});save(['t_s,x_eci_km,y_eci_km,z_eci_km,vx_eci_km_s,vy_eci_km_s,vz_eci_km_s,geocentric_lat_deg,east_lon_deg',...rows].join('\n'),'orbital-ground-track.csv','text/csv');setMessage('已导出 721 个采样点；坐标约定见实验 JSON。');};
- return <><label className="mission-preset-mobile">轨道预设<select value={selected} aria-label="选择轨道预设" onChange={e=>choose(e.target.value)}>{selected==='custom'&&<option value="custom">自定义轨道</option>}{presets.map(p=><option key={p.id} value={p.id}>{p.name}　{p.height}</option>)}</select></label><div className="mission-presets" role="group" aria-label="轨道场景">{presets.map(p=><button key={p.id} aria-pressed={selected===p.id} onClick={()=>choose(p.id)}><OrbitProfile perigee={p.config.perigee} apogee={p.config.apogee}/><span className="preset-text"><b>{p.code}</b><strong>{p.name}</strong><small>{p.height}</small></span></button>)}</div><div className="mission-workspace"><section className="mission-visual"><header><div><i/> GEOCENTRIC ORBIT VIEW</div><span>二体轨道 · 展示惯性坐标</span></header><div className="mission-scene-wrap"><OrbitViewport config={config} time={time} equator={equator} vectors={vectors} view={view}/><div className="mission-scene-caption"><span>{selected==='custom'?'CUSTOM ORBIT':presets.find(p=>p.id===selected)?.code}</span><h2>{selected==='custom'?'自定义轨道':presets.find(p=>p.id===selected)?.name}</h2><p>{selected==='custom'?'设置轨道平面与相位，检查空间运动和星下点变化。':presets.find(p=>p.id===selected)?.summary}</p></div><div className="mission-camera" role="group" aria-label="轨道观察方向">{[{id:'oblique',name:'空间视角'},{id:'north',name:'北极俯视'},{id:'equator',name:'赤道侧视'}].map(v=><button key={v.id} aria-pressed={view===v.id} onClick={()=>setView(v.id)}>{v.name}</button>)}</div><div className="mission-scene-legend"><span><i/>轨道</span><span><i/>当前位置</span><span><i/>速度方向</span><small>拖动旋转 · 滚轮缩放</small></div></div><div className="mission-playback"><button className="mission-play" onClick={()=>{if(time>=duration)setTime(0);setRunning(!running);}} aria-label={running?'暂停轨道传播':'开始轨道传播'}>{running?<Pause size={17}/>:<Play size={17}/>}</button><button aria-label="重置传播时间" onClick={()=>{setTime(0);setRunning(false);}}><RotateCcw size={16}/></button><label className="mission-timeline"><span>T+ {number(time/3600,2)} h <b>{number(time/o.period,2)} / 3.00 T</b></span><input aria-label="轨道传播时刻" type="range" min={0} max={duration} step={1} value={time} onChange={e=>{setRunning(false);setTime(Number(e.target.value));}}/></label><select aria-label="传播时间倍率" value={rate} onChange={e=>setRate(Number(e.target.value))}>{[60,300,1200,6000].map(v=><option key={v} value={v}>{v}×</option>)}</select></div><div className="mission-state"><Metric label="当前高度" value={number(state.radius-EARTH_RADIUS,1)} unit="km"/><Metric label="惯性速度" value={number(state.speed,3)} unit="km/s"/><Metric label="星下点纬度" value={number(point.latitude,2)} unit="°"/><Metric label="星下点经度" value={number(point.longitude,2)} unit="°"/></div></section><aside className="mission-controls"><div className="mission-controls-heading"><SlidersHorizontal size={17}/><h3>轨道与初始状态</h3></div><p>输入远近地点与四个角度。修改参数后，传播从新初态重新开始。</p><Field name="近地点高度" value={config.perigee} min={200} max={36000} step={10} unit="km" onChange={v=>update({perigee:v,apogee:Math.max(v,config.apogee)})}/><Field name="远地点高度" value={config.apogee} min={config.perigee} max={80000} step={10} unit="km" onChange={v=>update({apogee:v})}/><div className="mission-angle-fields"><Field name="倾角 i" value={config.inclination} min={0} max={180} step={.1} unit="°" onChange={v=>update({inclination:v})}/><Field name="升交点赤经 Ω" value={config.raan} min={0} max={360} unit="°" onChange={v=>update({raan:v})}/><Field name="近地点幅角 ω" value={config.argPerigee} min={0} max={360} unit="°" onChange={v=>update({argPerigee:v})}/><Field name="初始平均近点角 M₀" value={config.meanAnomaly} min={0} max={360} unit="°" onChange={v=>update({meanAnomaly:v})}/></div><div className="mission-derived"><Metric label="半长轴 a" value={number(o.a,1)} unit="km"/><Metric label="偏心率 e" value={number(o.e,5)}/><Metric label="周期 T" value={number(o.period/60,2)} unit="min"/><Metric label="最大地心纬度" value={number(Math.min(config.inclination,180-config.inclination),1)} unit="°"/></div><div className="mission-toggles"><label><input type="checkbox" checked={equator} onChange={e=>setEquator(e.target.checked)}/>赤道参考面</label><label><input type="checkbox" checked={vectors} onChange={e=>setVectors(e.target.checked)}/>速度与径向线</label></div></aside></div><GroundTrack config={config} time={time} duration={duration}/><div className="mission-export"><div><strong>保存这次轨道实验</strong><p>JSON 包含输入、时刻、状态向量、单位与假设；CSV 导出三个周期的 721 个等时刻采样。</p></div><button onClick={()=>{save(missionReport(config,time),'orbital-mission-study.json');setMessage('已导出实验参数和当前状态。');}}><ArrowDownToLine size={15}/>实验 JSON</button><button onClick={exportCSV}><ArrowDownToLine size={15}/>轨迹 CSV</button></div>{message&&<p className="lab-status" role="status">{message}</p>}<Assumptions title="坐标与传播约定">使用球形地球和开普勒二体模型；t=0 时地球转角设为 0，未对应 UTC、J2000 或真实卫星星历。星下点为地心纬度，全球底图只作地理背景。光照用于辨认球面，不计算太阳星历。圆轨道的近地点幅角、赤道轨道的升交点赤经存在退化，应结合轨道形状理解。</Assumptions></>;
+
+type TrackProps = {
+  config: MissionOrbit; time: number; period: number
+  point: ReturnType<typeof observation>; jump: (time: number) => void
+}
+
+function GroundTrack({config, time, period, point, jump}: TrackProps) {
+  const {latitude, longitude} = point
+  const track = useMemo(() => projectedTrack(config).map(segments => segments.map(segment =>
+    segment.map(p => [(p.longitude + 180) * 2.5, (90 - p.latitude) * 2.5].map(v => v.toFixed(2)).join(',')).join(' '),
+  )), [config])
+  const events = useMemo(() => orbitEvents(config), [config])
+  const lap = Math.min(2, Math.floor(time / period + 1e-13))
+  const offset = lap * period
+  const difference = longitudeStep(period)
+  return <section className="kb-map">
+    <header>
+      <h3>地面轨迹</h3>
+      <div role="group" aria-label="切换圈次并保持相位">{[0, 1, 2].map(i =>
+        <button key={i} aria-pressed={i === lap} onClick={() => jump(i * period + (time >= 3 * period ? 0 : Math.max(0, time - offset)))}>第 {i + 1} 圈</button>)}</div>
+    </header>
+    <svg viewBox="0 0 900 450" role="img" aria-label="三个周期的星下点轨迹，当前圈高亮，极点和经度边界处断线">
+      <image href={assetUrl('/images/lab/earth-blue-marble-2004-07.webp')} width="900" height="450" opacity=".56"/>
+      {[-120,-60,0,60,120].map(l => <g key={l}>
+        <path d={`M${(l+180)*2.5} 0V450`} stroke="#d0deed40"/>
+        <text x={(l+180)*2.5+5} y="25">{l}°</text>
+      </g>)}
+      {[-60,-30,0,30,60].map(l => <g key={l}>
+        <path d={`M0 ${(90-l)*2.5}H900`} stroke={l === 0 ? '#d0deed8c' : '#d0deed40'}/>
+        <text x="8" y={(90-l)*2.5-5}>{l}°</text>
+      </g>)}
+      {[...track.keys()].sort((a,b) => Number(a === lap) - Number(b === lap)).map(i =>
+        <g key={i} fill="none" stroke={i === lap ? '#97d2ff' : '#b8c8d9'}
+          strokeWidth={i === lap ? 3.3 : 2} opacity={i === lap ? 1 : .62}>
+          {track[i].map((points,j) => <polyline key={j} points={points}/>)}
+        </g>)}
+      {longitude === null
+        ? <path d={latitude > 0 ? 'M0 1H900' : 'M0 449H900'} stroke="#ffce8f" strokeWidth="5"/>
+        : <g transform={`translate(${(longitude + 180) * 2.5},${(90 - latitude) * 2.5})`}>
+          <circle r="15" fill="#ff9a53" fillOpacity=".3"/>
+          <circle r="7" fill="#ffdd96" stroke="#101924" strokeWidth="2"/>
+        </g>}
+    </svg>
+    <div className="kb-key">
+      <span className="kb-blue">当前圈</span>
+      <span>其余两圈</span>
+      <b>{longitude === null ? '极点经度无定义' : Math.abs(difference) < .005
+        ? '同相位经度差约 0°' : `每圈同相位${difference < 0 ? '西移' : '东移'} ${number(Math.abs(difference))}°`}</b>
+    </div>
+    <div className="kb-events" role="group" aria-label="按本圈轨道事件跳转">
+      {events.map(event => <button key={event.kind}
+        aria-pressed={Math.abs(event.time + offset - time) < .01}
+        onClick={() => jump(offset + event.time)}>
+        {event.label}<small>{clock(event.time + offset)}</small>
+      </button>)}
+      {!events.length && <p>赤道圆轨道没有独立的交点和拱点。切换圈次可检查同一相位的地面位置。</p>}
+    </div>
+  </section>
+}
+
+export default function OrbitObservatory() {
+  const [config, setConfig] = useState<MissionOrbit>(defaultMission)
+  const [selected, setSelected] = useState('leo')
+  const [time, setTime] = useState(0)
+  const [running, setRunning] = useState(false)
+  const [rate, setRate] = useState(300)
+  const [equator, setEquator] = useState(true)
+  const [vectors, setVectors] = useState(true)
+  const [message, setMessage] = useState('')
+  const o = useMemo(() => orbitElements(config.perigee, config.apogee), [config])
+  const duration = o.period * 3
+  const point = observation(config, time)
+  const {state, longitude, latitude, groundSpeed} = point
+
+  useEffect(() => {
+    if (!running) return
+    let id = 0, last = 0, elapsed = 0
+    const tick = (now: number) => {
+      if (last && !document.hidden) elapsed += Math.min((now - last) / 1000, .1)
+      last = now
+      if (elapsed >= 1 / 30) {
+        const dt = elapsed
+        elapsed = 0
+        setTime(t => Math.min(duration, t + dt * rate))
+      }
+      id = requestAnimationFrame(tick)
+    }
+    id = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(id)
+  }, [running, rate, duration])
+  useEffect(() => { if (time >= duration) setRunning(false) }, [time, duration])
+
+  const jump = (t: number) => {
+    setRunning(false)
+    setTime(Math.max(0, Math.min(duration, t)))
+    setMessage('')
+  }
+  const update = (patch: Partial<MissionOrbit>) => {
+    jump(0)
+    setSelected('custom')
+    setConfig(c => ({...c, ...patch}))
+  }
+  const choose = (id: string) => {
+    const p = presets.find(p => p.id === id)
+    if (!p) return
+    jump(0)
+    setConfig(p.config)
+    setSelected(id)
+  }
+  const current = presets.find(p => p.id === selected)
+  return <div className="kepler-bench">
+    <header>
+      <div><small>二体传播 · 三个周期</small><h2>轨道与地面轨迹</h2></div>
+      <div className="kb-tools">
+        <button onClick={() => {
+          save(observationReport(config, time), 'orbital-mission-study.json')
+          setMessage('已导出实验参数、首圈事件和当前状态。')
+        }}><ArrowDownToLine size={15}/>实验 JSON</button>
+        <button onClick={() => {
+          save(groundTrackCSV(config), 'orbital-ground-track.csv', 'text/csv')
+          setMessage('已导出三个周期的 721 个等时间隔采样点。')
+        }}><ArrowDownToLine size={15}/>轨迹 CSV</button>
+      </div>
+    </header>
+    {message && <p role="status">{message}</p>}
+    <label className="kb-select">轨道预设
+      <select value={selected} aria-label="选择轨道预设" onChange={e => choose(e.target.value)}>
+        {!current && <option value="custom">自定义轨道</option>}
+        {presets.map(p => <option key={p.id} value={p.id}>{p.name}　{p.height}</option>)}
+      </select>
+    </label>
+    <div className="kb-presets" role="group" aria-label="轨道场景">{presets.map(p =>
+      <button key={p.id} aria-pressed={selected === p.id} onClick={() => choose(p.id)}>
+        <OrbitProfile perigee={p.config.perigee} apogee={p.config.apogee}/>
+        <span>{p.name}<small>{p.height}</small></span>
+      </button>)}
+    </div>
+    <div className="kb-console kb-observe">
+      <OrbitPane title={current?.name ?? '自定义轨道'} config={config} time={time} equator={equator} vectors={vectors}
+        legend={<>
+          <span className="kb-blue">轨道</span><span className="kb-gold">当前位置</span>
+          {vectors && <span className="kb-mint">速度方向</span>}
+        </>}
+        extra={<div className="kb-options">
+          <label><input type="checkbox" checked={equator} onChange={e => setEquator(e.target.checked)}/>赤道参考面</label>
+          <label><input type="checkbox" checked={vectors} onChange={e => setVectors(e.target.checked)}/>速度与径向线</label>
+        </div>}/>
+      <GroundTrack config={config} time={time} period={o.period} point={point} jump={jump}/>
+      <div className="kb-player">
+        <button className="kb-play" aria-label={running ? '暂停轨道传播' : '开始轨道传播'}
+          onClick={() => { if (time >= duration) setTime(0); setRunning(!running) }}>
+          {running ? <Pause size={17}/> : <Play size={17}/>}
+        </button>
+        <button aria-label="重置传播时间" onClick={() => jump(0)}><RotateCcw size={16}/></button>
+        <label>
+          <span>T+ {clock(time)}<b>{number(time / o.period, 3)} / 3 T</b></span>
+          <input aria-label="轨道传播时刻" type="range" min={0} max={duration} step="any" value={time}
+            aria-valuetext={clock(time)} onChange={e => jump(Number(e.target.value))}/>
+        </label>
+        <select aria-label="传播时间倍率" value={rate} onChange={e => setRate(Number(e.target.value))}>
+          {[60,300,1200,6000].map(v => <option key={v} value={v}>{v}×</option>)}
+        </select>
+      </div>
+      <div className="kb-meters kb-five">
+        <Metric label="当前高度" value={number(state.radius - EARTH_RADIUS, 1)} unit="km"/>
+        <Metric label="惯性速度" value={number(state.speed, 3)} unit="km/s"/>
+        <Metric label="星下点地速" value={number(groundSpeed, 3)} unit="km/s"/>
+        <Metric label="地心纬度" value={number(latitude)} unit="°"/>
+        <Metric label="经度 · 东经为正" value={longitude === null ? '无定义' : number(longitude)} unit={longitude === null ? '' : '°'}/>
+      </div>
+    </div>
+    <section className="kb-settings">
+      <h3>轨道与初始状态</h3>
+      <p>调整任一参数会回到初始时刻。点选地图下方的事件，比较过赤道与转向时的地速。</p>
+      <div className="kb-fields">
+        <Field name="近地点高度" value={config.perigee} min={200} max={36000} step={10} unit="km"
+          onChange={v => update({perigee: v, apogee: Math.max(v, config.apogee)})}/>
+        <Field name="远地点高度" value={config.apogee} min={config.perigee} max={80000} step={10} unit="km"
+          onChange={v => update({apogee: v})}/>
+        <Field name="倾角 i" value={config.inclination} min={0} max={180} step={.1} unit="°" onChange={v => update({inclination: v})}/>
+        <Field name="升交点赤经 Ω" value={config.raan} min={0} max={360} unit="°" onChange={v => update({raan: v})}/>
+        <Field name="近地点幅角 ω" value={config.argPerigee} min={0} max={360} unit="°" onChange={v => update({argPerigee: v})}/>
+        <Field name="初始平均近点角 M₀" value={config.meanAnomaly} min={0} max={360} unit="°" onChange={v => update({meanAnomaly: v})}/>
+      </div>
+      <div className="kb-meters">
+        <Metric label="半长轴 a" value={number(o.a, 1)} unit="km"/>
+        <Metric label="偏心率 e" value={number(o.e, 5)}/>
+        <Metric label="周期 T" value={number(o.period / 60)} unit="min"/>
+        <Metric label="最大地心纬度" value={number(Math.min(config.inclination, 180 - config.inclination), 1)} unit="°"/>
+      </div>
+    </section>
+    <OrbitNotes title="怎样读地面轨迹" sources={[
+      ['JPL · 轨道根数与状态向量', 'https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/conics_c.html'],
+      ['Weber · 开普勒方程与飞行时间', 'https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/elliptical-orbits/'],
+      ['NASA · 2004 年 7 月地球底图', 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/'],
+    ]}>
+      采用二体模型和匀速自转的球形地球。地速取星下点在球面上的移动速度。同相位经度差按最短方向显示，极点经度留空。
+      圆轨道用 ω 约定相位起点，赤道轨道用 Ω 约定参考方向。初始地球转角设为零，未对齐 UTC 或真实星历。三维图可拖动旋转、滚轮缩放，光照和箭头长度仅作示意。
+    </OrbitNotes>
+  </div>
 }

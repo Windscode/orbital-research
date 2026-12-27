@@ -67,7 +67,7 @@ const destinations = [
     caption: 'Hera AFC，2026-11-07 / © ESA',
   },
   {
-    title: '轨道实验室',
+    title: '仿真实验室',
     href: 'lab',
     icon: FlaskConical,
     photo: '/images/instruments/mro-groundtrack.webp',

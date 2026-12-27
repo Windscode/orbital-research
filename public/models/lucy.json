@@ -5,64 +5,83 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "lucy",
-    "configuration": "Dinkinesh 研究档案 · 两翼以额定外廓陈列，一侧接缝标记 2023 年的未锁定报告",
-    "reviewedOn": "2026-12-03",
+    "configuration": "Dinkinesh 飞越 · L’LORRI 3607 号曝光中点，2023-11-01 16:54:09.460 UTC",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "将两面圆翼分成独立选择组，并把平台、L’LORRI、L’Ralph、L’TES 和天线分别建模。"
+      "按飞行构型图重建中央承力筒、甲板、支杆、贮箱、推进器和天线罩。",
+      "以标签和姿态核复算仪器平台的单帧朝向。分开呈现两面太阳翼的锁定状态。"
     ],
     "features": [
       {
-        "title": "航天器本体",
-        "detail": "仪器安装在两面直径约 7.3 m 的太阳翼之间。仪器平台、天线与翼板的指向应分别理解。",
+        "title": "三层甲板与承力筒",
+        "detail": "图 3 以星箭分离面为零点，后、中、前三层甲板约在 0.3、1.6、2.6 m 处。后两层连接复合材料筒，前甲板由支杆托起。",
         "partId": "body",
-        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01190-6"
       },
       {
-        "title": "已锁定圆形翼",
-        "detail": "圆翼展开形成扇状纹理，为远离太阳的长航程提供电力。模型用额定直径约束外缘。",
+        "title": "贮箱和推进器",
+        "detail": "移开外壳可见两个燃料箱、一个氧化剂箱和一个氦气瓶。尾部主发动机使用双组元推进剂，较小的两组推力器负责修正轨道和姿态。",
+        "partId": "propulsion",
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20250001468"
+      },
+      {
+        "title": "供电、计算机与姿控",
+        "detail": "中甲板容纳储能与配电设备。两台飞行计算机互为冗余，三只正交反作用轮和一只斜装备用轮承担姿态控制。盒体排布为示意。",
+        "partId": "avionics",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01190-6"
+      },
+      {
+        "title": "已锁定的 −Y 翼",
+        "detail": "分段电池片附在可折叠的网面上。支杆绕中心展开十个扇区，张紧并锁定。模型按标称外廓显示。",
         "partId": "array-latched",
-        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+        "sourceUrl": "https://science.nasa.gov/blogs/lucy/2021/12/08/nasa-zeroing-in-on-path-forward-for-lucy-solar-array/"
       },
       {
-        "title": "曾报告未锁定的一翼",
-        "detail": "用一条接缝标注任务团队报告的展开异常。展示仍取标称圆盘，缺口角度与真实设备方位未从图片反演。",
+        "title": "未锁定的 +Y 翼",
+        "detail": "2023 年 1 月任务组判断该翼已展开超过 98%，由张力维持形状。橙线指出机体 +Y 这一侧，线宽和开角没有测量含义。",
         "partId": "array-seam",
-        "sourceUrl": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/"
+        "sourceUrl": "https://ntrs.nasa.gov/citations/20240000707"
       },
       {
-        "title": "通信高增益天线",
-        "detail": "直径约 2 m 的反射面靠近机体。与任一圆形光伏阵列相比，天线的反射面小得多。",
+        "title": "固定高增益天线",
+        "detail": "直径约 2 m，天线罩的锥顶位于机体 +X 一侧。天线用于通信，测量无线电多普勒频移还可帮助估计小行星质量。",
         "partId": "hga",
         "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
       },
       {
-        "title": "仪器指向平台 IPP",
-        "detail": "将科学仪器共同指向目标。指向平台和机身各自运动，飞越一瞬间的视线仍需相应姿态资料。",
+        "title": "双轴指向平台 IPP",
+        "detail": "观察 3607 号曝光中点的平台与机体相对姿态。沿仪器视线迎面看，L’LORRI 位于平台 +Y 侧，L’Ralph 位于 −Y 侧。",
         "partId": "pointing-platform",
-        "sourceUrl": "https://lucy.swri.edu/mission/Spacecraft.html"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/fk/lucy_v11.tf"
       },
       {
         "title": "长焦相机 L’LORRI",
-        "detail": "窄视场黑白相机以高角分辨率分辨地形。可用 Dinkinesh 图像观察目标及伴体轮廓。",
+        "detail": "208 mm 主镜收集目标反射光。镜筒沿仪器核与平台核共同给出的视线放置。折叠光路的有效焦距与镜筒外形长度是两种量。",
         "partId": "llorri",
-        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/ik/lcy_lorri_v03.ti"
       },
       {
-        "title": "可见与红外 L’Ralph",
-        "detail": "在一台仪器内，分光器将可见光通向 MVIC、红外通向 LEISA。内部视图单列分光件和两个探测面，几何用于识别光路分支，未使用光学处方。",
+        "title": "光谱仪 L’Ralph",
+        "detail": "分光件把可见光送往 MVIC，把红外送往 LEISA。拆开可辨两条分支。扫描镜还能改变有效视线，图示未复原光学处方。",
         "partId": "lralph",
         "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
       },
       {
         "title": "热发射光谱仪 L’TES",
-        "detail": "记录目标发出的热红外辐射，测量量与可见光相机的反射亮度不同。",
+        "detail": "直径 15.2 cm 的望远镜向迈克耳孙干涉仪送光。热红外光谱可用于约束目标表面的热物性。",
         "partId": "ltes",
-        "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/"
+        "sourceUrl": "https://doi.org/10.1007/s11214-023-01029-y"
+      },
+      {
+        "title": "两台末段跟踪相机",
+        "detail": "两台相机位于长焦相机与热红外仪器上方。跟踪系统可从影像更新目标方位，供平台在近距飞越时调整指向。",
+        "partId": "ttcam",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01190-6"
       }
     ],
     "uncertainties": [
-      "15.82 m 为规格表给出的总宽，不能据此反算异常一侧某个时刻的缺口、刚度或张力。翼的左右只依本站观察方向标记。",
-      "仪器平台方位、馈源支架与镜筒间距按示意布置。图中并未加载 Dinkinesh 遭遇的时变指向核。"
+      "两翼以 NASA 规格表的 15.82 m 标称总宽展出。正十边形转角、导线、电池片数量及 +Y 侧接缝为示意。2023 年 1 月的张紧评估不能给出飞越时的扭曲量。",
+      "单帧姿态约束仪器轴相对机体的方向。平台转轴位置、镜筒间距、馈源、管路、支架及电子设备尺寸按安装关系示意。整机没有对准某个地理方位。"
     ],
     "sources": [
       {
@@ -92,64 +111,129 @@
       {
         "title": "NASA 影像馆 · Lucy 地面试验中的折叠翼",
         "url": "https://images.nasa.gov/details/KSC-20210819-PH-GEB01_0105"
+      },
+      {
+        "title": "NASA · Lucy Reveals Wobbling, Peanut-Shaped Asteroid",
+        "url": "https://science.nasa.gov/missions/lucy/nasas-lucy-reveals-wobbling-peanut-shaped-asteroid/"
+      },
+      {
+        "title": "任务团队 · Lucy 航天器，图 2、图 3 及第 3 至 6 节",
+        "url": "https://doi.org/10.1007/s11214-025-01190-6"
+      },
+      {
+        "title": "NASA NTRS · 航天器工程图及电源、制导与推进系统",
+        "url": "https://ntrs.nasa.gov/citations/20250001468"
+      },
+      {
+        "title": "NASA · UltraFlex 的十个扇区与锁定机构",
+        "url": "https://science.nasa.gov/blogs/lucy/2021/12/08/nasa-zeroing-in-on-path-forward-for-lucy-solar-array/"
+      },
+      {
+        "title": "NASA NTRS · AAS 24-067，未锁定的 +Y 翼与飞越设计",
+        "url": "https://ntrs.nasa.gov/citations/20240000707"
+      },
+      {
+        "title": "NASA NTRS · AAS 24-068，飞越定轨与 +Y 侧展开记录",
+        "url": "https://ntrs.nasa.gov/citations/20240000790"
+      },
+      {
+        "title": "NAIF · 机体、仪器平台、相机和光谱仪坐标系",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/fk/lucy_v11.tf"
+      },
+      {
+        "title": "NAIF · L’LORRI 孔径、有效焦距与视场",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/ik/lcy_lorri_v03.ti"
+      },
+      {
+        "title": "PDS · Dinkinesh 3607 号观测的原始 XML 标签",
+        "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129587_03607_00001_1x1_eng_04.xml"
+      },
+      {
+        "title": "NAIF · IPP 相对机体的姿态核，2023-10-30 至 11-06",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/ck/lcy_ipp_rel_231030_231106_v02.bc"
+      },
+      {
+        "title": "L’TES 仪器团队 · 望远镜、干涉仪与热红外观测",
+        "url": "https://doi.org/10.1007/s11214-023-01029-y"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "航天器本体",
-      "description": "仪器安装在两面直径约 7.3 m 的太阳翼之间。仪器平台、天线与翼板的指向应分别理解。",
-      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "name": "三层甲板与承力筒",
+      "description": "图 3 以星箭分离面为零点，后、中、前三层甲板约在 0.3、1.6、2.6 m 处。后两层连接复合材料筒，前甲板由支杆托起。",
+      "sourceUrl": "https://doi.org/10.1007/s11214-025-01190-6",
       "evidence": "公开结构"
     },
     {
+      "id": "propulsion",
+      "name": "贮箱和推进器",
+      "description": "移开外壳可见两个燃料箱、一个氧化剂箱和一个氦气瓶。尾部主发动机使用双组元推进剂，较小的两组推力器负责修正轨道和姿态。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20250001468",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "avionics",
+      "name": "供电、计算机与姿控",
+      "description": "中甲板容纳储能与配电设备。两台飞行计算机互为冗余，三只正交反作用轮和一只斜装备用轮承担姿态控制。盒体排布为示意。",
+      "sourceUrl": "https://doi.org/10.1007/s11214-025-01190-6",
+      "evidence": "工程示意"
+    },
+    {
       "id": "array-latched",
-      "name": "已锁定圆形翼",
-      "description": "圆翼展开形成扇状纹理，为远离太阳的长航程提供电力。模型用额定直径约束外缘。",
-      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "name": "已锁定的 −Y 翼",
+      "description": "分段电池片附在可折叠的网面上。支杆绕中心展开十个扇区，张紧并锁定。模型按标称外廓显示。",
+      "sourceUrl": "https://science.nasa.gov/blogs/lucy/2021/12/08/nasa-zeroing-in-on-path-forward-for-lucy-solar-array/",
       "evidence": "公开结构"
     },
     {
       "id": "array-seam",
-      "name": "曾报告未锁定的一翼",
-      "description": "用一条接缝标注任务团队报告的展开异常。展示仍取标称圆盘，缺口角度与真实设备方位未从图片反演。",
-      "sourceUrl": "https://science.nasa.gov/blogs/lucy/2023/01/19/nasas-lucy-mission-suspending-further-solar-array-deployment-activities/",
+      "name": "未锁定的 +Y 翼",
+      "description": "2023 年 1 月任务组判断该翼已展开超过 98%，由张力维持形状。橙线指出机体 +Y 这一侧，线宽和开角没有测量含义。",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20240000707",
       "evidence": "公开结构"
     },
     {
       "id": "hga",
-      "name": "通信高增益天线",
-      "description": "直径约 2 m 的反射面靠近机体。与任一圆形光伏阵列相比，天线的反射面小得多。",
+      "name": "固定高增益天线",
+      "description": "直径约 2 m，天线罩的锥顶位于机体 +X 一侧。天线用于通信，测量无线电多普勒频移还可帮助估计小行星质量。",
       "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
       "evidence": "公开结构"
     },
     {
       "id": "pointing-platform",
-      "name": "仪器指向平台 IPP",
-      "description": "将科学仪器共同指向目标。指向平台和机身各自运动，飞越一瞬间的视线仍需相应姿态资料。",
-      "sourceUrl": "https://lucy.swri.edu/mission/Spacecraft.html",
+      "name": "双轴指向平台 IPP",
+      "description": "观察 3607 号曝光中点的平台与机体相对姿态。沿仪器视线迎面看，L’LORRI 位于平台 +Y 侧，L’Ralph 位于 −Y 侧。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/fk/lucy_v11.tf",
       "evidence": "公开结构"
     },
     {
       "id": "llorri",
       "name": "长焦相机 L’LORRI",
-      "description": "窄视场黑白相机以高角分辨率分辨地形。可用 Dinkinesh 图像观察目标及伴体轮廓。",
-      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "description": "208 mm 主镜收集目标反射光。镜筒沿仪器核与平台核共同给出的视线放置。折叠光路的有效焦距与镜筒外形长度是两种量。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/ik/lcy_lorri_v03.ti",
       "evidence": "公开结构"
     },
     {
       "id": "lralph",
-      "name": "可见与红外 L’Ralph",
-      "description": "在一台仪器内，分光器将可见光通向 MVIC、红外通向 LEISA。内部视图单列分光件和两个探测面，几何用于识别光路分支，未使用光学处方。",
+      "name": "光谱仪 L’Ralph",
+      "description": "分光件把可见光送往 MVIC，把红外送往 LEISA。拆开可辨两条分支。扫描镜还能改变有效视线，图示未复原光学处方。",
       "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
-      "evidence": "公开结构"
+      "evidence": "工程示意"
     },
     {
       "id": "ltes",
       "name": "热发射光谱仪 L’TES",
-      "description": "记录目标发出的热红外辐射，测量量与可见光相机的反射亮度不同。",
-      "sourceUrl": "https://science.nasa.gov/mission/lucy/spacecraft/",
+      "description": "直径 15.2 cm 的望远镜向迈克耳孙干涉仪送光。热红外光谱可用于约束目标表面的热物性。",
+      "sourceUrl": "https://doi.org/10.1007/s11214-023-01029-y",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "ttcam",
+      "name": "两台末段跟踪相机",
+      "description": "两台相机位于长焦相机与热红外仪器上方。跟踪系统可从影像更新目标方位，供平台在近距飞越时调整指向。",
+      "sourceUrl": "https://doi.org/10.1007/s11214-025-01190-6",
       "evidence": "公开结构"
     }
   ]

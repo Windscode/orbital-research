@@ -1,11 +1,149 @@
 [
   {
+    "id": "lro-terrain",
+    "title": "环月遮挡与地形",
+    "question": "同一组位置能回答哪些观测问题？",
+    "input": "月球轨道器六维状态、形状与自转模型、带高程零面说明的月面数据。",
+    "output": "月球遮挡各类接触的时刻，星下点的参考球高度和径向离地高度。",
+    "tools": [
+      "nasa-pds",
+      "spiceypy",
+      "spice",
+      "naif-webgeocalc",
+      "cosmographia",
+      "lroc-quickmap",
+      "moon-data-cn"
+    ],
+    "handoff": "用 UTC 交接位置表，注明参考系、相对中心、几何改正和核文件顺序。地图另记投影、经度方向和垂向基准。",
+    "choice": "批处理先用 SpiceyPy，抽查单时刻可用 WebGeocalc。核实姿态与视场才进入 Cosmographia，用月图服务了解剖线与影像覆盖。",
+    "missing": "本站没有加载真实 LRO 指向和地面排班。地球中心出现，不能直接判定地面通信开始。",
+    "stages": [
+      [
+        "spiceypy",
+        "找出复现时刻"
+      ],
+      [
+        "lroc-quickmap",
+        "查星下点高差"
+      ],
+      [
+        "moon-data-cn",
+        "比较格网间距"
+      ],
+      [
+        "cosmographia",
+        "核对姿态资料"
+      ]
+    ],
+    "study": [
+      "#/lab?experiment=lro&t=3600&plot=terrain",
+      "检查轨迹上的高差"
+    ]
+  },
+  {
+    "id": "mars-ir",
+    "title": "火星红外亮温配对",
+    "question": "同一幅火星地形在两个时刻，哪里还能逐点比较？",
+    "input": "候选影像的足迹、太阳黄经和地方时，IRPBT1 产品、标签及空值定义。",
+    "output": "共同有效掩码、两个观测时刻的亮温、单点与邻域差值以及原始行列号。",
+    "tools": [
+      "jmars",
+      "mars-ode",
+      "usgs-isis",
+      "gdal",
+      "rasterio",
+      "proj"
+    ],
+    "handoff": "从 JMARS 记录候选观测号，到 Mars ODE 查明处理层级。交给脚本时保留产品版本、校验值与像元换算字段。",
+    "choice": "JMARS 适合看空间关系，Mars ODE 适合保留查询。GDAL 能读这五份原件的数值和比例因子，投影参数还需结合 ISIS 2 的偏移约定解读。",
+    "missing": "两景交叠不保证逐点都有值。地表发射率、坡向、尘埃和采样尺度都会影响解释。",
+    "stages": [
+      [
+        "jmars",
+        "筛选足迹"
+      ],
+      [
+        "mars-ode",
+        "调出局部原始值"
+      ]
+    ],
+    "study": [
+      "#/lab?experiment=themis",
+      "比较相同坐标的亮温"
+    ]
+  },
+  {
+    "id": "relay-delivery",
+    "title": "通视、缓存与数据交付",
+    "question": "一段通信窗口最终送齐了多少条记录？",
+    "input": "台站位置、地形与几何约束，分方向的可用窗口、净速率、缓存容量、单条消息大小和生存时间。",
+    "output": "几何时段、实际传输时段、队列峰值与每条记录的实收状态。",
+    "tools": [
+      "ansys-stk",
+      "nasa-ion",
+      "ccsds-standards",
+      "yamcs",
+      "space-packet-parser",
+      "openmct"
+    ],
+    "handoff": "从几何工具导出窗口，规定起止时刻、信号方向和时间基准。把净载荷与包含协议头的链路数据分开记账。",
+    "choice": "先做 STK 式的几何约束分析，再以容量试验检查是否可能溢出。真实协议软件要另加消息寿命、路由和存储条件，最后回到地面端按记录号检查。",
+    "missing": "本站连续流量例和 36 s 合成过境是两个独立实验，不能把两者直接串成一条真实端到端通信记录。",
+    "stages": [
+      [
+        "ansys-stk",
+        "扣除不可用时段"
+      ],
+      [
+        "nasa-ion",
+        "估计中继存储量"
+      ]
+    ],
+    "study": [
+      "#/lab?experiment=relay&case=pass",
+      "对照每一条实收状态"
+    ]
+  },
+  {
+    "id": "slr-points",
+    "title": "激光测距与观测改正",
+    "question": "如何把一段单发回波交给定轨人员？",
+    "input": "目标与站点标识、CRD 数据文件、站端校准信息、时间系统与测距类型。",
+    "output": "标准点、窗口内统计量、改正状态和能回溯到原始文件的行号。",
+    "tools": [
+      "ilrs-edc",
+      "iers-eop",
+      "iau-sofa",
+      "orekit",
+      "ansys-odtk",
+      "gmat"
+    ],
+    "handoff": "先读 H4 和配置记录，标出已实施的改正，再根据时间和地球定向参数构造站星几何。对每个残差保留观测时刻与计算模型。",
+    "choice": "EDC 用于查原始数据，IERS 提供地球定向信息。软件支持的测量类型、参考系和改正模型会决定是否需要自己做格式转换。",
+    "missing": "几份观测的双程光时可用于单位核对。生成可信轨道还需参考轨道、台站坐标与速度、校准和误差模型。",
+    "stages": [
+      [
+        "ilrs-edc",
+        "核对五个标准点"
+      ]
+    ],
+    "study": [
+      "#/lab?experiment=laser-ranging&station=simosato&point=1",
+      "与另外两站比较"
+    ]
+  },
+  {
     "id": "telemetry-packets",
     "title": "遥测解码与地面显示",
     "question": "怎样从一个混合遥测包流找到指定通道的原始数？",
     "input": "LASP 的 CTIM 测试包流、配套的 XTCE XML 字典，以及由任务团队单独公布的辐照度日产品。",
     "output": "按 APID 解出包长度、字段起始位和原始计数，保留所用字典。日产品另列两种距离口径和不确定度。",
-    "tools": ["space-packet-parser", "ccsdspy", "yamcs", "openmct"],
+    "tools": [
+      "space-packet-parser",
+      "ccsdspy",
+      "yamcs",
+      "openmct"
+    ],
     "handoff": "向归档或显示软件交付参数标识、原始数、时标和质量条件。将未提供的工程单位和校准关系留空。",
     "choice": "LASP 解码器按 XTCE 选择容器；CCSDSPy 支持显式字段表，适合复查已知布局。Yamcs 维护地面参数数据库，Open MCT 使用整理后的数据与元数据绘图。",
     "missing": "测试字典没有温度换算系数，任务也没有公布这段地面测试与在轨辐照度日表的逐条对应关系。"
@@ -16,7 +154,10 @@
     "question": "用单台三轴的原始计数核对火震目录的 P、S 到时",
     "input": "XB.ELYSE.02 的 8 分钟 miniSEED、同一时期的 StationXML，以及事件 S0173a 的 QuakeML。",
     "output": "三轴读数、记录连续性检查、目录到时与误差、可按窗口导出的逐样本计数。",
-    "tools": ["pymseed", "nasa-pds"],
+    "tools": [
+      "pymseed",
+      "nasa-pds"
+    ],
     "handoff": "交付原文件、台站通道、UTC、首选震源解标识，并保留参考库解码的样本校验值。",
     "choice": "pymseed 解压 Steim-2 的原始数字计数。StationXML 解释响应与方向，QuakeML 保存震源解及其拾取关联。PDS 保管 InSight 产品，本站读片使用 EarthScope 的窗口查询。",
     "missing": "计数需要完整仪器响应才能还原速度。目录给出的相位时间本身不能确定震源深度或由单台独立定位。"
@@ -114,7 +255,12 @@
     "question": "从一条载荷报警追到原始包和对应的工程参数",
     "input": "原始遥测包、任务数据库、生成与接收时刻、值班事件记录和显示配置。",
     "output": "按时间检索的包、带单位的参数历史、已解码事件和可回放的值班视图。",
-    "tools": ["yamcs", "openmct", "openc3-cosmos", "ccsds-standards"],
+    "tools": [
+      "yamcs",
+      "openmct",
+      "openc3-cosmos",
+      "ccsds-standards"
+    ],
     "handoff": "同时保留生成和接收时间、原始字节、字段定义版本和显示单位，才能区分链路延迟、解码差异与仪器状态。",
     "choice": "Yamcs 服务器可以解包并保存参数历史，Open MCT 通过数据接口把实时和历史记录放到运行画面。OpenC3 的另一条路径把设备定义、记录与运行界面组合起来。CCSDS 的空间包规范提供格式，载荷字段要向任务数据库查询。",
     "missing": "SOLAR 的运行人员记录了 Yamcs 的实际用法。Open MCT 在下方有自己的工程出处，两套工具能否用于同一地面站还取决于数据接口。"

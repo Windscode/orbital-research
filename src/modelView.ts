@@ -1,3 +1,4 @@
+import type {CabinPose} from './cabinPath';
 import * as THREE from 'three';
 
 export type ModelMode='solid'|'cutaway'|'xray'|'internal'|'wire';
@@ -6,12 +7,12 @@ export type SectionAxis='x'|'y'|'z';
 export interface ModelViewState {
   mode:ModelMode; explode:number; section:number; axis:SectionAxis; flipped:boolean;
   selected:string; isolated:boolean; hidden:string[]; rotate:boolean; edges:boolean; grid:boolean;
-  explodeOnly?:string;
+  explodeOnly?:string; labels?:boolean; cabin?:CabinPose; noseDegrees?:number;
 }
 export function partDisplacement(id:string,state:ModelViewState){
   return state.explodeOnly && id!==state.explodeOnly ? 0 : state.explode;
 }
-export const initialModelView:ModelViewState={mode:'solid',explode:0,section:0,axis:'x',flipped:false,selected:'',isolated:false,hidden:[],rotate:false,edges:true,grid:true};
+export const initialModelView:ModelViewState={mode:'solid',explode:0,section:0,axis:'x',flipped:false,selected:'',isolated:false,hidden:[],rotate:false,edges:false,grid:false,labels:true};
 export const viewDirections:Record<ViewPreset,[number,number,number]>={iso:[.95,.48,2],front:[0,0,1],right:[1,0,0],top:[0,1,0],bottom:[0,-1,0],rear:[0,0,-1],'rear-quarter':[.9,.6,-2]};
 export function partVisible(id:string,state:ModelViewState){return !state.hidden.includes(id)&&(!state.isolated||!state.selected||id===state.selected);}
 /** Centre the section on the current exploded model, not the old assembly origin. */

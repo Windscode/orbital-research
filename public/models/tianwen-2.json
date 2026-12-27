@@ -1,0 +1,190 @@
+{
+  "vehicleId": "tianwen-2",
+  "name": "天问二号 Tianwen-2",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "tianwen-2",
+    "configuration": "2016 HO3 触碰采样方案 · 双翼展开，激励采样头伸出，返回舱在位",
+    "reviewedOn": "2026-12-26",
+    "changes": [
+      "按在轨照片和等比例展品区分柔性扇面、展开梁、轮毂和翼背。",
+      "按触碰方案分开绘制激励采样头、折叠机械臂及三条缓冲腿。",
+      "对照展品正背面，区分返回舱支座、带副反射面的通信天线和推进系统。"
+    ],
+    "features": [
+      {
+        "title": "用采样面认前后",
+        "detail": "金色舱面可见折臂、三处脚垫和居中的采样支架。对面是通信天线。",
+        "partId": "bus",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianwen-2_mockup_02.jpg"
+      },
+      {
+        "title": "看清展开梁的终点",
+        "detail": "在轨图从翼根向外看，前景是铰接梁，远处是近乎平展的翼面。照片的斜视角会压缩直径。",
+        "partId": "solar-l",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10680040/content.html"
+      },
+      {
+        "title": "数扇区，别把每道细线都算进去",
+        "detail": "沿展品外缘找折角，大扇区呈十重重复。扇区内的中线与两侧锯齿状电池边缘要分别辨认。",
+        "partId": "solar-r",
+        "sourceUrl": "https://www.cast.cn/news/9119"
+      },
+      {
+        "title": "主探测器上留下什么",
+        "detail": "返回舱沿支座轴向分离。把它单独移走，仍留在主探测器上的是承力支座及舱面附件。",
+        "partId": "capsule",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01268-9"
+      },
+      {
+        "title": "区分两块浅色曲面",
+        "detail": "天线中央的喇叭状馈源上方另有一块小反射面。返回舱的大底则是连续外壳。",
+        "partId": "hga",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianwen-2_mockup_03.jpg"
+      },
+      {
+        "title": "从相机反查支臂",
+        "detail": "合影里能看到白色返回舱，取景点在机械臂上。照片拍摄时的关节角不能从展品折臂姿态直接读出。",
+        "partId": "arm",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c10706693/content.html"
+      },
+      {
+        "title": "为什么采样头要伸在最前面",
+        "detail": "触碰方案让盘形端头先到达星表。侧看模型，比较头部、收起的缓冲腿和翼面在接近方向上的位置。",
+        "partId": "sampler",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01268-9"
+      },
+      {
+        "title": "触碰与附着有何不同",
+        "detail": "三点缓冲机构属于附着方案。首次采样通报记载的是激励取样和复飞，未给出三腿着地的记录。",
+        "partId": "legs",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html"
+      },
+      {
+        "title": "分清支环和主喷管",
+        "detail": "展品背下方有大直径环形构件，中间是较细的黑色扩张喷管。环的直径不能当作喷口直径。",
+        "partId": "propulsion",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianwen-2_mockup_03.jpg"
+      }
+    ],
+    "uncertainties": [
+      "模型对照在轨局部照片和航展等比例展品，表现触碰方案。翼面转角、折臂姿态、喷口朝向及采样头行程均为示意，不能重放 12 月 5 日的真实动作。",
+      "上观新闻给出单翼约 17 m²，中国科普博览给出双翼共 36 m²。两者未说明面积测量边界。这里仅用翼展和单翼直径约束比例，扇面网格不代表真实电池片数量或有效发电面积。"
+    ],
+    "sources": [
+      {
+        "title": "Space Science Reviews · 天问二号任务，§2.3 构型与 §2.4.2 采样方案",
+        "url": "https://link.springer.com/article/10.1007/s11214-026-01268-9"
+      },
+      {
+        "title": "国家航天局 · 在轨监视相机拍摄的圆形柔性太阳翼",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10680040/content.html"
+      },
+      {
+        "title": "中国空间技术研究院 · 中国航展等比例模型正面照片",
+        "url": "https://www.cast.cn/news/9119"
+      },
+      {
+        "title": "玉衡 · 航展模型采样面及返回舱近照（CC BY 4.0）",
+        "url": "https://commons.wikimedia.org/wiki/File:Tianwen-2_mockup_02.jpg"
+      },
+      {
+        "title": "玉衡 · 航展模型天线及推进面近照（CC BY 4.0）",
+        "url": "https://commons.wikimedia.org/wiki/File:Tianwen-2_mockup_03.jpg"
+      },
+      {
+        "title": "国家航天局 · 2026 年 12 月 5 日首次采样通报",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html"
+      },
+      {
+        "title": "国家航天局 · 机械臂监视相机拍摄的返回舱与地球",
+        "url": "https://www.cnsa.gov.cn/n6759533/c10706693/content.html"
+      },
+      {
+        "title": "湖南省国防动员办公室转载 · 整器翼展与质量概数",
+        "url": "https://gdb.hunan.gov.cn/hnsgfb/gdb0gfdy09xyxz/202506/t20250606_33693064.html"
+      },
+      {
+        "title": "上观新闻 · 单翼直径、面积及返回舱外形",
+        "url": "https://www.jfdaily.com/wx/detail.do?id=927439"
+      },
+      {
+        "title": "中国科普博览 · 高增益天线口径与双翼面积口径",
+        "url": "https://www.peopleapp.com/rmharticle/30052578755"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bus",
+      "name": "主探测器与舱板",
+      "description": "航展等比例模型的金色采样面两侧接太阳翼，顶部银色舱板承托返回舱。拆开外覆层可看承力框架的示意位置。",
+      "sourceUrl": "https://www.cast.cn/news/9119",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar-l",
+      "name": "左翼与展开梁",
+      "description": "从采样头一侧看左翼。沿梁从舱体看到翼心，展开照片里的一条直线贯穿柔性翼面。它连接转轴与翼心，和放射状的扇面接缝方向不同。",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10680040/content.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar-r",
+      "name": "右翼与柔性电池阵",
+      "description": "圆形翼面在展品上能辨出十个大扇区，每个扇区中间还有一道细分线。翻看背面可区分膜面、支撑梁和中心轮毂。左右仅指图中方位。",
+      "sourceUrl": "https://www.cast.cn/news/9119",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "capsule",
+      "name": "样品返回舱",
+      "description": "白色球锥形大底朝外，单锥形后体接入支座。按任务计划，接近地球时只有返回舱携样再入，主探测器继续飞往 311P。",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01268-9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hga",
+      "name": "高增益天线",
+      "description": "转到采样面的背面，看碟面中央的馈源和四根支杆架起的副反射面。天线对地通信时的实际指向取决于当时的器地几何。",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianwen-2_mockup_03.jpg",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "sampler",
+      "name": "盘状激励采样头",
+      "description": "沿伸出舱面的支架找到盘形端头。触碰方案用一对反向旋转的毛刷卷起颗粒，再借气流把样品送进收集容器。首次采样通报确认使用了激励采样装置。",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01268-9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "arm",
+      "name": "机械臂与监视相机",
+      "description": "机械臂折在金色舱面一侧。2025 年公布的探测器与地球合影由臂上相机拍摄。机械臂还可用于悬停采样，和盘状激励采样头各有分工。",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c10706693/content.html",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "legs",
+      "name": "三点附着缓冲机构",
+      "description": "附着方案先以三条缓冲腿接触表面，再用机械臂末端爪刺锚固。此处把腿贴舱收起，便于看清触碰取样的接近方向。",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01268-9",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "optics",
+      "name": "光学导航与观测窗口",
+      "description": "窄视场导航敏感器在接近时跟踪目标，抵近后还能提供制作导航陆标的图像。模型按展品区分长镜筒和矩形遮光罩，各开口与载荷的对应关系仍有不确定性。",
+      "sourceUrl": "https://www.sciengine.com/SSPMA/doi/10.1360/SSPMA-2025-0009",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "propulsion",
+      "name": "化学推进与离子电推进",
+      "description": "底部深色钟形喷管、侧边小喷口和带圆形栅面的离子推力器承担不同任务。电推进适合长时间小推力转移。展品可见的外形无法给出完整推力分配表。",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-026-01268-9",
+      "evidence": "工程示意"
+    }
+  ]
+}

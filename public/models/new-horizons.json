@@ -5,85 +5,268 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "new-horizons",
-    "configuration": "巡航 / 飞掠硬件构型；单台 RTG",
-    "reviewedOn": "2026-10-26",
+    "configuration": "新视野号 · 冥王星飞掠期间的观测构型，LORRI 和 SWAP 保护盖打开",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "以非对称楔形设备平台替换通用圆筒",
-      "增加单侧 RTG、顶置天线和侧向仪器孔径"
+      "按发射资料和机体坐标图重排楔形主结构、中央承力筒和单侧电源。上方三层天线共轴，另一副低增益天线在底部连接环内。",
+      "区分 LORRI 舱内望远镜、Ralph 入口和 Alice 双通道。星敏感器与科学仪器的朝向由仪器核及飞行坐标核转换。",
+      "复原尘埃计数器 12 片外部传感膜和两片参考膜。推进分为 12 个姿控喷口和 4 个较大喷口，主贮箱可独立查看。"
     ],
     "features": [
       {
-        "title": "紧凑非对称平台",
-        "detail": "机体与同轴天线在空间上紧凑组合；外包络采用公开构型示意。",
+        "title": "楔形机身与热控层",
+        "detail": "多层隔热材料有助于保留机内发热。翻到底部，可以找到百叶散热窗和发射时与第三级连接的圆环。",
         "partId": "body",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=23"
       },
       {
-        "title": "单台 RTG",
-        "detail": "任务只用一台同位素电源，不能套用 Voyager 的三台或 Galileo 的两台。",
+        "title": "天线组与 REX 无线电实验",
+        "detail": "把机体沿 +Y 对准地球，既可传回数据，也能让 REX 接收地面发来的无线电信号。掩星时，信号穿过冥王星大气会发生折射。",
+        "partId": "antenna",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=24"
+      },
+      {
+        "title": "单台同位素电源",
+        "detail": "沿支架看向仪器，可以看到中央结构把电源和大部分电子设备隔开。钛合金支架有助于限制传回机体的热量。",
         "partId": "service",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=6"
       },
       {
-        "title": "七仪器任务",
-        "detail": "相机与粒子仪器孔径以功能分区表示；LORRI 等不能用统一小圆盘代替。",
+        "title": "LORRI 遮光筒与镜盖",
+        "detail": "先从仪器面正视镜筒，再拆开看内侧光学组件。视场中心相对名义 −X 偏约 0.357°，超过相机约 0.29° 的整幅视场宽度。",
         "partId": "instruments",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/lorri/documents/lorri_ssr.pdf#page=6"
+      },
+      {
+        "title": "LORRI 反射镜组",
+        "detail": "有效焦距约 2.63 m。光在镜组内往返传播，不能把这个数直接当成镜筒的外形长度。三片透镜帮助减小焦面的弯曲。",
+        "partId": "mirrors",
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/lorri/documents/lorri_ssr.pdf#page=6"
+      },
+      {
+        "title": "Ralph 多光谱与红外成像",
+        "detail": "MVIC 各条带与 LEISA 的视场并不重合。整机转动时，它们先后扫过地面。朝向 +Y 附近的小入口用于太阳照明标定。",
+        "partId": "ralph",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_ralph_v100u.ti"
+      },
+      {
+        "title": "Alice 双入口紫外光谱仪",
+        "detail": "沿主天线轴向看，太阳掩星口与 REX 的观测方向相近。接近掩星时，这种布置能减少在两项测量间切换所需的姿态调整。",
+        "partId": "alice",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_alice_v200.ti"
+      },
+      {
+        "title": "双星敏感器",
+        "detail": "比较两根视轴。设计夹角约 90°，飞行标定矩阵还包含很小的安装偏差。LORRI 的瞄准不能直接套用其中任何一根视轴。",
+        "partId": "trackers",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/fk/nh_v220.tf"
+      },
+      {
+        "title": "SWAP 与 PEPSSI",
+        "detail": "SWAP 的宽视场来自环形入口。PEPSSI 把不同入射方向分成六个扇区，每个扇区的视场约 25° × 12°，相邻扇区间有约 2° 的间隔。",
+        "partId": "plasma",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_pepssi_v110.ti"
+      },
+      {
+        "title": "学生尘埃计数器",
+        "detail": "单片外形约 14.2 × 6.5 cm。微粒撞击产生电荷脉冲，背面的参考片用于估计机械振动等引起的背景。不能把 14 片都计入迎尘面积。",
+        "partId": "dust",
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/nh-p-sdc-3-pluto-v2.0/document/sdc_ssr.pdf#page=5"
+      },
+      {
+        "title": "中央肼贮箱",
+        "detail": "贮箱通过管路向姿控和轨道修正喷口供料。放在自旋轴附近有助于减小推进剂消耗对质量分布的影响。",
+        "partId": "tank",
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=6"
+      },
+      {
+        "title": "八处安装点与十六个喷口",
+        "detail": "两只较大喷口沿轴向，另外两只在 YZ 平面内倾斜约 45°，使排气避开大天线。按理想对称点火估算，斜装一对的合力轴向分量约为 6.22 N。",
+        "partId": "propulsion",
+        "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=11"
+      },
+      {
+        "title": "承力筒与双机箱",
+        "detail": "主、备模块各承担飞行控制、数据管理和记录等任务。最近飞掠时必须先按预定时序观测，再用天线对准地球传回记录。",
+        "partId": "avionics",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=23"
       }
     ],
     "uncertainties": [
-      "相机孔径、焦距和光轴安装角没有按标定文件复原。",
-      "机体内部储罐与电子机箱位置属于工程示意。"
+      "结构外形取自任务手册。甲板折角、管线、热控层褶皱、箱体与推力器安装坐标参照图示，不承担整机质量、力矩或热分析。",
+      "视轴来自仪器和坐标文件。Ralph 主入口选 MVIC 的帧转移视场作为代表，其他通道有不同指向。挡光罩与镜组间距按照片示意。",
+      "外部几何只说明方向与相对布局，未模拟整星扫掠、真实喷流或太阳压。每米换成 0.55 个展示单位。"
     ],
     "sources": [
       {
         "title": "NASA · New Horizons 2005 发射新闻资料",
         "url": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf"
+      },
+      {
+        "title": "NASA / APL · 负 X 面相机、星敏感器和下层设备图",
+        "url": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=23"
+      },
+      {
+        "title": "NASA / APL · 三种增益的天线及两级推力",
+        "url": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=24"
+      },
+      {
+        "title": "Fountain 等 · 新视野号承力筒、贮箱与热源隔离",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=6"
+      },
+      {
+        "title": "Fountain 等 · 图 5，16 个推进器与 8 处安装点",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=11"
+      },
+      {
+        "title": "Fountain 等 · 图 7，定点曝光和整机扫描",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=14"
+      },
+      {
+        "title": "NASA PDS · 任务组对相机、无线电和粒子载荷的说明",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/payload_ssr.pdf"
+      },
+      {
+        "title": "NASA PDS · LORRI 光机结构与碳化硅镜组实物",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/lorri/documents/lorri_ssr.pdf#page=6"
+      },
+      {
+        "title": "NASA PDS · 学生尘埃计数器探测片与背面参考片",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/nh-p-sdc-3-pluto-v2.0/document/sdc_ssr.pdf#page=5"
+      },
+      {
+        "title": "NASA 技术报告 · GPHS-RTG 外形尺寸与散热片",
+        "url": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf#page=42"
+      },
+      {
+        "title": "NAIF · NH_SPACECRAFT 和各仪器的飞行坐标系，v220",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/fk/nh_v220.tf"
+      },
+      {
+        "title": "NAIF · REX 无线电实验视场与中心线",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_rex_v100.ti"
+      },
+      {
+        "title": "NAIF · Ralph 的多光谱相机、红外阵列与太阳校准口",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_ralph_v100u.ti"
+      },
+      {
+        "title": "NAIF · Alice 气辉和太阳掩星通道",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_alice_v200.ti"
+      },
+      {
+        "title": "NAIF · PEPSSI 的六个扇区",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_pepssi_v110.ti"
+      },
+      {
+        "title": "NAIF · SWAP 入口方位角和对外视场",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_swap_v200.ti"
+      },
+      {
+        "title": "NAIF · LORRI 的两种合并模式与视场，v201",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_lorri_v201.ti"
+      },
+      {
+        "title": "NASA PDS · 7 月 12 日 LORRI 的部分处理产品标签",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/data/20150712_029899/lor_0298996664_0x630_sci.lblx"
+      },
+      {
+        "title": "NASA PDS · 7 月 13 日 LORRI 的完整冥王星盘面标签",
+        "url": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_lorri:pluto_cal-v1.0/data/20150713_029912/lor_0299127017_0x630_sci.lblx"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "紧凑航天器平台",
-      "description": "承载计算和任务设备。",
+      "name": "楔形机身与热控层",
+      "description": "宽端朝机体 −X，LORRI 和两台星敏感器从这一面向外看。收窄的一端支承放射性同位素电源。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/new-horizons/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=23"
     },
     {
       "id": "antenna",
-      "name": "高增益通信天线",
-      "description": "支持远距离科学数据下行。",
+      "name": "天线组与 REX 无线电实验",
+      "description": "直径 2.1 m 的高增益反射面朝 +Y。它的上方叠装一副 30 cm 中增益天线及一副低增益天线，底部还有一副低增益天线。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/new-horizons/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=24"
     },
     {
       "id": "service",
-      "name": "RTG 电源",
-      "description": "在外太阳系提供电能。",
+      "name": "单台同位素电源",
+      "description": "一台 GPHS-RTG 安装在 +X 端。支架把热源同机身隔开，发电机外的八片纵向散热片帮助排出余热。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/new-horizons/"
+      "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=6"
     },
     {
       "id": "instruments",
-      "name": "成像与光谱载荷",
-      "description": "在飞掠窗口内完成多种观测。",
+      "name": "LORRI 遮光筒与镜盖",
+      "description": "相机藏在 −X 面之内，入口旁的圆片是打开的保护盖。208 mm 是光学口径，外圈还要容纳挡光结构。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/new-horizons/"
+      "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/lorri/documents/lorri_ssr.pdf#page=6"
+    },
+    {
+      "id": "mirrors",
+      "name": "LORRI 反射镜组",
+      "description": "主镜、副镜和保持镜间距的碳化硅结构组成折返光路。主镜中心留孔，后方安装场平透镜与 CCD。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/lorri/documents/lorri_ssr.pdf#page=6"
+    },
+    {
+      "id": "ralph",
+      "name": "Ralph 多光谱与红外成像",
+      "description": "侧面的大圆筒是挡光罩，内部入瞳口径约 75 mm。可见光多光谱相机 MVIC 和红外光谱成像仪 LEISA 共用望远镜。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_ralph_v100u.ti"
+    },
+    {
+      "id": "alice",
+      "name": "Alice 双入口紫外光谱仪",
+      "description": "朝 −X 附近的入口观测气辉，接近 +Y 的小口观测太阳掩星。两束光从不同方向进入同一台光谱仪。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_alice_v200.ti"
+    },
+    {
+      "id": "trackers",
+      "name": "双星敏感器",
+      "description": "两只黑色遮光筒从 −X 面向两侧分开。星敏感器识别星空，为飞船提供姿态信息。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/fk/nh_v220.tf"
+    },
+    {
+      "id": "plasma",
+      "name": "SWAP 与 PEPSSI",
+      "description": "SWAP 伸出 −Z 面，圆柱入口的方位覆盖约 276°。斜装在上甲板一角的是高能粒子谱仪 PEPSSI。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/ik/nh_pepssi_v110.ti"
+    },
+    {
+      "id": "dust",
+      "name": "学生尘埃计数器",
+      "description": "底面安装 12 块朝外的探测膜，背面另有两块受遮挡的参考膜。翻转独立组件可以对比两面。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/nh-p-sdc-3-pluto-v2.0/document/sdc_ssr.pdf#page=5"
+    },
+    {
+      "id": "tank",
+      "name": "中央肼贮箱",
+      "description": "推进剂和增压气体装在钛制贮箱内。它靠近自旋轴，位于承力筒中间。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=6"
     },
     {
       "id": "propulsion",
-      "name": "姿态与轨迹修正",
-      "description": "支持目标跟踪和转移修正。",
+      "name": "八处安装点与十六个喷口",
+      "description": "12 个 0.8 N 级小推力器控制姿态，另有 4 个 4.4 N 级推力器用于轨迹修正。飞船没有反作用轮。",
       "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/new-horizons/"
+      "sourceUrl": "https://pds-smallbodies.astro.umd.edu/holdings/pds4-nh_documents-v3.0/mission/documents/spacecraft_ssr.pdf#page=11"
     },
     {
       "id": "avionics",
-      "name": "自主序列与数据存储",
-      "description": "按计划完成观测并保存待下传数据。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/mission/new-horizons/"
+      "name": "承力筒与双机箱",
+      "description": "中央承力筒连接上下甲板和发射接口，旁边的两台集成电子模块互为备份。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2015/03/139889main_presskit12_05.pdf#page=23"
     }
   ]
 }

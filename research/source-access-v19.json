@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-26",
   "entries": [
     {
       "id": "nasa-news",
@@ -20,10 +20,10 @@
     {
       "id": "jpl-news",
       "url": "https://www.jpl.nasa.gov/news/",
-      "code": 403,
+      "code": 200,
       "final": "https://www.jpl.nasa.gov/news/",
-      "title": "",
-      "outcome": "inspect"
+      "title": "NASA JPL News – Latest Space Science & Missions | NASA Jet Propulsion Laboratory (JPL)",
+      "outcome": "opened"
     },
     {
       "id": "esa-news",
@@ -70,7 +70,7 @@
       "url": "https://www.isro.gov.in/ISRO_EN/Press.html",
       "code": 200,
       "final": "https://www.isro.gov.in/ISRO_EN/Press.html",
-      "title": "Press",
+      "title": "Press | ISRO, Department of Space",
       "outcome": "opened"
     },
     {
@@ -86,7 +86,7 @@
       "url": "https://cnes.fr/presse",
       "code": 200,
       "final": "https://cnes.fr/presse",
-      "title": "Espace presse | CNES journalistes50",
+      "title": "Espace presse | CNES",
       "outcome": "opened"
     },
     {
@@ -100,16 +100,15 @@
     {
       "id": "blue-origin",
       "url": "https://www.blueorigin.com/news",
-      "code": 429,
-      "final": "https://www.blueorigin.com/news",
-      "title": "",
-      "outcome": "inspect"
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
     },
     {
       "id": "rocket-lab",
-      "url": "https://rocketlabcorp.com/updates/index.jsp",
+      "url": "https://rocketlabcorp.com/updates/",
       "code": 200,
-      "final": "https://rocketlabcorp.com/updates/index.jsp",
+      "final": "https://rocketlabcorp.com/updates/",
       "title": "NEWS | Rocket Lab",
       "outcome": "opened"
     },
@@ -156,10 +155,9 @@
     {
       "id": "thales-alenia",
       "url": "https://www.thalesaleniaspace.com/en/press-releases",
-      "code": 200,
-      "final": "https://www.thalesaleniaspace.com/en/press-releases",
-      "title": "Press Release | Thales Alenia Space",
-      "outcome": "opened"
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
     },
     {
       "id": "nasa-ntrs",
@@ -181,24 +179,18 @@
       "id": "aiaa-jgcd",
       "url": "https://arc.aiaa.org/journal/jgcd",
       "code": 403,
-      "final": "https://arc.aiaa.org/journal/jgcd",
-      "title": "",
       "outcome": "inspect"
     },
     {
       "id": "acta-astronautica",
       "url": "https://www.sciencedirect.com/journal/acta-astronautica",
       "code": 403,
-      "final": "https://www.sciencedirect.com/journal/acta-astronautica",
-      "title": "",
       "outcome": "inspect"
     },
     {
       "id": "astrodynamics",
       "url": "https://link.springer.com/journal/42064",
-      "code": 200,
-      "final": "https://link.springer.com/journal/42064",
-      "title": "Client Challenge",
+      "code": 503,
       "outcome": "inspect"
     },
     {
@@ -213,8 +205,6 @@
       "id": "cja",
       "url": "https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics",
       "code": 403,
-      "final": "https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics",
-      "title": "",
       "outcome": "inspect"
     },
     {
@@ -230,8 +220,8 @@
       "url": "https://hal.science/",
       "code": 200,
       "final": "https://hal.science/",
-      "title": "Accueil - Archive ouverte HAL",
-      "outcome": "opened"
+      "title": "Making sure you're not a bot!",
+      "outcome": "inspect"
     },
     {
       "id": "zenodo",
@@ -262,8 +252,8 @@
       "url": "https://www.orekit.org/news.html",
       "code": 200,
       "final": "https://www.orekit.org/news.html",
-      "title": "News",
-      "outcome": "opened"
+      "title": "Making sure you're not a bot!",
+      "outcome": "inspect"
     },
     {
       "id": "tudat-releases",
@@ -324,10 +314,9 @@
     {
       "id": "ecss",
       "url": "https://ecss.nl/",
-      "code": 200,
-      "final": "https://ecss.nl/",
-      "title": "| European Cooperation for Space Standardization",
-      "outcome": "opened"
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
     },
     {
       "id": "spacenews",
@@ -341,8 +330,6 @@
       "id": "nasaspaceflight",
       "url": "https://www.nasaspaceflight.com/",
       "code": 403,
-      "final": "https://www.nasaspaceflight.com/",
-      "title": "",
       "outcome": "inspect"
     },
     {
@@ -396,10 +383,9 @@
     {
       "id": "ccsds-publications",
       "url": "https://ccsds.org/publications/",
-      "code": 200,
-      "final": "https://ccsds.org/publications/",
-      "title": "CCSDS.org - Publications",
-      "outcome": "opened"
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
     },
     {
       "id": "jaxa-darts",
@@ -436,10 +422,9 @@
     {
       "id": "freeflyer-help",
       "url": "https://ai-solutions.com/_help_Files/kalmanfilterod_nanosecond.htm",
-      "code": 200,
-      "final": "https://ai-solutions.com/_help_Files/kalmanfilterod_nanosecond.htm",
-      "title": "KalmanFilterOD Object",
-      "outcome": "opened"
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
     },
     {
       "id": "odtk-help",
@@ -454,7 +439,7 @@
       "url": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html",
       "code": 200,
       "final": "https://nasa.github.io/trick/tutorial/ATutNumericSim.html",
-      "title": "Trick | ATutNumericSim.md trick | Trick Simulation Environment. Trick provides a common set of simulation capabilities and utilities to build simulations automatically.",
+      "title": "Trick | ATutNumericSim.md",
       "outcome": "opened"
     },
     {
@@ -548,20 +533,16 @@
     {
       "id": "swedish-national-data-service",
       "url": "https://researchdata.se/en/catalogue",
-      "code": 200,
-      "final": "https://researchdata.se/en/catalogue",
-      "title": "Find data",
-      "outcome": "opened",
-      "checkedAt": "2026-12-01T17:32:21+00:00"
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
     },
     {
       "id": "swedish-space-physics",
       "url": "https://www.irf.se/en/",
-      "code": 200,
-      "final": "https://www.irf.se/en/",
-      "title": "Swedish Institute of Space Physics",
-      "outcome": "opened",
-      "checkedAt": "2026-12-01T17:32:21+00:00"
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
     },
     {
       "id": "ares-curation-newsletter",
@@ -569,8 +550,7 @@
       "code": 200,
       "final": "https://ares.jsc.nasa.gov/astromaterials-newsletter/vol8-no2/astromaterials-news.cfm",
       "title": "ARES | Astromaterials Newsletter | Volume 8 No. 2 | October 2026",
-      "outcome": "opened",
-      "checkedAt": "2026-12-02T18:07:08+00:00"
+      "outcome": "opened"
     },
     {
       "id": "gaia-aip",
@@ -578,8 +558,7 @@
       "code": 200,
       "final": "https://gaia.aip.de/",
       "title": "Gaia@AIP",
-      "outcome": "opened",
-      "checkedAt": "2026-12-03T03:56:17+00:00"
+      "outcome": "opened"
     },
     {
       "id": "rms-pds",
@@ -587,8 +566,62 @@
       "code": 200,
       "final": "https://pds-rings.seti.org/",
       "title": "Ring-Moon Systems Node Home",
-      "outcome": "opened",
-      "checkedAt": "2026-12-03T03:56:15+00:00"
+      "outcome": "opened"
+    },
+    {
+      "id": "naif-lro-spk",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/",
+      "code": 200,
+      "final": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/",
+      "title": "Index of /pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk",
+      "outcome": "opened"
+    },
+    {
+      "id": "lroc-instrument",
+      "url": "https://lroc.im-ldi.com/",
+      "code": null,
+      "outcome": "inspect",
+      "error": "URLError"
+    },
+    {
+      "id": "pds-mars-ode",
+      "url": "https://ode.rsl.wustl.edu/mars/",
+      "code": 200,
+      "final": "https://ode.rsl.wustl.edu/mars/",
+      "title": "Mars Orbital Data Explorer - Home Page",
+      "outcome": "opened"
+    },
+    {
+      "id": "asu-themis",
+      "url": "https://themis.asu.edu/",
+      "code": 200,
+      "final": "https://themis.asu.edu/",
+      "title": "Mars Odyssey Mission THEMIS",
+      "outcome": "opened"
+    },
+    {
+      "id": "edc-ranging",
+      "url": "https://edc.dgfi.tum.de/en/data/",
+      "code": 200,
+      "final": "https://edc.dgfi.tum.de/en/data/",
+      "title": "Data | EUROLAS Data Center (EDC)",
+      "outcome": "opened"
+    },
+    {
+      "id": "ion-dtn-docs",
+      "url": "https://ion-dtn.readthedocs.io/en/latest/",
+      "code": 200,
+      "final": "https://ion-dtn.readthedocs.io/en/latest/",
+      "title": "Introduction - ION-DTN Open Source Documentation",
+      "outcome": "opened"
+    },
+    {
+      "id": "mcst-news",
+      "url": "https://mcst.gsfc.nasa.gov/news",
+      "code": 200,
+      "final": "https://mcst.gsfc.nasa.gov/news",
+      "title": "Latest News | MCST",
+      "outcome": "opened"
     }
   ]
 }

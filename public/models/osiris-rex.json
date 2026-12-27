@@ -5,58 +5,55 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "osiris-rex",
-    "configuration": "贝努阶段仪器甲板布局 · 返回舱仍装船，TAGSAM 伸出，双翼采用标称平展位置",
-    "reviewedOn": "2026-12-03",
+    "configuration": "贝努取样阶段 · 返回舱在位，采样臂采用标称取样角，太阳翼平展以核对 6.2 m 跨度",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "分别建立两段机械臂、环形取样头、返回舱和三台 OCAMS 的选择组。"
+      "按结构点调整三台相机与高增益天线。仪器甲板和天线分别朝向星体 +Z、+X。",
+      "按肩、肘、腕参考系重建两段采样臂和带 24 个接触垫的收集器。返回舱白色防热面朝向甲板外侧。",
+      "两翼各保留内外两根转轴。贝努专题将实测翼轴角与 14 幅 SamCam 原始标签对时。"
     ],
     "features": [
       {
-        "title": "仪器甲板与平台",
-        "detail": "机体上方为科学仪器和返回舱提供安装面。可沿甲板边缘比较采样臂根部、相机和返回舱的位置。",
+        "title": "从仪器甲板确定方向",
+        "detail": "返回舱在甲板中心。以甲板外法线为 +Z，主天线方向为 +X，两翼根分别位于 +Y 和 −Y。",
         "partId": "body",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/fk/orx_v14.tf"
       },
       {
-        "title": "两片可转动太阳翼",
-        "detail": "按额定双翼展开长度绘制。真实 TAG 期间翼板抬成 Y 形，为采样头接触地表留出空间。",
-        "partId": "solar",
-        "sourceUrl": "https://www.nasa.gov/missions/nasas-osiris-rex-begins-its-countdown-to-tag/"
-      },
-      {
-        "title": "TAGSAM 机械臂",
-        "detail": "铰链将采样头伸出，收回后把头部送至返回舱。本图两段臂中心线之和按 3.35 m 的额定臂长标定。",
-        "partId": "tagsam-arm",
-        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
-      },
-      {
-        "title": "环形取样头",
-        "detail": "臂端的圆形收集器接触表土。SamCam 序列里能看到头部及近旁碎石，StowCam 则记录头部进入返回舱。",
-        "partId": "tagsam-head",
-        "sourceUrl": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/"
-      },
-      {
-        "title": "样品返回舱 SRC",
-        "detail": "底部防热面和上部背罩包围样品容器。单独选中这一组，可与 NASA 标出的 81 cm 舱径对照。",
-        "partId": "src",
-        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13"
-      },
-      {
-        "title": "OCAMS 三台相机",
-        "detail": "PolyCam 提供窄角细节，MapCam 成像测色，SamCam 记录取样过程。图中三个独立镜筒表示各自的观察入口。",
+        "title": "找到对准末端的相机",
+        "detail": "PolyCam 和 MapCam 靠近同侧外缘。SamCam 更接近返回舱，镜头朝机械臂末端偏转。",
         "partId": "ocams",
         "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
       },
       {
-        "title": "高增益天线",
-        "detail": "机体侧向的主反射面与仪器甲板分开。馈源和支杆的外形按公开插图简化。",
-        "partId": "hga",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12"
+        "title": "认出采样姿态",
+        "detail": "三个角分别相对肩、肘、腕的参考系量取。肩和肘均为 225° 时，上臂仍呈斜角，前臂已指向地表。",
+        "partId": "tagsam-arm",
+        "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/fk/orx_v14.tf"
+      },
+      {
+        "title": "沿圆环数接触垫",
+        "detail": "转向采样头底面。黑色接触垫沿 32 cm 底板排列，内侧 21 cm 的开口通往环形收集室。",
+        "partId": "tagsam-head",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20220006342/downloads/Dworkin.assessing.STI.pdf#page=7"
+      },
+      {
+        "title": "追踪样品如何封存",
+        "detail": "采样之后，机械臂将整个取样头送入返回舱。StowCam 的封存图像与 SamCam 拍摄的触地序列记录了两个阶段。",
+        "partId": "src",
+        "sourceUrl": "https://www.nasa.gov/image-article/osiris-rex-midst-of-sample-stowage/"
+      },
+      {
+        "title": "从平展位置转入 Y 形",
+        "detail": "双翼展开时整机跨度是 6.2 m。接触前后，翼板向远离地表的一侧收起。贝努专题提供四小时转翼记录。",
+        "partId": "solar",
+        "sourceUrl": "https://www.nasa.gov/missions/nasas-osiris-rex-begins-its-countdown-to-tag/"
       }
     ],
     "uncertainties": [
-      "各部件采用公开外廓与机构分组。铰点坐标、相机视轴、太阳翼转角和返回舱在舱内的固定件均仅供辨识。",
-      "3.35 m 对应机械臂长度。实际 TAG 的双翼抬起，图示不对应一帧实测姿态；照片中的前后景需各自定标。"
+      "静态图便于同尺比较，取样时双翼实际抬起。可在贝努专题中查看四路翼轴角的重建记录。",
+      "臂长和标称角有公开依据。肩与翼根位置、外壳、内部支撑和管线按图估计，未重放接触时的臂段压缩或腕部被动偏转。",
+      "SPK 给出的仪器结构点没有逐一说明对应的光学基准。相机位置和视线可用于方向核查，像元定位还需相机标定与曝光时刻的姿态。"
     ],
     "sources": [
       {
@@ -94,57 +91,97 @@
       {
         "title": "NASA · 对照用的原始三维外观模型",
         "url": "https://science.nasa.gov/resource/osiris-rex-3d-model/"
+      },
+      {
+        "title": "Walsh 等 · 环形收集器尺寸与接触垫，图 1",
+        "url": "https://ntrs.nasa.gov/api/citations/20220006342/downloads/Dworkin.assessing.STI.pdf#page=7"
+      },
+      {
+        "title": "Lauretta 等 · 整机配置与推进系统，图 9",
+        "url": "https://science.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Lauretta_2017_SSR_OSIRIS-REx-Mission.pdf#page=12"
+      },
+      {
+        "title": "JPL NAIF · OSIRIS-REx v14 坐标系与三组标称取样臂姿态",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/fk/orx_v14.tf"
+      },
+      {
+        "title": "Bierhaus 等 · 取样臂关节、氮气回路与返回舱",
+        "url": "https://link.springer.com/article/10.1007/s11214-018-0521-6"
+      },
+      {
+        "title": "PDS · SamCam 第 69 幅校准反射率产品及 XML 标签",
+        "url": "https://sbib.psi.edu/data/PDS-Bennu/TAG/Sample_Acquisition-SamCam/frame/fits-iof/20201020T214948S882_sam_iofL2pan5.tar.gz"
+      },
+      {
+        "title": "PDS · 2020 年轨迹和姿态核，含 OD294 选用顺序",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/mk/orx_noola_2020_v06.tm"
+      },
+      {
+        "title": "PDS · ORX 结构点 SPK v04，自带结构点说明",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/spk/orx_struct_v04.bsp"
+      },
+      {
+        "title": "亚利桑那大学 · 采样头与整机概览尺寸",
+        "url": "https://www.osiris-rex.lpl.arizona.edu/objectives/spacecraft/"
+      },
+      {
+        "title": "PDS · OD294 接触后解算，内含坐标系差异说明",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/spk/orx_201020_201109_201020_od294_v1.bsp"
+      },
+      {
+        "title": "PDS · 2020 年 10 月 19 至 25 日太阳翼重建 CK 标签",
+        "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/ck/orx_sa_rel_201019_201025_v01.xml"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "仪器甲板与平台",
-      "description": "机体上方为科学仪器和返回舱提供安装面。可沿甲板边缘比较采样臂根部、相机和返回舱的位置。",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12",
+      "name": "仪器甲板与推进平台",
+      "description": "从仪器甲板中央向外看，返回舱居中，采样臂根部位于 −X 侧。另一侧的 2 m 主天线指向 +X。剖视可见中央肼箱和氦气增压箱。",
+      "sourceUrl": "https://science.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Lauretta_2017_SSR_OSIRIS-REx-Mission.pdf#page=12",
       "evidence": "公开结构"
     },
     {
       "id": "solar",
-      "name": "两片可转动太阳翼",
-      "description": "按额定双翼展开长度绘制。真实 TAG 期间翼板抬成 Y 形，为采样头接触地表留出空间。",
-      "sourceUrl": "https://www.nasa.gov/missions/nasas-osiris-rex-begins-its-countdown-to-tag/",
+      "name": "双轴太阳翼",
+      "description": "每翼先绕内轴 Y，再绕外轴 X。平展参照取内轴 90°、外轴 0°。切换到贝努采样记录，可以观察两翼转向后方，为触地留出空间。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/fk/orx_v14.tf",
       "evidence": "公开结构"
     },
     {
       "id": "tagsam-arm",
       "name": "TAGSAM 机械臂",
-      "description": "铰链将采样头伸出，收回后把头部送至返回舱。本图两段臂中心线之和按 3.35 m 的额定臂长标定。",
-      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13",
+      "description": "取样构型下，上臂斜向前伸，前臂沿星体 +Z。两段中心线共 3.35 m。前臂安装三瓶氮气，触地后用一瓶气体扰动表土。",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s11214-018-0521-6",
       "evidence": "公开结构"
     },
     {
       "id": "tagsam-head",
       "name": "环形取样头",
-      "description": "臂端的圆形收集器接触表土。SamCam 序列里能看到头部及近旁碎石，StowCam 则记录头部进入返回舱。",
-      "sourceUrl": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/",
+      "description": "外缘有 24 个接触垫，入口直径 21 cm。底板外径 32 cm 来自剖面图，任务概览另列采样头宽约 30.5 cm。比较尺寸时需先选定轮廓。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20220006342/downloads/Dworkin.assessing.STI.pdf#page=7",
       "evidence": "公开结构"
     },
     {
       "id": "src",
       "name": "样品返回舱 SRC",
-      "description": "底部防热面和上部背罩包围样品容器。单独选中这一组，可与 NASA 标出的 81 cm 舱径对照。",
+      "description": "直径 81 cm、高 50 cm。白色防热面朝甲板外侧，棕色背罩在内侧。取样阶段舱内的接收座仍是空的，封存时才把采样头放入。",
       "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/osirisrexpresskit-2023.pdf#page=13",
       "evidence": "公开结构"
     },
     {
       "id": "ocams",
       "name": "OCAMS 三台相机",
-      "description": "PolyCam 提供窄角细节，MapCam 成像测色，SamCam 记录取样过程。图中三个独立镜筒表示各自的观察入口。",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12",
+      "description": "PolyCam 和 MapCam 基本沿甲板法线看向 +Z。SamCam 向 −Y 偏转约 9°，使机械臂末端进入画面。可对照第 69 幅 SamCam 定标影像的收集器轮廓。",
+      "sourceUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/fk/orx_v14.tf",
       "evidence": "公开结构"
     },
     {
       "id": "hga",
       "name": "高增益天线",
-      "description": "机体侧向的主反射面与仪器甲板分开。馈源和支杆的外形按公开插图简化。",
-      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/06/osiris-rex_press_kit_0.pdf#page=12",
+      "description": "2 m 反射面位于星体 +X 一侧。侧视可分辨天线视轴与载荷甲板法线的大致直角关系。",
+      "sourceUrl": "https://science.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Lauretta_2017_SSR_OSIRIS-REx-Mission.pdf#page=12",
       "evidence": "公开结构"
     }
   ]

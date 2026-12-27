@@ -11,6 +11,7 @@ import {
   Activity,
   DraftingCompass,
   Waves,
+  ArrowUpRight,
   ExternalLink,
 } from 'lucide-react'
 import type { Resource } from './types'
@@ -89,18 +90,26 @@ export function SoftwareRecord({
 }) {
   const [open, setOpen] = useState(false)
   const evidence = r.usageEvidence?.find(isApplicationEvidence)
+  const example = fieldNoteFor(r.id)
   const plate = instrumentPlates.find(p=>p.resourceIds.includes(r.id))
   const access = resourceAccess(r)
   return (
-    <article className={'sw-record' + (open ? ' is-open' : '')}>
+    <article className={'sw-record' + (open ? ' is-open' : '') + (chosen ? ' is-chosen' : '')}>
       <div className="sw-record-line">
         <Mark r={r} read={read} />
         <div className="sw-record-title">
           <button type="button" onClick={read}>
             {r.title}
           </button>
-          <span>{r.summary}</span>
-          {plate && <a className="sw-case-output" href={plateAddress(plate.id,false)} onClick={()=>requestAnimationFrame(()=>document.querySelector('.tool-gallery')?.scrollIntoView({block:'start'}))}>图版 · {plate.title}</a>}
+        </div>
+        <div className="sw-record-copy">
+          <p>{r.summary}</p>
+          {example && <a href={fieldHref(r.id)}>
+            <strong>实例</strong>{example.caseTitle}<ArrowUpRight size={14} />
+          </a>}
+          {plate && <a href={plateAddress(plate.id,false)} onClick={()=>requestAnimationFrame(()=>document.querySelector('.tool-gallery')?.scrollIntoView({block:'start'}))}>
+            <strong>图版</strong>{plate.title}<ArrowUpRight size={14} />
+          </a>}
         </div>
         <span className={'sw-access sw-access-' + access}>
           <i />
@@ -118,6 +127,7 @@ export function SoftwareRecord({
           </button>
           <button
             type="button"
+            className="sw-add-compare"
             aria-label={r.title + ' 对比'}
             aria-pressed={chosen}
             disabled={full && !chosen}
@@ -125,6 +135,7 @@ export function SoftwareRecord({
             title={chosen ? '移出对比' : full ? '最多可对比三项' : '加入对比'}
           >
             {chosen ? <Check size={16} /> : <GitCompareArrows size={17} />}
+            {chosen ? '已选' : '对比'}
           </button>
           <button
             type="button"
@@ -139,11 +150,13 @@ export function SoftwareRecord({
       </div>
       {open && (
         <div className="sw-row-body">
-          <p>{r.summary}</p>
           <dl>
             {[
               ['输入', r.inputs],
               ['输出', r.outputs],
+              ['边界', r.limitations],
+              ['许可', r.license],
+              ['实例', example?.status],
             ]
               .filter(([, v]) => v)
               .map(([label, value]) => (
@@ -154,7 +167,7 @@ export function SoftwareRecord({
               ))}
           </dl>
           <div className="sw-more-line">
-            {fieldNoteFor(r.id)&&<a href={fieldHref(r.id)}>查看工程实例</a>}
+            {example && <a href={fieldHref(r.id)}>查看工程实例{example.files?.length ? '与 ' + example.files.length + ' 份附件' : ''}</a>}
             <button onClick={read}>
               {r.starterWorkflow?.length ? '打开步骤与资料' : '打开完整档案'}
             </button>

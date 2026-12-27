@@ -12,12 +12,11 @@ export const matrixAccess = [
 ] as const satisfies ReadonlyArray<keyof typeof accessLabels>
 export const matrixDomains = directoryCategories.slice(1)
 export function countSoftwareMatrix(resources: Resource[]) {
-  return matrixDomains.map((domain) =>
-    matrixAccess.map(
-      (access) =>
-        resources.filter(
-          (r) => r.category === domain && resourceAccess(r) === access,
-        ).length,
-    ),
-  )
+  const counts = matrixDomains.map(() => matrixAccess.map((): number => 0))
+  for (const resource of resources) {
+    const row = matrixDomains.indexOf(resource.category)
+    const col = matrixAccess.indexOf(resourceAccess(resource))
+    if (row >= 0 && col >= 0) counts[row][col]++
+  }
+  return counts
 }

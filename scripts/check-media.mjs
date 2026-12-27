@@ -21,6 +21,7 @@ assert.ok(mediaFiles.length>0,'No media manifests found');
 const vehicleIds=new Set((await readJson('vehicles.json')).map(x=>x.id));
 const lessonIds=new Set((await readJson('learning.json')).map(x=>x.id));
 const missionLinks=await readJson('mission-media-links.json');
+const briefingRoutes=new Set((await readJson('briefings.json')).map(({id})=>'#/intelligence?read=briefing%2F'+id));
 const kinds=new Set(['实拍影像','官方示意','观测数据图','原理图解','生成概念']);
 const allIds=new Set(), allSources=new Set(), media=[];
 const promptRecords=[];
@@ -168,7 +169,7 @@ for(const filename of mediaFiles){
    const archive=['实拍影像','官方示意'].includes(row.kind);
    if(archive){
     assert.ok(row.vehicleIds?.length>0||row.missionIds?.length>0,'Archive image requires a vehicle or mission association');
-    if(row.missionIds) for(const id of row.missionIds) assert.ok(Object.hasOwn(missionLinks,id)&&/^#\/(?:research\?view=|resources\?task=|intelligence\?view=missions&mission=|lab\?experiment=)/.test(missionLinks[id].href),'Unknown mission association: '+id);
+    if(row.missionIds) for(const id of row.missionIds) assert.ok(Object.hasOwn(missionLinks,id)&&(briefingRoutes.has(missionLinks[id].href)||/^#\/(?:research\?view=|resources\?task=|intelligence\?view=missions&mission=|lab\?experiment=)/.test(missionLinks[id].href)),'Unknown mission association: '+id);
     https(row.sourceUrl,'sourceUrl');https(row.assetUrl,'assetUrl');https(row.rightsUrl,'rightsUrl');
     assert.equal(row.fit,'contain','Reviewed archive images preserve the full frame');
    } else if(row.kind==='观测数据图'){

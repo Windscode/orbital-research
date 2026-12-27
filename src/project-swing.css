@@ -63,11 +63,11 @@
 .sw-specimen-study figure img { width:100%; height:auto; display:block; }
 .sw-specimen-study figcaption { padding:7px 0; color:var(--pc-muted); font-size:12px; line-height:1.75; }
 .sw-specimen-study figcaption a { color:inherit; }
-.sw-specimens { display:grid; gap:14px; }
-.sw-specimens article { border-top:2px solid #819377; padding:9px 3px 0; }
-.sw-specimens h4,.sw-specimens p { font-size:13px; color:var(--pc-muted); line-height:1.75; margin:0; }
-.sw-specimens strong { display:block; font:500 27px/1.6 var(--pc-serif); }
-.sw-specimens small { font:500 12px/1.5 system-ui,sans-serif; }
+.swing-specimens { display:grid; gap:14px; }
+.swing-specimens article { border-top:2px solid #819377; padding:9px 3px 0; }
+.swing-specimens h4,.swing-specimens p { font-size:13px; color:var(--pc-muted); line-height:1.75; margin:0; }
+.swing-specimens strong { display:block; font:500 27px/1.6 var(--pc-serif); }
+.swing-specimens small { font:500 12px/1.5 system-ui,sans-serif; }
 .sw-source-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; }
 .sw-source-links a { display:flex; min-height:43px; align-items:center; justify-content:space-between; gap:12px; font-size:13px; color:var(--pc-ink); text-decoration:none; border-bottom:1px solid var(--pc-line); }
 .sw-source-links svg { flex-shrink:0; }
@@ -81,11 +81,11 @@
   .sw-result dl { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
 }
 @media(max-width:540px) {
-  .sw-source-links,.sw-specimens { grid-template-columns:minmax(0,1fr); }
-  .sw-specimens { gap:10px; }
-  .sw-specimens article { display:grid; grid-template-columns:1fr auto; column-gap:10px; align-items:center; }
-  .sw-specimens p { grid-column:1/-1; }
-  .sw-specimens strong { font-size:21px; }
+  .sw-source-links,.swing-specimens { grid-template-columns:minmax(0,1fr); }
+  .swing-specimens { gap:10px; }
+  .swing-specimens article { display:grid; grid-template-columns:1fr auto; column-gap:10px; align-items:center; }
+  .swing-specimens p { grid-column:1/-1; }
+  .swing-specimens strong { font-size:21px; }
   .sw-study table td,.sw-study table th { padding-inline:4px; }
   .sw-marker { font-size:11px; }
   .sw-result { padding:14px; }

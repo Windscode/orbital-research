@@ -5,47 +5,65 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "saturn-v",
-    "configuration": "Saturn V / Apollo · S-IC、S-II、S-IVB 三级发射组合",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Saturn V · Apollo 登月型三级组合 · 含逃逸塔",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重做三级长度关系、S-IVB 收径段与 Apollo 飞船组合体，去掉通用载荷整流罩。",
-      "一级五台 F-1、二级五台 J-2、三级单台 J-2 分别显示。",
-      "增加一级尾翼、外壳识别色块、波纹裙段、仪器环与三组内部贮箱。"
+      "按 NASA 图 2-3 的纵向站位重排三级、仪器环、飞船适配段、服务舱与逃逸塔。",
+      "按 144 in 出口直径展开五台 F-1，增加外侧发动机整流罩与四片尾翼。",
+      "用深色识别条纹标出级间与裙段，同时保留可独立观察的仪器环。"
     ],
     "features": [
       {
-        "title": "不同直径的三级",
-        "detail": "NASA 历史数据列出前两级约 10.1 m 直径、S-IVB 约 6.6 m。三级不再显示为等宽小圆柱。",
-        "partId": "stage-3",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "title": "从负站位换算高度",
+        "detail": "图 2-3 中 F-1 喷口位于 STA −115.36，一级上端位于 STA 1541。两站之差乘 0.0254，得到约 42.07 m。",
+        "partId": "stage-1",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
       },
       {
-        "title": "5 / 5 / 1 发动机",
-        "detail": "各级发动机数量分别为五、五、一。两组五机采用中央与外围分布，剖视与拆分可辨认二级发动机。",
+        "title": "尾部五个喷口与四个整流罩",
+        "detail": "NASA 喷管报告给出原型出口外径 144 in。中央喷口与外圈各自独立，四个外侧整流罩在上方与箭体相接。",
         "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19670030895/downloads/19670030895.pdf#page=6"
       },
       {
-        "title": "Apollo 飞船组合",
-        "detail": "顶端组织为登月舱适配段、服务舱、指令舱与逃逸系统，不采用现代通信卫星的圆钝整流罩。",
+        "title": "区分两处级间接头",
+        "detail": "从箭底量到约 42.07 m 是 S-IC 上端。第二级下部还有包围五台 J-2 的级间段，图中标出后续分离位置。",
+        "partId": "stage-2",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+      },
+      {
+        "title": "从 396 in 收到 260 in",
+        "detail": "第二级上端到第三级筒段有锥形过渡。仪器环沿用上部 260 in 的直径，在它上方才是飞船适配段。",
+        "partId": "stage-3",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+      },
+      {
+        "title": "服务舱、指令舱与逃逸塔",
+        "detail": "按图中 STA 3756.555 换算，服务舱顶部约在喷口以上 98.35 m。最后约 12 m 包含指令舱和发射逃逸系统。",
         "partId": "payload",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
-      },
-      {
-        "title": "仪器环",
-        "detail": "S-IVB 上方的窄环单独归入航电组件，帮助分辨火箭制导仪器单元与上方飞船。",
-        "partId": "avionics",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
       }
     ],
     "uncertainties": [
-      "黑白色块用于识别 Saturn V 谱系，不表示某一架 SA 序列号的精确涂装。",
-      "级间接头、共底、隔热层和贮箱长度是经过简化的显示几何，不能推导容积或质量。"
+      "STA 站位来自 NASA 阿波罗系列构型图，整箭高度取整至 110.6 m。喷管中心距、压筋和黑白条纹不按某个序列号逐件复原。",
+      "63 ft 含翼展宽取自 MSFC-MAN-503。同系列尺寸可供外形对照，载荷、质量分布与点火时序应使用指定任务的文件。"
     ],
     "sources": [
       {
-        "title": "NASA Historical Data Book Vol. II · Table 1-67",
-        "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v2.pdf"
+        "title": "NASA · MSFC-MAN-503，含尾翼最大展宽，第 13 页",
+        "url": "https://ntrs.nasa.gov/api/citations/19750063889/downloads/19750063889.pdf#page=13"
+      },
+      {
+        "title": "NASA · F-1 喷口原型尺寸，第 6 页和图 2、6",
+        "url": "https://ntrs.nasa.gov/api/citations/19670030895/downloads/19670030895.pdf#page=6"
+      },
+      {
+        "title": "NASA · Apollo 航天器坐标与级间站位，图 2-3",
+        "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+      },
+      {
+        "title": "NASA · Apollo 11 新闻资料，第 113 页分级参数",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Apollo_11.pdf#page=113"
       }
     ]
   },
@@ -53,9 +71,9 @@
     {
       "id": "payload",
       "name": "阿波罗载荷组合",
-      "description": "包含载人飞船与登月任务所需设备。",
+      "description": "飞船适配段上方依次为服务舱、指令舱与发射逃逸系统。整箭总高量到逃逸塔尖。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
     },
     {
       "id": "stage-1",
@@ -80,10 +98,10 @@
     },
     {
       "id": "engine",
-      "name": "一级发动机组",
-      "description": "展示五发动机布局，喷管细节简化。",
+      "name": "一级 F-1 发动机组",
+      "description": "中央一台 F-1，外围四台各有整流罩。单个原型喷口外径 144 in，约 3.66 m。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19670030895/downloads/19670030895.pdf#page=6"
     },
     {
       "id": "tank",
@@ -94,10 +112,10 @@
     },
     {
       "id": "avionics",
-      "name": "仪器舱",
-      "description": "承载制导、控制与测量设备。",
+      "name": "仪器环",
+      "description": "位于 S-IVB 和飞船适配段之间，NASA 资料给出的环高为 3 ft。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/Apollo_11.pdf#page=113"
     }
   ]
 }

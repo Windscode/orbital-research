@@ -1,0 +1,420 @@
+{
+  "dawn": {
+    "epochUtc": "2017-10-10T00:00:00Z",
+    "boresightSc": {
+      "FC1": [
+        -0.00106824321,
+        0.00027630372,
+        0.99999939126
+      ],
+      "FC2": [
+        -0.00301061842,
+        -0.00078601154,
+        0.99999515917
+      ],
+      "ST1": [
+        -0.86752834923,
+        0.49737955872,
+        -0.00285269239
+      ],
+      "ST2": [
+        -0.86395449929,
+        -0.50356775379,
+        -0.00146304596
+      ],
+      "HGA": [
+        0.99999989974,
+        -0.00021907949,
+        -0.00039054707
+      ],
+      "FT1": [
+        -0.74314482548,
+        0,
+        -0.66913060636
+      ],
+      "FT2": [
+        0.74314482548,
+        0,
+        -0.66913060636
+      ],
+      "FT3": [
+        0,
+        0,
+        -1.0
+      ],
+      "VIR_VIS_ZERO": [
+        0.00124999967,
+        -0.00149999826,
+        0.99999809375
+      ],
+      "VIR_IR_ZERO": [
+        0.00149999943,
+        -0.00074999909,
+        0.99999859375
+      ],
+      "GRAND": [
+        0,
+        0,
+        1.0
+      ]
+    },
+    "arrays": {
+      "+Y": {
+        "gimbalBusM": [
+          0,
+          0.635,
+          1.0833
+        ],
+        "cornersArrayM": [
+          [
+            -1.1836,
+            0.9296,
+            0
+          ],
+          [
+            -1.1836,
+            9.2329,
+            0
+          ],
+          [
+            1.1836,
+            9.2329,
+            0
+          ],
+          [
+            1.1836,
+            0.9296,
+            0
+          ]
+        ]
+      },
+      "-Y": {
+        "gimbalBusM": [
+          0,
+          -0.635,
+          1.0833
+        ],
+        "cornersArrayM": [
+          [
+            -1.1836,
+            0.9296,
+            0
+          ],
+          [
+            -1.1836,
+            9.2329,
+            0
+          ],
+          [
+            1.1836,
+            9.2329,
+            0
+          ],
+          [
+            1.1836,
+            0.9296,
+            0
+          ]
+        ]
+      }
+    },
+    "tipSpanM": 19.7358,
+    "hgaOuterPointM": [
+      1.2497,
+      0,
+      1.5545
+    ],
+    "vestaFC2": [
+      -0.0031780909,
+      -0.00087942706,
+      0.99999456316
+    ]
+  },
+  "osiris-rex": {
+    "epochUtc": "2020-10-20T21:49:48.852Z",
+    "boresightSc": {
+      "OCAMS_POLYCAM": [
+        -0.000210334,
+        0.00125952796,
+        0.99999918467
+      ],
+      "OCAMS_MAPCAM": [
+        0.00281741177,
+        0.00148936634,
+        0.99999492198
+      ],
+      "OCAMS_SAMCAM": [
+        0.001966554,
+        -0.16130483604,
+        0.98690267126
+      ],
+      "HGA": [
+        0.99999746239,
+        0.00087266263,
+        0.00207694032
+      ],
+      "SRC": [
+        -1.0,
+        0,
+        0
+      ]
+    },
+    "smrfFromComM": [
+      -0.011905,
+      -0.001935,
+      1.00293
+    ],
+    "pointsFromSmrfM": {
+      "PolyCam": [
+        -0.584,
+        0.838,
+        0.13
+      ],
+      "MapCam": [
+        -0.476,
+        1.092,
+        0.185
+      ],
+      "SamCam": [
+        0,
+        0.52,
+        0.097
+      ],
+      "hga": [
+        1.431,
+        0,
+        -0.343
+      ],
+      "NavCam1": [
+        -0.485,
+        -0.752,
+        0.185
+      ],
+      "NavCam2": [
+        -0.495,
+        -0.875,
+        0.189
+      ],
+      "OLA": [
+        0.2177,
+        -1.0509,
+        0.0324
+      ],
+      "OTES": [
+        -0.967,
+        0.638,
+        0.042
+      ],
+      "OVIRS": [
+        -1.304,
+        0.55,
+        -0.511
+      ],
+      "REXIS": [
+        0.203,
+        1.048,
+        0.145
+      ]
+    },
+    "wingFrames": {
+      "PY": {
+        "baseToSc": [
+          [
+            -1.0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.0
+          ],
+          [
+            0,
+            -1.0,
+            0
+          ]
+        ],
+        "spreadInboard": [
+          0,
+          -1.0,
+          0
+        ],
+        "spreadNormal": [
+          1.0,
+          0,
+          0
+        ]
+      },
+      "NY": {
+        "baseToSc": [
+          [
+            1.0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.0
+          ],
+          [
+            0,
+            1.0,
+            0
+          ]
+        ],
+        "spreadInboard": [
+          0,
+          1.0,
+          0
+        ],
+        "spreadNormal": [
+          1.0,
+          0,
+          0
+        ]
+      }
+    },
+    "nominalArmSc": {
+      "stowed": {
+        "anglesDeg": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          0,
+          0,
+          -1.0
+        ],
+        "fore": [
+          0,
+          0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0,
+          0
+        ]
+      },
+      "straight": {
+        "anglesDeg": [
+          90,
+          180,
+          90
+        ],
+        "upper": [
+          -1.0,
+          0,
+          0
+        ],
+        "fore": [
+          -1.0,
+          0,
+          0
+        ],
+        "normal": [
+          -1.0,
+          0,
+          0
+        ]
+      },
+      "sample": {
+        "anglesDeg": [
+          225,
+          225,
+          90
+        ],
+        "upper": [
+          0.70710678119,
+          0,
+          0.70710678119
+        ],
+        "fore": [
+          0,
+          0,
+          1.0
+        ],
+        "normal": [
+          0,
+          0,
+          1.0
+        ]
+      }
+    }
+  },
+  "kernels": [
+    {
+      "file": "naif0012.tls",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/lsk/naif0012.tls",
+      "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+    },
+    {
+      "file": "orx_v14.tf",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/fk/orx_v14.tf",
+      "sha256": "e0f4cde692701f1062c848bcac2920b3a6acde36b7be7af78e4ada17827b05b6"
+    },
+    {
+      "file": "orx_sclkscet_00093.tsc",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/sclk/orx_sclkscet_00093.tsc",
+      "sha256": "28caef0ad0133ebe084c8bf5ec887fbe1012a806b5acf4ee55035b9835d2551b"
+    },
+    {
+      "file": "orx_struct_v04.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/spk/orx_struct_v04.bsp",
+      "sha256": "513d3b5026c32f9e0a735a86d42d7b1e2f46afcb77a8c772cb8014aeda54946a"
+    },
+    {
+      "file": "orx_ocams_v07.ti",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/ik/orx_ocams_v07.ti",
+      "sha256": "af45bcedd6632f4858d21dc4e517278afc300fef182d78895e7469997c05fe98"
+    },
+    {
+      "file": "orx_struct_mapcam_v01.bc",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/ck/orx_struct_mapcam_v01.bc",
+      "sha256": "360fde63e861f6314a6a17d3854c54ed8c3949e0d968907fe14cfa74a71a7486"
+    },
+    {
+      "file": "orx_struct_polycam_v01.bc",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/ck/orx_struct_polycam_v01.bc",
+      "sha256": "848fb6a0f8e6f3ecfe1d0ea075cf15071528900d38183b7cfc8706f816fd2664"
+    },
+    {
+      "file": "dawn_v16.tf",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/fk/dawn_v16.tf",
+      "sha256": "4a83f0228d232d055a6489c83433612185e6b33ee56d44b3e0f935e362575485"
+    },
+    {
+      "file": "dawn_struct_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/spk/dawn_struct_v1.bsp",
+      "sha256": "80237cb3b90564314702e82f64585c37eec73e9f3c9abbdb4fb581aac41474a4"
+    },
+    {
+      "file": "DAWN_203_SCLKSCET.00091.tsc",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/sclk/DAWN_203_SCLKSCET.00091.tsc",
+      "sha256": "1098234dcc9a8712153b1e90c4764c21c32fcf09a0ec2dd681634642294114a0"
+    },
+    {
+      "file": "dawn_fc_v3.bc",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/ck/dawn_fc_v3.bc",
+      "sha256": "ed4293ae6f8e50cd2fe1a59b7ac580b414f28855b7e37de25b281fcbb6cd9571"
+    },
+    {
+      "file": "dawn_fc_v10.ti",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/ik/dawn_fc_v10.ti",
+      "sha256": "e655e5110d9b4ebaf72b59aaceeab74ace6767b9e8bbc1f278161b379885b94c"
+    },
+    {
+      "file": "dawn_grand_v00.ti",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/ik/dawn_grand_v00.ti",
+      "sha256": "a2b4b8d1f3b2bfff3305878475ee077ebe057c83799e8a073826baf610b4be1f"
+    },
+    {
+      "file": "dawn_vir_v05.ti",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/ik/dawn_vir_v05.ti",
+      "sha256": "575b49b02062e146c001d3a84fc89fa1fecb2366b78dd5e09f303ee8c060efa2"
+    }
+  ]
+}

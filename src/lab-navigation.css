@@ -1,0 +1,58 @@
+#main-content[data-section='lab']>.content-wrap.inner-page {
+  width:min(100% - 8vw,1500px);
+  max-width:none;
+  padding:20px 0 45px;
+  margin:auto;
+  color:var(--ink);
+}
+
+.lab-wayfinding,.lab-after,.lab-wayfinding a,.lab-wayfinding label,.lab-after a{
+  display:flex;align-items:center;gap:8px
+}
+.lab-wayfinding{
+ border-bottom:1px solid #b7c3ca;
+ gap:20px;
+ padding:0 0 15px;
+ margin:0 0 20px;
+}
+.lab-wayfinding a,.lab-after a{
+ color:#325671;
+ text-decoration:none;
+ font:600 15px/1.45 var(--text);
+ min-height:38px
+}
+.lab-wayfinding a:hover,.lab-after a:hover{color:var(--accent)}
+.lab-wayfinding svg,.lab-after svg{flex:none;width:17px;height:17px}
+.lab-wayfinding>span{
+ padding-left:20px;
+ border-left:1px solid #bac6cc;
+ color:#566774;
+ font:500 15px/1.5 var(--text)
+}
+.lab-wayfinding h1 {font:690 clamp(20px,1.6vw,25px)/1.25 var(--text);color:var(--ink);margin:0;letter-spacing:-.03em}
+.lab-wayfinding label {
+ position:relative;margin:0 0 0 auto;
+ border:1px solid #acbcc5;
+ padding:8px 13px;
+ color:#192f43;
+ font:590 14px/1.45 var(--text)
+}
+.lab-wayfinding label:hover {border-color:#273e51}
+.lab-wayfinding label:focus-within {outline:2px solid var(--accent);outline-offset:3px}
+.lab-wayfinding label span {white-space:nowrap;font-variant-numeric:tabular-nums}
+.lab-wayfinding select {opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer; font-size:16px}
+.lab-after{justify-content:space-between;border-top:1px solid #bfccd2;margin-top:40px;padding-top:18px}
+.lab-after span{font:500 13px var(--text);color:#556674}
+@media(max-width:760px){
+  #main-content[data-section='lab']>.content-wrap.inner-page{--page-inset:14px;width:100%;padding:14px var(--page-inset) 38px;box-sizing:border-box}
+  .lab-wayfinding{margin:0 0 14px;padding:0 0 11px;gap:12px}
+  .lab-wayfinding>span{display:none}
+  .lab-wayfinding h1{font-size:18px}
+  .lab-wayfinding label,.lab-wayfinding a{font-size:14px}
+  .lab-wayfinding label{padding:7px 10px}
+}
+@media(max-width:540px){
+  .lab-wayfinding h1 {position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+  .lab-after span{display:none}
+  .lab-after a{font-size:14px}
+}

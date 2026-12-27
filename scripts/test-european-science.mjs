@@ -57,27 +57,31 @@ close(
 )
 count('mars-express', 'MARSIS-20m-arm', 2)
 for (const m of pieces('mars-express', 'MARSIS-20m-arm'))
-  close(m.geometry.parameters.height / 0.24, 20)
+  close(m.geometry.parameters.height * m.parent.scale.y / 0.24, 20)
 const monopole = first('mars-express', 'MARSIS-7m-arm')
-close(monopole.geometry.parameters.height / 0.24, 7)
-close(norm(monopole).dot(norm(first('mars-express', 'HRSC-aperture'))), -1)
+close(monopole.geometry.parameters.height * monopole.parent.scale.y / 0.24, 7)
+// V09 nadir channel is 0.336° off +Zb, not parallel to the ideal axis.
+close(norm(monopole).dot(norm(first('mars-express', 'HRSC-aperture'))), -0.999982775, 1e-8)
 close(norm(monopole).dot(norm(first('mars-express', 'MARSIS-20m-arm'))), 0)
 count('mars-express', 'HRSC-line-detector', 9)
-close(extent(part('mars-express', 'solar')).x / 0.24, 12)
+close(extent(part('mars-express', 'solar')).x / 0.24, 11.98021)
 close(extent(part('venus-express', 'solar')).x / 0.55, 8)
 const large = first('venus-express', 'main-dish'),
   small = first('venus-express', 'secondary-dish')
 close(radius(large) / radius(small), 1.3 / 0.3)
-close(norm(large).dot(norm(small)), 0)
+// The mounting faces are perpendicular, while both nominal beams tilt 5° towards +Z.
+close(norm(large).dot(norm(small)), Math.cos(THREE.MathUtils.degToRad(170)))
 count('venus-express', 'VMC-channel', 4)
 count('venus-express', 'VIRTIS-channel', 2)
 count('gaia', 'sunshield-frame', 12)
-count('gaia', 'SiC-hexagonal-bench', 6)
+count('gaia', 'SiC-torus-section', 17)
 for (const [type, n] of Object.entries({ SM: 14, AF: 62, BP: 7, RP: 7, RVS: 12, WFS: 2, BAM: 2 }))
-  count('gaia', 'CCD-' + type, n)
-const [m1, m2] = pieces('gaia', 'Gaia-field-axis')
-const sightline = (m) => new THREE.Vector3(1, 0, 0).applyQuaternion(m.quaternion)
-close(THREE.MathUtils.radToDeg(sightline(m1).angleTo(sightline(m2))), 106.5)
+  assert.equal(first('gaia', 'CCD-' + type).geometry.attributes.position.count, 24 * n)
+// The actual entrance pupils are off-axis. Their lines of sight, not
+// the normals of the tilted concave surfaces, define the basic angle.
+const { gaiaPath } = loadTypeScript('src/gaia/relay.ts')
+const sightline = (n) => new THREE.Vector3(...gaiaPath(n).sight)
+close(THREE.MathUtils.radToDeg(sightline(1).angleTo(sightline(2))), 106.5)
 const shields = ['vg1', 'vg2', 'vg3'].map((id) => part('planck', id).children[0])
 assert.ok(
   shields[0].position.y < shields[1].position.y && shields[1].position.y < shields[2].position.y,
@@ -144,5 +148,5 @@ for (const built of allParts.values()) {
   built.materials.forEach((material) => material.dispose())
 }
 console.log(
-  'PASS: six European mission models and 40 source-linked assemblies, two Huygens diameters, MARSIS electrode axes and lengths, dual Express platforms and antennas, 106 Gaia detectors, two Planck reflectors, Herschel mirror construction and eight attributed images.',
+  'PASS: six European mission models with source-linked assemblies, two Huygens diameters, MARSIS electrode axes and lengths, dual Express platforms and antennas, 106 Gaia detectors, two Planck reflectors, Herschel mirror construction and eight attributed images.',
 )

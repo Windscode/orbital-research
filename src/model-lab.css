@@ -1,0 +1,145 @@
+@import './model-widgets.css';
+.model-modal:has(.mission-lab) {
+  overflow:auto; overflow-anchor:none; scrollbar-width:thin; scrollbar-color:#40566e #0e1826;
+  --mesh-bg:#0e1826; --mesh-pane:#142130; --mesh-line:#2c3c50;
+  --mesh-accent:#ff9e68; --mesh-type:#e7eff6; --mesh-note:#a5b8cf;
+  width:min(1490px,97vw); max-width:none; max-height:96dvh;
+  border-radius:10px; background:var(--mesh-bg); color:var(--mesh-type);
+}
+.model-modal:has(.mission-lab)>.modal-inner{display:block;height:auto;max-height:none;overflow:visible}
+.model-modal:has(.mission-lab) .reader-toolbar {
+  position:sticky;top:0;z-index:9;
+  background:var(--mesh-bg); border-bottom:1px solid var(--mesh-line);
+  color:var(--mesh-note); padding:5px 18px; min-height:40px;
+}
+.model-modal .reader-toolbar .icon-button{width:34px;height:34px;color:#d2deec}
+.model-explorer.mission-lab{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) clamp(296px,26vw,369px)}
+.mission-lab .model-main {min-width:0;background:var(--mesh-bg)}
+.mission-lab .model-canvas{position:relative}
+.mission-lab .model-canvas canvas{display:block;width:100%;height:100%;touch-action:none}
+.mission-lab .model-toolbar>div{flex:0 1 auto;align-items:center}
+.mission-lab .model-instruction{position:absolute;pointer-events:none;display:flex;align-items:center;gap:4px}
+.mission-lab .model-display-options{display:flex;flex-wrap:wrap;row-gap:4px;align-items:center}
+.mission-lab .model-sidebar .model-sidebar-actions .button{padding:8px 11px;min-height:33px}
+.mission-lab .model-sidebar-actions .model-manifest-link{padding:3px 0}
+
+.mesh-title{display:flex;justify-content:space-between;align-items:center;padding:19px 22px 13px;gap:13px}
+.mesh-title h2{font-size:clamp(21px,1.7vw,32px);line-height:1.3;letter-spacing:-.02em;color:white;margin:0}
+.mesh-title p{font-size:12px;line-height:1.65;color:var(--mesh-note);margin:4px 0 0}
+.mesh-title>span{font:12px var(--mono);white-space:nowrap;color:var(--mesh-note)}
+.mesh-title b{font-weight:400;color:var(--mesh-accent);padding:0 4px}
+.mesh-tour,.mesh-selection{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:0 22px 9px}
+.mesh-tour button,.mesh-selection button{background:#1b2a3b;border:1px solid #34465b;color:#d7e3ee;font-size:12px;padding:6px 11px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;min-height:32px}
+.mesh-tour button:hover,.mesh-selection button:hover{border-color:var(--mesh-accent);color:var(--mesh-accent)}
+.mesh-tour a{font-size:12px;color:var(--mesh-accent);margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.mission-lab .model-viewport{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--mesh-bg)}
+.mission-lab .model-viewport .model-canvas{height:clamp(275px,calc(96dvh - 343px),630px);min-height:0;width:100%;background:var(--mesh-bg);overflow:hidden;isolation:isolate}
+.mission-lab .model-viewport .model-canvas canvas{cursor:grab;display:block}
+.mission-lab .model-viewport .model-canvas canvas:active{cursor:grabbing}
+.mission-lab .model-viewport .model-view-presets{position:static;display:flex;gap:12px;align-items:center;padding:0 22px 6px;flex-wrap:wrap}
+.mission-lab .model-viewport .model-view-presets button{background:transparent;color:#b5c6d6;min-width:0;padding:6px 0;font-size:11px;border:0;border-radius:0;text-align:center}
+.mission-lab .model-view-presets button:hover{color:var(--mesh-accent);text-decoration:underline}
+.mission-lab .model-nameplate,.mission-lab .model-viewport .model-view-status{display:none}
+.mission-lab .model-viewport .model-instruction{bottom:13px;right:21px;left:auto;color:#9eb2c9;font-size:11px}
+.mission-lab .model-viewport .model-placeholder{position:absolute;inset:0 0 38px;background:#0b1729;gap:3px}
+.mission-lab .model-viewport .model-placeholder img{height:calc(100% - 55px);width:100%;object-fit:contain}
+.mission-lab .model-placeholder p{color:#c1d0dc}
+.mesh-markers{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.mesh-markers[hidden],.mesh-marker[hidden]{display:none}
+.mesh-marker{position:absolute;left:0;top:0;width:28px;height:28px;line-height:1;display:grid;place-items:center;pointer-events:auto;border-radius:50%;border:1.5px solid white;background:#111e2bdd;color:white;font:12px var(--mono);font-weight:650;box-shadow:0 1px 7px #0006;isolation:isolate;transition:background .15s,color .15s}
+.mesh-marker span{pointer-events:none;display:none;background:#111e2bf2;color:white;font:12px/1.45 var(--font-sans);position:absolute;left:33px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 9px;border-radius:4px;box-shadow:0 1px 9px #0004}
+.mesh-marker.right-half span{left:auto;right:33px}
+.mesh-marker:is(:hover,:focus-visible,[aria-pressed=true]){color:#0d1725;border-color:#ff9d66;background:#ffa36e;z-index:2}
+.mesh-marker:is(:hover,:focus-visible) span{display:block}
+.mesh-selection{border-top:1px solid var(--mesh-line);padding:9px 19px}
+.mesh-selection span{font-size:13px;color:var(--mesh-accent);margin-right:auto}
+.mission-lab .model-toolbar,.mission-lab .model-controls-v8,.mission-lab .model-side-tabs{background:var(--mesh-pane);border-color:var(--mesh-line)}
+.mission-lab .model-toolbar{padding:8px 14px}
+.mission-lab .model-toolbar button,.mission-lab .model-controls-v8 label,.mission-lab .model-controls-v8 button{font-size:12px;color:#c2d1e0}
+.mission-lab .model-toolbar button{min-height:34px}
+.mission-lab .model-toolbar button.active,.mission-lab .model-toolbar button:hover,.mission-lab .model-section-control button[aria-pressed=true]{background:#40312b;color:var(--mesh-accent);border-color:#805642}
+.mission-lab .model-controls-v8{gap:13px;padding:14px 20px}
+.mission-lab .model-controls-v8 input,.mission-lab .model-controls-v8 input[type=range]{accent-color:var(--mesh-accent)}
+.mission-lab .model-controls-v8 label{min-height:27px}
+.mission-lab .model-controls-v8 b,.mission-lab .model-controls-v8 span b{color:var(--mesh-accent)}
+.mission-lab .model-controls-v8 small,.mission-lab .model-disclaimer p{font-size:11px;line-height:1.65;color:#a0b4c8}
+.mission-lab .model-disclaimer{padding:13px 20px;background:var(--mesh-bg)}
+.mission-lab .model-sidebar{background:#111d2b;border-color:var(--mesh-line);max-height:max(610px,calc(96dvh - 42px));position:sticky;top:41px;align-self:start;height:100%}
+.mission-lab .model-side-tabs button{font-size:13px;color:#b3c4d5;padding:15px 6px}
+.mission-lab .model-side-tabs button[aria-selected=true]:after{background:var(--mesh-accent)}
+.mission-lab .mesh-parts{display:flex;flex-direction:column}
+.mission-lab .mesh-parts>*{flex-shrink:0}
+.mission-lab .mesh-parts .part-detail:not(.empty){order:-1;margin:12px 15px 4px;background:#1a2a3a;border-color:#34495e}
+.mission-lab .mesh-parts .part-detail h3{font-size:16px;line-height:1.5}
+.mission-lab .mesh-parts .part-detail p,.mission-lab .model-research-tab p{font-size:13px;line-height:1.68;color:#bdcdde}
+.mission-lab .mesh-parts .part-detail a,.mission-lab .mesh-parts .part-detail .eyebrow{color:var(--mesh-accent);font-size:12px}
+.mission-lab .model-sidebar-actions .agency-compare{display:flex;justify-content:center;align-items:center;color:#b6c9e1;font-size:12px;padding:2px 5px;gap:6px}
+.mission-lab .model-sidebar-actions .agency-compare:hover{color:var(--mesh-accent)}
+.model-modal:has(.mission-lab) .reader-toolbar>span{font-size:12px;letter-spacing:.04em;color:#b1c7dd}
+.model-modal:has(.mission-lab) .reader-toolbar>span svg{color:var(--mesh-accent)}
+.mission-lab .mesh-parts .model-part-row.selected{background:#3c302c}
+.mission-lab .mesh-parts .part-list .model-part-select{font-size:13px;padding:10px 7px;line-height:1.5}
+.mission-lab .part-list .model-part-select small,.mission-lab .part-list .model-part-select .mono{font-size:11px;color:#98adc3}
+.mission-lab .part-list .model-part-row.selected .model-part-select :is(span,.mono,small){color:#ffb38b}
+.mission-lab .mesh-parts .part-list .model-part-visibility{color:#a3b7cb;width:39px}
+.mission-lab .model-sidebar-actions{background:var(--mesh-pane);padding:11px 14px;border-color:var(--mesh-line)}
+.mission-lab .model-sidebar-actions .button{font-size:13px;min-height:35px;padding:8px}
+.mission-lab .model-sidebar-actions .button.primary{background:var(--mesh-accent);color:#0b1621;border-color:var(--mesh-accent)}
+.mission-lab .model-sidebar-actions small{font-size:11px;color:#a7bbce}
+.mission-lab .model-sidebar-actions .model-manifest-link{font-size:12px;color:#c2d4e4}
+@media(min-width:901px) and (max-height:800px){
+ .mesh-title{padding:12px 18px 8px}
+ .mesh-title h2{font-size:20px}
+ .mesh-tour{padding:0 18px 5px}
+ .mission-lab .model-controls-v8{padding:10px 17px;gap:12px;grid-template-columns:1fr 1.2fr}
+ .mission-lab .model-controls-v8 .model-display-options{display:flex;flex-wrap:wrap;gap:2px 12px}
+ .mission-lab .model-toolbar{padding:5px 11px}
+}
+@media(max-width:1100px){.mission-lab .model-viewport .model-instruction{display:none}}
+@media(max-width:900px){
+  .model-explorer.mission-lab{grid-template-columns:1fr}
+  .mission-lab .model-sidebar{width:100%;height:auto;position:static;max-height:none;border:0}
+  .mission-lab .mesh-parts,.mission-lab .model-side-content{max-height:none;overflow:visible}
+  .mission-lab .model-viewport .model-canvas{height:clamp(260px,50dvh,510px)}
+  .mission-lab .model-sidebar-actions .button{min-height:42px}
+  .mesh-title{padding:15px 16px 12px}
+  .mesh-tour,.mesh-selection,.mission-lab .model-viewport .model-view-presets{padding-left:15px;padding-right:15px}
+}
+@media(max-width:620px){
+  .model-modal:has(.mission-lab){border-radius:0;width:100%;max-height:100dvh}
+  .mission-lab .model-viewport .model-canvas{height:clamp(235px,39dvh,400px)}
+  .mesh-title>span{display:none}
+  .mesh-title h2{font-size:20px}
+  .mesh-title p{font-size:11px}
+  .mesh-tour button,.mesh-selection button{padding:4px 8px;min-height:34px}
+  .mesh-tour a{width:100%;margin:5px 0 0}
+  .mesh-selection span{width:100%;margin-bottom:2px}
+  .mission-lab .model-toolbar{gap:6px;padding:8px 12px}
+  .mission-lab .model-toolbar button{padding:7px;gap:4px}
+  .mission-lab .model-controls-v8{grid-template-columns:1fr;gap:5px;padding:13px 16px}
+  .mission-lab .model-display-options{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+  .mission-lab .model-viewport .model-view-presets{gap:0;justify-content:space-between}
+  .mission-lab .model-viewport .model-view-presets button{display:block;font-size:11px;min-height:35px}
+  .mission-lab .mesh-parts .part-list{grid-template-columns:1fr}
+  .mission-lab .mesh-parts .part-list .model-part-select>.mono{display:inline}
+  .mesh-marker span{max-width:111px;white-space:normal}
+}
+.mesh-phases button[aria-pressed=true]{background:#fae4d5;border-color:#fae4d5;color:#1d2937}
+@media(max-width:500px){.mission-lab .mesh-phases{display:grid;grid-template-columns:1fr 1fr}.mesh-phases a{grid-column:1/-1}}
+
+.mesh-leader {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  fill:none;stroke:#ffad74;stroke-width:1.45;stroke-linecap:round;
+  filter:drop-shadow(0 1px 1px #08111c) drop-shadow(0 -1px 1px #08111c88)
+}
+.mesh-markers.has-focus .mesh-marker[aria-pressed=false]:not(:hover,:focus-visible) {
+  opacity:.76;background:#0d1b2cca;border-color:#dae6f0ae
+}
+.mesh-marker[aria-pressed=true]:not(:focus-visible,:hover) span{display:none}
+.mesh-tour button:disabled{opacity:.52;cursor:not-allowed}
+
+
+.mesh-phases .dragon-hinge{display:flex;gap:9px;align-items:center;flex:1 0 210px;max-width:345px;padding-inline:8px;font:500 13px/1.5 var(--text);color:#e2edf7;grid-column:1/-1}
+.dragon-hinge input[type=range]{flex:1;min-width:68px;width:88px;min-height:32px;accent-color:#ffa978;margin:0}
+.dragon-hinge b{min-width:36px;color:#ffb27f;font:600 14px var(--mono);text-align:right}
+@media(max-width:600px){.mesh-phases .dragon-hinge{max-width:none;padding:0 3px}}

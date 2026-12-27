@@ -21,7 +21,7 @@ const temp=mkdtempSync(path.join(tmpdir(),'orbital-thermal-v14-'));
 try{
  for(const candidate of [p,{...p,conductance:5,busCapacity:2000,alpha:.8,epsilon:.2},{...p,conductance:.2,internalPower:10,alpha:.05,epsilon:.95}]){
   const r=solveThermal(candidate,5),packet=path.join(temp,'input.json');writeFileSync(packet,JSON.stringify(thermalPacket(candidate,5,r)));
-  const got=JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',['public/repro/thermal_cycle_reference.py',packet,'--step','0.5'],{encoding:'utf8'}));near(got.finalBus,r.finalBus,2e-5);near(got.finalRadiator,r.finalRadiator,2e-5);
+  const got=JSON.parse(execFileSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),['public/repro/thermal_cycle_reference.py',packet,'--step','0.5'],{encoding:'utf8'}));near(got.finalBus,r.finalBus,2e-5);near(got.finalRadiator,r.finalRadiator,2e-5);
  }
 }finally{assert.ok(path.resolve(temp).startsWith(path.resolve(tmpdir())+path.sep)&&path.basename(temp).startsWith('orbital-thermal-v14-'));rmSync(temp,{recursive:true,force:true});}
 console.log('PASS thermal cycle: event splitting, exact energy input, independent energy quadrature, steady and linear limits, step refinement, invalid inputs, 3 independent implicit-Python comparisons.');

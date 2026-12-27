@@ -1,13 +1,14 @@
 import { agencyCollection, type AgencyObject } from './agencyData'
 import european from '../research/esa-flight-collection-v25.json'
 import type { Vehicle } from './types'
+export type MissionVehicle = Pick<Vehicle,'id'|'name'|'family'|'type'|'country'|'year'|'organization'|'mission'>
 export type EuropeanEntry = (typeof european.entries)[number]
 export type FileMission = {
   id: string
   name: string
   field: string
   keywords: string
-  vehicle?: Vehicle
+  vehicle?: MissionVehicle
   nasa: AgencyObject[]
   esa: EuropeanEntry[]
 }
@@ -21,7 +22,7 @@ const scienceGroups: Record<string, string> = {
   月球与行星: '行星探测',
   行星与小天体: '行星探测',
 }
-const localField = (v: Vehicle) => {
+const localField = (v: MissionVehicle) => {
   if (['jwst', 'hubble', 'euclid'].includes(v.id) || v.family === '空间天文')
     return '空间天文'
   if (['parker-solar-probe', 'explorer-1'].includes(v.id)) return '日地空间'
@@ -41,7 +42,7 @@ export const sourceLabels = {
 }
 export const europeanCount = european.entries.length
 export const nasaCount = agencyCollection.entries.length
-export function missionIndex(vehicles: Vehicle[]) {
+export function missionIndex(vehicles: MissionVehicle[]) {
   const map = new Map<string, FileMission>()
   function ensure(id: string, name: string, field: string) {
     const previous = map.get(id)

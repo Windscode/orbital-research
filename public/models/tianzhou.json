@@ -5,40 +5,66 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "tianzhou",
-    "configuration": "天舟一号两舱构型；展开太阳翼与前端对接",
-    "reviewedOn": "2026-10-26",
+    "configuration": "天舟一号 · 2017 年独立飞行，货物舱在前，推进舱两侧展开太阳翼",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "重做较粗货物舱和较窄推进舱的长度关系",
-      "加入货架功能块、补加储罐与前端对接口"
+      "以任务综述的舱径、全长和翼展重建整体包络。",
+      "将货架、外壳、尾部喷管、补加贮箱、对接和测量设备分组，可单独隐藏查看。"
     ],
     "features": [
       {
-        "title": "两舱结构",
-        "detail": "货物舱与推进舱构成主体，总长 10.6 m、最大直径 3.35 m 的口径来自一号资料。",
+        "title": "用三条尺寸约束构型",
+        "detail": "总长和最大舱径约束舱体，横向另以展开宽度标定。模型纵轴正向指向对接面。",
         "partId": "payload",
-        "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+        "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
       },
       {
-        "title": "展开太阳翼",
-        "detail": "一号展开宽度约 14.9 m，模型突出翼展与舱体之间的尺度差异。",
+        "title": "每侧三段",
+        "detail": "天舟一号和天宫二号外观相近。先看翼板分段，再看对接口。",
         "partId": "solar",
-        "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794316/content.html"
       },
       {
-        "title": "推进剂补加功能",
-        "detail": "储罐分组提示补加任务；载货与补加接口的功能不能混成普通乘员舱。",
+        "title": "对接与通路",
+        "detail": "浮动断接器插合和分离对应两次不同的管路状态转换。",
+        "partId": "docking",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201706/t20170615_45090.html"
+      },
+      {
+        "title": "一次资源转移",
+        "detail": "第三次只给一组贮箱补加。总量约 250 kg，约三天包含检漏和状态恢复。",
         "partId": "tank",
-        "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+        "sourceUrl": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201709/t20170916_39731.html"
       }
     ],
     "uncertainties": [
-      "型号迭代后的货舱布局和有效装载能力不能直接继承一号数值。",
-      "储罐、货架及阀门系统是功能级示意，未还原真实容量与布置。"
+      "舱段分界和单板长宽参考公开图示估计。三段刚性翼板的分段有图示依据，电池片与格线没有一一对应关系。",
+      "贮箱与阀路只传达供方职责，工程图片没有给出可用于重建质心的安装坐标。"
     ],
     "sources": [
       {
-        "title": "CMSE · 天舟一号两舱布局及展开尺寸",
-        "url": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+        "title": "中国载人航天工程 · 《天舟一号飞行任务综述》印刷页 4–5",
+        "url": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
+      },
+      {
+        "title": "中国载人航天工程 · 首次在轨补加与双方职责",
+        "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201704/t20170428_39723.html"
+      },
+      {
+        "title": "中国载人航天工程 · 第二次在轨补加与后续绕飞计划",
+        "url": "https://www.cmse.gov.cn/xwzx/yzjz/201706/t20170615_45090.html"
+      },
+      {
+        "title": "中国载人航天工程 · 第三次补加的组数、数量和流程",
+        "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201709/t20170916_39731.html"
+      },
+      {
+        "title": "国家航天局 · 天舟一号参数和外形图",
+        "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794316/content.html"
+      },
+      {
+        "title": "光明网科普 · 后部发动机和刚性翼板示意的参考",
+        "url": "https://kepu.neamco.com/2017-04/20/content_24256023.htm"
       }
     ]
   },
@@ -46,44 +72,65 @@
     {
       "id": "payload",
       "name": "货物舱",
-      "description": "运输补给物资与应用载荷，舱内货架布局为示意。",
+      "description": "较粗的前舱容纳物资和试验设备。任务综述列出 10 项应用载荷，另有模拟货物。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
+    },
+    {
+      "id": "rack",
+      "name": "货包与通道",
+      "description": "剖开外壳可见留有中央通道的货架。格数、包装大小与绑带均为示意。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
     },
     {
       "id": "service",
       "name": "推进舱",
-      "description": "提供轨道机动与任务资源支持。",
+      "description": "尾部较细，两侧设太阳翼。供自身机动的推进资源和给目标飞行器的补加量应分别记账。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794316/content.html"
+    },
+    {
+      "id": "tank",
+      "name": "供方贮箱",
+      "description": "供方给贮箱增压并输送推进剂。图中容器不对应真实组数、箱容或充填状态。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201704/t20170428_39723.html"
+    },
+    {
+      "id": "propulsion",
+      "name": "尾部喷管",
+      "description": "主喷口参考型号图和科普报道描绘。姿控喷口只做局部示意，不复原整套发动机安装。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://kepu.neamco.com/2017-04/20/content_24256023.htm"
     },
     {
       "id": "solar",
       "name": "两侧太阳翼",
-      "description": "在独立及组合飞行阶段供电。",
+      "description": "公开展开宽度为 14.9 m。国家航天局所附图每侧可见三块板，格线为画法约定。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794316/content.html"
     },
     {
       "id": "docking",
-      "name": "主动对接机构",
-      "description": "与目标飞行器建立机械及资源连接。",
+      "name": "主动对接与补加接口",
+      "description": "前端主动对接。建立机械连接后，还要插合浮动断接器并对管路检漏。图中接头只标功能。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
-    },
-    {
-      "id": "tank",
-      "name": "补加与自身推进资源",
-      "description": "资源流转功能公开，内部管路和箱体布置为工程示意。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
     },
     {
       "id": "avionics",
-      "name": "交会测量与航电",
-      "description": "协调相对导航、通信与任务事件。",
+      "name": "相对测量设备",
+      "description": "微波雷达、激光雷达和光学成像设备服务于交会。视场、数量和孔位未经标定。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.cmse.gov.cn/xwzx/yzjz/201702/t20170214_45078.html"
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
+    },
+    {
+      "id": "antenna",
+      "name": "中继通信",
+      "description": "任务综述列出 Ka 和 S 波段终端，推进舱上方圆形反射面参考国家航天局的外形图。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/202004/W020200415633087927317.pdf#page=2"
     }
   ]
 }

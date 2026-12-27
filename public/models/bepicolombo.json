@@ -5,56 +5,131 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "bepicolombo",
-    "configuration": "2018 年发射至 2026 年 9 月 3 日 MTM 分离前的巡航组合体（MTM、MPO、MOSIF、Mio）",
-    "reviewedOn": "2026-12-02",
+    "configuration": "MTM 分离前的巡航组合体，可切换至水星入轨、两器分离后的 MPO 与独立 Mio",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "将单体探测器拆成四层任务组件",
-      "加入 MTM 长太阳翼、离子推进端面与 Mio 周围遮阳结构"
+      "从结构核还原 MPO 的三板角点、双探头、MTM 相机与正向翼尺寸。用同一时刻的姿态核定翼面与天线朝向。",
+      "将有顶盖的简化柱体改为开口 MOSIF，分别控制 Mio 和罩体所在的部件组。",
+      "增加相控阵天线、双探头磁强计、三台监视相机和四台离子推力器。"
     ],
     "features": [
       {
-        "title": "四层堆叠",
-        "detail": "自下向上是 MTM、MPO、MOSIF 与 Mio；MOSIF 不属于另一个独立轨道器。",
+        "title": "MTM 脱离后还靠什么供电",
+        "detail": "转移舱的两条长翼会一起离开。MPO 单侧还有一翼三板，比较巡航构型与入轨构型即可找到。",
+        "partId": "solar",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2019/02/BepiColombo_flexes_solar_array"
+      },
+      {
+        "title": "空罩也占据空间",
+        "detail": "12 月 9 日 Mio 分离。18 日 ESA 认为罩体仍在 MPO 上，仿真应分别记录这两处机械连接。",
+        "partId": "heatshield",
+        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+      },
+      {
+        "title": "远离飞行器本体",
+        "detail": "两只探头相隔约 80 cm。外部磁场与近场干扰对这段距离的敏感性不同。这里不反推实际污染场。",
+        "partId": "mpo-mag",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s11214-021-00822-x"
+      },
+      {
+        "title": "Mio 的高度从哪里量起",
+        "detail": "ESA 资料给本体高 1.1 m，JAXA 计入天线后为 2.4 m。可以在独立构型中查看天线支承和顶面之间的关系。",
         "partId": "payload",
-        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2017/04/BepiColombo_exploded_view"
+        "sourceUrl": "https://mio.isas.jaxa.jp/topics/uploads/2026/MMO_FACT_SHEET_260603.pdf"
       },
       {
-        "title": "电推进运输模块",
-        "detail": "MTM 在巡航阶段提供太阳电推进，不能将它的太阳翼归入 Mio 本体。",
-        "partId": "service",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Mercury_Transfer_Module"
-      },
-      {
-        "title": "不同轨道器",
-        "detail": "MPO 与 Mio 是功能与构型不同的科学航天器，巡航时组合运输。",
-        "partId": "body",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+        "title": "从哪个点量翼长",
+        "detail": "三块板的轴向长度均为 1.332 m，板间隙各 58 mm。加上首板前 1.0142 m 的支承距离，转轴至最外端的坐标差为 5.1262 m。",
+        "partId": "mpo-solar",
+        "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mpo_struct_v13.bsp"
       }
     ],
     "uncertainties": [
-      "11 月入水星轨道时已无 MTM。这个巡航模型保留分离前的部件位置，以便查看各层接口。",
-      "MOSIF 开口和 Mio 遮挡程度为观察而简化，未建立真实热辐射模型。"
+      "同为 1.8 m，JAXA 英文任务页写作对边距离，日文技术资料第 26 页写作外接圆直径。模型按日文资料，正八边形对边间距约 1.66 m。两种解释均保留。",
+      "太阳翼、天线方向来自 8 月 18 日的相对姿态。磁强计杆按标称展开。罩壁、散热片、仪器开口和舱壳为近似，不能据此判断接触、热流或链路余量。",
+      "独立 Mio 保留天线杆收拢的检查状态。示意支承与内部电子盒不用于惯量计算。",
+      "MTM 负向翼的外端结构点给出正向局部坐标。本站按正向翼长度反向布置该翼，保留两侧不同的实测转角。没有把不同参考点的形状核与结构核直接拼合。"
     ],
     "sources": [
       {
-        "title": "ESA · BepiColombo 组合体分解图",
-        "url": "https://www.esa.int/ESA_Multimedia/Images/2017/04/BepiColombo_exploded_view"
+        "title": "ESA · 组合体、MPO 和 Mio 尺寸表",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-factsheet"
       },
       {
-        "title": "ESA · Mercury Transfer Module",
+        "title": "ESA BR-335 · 原件第 5、7、11 页，巡航构型与装配照片",
+        "url": "https://sci.esa.int/documents/34795/36289/1567260321185-ESA_BR-335_BepiColombo.pdf"
+      },
+      {
+        "title": "ESA · 巡航组合体部件分解图",
+        "url": "https://www.esa.int/media/bepicolombo-exploded-view"
+      },
+      {
+        "title": "ESA · MTM 与三台监视相机",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Mercury_Transfer_Module"
       },
       {
-        "title": "ESA · BepiColombo 巡航组合体规格",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+        "title": "ESA · 转移舱的外侧四板与根部板",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2019/02/BepiColombo_flexes_solar_array"
       },
       {
-        "title": "ESA · 水星到达运行日志",
+        "title": "ESA · MPO 主体、单翼与 11 组实验",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Mercury_Planetary_Orbiter"
+      },
+      {
+        "title": "ESA · 定向散热器与钛制遮光片",
+        "url": "https://www.esa.int/articles/how-we-heat-proofed-esa-s-mercury-mission"
+      },
+      {
+        "title": "Space Science Reviews · BepiColombo 任务总览，第 9 页太阳翼",
+        "url": "https://link.springer.com/article/10.1007/s11214-021-00861-4"
+      },
+      {
+        "title": "MPO-MAG 仪器论文 · 双探头与间距",
+        "url": "https://link.springer.com/article/10.1007/s11214-021-00822-x"
+      },
+      {
+        "title": "JAXA · Mio 技术资料，第 25–26 页实物与尺寸",
+        "url": "https://mio.isas.jaxa.jp/topics/uploads/2026/MMO_FACT_SHEET_260603.pdf"
+      },
+      {
+        "title": "JAXA / ISAS · 英文版 Mio 尺寸与热设计",
+        "url": "https://mio.isas.jaxa.jp/en/mission/"
+      },
+      {
+        "title": "ESA · MTM 分离与离子推进",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-begins-mercury-arrival-with-mtm-separation-success"
+      },
+      {
+        "title": "ESA · 12 月 18 日 MOSIF 处置更新",
         "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
       },
       {
-        "title": "ESA · 11 月 23 日入轨结果",
-        "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+        "title": "ESA · MPO 与 Mio 分离及地面信号时间线",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+      },
+      {
+        "title": "JAXA · Mio 的分离与通信建立",
+        "url": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html"
+      },
+      {
+        "title": "ESA SPICE · 运行核清单 v434，12 月 26 日第 2 版",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/mk/bc_ops_v434_20261226_002.tm"
+      },
+      {
+        "title": "ESA SPICE · MPO 结构点 v13（BSP）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mpo_struct_v13.bsp"
+      },
+      {
+        "title": "ESA SPICE · MTM 结构点 v06（BSP）",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mtm_struct_v06.bsp"
+      },
+      {
+        "title": "ESA SPICE · MTM 坐标系定义 v12",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/fk/bc_mtm_v12.tf"
+      },
+      {
+        "title": "ESA SPICE · 部件形状核目录",
+        "url": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/dsk/"
       }
     ]
   },
@@ -62,44 +137,93 @@
     {
       "id": "body",
       "name": "MPO 行星轨道器",
-      "description": "承担水星表面与内部相关观测。",
+      "description": "主体约 2.4 × 2.2 × 1.7 m。转移模块分离后，MPO 负责组合体的推进与供电。剖视中的中央支承、隔板与电子盒只表示可用空间。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Mercury_Planetary_Orbiter"
+    },
+    {
+      "id": "mpo-solar",
+      "name": "MPO 单侧太阳翼",
+      "description": "一翼三板。结构核中，第三板远边距转轴 5.1262 m。ESA 简介的 7.5 m 未指明同一起止点。模型采用前一组角点，并按论文示意电池与反射片的排布。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mpo_struct_v13.bsp"
+    },
+    {
+      "id": "radiator",
+      "name": "MPO 定向散热器",
+      "description": "横向 3.7 m。钛翅片像百叶一样遮挡一部分来自水星表面的热辐射，同时向冷空散热。模型翅片角度与数量未用于热计算。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.esa.int/articles/how-we-heat-proofed-esa-s-mercury-mission"
+    },
+    {
+      "id": "antenna",
+      "name": "MPO 通信天线",
+      "description": "高增益反射面口径约 1 m。中增益喇叭随长杆摆动。两路指向取 2026 年 8 月 18 日 12 UTC 的姿态核，高增益天线支架的位置为近似。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/mk/bc_ops_v434_20261226_002.tm"
+    },
+    {
+      "id": "mpo-mag",
+      "name": "MPO-MAG 双探头",
+      "description": "以铰点为起点，两枚磁强计在伸杆轴上相距 0.80 m。利用内、外两点的差异可以检查来自航天器的干扰。伸杆方向取标称展开姿态。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mpo_struct_v13.bsp"
+    },
+    {
+      "id": "science",
+      "name": "MPO 载荷观察面",
+      "description": "MPO 有 11 组科学实验。选取 BELA、MIXS 等的参考点，将横向位置投至朝向水星的一面。开孔直径与视轴示意，不宜据此重建实际视场。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mpo_struct_v13.bsp"
+    },
+    {
+      "id": "heatshield",
+      "name": "MOSIF 遮阳罩与接口",
+      "description": "在巡航时保护 Mio。Mio 从上端开口脱出，罩体仍接在 MPO 上。16 日启动抛罩操作，18 日 ESA 综合观测判断它仍在位。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
     },
     {
       "id": "payload",
       "name": "Mio 磁层轨道器",
-      "description": "承担水星空间环境研究。",
+      "description": "八棱柱上半部为体装太阳电池，下半部的外表面反射热流。按日文资料用直径 1.8 m 的外接圆定比例。此处两根长杆和四根线天线均收拢，内部设备为示意。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      "sourceUrl": "https://mio.isas.jaxa.jp/topics/uploads/2026/MMO_FACT_SHEET_260603.pdf"
+    },
+    {
+      "id": "mio-antenna",
+      "name": "Mio 相控阵天线",
+      "description": "直径 0.8 m 的 X 波段高增益相控阵。顶置平面天线随自旋舱体一起转动。端面细点仅示阵面，不能按图统计辐射单元。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://sci.esa.int/documents/34795/36289/1567260321185-ESA_BR-335_BepiColombo.pdf"
     },
     {
       "id": "service",
       "name": "MTM 转移模块",
-      "description": "在巡航阶段提供运输支持。",
+      "description": "巡航期间位于组合体底部，2026 年 9 月 3 日脱离。转移舱为一体化运输段，不能留在水星入轨后的质量模型中。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-begins-mercury-arrival-with-mtm-separation-success"
     },
     {
       "id": "solar",
-      "name": "转移模块太阳翼",
-      "description": "为巡航组合体提供能源。",
+      "name": "MTM 双侧太阳翼",
+      "description": "两翼共十板。按正向翼角点间距对称画出约 30.13 m 的跨度，板缝等分。BR-335 手册另载 30.4 m。负向翼的结构角点与形状核方向存在差异。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
-    },
-    {
-      "id": "heatshield",
-      "name": "遮热与接口结构",
-      "description": "在巡航阶段保护相关科学轨道器。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mtm_struct_v06.bsp"
     },
     {
       "id": "propulsion",
-      "name": "巡航推进系统",
-      "description": "支持长途转移，展示为功能单元。",
+      "name": "MTM 电推进舱",
+      "description": "四个离子推力器沿底部排列。数量指安装数量。栅极与支架形状经过简化，未推算实际工作组合。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-begins-mercury-arrival-with-mtm-separation-success"
+    },
+    {
+      "id": "mcam",
+      "name": "MTM 监视相机",
+      "description": "三台黑白监视相机的位置取自结构核，光轴按 MTM 坐标定义，外壳尺寸放大示意。两台相互靠近，第三台位于另一侧。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/spk/bc_mtm_struct_v06.bsp"
     }
   ]
 }

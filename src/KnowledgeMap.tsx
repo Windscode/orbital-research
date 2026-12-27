@@ -6,6 +6,7 @@ import {
   Compass,
   List,
   Network,
+  Route,
   Search,
   X,
 } from 'lucide-react'
@@ -18,6 +19,7 @@ import {
   relationNames,
 } from './graphLayout'
 import type { Relation } from './graphLayout'
+import ConceptPaths, {type PathSelection} from './ConceptPathFinder'
 import AtlasChart from './AtlasChart'
 import ConceptSky from './ConceptSky'
 import './knowledge-atlas.css'
@@ -32,7 +34,7 @@ type Props = {
   completed: string[]
 }
 const paramsNow = () => new URLSearchParams(location.hash.split('?')[1])
-type Selection = {
+type Selection = PathSelection & {
   domain?: string | null
   node?: string | null
   pair?: string | null
@@ -50,6 +52,7 @@ export function atlasAddress(update: Selection) {
     if (value) p.set(key, value)
     else p.delete(key)
   }
+  if(p.get('display')!=='route') for(const key of ['from','to','walk','via'])p.delete(key)
   return '#/knowledge?' + p.toString()
 }
 export default function KnowledgeMap({
@@ -106,6 +109,7 @@ export default function KnowledgeMap({
   const activePair = allPairs.find(
     (p) => p.a + '/' + p.b === params.get('pair'),
   )
+  const tracing = params.get('display') === 'route'
   const list = params.get('display') === 'list'
   const chord = params.get('display') === 'chord'
   const prereqs = useMemo(
@@ -154,11 +158,15 @@ export default function KnowledgeMap({
   const name = (id: string) =>
     graph.domains.find((d) => d.id === id)?.label || id
   const visit = (updates: Selection) => {
-    const url = atlasAddress(updates)
+    const url = atlasAddress(tracing&&updates.display===undefined?{display:null,...updates}:updates)
     setQuery('')
     setSearchOpen(false)
     if (location.hash !== url) location.hash = url
   }
+  const trace = (selection:PathSelection = {})=>visit({
+    display:'route',node:null,pair:null,path:null,domain:null,relation:null,
+    from:selected?.id,to:null,walk:null,via:null,...selection
+  })
   const chooseDomain = (id: string) =>
     visit({ domain: id, node: null, pair: null, path: null })
   const chooseNode = (id: string) =>
@@ -175,11 +183,12 @@ export default function KnowledgeMap({
         <nav className="ka-crumbs" aria-label="图谱层级">
           <button
             onClick={home}
-            aria-current={!domain && !path && !activePair ? 'page' : undefined}
+            aria-current={!domain && !path && !activePair && !tracing ? 'page' : undefined}
           >
             <Compass size={16} />
             全域图
           </button>
+          {tracing&&<><ChevronRight size={13}/><strong>关系寻径</strong></>}
           {path && (
             <>
               <ChevronRight size={13} />
@@ -262,10 +271,11 @@ export default function KnowledgeMap({
           )}
         </div>
         <div className="ka-view-toggle" role="group" aria-label="图谱显示方式">
-          <button aria-pressed={!list && !chord} onClick={() => visit({ display: null })}>
+          <button aria-pressed={!list && !chord && !tracing} onClick={() => visit({ display: null })}>
             <Compass size={15} /> 概念星图
           </button>
           <button aria-pressed={chord} onClick={() => visit({ display: 'chord' })}><Network size={15}/> 学科弦图</button>
+          <button aria-pressed={tracing} onClick={()=>{if(!tracing)trace()}}><Route size={15}/> 关系寻径</button>
           <button
             aria-pressed={list}
             onClick={() => visit({ display: 'list' })}
@@ -275,7 +285,7 @@ export default function KnowledgeMap({
           </button>
         </div>
       </div>
-      <div className="ka-surface">
+      {tracing?<ConceptPaths graph={graph} params={params} byLesson={byLesson} completed={completed} onRead={onRead} onPick={trace} onNode={chooseNode}/>:<div className="ka-surface">
         <div className="ka-chart-area">
           {list ? (
             <div className="ka-list-mode">
@@ -357,6 +367,7 @@ export default function KnowledgeMap({
                 <BookOpen size={16} />
                 阅读完整笔记
               </button>
+              <button className="ka-trace" onClick={()=>trace()}><Route size={15}/>从这里查找关联路径</button>
               {prereqs.length > 0 && (
                 <details className="ka-pre" key={lesson.id}>
                   <summary>
@@ -488,11 +499,6 @@ export default function KnowledgeMap({
             </>
           ) : (
             <>
-              {!chord && <button className="sky-field-entry" onClick={()=>chooseNode('event-time-reconstruction')}>
-                <img src={assetUrl('/images/editorial-v23/goldstone-dss14.webp')} alt="金石深空站的 DSS-14 天线 · NASA/JPL-Caltech"/>
-                <span>从一条无线电记录读起</span><strong>事件与接收时刻</strong>
-              </button>}
-              {!chord&&<nav className="ka-evidence" aria-label="从观测资料进入知识路径">{[{id:'saturn-receiver',title:'从天线到环缝',note:'卡西尼 RSS',img:'/images/saturn-v25/sweep.webp'},{id:'m67-catalogues',title:'从天区到源编号',note:'Gaia DR3 / DR4',img:'/images/software-v25/m67-field.webp'}].map(p=><a key={p.id} href={atlasAddress({path:p.id,domain:null,node:null,pair:null})}><img src={assetUrl(p.img)} alt=""/><span><small>{p.note}</small><strong>{p.title}</strong></span><em>↗</em></a>)}</nav>}
               <div className="ka-kicker">
                 <Network size={15} />
                 学科分布
@@ -538,10 +544,15 @@ export default function KnowledgeMap({
                   ))}
                 </select>
               </label>
+              {!chord&&<nav className="ka-evidence" aria-label="从观测资料进入知识路径">{[
+                {id:'shadow-and-storage',title:'阴影段如何供电',note:'LRO · 重建轨道',img:'/images/lro/globe-688.webp'},
+                {id:'saturn-receiver',title:'从天线到环缝',note:'卡西尼 RSS',img:'/images/saturn-v25/sweep.webp'},
+                {id:'m67-catalogues',title:'从天区到源编号',note:'Gaia DR3 / DR4',img:'/images/software-v25/m67-field.webp'}
+              ].map(p=><a key={p.id} href={atlasAddress({path:p.id,domain:null,node:null,pair:null})}><img src={assetUrl(p.img)} alt=""/><span><small>{p.note}</small><strong>{p.title}</strong></span><em>↗</em></a>)}</nav>}
             </>
           )}
         </aside>
-      </div>
+      </div>}
       <div className="ka-route-shelf" id="atlas-routes">
         <Compass size={21} />
         <div>

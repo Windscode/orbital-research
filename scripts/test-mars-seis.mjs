@@ -58,6 +58,13 @@ for(const [axis,trace] of Object.entries(traces)){
 assert.equal(Object.values(traces).reduce((n,t)=>n+t.recordCount,0),195);
 assert.deepEqual(report.picks.map(p=>[p.phase,p.utc,p.upper_seconds,p.channel]),[['P','2019-05-23T02:22:59.069095Z',1,'BHZ'],['S','2019-05-23T02:25:53.764513Z',2,'BHZ']]);
 assert.ok(quake.toString().includes('<preferredOriginID>'+report.preferred_origin+'</preferredOriginID>'));
+const catalogPicks=quake.toString().match(/<pick\b[^>]*>[\s\S]*?<\/pick>/g);
+for(const pick of report.picks){
+ const match=catalogPicks.find(entry=>entry.includes('<value>'+pick.utc+'</value>'));
+ assert.ok(match?.includes('<phaseHint>'+pick.phase+'</phaseHint>'));
+ assert.ok(match.includes('<evaluationMode>manual</evaluationMode>'));
+ assert.ok(match.includes('stationCode="ELYSE"')&&match.includes('channelCode="BHZ"'));
+}
 assert.ok(quake.toString().match(/<phaseHint>P<\/phaseHint>/g).length>1,'catalogue contains alternate picks');
 const corrupt=Buffer.from(original);
 corrupt.writeInt32BE(45,corrupt.readUInt16BE(44)+8);

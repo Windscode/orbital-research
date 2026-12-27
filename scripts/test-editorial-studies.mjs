@@ -11,7 +11,24 @@ for(const key of ['context','questions','instruments','supportingInvestigations'
  if(entry.vehicleId)assert.ok(vehicleIds.has(entry.vehicleId));
 }
 for(const e of mission.timeline){assert.ok(['completed','planned','planned-baseline'].includes(e.status));if(e.status==='completed')assert.ok(e.date<=mission.reviewedOn,'Future event incorrectly completed');}
-assert.equal(mission.timeline.find(e=>e.id==='earth').status,'planned');
+const earth=mission.timeline.find(e=>e.id==='earth');
+assert.equal(earth.status,'completed');
+assert.equal(earth.date,'2026-12-03');
+assert.equal(earth.datePrecision,'day');
+assert.ok(earth.sourceIds.includes('earth-completed'));
+assert.ok(!earth.sourceIds.includes('schedule-conflict'));
+const completion=mission.sources.find(s=>s.id==='earth-completed');
+assert.ok(completion.url.includes('/2026/12/03/'));
+assert.ok(completion.accessedOn>=earth.date);
+const estFlyby=new Date('2026-12-03T15:14:00-05:00');
+assert.ok(earth.detail.includes(estFlyby.toISOString().slice(11,16)+' UTC'));
+assert.ok(earth.detail.includes('3,228 km'));
+for(const [id,plate] of [['earth-infrared','PIA26821'],['earth-tracker','PIA26822']]){
+ assert.ok(earth.sourceIds.includes(id));
+ assert.ok(mission.sources.find(s=>s.id===id).title.includes(plate));
+}
+assert.equal(mission.maintenance.earthFlybyReview.previousStatus,'planned');
+assert.ok(mission.maintenance.earthFlybyReview.previousReview<earth.date);
 assert.equal(mission.timeline.find(e=>e.id==='jupiter').status,'planned');
 for(const m of media){assert.deepEqual(m.missionIds,['europa-clipper']);assert.equal(m.fit,'contain');assert.ok(m.sourceUrl.startsWith('https://'));assert.ok(!m.vehicleIds?.includes('europa-clipper'),'No unbuilt model association');}
 assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);

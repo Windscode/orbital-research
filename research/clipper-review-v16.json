@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "europa-clipper-mission-study",
   "title": "Europa Clipper：从冰壳表面追问地下海洋",
-  "reviewedOn": "2026-11-11",
+  "reviewedOn": "2026-12-26",
   "scope": "面向网站任务专题的资料包；基于本轮已打开的 NASA、JPL、ESA、PDS 和 NAIF 页面。不是任务实测结果、飞行操作程序或工程 CAD。",
-  "status": "行星际巡航；已完成火星飞掠，地球借力与木星科学探测仍为计划",
+  "status": "探测器已完成火星和地球两次借力，正飞往木星。进入木星轨道和飞掠木卫二仍属计划",
   "summary": "Europa Clipper 将研究木卫二是否具备适居条件：液态水在哪里，表面与内部能够交换哪些物质，又有哪些可利用的能量。九种仪器与无线电科学研究分别提供结构、成分和环境证据。",
   "factPolicy": {
     "fact": "官方页面直接记载的设计、已发生事件或资料可用性。",
@@ -357,14 +357,15 @@
     },
     {
       "id": "earth",
-      "date": "2026-12",
-      "datePrecision": "month",
-      "status": "planned",
-      "title": "返回地球附近借力",
-      "detail": "截至核查日尚未发生。NASA 当前任务页写 2026-12-03；另一官方活动清单仍列 12-01，故专题时间轴保留月份并把具体日期作为待临近复核项。",
+      "date": "2026-12-03",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "借地球引力加速，演练红外扫描",
+      "detail": "20:14 UTC，探测器从地球上空约 3,228 km 处飞过。E-THEMIS 扫描地球，把数十帧热红外图像拼成约 25 km/像素的图版。另一幅新月形地球影像由星敏感器曝光 2 秒取得，约 620 km/像素。这两幅图记录了不同设备在同一次飞掠中的观测，不能用来估计木卫二表面的成像分辨率。",
       "sourceIds": [
-        "mission-current",
-        "schedule-conflict"
+        "earth-completed",
+        "earth-infrared",
+        "earth-tracker"
       ]
     },
     {
@@ -534,8 +535,16 @@
     }
   ],
   "maintenance": {
+    "earthFlybyReview": {
+      "previousReview": "2026-11-11",
+      "previousStatus": "planned",
+      "previousPrecision": "month",
+      "scheduleConflict": "11 月核查时，NASA 任务页列 12 月 3 日，NSSDC 活动清单的检索摘要列 12 月 1 日。原时间轴只列 2026-12。",
+      "resolvedOn": "2026-12-26",
+      "resolution": "采用事后公告。12 月 3 日 15:14 EST 换算为当日 20:14 UTC。两幅地球图版均于 12 月 9 日入册，采集于 12 月 3 日。其余资料保留各自查阅日期。"
+    },
     "nextChecks": [
-      "2026 年地球借力前后，先查 NASA 当前任务页和有日期的完成公告，再更新 planned/completed；保留计划日期变更。",
+      "核对抵达木星的计划窗口与后续任务公告。入轨和木卫二科学飞掠分别按有日期的事后记录更新。",
       "数据入口按 instrument、collection、processing level 和 acquisition time 检查，避免把归档出版年当观测年。",
       "科学新闻保留原始论文、数据产品与仪器名称；区分检测、解释、候选信号和任务目标。",
       "SPICE 展示使用明确选定的核文件及覆盖期，不依赖目录文件数量或最新文件名自动判断科学真实性。"
@@ -568,9 +577,33 @@
       "id": "mission-current",
       "title": "NASA · Europa Clipper 当前任务页",
       "url": "https://science.nasa.gov/mission/europa-clipper/",
-      "accessedOn": "2026-11-11",
+      "accessedOn": "2026-12-26",
       "verification": "page-read",
-      "supports": "发射已完成、任务目的、当前计划与地球借力日期；动态页面需持续复核。"
+      "supports": "任务目的、地球飞掠已完成、计划于 2030 年 4 月抵达木星。"
+    },
+    {
+      "id": "earth-completed",
+      "title": "NASA · 地球借力完成公告",
+      "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/",
+      "accessedOn": "2026-12-26",
+      "verification": "page-read",
+      "supports": "2026-12-03 15:14 EST 飞越地球，高度 3,228 km，任务组利用这次飞掠校准科学仪器。"
+    },
+    {
+      "id": "earth-infrared",
+      "title": "NASA · E-THEMIS 热红外图 PIA26821",
+      "url": "https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-earth-in-infrared-during-flyby/",
+      "accessedOn": "2026-12-26",
+      "verification": "page-read",
+      "supports": "地球引力借力增速，E-THEMIS 以数十帧扫描合成地球图像，约 25 km/像素。"
+    },
+    {
+      "id": "earth-tracker",
+      "title": "NASA · 星敏感器影像 PIA26822",
+      "url": "https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-crescent-earth/",
+      "accessedOn": "2026-12-26",
+      "verification": "page-read",
+      "supports": "新月形地球来自一台星敏感器，曝光 2 秒，约 620 km/像素。"
     },
     {
       "id": "tour",
@@ -690,7 +723,7 @@
       "url": "https://nssdc.gsfc.nasa.gov/planetary/upcoming.html",
       "accessedOn": "2026-11-11",
       "verification": "search-result-conflict-only",
-      "supports": "搜索结果显示地球飞掠 2026-12-01，与当前任务页 12-03 不一致；仅作日期冲突记录。"
+      "supports": "2026-11-11 看到的检索摘要曾列 2026-12-01，保留为历史冲突记录。实际日期见 earth-completed。"
     },
     {
       "id": "esa-complement",

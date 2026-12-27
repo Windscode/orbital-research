@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { intelligenceSources, sourceRoles } from './intelligenceLibrary'
+import { readClock } from './journalDates'
 const sourceTypes = new Set(intelligenceSources.map((s) => s.type))
 const regions = new Set(intelligenceSources.flatMap((s) => s.region))
 const views = ['briefings', 'missions', 'sources', 'maintenance']
@@ -14,7 +15,7 @@ function fromHash() {
     role: Object.hasOwn(sourceRoles, p.get('role') || '') ? p.get('role')! : '',
     watch: p.get('watch') === '1',
     source: p.get('source') || '',
-    order: p.get('order') === 'checked' ? 'checked' : 'published',
+    order: readClock(p.get('order')),
     period: /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(p.get('period') || '')
       ? p.get('period')!
       : '',
@@ -29,7 +30,7 @@ const defaults = {
   role: '',
   watch: false,
   source: '',
-  order: 'published',
+  order: readClock('published'),
   period: '',
 }
 export function useIntelligenceDeskRoute() {
@@ -53,6 +54,13 @@ export function useIntelligenceDeskRoute() {
     for (const [key, value] of Object.entries(next)) {
       if (value !== defaults[key as keyof typeof defaults])
         p.set(key, key === 'watch' ? '1' : String(value))
+    }
+    if(!reset && next.view==='briefings'){
+      const current=new URLSearchParams(location.hash.split('?')[1])
+      for(const field of ['sequence','observation','channel']){
+        const value=current.get(field)
+        if(value)p.set(field,value)
+      }
     }
     const hash = '#/intelligence' + (p.size ? '?' + p : '')
     if (location.hash !== hash) {

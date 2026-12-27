@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Box, ChevronLeft, ChevronRight, BookOpen } from 'lucide-react'
-import type { Vehicle } from './types'
+import type { DirectoryVehicle as Vehicle } from './fleetDirectoryData'
 import { assetUrl } from './assetUrl'
 import './fleet-exhibit.css'
 
 type Props = {
   vehicles: Vehicle[]
   total: number
+  pending: boolean
+  failed: boolean
   region: string
   onRead: (v: Vehicle) => void
   onModel: (v: Vehicle) => void
@@ -14,6 +16,8 @@ type Props = {
 export default function FleetExhibit({
   vehicles,
   total,
+  pending,
+  failed,
   region,
   onModel,
   onRead,
@@ -30,16 +34,24 @@ export default function FleetExhibit({
     setPicked(vehicles[(i + delta + vehicles.length) % vehicles.length].id)
   }
   return (
-    <header className="fleet-exhibit">
+    <header className="fleet-exhibit" aria-busy={pending}>
       <div className="fleet-exhibit-copy">
-        <small>SPACEFLIGHT COLLECTION</small>
-        <h1>飞行器档案</h1>
-        <p>
-          从实物照片、公开参数到三维构型，按飞行年份查阅 {total}{' '}
-          个型号的结构与任务记录。
-        </p>
+        <small>
+          FLIGHT ARCHIVE　/　
+          {vehicles.length && !pending ? (
+            <>
+              {vehicles[0].year}{' '}
+              {vehicles[0].year !== vehicles[vehicles.length - 1].year &&
+                '— ' + vehicles[vehicles.length - 1].year}
+            </>
+          ) : (
+            '···'
+          )}
+        </small>
+        <h2>飞行器编年录</h2>
+        <p>按任务年代排列 {total} 个型号，可选三型对照尺寸、结构和构型依据。</p>
         <div className="fleet-exhibit-count">
-          <b>{vehicles.length}</b>
+          <b>{pending || failed ? '…' : vehicles.length}</b>
           <span>
             当前筛选型号
             <br />
@@ -57,8 +69,10 @@ export default function FleetExhibit({
             }
           >
             <img
-              alt={item.name + '档案模型的静态投影'}
-              src={assetUrl('/models/' + item.id + '.webp')}
+              width={900}
+              height={675}
+              alt={item.name + '的三维构型渲染'}
+              src={assetUrl('/images/fleet-v26/' + item.id + '.webp')}
             />
             <span>
               <Box size={14} /> 查看三维构型
@@ -107,7 +121,11 @@ export default function FleetExhibit({
         </div>
       ) : (
         <div className="fleet-no-match">
-          当前筛选没有匹配型号。可在下方调整地区、年代或关键词。
+          {pending
+            ? '正在读取筛选资料…'
+            : failed
+              ? '资料读取失败，可在下方重试。'
+              : '没有匹配的型号。可在下方调整地区、年代或关键词。'}
         </div>
       )}
     </header>

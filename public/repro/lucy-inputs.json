@@ -1,0 +1,482 @@
+[
+  {
+    "file": "lor_0752129407_03571_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129407_03571_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "e03b4a99d2fd42f44f8c8c9f154d16075f8089d125624677b117ef1695dc0ede"
+  },
+  {
+    "file": "lor_0752129407_03571_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129407_03571_00001_1x1_sci_04.xml",
+    "bytes": 71303,
+    "sha256": "b752516c34b129450c2875b4e884270d5a542383e1d1e5b3e9e7fbe336087426"
+  },
+  {
+    "file": "lor_0752129452_03580_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129452_03580_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "bd1a48a8c77c6d808d2dc28a19661651f268ab1acaf100c39d8ea3ab897083c1"
+  },
+  {
+    "file": "lor_0752129452_03580_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129452_03580_00001_1x1_sci_04.xml",
+    "bytes": 71299,
+    "sha256": "e13881c871b815389ed1e0f5427c94165804029b4bbad0295a2a21668f0700ff"
+  },
+  {
+    "file": "lor_0752129497_03589_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129497_03589_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "643eef33dcd838487b75e4ff81e1859cd3457a35fb84b21293ea87269081c070"
+  },
+  {
+    "file": "lor_0752129497_03589_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129497_03589_00001_1x1_sci_04.xml",
+    "bytes": 71304,
+    "sha256": "68049718d7c146a34e7861c84593c6fcbadff0f3b8412683ca88ce70b9cf97bb"
+  },
+  {
+    "file": "lor_0752129542_03598_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129542_03598_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "45db1ebffc1432727196e05e1f0a7ac0c464105fec421f3b7eba7e77b992b9ab"
+  },
+  {
+    "file": "lor_0752129542_03598_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129542_03598_00001_1x1_sci_04.xml",
+    "bytes": 71305,
+    "sha256": "58958c03f5f4f0b5de6f34df5af6610537fb972008f9f1c061339d8e001bcbde"
+  },
+  {
+    "file": "lor_0752129557_03601_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129557_03601_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "c96e39fd0efd2313a2753f9933ce1e8361fda740496eceeb465e9b13b9415339"
+  },
+  {
+    "file": "lor_0752129557_03601_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129557_03601_00001_1x1_sci_04.xml",
+    "bytes": 71301,
+    "sha256": "17a257a3b369d4d42c2a9b9ad94835c216eaf67a96675529b1a5655ec4772933"
+  },
+  {
+    "file": "lor_0752129572_03604_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129572_03604_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "7db5ad6fd720344b1a7fb35493fb59ad3734f328140009809669e38f38dd5637"
+  },
+  {
+    "file": "lor_0752129572_03604_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129572_03604_00001_1x1_sci_04.xml",
+    "bytes": 71309,
+    "sha256": "9cfa786a5d0fa03f0beea2409a5341c9aaa6e4d55afdf1c58550bf3194a27d33"
+  },
+  {
+    "file": "lor_0752129587_03607_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129587_03607_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "62d2fdcbf071200e1f899f34cf13911d14280565a31685dcce0ab5dbd02bb07f"
+  },
+  {
+    "file": "lor_0752129587_03607_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129587_03607_00001_1x1_sci_04.xml",
+    "bytes": 71307,
+    "sha256": "e1d4c13fcf2cc6d66af3278f706f4b864bd89f5da7ad0605512049e50de82eb9"
+  },
+  {
+    "file": "lor_0752129602_03610_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129602_03610_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "13299af8fa8acf8ad94eabd55b0296768a8939f56ad87989162c5fe266cde48a"
+  },
+  {
+    "file": "lor_0752129602_03610_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129602_03610_00001_1x1_sci_04.xml",
+    "bytes": 71310,
+    "sha256": "d30d3fe9bdaa30a9108566d3f72af38c56fb6cb6a11c9316aeab9909caa994d9"
+  },
+  {
+    "file": "lor_0752129617_03613_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129617_03613_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "4dddf20111f6bb45f52fe47444d7c3f33c2de3b218620bee007c56736e13b885"
+  },
+  {
+    "file": "lor_0752129617_03613_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129617_03613_00001_1x1_sci_04.xml",
+    "bytes": 71303,
+    "sha256": "de0e0516d68dc26d942b932a09bd5d60791234856e4c9730d2a92b6cee68a16f"
+  },
+  {
+    "file": "lor_0752129632_03616_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129632_03616_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "baa7d0b4518c0d8629d956cde852362dda8cfbfc8ade07b04596cd3d27907897"
+  },
+  {
+    "file": "lor_0752129632_03616_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129632_03616_00001_1x1_sci_04.xml",
+    "bytes": 71304,
+    "sha256": "5ecdebea90ab5ae5bb944c85fbdb48f2a717199273bed2fad55f745572a38975"
+  },
+  {
+    "file": "lor_0752129647_03619_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129647_03619_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "a1fddde8e549efb29e83710c724b1f663543f79198dc3237e7d94bc271dcd5fa"
+  },
+  {
+    "file": "lor_0752129647_03619_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129647_03619_00001_1x1_sci_04.xml",
+    "bytes": 71314,
+    "sha256": "9f434cbaa75728ef8d62a1bec7d02576fcef348d1b52782ab98e5716e4e1123b"
+  },
+  {
+    "file": "lor_0752129662_03622_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129662_03622_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "4316b82b7f58432a33a3741b03ee02518afc4bfbf7314c874d3e5cfce7c973a3"
+  },
+  {
+    "file": "lor_0752129662_03622_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129662_03622_00001_1x1_sci_04.xml",
+    "bytes": 71309,
+    "sha256": "3b3e23fae50504f07573eec2edd7dc1a69b0d0b97c196f1e0fa576221178d6eb"
+  },
+  {
+    "file": "lor_0752129677_03625_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129677_03625_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "6bbb473590e216172e8297a72607900b9fdc6d6164c46352f255c418396ee3f0"
+  },
+  {
+    "file": "lor_0752129677_03625_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129677_03625_00001_1x1_sci_04.xml",
+    "bytes": 71315,
+    "sha256": "6cb468552e79f63b5d5b79d6304315986685a30500054a3300879a223c3cd6ab"
+  },
+  {
+    "file": "lor_0752129692_03628_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129692_03628_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "4ad1055680a533c7e23dc6f4c355e1ac747e6d2679b340d5ad56af0a7ded056b"
+  },
+  {
+    "file": "lor_0752129692_03628_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129692_03628_00001_1x1_sci_04.xml",
+    "bytes": 71308,
+    "sha256": "75f9a0f087cd3f8957d1e53b8a17ef018ba3f2687cfd4ddb052a1d83e667992a"
+  },
+  {
+    "file": "lor_0752129707_03631_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129707_03631_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "efcb4da1a718761046e9a2bf5b64af5a68fcc625e9758fa8187e553fc02e025d"
+  },
+  {
+    "file": "lor_0752129707_03631_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129707_03631_00001_1x1_sci_04.xml",
+    "bytes": 71311,
+    "sha256": "3b1f184119982fd4e15e8daa73e37dc5250ec7383c3261185dfa9a6558d9c79e"
+  },
+  {
+    "file": "lor_0752129722_03634_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129722_03634_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "538295631450250311dafd3ea0e6a08f9d2bd8722b29e8d9e4abf12752fc795d"
+  },
+  {
+    "file": "lor_0752129722_03634_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129722_03634_00001_1x1_sci_04.xml",
+    "bytes": 71313,
+    "sha256": "6604e96e5bc8f9b7d1a26533b7a512e2e17597a5552f5b0bc89e1f190f7dbd12"
+  },
+  {
+    "file": "lor_0752129752_03640_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129752_03640_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "496f118f7ffcf28f68eaa762481219394d5df5b850a17ea20ccda4fbbd0eb940"
+  },
+  {
+    "file": "lor_0752129752_03640_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129752_03640_00001_1x1_sci_04.xml",
+    "bytes": 71316,
+    "sha256": "09b9eed126727f5ad8b6b59165f31c675646591d06b8dcdd945fba9e9e78e281"
+  },
+  {
+    "file": "lor_0752129797_03649_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129797_03649_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "5358adf6ee488b208f71c46d1ee123a5b3eb92b89ed9ab31f7bcbbd1ba4aff29"
+  },
+  {
+    "file": "lor_0752129797_03649_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129797_03649_00001_1x1_sci_04.xml",
+    "bytes": 71311,
+    "sha256": "3c46d2bf8855502c0c2dd19f52290ba7a2c68c30f799879e671e2d40a1d92626"
+  },
+  {
+    "file": "lor_0752129857_03661_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129857_03661_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "654141ea8201dcc03c9b41c0724c41fbea582164b0c848044cae057bbc371a2a"
+  },
+  {
+    "file": "lor_0752129857_03661_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129857_03661_00001_1x1_sci_04.xml",
+    "bytes": 71310,
+    "sha256": "16bbfb5ad5a24c3cb47ece266c944999b07f971093dd21e2cac468b2f4a3ad3d"
+  },
+  {
+    "file": "lor_0752129932_03676_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129932_03676_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "288cebf6962d6b361d363c586852617d0a36284fd45df04482ca9007d8994815"
+  },
+  {
+    "file": "lor_0752129932_03676_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129932_03676_00001_1x1_sci_04.xml",
+    "bytes": 71318,
+    "sha256": "85940d628321c1335a08ec375278e10b5da9ab252515a165cb52e262eee62c21"
+  },
+  {
+    "file": "lor_0752129947_03679_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129947_03679_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "68fef355fc41e3ee77159616f1cdcff03bdf3856ee01c32a71cbbed1e6dbb6db"
+  },
+  {
+    "file": "lor_0752129947_03679_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129947_03679_00001_1x1_sci_04.xml",
+    "bytes": 71313,
+    "sha256": "e9ab61f653e4c65ced047beb7ab2d95a877673314d2d2ad29fd0485ffef6acb7"
+  },
+  {
+    "file": "lor_0752129962_03682_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129962_03682_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "c7ff182631a9f2be7e200fa8afd4618c84c4c004ab5499ff1236986f4d8a1b0b"
+  },
+  {
+    "file": "lor_0752129962_03682_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129962_03682_00001_1x1_sci_04.xml",
+    "bytes": 71316,
+    "sha256": "0691ad39182d0b6da8fb411b5e3bb4db89a8cc420c7a9c730970d5b4c8ad14e9"
+  },
+  {
+    "file": "lor_0752129977_03685_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129977_03685_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "5c1dca1217cf5a6d417a3e69b70f6ae598b7bd722ec6fe9d22014de3521280bd"
+  },
+  {
+    "file": "lor_0752129977_03685_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129977_03685_00001_1x1_sci_04.xml",
+    "bytes": 71311,
+    "sha256": "7f161b4d18797a291c7793fa8a4a8435237df8b92e418581d31d495fed639e38"
+  },
+  {
+    "file": "lor_0752130022_03694_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752130022_03694_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "ae772daa5d432afa8f523c23a01bd3f7c560f6a22249ef6ad7ad4c2ede042e94"
+  },
+  {
+    "file": "lor_0752130022_03694_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752130022_03694_00001_1x1_sci_04.xml",
+    "bytes": 71315,
+    "sha256": "367398a8cda624542731ec116a7340e117f187ad12a9346826a98b0868f23462"
+  },
+  {
+    "file": "lor_0752129590_03608_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129590_03608_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "357ad47fd3000038a83114305fcdbb3be1dd0881f2ff4b355dbc6e9d8ee9d171"
+  },
+  {
+    "file": "lor_0752129590_03608_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129590_03608_00001_1x1_sci_04.xml",
+    "bytes": 71297,
+    "sha256": "7242eac9bc0c6d5d0646bc18621218e5286bda23e4bc911e79458b4d88db7cae"
+  },
+  {
+    "file": "lor_0752129593_03609_00001_1x1_sci_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129593_03609_00001_1x1_sci_04.fit",
+    "bytes": 10526400,
+    "sha256": "fa4d05825081d9b2346395ad25c1afe2fad978e2ddbffdbeeb94e9deefd99eb1"
+  },
+  {
+    "file": "lor_0752129593_03609_00001_1x1_sci_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_partially_processed/lor_0752129593_03609_00001_1x1_sci_04.xml",
+    "bytes": 71314,
+    "sha256": "73536cd7d7dfe9e8eb68d5f07bb22657db5e32102e1388aae759ba060844734e"
+  },
+  {
+    "file": "lor_0752129497_03589_00001_1x1_eng_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129497_03589_00001_1x1_eng_04.fit",
+    "bytes": 2151360,
+    "sha256": "618a64511c6b2632e5593923b0e8a50587b532e937924523d99f54cdadf69d22"
+  },
+  {
+    "file": "lor_0752129497_03589_00001_1x1_eng_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129497_03589_00001_1x1_eng_04.xml",
+    "bytes": 66745,
+    "sha256": "943bce5aa4bfe8f674c5f9c0ba30eaf70a67ef1bef9a234b4dbd02065f959875"
+  },
+  {
+    "file": "lor_0752129587_03607_00001_1x1_eng_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129587_03607_00001_1x1_eng_04.fit",
+    "bytes": 2151360,
+    "sha256": "40f4f963ebff1c997213217dc1b1a14fd7b2b306ddc7e87dc851b5a7d56776d0"
+  },
+  {
+    "file": "lor_0752129587_03607_00001_1x1_eng_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129587_03607_00001_1x1_eng_04.xml",
+    "bytes": 66748,
+    "sha256": "3819e246bcc56260e8e4e17897550d7594e7087d9f314dc2cffd8afdfe074552"
+  },
+  {
+    "file": "lor_0752129590_03608_00001_1x1_eng_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129590_03608_00001_1x1_eng_04.fit",
+    "bytes": 2151360,
+    "sha256": "e85ce4bb2b60eaad3d27668f09b15209ab99b4e0874dc368c76e638c9b265bf2"
+  },
+  {
+    "file": "lor_0752129590_03608_00001_1x1_eng_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129590_03608_00001_1x1_eng_04.xml",
+    "bytes": 66738,
+    "sha256": "89308a5e91184544cca46b6c2e34cff6cf8e679bb6e917e716d2473d53b626f1"
+  },
+  {
+    "file": "lor_0752129593_03609_00001_1x1_eng_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129593_03609_00001_1x1_eng_04.fit",
+    "bytes": 2151360,
+    "sha256": "d4287f7ec449e58a3d5fe3f5189d25bb21fe2a993dfbf155a8b07ce54cc377d8"
+  },
+  {
+    "file": "lor_0752129593_03609_00001_1x1_eng_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129593_03609_00001_1x1_eng_04.xml",
+    "bytes": 66755,
+    "sha256": "9526151d8ffe120bd78036b4c19db0736f1bcd49dde7bf8617e31022cbdc64e8"
+  },
+  {
+    "file": "lor_0752129617_03613_00001_1x1_eng_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129617_03613_00001_1x1_eng_04.fit",
+    "bytes": 2151360,
+    "sha256": "ca22abeef56695d168b2c605bcc0b8d95ab8f08c59aaf28c15b97b9c47b318ce"
+  },
+  {
+    "file": "lor_0752129617_03613_00001_1x1_eng_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129617_03613_00001_1x1_eng_04.xml",
+    "bytes": 66744,
+    "sha256": "bd82dd969f776e4defd8f8d4e95aeae62f307f25a9ac436276a12e75562aead8"
+  },
+  {
+    "file": "lor_0752129677_03625_00001_1x1_eng_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129677_03625_00001_1x1_eng_04.fit",
+    "bytes": 2151360,
+    "sha256": "8de68ac316f332d0326abdddd39b0c7a6bf53d16cf1f4bbbc7348c91ed5b395e"
+  },
+  {
+    "file": "lor_0752129677_03625_00001_1x1_eng_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129677_03625_00001_1x1_eng_04.xml",
+    "bytes": 66756,
+    "sha256": "b19680634be43c8c39f55096f231359182480b37201b71d8966799aa57a20ddb"
+  },
+  {
+    "file": "lor_0752129947_03679_00001_1x1_eng_04.fit",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129947_03679_00001_1x1_eng_04.fit",
+    "bytes": 2151360,
+    "sha256": "fc59b14a3b21124355c13a4baa9d268787049400399a08483b87bc7013e38bc8"
+  },
+  {
+    "file": "lor_0752129947_03679_00001_1x1_eng_04.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v3.0/data_dinkinesh_raw/lor_0752129947_03679_00001_1x1_eng_04.xml",
+    "bytes": 66754,
+    "sha256": "9c7ac6b89ebf2a5eca9efc0fffaf48233fe428a87aea4413fed13afd13ae5a2a"
+  },
+  {
+    "file": "dinky_flat_1x1.fits",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v2.0/calibration/dinky_flat_1x1.fits",
+    "bytes": 4210560,
+    "sha256": "ffad0e77b10a38d7a8d9f665d63d59b4b13a2e98d0d76cc679a2e3ecd0bb1bbd"
+  },
+  {
+    "file": "dinky_flat_1x1.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v2.0/calibration/dinky_flat_1x1.xml",
+    "bytes": 7991,
+    "sha256": "3d202bd584da6c7332801422faeae0805f14d510896024e12223629a43e660f1"
+  },
+  {
+    "file": "llorri_superbias_1x1.fits",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v2.0/calibration/llorri_superbias_1x1.fits",
+    "bytes": 4204800,
+    "sha256": "8d79ff9d4c4097a44ce54e15a4da31aab0507c1007a676d051b1bafd515f64bf"
+  },
+  {
+    "file": "llorri_superbias_1x1.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v2.0/calibration/llorri_superbias_1x1.xml",
+    "bytes": 6971,
+    "sha256": "95c7f83e778228359f1d40321dc09b672abd0913ca2190ddcc8bab75a8260b4a"
+  },
+  {
+    "file": "llorri_toffsets_1x1.txt",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v2.0/calibration/llorri_toffsets_1x1.txt",
+    "bytes": 18052,
+    "sha256": "717c671ea2989323edf90ad1d2529ad2af84c4dfcc4991d3941e9871571d39c1"
+  },
+  {
+    "file": "llorri_toffsets_1x1.xml",
+    "url": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri-v2.0/calibration/llorri_toffsets_1x1.xml",
+    "bytes": 5186,
+    "sha256": "19072792d91b408ff1163b3c6efd11e09e35729d51274f3ba2bbfcca857bef45"
+  },
+  {
+    "file": "lcy_230815_240201_240101_dinkinesh_reconstruction_final_v2.bsp",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/spk/lcy_230815_240201_240101_dinkinesh_reconstruction_final_v2.bsp",
+    "bytes": 72731648,
+    "sha256": "c2911c239dd031a2f9efeb7e2cfbaa3d13f66ac1164ada2978242f685b11f3dc"
+  },
+  {
+    "file": "lcy_sc_rel_231030_231106_v02.bc",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/ck/lcy_sc_rel_231030_231106_v02.bc",
+    "bytes": 42908672,
+    "sha256": "e5af12d15d9768e13c065b6125b047b5ed2abe55298be48ce970bed81d898a8b"
+  },
+  {
+    "file": "LUCY_SCLKSCET.00034.tsc",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/sclk/LUCY_SCLKSCET.00034.tsc",
+    "bytes": 12790,
+    "sha256": "98191cbfbc983297a1221f4240b51f47795eb1dd3b9d8113ea34b1dc1261b81b"
+  },
+  {
+    "file": "lucy_v11.tf",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/fk/lucy_v11.tf",
+    "bytes": 142786,
+    "sha256": "d041c6fd015d8059ba91901a1a554c2193b9a5c00e699feaa202a0e1703c346b"
+  },
+  {
+    "file": "lcy_lorri_v03.ti",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/ik/lcy_lorri_v03.ti",
+    "bytes": 26501,
+    "sha256": "e9f72897419fac8647a1c2a28ecfd2eb974382433aeceb133d6631438ccaf6a0"
+  },
+  {
+    "file": "lcy_ipp_rel_231030_231106_v02.bc",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/LUCY/kernels/ck/lcy_ipp_rel_231030_231106_v02.bc",
+    "bytes": 7411712,
+    "sha256": "6f6db1e6d87ab344aec6b0d1a93eaa567eda00eabd2258195f604f6d2a92dcc0"
+  },
+  {
+    "file": "de440s.bsp",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+    "bytes": 32726016,
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  {
+    "file": "naif0012.tls",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+    "bytes": 5257,
+    "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+  }
+]

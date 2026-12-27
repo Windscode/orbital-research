@@ -1,0 +1,108 @@
+#main-content[data-section='vehicles']>.vehicle-gallery-page{width:min(92%,1500px);max-width:none;padding:16px 0 56px;margin-inline:auto}
+.fleet-top,.fleet-nav,.fleet-nav>div{display:flex;gap:32px;align-items:center}
+.fleet-top{margin:0 0 20px;border-bottom:1px solid #bac6cb;justify-content:space-between;min-height:62px}
+.fleet-nav>div{gap:clamp(15px,2vw,34px)}
+.fleet-nav h1{font:690 clamp(23px,2vw,33px)/1.25 var(--text);color:var(--ink);letter-spacing:-.045em;margin:0;white-space:nowrap}
+.fleet-nav a{padding:18px 0;font:550 clamp(14px,1.1vw,16px)/1.55 var(--text);color:#536373;border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+.fleet-nav a[aria-current],.fleet-nav a:hover{color:#172437;border-color:#e66b31}
+.fleet-nav a[aria-current]{font-weight:700}
+.fleet-top .mi-lookup{min-width:200px;width:min(21.5vw,320px);margin:0}
+.fleet-top .mi-lookup label{border-color:#a9b7bf;padding:8px 11px;border-radius:5px;gap:8px}
+.fleet-top .mi-lookup label:focus-within{outline:2px solid #356583;outline-offset:1px}
+.fleet-top .mi-lookup label input{outline:0;font:450 15px/1.5 var(--text);color:var(--ink)}
+.fleet-top .mi-lookup label input::placeholder{color:#536577}
+.fleet-top .mi-lookup svg{width:17px;flex:none}
+.mi-counts{margin-right:auto}
+.mi-counts p{margin:4px 0 0;color:#52636e;font-size:14px}
+.mi-counts h2{font:660 23px/1.35 var(--text);letter-spacing:-.02em}
+.mi-counts h2 output{font-size:16px;margin-left:8px;color:#38546a}
+.mi-shelf button.mi-reset{color:#235774;min-height:36px;font-size:14px}
+.mi-shelf button.mi-reset:hover{text-decoration:underline}
+.hangar .mi-shelf{margin-top:30px}
+.hangar .mi-shelf>header{align-items:end;padding-bottom:15px;gap:16px}
+.hangar .mi-shelf select{font-size:14px;padding:8px;border-radius:5px}
+.hangar .mi-record summary{padding:12px 8px;gap:20px;grid-template-columns:82px minmax(0,1fr) minmax(86px,0.2fr) minmax(155px,0.34fr) 24px}
+.hangar .mi-record[open] summary,.hangar .mi-record summary:hover{background:#e4e9ec}
+.hangar .mi-thumb{height:54px;overflow:hidden;border-radius:3px}
+.hangar .mi-thumb img{min-height:0}
+.hangar .mi-title strong{font:620 17px/1.55 var(--text)}
+.hangar .mi-domain,.hangar .mi-links strong,.hangar .mi-title small{font-size:14px;line-height:1.55}
+.hangar .mi-badges{gap:10px}
+.hangar .mi-badges i{background:transparent;padding:0;color:#354f60;font:550 13px var(--text)}
+.hangar .mi-links{margin:0 0 20px;background:white;border:1px solid #c9d2d9;border-top:0;border-radius:0 0 5px 5px;padding:0 22px}
+.hangar .mi-links>div{gap:12px;padding:13px 0}
+.hangar .mi-links>div+div{border-top:1px solid #dbe3e6}
+.hangar .mi-links a,.hangar .mi-links button,.hangar .mi-more,.hangar .mi-empty button{font:550 15px/1.55 var(--text);padding:6px 9px;color:#1a546b}
+.hangar .mi-links button,.hangar .mi-more,.hangar .mi-empty button{background:white;cursor:pointer;border-radius:4px}
+.hangar .mi-links a:hover,.hangar .mi-reset:hover{color:#a24316}
+.hangar .mi-links button:hover,.hangar .mi-more:hover,.hangar .mi-empty button:hover{background:#162b3b;color:#fff}
+.hangar .mi-more{margin-block:20px;padding:10px 22px}
+.hangar .agency-heading{font:680 clamp(24px,2.3vw,38px)/1.3 var(--text);color:#172631;margin:5px 0}
+.hangar .turn-exhibit{border:0;border-radius:8px}
+.hangar .turn-side{background:#192a3a}
+.hangar .turn-side h2{font:620 clamp(22px,2.4vw,36px)/1.36 var(--text);color:#fff}
+.hangar .turn-foot small,.hangar .turn-reading a,.hangar .projection-controls button{font:500 14px var(--text)}
+.hangar .turn-side p{font:400 15px/1.78 var(--text);color:#d0dde6}
+.hangar .projection-controls button{padding:8px 10px}
+@media(max-width:1020px){
+ .fleet-nav,.fleet-top{gap:15px}
+ .fleet-top .mi-lookup{min-width:158px}
+ .fleet-nav>div{gap:14px}
+ .fleet-nav a{font-size:14px}
+ .hangar .mi-shelf>header{gap:9px}
+ .hangar .mi-shelf label>span{position:absolute;clip-path:inset(50%)}
+ .hangar .mi-record summary{grid-template-columns:65px minmax(0,1fr) 91px 132px 20px;gap:10px}
+}
+@media(max-width:810px){
+ #main-content[data-section='vehicles']>.vehicle-gallery-page{width:calc(100% - 2 * var(--edge));padding-top:12px}
+ .fleet-top{display:grid;grid-template-columns:100%;gap:8px;position:relative;margin-bottom:12px}
+ .fleet-nav{flex-direction:column;align-items:stretch;gap:3px}
+ .fleet-nav h1{height:39px;display:flex;align-items:center}
+ .fleet-nav>div{gap:8px;justify-content:space-between}
+ .fleet-nav a{padding:10px 0}
+ .fleet-top .mi-lookup{position:absolute;right:0;top:1px;width:min(47%,272px);min-width:0}
+ .fleet-top .mi-lookup label{padding:6px 8px;gap:4px}
+ .fleet-top .mi-lookup label input{font-size:14px}
+ .mi-counts{flex:1 0 100%}
+ .mi-counts h2{font-size:21px}
+ .mi-counts p{font-size:13px}
+ .hangar .mi-shelf>header{gap:7px}
+ .hangar .mi-reset{order:2}
+ .hangar .mi-shelf>header label{flex:1 1 0;min-width:0}
+ .hangar .mi-shelf>header select{width:100%;min-width:0;max-width:none;font-size:13px;padding:9px 3px}
+ .hangar .mi-record summary{gap:10px;grid-template-columns:56px minmax(0,1fr) 14px;padding:13px 1px}
+ .hangar .mi-thumb{grid-row:1/3;height:48px}
+ .hangar .mi-domain{display:none}
+ .hangar .mi-title strong{font-size:15px;line-height:1.45}
+ .hangar .mi-title small{font-size:13px;overflow-wrap:anywhere}
+ .hangar .mi-badges{grid-row:2;grid-column:2;margin-top:-5px;gap:14px}
+ .hangar .mi-record summary>svg{grid-row:1/3;grid-column:3}
+ .hangar .mi-badges i{font-size:12px;color:#385d72}
+ .hangar .mi-links{padding-inline:10px}
+ .hangar .mi-links>div{gap:8px}
+ .hangar .mi-links strong{min-width:0}
+ .hangar .mi-links button,.hangar .mi-links a{font-size:14px;padding:7px}
+ .hangar .projection-controls button,.hangar .turn-foot small{font-size:12px}
+ .hangar .turn-side p{font-size:14px}
+}
+@media(max-width:420px){
+ .fleet-nav a{font-size:13px;letter-spacing:-.035em}
+ .fleet-nav>div{gap:5px}
+ .mi-counts p{font-size:12px}
+ .hangar .mi-shelf label{min-width:29%!important}
+ .hangar .mi-shelf>header .mi-reset{width:100%;text-align:left}
+ .hangar .mi-links strong{font-size:13px}
+}
+@media(max-width:350px){
+ .fleet-nav a{font-size:12px}
+ .fleet-top .mi-lookup label input{font-size:12px}
+ .hangar .mi-links button,.hangar .mi-links a{padding:6px 4px;font-size:13px}
+}
+
+.fleet-top .scale-choice{display:flex;align-items:center;gap:0;border:1px solid #aebcc5;padding:3px;flex:none}
+.scale-choice a{display:flex;align-items:center;justify-content:center;min-height:32px;padding:5px 16px;color:#425363;font:630 14px/1.5 var(--text);text-decoration:none}
+.scale-choice a[aria-current]{background:#1d3244;color:#fff}
+.scale-choice a:not([aria-current]):hover{background:#e0e5e8;color:#0d1d2f}
+.scale-choice a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1050px){.fleet-top:has(.scale-choice){flex-wrap:wrap;gap:9px}.scale-choice a{padding:5px 11px}}
+@media(max-width:940px){.fleet-top:has(.scale-choice){border:0;margin-bottom:13px}.fleet-top .scale-choice{width:100%}.scale-choice a{flex:1}.fleet-top:has(.scale-choice) .fleet-nav{width:100%;justify-content:space-between;border-bottom:1px solid #bac6cb}}

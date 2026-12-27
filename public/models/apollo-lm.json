@@ -5,85 +5,185 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "apollo-lm",
-    "configuration": "Apollo 登月舱月面展开构型 · 下降级与上升级保留",
-    "reviewedOn": "2026-10-26",
+    "configuration": "阿波罗 11 号 · 鹰号 LM-5，1969 年 7 月 20 日着陆后，首次出舱前",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "保留已有的切角下降级、多面体上升级、四足前梯、双三角窗和十六个 RCS 喷口。",
-      "补充构型阅读依据，区分乘员工作区、下降/上升推进及顶置对接界面。"
+      "取脚盘接地面为高度零点。按着陆架报告和脚盘直径复算外缘跨度，保留九级舷梯及三处探杆连接点。",
+      "分开展示两套主推进、四组姿控、下降级挡板、站立工位和上部对接通道。三角窗和舷梯参照 AS11-40-5866。",
+      "按阿波罗 11 号任务报告保留早期实验包和折叠设备台。后续任务的核燃料罐、完整实验阵列和月球车不在此构型中。"
     ],
     "features": [
       {
-        "title": "分离的上升与下降级",
-        "detail": "下降发动机负责减速着陆，上升级携乘员重新进入月轨交会。爆炸分解可以观察两级接口，但不重建分离机构。",
+        "title": "为什么只有三根探杆",
+        "detail": "舷梯所在的 +Z 腿没有探杆，避免弯折后妨碍下梯。查看另外三只脚盘侧面的接头与短弯段。",
+        "partId": "legs",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf"
+      },
+      {
+        "title": "看挡板属于哪一级",
+        "detail": "沿姿控喷口向下看，四面挡板的支杆连在下降级上。这项防护在阿波罗 10 号以后加入。",
+        "partId": "stage-1",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+      },
+      {
+        "title": "从舱门认出前方",
+        "detail": "方形舱门在中央，两扇三角窗的尖端朝下。下方是出舱平台，左右两侧舱罩向外伸出的长度不同。",
         "partId": "stage-2",
-        "sourceUrl": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+        "sourceUrl": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5866"
       },
       {
-        "title": "三角窗与前舱门",
-        "detail": "三角形前窗用于着陆观察，前舱门服务出入月面；顶置观察窗支持交会。",
+        "title": "切到舱内看站姿",
+        "detail": "两条深色脚垫分列仪表板两侧，扶手前端装有手柄。中段凸起的圆罩盖住上升发动机。",
         "partId": "crew",
-        "sourceUrl": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
       },
       {
-        "title": "四组姿态喷口",
-        "detail": "上升级配置四组、每组四个 RCS 喷口。模型保留十六喷口的功能拓扑，喷管安装角未按制造图复刻。",
+        "title": "上下两台主发动机",
+        "detail": "下方大喷口用于受控下降，上方小喷口在月面起飞时工作。对照隔热罩里面四只下降级贮箱和两只上升级球罐。",
         "partId": "engine",
-        "sourceUrl": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+      },
+      {
+        "title": "看清横向喷口的错位",
+        "detail": "四组各有上下两个共轴喷口。沿舱顶向下看，横向喷口的有效力臂各向内收 4.6 in。",
+        "partId": "rcs",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+      },
+      {
+        "title": "从观察窗找到对接靶",
+        "detail": "头顶小窗、舱顶十字靶和通道中央的锥形受口分别承担观察、瞄准和机械导入。",
+        "partId": "docking",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/aoh_lm-6_vol1.pdf"
+      },
+      {
+        "title": "分清两副抛物面",
+        "detail": "有四根支杆和副镜的是交会雷达。偏向另一侧、采用交叉偶极馈源的是可转向 S 波段天线。",
+        "partId": "communications",
+        "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
+      },
+      {
+        "title": "找月面仪器的起点",
+        "detail": "前侧 MESA 设备台与后侧科学设备舱位于斜对角。两处仍然关闭，此时地震仪和反射器还没有布放。",
+        "partId": "experiments",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
       }
     ],
     "uncertainties": [
-      "多个 Apollo 任务具有设备与载荷差异，模型不代表某次任务的完整月面载荷。",
-      "舱内控制台、登月后的支腿压缩量和防护材料厚度保持示意。"
+      "脚盘与名义水平面相切。现场的坡度、月壤下陷、支柱压缩和探杆折弯各不相同。模型仅示探杆接头和短弯段。",
+      "总高采用 22 ft 11 in。模型用脚盘底面及升起的 VHF 天线顶端作两端，天线基座高度和两副反射面的指向按示意设置。",
+      "LM-6 手册用于共用机构与象限位置，LM-8 贮箱表用于近似罐位。LM-5 的参照点、外形和任务设备另由阿波罗 11 号资料核对。",
+      "隔热膜折痕、仪表支架、供给管线和实验设备包装均经过简化。剖面适合核对相对位置，不能据此计算容积或载荷余量。"
     ],
     "sources": [
       {
         "title": "NASA · 登月舱窗口、舱门与推进系统",
         "url": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+      },
+      {
+        "title": "NASA · Apollo 11 Press Kit，PDF 第 100–109 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+      },
+      {
+        "title": "NASA · Apollo 11 任务报告，附录 A.2 和着陆分析",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+      },
+      {
+        "title": "NASA TN D-6850 · 登月舱着陆架，正文第 6–8 页及图 4–8",
+        "url": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf"
+      },
+      {
+        "title": "格鲁曼 · Apollo News Reference，登月舱结构、推进与天线",
+        "url": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
+      },
+      {
+        "title": "NASA · CSM/LM 操作数据册 III，图 2-12 至 2-14",
+        "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+      },
+      {
+        "title": "NASA JSC · AS11-40-5866，奥尔德林通过舱口",
+        "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5866"
+      },
+      {
+        "title": "NASA · 鹰号分离后的下降级及舱后设备架",
+        "url": "https://science.nasa.gov/resource/the-eagle-prepares-to-land/"
+      },
+      {
+        "title": "NASA · Apollo 11 月面日志，123:21:33 收回舱外通信天线",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.launch.html"
+      },
+      {
+        "title": "格鲁曼 · LM-6 操作手册，图 1-2 至 1-6 及下降级四象限",
+        "url": "https://www.ibiblio.org/apollo/Documents/aoh_lm-6_vol1.pdf"
+      },
+      {
+        "title": "NASA TN D-7084 · Lunar Module Structural Subsystem，1973",
+        "url": "https://ntrs.nasa.gov/api/citations/19730010174/downloads/19730010174.pdf?attachment=true"
       }
     ]
   },
   "parts": [
     {
       "id": "crew",
-      "name": "站立乘员工作区",
-      "description": "两名航天员在前部站立操作；控制台和扶持结构为功能占位，不是舱内CAD。",
+      "name": "站立工位与仪表",
+      "description": "两人站在相距 44 in 的工位，操纵手柄位于扶手前方。中段圆柱罩覆盖上升发动机顶部，后方收纳生命保障设备。",
       "evidence": "工程示意",
-      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730010174/downloads/19730010174.pdf?attachment=true"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
     },
     {
       "id": "stage-1",
-      "name": "下降级平台",
-      "description": "切角外包络覆盖下降级结构，承载推进、四足和月面设备；不把外部隔热罩当作完整承力结构。",
+      "name": "下降级与喷流挡板",
+      "description": "两对平行梁在中央围出发动机舱，四个外侧舱容纳推进剂。四面喷流挡板固定在下降级边缘，起飞后一起留在月面。",
       "evidence": "公开结构",
-      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730010174/downloads/19730010174.pdf?attachment=true"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/aoh_lm-6_vol1.pdf"
     },
     {
       "id": "stage-2",
-      "name": "上升级与防护外罩",
-      "description": "多面体防护外罩围绕乘员舱与设备；双三角前窗、前EVA舱门和上部接口共同服务月面及交会操作。",
+      "name": "上升级与前舱门",
+      "description": "前部承压舱、中段与舱后设备架彼此分工。上升推进剂贮箱距轴线远近不同，形成左右不对称的隔热罩。",
       "evidence": "公开结构",
-      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730010174/downloads/19730010174.pdf?attachment=true"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
     },
     {
       "id": "engine",
-      "name": "下降/上升主推进与RCS",
-      "description": "分别表示下降和上升主推进；四组四联RCS共十六喷口负责姿态控制，安装角为简化。",
+      "name": "下降与上升主推进",
+      "description": "下降发动机位于四只大罐之间，上升发动机藏在两级交界之上。拆开外层可看见上下两套独立的喷管、燃烧室和供给路径。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/history/apollos-lunar-module-bridged-technological-leap-to-the-moon/"
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
     },
     {
       "id": "legs",
-      "name": "四足、前梯与缓冲支撑",
-      "description": "四条着陆腿及圆足垫支撑下降级，前侧梯子连接EVA平台和月面；不复刻着陆后的真实压缩量。",
+      "name": "着陆架与舷梯",
+      "description": "四套主支柱和八根斜撑承受着陆载荷。正前方是九级舷梯和出舱平台，另三只脚盘只示意接地探杆根部。",
       "evidence": "公开结构",
-      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19760066717/downloads/19760066717.pdf"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf"
     },
     {
       "id": "docking",
-      "name": "上部对接接口",
-      "description": "与指令服务舱连接并转移乘员；对接结构、上部舱门和观察窗口的精确尺寸未由模型复原。",
+      "name": "对接通道与观察窗",
+      "description": "圆形对接通道顶部保留锥形受口。指令长可通过头顶的小窗观察接近中的指令舱，舱顶另有供对方瞄准的十字靶。",
       "evidence": "公开结构",
-      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730010174/downloads/19730010174.pdf?attachment=true"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf"
+    },
+    {
+      "id": "rcs",
+      "name": "四组姿控推力器",
+      "description": "每组的上下喷口共轴，另两台横向喷口互成直角且向内错开。向下的喷流经过下降级边缘的四面挡板。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf"
+    },
+    {
+      "id": "communications",
+      "name": "交会雷达与通信",
+      "description": "交会雷达前方有四根支杆托起副反射面。另一副可转向天线负责 S 波段通信，舱顶锥形 VHF 天线用于航天员出舱后通话。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.ibiblio.org/apollo/Documents/LM_NewsReference_(267_pp).pdf"
+    },
+    {
+      "id": "experiments",
+      "name": "月面设备与实验包",
+      "description": "前舱门旁的 MESA 设备台尚未放下。斜对面的科学设备舱内存放被动地震仪与激光反射器，位置按收纳包络示意。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
     }
   ]
 }

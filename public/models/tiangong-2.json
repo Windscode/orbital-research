@@ -1,0 +1,173 @@
+{
+  "vehicleId": "tiangong-2",
+  "name": "天宫二号",
+  "classification": "研究示意模型，非制造CAD",
+  "physicalScaleKnown": false,
+  "review": {
+    "id": "tiangong-2",
+    "configuration": "天宫二号 · 空间实验室独立运行，未对接来访飞船",
+    "reviewedOn": "2026-12-26",
+    "changes": [
+      "按 2016 年任务综述约束舱体和翼展，独立建立实验舱与资源舱。",
+      "把舱外单元和闪烁棒分为两层，支持逐层查看。",
+      "按仪器论文收窄各棒两端，分开格栅、耦合垫、倍增管和读出电路。"
+    ],
+    "features": [
+      {
+        "title": "同一个端口，两个任务",
+        "detail": "载人访问和货运访问分时进行。对接面在实验舱前端。",
+        "partId": "docking",
+        "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+      },
+      {
+        "title": "接收端如何准备",
+        "detail": "首次补加由受方回收贮箱气体。受方的气体回收也是完整事件表的一部分。",
+        "partId": "tank",
+        "sourceUrl": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201704/t20170428_39723.html"
+      },
+      {
+        "title": "从伴星看组合体",
+        "detail": "对照四段太阳翼和更细的资源舱，可以从组合体中认出天宫二号。",
+        "partId": "solar",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220720_50331.html"
+      },
+      {
+        "title": "同一河口的四个年份",
+        "detail": "1987、1997、2007 年 Landsat TM 和 2017 年天宫二号数据共同用于围填海解译。",
+        "partId": "payload",
+        "sourceUrl": "https://www.cmse.gov.cn/xwzx/zhxw/201809/t20180927_22545.html"
+      },
+      {
+        "title": "25 个模块与 1,600 根闪烁棒",
+        "detail": "棒长 176 mm，主体为 5.8 mm 方截面。两端各用 4 mm 收窄到 5 mm，读出端通过厚 0.7 mm 的光学垫耦合到多阳极光电倍增管。图中移除了包膜、模块外壳和顶板。",
+        "partId": "scintillator",
+        "sourceUrl": "https://arxiv.org/pdf/1709.07191#page=8"
+      }
+    ],
+    "uncertainties": [
+      "两个资料的全长和翼展小数位数不同，采用 2016 年任务综述。局部站位、舱壁厚度和内部管路均无实测依据。",
+      "外观保留科学设备，未模拟设备通断、伴星释放和具体时刻的对日角。",
+      "按阴极单元尺寸估计棒间距，模块中心距、格栅截面、电子学层高和颜色均为示意。"
+    ],
+    "sources": [
+      {
+        "title": "国家航天局 · 天宫二号外形与任务",
+        "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794313/content.html"
+      },
+      {
+        "title": "中国载人航天工程 · 《2016 年的中国载人航天飞行任务综述》印刷页 8",
+        "url": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+      },
+      {
+        "title": "中国载人航天工程 · 伴星拍摄的组合体和舱内外影像",
+        "url": "https://www.cmse.gov.cn/xwzx/202207/t20220720_50331.html"
+      },
+      {
+        "title": "中国载人航天工程 · 宽波段成像仪数据与地物解译",
+        "url": "https://www.cmse.gov.cn/xwzx/zhxw/201809/t20180927_22545.html"
+      },
+      {
+        "title": "中国载人航天工程 · 首次在轨补加与双方职责",
+        "url": "https://www.cmse.gov.cn/ztbd/xwzt/kjsysfxrw/rwdt/201704/t20170428_39723.html"
+      },
+      {
+        "title": "PoS · POLAR 探测器结构及在轨标定，第 2 页",
+        "url": "https://pos.sissa.it/301/858/pdf#page=2"
+      },
+      {
+        "title": "中科院高能所 · POLAR 舱内外单元与实物照片",
+        "url": "https://ihep.cas.cn/zdsys/lzttlab/lztt_yjtz/lztt_yjfx/202009/P020200902531711991055.pdf"
+      },
+      {
+        "title": "Produit 等 · POLAR 仪器设计，第 5 节与图 2",
+        "url": "https://arxiv.org/pdf/1709.07191#page=8"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "实验舱",
+      "description": "提供密封居住和工作空间，前端有被动对接机构，舱内外布置多类载荷。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+    },
+    {
+      "id": "crew",
+      "name": "工作区与设备架",
+      "description": "中央留出通道，四周示意设备架和操作面板。可对照乘组在轨工作照片理解使用方式。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220720_50331.html"
+    },
+    {
+      "id": "service",
+      "name": "资源舱",
+      "description": "位于实验舱后方。两翼从资源舱两侧展开，和实验舱共同组成两舱构型。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794313/content.html"
+    },
+    {
+      "id": "tank",
+      "name": "受方贮箱与气体回收",
+      "description": "接收前需处理受方贮箱的气体。压气机和浮动断接器被动端配合补加，容器和管路为示意。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+    },
+    {
+      "id": "propulsion",
+      "name": "尾部机动装置",
+      "description": "用于轨道维持和姿态调整的功能示意。未从总体图量取喷管数量、方向或推力。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+    },
+    {
+      "id": "solar",
+      "name": "两侧太阳翼",
+      "description": "每侧四段的外形参考工程办公室示意图。综合任务报告约 18.41 m，型号简介写作约 18.4 m。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/202207/t20220720_50331.html"
+    },
+    {
+      "id": "docking",
+      "name": "被动对接机构",
+      "description": "实验舱前端接待神舟十一号和天舟一号。几何仅表达被动端与来访端的相对位置。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+    },
+    {
+      "id": "avionics",
+      "name": "交会支持设备",
+      "description": "实验舱外安装交会支持设备。前锥面上以透镜和支座提示其功能，无测定的视场。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/dmt/cbw/zrhtndbg/201802/W020200415605671759663.pdf#page=6"
+    },
+    {
+      "id": "antenna",
+      "name": "外置天线",
+      "description": "按机构构型图表现反射面和支杆。天线方位及跟踪模式未经验证。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759013/c6794313/content.html"
+    },
+    {
+      "id": "payload",
+      "name": "宽波段成像仪",
+      "description": "可见近红外、短波红外和热红外数据可用于地表观察。开口表示对地方向，未复原内部光路。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://www.cmse.gov.cn/xwzx/zhxw/201809/t20180927_22545.html"
+    },
+    {
+      "id": "polar",
+      "name": "天极 · 舱外单元",
+      "description": "舱外单元 OBOX 位于实验舱外，电子学单元 IBOX 在舱内。外罩内的阵列可独立查看。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ihep.cas.cn/zdsys/lzttlab/lztt_yjtz/lztt_yjfx/202009/P020200902531711991055.pdf"
+    },
+    {
+      "id": "scintillator",
+      "name": "天极 · 闪烁阵列",
+      "description": "每个模块内，前后格栅对准 64 根闪烁棒。光学垫、光电倍增管与前端电路在下方。阵列已去除包膜和各个模块的外壳，便于观察。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://arxiv.org/pdf/1709.07191#page=8"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "id": "starship",
+    "name": "星舰",
+    "badge": "Starship",
+    "height": 124,
+    "diameter": 9,
+    "count": 33,
+    "boosters": 0,
+    "each": 0,
+    "engine": "33 台 Raptor",
+    "configuration": "Starship V3 · 72 m Super Heavy 与 52 m 飞船 · 设计取整值",
+    "note": "72 米助推级与 52 米飞船相加。设计页按整米表示，另一份规格表列 124.4 米。两份资料的精度不同。",
+    "sources": [
+      {
+        "title": "SpaceX · Starship 与 Super Heavy 分级尺寸",
+        "url": "https://www.spacex.com/vehicles/starship?lv=true"
+      },
+      {
+        "title": "SpaceX · Introducing Starship V3，2026 年 5 月技术更新",
+        "url": "https://www.spacex.com/updates"
+      }
+    ]
+  },
+  {
+    "id": "saturn-v",
+    "name": "土星五号",
+    "badge": "Saturn V",
+    "height": 110.6,
+    "diameter": 10.06,
+    "count": 5,
+    "boosters": 0,
+    "each": 0,
+    "engine": "5 台 F-1",
+    "configuration": "Saturn V · Apollo 登月型三级组合 · 含逃逸塔",
+    "note": "363 英尺包含指令舱上方的逃逸塔。直筒直径约 10.06 米，四片尾翼之间的最大展宽却达到约 19.20 米。",
+    "sources": [
+      {
+        "title": "NASA · Apollo 11 新闻资料，第 113 页分级参数",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Apollo_11.pdf#page=113"
+      },
+      {
+        "title": "NASA · Apollo 航天器坐标与级间站位，图 2-3",
+        "url": "https://ntrs.nasa.gov/api/citations/19730060772/downloads/19730060772.pdf#page=24"
+      },
+      {
+        "title": "NASA · MSFC-MAN-503，含尾翼最大展宽，第 13 页",
+        "url": "https://ntrs.nasa.gov/api/citations/19750063889/downloads/19750063889.pdf#page=13"
+      }
+    ]
+  },
+  {
+    "id": "sls-block-1",
+    "name": "SLS",
+    "badge": "Block 1",
+    "height": 98.3,
+    "diameter": 8.4,
+    "count": 4,
+    "boosters": 2,
+    "each": 1,
+    "engine": "4 台 RS-25，另配 2 枚固体助推器",
+    "configuration": "SLS Block 1 · Artemis I · ICPS、Orion 与发射中止系统",
+    "note": "把 Orion 和发射中止系统算到最高点。橙色芯级直径 8.4 米，左右各有一枚直径约 3.7 米的固体助推器。",
+    "sources": [
+      {
+        "title": "NASA · SLS Reference Guide 2022（历史构型参考）",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/03/sls_reference_guide_2022_web.pdf"
+      },
+      {
+        "title": "NASA · Orion Reference Guide，组合体高度，第 12 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/02/orion-reference-guide-111022.pdf#page=12"
+      }
+    ]
+  },
+  {
+    "id": "new-glenn",
+    "name": "新格伦",
+    "badge": "New Glenn",
+    "height": 98,
+    "diameter": 7,
+    "count": 7,
+    "boosters": 0,
+    "each": 0,
+    "engine": "7 台 BE-4",
+    "configuration": "New Glenn 7×2 · NG-2 飞行构型参考 · 七米整流罩",
+    "note": "按 NG-2 外形使用约 98 米的公开尺寸。七米级罩体与一级几乎等宽。早期设计图只用于识别外部附件。",
+    "sources": [
+      {
+        "title": "Blue Origin · New Glenn 构型与一级回收组件",
+        "url": "https://www.blueorigin.com/new-glenn"
+      },
+      {
+        "title": "Blue Origin · New Glenn Launches NASA’s ESCAPADE, Lands Fully Reusable Booster",
+        "url": "https://www.blueorigin.com/news/new-glenn-launches-nasa-escapade-lands-fully-reusable-booster"
+      }
+    ]
+  },
+  {
+    "id": "falcon-9",
+    "name": "猎鹰 9",
+    "badge": "Falcon 9",
+    "height": 70,
+    "diameter": 3.66,
+    "count": 9,
+    "boosters": 0,
+    "each": 0,
+    "engine": "9 台 Merlin",
+    "configuration": "Falcon 9 Block 5 · 标准整流罩 · 一级回收构型",
+    "note": "标准整流罩高 13.2 米、外径 5.2 米。它比 3.66 米的一级筒段更宽。底视图最外侧的一圈来自上方的整流罩。",
+    "sources": [
+      {
+        "title": "SpaceX · Falcon User's Guide（文件版 2025-05-09）",
+        "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+      },
+      {
+        "title": "SpaceX · Falcon 9 公开规格",
+        "url": "https://www.spacex.com/vehicles/falcon-9/"
+      }
+    ]
+  },
+  {
+    "id": "falcon-heavy",
+    "name": "重型猎鹰",
+    "badge": "Falcon Heavy",
+    "height": 70,
+    "diameter": 3.66,
+    "count": 9,
+    "boosters": 2,
+    "each": 9,
+    "engine": "3 组 Merlin，每组 9 台",
+    "configuration": "Falcon Heavy · 2019 年 Arabsat-6A 三芯回收构型 · 标准罩",
+    "note": "两枚侧芯级各有自己的发动机组。整箭宽 12.2 米，仍保留标准罩和 70 米的总高。这里展示的是三枚芯级均带回收装置的一次任务。",
+    "sources": [
+      {
+        "title": "官方历史 / 结构补充 · Falcon Heavy",
+        "url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+      },
+      {
+        "title": "NASA · 2019 年 4 月 11 日三芯回收任务",
+        "url": "https://science.nasa.gov/image-article/apod-2019-april-20-falcon-heavy-launch-close-up/"
+      },
+      {
+        "title": "SpaceX · 2026 年 6 月 5 日公开说明书，运载火箭规格对照表",
+        "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "h3",
+    "name": "H3",
+    "badge": "24L",
+    "height": 63,
+    "diameter": 5.2,
+    "count": 2,
+    "boosters": 4,
+    "each": 1,
+    "engine": "2 台 LE-9，另配 4 枚 SRB-3",
+    "configuration": "H3-24L · 两台 LE-9、四枚 SRB-3 与 L 型长罩",
+    "note": "代号里的 2 和 4 分别对应芯一级发动机数和助推器数，L 表示长整流罩。改用短罩时，公开系列高度为 57 米。",
+    "sources": [
+      {
+        "title": "JAXA · H3 长短整流罩",
+        "url": "https://www.rocket.jaxa.jp/rocket/h3/faring.html"
+      },
+      {
+        "title": "JAXA · H3 三种构型底视图，第 18 页",
+        "url": "https://www.jaxa.jp/projects/files/youtube/h3f8/jaxa_doc01_20251220.pdf#page=18"
+      }
+    ]
+  },
+  {
+    "id": "ariane-6",
+    "name": "阿丽亚娜 64",
+    "badge": "VA267",
+    "height": 62,
+    "diameter": 5.4,
+    "count": 1,
+    "boosters": 4,
+    "each": 1,
+    "engine": "1 台 Vulcain 2.1，另配 4 枚 P120C",
+    "configuration": "Ariane 64 · VA267 · 四枚 P120C 与 20 m 长罩",
+    "note": "选取 VA267 的 20 米长整流罩。此前使用 14 米整流罩的组合高 56 米。单看外形不足以确认固体助推器的型号。",
+    "sources": [
+      {
+        "title": "ArianeGroup · VA267 长罩与此前 14 m 罩的整箭高度对照",
+        "url": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/"
+      },
+      {
+        "title": "ArianeGroup · VA267 发射资料第 4 页",
+        "url": "https://www.ariane.group/app/uploads/2026/02/LAUNCH-KIT-VA267-EN_FINAL.pdf#page=4"
+      }
+    ]
+  },
+  {
+    "id": "long-march-5",
+    "name": "长征五号",
+    "badge": "CZ-5",
+    "height": 56.97,
+    "diameter": 5,
+    "count": 2,
+    "boosters": 4,
+    "each": 2,
+    "engine": "2 台 YF-77，四枚助推器各 2 台 YF-100",
+    "configuration": "长征五号 · 56.97 m 标准罩基线 · 两级芯级与四枚液体助推器",
+    "note": "在五米芯级外，四枚直径约 3.35 米的液体助推器各有两台发动机。沿所选正面投影看，其中两枚被遮住了一部分。",
+    "sources": [
+      {
+        "title": "中国航天科技集团 · 长征五号基线参数",
+        "url": "https://www.spacechina.com/n25/n146/n238/n12985/c1043765/content.html"
+      },
+      {
+        "title": "国家航天局转载 · 数说长五，2019-12-30（功能交叉核对）",
+        "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6808556/content.html"
+      }
+    ]
+  },
+  {
+    "id": "electron",
+    "name": "电子号",
+    "badge": "Electron",
+    "height": 18,
+    "diameter": 1.2,
+    "count": 9,
+    "boosters": 0,
+    "each": 0,
+    "engine": "9 台 Rutherford",
+    "configuration": "Electron · V8 标准罩 · 两级主火箭与 Curie Kick Stage",
+    "note": "一级直径和标准整流罩外径均为 1.2 米。一级同样有 9 台发动机，尺寸却与猎鹰 9 相差很大。这里保留末端的 Kick Stage。",
+    "sources": [
+      {
+        "title": "Electron Payload User Guide · Version 8.0 · September 2025",
+        "url": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf"
+      }
+    ]
+  }
+]

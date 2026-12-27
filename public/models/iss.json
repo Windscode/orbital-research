@@ -5,93 +5,382 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "iss",
-    "configuration": "2011 年主要总装构型示意 · 八组传统太阳翼；不表示当前 iROSA 改装状态",
-    "reviewedOn": "2026-10-26",
+    "configuration": "2026 年 11 月 5 日 · 八组传统主翼与八组卷展翼，常驻舱段按 Prichal 接入后的布局",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "区分加压舱段、综合桁架、太阳翼和热控散热器，取消等距重复舱段。",
-      "按八组传统翼面组织中央桅杆和双电池毯，补出 Kibo、Columbus、Cupola 等位置关系。"
+      "以命运号为参照重建两侧节点、实验舱和俄段连接。把宁静号、穹顶舱及其附属舱放在团结号左舷一侧。",
+      "区分综合桁架的 11 个横向分段和 Z1，分别制作主散热翼、光伏散热器及三套机械臂。",
+      "在八组原有主翼上按供电通道分批加装卷展翼。比较 2021、2023、2026 年时只切换已完成的安装批次。"
     ],
     "features": [
       {
-        "title": "综合桁架",
-        "detail": "横向主桁架为太阳阵列、散热器和外部载荷提供安装基础；它与中央加压舱段并非同一结构。",
-        "partId": "frame",
-        "sourceUrl": "https://www.nasa.gov/international-space-station/integrated-truss-structure/"
-      },
-      {
-        "title": "八组传统太阳翼",
-        "detail": "电源系统采用八组主太阳翼。模型固定为早期总装参考构型；后续 iROSA 增强阵列没有混入这个历史状态。",
-        "partId": "solar",
-        "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
-      },
-      {
-        "title": "中央实验舱群",
-        "detail": "轴向舱段与横向实验舱组成可通行的加压空间；模型用不同长度和接口方向区分实验舱、节点舱和气闸。",
+        "title": "沿主轴找两条横向通道",
+        "detail": "面朝站体前方时，希望号和宁静号都在左舷，哥伦布号和探索号气闸都在右舷。横跨站体的主桁架架在命运号上方。",
         "partId": "body",
-        "sourceUrl": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+      },
+      {
+        "title": "为什么两端环心错开",
+        "detail": "PMA 的两端环保持平行，中心相差约 0.71 米。顺着前向和天顶两个转接段，可以分辨深色的 PMA 和末端浅色的国际对接适配器。",
+        "partId": "docking",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+      },
+      {
+        "title": "在舱外更换实验件",
+        "detail": "日本实验舱的主机械臂可以移动暴露平台上的载荷。更精细的任务还可配接小臂，模型只画出主臂。",
+        "partId": "kibo",
+        "sourceUrl": "https://iss.jaxa.jp/en/kibo/about/kibo/rms/"
+      },
+      {
+        "title": "哪一面能直接接触空间环境",
+        "detail": "舱内实验使用加压环境。Bartolomeo 等舱外平台面向空间，观测方向与遮挡还取决于安装点。图中设备只示意占位。",
+        "partId": "columbus",
+        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Bartolomeo_heading_for_space_to_join_Columbus"
+      },
+      {
+        "title": "先通过哪一扇门",
+        "detail": "航天员先从设备舱进入人员气闸。内门将气闸与站内空气隔开，出舱时只需给这个小舱降压。模型保留了两个不同直径的压力段。",
+        "partId": "quest",
+        "sourceUrl": "https://www.nasa.gov/mission/sts-104/"
+      },
+      {
+        "title": "同一座舱为什么会换位置",
+        "detail": "莱昂纳多舱在 2015 年从团结号对地口移到宁静号前向口。早期装配图不一定适合核对后来的停泊位置。",
+        "partId": "tranquility",
+        "sourceUrl": "https://www.nasa.gov/international-space-station/permanent-multipurpose-module/"
+      },
+      {
+        "title": "从地球一侧看向穹顶",
+        "detail": "正对圆窗时，六扇侧窗环绕在外。它们扩大了斜向视野，便于观察机械臂操作与来访飞船。防护盖开度为示意。",
+        "partId": "cupola",
+        "sourceUrl": "https://www.esa.int/ga/articles/about-us/directorates/human-and-robotic-exploration/low-earth-orbit/international-space-station/node-3-cupola/cupola"
+      },
+      {
+        "title": "为什么曙光号的翼面像手风琴",
+        "detail": "曙光号原有太阳翼曾部分收拢，给主散热器展开让出空间。它和星辰号的供电翼都不属于美方桁架的八条供电通道。",
+        "partId": "russian",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20250002285/downloads/ISS%20MMOD%20paper%20final%202025-03-04%20v8.pdf#page=3"
+      },
+      {
+        "title": "沿对地方向找新增接口",
+        "detail": "球形节点有一面接到科学号，另五面朝外。科学号旁的欧洲机械臂长约 11.3 米，两端都能与基座连接。",
+        "partId": "nauka",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2019/09/Wrist_of_European_Robotic_Arm"
+      },
+      {
+        "title": "编号为什么跳过 2",
+        "detail": "早期方案给 P2、S2 留了推进器的位置。俄方舱段承担推进任务后，这两段从设计中删去。由中央的 S0 向外，两侧都按 1、3、4、5、6 排列。",
+        "partId": "frame",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=77"
+      },
+      {
+        "title": "从旋转关节向站心找磁谱仪",
+        "detail": "在右舷内侧桁架的天顶面寻找带圆口的仪器。固定在 S3 的载荷不会随外侧太阳翼一起绕主桁架转动。",
+        "partId": "instruments",
+        "sourceUrl": "https://www.nasa.gov/international-space-station/alpha-magnetic-spectrometer-ams-02/"
+      },
+      {
+        "title": "臂长不等于覆盖半径",
+        "detail": "图中一端接在桁架前侧的移动基座上。关节弯曲、基座位置和周围结构都会影响末端能否到达目标。",
+        "partId": "canadarm",
+        "sourceUrl": "https://www.asc-csa.gc.ca/eng/iss/mobile-base/"
+      },
+      {
+        "title": "数白色翼面的横缝",
+        "detail": "三列各八片，一侧共二十四片。转动整侧散热翼会改变它与太阳、地球和站体其他部分之间的辐射换热。",
+        "partId": "radiators",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf#page=14"
+      },
+      {
+        "title": "怎样从白色翼面辨认热控回路",
+        "detail": "把视线移到大太阳翼根部，七片沿一条窄带排列。与靠近站心的三列主散热翼相比，这些散热器离电源设备更近。",
+        "partId": "pvr",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=237"
+      },
+      {
+        "title": "先找桅杆，再数电池毯",
+        "detail": "两条电池毯共用一根桅杆，合为一组主翼。取参考姿态从天顶俯视，前向一排从左到右为 4B、2A、3A、1B，另一排为 2B、4A、1A、3B。",
+        "partId": "solar",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170001359/downloads/20170001359.pdf#page=5"
+      },
+      {
+        "title": "对准最外侧的两条通道",
+        "detail": "新翼架在旧翼迎光侧，根部连接到原有机构。对比两种翼面的宽度与倾角，能看到旧翼仍有一部分露在外面。",
+        "partId": "irosa-2021",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
+      },
+      {
+        "title": "同一批翼跨过站心",
+        "detail": "第二批分别接到左右两侧的内排光伏组件。在图示角度下，一组朝前，另一组朝后。外段桁架旋转后，前后关系也会随之改变。",
+        "partId": "irosa-2022",
+        "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2022/12/22/nasa-spacewalkers-install-stations-fourth-roll-out-solar-array/"
+      },
+      {
+        "title": "还剩哪两组没有加装",
+        "detail": "在六组状态下，P4 的 2A 与 S6 的 3B 只露出原来的双毯和桅杆。比较时保持视角不变，容易找出这两处。",
+        "partId": "irosa-2023",
+        "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2023/06/15/nasa-spacewalkers-finish-installing-roll-out-solar-array/"
+      },
+      {
+        "title": "为什么不能直接相加",
+        "detail": "卷展翼与原翼共用通道，新增翼面会遮住部分旧电池毯。估算升级增益还要考虑遮挡和原翼衰减，不能把两者额定值直接相加。",
+        "partId": "irosa-2026",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
       }
     ],
     "uncertainties": [
-      "未包含来访飞船及每个外部实验装置，不代表某一天的完整驻留清单。",
-      "机械臂与散热器角度用于阅读结构关系；舱段距离和阵列角度不是测绘值。"
+      "供电通道的前后排列采用 NASA 影像工作图第 5 页。外侧桁架和翼根可转动，参考朝向仅用于辨认通道。铁红色区分卷展翼，蓝灰色标记旧电池毯。",
+      "模型保留主要接口和大致比例。分段边界、支架厚度、线束、受压结构内部和外载荷只作示意。桁架与太阳翼没有按当时的姿态遥测转动。",
+      "加拿大臂、欧洲机械臂和希望号主臂均采用固定示意姿态。未复原欧洲机械臂启用过程、日方可拆小臂或 2023 年俄段舱外设备转移。"
     ],
     "sources": [
       {
-        "title": "NASA · 国际空间站总装构件",
-        "url": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
-      },
-      {
-        "title": "NASA · 国际空间站综合桁架结构",
+        "title": "NASA · 综合桁架与 108.5 m 横向跨度",
         "url": "https://www.nasa.gov/international-space-station/integrated-truss-structure/"
       },
       {
-        "title": "NASA · 国际空间站尺寸与电源阵列",
-        "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        "title": "NASA · 站体装配图与俄段折翼，第 1、3 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20250002285/downloads/ISS%20MMOD%20paper%20final%202025-03-04%20v8.pdf#page=3"
+      },
+      {
+        "title": "NASA · 2010 年参考手册，舱段尺寸与接口，第 47 至 62 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+      },
+      {
+        "title": "NASA · 2010 年参考手册，PMA-2 至星辰号后端的测量口径",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=102"
+      },
+      {
+        "title": "NASA · 主翼供电通道与站体方位参照图，第 5 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20170001359/downloads/20170001359.pdf#page=5"
+      },
+      {
+        "title": "NASA · STS-117 太阳翼桅杆与电池毯",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/05/169469main-sts-117-press-kit-final.pdf#page=50"
+      },
+      {
+        "title": "NASA · 卷展翼支架与倾角示意，第 5 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
+      },
+      {
+        "title": "NASA · P6 上的 2B 与 4B 两次展开",
+        "url": "https://www.nasa.gov/blogs/spacestation/2021/06/25/spacewalkers-complete-second-roll-out-solar-array-installation/"
+      },
+      {
+        "title": "NASA · 左舷 4A 完成第四组安装",
+        "url": "https://www.nasa.gov/blogs/spacestation/2022/12/22/nasa-spacewalkers-install-stations-fourth-roll-out-solar-array/"
+      },
+      {
+        "title": "NASA · 第 87 次美国出舱与 S4 的 1A 通道",
+        "url": "https://www.nasa.gov/blogs/stationreport/2023/06/09/iss-daily-summary-report-6-09-2023/"
+      },
+      {
+        "title": "NASA · 第六组装在 1B 通道及新旧翼尺寸",
+        "url": "https://www.nasa.gov/blogs/spacestation/2023/06/15/nasa-spacewalkers-finish-installing-roll-out-solar-array/"
+      },
+      {
+        "title": "NASA · 第七组卷展翼与 2A 通道",
+        "url": "https://www.nasa.gov/blogs/spacestation/2026/10/29/spacewalkers-install-roll-out-solar-arrays-for-power-generation/"
+      },
+      {
+        "title": "NASA · 第八组卷展翼装在 3B 通道",
+        "url": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/"
+      },
+      {
+        "title": "NASA · Prichal 接到科学号对地端",
+        "url": "https://www.nasa.gov/blogs/spacestation/2021/11/26/russias-new-docking-module-arrives-at-station/"
+      },
+      {
+        "title": "NASA · 舱外主动热控的主散热器单元，第 14 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf#page=14"
+      },
+      {
+        "title": "NASA · 运行手册，光伏散热器展开序列和单片尺寸",
+        "url": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=237"
+      },
+      {
+        "title": "加拿大航天局 · Canadarm2 尺寸与关节",
+        "url": "https://www.asc-csa.gc.ca/eng/iss/canadarm2/data-sheet.asp"
+      },
+      {
+        "title": "加拿大航天局 · 移动基座与桁架轨道",
+        "url": "https://www.asc-csa.gc.ca/eng/iss/mobile-base/"
+      },
+      {
+        "title": "JAXA · 希望号主机械臂与小型精细臂",
+        "url": "https://iss.jaxa.jp/en/kibo/about/kibo/rms/"
+      },
+      {
+        "title": "ESA · 哥伦布号舱外的 Bartolomeo 平台",
+        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Bartolomeo_heading_for_space_to_join_Columbus"
+      },
+      {
+        "title": "ESA · 欧洲机械臂的对称结构与基座",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2019/09/Wrist_of_European_Robotic_Arm"
+      },
+      {
+        "title": "ESA · 穹顶舱窗形状、尺寸与防护盖",
+        "url": "https://www.esa.int/ga/articles/about-us/directorates/human-and-robotic-exploration/low-earth-orbit/international-space-station/node-3-cupola/cupola"
+      },
+      {
+        "title": "NASA · 国际对接适配器外形与传感装置",
+        "url": "https://www.nasa.gov/missions/station/meet-the-international-docking-adapter/"
+      },
+      {
+        "title": "NASA · 阿尔法磁谱仪在 S3 的安装记录",
+        "url": "https://www.nasa.gov/international-space-station/alpha-magnetic-spectrometer-ams-02/"
+      },
+      {
+        "title": "NASA · 从俄段拍摄宁静号的四个附属舱",
+        "url": "https://www.nasa.gov/image-article/view-of-beam-other-modules-from-space-station-window/"
+      },
+      {
+        "title": "NASA · 莱昂纳多舱 2015 年移位",
+        "url": "https://www.nasa.gov/international-space-station/permanent-multipurpose-module/"
+      },
+      {
+        "title": "NASA · STS-104 安装气闸与储气罐",
+        "url": "https://www.nasa.gov/mission/sts-104/"
+      },
+      {
+        "title": "NASA · 运行手册，为什么没有 P2 和 S2",
+        "url": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=77"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "加压舱段群",
-      "description": "提供生活、科研与通行空间。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
-    },
-    {
-      "id": "frame",
-      "name": "主桁架",
-      "description": "连接大型外部设备和电源结构。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
-    },
-    {
-      "id": "solar",
-      "name": "太阳电池阵列",
-      "description": "为平台供电；新旧阵列在真实构型中共存。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+      "name": "团结号、命运号与和谐号",
+      "description": "从前向后依次经过和谐号、命运号实验舱和团结号。两个节点舱把轴向通道引向两侧。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49",
+      "evidence": "公开结构"
     },
     {
       "id": "docking",
-      "name": "对接与停泊接口",
-      "description": "连接载人、补给与实验相关航天器。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+      "name": "加压转接段与对接适配器",
+      "description": "PMA-1 连接团结号与曙光号。PMA-2、PMA-3 分别从和谐号向前和向天顶伸出，末端各有一套 IDA。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20250002285/downloads/ISS%20MMOD%20paper%20final%202025-03-04%20v8.pdf#page=3",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "kibo",
+      "name": "希望号 · 日本实验舱",
+      "description": "加压实验舱向左舷伸出，上接后勤舱，外端连接暴露平台。图中主臂约 10 米，有六个关节。",
+      "sourceUrl": "https://iss.jaxa.jp/en/kibo/about/kibo/rms/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "columbus",
+      "name": "哥伦布号 · 欧洲实验舱",
+      "description": "和谐号右舷连接欧洲实验舱。可从前侧和外端辨认舱外实验区。",
+      "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Bartolomeo_heading_for_space_to_join_Columbus",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "quest",
+      "name": "探索号 · 联合气闸",
+      "description": "靠近团结号的宽舱用于准备设备，外侧窄舱供航天员出入。储气设备分布在宽舱外。",
+      "sourceUrl": "https://www.nasa.gov/mission/sts-104/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tranquility",
+      "name": "宁静号与附属舱",
+      "description": "团结号左舷接宁静号。其前方接莱昂纳多舱，后方接 BEAM，左舷端挂接 Bishop 气闸。",
+      "sourceUrl": "https://www.nasa.gov/image-article/view-of-beam-other-modules-from-space-station-window/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cupola",
+      "name": "穹顶舱 · 七扇观测窗",
+      "description": "宁静号对地侧的穹顶有六扇梯形侧窗和一扇直径 80 厘米的圆窗，外设防护盖。",
+      "sourceUrl": "https://www.esa.int/ga/articles/about-us/directorates/human-and-robotic-exploration/low-earth-orbit/international-space-station/node-3-cupola/cupola",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "russian",
+      "name": "曙光号、星辰号与研究舱",
+      "description": "曙光号连接星辰号。晨曦号接在曙光号对地侧，搜索号接在星辰号天顶侧。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20250002285/downloads/ISS%20MMOD%20paper%20final%202025-03-04%20v8.pdf#page=3",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "nauka",
+      "name": "科学号与 Prichal 节点舱",
+      "description": "科学号位于星辰号对地侧。2021 年 11 月 26 日，Prichal 接到科学号末端，另提供五个接口。",
+      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2021/11/26/russias-new-docking-module-arrives-at-station/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "frame",
+      "name": "综合桁架与中央支撑",
+      "description": "S0 在命运号上方。左、右舷分别沿 P、S 两列向外展开，共 11 段。团结号上方另有 Z1。",
+      "sourceUrl": "https://www.nasa.gov/international-space-station/integrated-truss-structure/",
+      "evidence": "公开结构"
     },
     {
       "id": "instruments",
-      "name": "舱内外科学设施",
-      "description": "承载微重力与地球空间环境实验。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+      "name": "磁谱仪与外部载荷平台",
+      "description": "阿尔法磁谱仪 AMS-02 安装在 S3。桁架上的外部平台还承载实验设备和备用部件。",
+      "sourceUrl": "https://www.nasa.gov/international-space-station/alpha-magnetic-spectrometer-ams-02/",
+      "evidence": "公开结构"
     },
     {
-      "id": "crew",
-      "name": "环境控制与生命保障",
-      "description": "维持乘员工作环境，内部布局作功能示意。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+      "id": "canadarm",
+      "name": "加拿大臂二号与移动基座",
+      "description": "Canadarm2 长约 17 米，肩、肘、腕分别有三个、一个和三个关节。可接到移动基座上作业。",
+      "sourceUrl": "https://www.asc-csa.gc.ca/eng/iss/canadarm2/data-sheet.asp",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "radiators",
+      "name": "P1、S1 主散热翼",
+      "description": "左右主散热翼各有三个并列单元，每个单元展开成八片，用于把舱外氨回路携带的热量辐射出去。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf#page=14",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "pvr",
+      "name": "光伏系统散热器",
+      "description": "P4、P6、S4、S6 附近各伸出一块较窄的散热器，每块有七片，服务于光伏系统的热控回路。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=237",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "八组传统太阳翼",
+      "description": "每组由桅杆撑开两条柔性电池毯。图中八组全部保留，供电通道由 1A 到 4B。",
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/05/169469main-sts-117-press-kit-final.pdf#page=50",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "irosa-2021",
+      "name": "卷展翼 · 2021 年首批",
+      "description": "首批两组都装在左舷 P6。2B 于 6 月 20 日展开，4B 于 6 月 25 日展开。",
+      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2021/06/25/spacewalkers-complete-second-roll-out-solar-array-installation/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "irosa-2022",
+      "name": "卷展翼 · 2022 年第二批",
+      "description": "12 月在右舷 S4 的 3A 和左舷 P4 的 4A 通道各增加一组，累计四组。",
+      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2022/12/22/nasa-spacewalkers-install-stations-fourth-roll-out-solar-array/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "irosa-2023",
+      "name": "卷展翼 · 2023 年第三批",
+      "description": "6 月 9 日安装右舷 S4 的 1A，6 月 15 日安装 S6 的 1B，累计六组。",
+      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2023/06/15/nasa-spacewalkers-finish-installing-roll-out-solar-array/",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "irosa-2026",
+      "name": "卷展翼 · 2026 年末批",
+      "description": "10 月 29 日在 P4 的 2A 安装第七组，11 月 5 日在 S6 的 3B 安装第八组。",
+      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/",
+      "evidence": "公开结构"
     }
   ]
 }

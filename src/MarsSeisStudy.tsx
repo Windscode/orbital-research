@@ -1,14 +1,12 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowDownToLine, ArrowUpRight} from 'lucide-react';
 import AssetDownload from './AssetDownload';
-import {nearestTime, seisAxes, shortPeriodCounts, timeWindow} from './marsSeis';
+import {eventStart, eventEnd, nearestTime, seisAxes, shortPeriodCounts, timeWindow} from './marsSeis';
 import type {SeisAxis} from './marsSeis';
 import {marsArchive, seisAsset, seisFiles} from './marsSeisArchive';
 import type {SeisArchive} from './marsSeisArchive';
 import './mars-seis.css';
 
-const eventStart = Date.UTC(2019,4,23,2,21);
-const eventEnd = eventStart + 8 * 60_000;
 const utc = (ms: number, digits = false) => new Date(ms).toISOString().slice(11, digits ? 23 : 19);
 const photoSource = 'https://science.nasa.gov/photojournal/insights-seismometer-on-the-martian-surface/';
 const windowLabels = {all:'完整 8 分钟', P:'P 波附近', S:'S 波附近'};
@@ -119,7 +117,7 @@ function Recorder({archive}:{archive:SeisArchive}) {
       <p>独立核查可使用 EarthScope 的 pymseed 与 libmseed。把三个文件和脚本放在同一目录，安装 <code>pymseed==1.1.0</code> 后运行 <code>python verify_seis.py</code>。输出各轴记录数、时间范围、原文件和所有样本的 SHA-256，以及目录到时。</p>
       <div className="seis-source-links"><AssetDownload href={seisAsset('verify_seis.py')}>下载复算脚本</AssetDownload><AssetDownload href={seisAsset('reference.json')}>独立解码结果</AssetDownload><a href="https://www.seis-insight.eu/en/science/seis-data/seis-data-description" target="_blank" rel="noreferrer">SEIS 下传与归档</a></div>
       <p>波形与台站资料来自 InSight Mars SEIS Data Service（2019，CC BY 4.0），由 IPGP、JPL、CNES、ETHZ、ICL、MPS、ISAE-Supaero、LPG 和 MFSC 提供。事件标注来自 InSight Marsquake Service。本站解码、扣除局部均值并绘图。</p>
-      <div className="seis-source-links"><a href="https://doi.org/10.18715/SEIS.INSIGHT.XB_2016" target="_blank" rel="noreferrer">XB 数据集</a><a href="https://doi.org/10.12686/a21" target="_blank" rel="noreferrer">MQS V14 目录说明</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">波形许可</a></div>
+      <div className="seis-source-links"><a href="https://science.nasa.gov/mission/insight/" target="_blank" rel="noreferrer">NASA · SEIS 的部署位置</a><a href="https://doi.org/10.18715/SEIS.INSIGHT.XB_2016" target="_blank" rel="noreferrer">XB 数据集</a><a href="https://doi.org/10.12686/a21" target="_blank" rel="noreferrer">MQS V14 目录说明</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">波形许可</a></div>
     </details>
   </>;
 }
@@ -128,7 +126,7 @@ export default function MarsSeisStudy() {
   const [archive,setArchive]=useState(marsArchive.peek);
   const [error,setError]=useState(false),[attempt,setAttempt]=useState(0);
   useEffect(()=>{let active=true;setError(false);marsArchive.load().then(data=>{if(active)setArchive(data);}).catch(()=>{if(active)setError(true);});return()=>{active=false;};},[attempt]);
-  return <article className="mars-seis-study"><header className="seis-intro"><div><p className="seis-kicker">InSight / SEIS &nbsp;·&nbsp; 2019.05.23</p><h3>S0173a 火震的三轴波形</h3><p>在火星埃律西昂平原，InSight 的地震仪连续记录了 S0173a。对照三根传感器的读数和火震服务的事件目录，可以找到 P 波和 S 波各自在什么时候抵达着陆台。</p></div><figure><img src={seisAsset('pia23177.webp')} alt="火星地表上的圆顶防风隔热罩，地震仪安装在罩内" width="360" height="210"/><figcaption><a href={photoSource} target="_blank" rel="noreferrer">SEIS 防风隔热罩 · NASA/JPL-Caltech</a></figcaption></figure></header>
+  return <article className="mars-seis-study"><header className="seis-intro"><div><p className="seis-kicker">InSight / SEIS &nbsp;·&nbsp; 2019.05.23</p><h3>S0173a 火震的三轴波形</h3><p>在火星埃律西昂平原，InSight 的机械臂把 SEIS 地震仪放到了着陆器前方的地面上。对照三轴波形和火震服务的事件目录，可以查看 P 波和 S 波抵达 ELYSE 测站的时间。</p></div><figure><img src={seisAsset('pia23177.webp')} alt="火星地表上的圆顶防风隔热罩，地震仪安装在罩内" width="360" height="210"/><figcaption><a href={photoSource} target="_blank" rel="noreferrer">SEIS 防风隔热罩 · NASA/JPL-Caltech</a></figcaption></figure></header>
     {archive?<Recorder archive={archive}/>:error?<div className="seis-status" role="status"><p>波形或元数据未能完整读入。</p><button onClick={()=>setAttempt(x=>x+1)}>重新读取三个文件</button></div>:<p className="seis-status" role="status">正在读取三轴波形、台站元数据与事件目录…</p>}
   </article>;
 }

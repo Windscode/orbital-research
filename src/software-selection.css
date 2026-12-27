@@ -1,0 +1,278 @@
+.software-atlas:has(.instrument-room) {
+  --sw-ink: #132535;
+  --sw-slate: #445664;
+  --sw-line: #c9d2d9;
+  --sw-accent: #9a411e;
+  font-family: var(--text);
+}
+.software-atlas:has(.instrument-room) .sw-overview { flex-wrap: wrap }
+.software-atlas:has(.instrument-room) .sw-mast-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+}
+.software-atlas:has(.instrument-room) .sw-mast-title h1 {
+  font: 650 clamp(31px, 2.9vw, 48px)/1.23 var(--text);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+.software-atlas:has(.instrument-room) .sw-header,
+.instrument-room .sw-directory { scroll-margin: 0 }
+.software-atlas:has(.instrument-room) .sw-specimens {
+  border-top: 0;
+  margin: 0;
+  background: #fff;
+}
+.software-atlas .sw-specimens a:hover { background: #f5f7f9 }
+.software-atlas .sw-specimens a strong { font-size: clamp(14px, 1.14vw, 17px); line-height: 1.5 }
+.software-atlas .sw-specimens a small,
+.sw-specimens .sw-ask-task label { font-size: 13px }
+.sw-specimens .sw-ask-task select { min-height: 38px }
+.sw-presets,
+.sw-presets > * {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sw-presets {
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 3.6vw, 54px);
+  border-bottom: 1px solid var(--sw-line);
+  font: 550 14px/1.5 var(--text);
+}
+.sw-presets > span { color: var(--sw-slate) }
+.sw-presets a { min-height: 45px; color: #233e56 }
+.sw-presets a svg { color: var(--sw-accent) }
+.sw-presets a:hover,
+.instrument-room .sw-record-title button:hover,
+.sw-record-copy a:hover {
+  color: var(--sw-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.instrument-room .sw-directory { container-type: inline-size }
+.instrument-room .sw-directory:focus { outline: none }
+.instrument-room .sw-directory > header > div:first-child > span,
+.instrument-room .sw-rail > section > header > span,
+.instrument-room .sw-selectors :is(label,select),
+.instrument-room .sw-find > button,
+.instrument-room .sw-task-index a { font-size: 14px }
+.instrument-room .sw-find input { font: 400 16px/1.5 var(--text) }
+.instrument-room .sw-find input::placeholder { color: #5c707e }
+.instrument-room .sw-find label { min-height: 44px; border-color: #a4b4c1 }
+.instrument-room .sw-find > button { background: #fff; border-color: #a4b4c1 }
+.instrument-room .sw-find > button[aria-expanded=true] { background: var(--sw-ink) }
+.instrument-room .sw-selectors { background: #e3e9ee; border-color: #c2cfd8 }
+.instrument-room .sw-selectors select { min-height: 40px }
+.sw-quick { display: flex; gap: 8px; margin: 4px 0 8px }
+.sw-quick button,
+.instrument-room .sw-active button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px 10px;
+  min-height: 36px;
+  border: 1px solid #b8c6d0;
+  background: #fff;
+  color: #233e56;
+  font: 550 14px/1.5 var(--text);
+}
+.sw-quick button[aria-pressed=true] { background: #1a354a; color: #fff; border-color: #1a354a }
+.sw-quick button b { font-variant-numeric: tabular-nums }
+.instrument-room .sw-active { justify-content: start; gap: 6px; padding: 0 0 12px }
+.instrument-room .sw-selectors + .sw-active { margin-top: 10px }
+.instrument-room .sw-active button { max-width: 100%; color: #7c391c; background: #fff8f3; border-color: #d8b5a1 }
+.instrument-room .sw-active button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.instrument-room .sw-active button:last-child { background: transparent; border-color: transparent; padding-inline: 4px; color: var(--sw-slate) }
+.instrument-room .sw-active button:hover,
+.instrument-room .sw-quick button:not(:disabled):hover { border-color: var(--sw-accent) }
+.instrument-room .sw-spectrum { padding: 5px 0 8px }
+.instrument-room .sw-spectrum-key button { font-size: 14px; min-height: 37px; gap: 5px }
+.instrument-room .sw-spectrum-key button[aria-pressed=true] { border-bottom-color: #d96330 }
+.instrument-room .sw-spectrum-key small { font-size: 13px }
+.instrument-room .sw-spectrum-key button:not(:disabled):hover { color: var(--sw-accent) }
+.instrument-room .sw-directory :is(button, a, select):focus-visible,
+.instrument-room .sw-rail :is(button, a):focus-visible,
+.sw-presets a:focus-visible { outline: 2px solid #A44017; outline-offset: 1px }
+
+/* Domain and access counts always use the same scale within one selection. */
+.instrument-room .sw-matrix { max-width: none }
+.instrument-room .sw-matrix :is(caption, p, th, th button, td button) { font-size: 14px; line-height: 1.6 }
+.instrument-room .sw-matrix :is(th button, td button, td > span) { min-height: 38px }
+.instrument-room .sw-matrix td > span { background: #e2e8ed; color: #718796 }
+.instrument-room .sw-matrix td button { font-family: var(--display); font-variant-numeric: tabular-nums }
+.instrument-room .sw-matrix td [data-level='1'] { background: #d7e5ee; color: #132535 }
+.instrument-room .sw-matrix td [data-level='2'] { background: #aecbdd; color: #132535 }
+.instrument-room .sw-matrix td [data-level='3'] { background: #406985; color: #fff }
+.instrument-room .sw-matrix td [data-level='4'] { background: #193b53; color: #fff }
+.instrument-room .sw-matrix td button[aria-pressed=true] { background: #ff985f; color: #172a37 }
+.instrument-room .sw-matrix button:not(:disabled):hover { outline: 2px solid #a84316; outline-offset: 0 }
+.instrument-room .sw-matrix th button[aria-pressed=true] { color: var(--sw-accent); font-weight: 700 }
+
+/* The column itself can be narrow on a tablet or on a split desktop. */
+.instrument-room .sw-records { border-top-color: #1d3546 }
+.instrument-room .sw-record { border-color: var(--sw-line); overflow-wrap: anywhere }
+.instrument-room .sw-record-line {
+  grid-template-columns: 66px minmax(0, 1fr) auto auto;
+  grid-template-areas: 'logo title access controls' 'logo copy copy controls';
+  column-gap: 12px;
+  row-gap: 3px;
+  padding: 12px 0;
+}
+.instrument-room .sw-record-line:hover { background: #e8eef2 }
+.instrument-room .sw-record:is(.is-open,.is-chosen) { background: #fff }
+.instrument-room .sw-record.is-chosen .sw-record-title button { color: var(--sw-accent) }
+.instrument-room :is(.sw-logo,.sw-symbol) { grid-area: logo; width: 100%; height: 46px; align-self: start }
+.instrument-room .sw-record-title { grid-area: title }
+.instrument-room .sw-record-title button {
+  font: 680 18px/1.4 var(--text);
+  min-height: 30px;
+}
+.instrument-room .sw-access { grid-area: access; display: flex; font-size: 13px; color: #475d6c }
+.sw-record-copy { grid-area: copy; min-width: 0 }
+.sw-record-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #354b5d;
+}
+.sw-record:not(.is-open) .sw-record-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.sw-record-copy a {
+  display: inline-block;
+  margin: 3px 13px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #245471;
+}
+.sw-record-copy a strong { color: var(--sw-accent); margin-right: 7px; font-weight: 600 }
+.sw-record-copy a svg { margin-left: 3px }
+.instrument-room .sw-row-actions { grid-area: controls; align-self: start; gap: 2px }
+.instrument-room .sw-row-actions button {
+  width: 36px;
+  height: 38px;
+  border-radius: 2px;
+  color: #304b5e;
+}
+.instrument-room .sw-row-actions .sw-add-compare {
+  width: auto;
+  display: inline-flex;
+  justify-content: center;
+  gap: 4px;
+  padding-inline: 7px;
+  font-size: 14px;
+  border: 1px solid #bdcbd6;
+}
+.instrument-room .sw-row-actions button:not(:disabled):hover { background: #d9e4eb }
+.instrument-room .sw-row-actions button[aria-pressed=true] { color: #8d3411; background: #fff0e6; border-color: #d3906b }
+.instrument-room .sw-row-body,
+.instrument-room .sw-proof { padding: 0 14px 16px 78px; font-size: 15px; line-height: 1.75 }
+.instrument-room .sw-row-body dl { margin-top: 0 }
+.instrument-room .sw-row-body dd,
+.instrument-room .sw-proof p { color: #243e51 }
+.instrument-room .sw-more-line { flex-wrap: wrap; gap: 6px 18px }
+.instrument-room .sw-row-body dt,
+.instrument-room .sw-more-line :is(button, a),
+.instrument-room .sw-proof a { font-size: 14px; color: #314e64; line-height: 1.8 }
+.instrument-room .sw-proof b { display: block; color: var(--sw-accent); margin-bottom: 4px }
+.instrument-room .sw-proof a { width: fit-content }
+.instrument-room .sw-load { min-height: 46px; font-size: 15px }
+
+/* Preserve space for up to three names without covering the whole mobile page. */
+.sw-compare-dock {
+  position: sticky;
+  z-index: 5;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1050px;
+  margin: 16px auto 0;
+  padding: 7px;
+  color: #f3f8fb;
+  font-size: 14px;
+  line-height: 1.45;
+  background: #132535;
+  border: 1px solid #304b5e;
+  box-shadow: 0 4px 18px #09192824;
+}
+.sw-compare-dock > div { display: flex; flex: 1; min-width: 0; gap: 5px }
+.sw-compare-dock button {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  min-height: 40px;
+  color: inherit;
+}
+.sw-compare-dock > div button { min-width: 0; flex-shrink: 1; background: #284257 }
+.sw-compare-dock button span { text-overflow: ellipsis; overflow: hidden; white-space: nowrap }
+.sw-compare-dock .sw-show-compare { background: #ff985f; color: #132535; font-weight: 650 }
+.sw-compare-dock button:hover { box-shadow: inset 0 0 0 1px #ffbc93 }
+.sw-compare-dock button:focus-visible { outline: 2px solid #ffbc93; outline-offset: 1px }
+
+@container (max-width: 545px) {
+  .instrument-room .sw-record-line {
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    grid-template-areas: 'logo title title' 'copy copy copy' 'access access controls';
+    gap: 7px 11px;
+  }
+  .instrument-room .sw-record-title button { font-size: 18px }
+  .instrument-room .sw-row-actions button { width: 40px; height: 40px }
+  .instrument-room .sw-row-actions .sw-add-compare { width: auto; padding-inline: 11px }
+  .instrument-room :is(.sw-logo,.sw-symbol) { height: 39px }
+  .instrument-room .sw-row-body,
+  .instrument-room .sw-proof { padding: 0 9px 14px }
+  .instrument-room .sw-row-body dl div { grid-template-columns: 2.5em 1fr }
+  .instrument-room .sw-spectrum-key { gap: 2px 13px }
+  .sw-record-copy a { padding: 4px 0 }
+}
+@container (max-width: 370px) {
+  .instrument-room .sw-find > button { padding: 0 8px }
+  .instrument-room .sw-selectors { grid-template-columns: 1fr }
+  .instrument-room .sw-find input::placeholder { font-size: 14px }
+}
+@media (max-width: 760px) {
+  .software-atlas:has(.instrument-room) .sw-mast-title h1 { font-size: 28px }
+  .software-atlas:has(.instrument-room) .sw-mast-title > span { display: none }
+  .instrument-room .sw-rail-toggle { min-height: 44px; justify-content: space-between; gap: 8px; font-size: 14px }
+  .instrument-room .sw-rail-toggle svg:last-child { margin-left: auto }
+  .instrument-room .sw-rail-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg) }
+  .instrument-room .sw-matrix table { border-spacing: 2px }
+  .instrument-room .sw-matrix th:first-child { width: 5.1em }
+  .sw-presets { gap: 0 16px }
+  .sw-presets > span { font-size: 13px }
+  .sw-compare-dock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; padding: 6px }
+  .sw-compare-dock > div { grid-column: 1 / -1 }
+  .sw-compare-dock > div button { flex: 1; gap: 3px; font-size: 13px; padding: 0 6px }
+  .sw-compare-dock > span { padding-left: 7px }
+  .sw-compare-dock > button:last-child { width: 42px }
+}
+@media (max-width: 640px) {
+  .software-atlas:has(.instrument-room) .sw-specimens { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .software-atlas .sw-specimens > div { grid-column: 1/-1; border-bottom: 1px solid var(--sw-line) }
+  .software-atlas .sw-specimens a { align-items: start; flex-direction: column; padding: 8px; gap: 2px; border-bottom: none }
+  .software-atlas .sw-specimens a:nth-child(2) { border-left: 0 }
+  .software-atlas .sw-specimens a:nth-child(3) { border-left: 1px solid #bbc6c4 }
+  .software-atlas .sw-specimens a img { width: 100%; height: 46px; object-position: 50% 40% }
+  .software-atlas .sw-specimens a small,
+  .software-atlas .sw-specimens a b { display: none }
+  .software-atlas .sw-specimens a strong { font-size: 14px; line-height: 1.45 }
+  .sw-presets { justify-content: space-between; gap: 0 6px }
+  .sw-presets > span { flex-basis: 100%; padding-top: 8px }
+  .sw-presets > a { min-height: 39px; gap: 4px }
+  .instrument-room .sw-selectors select,
+  .sw-specimens .sw-ask-task select { font-size: 16px }
+}
+@media (max-width: 370px) {
+  .instrument-room .sw-matrix th button { font-size: 13px }
+  .sw-presets > a { font-size: 13px }
+}

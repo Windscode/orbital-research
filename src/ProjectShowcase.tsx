@@ -1,4 +1,6 @@
 import ProjectCasePlate from './ProjectCasePlate';
+import ProjectLead from './project/ProjectLead';
+import currentReview from '../research/project-public-review-v26.json';
 import {lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {ArrowDownToLine,ArrowRight,ArrowUpRight,BookOpen,Layers3,NotebookPen,ScanLine} from 'lucide-react';
 import boardReview from '../research/project-review-v18.json';
@@ -9,6 +11,8 @@ import {assetUrl} from './assetUrl';
 import './project-casebook.css';
 import './project-bearing.css';
 
+const ArchitectureStudy=lazy(()=>import('./project/Architecture'));
+const ReceptionBench=lazy(()=>import('./relay/ReceptionBench'));
 const ThermalMemoryCase = lazy(()=>import('./ProjectEngineeringCases').then(module=>({default:module.ThermalMemoryCase})));
 const ArchiveIdentityCase = lazy(()=>import('./ProjectEngineeringCases').then(module=>({default:module.ArchiveIdentityCase})));
 const ConductorStudy = lazy(()=>import('./ProjectConductorStudy'));
@@ -24,6 +28,7 @@ const SwingStudy = lazy(()=>import('./ProjectSwingStudy'));
 const groups = [
   {label:'项目概况',icon:NotebookPen,sections:[{id:'overview',label:'项目概况'}]},
   {label:'工程记录',icon:BookOpen,sections:[
+    {id:'reception',label:'地面接收对照'},
     {id:'bearing-test',label:'钢板孔壁承压'},
     {id:'swing-inertia',label:'摆架惯量试验'},
     {id:'recording-comparison',label:'设备记录对读'},
@@ -32,7 +37,8 @@ const groups = [
     {id:'conductors',label:'电芯互连'}, {id:'material',label:'材料与初温'}, {id:'technical',label:'电热、流体与接触'},
   ]},
   {label:'软件架构',icon:Layers3,sections:[
-    {id:'architecture',label:'模块与接口'}, {id:'pipeline',label:'仿真流程'}, {id:'topics',label:'模型参考'}, {id:'scenarios',label:'研究场景'},
+    {id:'architecture-study',label:'从装配到实收'},
+    {id:'architecture',label:'历史模块记录'}, {id:'pipeline',label:'仿真流程'}, {id:'topics',label:'模型参考'}, {id:'scenarios',label:'研究场景'},
   ]},
   {label:'验证与依据',icon:ScanLine,sections:[
     {id:'validation',label:'运行和测试'}, {id:'evidence',label:'实现说明'}, {id:'limitations',label:'范围与后续实验'},
@@ -54,6 +60,7 @@ function subscribe(notify:()=>void) {
 
 const getProjectHash=()=>location.hash;
 const otherCases=[
+  {id:'reception',date:'2026-12-26',title:'八条记录，为什么只有七条收齐？',text:'在合成的地形剖面上改变天线高度，沿同一条采样记录核对入队、发送和地面实收时刻。'},
   {id:'bearing-test',date:'2026-12-01',title:'同一块钢板，两次经过 120 kN',
     text:'沿 4,695 对实测读数找到峰前与峰后的同载荷位移，查看 218 段散斑测量在哪个阶段失去了跟踪。'},
   {id:'swing-inertia',date:'2026-12-01',title:'用两处支点量出摆架的转动惯量',
@@ -79,25 +86,18 @@ function ProjectOverview() {
   const [query,setQuery]=useState('');
   const cases=otherCases.filter(item=>(item.title+item.text+item.date).toLowerCase().includes(query.trim().toLowerCase()));
   return <>
-    <section className="pc-masthead">
-      <div><p className="pc-dateline">个人研究项目 · C++20 / Unreal Engine 5</p><h1>Aerospace<wbr/>SimUE</h1>
-        <h2>地面试验、星载设备仿真与遥测回放</h2>
-        <p>AerospaceSimUE 在 C++ 中计算装配的质量、电和热，在 Unreal 编辑器中检查几何、比较材料输入、回放设备记录。工程手记收录了地面钢板拉伸、摆架称重和板卡热响应。每个案例给出试件、观测通道和对应记录，可以沿一条曲线追到数据文件里的那一行。</p>
-        <div className="pc-leading-links"><button className="pc-read-index" onClick={()=>document.querySelector<HTMLInputElement>('.pc-journal-search input')?.focus()}>查阅工程手记</button><a href={projectHref('bearing-test')}>钢板承压试验</a>
-          <a href={projectHref('architecture')}>查看模块与接口<ArrowUpRight size={15}/></a></div>
-      </div><ProjectCasePlate/>
-    </section>
+    <ProjectLead/>
     <section className="pc-overview-body">
       <div><h2>工程手记</h2><label className="pc-journal-search"><input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label="搜索工程手记" placeholder="查试件、器件或工程问题"/><small aria-live="polite">{cases.length} / {otherCases.length} 篇</small></label><div className="pc-case-rows">{cases.map(item=><a key={item.id} href={projectHref(item.id)}>
         {item.date?<time dateTime={item.date}>{item.date.replaceAll('-','.')}</time>:<small>基础记录</small>}
         <div><h3>{item.title}</h3><p>{item.text}</p></div><ArrowUpRight size={17}/>
       </a>)}{!cases.length&&<p>没有匹配的手记。<button onClick={()=>setQuery('')}>清除搜索</button></p>}</div></div>
-      <aside className="pc-overview-aside"><h2>怎样读这个项目</h2>
-        <p>代码里有一条调用路径、一个小模型通过了对照、完整装配成功读入，分别回答不同的问题。沿以下两个入口，可以核查某一项结果究竟覆盖到了哪一步。</p>
-        <a href={projectHref('pipeline')}>跟一次仿真步，看状态如何提交<ArrowRight size={15}/></a>
+      <div className="as-archive"><ProjectCasePlate/><aside className="pc-overview-aside"><h2>怎样读这个项目</h2>
+        <p>阅读实现能说明程序怎样处理输入。对照实测值时，还需要核对试件、传感器、运行配置和记录日期。两条入口分别追踪执行过程与已有验证。</p>
+        <a href={projectHref('architecture-study')}>看装配、推进与地面接收<ArrowRight size={15}/></a>
         <a href={projectHref('validation')}>查运行输入、断言与原始数值<ArrowRight size={15}/></a>
         <p className="pc-aside-scope">摆架记录对应地面计量，板卡记录对应地面热工况。每项手记单列试件、数据时间和工程版本，便于回到同一次运行。</p>
-      </aside>
+      </aside></div>
     </section>
   </>;
 }
@@ -144,16 +144,16 @@ export default function ProjectShowcase() {
       const {siteCorrections:conductorEdits,presentationRecommendations:editorialNotes,...conductorRecord}=conductors;
       const {siteCorrections:materialEdits,...materialRecord}=materials;
       const record={
-        format:'orbital-project-notes',version:6,reviewedAt:review.reviewedOn,implementationCommit:review.implementationCommit,
-        currentReview:review,bearingHistories,bearingOptics,swingReview,swingMeasurements,recordingReview,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
-        overview:{title:report.title,scope:review.scope,archive:report.overview},
+        format:'orbital-project-notes',version:7,reviewedAt:currentReview.reviewedOn,
+        currentReview,historicalBearingStudy:review,bearingHistories,bearingOptics,swingReview,swingMeasurements,recordingReview,recordings,comparisonFixtures,boardReview,boardObservations,fieldAndArchiveReview:fieldReview,recentReview:conductorRecord,materialReview:materialRecord,archiveReviewedAt:report.reviewedAt,
+        overview:{title:report.title,scope:currentReview.scope,archive:report.overview},
         architecture:report.architecture,pipeline:report.pipeline,deepTopics:report.deepTopics,scenarios:report.scenarios,
         validation:report.validation,limitations:report.limitations,nextExperiments:report.nextExperiments,
         stories:technical.stories,evidence:[...review.evidence,...swingReview.evidence,...recordingReview.evidence,...boardReview.evidence,...fieldReview.evidence,...report.evidence.map(({id,title,status,detail})=>({id,title,status,detail}))],
       };
       const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
       const link=document.createElement('a');
-      link.href=url;link.download='AerospaceSimUE-notes-'+review.reviewedOn+'.json';
+      link.href=url;link.download='AerospaceSimUE-notes-'+currentReview.reviewedOn+'.json';
       document.body.append(link);link.click();link.remove();
       window.setTimeout(()=>URL.revokeObjectURL(url),1000);
       setNotice('已导出本期案例和历次工程记录。');
@@ -167,6 +167,8 @@ export default function ProjectShowcase() {
   function panel() {
     switch(section) {
       case 'overview':return <ProjectOverview/>;
+      case 'architecture-study':return <ArchitectureStudy stage={parameters.get('stage')||'geometry'}/>;
+      case 'reception':return <ReceptionBench key={hash} params={parameters} project/>;
       case 'bearing-test':return <BearingStudy params={parameters}/>;
       case 'swing-inertia':return <SwingStudy params={parameters}/>;
       case 'recording-comparison':return <RecordingStudy params={parameters}/>;
@@ -181,7 +183,7 @@ export default function ProjectShowcase() {
     }
   }
 
-  return <div className="project-showcase project-casebook">
+  return <div className="project-showcase project-casebook as-project" data-project={section}>
     <nav className="pc-band" aria-label="个人项目栏目">
       <div>{groups.map(item=><a key={item.label} href={projectHref(item.sections[0].id)} aria-current={item===group?'true':undefined}>
         <item.icon size={16}/>{item.label}
@@ -196,7 +198,7 @@ export default function ProjectShowcase() {
     <div className="pc-panel" ref={main} tabIndex={-1}>
       <Suspense fallback={<p className="pc-loading" role="status">正在打开工程记录…</p>}>{panel()}</Suspense>
     </div>
-    <footer className="pc-footer"><span>工程版本 <code>{review.implementationCommit.slice(0,12)}</code> · {review.implementationDate}</span>
-      <span>本次核对 {review.reviewedOn} · 原运行日期见各记录</span></footer>
+    <footer className="pc-footer"><span>本次实现核对 {currentReview.reviewedOn} · 未运行 UE</span>
+      <span>历史试验的版本与运行日期见各记录</span></footer>
   </div>;
 }

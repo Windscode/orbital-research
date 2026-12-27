@@ -1,0 +1,43 @@
+{
+  "queriedOn": "2026-12-26",
+  "base": "collection-check-2026-12-02.json",
+  "interval": {
+    "from": "2026-11-24T00:00:00Z",
+    "through": "2026-12-01T16:00:00Z"
+  },
+  "point": {
+    "lon": 85,
+    "lat": 32,
+    "tile": "h25v05"
+  },
+  "queries": [
+    {
+      "platform": "Terra",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2565093311-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50",
+      "hits": 8,
+      "file": "terra-2026-12-26.json",
+      "sha256": "01ed306e8ce71fb6aac3d136354f5aa6534bae799b135988c5d5750ea9ec8907"
+    },
+    {
+      "platform": "Aqua",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C3091256524-NSIDC_CPRD&point=85%2C32&temporal=2026-11-24T00%3A00%3A00Z%2C2026-12-01T16%3A00%3A00Z&sort_key%5B%5D=start_date&page_size=50",
+      "hits": 8,
+      "file": "aqua-2026-12-26.json",
+      "sha256": "e335a77a487cad415d8029f2109b1080d8ce916e35bc3ffe19faab0170dabcec"
+    }
+  ],
+  "tiles": [
+    {
+      "platform": "Terra",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4443302258-NSIDC_CPRD/1.umm_json",
+      "file": "G4443302258-NSIDC_CPRD.json",
+      "sha256": "8688831f49921f715cb3ef691d28927b1ba8311fb568d5989e6f3963c01cae07"
+    },
+    {
+      "platform": "Aqua",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/G4435828825-NSIDC_CPRD/1.umm_json",
+      "file": "G4435828825-NSIDC_CPRD.json",
+      "sha256": "5b19c59822f711152629e5bb48aaf1e13a98a6054013621661a7d74e5b288cc8"
+    }
+  ]
+}

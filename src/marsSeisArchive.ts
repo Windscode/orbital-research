@@ -1,7 +1,7 @@
 import {assetUrl} from './assetUrl';
 import {cachedResource} from './cachedResource';
 import {readDownload} from './downloadResponse';
-import {readMarsMiniSeed, seisAxes} from './marsSeis';
+import {eventStart, eventEnd, readMarsMiniSeed, seisAxes} from './marsSeis';
 
 const base = 'https://service.earthscope.org/';
 const selection = 'net=XB&sta=ELYSE&loc=02&cha=BHU,BHV,BHW&starttime=2019-05-23T02:21:00&endtime=2019-05-23T02:29:00';
@@ -46,12 +46,17 @@ export const marsArchive = cachedResource(async () => {
     if (!channel) throw new Error('波形不在仪器响应的有效期内');
     const response = child(channel, 'Response'), gain = child(response, 'InstrumentSensitivity');
     if (+field(channel, 'SampleRate') !== traces[axis].rate) throw new Error('采样率与台站文件不符');
-    return {axis, azimuth:+field(channel,'Azimuth'), dip:+field(channel,'Dip'), sensitivity:+field(gain,'Value'), frequency:+field(gain,'Frequency'),
+    const azimuth=+field(channel,'Azimuth'), dip=+field(channel,'Dip');
+    const sensitivity=+field(gain,'Value'), frequency=+field(gain,'Frequency');
+    if (![azimuth,dip,sensitivity,frequency].every(Number.isFinite) || azimuth<0 || azimuth>=360 ||
+        Math.abs(dip)>90 || sensitivity<=0 || frequency<=0) throw new Error('仪器方向或灵敏度字段不符');
+    return {axis, azimuth, dip, sensitivity, frequency,
       unit:field(child(gain,'InputUnits'),'Name'), output:field(child(gain,'OutputUnits'),'Name'), stages:children(response, 'Stage').length,
       start:channel.getAttribute('startDate')!.slice(0,10), end:channel.getAttribute('endDate')!.slice(0,10)};
   });
   const catalog = xml(await eventXml.text());
   const event = child(child(catalog, 'eventParameters'), 'event');
+  if (event.getAttribute('publicID') !== 'smi:insight.mqs/mqs2019jzqa') throw new Error('事件编号与 S0173a 不符');
   const origin = children(event, 'origin').find(el => el.getAttribute('publicID') === field(event, 'preferredOriginID'));
   if (!origin) throw new Error('事件目录缺少首选震源解');
   const picks = (['P','S'] as const).map(phase => {
@@ -59,9 +64,16 @@ export const marsArchive = cachedResource(async () => {
     const pick = arrival && children(event, 'pick').find(p => p.getAttribute('publicID') === field(arrival,'pickID'));
     if (!pick) throw new Error('首选震源未关联 '+phase+' 拾取');
     const time = child(pick, 'time'), value = field(time, 'value');
-    return {phase, utc:value, ms:Date.parse(value), minus:+field(time,'lowerUncertainty'), plus:+field(time,'upperUncertainty'),
-      channel:child(pick,'waveformID').getAttribute('channelCode'), mode:field(pick,'evaluationMode')};
+    const waveform = child(pick,'waveformID'), ms = Date.parse(value);
+    const minus=+field(time,'lowerUncertainty'), plus=+field(time,'upperUncertainty');
+    const channel=waveform.getAttribute('channelCode'), mode=field(pick,'evaluationMode');
+    if (waveform.getAttribute('networkCode') !== 'XB' || waveform.getAttribute('stationCode') !== 'ELYSE' ||
+        waveform.getAttribute('locationCode') !== '02' || channel !== 'BHZ' || mode !== 'manual' ||
+        ![ms,minus,plus].every(Number.isFinite) || minus < 0 || plus < 0 ||
+        ms < eventStart + 30000 || ms > eventEnd - 30000) throw new Error('拾取通道、时间或不确定度不符');
+    return {phase, utc:value, ms, minus, plus, channel, mode};
   });
+  if (picks[0].ms >= picks[1].ms) throw new Error('S0173a 的 P 与 S 波拾取顺序不符');
   return {traces, channels, picks, origin:field(child(origin,'time'),'value'), eventId:field(child(event,'description'),'text')};
 });
 export type SeisArchive = Awaited<ReturnType<typeof marsArchive.load>>;

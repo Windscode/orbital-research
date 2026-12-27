@@ -5,51 +5,65 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "ariane-6",
-    "configuration": "Ariane 64 · 四枚 P120C · 20 m 长整流罩基线",
-    "reviewedOn": "2026-10-26",
+    "configuration": "Ariane 64 · VA267 · 四枚 P120C 与 20 m 长罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "明确选用 Ariane 64，保留四助推器，不把 A62 与 A64 混成同一构型。",
-      "按 5.4 m 芯级与 3.4 m 助推器直径关系重做外形。",
-      "增加 Vulcain、Vinci、固体装药示意以及不同尺度的低温贮箱。"
+      "按 2026 年 2 月 12 日 VA267 任务核定 62 m 组合体，四枚助推器长 22 m。",
+      "分别画出主级、Vinci 发动机伸入的级间、上面级与整流罩接口。",
+      "按照厂商贮箱说明区分两级的下部液氢箱与上部液氧箱。"
     ],
     "features": [
       {
-        "title": "四枚 P120C",
-        "detail": "A64 采用四枚固体助推器，A62 为两枚。这里显示前者，助推器内的实体颜色只表示装药区，不表达药柱燃面。",
-        "partId": "boosters",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_6_what_s_it_made_of"
-      },
-      {
-        "title": "Vulcain 2.1 芯级",
-        "detail": "单台低温发动机位于主级底部。主级与助推器分别承担推进功能，拆分时可看出两者连接关系。",
-        "partId": "engine",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/The_engines_of_Ariane_6"
-      },
-      {
-        "title": "Vinci 上面级",
-        "detail": "上面级使用可再启动 Vinci；本模型增加独立喷管和氢氧容器，未以主级圆柱缩小代替全部系统。",
-        "partId": "stage-2",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/The_engines_of_Ariane_6"
-      },
-      {
-        "title": "长整流罩",
-        "detail": "采用 ESA 所列 20 m 长罩，对应约 62 m 整箭包络。短罩与其他任务构型不在当前装配状态中。",
+        "title": "VA267 的 20 m 长罩",
+        "detail": "32 颗卫星及其分配器由 20 m 长的整流罩保护。此前装 14 m 短罩的 Ariane 62 高 56 m，此次总高为 62 m。",
         "partId": "fairing",
-        "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_6_what_s_it_made_of"
+        "sourceUrl": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/"
+      },
+      {
+        "title": "四枚 22 m 助推器",
+        "detail": "VA267 的每枚助推器直径 3.4 m，内部为一台 P120C。按发射图处理朝芯级收拢的头锥。",
+        "partId": "boosters",
+        "sourceUrl": "https://www.ariane.group/app/uploads/2026/02/LAUNCH-KIT-VA267-EN_FINAL.pdf#page=4"
+      },
+      {
+        "title": "32 m 液体主级",
+        "detail": "Vulcain 2.1 下方的喷口是主级长度的下端。氢箱在下、氧箱在上，两箱之间有连接段。",
+        "partId": "stage-1",
+        "sourceUrl": "https://www.ariane.group/en/space-transportation/ariane-6/"
+      },
+      {
+        "title": "Vinci 与级间的套合",
+        "detail": "厂商规格给出 ULPM 全长 12 m，VA267 发射图标出 9 m。切开主级上部可见伸入级间的 Vinci 喷管。",
+        "partId": "stage-2",
+        "sourceUrl": "https://www.ariane.group/en/space-transportation/ariane-6/"
+      },
+      {
+        "title": "外形相近的两种发动机",
+        "detail": "后续 VA271 资料指出 P160C 发动机本体比 P120C 长 1 m，助推器的外尺寸保持一致。批次需要查发射记录。",
+        "partId": "boosters",
+        "sourceUrl": "https://www.ariane.group/app/uploads/2026/11/launch-kit-va271-en_final_launch-24-nov.pdf#page=4"
       }
     ],
     "uncertainties": [
-      "采用公开基础构型；后续增强版助推器与任务特定载荷适配器没有并入。",
-      "低温贮箱分界、绝热厚度、APU 和增压管路尚未获得足够几何约束。"
+      "发射图给上面级标注 9 m，厂商部件页列出 ULPM 长 12 m。图中将约 3 m 置入级间以对照两种长度，实际接头站位仍待确认。",
+      "助推器头部偏心量、装药轮廓与分离接头位置按外形示意。起飞质量采用 VA267 发射包的数据。"
     ],
     "sources": [
       {
-        "title": "ESA · Ariane 6: what's it made of?",
-        "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_6_what_s_it_made_of"
+        "title": "ArianeGroup · VA267 长罩与此前 14 m 罩的整箭高度对照",
+        "url": "https://www.ariane.group/en/news/next-ariane-6-launch-on-12-february-2026-why-you-definitely-should-not-miss-it/"
       },
       {
-        "title": "ESA · The engines of Ariane 6",
-        "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/The_engines_of_Ariane_6"
+        "title": "ArianeGroup · Ariane 6 各级结构与推进剂贮箱",
+        "url": "https://www.ariane.group/en/space-transportation/ariane-6/"
+      },
+      {
+        "title": "ArianeGroup · VA267 发射资料第 4 页",
+        "url": "https://www.ariane.group/app/uploads/2026/02/LAUNCH-KIT-VA267-EN_FINAL.pdf#page=4"
+      },
+      {
+        "title": "ArianeGroup · VA271 发射资料第 4 页，P160C 对照",
+        "url": "https://www.ariane.group/app/uploads/2026/11/launch-kit-va271-en_final_launch-24-nov.pdf#page=4"
       }
     ]
   },
@@ -77,10 +91,10 @@
     },
     {
       "id": "boosters",
-      "name": "P120C助推器",
-      "description": "A62两枚、A64四枚；当前模型展示四枚配置。",
+      "name": "P120C 助推器",
+      "description": "四枚助推器各装一台 P120C。22 m 指整个助推器的长度，含头部和尾部。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview"
+      "sourceUrl": "https://www.ariane.group/app/uploads/2026/02/LAUNCH-KIT-VA267-EN_FINAL.pdf#page=4"
     },
     {
       "id": "engine",
@@ -92,9 +106,9 @@
     {
       "id": "tank",
       "name": "低温贮箱",
-      "description": "液氢液氧箱体内部比例为工程示意。",
+      "description": "两级均为液氢箱在下、液氧箱在上。颜色表示分舱，不能从图中反推燃料装载量。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview"
+      "sourceUrl": "https://www.ariane.group/en/space-transportation/ariane-6/"
     }
   ]
 }

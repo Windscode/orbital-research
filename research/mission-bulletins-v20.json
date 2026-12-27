@@ -133,6 +133,10 @@
     "nilsLicence": {
       "title": "数据许可 · CC BY-NC-SA 4.0",
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "voyagerSeconds": {
+      "title": "NASA · 11 月 20 日公布的秒级时刻",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-20-v-g-r/"
     }
   },
   "missions": [
@@ -363,8 +367,8 @@
       "measures": [
         {
           "label": "越过一光日",
-          "value": "11 月 18 日 10:16 UTC",
-          "source": "voyagerMark"
+          "value": "11 月 18 日 10:16:07 UTC",
+          "source": "voyagerSeconds"
         },
         {
           "label": "接收报告所指台站",
@@ -378,7 +382,7 @@
           "label": "10 月 29 日",
           "kind": "published",
           "title": "此前的短时失联已经恢复",
-          "detail": "NASA 在 29 日回顾了 20 日开始的通信中断，约 48 小时后链路自行恢复。该日志所述是十月事件。",
+          "detail": "10 月 18 日和 19 日，深空网在两次计划联络中均未检出信号。20 日信号自行恢复，地面当时还没有发出排查指令。29 日是 NASA 发布回顾的日期。",
           "sources": [
             "voyagerOct"
           ]
@@ -398,9 +402,10 @@
           "label": "11 月 18 日 · UTC",
           "kind": "confirmed",
           "title": "地心距离达到一光日",
-          "detail": "NASA 在 19 日公告中给出的时刻为 18 日 02:16 太平洋标准时间，折合 10:16 UTC。星历计算与工程遥测回答不同的问题。",
+          "detail": "NASA 19 日公告给到 10:16 UTC，20 日的天文图文给出 10:16:07 UTC。实验中的地心星历样本取在 10:16:00，比里程碑早 7 秒。",
           "sources": [
-            "voyagerMark"
+            "voyagerMark",
+            "voyagerSeconds"
           ]
         },
         {

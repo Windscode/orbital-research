@@ -1,0 +1,153 @@
+:root {
+  --space: #080d13;
+  --flare: #ff713d;
+  --air: #b2bfcc;
+  --page: #f7f8f7;
+  --ink: #121b25;
+  --metal: #4d5b67;
+  --accent: #b73f18;
+  --fog: #d5dade;
+  --nav-height: 72px;
+  --edge: clamp(24px, 5.75vw, 112px);
+  --sheet: min(100% - 2 * var(--edge), 1472px);
+  --text: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-sans: var(--text);
+  --display: 'Space Grotesk', var(--text);
+  --telemetry: 'Space Grotesk', 'Consolas', var(--text);
+}
+html {scroll-padding-top:calc(var(--nav-height) + 20px)}
+#root > .mission-nav {
+  z-index:45;
+  position:sticky;
+  top:0;
+  font-family:var(--text);
+  background:#080c11;
+  color:#f4f6fa;
+  border-bottom:1px solid #ffffff21;
+}
+.mission-nav > div {
+  width:min(100% - clamp(38px,7.6vw,140px),1680px);
+  margin:auto;
+  height:calc(var(--nav-height) - 1px);
+  display:flex;
+  gap:clamp(18px,2.8vw,54px);
+  align-items:center;
+  justify-content:space-between;
+}
+.mission-brand {
+  font:700 22px/1 var(--display);
+  display:inline-flex;
+  align-items:center;
+  flex:none;
+  gap:9px;
+  color:#f3f6f8;
+  white-space:nowrap;
+}
+.mission-brand svg {width:44px;height:42px;margin-left:-3px;}
+.mission-brand b {font:700 17px/1 var(--display); letter-spacing:.1em;}
+.mission-brand span {letter-spacing:.03em;}
+.mission-nav #primary-navigation {
+  display:flex;
+  align-items:stretch;
+  height:100%;
+  gap:clamp(16px,2.06vw,38px);
+  white-space:nowrap;
+}
+.mission-nav #primary-navigation a {
+  display:flex;
+  align-items:center;
+  color:#c1c9d1;
+  font-size:clamp(14px,1.02vw,16px);
+  position:relative;
+  font-weight:500;
+  transition:color .18s ease;
+}
+.mission-nav #primary-navigation a:hover,
+.mission-nav #primary-navigation a[aria-current] {color:white}
+.mission-nav #primary-navigation a::after {
+  content:'';
+  position:absolute;
+  height:3px;
+  bottom:-1px;
+  left:0;right:0;
+  background:var(--flare);
+  transform:scaleX(0);
+  transition:transform .2s;
+}
+.mission-nav #primary-navigation a[aria-current]::after,
+.mission-nav #primary-navigation a:hover::after {transform:scaleX(1)}
+.mission-actions {display:flex;align-items:center;gap:4px}
+.mission-actions button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  min-width:39px;
+  min-height:40px;
+  border-radius:6px;
+  color:#eef2f8;
+  position:relative;
+}
+.mission-actions button:hover {background:#ffffff1a}
+.mission-actions button:first-child {padding-inline:9px;}
+.mission-actions kbd {
+  font:500 12px/1 var(--display); border:1px solid #414752;
+  border-radius:4px; padding:4px 6px; white-space:nowrap; color:#bdc6d2;
+}
+.mission-actions sup {
+  position:absolute;right:1px;top:1px;
+  min-width:16px;height:16px;
+  background:var(--flare);color:#111;
+  font:700 11px/16px var(--display);border-radius:30px;
+}
+.compact-page { display:none; }
+body .inner-page {animation:none}
+.mission-nav :focus-visible, .mission-home :focus-visible, .pass-workbench :focus-visible {
+  outline:3px solid #f59363;outline-offset:3px;
+}
+#root > .site-footer {background:var(--space);color:#d8dfe6;}
+#root .site-footer .mission-brand {display:inline-flex;color:white;font-size:21px}
+#root .site-footer .footer-main .mission-brand svg {width:40px;height:40px;color:#fff;}
+#root .site-footer .footer-main a:not(.mission-brand),
+#root .site-footer .footer-main button {font-size:14px;color:#c0cdd7}
+#root .site-footer .footer-bottom {color:#a7b4c1;font-size:12px;}
+#root > .reading-connections {background:#eaedeF}
+@media(max-width:1350px) {
+  .mission-actions kbd {display:none}
+  .mission-nav > div {gap:18px;width:calc(100% - 6vw)}
+  .mission-nav #primary-navigation {gap:1.7vw;}
+}
+@media(max-width:1160px) {
+  .mission-brand {font-size:20px;gap:6px}
+  .mission-brand svg {width:37px}
+  .mission-brand b {font-size:14px}
+  .mission-nav #primary-navigation {gap:1.35vw;}
+  .mission-nav > div {gap:12px}
+  .mission-actions {gap:0}
+  .mission-actions button {min-width:36px}
+}
+@media(max-width:1020px) {
+  :root {--nav-height:62px;--edge:4.5vw}
+  .mission-nav #primary-navigation {display:none;}
+  .mission-nav > div {width:calc(100% - 2 * var(--edge));}
+  .compact-page {display:block;padding-left:16px;border-left:1px solid #ffffff42;color:#cad4dc;font-size:14px;white-space:nowrap;}
+  .mission-actions {margin-left:auto;}
+  .mission-actions button {min-width:44px;min-height:44px;}
+  .mission-actions button:last-child {margin-right:-9px;}
+}
+@media(max-width:650px){
+  :root {--edge:20px;--nav-height:58px;}
+  .compact-page {display:none}
+  #root .site-footer .footer-bottom {font-size:11px;line-height:1.7}
+}
+@media(max-width:365px){
+  :root {--edge:14px}
+  .mission-actions button{min-width:38px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html:focus-within, html {scroll-behavior:auto!important}
+  *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Native dialog stacking also covers search opened over an article or a model. */
+html:has(dialog.modal[open]) {overflow:hidden}

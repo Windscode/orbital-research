@@ -5,47 +5,55 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "new-glenn",
-    "configuration": "New Glenn · 七台 BE-4 / 双 BE-3U 基本型",
-    "reviewedOn": "2026-10-26",
+    "configuration": "New Glenn 7×2 · NG-2 飞行构型参考 · 七米整流罩",
+    "reviewedOn": "2026-12-26",
     "changes": [
-      "单独重做七米直径两级箭体，增加蓝色尾段、前部控制面和后部边条。",
-      "一级七台 BE-4 与二级双 BE-3U 分开建模。",
-      "着陆支撑从通用四腿改成六个收拢支腿位置。"
+      "按约 98 m 高度与七米罩校准双级基本型，区分一级七台 BE-4 和二级两台 BE-3U。",
+      "分开四片活动面和两片固定边条，并补充转轴和边条根部。",
+      "在一级尾段保留六个收拢支撑位置，发射状态不展示展开着陆。"
     ],
     "features": [
       {
-        "title": "七台 BE-4",
-        "detail": "所选基本型一级采用七台 BE-4，六外一内的布局仅表达数量与空间关系。它不是官网另列的 9×4 后续版本。",
+        "title": "七台与两台",
+        "detail": "按双级 7×2 方案布置一级七台 BE-4，二级两台氢氧 BE-3U 通过级间段与一级衔接。",
         "partId": "engine",
         "sourceUrl": "https://www.blueorigin.com/new-glenn"
       },
       {
-        "title": "双 BE-3U 上面级",
-        "detail": "氢氧上面级有两台真空发动机，剖切后能看到与一级不同的贮箱尺度与双喷管。",
-        "partId": "stage-2",
-        "sourceUrl": "https://www.blueorigin.com/new-glenn"
+        "title": "分辨两类气动面",
+        "detail": "Rev C 表 1-1 把四片活动翼面和两片固定边条分列。模型只采用这组识别特征，外包络采用厂商后续公开值。",
+        "partId": "stage-1",
+        "sourceUrl": "https://yellowdragonblog.com/wp-content/uploads/2019/01/new_glenn_payload_users_guide_rev_c.pdf#page=18"
       },
       {
-        "title": "四控制面与六支腿",
-        "detail": "厂家列出四个气动控制面和六个液压支腿。控制面、边条、收拢支腿在模型中分开表达。",
+        "title": "六个着陆支撑位置",
+        "detail": "四片活动翼面在一级前部。尾部有六条液压支腿，图示发射状态保持收拢。",
         "partId": "legs",
         "sourceUrl": "https://www.blueorigin.com/new-glenn"
       },
       {
-        "title": "七米整流罩",
-        "detail": "采用七米外径的宽整流罩，延续基本型约 98 m 高度量级。载荷设备与可用内部包络不由该网格定义。",
+        "title": "七米罩对应的发射任务",
+        "detail": "NG-2 将两艘 ESCAPADE 航天器送入太空。飞行结束后一级在 Jacklyn 上着陆。模型仅展示发射时的组合体。",
         "partId": "fairing",
-        "sourceUrl": "https://www.blueorigin.com/new-glenn"
+        "sourceUrl": "https://www.blueorigin.com/news/new-glenn-launches-nasa-escapade-lands-fully-reusable-booster"
       }
     ],
     "uncertainties": [
-      "官网同时介绍后续 9×4 版本；本模型明确保持七台 / 双台基本型，参数不能跨版本拼接。",
-      "控制面铰接、边条轮廓、支腿机构、级间长度和贮箱比例均为功能级示意。"
+      "现行产品页确认四片活动面与六个支撑位置。固定边条数量依据早期指南表 1-1，存档访问不稳定，NG-2 精确轮廓仍待核实。",
+      "不沿用早期指南的 96 m 总高。级间、罩体长度、翼面跨度和贮箱布局均按示意处理，9×4 与附加第三级另属其他方案。"
     ],
     "sources": [
       {
-        "title": "Blue Origin · New Glenn 基本型产品说明",
+        "title": "Blue Origin · New Glenn 构型与一级回收组件",
         "url": "https://www.blueorigin.com/new-glenn"
+      },
+      {
+        "title": "Blue Origin · 早期用户指南 Rev C 表 1-1，第三方存档",
+        "url": "https://yellowdragonblog.com/wp-content/uploads/2019/01/new_glenn_payload_users_guide_rev_c.pdf#page=18"
+      },
+      {
+        "title": "Blue Origin · New Glenn Launches NASA’s ESCAPADE, Lands Fully Reusable Booster",
+        "url": "https://www.blueorigin.com/news/new-glenn-launches-nasa-escapade-lands-fully-reusable-booster"
       }
     ]
   },
@@ -59,8 +67,8 @@
     },
     {
       "id": "stage-1",
-      "name": "甲烷一级",
-      "description": "七台BE-4驱动，带回收相关控制与着陆附件。",
+      "name": "液氧与液化天然气一级",
+      "description": "一级装七台 BE-4，前部活动翼面与后部固定边条分别建模。图示保持发射时的支腿状态。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.blueorigin.com/new-glenn"
     },
@@ -81,14 +89,14 @@
     {
       "id": "tank",
       "name": "双推进剂体系贮箱",
-      "description": "一级甲烷液氧、二级氢氧，内部布局归一化。",
+      "description": "一级储存液化天然气和液氧，二级储存液氢和液氧。贮箱位置为示意。",
       "evidence": "工程示意",
       "sourceUrl": "https://www.blueorigin.com/new-glenn"
     },
     {
       "id": "legs",
       "name": "着陆支撑结构",
-      "description": "与助推级回收设计相关，尺寸与机构未按CAD复刻。",
+      "description": "六条液压支腿在下降阶段用于海上着陆。发射状态沿箭体收拢。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.blueorigin.com/new-glenn"
     }
