@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
@@ -11,7 +12,6 @@ const vehicles = await read('research/vehicles.json')
 const manifest = await read('public/models/index.json')
 const reviews = await read('research/model-research-v8.json')
 const allParts = new Map()
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 for (const id of ids) {
   const vehicle = vehicles.find((item) => item.id === id)
   assert.ok(vehicle.sources.length >= 6 && vehicle.dataProducts.length >= 2)
@@ -82,32 +82,25 @@ for (const [type, n] of Object.entries({ SM: 14, AF: 62, BP: 7, RP: 7, RVS: 12, 
 const { gaiaPath } = loadTypeScript('src/gaia/relay.ts')
 const sightline = (n) => new THREE.Vector3(...gaiaPath(n).sight)
 close(THREE.MathUtils.radToDeg(sightline(1).angleTo(sightline(2))), 106.5)
-const shields = ['vg1', 'vg2', 'vg3'].map((id) => part('planck', id).children[0])
-assert.ok(
-  shields[0].position.y < shields[1].position.y && shields[1].position.y < shields[2].position.y,
-)
-assert.equal(new Set(shields.map((s) => s.rotation.z)).size, 3)
-const pa = first('planck', 'offset-primary'),
-  pb = first('planck', 'offset-secondary')
-close(pa.scale.x, 1.9 / 1.5)
-close(radius(pb) / radius(pa), 1 / 1.5)
-count('planck', 'LFI-feed-horn', 11)
-count('herschel', 'M1-rear-petal-rib', 12)
-count('herschel', 'secondary-tripod-leg', 3)
-const primary = first('herschel', 'Herschel-M1'),
-  secondary = first('herschel', 'Herschel-M2')
-close(radius(primary) / secondary.geometry.parameters.radiusBottom, 3.5 / 0.308)
-for (const rib of [
-  ...pieces('herschel', 'M1-rear-petal-rib'),
-  ...pieces('herschel', 'M1-rear-petal-rib-segment'),
-]) {
-  const r = Math.hypot(rib.position.x, rib.position.z)
-  assert.ok(
-    rib.position.y + rib.geometry.parameters.radiusTop <
-      primary.position.y + 0.242 * (r / radius(primary)) ** 2,
-    'rear ribs must remain behind the polished front face',
-  )
-}
+// Concentric conical shields. Each outer lip has a different elevation
+// and slope. Vertex- and ray-level tests live in test-planck-optics.mjs.
+const shields = ['vg1','vg2','vg3'].map(id => extent(part('planck',id)))
+assert.ok(shields[0].y < shields[1].y && shields[1].y < shields[2].y)
+assert.ok(shields[0].x > shields[1].x && shields[1].x > shields[2].x)
+close(extent(first('planck','primary-ellipsoid')).x,.88*1.5)
+close(extent(first('planck','secondary-ellipsoid')).x,.88*1.0186)
+const {feeds}=loadTypeScript('src/submm/optics.ts')
+assert.equal(feeds.filter(f=>f.lfi).length,11)
+assert.equal(feeds.filter(f=>!f.lfi).length,36)
+// One continuous annular M1 and a convex M2 on a six-leg truss.
+const {herschelScale,spireGrid}=loadTypeScript('src/herschelModel.ts')
+const m1=first('herschel','primary-paraboloid')
+const m2=first('herschel','secondary-hyperboloid')
+close(extent(m1).x/herschelScale,3.5)
+close(extent(m2).x/herschelScale,.30811)
+const legs=first('herschel','hexapod-six-legs')
+assert.equal(legs.geometry.index.count,6*10*12)
+assert.deepEqual([250,350,500].map(n=>spireGrid(n).nodes.length),[139,88,43])
 for (const instrument of ['PACS', 'SPIRE', 'HIFI']) count('herschel', instrument + '-focal-unit', 1)
 const photos = await read('research/media-european-v25.json')
 assert.deepEqual([...new Set(photos.flatMap((i) => i.vehicleIds))].sort(), [...ids].sort())

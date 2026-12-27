@@ -7,7 +7,7 @@ export type SectionAxis='x'|'y'|'z';
 export interface ModelViewState {
   mode:ModelMode; explode:number; section:number; axis:SectionAxis; flipped:boolean;
   selected:string; isolated:boolean; hidden:string[]; rotate:boolean; edges:boolean; grid:boolean;
-  explodeOnly?:string; labels?:boolean; cabin?:CabinPose; noseDegrees?:number;
+  explodeOnly?:string; labels?:boolean; spot?:string; cabin?:CabinPose; noseDegrees?:number;
 }
 export function partDisplacement(id:string,state:ModelViewState){
   return state.explodeOnly && id!==state.explodeOnly ? 0 : state.explode;

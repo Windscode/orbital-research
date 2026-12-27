@@ -109,11 +109,12 @@
   {
     "id": "iss",
     "configuration": "2026 年 11 月 5 日 · 八组传统主翼与八组卷展翼，常驻舱段按 Prichal 接入后的布局",
-    "reviewedOn": "2026-12-26",
+    "reviewedOn": "2026-12-27",
     "changes": [
       "以命运号为参照重建两侧节点、实验舱和俄段连接。把宁静号、穹顶舱及其附属舱放在团结号左舷一侧。",
       "区分综合桁架的 11 个横向分段和 Z1，分别制作主散热翼、光伏散热器及三套机械臂。",
-      "在八组原有主翼上按供电通道分批加装卷展翼。比较 2021、2023、2026 年时只切换已完成的安装批次。"
+      "在八组原有主翼上按供电通道分批加装卷展翼。比较 2021、2023、2026 年时只切换已完成的安装批次。",
+      "按 JSC 65795 的两个测量端点区分固定捕获环与安装总高。补上星辰号尾部锥套、节点环座、旧翼排线、分流单元与卷展翼安装支架。"
     ],
     "features": [
       {
@@ -123,10 +124,10 @@
         "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
       },
       {
-        "title": "为什么两端环心错开",
-        "detail": "PMA 的两端环保持平行，中心相差约 0.71 米。顺着前向和天顶两个转接段，可以分辨深色的 PMA 和末端浅色的国际对接适配器。",
+        "title": "沿转接段找三个导瓣",
+        "detail": "转接段两端环心错开约 0.71 m。看向和谐号前方的固定捕获环，三片镂空导瓣围出入口。转向天顶口，可见相同布局。",
         "partId": "docking",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=96"
       },
       {
         "title": "在舱外更换实验件",
@@ -207,10 +208,10 @@
         "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170001359/downloads/20170001359.pdf#page=5"
       },
       {
-        "title": "对准最外侧的两条通道",
-        "detail": "新翼架在旧翼迎光侧，根部连接到原有机构。对比两种翼面的宽度与倾角，能看到旧翼仍有一部分露在外面。",
+        "title": "一座桅筒托住两种翼面",
+        "detail": "旧桅筒外多了一套斜撑，新翼在旧电池毯前方展开。侧视能看清根部的横梁、支架和两侧卷展梁。",
         "partId": "irosa-2021",
-        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=6"
       },
       {
         "title": "同一批翼跨过站心",
@@ -234,7 +235,8 @@
     "uncertainties": [
       "供电通道的前后排列采用 NASA 影像工作图第 5 页。外侧桁架和翼根可转动，参考朝向仅用于辨认通道。铁红色区分卷展翼，蓝灰色标记旧电池毯。",
       "模型保留主要接口和大致比例。分段边界、支架厚度、线束、受压结构内部和外载荷只作示意。桁架与太阳翼没有按当时的姿态遥测转动。",
-      "加拿大臂、欧洲机械臂和希望号主臂均采用固定示意姿态。未复原欧洲机械臂启用过程、日方可拆小臂或 2023 年俄段舱外设备转移。"
+      "加拿大臂、欧洲机械臂和希望号主臂均采用固定示意姿态。未复原欧洲机械臂启用过程、日方可拆小臂或 2023 年俄段舱外设备转移。",
+      "两座 IDA 参考同一版设计文件。传感器、舱盖深度与方位角只标示构造。Prichal 的四个侧向口用封盖区分，不按星辰号的标准接口测量。"
     ],
     "sources": [
       {
@@ -348,40 +350,141 @@
       {
         "title": "NASA · 运行手册，为什么没有 P2 和 S2",
         "url": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=77"
+      },
+      {
+        "title": "NASA · 2010 参考手册第 62 页，三座加压转接段的尺寸",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=64"
+      },
+      {
+        "title": "NASA JSC 65795 H 版 · 图 4.2.1-1、-2，国际对接适配器的端面间距与包络",
+        "url": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=87"
+      },
+      {
+        "title": "NASA JSC 65795 H 版 · 固定软捕获环与三片导瓣，第 70–76 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=96"
+      },
+      {
+        "title": "ESA · 星辰号的锥套、对接面和 8 个锁钩",
+        "url": "https://www.esa.int/esapub/onstation/os7.pdf#page=12"
+      },
+      {
+        "title": "ESA · 2022 年在轨拍摄的 Prichal 与周边舱段",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2022/02/Prichal_module_over_Egypt_Red_Sea"
+      },
+      {
+        "title": "NASA · iROSA 安装支架和侧梁，设计图第 6–9 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=6"
+      },
+      {
+        "title": "NASA Glenn · 太阳翼电流串的失效与改接，SPW 2025 第 9–14 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20250003637/downloads/SPW-2025-Revisiting_String_Failures.pdf#page=14"
+      },
+      {
+        "title": "NASA Glenn · 1B 通道改接前后的电流和电池串分布，SPW 2024 第 7、13 页",
+        "url": "https://ntrs.nasa.gov/citations/20240004278"
       }
     ]
   },
   {
     "id": "mir",
-    "configuration": "Mir 扩展舱段构型示意 · 核心舱、Kvant-1 与四个径向模块",
-    "reviewedOn": "2026-10-26",
+    "configuration": "1996 年 8 月 19 日 · 和平号第 21、22 批乘组交接，联盟 TM-23 与 TM-24 分居两端",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "移除类似 ISS 的横贯桁架，重建核心舱、转移节点和径向模块。",
-      "将太阳翼附着于具体模块，并加入航天飞机对接舱与内部乘员支持体积。"
+      "按交接日志恢复三种来船组合，并让两艘联盟 TM 分别与前后接口接合。",
+      "四个径向舱各自还原。晶体号保留部分展开翼，光谱号保留四片完整翼，自然号展开雷达天线。",
+      "按任务技术备忘录恢复美俄合作翼的 42 段、84 块光伏模块和 12 个发电组，以背面橙带标出已接线部分。"
     ],
     "features": [
       {
-        "title": "核心舱与转移节点",
-        "detail": "Mir 的核心舱包含居住和控制区域，多方向接口允许专用实验模块与来访飞船接入。",
+        "title": "先定轴，再找来船",
+        "detail": "以站体坐标为准。前端 −X 对接联盟 TM-24，后端 +X 经量子一号连接 TM-23。四个侧口分别沿 ±Y 和 ±Z。",
+        "partId": "docking",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+      },
+      {
+        "title": "工作舱为什么分成两段",
+        "detail": "小直径段连接球形节点，较粗的后段容纳长期生活设施。整座核心舱的可居住容积约 90 m³。",
         "partId": "body",
-        "sourceUrl": "https://www.esa.int/About_Us/Corporate_news/Mir_FAQs_-_Facts_and_history"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
       },
       {
-        "title": "径向科学模块",
-        "detail": "Kvant-2、Kristall、Spektr 和 Priroda 在转移节点周围形成三维分支；Kvant-1 位于核心舱轴向后部。",
-        "partId": "instruments",
-        "sourceUrl": "https://www.nasa.gov/history/SP-4225/diagrams/mir/mir-diagram.htm"
+        "title": "从舷窗找到私人空间",
+        "detail": "休息区有睡袋、折椅和舷窗。工作与进餐空间、单车和跑步机是长期驻留的另一部分。",
+        "partId": "crew",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
       },
       {
-        "title": "模块附属太阳翼",
-        "detail": "Mir 的电源翼面分布在多个模块上。这里保留各模块的安装关系，但不重建每次改装后的翼面组合。",
+        "title": "两片主翼之外还有第三片",
+        "detail": "先量两侧主翼总展长 29.73 m，再看朝另一个方向伸出的附加翼。附加翼使面积增加 22 m²。",
         "partId": "solar",
-        "sourceUrl": "https://www.nasa.gov/history/SP-4225/diagrams/mir/mir-diagram.htm"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
+      },
+      {
+        "title": "主轴上多出一个对接口",
+        "detail": "量子一号接在核心舱尾部，原主机的排气路径被挡住。来访飞船改在量子一号外端对接。",
+        "partId": "kvant",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+      },
+      {
+        "title": "三根桁架，三段不同的历史",
+        "detail": "最长的 Sofora 顶端装 VDU。1996 年 6 月又在另一侧装上 Strombus，12 月才将旧 Rapana 移到它的顶端。",
+        "partId": "propulsion",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=131"
+      },
+      {
+        "title": "展开与接线分两次完成",
+        "detail": "5 月已展开 42 段。翻到背面看首批接线的橙带，分属 GS 1、2 和 9–12。其余组到 12 月才接入。",
+        "partId": "mcsa",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+      },
+      {
+        "title": "顺着侧舱走到出舱口",
+        "detail": "从粗大的过渡段经过双翼根部，到最外端的圆形舱门。这里是舱外作业的气闸。",
+        "partId": "kvant-2",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+      },
+      {
+        "title": "辨认光谱号的两类双翼",
+        "detail": "全长 14.4 m。内侧密封段占 8.8 m，另有 5.6 m 非密封段，V 形附加翼沿后者展开。",
+        "partId": "spektr",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=22"
+      },
+      {
+        "title": "找到马鞍形的 Travers 反射面",
+        "detail": "自动展开失败后，航天员于 1996 年 6 月 13 日在舱外手动展开。近处细节可对照同年 9 月的照片。",
+        "partId": "instruments",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=131"
+      },
+      {
+        "title": "为何只剩一片短翼",
+        "detail": "1995 年 5 月，航天员先把一翼转到量子一号，再收起另一翼中的 13 段，为晶体号变换舱位留出净空。",
+        "partId": "kristall",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=120"
+      },
+      {
+        "title": "对接舱侧面的一空一满",
+        "detail": "STS-74 随舱运来两箱太阳翼。1996 年 5 月合作翼被移走，另一套俄制翼仍保留在橙色对接舱外。",
+        "partId": "shuttle-dock",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=38"
+      },
+      {
+        "title": "到站和返回搭了不同的飞船",
+        "detail": "法国航天员克洛迪乘 TM-24 到站，完成“仙后座”实验任务后乘 TM-23 和上一批乘组一起返回。",
+        "partId": "tm23",
+        "sourceUrl": "https://www.esa.int/esapub/bulletin/bullet116/chapter2_bul116.pdf#page=5"
+      },
+      {
+        "title": "交接结束，前端飞船仍在",
+        "detail": "前端的 TM-24 留给新乘组。9 月 3 日，等待中的进步 M-32 才转到站体另一端，接上量子一号。",
+        "partId": "tm24",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=57"
       }
     ],
     "uncertainties": [
-      "几何是扩展阶段的概念组合，不对应精确历史日期；太阳翼曾随任务改装。",
-      "径向模块的外部设备、接头和内部压力结构未按制造图复刻。"
+      "坐标沿用 NASA TM-107502 图 2。把舱长作为装配基准，节点半径、舱间重叠、附件位置与翼面朝向为估算，未重建逐时姿态。",
+      "量子一号按 RP-1357 取长 5.80 m，量子二号翼展取 24 m。SP-4225 另列 6.3 m 和 27.4 m，资料没有给出可统一的端点定义。",
+      "三态只切换在站飞船，未重演自由飞行、天线折收和舱门动作。STS-79 参考照片拍于交接后，图中进步飞船不属于本模型。",
+      "合作翼的橙带表示已接线的发电组。遮挡、温度、母线和线损都会影响输出，不能以接线占比推算实际功率。"
     ],
     "sources": [
       {
@@ -391,6 +494,74 @@
       {
         "title": "ESA · Mir 事实与历史",
         "url": "https://www.esa.int/About_Us/Corporate_news/Mir_FAQs_-_Facts_and_history"
+      },
+      {
+        "title": "NASA TP-1998-208920 · 和平号第 21、22 批乘组交接，第 49–50 页",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=57"
+      },
+      {
+        "title": "NASA RP-1357 · 和平号核心舱参数与原始布局，图 2-11、2-12",
+        "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
+      },
+      {
+        "title": "NASA RP-1357 · 量子、量子二号和晶体号，§3.5–3.7",
+        "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+      },
+      {
+        "title": "NASA RP-1357 · 联盟 TM 参数及构型，图 1-30",
+        "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=68"
+      },
+      {
+        "title": "NASA TM-107502 · 和平号坐标系、美俄合作翼、两批电缆与发电分组",
+        "url": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+      },
+      {
+        "title": "NASA SP-4225 · 和平号各舱照片、压力舱与生活设施，第 166–172 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
+      },
+      {
+        "title": "NASA · Walking to Olympus，1991 年 7 月 27 日安装 Sofora，EVA 96",
+        "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=95"
+      },
+      {
+        "title": "NASA · Walking to Olympus，1995 年 5 月 22 日晶体号收拢 13 个翼段，EVA 128",
+        "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=120"
+      },
+      {
+        "title": "NASA · Walking to Olympus，1996 年 6 月与 12 月桁架和电缆，EVA 146、147",
+        "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=131"
+      },
+      {
+        "title": "NASA TP-1998-208920 · 光谱号四翼及分舱，图 4",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=22"
+      },
+      {
+        "title": "NASA TP-1998-208920 · 自然号装载及 Travers 天线，图 11",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=50"
+      },
+      {
+        "title": "NASA TP-1998-208920 · STS-74 送达的对接舱和两个翼箱，图 9",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=38"
+      },
+      {
+        "title": "NASA · STS-79 拍摄的联盟飞船、量子二号及晶体号局部展开翼",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/sts79/photo/sts-79-photo-8.htm"
+      },
+      {
+        "title": "NASA · STS-79 拍摄的自然号 Travers 天线",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/mir/photo/mir-photo-1.htm"
+      },
+      {
+        "title": "N. Pillet · 联盟 TM 和 MS 推进系统及姿控喷口构型对照",
+        "url": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+      },
+      {
+        "title": "ESA Bulletin 116 · 欧洲载人飞行任务表，第 24 项",
+        "url": "https://www.esa.int/esapub/bulletin/bullet116/chapter2_bul116.pdf#page=5"
+      },
+      {
+        "title": "ESA · 仙后座任务与和平号交接的六名航天员",
+        "url": "https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/cassiopee"
       }
     ]
   },
@@ -581,35 +752,103 @@
   },
   {
     "id": "zhurong",
-    "configuration": "巡视工作构型 · 四片蝶形太阳翼展开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "乌托邦平原巡视 · 六轮着地，四翼展开，成分探测仪指向车载标样",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "将通用两翼巡视器替换为四翼蝶形构型，增加近八边形顶板与双集热窗。",
-      "补出六轮悬架、前部相机桅杆、后部定向天线和雷达杆件。"
+      "按车轮最大外径 300 mm、宽 200 mm 和 20 条轮刺重作空心轮鼓，分出转向叉、前中轮副摇臂、离合器与主摇臂。",
+      "把低频天线移到车头，按 16° 仰角与 1034 mm 间距展开。下面一对高频天线有不同的离地高度，剖开能看交叉布置。",
+      "把桅杆顶端双目、两端磁传感器、气象探头、车头成分探测仪与后部标样分开。热控剖面展示从透光窗到蓄热层的路径。"
     ],
     "features": [
       {
+        "title": "车体与前后避障相机",
+        "detail": "前后两对避障相机都用 1024 × 1024 黑白图像，关注车轮附近地形。对角视场接近 180°，量距前需校正畸变。",
+        "partId": "body",
+        "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "六只开式车轮",
+        "detail": "轮刺抓地，轮印也能标出走过的路径。比较地面位移和车轮转角时，应先说明有效滚动半径是否包含轮刺。",
+        "partId": "wheels",
+        "sourceUrl": "https://doi.org/10.3901/JME.2023.18.294"
+      },
+      {
+        "title": "主动悬架与转向叉",
+        "detail": "左右两侧各有一套夹角调整机构和一套离合器。车内差动机构为被动机构。改变主摇臂的夹角可配合抬轮和蠕动脱困。",
+        "partId": "suspension",
+        "sourceUrl": "https://html.rhhz.net/jqr/html/20220102.htm"
+      },
+      {
         "title": "四片蝶形太阳翼",
-        "detail": "研制方说明祝融采用蝶形四展太阳翼。模型按四个独立翼面表达展开状态，翼形和电池片排列仍简化。",
+        "detail": "沙尘沉积会影响发电。即使四翼已经展开，也要知道太阳入射角、透过率和当时的负载，才能估计可巡视的时间。",
         "partId": "solar",
         "sourceUrl": "https://www.spacechina.com/n25/n2014789/n2014809/c3255819/content.html"
       },
       {
-        "title": "前桅杆与后天线",
-        "detail": "公开构型说明将感知桅杆置于前部，定向通信天线置于后部；模型以此区分行进观察与通信方向。",
+        "title": "集热窗与相变蓄热板",
+        "detail": "火昼蓄热，火夜释热。热控论文给出的相变点约 −25 ℃。模型用两个等面积圆孔分配总面积，橙色通道表示储能装置。",
+        "partId": "thermal",
+        "sourceUrl": "https://doi.org/10.1360/SST-2021-0490"
+      },
+      {
+        "title": "后部定向天线",
+        "detail": "后部支座和两个转动关节用于解释指向。图中的波束方向未对应真实中继弧段，通信时还须知道环绕器和地球的位置。",
         "partId": "antenna",
         "sourceUrl": "https://www.cast.cn/news/7123"
       },
       {
-        "title": "双集热窗与舱体",
-        "detail": "顶板上集热窗与保温措施服务火星昼夜热环境；内部电子设备位于舱体中，模型只显示功能体积。",
-        "partId": "body",
-        "sourceUrl": "https://www.cast.cn/news/7123"
+        "title": "前部桅杆与云台",
+        "detail": "双目相机随桅杆转动，能够分次拍摄周围地形。拼接时应把每帧的云台角和车体姿态带回同一坐标系。",
+        "partId": "frame",
+        "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "双目导航地形相机与多光谱相机",
+        "detail": "左右导航相机各输出 2048 × 2048 的彩色图像。目标越远，左右视差越小。多光谱相机另有一套滤光组件。",
+        "partId": "instruments",
+        "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "火星磁强计 RoMAG",
+        "detail": "同一地点比较两个探头，有助于考察车体自身的磁场干扰。要恢复地表磁场还需要姿态与磁场清洁度标定。",
+        "partId": "romag",
+        "sourceUrl": "https://doi.org/10.1038/s41550-021-01519-5"
+      },
+      {
+        "title": "火星气象测量仪 MCS",
+        "detail": "风、声、温度和气压记录来自不同高度。对照另一台巡视器的记录时，需要一并核对传感器离地高度和地方时。",
+        "partId": "weather",
+        "sourceUrl": "https://doi.org/10.1093/nsr/nwad056"
+      },
+      {
+        "title": "成分探测仪与二维指向镜",
+        "detail": "激光在目标表面激发等离子体。分析发射谱之前，要用已知谱线检查波长标尺。仪器还可取得短波红外光谱和微观影像。",
+        "partId": "marscode",
+        "sourceUrl": "https://www.mdpi.com/2072-4292/15/6/1494"
+      },
+      {
+        "title": "车载定标靶 MCCT",
+        "detail": "选钛合金标样做波长标定，是因为三个光谱通道中都有可用的钛发射峰。图中圆片颜色与位置不代表具体矿物。",
+        "partId": "standard",
+        "sourceUrl": "https://www.mdpi.com/2072-4292/15/6/1494"
+      },
+      {
+        "title": "低频雷达 CH1",
+        "detail": "15–95 MHz 通道在行进中采集回波。低频天线之间有很强的直达信号，车体和地表多次反射也可能进入后续采样。",
+        "partId": "roper",
+        "sourceUrl": "https://www.mdpi.com/2072-4292/15/4/966"
+      },
+      {
+        "title": "高频雷达 CH2",
+        "detail": "450–2150 MHz 通道工作在 HH、HV、VH、VV 四种收发极化组合。内视图只示意两组正交的渐变槽线。",
+        "partId": "roper-high",
+        "sourceUrl": "https://doi.org/10.1093/nsr/nwaf505"
       }
     ],
     "uncertainties": [
-      "悬架铰点、轮纹、土壤接触参数和太阳翼铰链角未由照片定量辨识。",
-      "无线电和科学仪器的真实视场、遮挡及电缆路径没有从外观推定。"
+      "香港太空馆的 2.6 × 3 × 1.85 m 为整车展开概数。资料未统一给出量测端点，未按这三项强行缩放前伸雷达、后部天线和桅杆。",
+      "主副摇臂画在水平支撑姿势。轮辐和轮印图案、外壳覆盖、蓄热通道、滤光组件与线缆为功能示意，不能据此推断轮地滑移、热阻、相位中心或辐射方向图。",
+      "双目标称基线取 270 mm。2CL 标签内相机中心坐标之差另作计算，不能据此认定安装偏差。标样次序和镜面角用来演示光路。"
     ],
     "sources": [
       {
@@ -619,6 +858,66 @@
       {
         "title": "中国航天科技集团 · 祝融号四展太阳翼与集热器",
         "url": "https://www.spacechina.com/n25/n2014789/n2014809/c3255819/content.html"
+      },
+      {
+        "title": "香港太空馆 · 祝融探火，展开构型与整车尺度",
+        "url": "https://hk.space.museum/tc/web/spm/exhibitions/permanent-exhibition/zhurongroverad.html"
+      },
+      {
+        "title": "曹洪涛等 · 祝融号火星车前进越障性能试验与分析",
+        "url": "https://doi.org/10.3901/JME.2023.18.294"
+      },
+      {
+        "title": "机器人 · 火星车沉陷机理与脱困策略研究，主动悬架机构",
+        "url": "https://html.rhhz.net/jqr/html/20220102.htm"
+      },
+      {
+        "title": "中国科学 · 祝融号火星车热控系统设计与验证",
+        "url": "https://doi.org/10.1360/SST-2021-0490"
+      },
+      {
+        "title": "陈建新等 · 祝融号火星车自主环境感知与避障技术",
+        "url": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "Nature Astronomy · 着陆区地貌与六种载荷的科学任务",
+        "url": "https://doi.org/10.1038/s41550-021-01519-5"
+      },
+      {
+        "title": "Nature Astronomy · 祝融号火星地表磁场测量",
+        "url": "https://doi.org/10.1038/s41550-023-02008-7"
+      },
+      {
+        "title": "红外与毫米波学报 · 月球及火星探测任务中光谱技术研究与应用",
+        "url": "https://journal.sitp.ac.cn/hwyhmb/hwyhmbcn/article/html/2021391?st=article_issue"
+      },
+      {
+        "title": "National Science Review · 着陆区表面成分与气象原位分析",
+        "url": "https://doi.org/10.1093/nsr/nwad056"
+      },
+      {
+        "title": "Remote Sensing · MarSCoDe 激光诱导击穿光谱的波长标定",
+        "url": "https://www.mdpi.com/2072-4292/15/6/1494"
+      },
+      {
+        "title": "Remote Sensing · 天问一号火星车雷达数据预处理与信号分析",
+        "url": "https://www.mdpi.com/2072-4292/15/4/966"
+      },
+      {
+        "title": "National Science Review · 高频雷达多极化观测，方法节给出天线高度",
+        "url": "https://doi.org/10.1093/nsr/nwaf505"
+      },
+      {
+        "title": "Scientific Data · 祝融号低频雷达资料处理与特性，图 2 与图 5",
+        "url": "https://doi.org/10.1038/s41597-026-07034-4"
+      },
+      {
+        "title": "Li、Xu · RoPeR_CH1 Codes v1，109 组 2C 雷达资料与相机标签",
+        "url": "https://doi.org/10.6084/m9.figshare.29946872.v1"
+      },
+      {
+        "title": "Zenodo · 祝融号着陆区厘米级岩石三维形态研究数据",
+        "url": "https://doi.org/10.5281/zenodo.7620416"
       }
     ]
   },
@@ -706,35 +1005,127 @@
   },
   {
     "id": "change-6",
-    "configuration": "月背着陆—上升组合体 · 采样机构、通信与科学载荷示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "月背采样期间的着陆器与上升器 · 表取、钻取及月面科学载荷",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "采用独立上升器、双太阳翼及四腿平台，补入机械臂、钻具和交会接口。",
-      "增加中继通信天线以及 NILS 等国际载荷功能外包络，区别于嫦娥五号并列返回器展示。"
+      "按着陆后、上升前的组合体绘制。三根捕获连杆留在上升器，月面平台保留支架、钻具和反射器。",
+      "表取臂末端保留两件工具，钻具用局部剖件展示取芯袋的位置。按论文区分月壤雷达的十副主列天线和两副偏置天线。",
+      "将 NILS 外壳、选能器、飞行时间单元分开。全景相机、氡探测仪和角反射器也可独立检查。"
     ],
     "features": [
       {
-        "title": "采样与科学设备",
-        "detail": "继承的相机、矿物光谱与月壤结构探测设备为采样环境提供观测。模型将采样机构与仪器包分别命名。",
-        "partId": "instruments",
-        "sourceUrl": "https://www.cas.cn/cm/202406/t20240603_5016504.shtml"
+        "title": "月背着陆平台",
+        "detail": "着陆腿承受触地冲击，平台还须为月面起飞提供支承。移开上升器可看见独立支点与中央开敞区。",
+        "partId": "body",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
       },
       {
-        "title": "NILS 载荷",
-        "detail": "NILS 用于月表负离子和电子相关测量。显示的设备包仅表示其在着陆器上的功能存在，不是探头内部光学或电场结构。",
-        "partId": "instruments",
-        "sourceUrl": "https://nssc.cas.cn/xwdt2015/xwsd2015/202406/t20240607_7186465.html"
+        "title": "四套缓冲支腿",
+        "detail": "主发动机关机后，支腿缓冲剩余的下落速度。图中的四垫共面，不能据此推断落点坡度或各腿压缩行程。",
+        "partId": "legs",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
       },
       {
-        "title": "上升与样品接口",
-        "detail": "着陆器留在月面，上升器携样品进入交会阶段。模型把上升器和样品接口独立分组，避免理解为整体着陆器返回地球。",
+        "title": "着陆变推力发动机",
+        "detail": "下降时需要一边减速一边调整推力。7500 N 是发动机的级别，不能当作末段持续推力。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
+      },
+      {
+        "title": "双侧太阳翼",
+        "detail": "两侧翼面各经根部铰接到平台。分片与电池纹理参照 DORN 集成示意，展示角度未套用实际太阳方位。",
+        "partId": "solar",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
+      },
+      {
+        "title": "定向中继天线",
+        "detail": "图中两个回转关节只说明如何改变指向。判断可用时段还须分别检查中继星到着陆区、到地面站的可见性。",
+        "partId": "antenna",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
+      },
+      {
+        "title": "表取臂与双采样器",
+        "detail": "四自由度机械臂携带两种末端采样器和微小相机。铲口朝下的姿态用来比较两种取样方式，未对应某次采样编号。",
+        "partId": "instruments",
+        "sourceUrl": "https://www.cdstm.cn/gallery/zhuanti/rd/art/2024/art_c3c82f07f2094ba78cd9c918d194e22d.html"
+      },
+      {
+        "title": "钻取装置",
+        "detail": "沿支座向下看，最外层钻杆旋转切入月壤，取芯管留在内侧。模型以触地前后为参照，未画入月面下的地层。",
+        "partId": "drill",
+        "sourceUrl": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+      },
+      {
+        "title": "钻杆内的取芯袋",
+        "detail": "把三层的截面错开，能直接看到柔性取芯袋贴靠的位置。此处只截取一小段，壁厚、半径与开口角供辨识。",
+        "partId": "drill-core",
+        "sourceUrl": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+      },
+      {
+        "title": "月壤结构探测仪 LRPR",
+        "detail": "每组有 132 个有向收发组合。六号论文明确沿用五号布局，主列第 7、8 副之间留宽缝，另两副旁置。",
+        "partId": "lrpr",
+        "sourceUrl": "https://doi.org/10.1038/s43247-025-02631-4"
+      },
+      {
+        "title": "双目全景相机 PCAM",
+        "detail": "左、右焦距分别为 50.8 和 50.9 mm。立体量测还要校正相机姿态、镜头畸变和照片之间的对应关系。",
+        "partId": "pcam",
+        "sourceUrl": "https://doi.org/10.1038/s41467-025-59443-5"
+      },
+      {
+        "title": "月球矿物光谱分析仪与着陆相机",
+        "detail": "侧面转动的是月球矿物光谱分析仪。另在底板画出下视着陆相机 LCAM，它提供下降影像，焦距 15.4 mm。",
+        "partId": "minerals",
+        "sourceUrl": "https://sitp.cas.cn/xwzx/kydt/202406/t20240605_7184636.html"
+      },
+      {
+        "title": "月表负离子分析仪 NILS",
+        "detail": "整机外包络 99 × 167 × 240 mm。入口指向近水平，扫描时由偏转电极选取月面或天空方向进入的粒子。",
+        "partId": "nils",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "NILS 偏转与选能",
+        "detail": "仪器使用 48 档选能电压。不同质量的粒子可能通过同一档，鉴别它们还要测量通过下一段的时间。",
+        "partId": "nils-selector",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "NILS 飞行时间单元",
+        "detail": "两次表面作用产生的次级电子分别进入两个电子倍增器。用时间差估计速度，还须考虑加速电压、散射损失和计时响应。",
+        "partId": "nils-tof",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "氡探测仪 DORN",
+        "detail": "两片硅的信号用于辨别带电粒子本底。两组视场覆盖不同范围的月面与天空，入口处还设有微小的定标源。",
+        "partId": "dorn",
+        "sourceUrl": "https://cnes.fr/projets/dorn/instruments"
+      },
+      {
+        "title": "激光角反射器 INRRI",
+        "detail": "光学头最大视场全角 120°。上升器离开后，论文给出的整器无遮挡半锥角为 42°。LOLA 于 2024 年 7 月 31 日首次成功观测。",
+        "partId": "inrri",
+        "sourceUrl": "https://doi.org/10.34133/space.0301"
+      },
+      {
+        "title": "携样上升器",
+        "detail": "2024 年 6 月 4 日 7 时 38 分（北京时间）上升器从月背起飞。采样平台及其侧面的 NILS 留在月面。",
         "partId": "stage-2",
-        "sourceUrl": "https://www.cas.cn/cm/202406/t20240603_5016504.shtml"
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10543020/content.html"
+      },
+      {
+        "title": "三根连杆与样品容器",
+        "detail": "6 月 6 日北京时间 14 时 48 分完成对接，15 时 24 分样品容器转入返回器。对接和转移相隔 36 分钟。",
+        "partId": "docking",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10546600/content.html"
       }
     ],
     "uncertainties": [
-      "中继天线姿态、各国际载荷的精确安装坐标和内部布置仍属示意。",
-      "模型不含鹊桥二号、轨道器和地球返回器，不能将其视为整项任务的完整飞行组合体。"
+      "以米建模。平台尺寸、隔热层褶皱、翼面分段、安装站位及机械臂姿态据图估计，不能用来反演真实机构干涉、质心或采样点。",
+      "上升前并列展示钻具与表取臂，隐藏上升器可观察留在月面的设备。钻杆伸出量、容器位置和天线指向没有对应到某一秒的遥测。",
+      "NILS 内外电极用等截面弧片近似，彩线示意典型粒子路径。DORN、INRRI 的视场和 LRPR 的天线相位中心需以各自标定资料为准。"
     ],
     "sources": [
       {
@@ -744,6 +1135,70 @@
       {
         "title": "中国科学院 · 嫦娥六号继承载荷与国际载荷",
         "url": "https://www.cas.cn/cm/202406/t20240603_5016504.shtml"
+      },
+      {
+        "title": "国家航天局 · 着陆缓冲、太阳翼和定向天线展开",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
+      },
+      {
+        "title": "国家航天局 · 钻取、表取与密封封装",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545860/content.html"
+      },
+      {
+        "title": "国家航天局 · 3000 N 发动机与月背起飞",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10543020/content.html"
+      },
+      {
+        "title": "国家航天局 · 月轨交会、三套抱爪与三根连杆",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10546600/content.html"
+      },
+      {
+        "title": "辽宁省政府 · 中科院金属所研制的钻具结构",
+        "url": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+      },
+      {
+        "title": "中国数字科技馆 · 四自由度机械臂与甲乙两种采样器",
+        "url": "https://www.cdstm.cn/gallery/zhuanti/rd/art/2024/art_c3c82f07f2094ba78cd9c918d194e22d.html"
+      },
+      {
+        "title": "Canu-Blot 等 · NILS 仪器结构、坐标与实验室标定，图 4、6–8",
+        "url": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "Wieser 等 · 嫦娥六号测得的月表负离子，图 2、5–6",
+        "url": "https://doi.org/10.1038/s43247-025-02399-7"
+      },
+      {
+        "title": "瑞典研究数据门户 · NILS 月面方向能量与质量矩阵，第 3 版",
+        "url": "https://researchdata.se/en/catalogue/dataset/2024-442/3"
+      },
+      {
+        "title": "Yan 等 · 表 2，着陆相机和全景相机参数",
+        "url": "https://doi.org/10.1038/s41467-025-59443-5"
+      },
+      {
+        "title": "中科院上海技术物理所 · 月球矿物光谱分析仪与两种探测模式",
+        "url": "https://sitp.cas.cn/xwzx/kydt/202406/t20240605_7184636.html"
+      },
+      {
+        "title": "Communications Earth & Environment · 嫦娥六号月壤雷达观测",
+        "url": "https://doi.org/10.1038/s43247-025-02631-4"
+      },
+      {
+        "title": "Remote Sensing · 嫦娥五号 LRPR 的非等间距天线布局，图 2",
+        "url": "https://www.mdpi.com/2072-4292/14/14/3378"
+      },
+      {
+        "title": "法国国家空间研究中心 · DORN 双层硅探测器",
+        "url": "https://cnes.fr/projets/dorn/instruments"
+      },
+      {
+        "title": "IN2P3 · DORN 研制期外形与远近两组视场，第 17–21 页",
+        "url": "https://indico.in2p3.fr/event/29399/contributions/125045/attachments/79234/115893/DORN_Reseau_IN2P3_Juillet_2023.pdf#page=18"
+      },
+      {
+        "title": "Wang 等 · INRRI 光学结构、遮挡分析与首次在轨测距",
+        "url": "https://doi.org/10.34133/space.0301"
       }
     ]
   },
@@ -1039,62 +1494,266 @@
   },
   {
     "id": "viking-1-lander",
-    "configuration": "Viking 1 火星着陆后构型 · 六边平台、三腿和双 RTG",
-    "reviewedOn": "2026-11-20",
+    "configuration": "维京一号 · 落地后的硬件，叠合第 280 日采样和第 318 日测距姿态",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "保留已有三腿六边平台、两台 RTG、双扫描相机与取样机械臂。",
-      "补充原始结构说明与内部实验舱边界，不为着陆器添加太阳翼。",
-      "拆分扫描相机与取样臂、三只脚垫与三组支杆，脚垫上表面按着陆后首幅影像表达浅凹形；二者可从实拍读图页直接定位。"
+      "按甲板坐标建立两台扫描仪、卷展采样臂、探头和不对称裙边脚垫，用行程计读数逐腿重算位置。",
+      "复核相机 2 首幅扫描中的 3 号脚垫，并对第 318 日两幅影像的选定视线检验窗口、反射镜和物镜之间的通路。",
+      "保留三台末端发动机的两圈喷口和四只独立滚转推力器，拆分热电发生器与防风罩、采样臂与采集头。"
     ],
     "features": [
       {
-        "title": "三腿六边平台",
-        "detail": "NASA 描述六边铝基座，三条支腿连接短边。模型按这一拓扑表达支撑，足垫尺寸和杆件角度仍简化。",
+        "title": "长短边相间的设备箱",
+        "detail": "三条长梁之间各嵌一条短边，外形接近削去三个角的三角形。上甲板中心是本模型的安装坐标原点。",
+        "partId": "body",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97"
+      },
+      {
+        "title": "六边框架和接头",
+        "detail": "上、下边框经角部支座连接。横截面和紧固件仅用于说明载荷传递关系。",
+        "partId": "frame",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=21"
+      },
+      {
+        "title": "设备舱与四只蓄电池",
+        "detail": "分成两对的镍镉电池补充高峰用电。托盘和控制、记录设备的形状与舱内分布为功能示意。",
+        "partId": "avionics",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102"
+      },
+      {
+        "title": "三条压缩量不同的支腿",
+        "detail": "每条腿有一根吸能主支杆和两根副杆。采用 1、2、3 号行程计各自的读数重算销轴位置。吸能来自蜂窝结构压溃，行程不等于陷入土中的深度。",
         "partId": "legs",
-        "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=216"
       },
       {
-        "title": "双 RTG 电源",
-        "detail": "两台同位素热电发生器位于平台两侧并配有防风结构。模型使用双散热组件，而不是太阳电池翼。",
-        "partId": "service",
-        "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
-      },
-      {
-        "title": "取样臂和实验入口",
-        "detail": "取样臂采集表面物质并送至平台上的实验装置。外部管节与实验入口保留为可选系统，内部实验包只展示功能空间。",
-        "partId": "instruments",
-        "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
-      },
-      {
-        "title": "近场影像中的脚垫",
-        "detail": "三只盘式足垫可和支腿分别着色。上表面的凹陷关系参照首幅扫描，厚度、盘径及足垫编号没有实物定标。",
+        "title": "三只带裙边的脚垫",
+        "detail": "以相机朝前，1 号在身后，2 号与 1 号相机同侧，3 号与 2 号相机同侧。12A001 见 3 号盘。纵、横半径不同，外裙和内盘分别建模。",
         "partId": "footpads",
-        "sourceUrl": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=22"
       },
       {
-        "title": "两台独立扫描相机",
-        "detail": "每根镜筒的上段可绕方位轴转动，内部反射镜完成纵向扫描；小立柱在停用时保护窗口。两台一起突出显示，区分实物需要安装坐标。",
+        "title": "三台发动机与 54 个喷口",
+        "detail": "三条长边各有一台末端下降发动机。每台内圈 6 个喷口向外偏 12°，外圈 12 个向外偏 20°。分散喷流减轻地面冲刷，仍会留下扰动。",
+        "partId": "propulsion",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=56"
+      },
+      {
+        "title": "两只球形贮箱和滚转喷口",
+        "detail": "球形肼贮箱分置两侧，向下降发动机供给单组元推进剂。每侧另有一对控制滚转的小推力器，与三台下降发动机分开计数。",
+        "partId": "tank",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100"
+      },
+      {
+        "title": "腹部着陆雷达与高度计天线",
+        "detail": "单独的高度计天线位于机腹。末端着陆雷达发射四束连续波，利用多普勒频移测速。这里示意四个波束方向，不还原实际电磁口径。",
+        "partId": "radar",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=101"
+      },
+      {
+        "title": "双 SNAP-19 热电发生器",
+        "detail": "取下两侧罩壳可见直立电源和径向翅片。翅片对径与总高按 JPL 的维京型规格，支承平台和散热片剖面作了简化。",
+        "partId": "service",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/D-20757.pdf#page=25"
+      },
+      {
+        "title": "热电发生器防风罩",
+        "detail": "两座有斜顶的防风罩帮助限制热量散失。罩面留出相机参考图案的位置，斜角、缝边和弧度为示意。",
+        "partId": "shields",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102"
+      },
+      {
+        "title": "直传天线和轨道器中继天线",
+        "detail": "S 波段高增益天线用双轴支架瞄向地球。低增益天线也服务于直传，UHF 天线经轨道器中继。反射面口径有记录，方向与焦点为示意。",
+        "partId": "antenna",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100"
+      },
+      {
+        "title": "样品入口、标靶与地震仪",
+        "detail": "前排有无机成分、分子分析和生物实验的不同入口。甲板格网、参考标靶和放大镜协助读图。维京一号地震仪未能解锁。",
+        "partId": "instruments",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=23"
+      },
+      {
+        "title": "两台逐列扫描的相机",
+        "detail": "1 号在 2 号腿旁，2 号在 3 号腿旁。两台相机的转头分别指向 11D185 和 12D186 中选定的沟壁，反射镜将入射主光线折向下方物镜。两次扫描相隔一段时间。",
         "partId": "cameras",
-        "sourceUrl": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=31"
+      },
+      {
+        "title": "气象支臂和风速探头",
+        "detail": "2 号腿旁有固定后的气象支臂。传感器标称高出甲板 0.7 m，两只加热探头互相垂直，中间的探头提供参考温度。",
+        "partId": "weather",
+        "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Amet.vl1&version=1.0"
+      },
+      {
+        "title": "卷展采样臂",
+        "detail": "两条钢带卷起时压平，伸出后形成管状臂。模型按第 280 日表列的 68.6 英寸伸出量和两个转轴偏置定位，臂根两侧保留观察镜。",
+        "partId": "sampler",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=162"
+      },
+      {
+        "title": "带反铲的样品采集头",
+        "detail": "采集头含固定下颚、活动筛盖、齿和反铲。磁体可吸附磁性颗粒。模型标定至几何前端，接触地面时的翘转与挠曲未计算。",
+        "partId": "collector",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=24"
       }
     ],
     "uncertainties": [
-      "不根据官方页面存在冲突的质量换算反推质量或惯量。",
-      "RTG 防风罩、内部实验装置和喷口细节未按完整工程图复原。",
-      "成对镜筒的位置为系统示意。归档标签的 Camera 2、飞前目标脚垫与实际照片中的编号不能自动指认到模型个体。"
+      "落地行程、采样臂位置和镜面朝向来自不同时刻，便于比较硬件与影像。未混入巡航轨道器、进入外罩、伞或已抛出的采样头保护筒。",
+      "NASA 简介的脚垫间距为 2.21 m，资料图 11 另记约 8 英尺 4 英寸。这里采用工程图中未压缩时 1.397 m 的水平半径，再对三腿分别求解。两项公开约数都未用作定标。",
+      "首幅照片的归档标签给出相机 2。脚垫编号采用 USGS 图 16A 与 NASA 早期科学报告的 3 号，保留与 NASA 发布图文字的差异。",
+      "飞行设计约束部分外形及安装位置。物镜、窗口、管路、热控外罩、仪器舱和天线朝向可供观察，不能推算飞行件的成像质量、结构强度或散热性能。",
+      "着陆后约 610 kg 的质量不能代替进入质量。维京一号与二号的地震仪状态不同。单项化学响应不足以证明火星存在生命。"
     ],
     "sources": [
       {
-        "title": "NASA · Viking 着陆器结构与科学系统",
+        "title": "NASA · Viking 1 任务时间线",
+        "url": "https://science.nasa.gov/mission/viking-1/"
+      },
+      {
+        "title": "NASA · Viking 飞行器与科学系统",
         "url": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
       },
       {
-        "title": "维京着陆相机资料卷 · 仪器原理、结构和图像归档",
+        "title": "PDS · Viking Lander EDR 图像档案说明",
         "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
       },
       {
-        "title": "NASA/JPL · 维京一号 Camera 2 着陆日图像说明",
+        "title": "NASA · Viking 进入、着陆与实验历史",
+        "url": "https://www.nasa.gov/history/45-years-ago-viking-1-and-2-off-to-mars/"
+      },
+      {
+        "title": "PDS Atmospheres · Viking Lander 气象",
+        "url": "https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/viking/viking_lander.html"
+      },
+      {
+        "title": "PDS · Viking 1 着陆器上下文",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.vl1&version=1.2"
+      },
+      {
+        "title": "PDS · 维京一号图像索引（含带标签原文件）",
+        "url": "https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html"
+      },
+      {
+        "title": "E. A. Guinness · Viking LCS EDR V1.0",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=VL1%2FVL2-M-LCS-2-EDR-V1.0"
+      },
+      {
+        "title": "PDS · 相机数据字典与时间、角度定义",
+        "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/browse/dd.htm"
+      },
+      {
+        "title": "NASA/JPL · PIA00381 当时的图注",
         "url": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit 飞前操作说明",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf"
+      },
+      {
+        "title": "USGS PP 1389 · 图 1，甲板及着陆后构型",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=21"
+      },
+      {
+        "title": "USGS PP 1389 · 图 2，脚垫俯视和纵剖面",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=22"
+      },
+      {
+        "title": "USGS PP 1389 · 图 3，采样臂与三路样品入口",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=23"
+      },
+      {
+        "title": "USGS PP 1389 · 图 4，采集头、反铲和磁体",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=24"
+      },
+      {
+        "title": "USGS PP 1389 · 图 5，甲板坐标、双扫描仪和采样臂安装位置",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=31"
+      },
+      {
+        "title": "USGS PP 1389 · 图 16A，首幅 12A001/000 中的 3 号脚垫",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=45"
+      },
+      {
+        "title": "USGS PP 1389 · 第 41 页，双圈喷口的尺寸和安装角",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=56"
+      },
+      {
+        "title": "USGS PP 1389 · 第 138 页，采样臂正逆坐标变换",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=153"
+      },
+      {
+        "title": "USGS PP 1389 · 表 39 第 17 项，第 280 日采样过程",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=162"
+      },
+      {
+        "title": "USGS PP 1389 · 图 103，第 318 日影像中的采样沟",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=194"
+      },
+      {
+        "title": "USGS PP 1389 · 图 151 和式 23 至 27，着陆腿的几何关系",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=216"
+      },
+      {
+        "title": "USGS PP 1389 · 表 44，维京一号行程计读数和脚垫位移",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=221"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 94 页，平台侧梁和箱深",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 97 页，下降、滚转和通信系统",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 98 页，高度计与着陆多普勒雷达",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=101"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 99 页，双电源与四只蓄电池",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102"
+      },
+      {
+        "title": "JPL · 着陆装置飞行设计，图 8 英寸尺寸",
+        "url": "https://ntrs.nasa.gov/api/citations/19760021205/downloads/19760021205.pdf#page=11"
+      },
+      {
+        "title": "NASA Langley · 着陆动力学，图 3 支点位置的米制标注",
+        "url": "https://ntrs.nasa.gov/api/citations/19750023452/downloads/19750023452.pdf#page=31"
+      },
+      {
+        "title": "NASA · 维京号资料图 11，脚垫间距的约数",
+        "url": "https://ntrs.nasa.gov/api/citations/19750065009/downloads/19750065009.pdf#page=16"
+      },
+      {
+        "title": "Darnell 与 Wessel · 图 5 的 1975 基准方案，外设位置和贮箱内径",
+        "url": "https://ntrs.nasa.gov/api/citations/19740009428/downloads/19740009428.pdf#page=17"
+      },
+      {
+        "title": "NASA · Viking 1 Early Results，第 32 页的 3 号脚垫说明",
+        "url": "https://ntrs.nasa.gov/api/citations/19760021208/downloads/19760021208.pdf#page=37"
+      },
+      {
+        "title": "NASA · Viking 1 Early Results，第 50 页的风速探头原理",
+        "url": "https://ntrs.nasa.gov/api/citations/19760021208/downloads/19760021208.pdf#page=53"
+      },
+      {
+        "title": "NASA · 着陆相机剖面图 1，扫描镜、物镜和光敏阵列",
+        "url": "https://ntrs.nasa.gov/api/citations/19770004156/downloads/19770004156.pdf#page=24"
+      },
+      {
+        "title": "NASA / JPL D-20757 · 维京型 SNAP-19 与先驱者型外形对照",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/D-20757.pdf#page=25"
+      },
+      {
+        "title": "NASA PDS · Viking 1 气象传感器高度和支臂部署",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Amet.vl1&version=1.0"
+      },
+      {
+        "title": "PDS · GEOMINFO 视线与安装角修正",
+        "url": "https://pds-geosciences.wustl.edu/viking/vl1_vl2-m-lcs-2-edr-v1/vl_0001/geom/geominfo.htm"
       }
     ]
   },

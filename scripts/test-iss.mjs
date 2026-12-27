@@ -1,10 +1,10 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {loadTypeScript} from './load-typescript.mjs'
 import {verifyExportedGeometry} from './verify-exported-geometry.mjs'
 
-const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts')
 const {selectConfiguration}=loadTypeScript('src/flightConfigurations.ts')
 const {partVisible,initialModelView}=loadTypeScript('src/modelView.ts')
 const read=name=>JSON.parse(readFileSync('research/'+name+'.json','utf8'))
@@ -199,5 +199,75 @@ for(const [point,n,name] of [
   const hit=new THREE.Raycaster(p,vec(...n)).intersectObjects(model.meshes,false)[0]
   assert.equal(hit?.object.name,name)
 }
+
+// Inspect named subassemblies as well as the broad station graph.
+// An adjacent mesh elsewhere in Zvezda cannot mask a gap at its aft port.
+function touch(a,b){
+  assert.ok(connected([soup(get(a))],[soup(get(b))]),'detached '+a+' / '+b)
+}
+function localVertices(mesh){
+  const a=get(mesh).geometry.getAttribute('position')
+  return Array.from({length:a.count},(_,i)=>vec().fromBufferAttribute(a,i))
+}
+const radial=p=>Math.hypot(p.x,p.z)
+touch('Zvezda-insulation','Zvezda-fittings')
+touch('Prichal-node-shell','Prichal-node-collars')
+touch('Prichal-node-collars','Prichal-fittings')
+for(const name of ['Prichal','Rassvet','Poisk','Zvezda']){
+  touch(name+'-drogue',name+'-port-rim')
+  touch(name+'-drogue',name+'-docking-cone')
+  assert.equal(get(name+'-locks').geometry.index.count,8*(8*6+6*6))
+}
+for(const id of [1,2,3]){
+  const sleeve=localVertices('PMA'+id+'-offset-sleeve')
+  for(const [y,r] of [[0,.95],[1.86,.685]]){
+    const ring=sleeve.filter(p=>Math.abs(p.y-y)<.00001)
+    assert.equal(ring.length,36)
+    const centreZ=y===0?0:(id===1?-.7112:.7112)
+    ring.forEach(p=>near(Math.hypot(p.x,p.z-centreZ),r))
+  }
+}
+// JSC 65795 Rev H pp. 66–67, 70–76. Three guide petals stand 200 mm
+// above a fixed soft ring set 6 mm aft of the vehicle interface plane.
+for(const prefix of ['IDA2-','IDA3-']){
+  const top=key=>Math.max(...localVertices(prefix+key).map(p=>p.y))
+  near(top('hard-ring'),.642)
+  near(top('fixed-ring'),.636)
+  near(top('guide-petals'),.836)
+  near(Math.min(...localVertices(prefix+'capture-hooks').map(p=>p.y)),-.241)
+  near(Math.max(...localVertices(prefix+'fixed-ring').map(radial)),1.2431/2)
+  near(Math.max(...localVertices(prefix+'targets').map(radial)),2.388/2)
+  const cones=localVertices(prefix+'guide-petals')
+  near(Math.min(...cones.map(radial)),.4)
+  near(Math.max(...cones.map(radial)),.6)
+  const sectors=[0,0,0]
+  for(const p of cones){
+    const a=Math.atan2(p.z,p.x)*3/(2*Math.PI)
+    assert.ok(Math.abs(a-Math.round(a))<=.25001,'guide outside its sector')
+    sectors[(Math.round(a)+3)%3]++
+    near(radial(p)+p.y,.636+.600)
+  }
+  assert.ok(sectors[0]>0&&new Set(sectors).size===1)
+  touch(prefix+'fixed-ring',prefix+'guide-petals')
+  touch(prefix+'fixed-ring',prefix+'hard-ring')
+}
+for(const id of order.flat()){
+  const wing=id+'-SAW-',extra=id+'-iROSA-'
+  for(const [a,b] of [
+    [wing+'mast-canister',wing+'mast'],[wing+'shunt-unit',wing+'mast-canister'],
+    [wing+'ribbon-cables',wing+'shunt-unit'],[extra+'mod-kit',wing+'mast-canister'],
+    [extra+'mounting-frame',wing+'mast-canister'],[extra+'mod-kit',extra+'jumpers'],
+  ])touch(a,b)
+  const panels=get(id+'-SAW').children.filter(m=>m.name.endsWith('-silicon-cells'))
+  assert.equal(panels.reduce((n,m)=>n+m.geometry.index.count,0),2*41*2*6)
+  const strips=get(id+'-iROSA').children.filter(m=>m.name.endsWith('-rollout-cells'))
+  assert.equal(strips.reduce((n,m)=>n+m.geometry.index.count,0),(2+2*32*3)*6)
+  const rails=localVertices(extra+'edge-booms')
+  // The first 12-sided edge boom runs the full 18.2 m span.
+  const i=rails.findIndex(p=>Math.abs(p.y)<1e-5&&Math.abs(p.x)>2.92&&Math.abs(p.z)<.09)
+  assert.ok(i>=0)
+  near(Math.hypot(Math.abs(rails[i].x)-3.013,rails[i].z),6.5*.0254/2)
+}
+
 verifyExportedGeometry(v,model)
 console.log('PASS ISS: 2/6/8 roll-out arrays, 8 legacy pairs, '+groups.length+' connected groups, 20 arm joints, 8 clear sight lines and matching GLB.')

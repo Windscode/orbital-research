@@ -5,35 +5,103 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "zhurong",
-    "configuration": "巡视工作构型 · 四片蝶形太阳翼展开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "乌托邦平原巡视 · 六轮着地，四翼展开，成分探测仪指向车载标样",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "将通用两翼巡视器替换为四翼蝶形构型，增加近八边形顶板与双集热窗。",
-      "补出六轮悬架、前部相机桅杆、后部定向天线和雷达杆件。"
+      "按车轮最大外径 300 mm、宽 200 mm 和 20 条轮刺重作空心轮鼓，分出转向叉、前中轮副摇臂、离合器与主摇臂。",
+      "把低频天线移到车头，按 16° 仰角与 1034 mm 间距展开。下面一对高频天线有不同的离地高度，剖开能看交叉布置。",
+      "把桅杆顶端双目、两端磁传感器、气象探头、车头成分探测仪与后部标样分开。热控剖面展示从透光窗到蓄热层的路径。"
     ],
     "features": [
       {
+        "title": "车体与前后避障相机",
+        "detail": "前后两对避障相机都用 1024 × 1024 黑白图像，关注车轮附近地形。对角视场接近 180°，量距前需校正畸变。",
+        "partId": "body",
+        "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "六只开式车轮",
+        "detail": "轮刺抓地，轮印也能标出走过的路径。比较地面位移和车轮转角时，应先说明有效滚动半径是否包含轮刺。",
+        "partId": "wheels",
+        "sourceUrl": "https://doi.org/10.3901/JME.2023.18.294"
+      },
+      {
+        "title": "主动悬架与转向叉",
+        "detail": "左右两侧各有一套夹角调整机构和一套离合器。车内差动机构为被动机构。改变主摇臂的夹角可配合抬轮和蠕动脱困。",
+        "partId": "suspension",
+        "sourceUrl": "https://html.rhhz.net/jqr/html/20220102.htm"
+      },
+      {
         "title": "四片蝶形太阳翼",
-        "detail": "研制方说明祝融采用蝶形四展太阳翼。模型按四个独立翼面表达展开状态，翼形和电池片排列仍简化。",
+        "detail": "沙尘沉积会影响发电。即使四翼已经展开，也要知道太阳入射角、透过率和当时的负载，才能估计可巡视的时间。",
         "partId": "solar",
         "sourceUrl": "https://www.spacechina.com/n25/n2014789/n2014809/c3255819/content.html"
       },
       {
-        "title": "前桅杆与后天线",
-        "detail": "公开构型说明将感知桅杆置于前部，定向通信天线置于后部；模型以此区分行进观察与通信方向。",
+        "title": "集热窗与相变蓄热板",
+        "detail": "火昼蓄热，火夜释热。热控论文给出的相变点约 −25 ℃。模型用两个等面积圆孔分配总面积，橙色通道表示储能装置。",
+        "partId": "thermal",
+        "sourceUrl": "https://doi.org/10.1360/SST-2021-0490"
+      },
+      {
+        "title": "后部定向天线",
+        "detail": "后部支座和两个转动关节用于解释指向。图中的波束方向未对应真实中继弧段，通信时还须知道环绕器和地球的位置。",
         "partId": "antenna",
         "sourceUrl": "https://www.cast.cn/news/7123"
       },
       {
-        "title": "双集热窗与舱体",
-        "detail": "顶板上集热窗与保温措施服务火星昼夜热环境；内部电子设备位于舱体中，模型只显示功能体积。",
-        "partId": "body",
-        "sourceUrl": "https://www.cast.cn/news/7123"
+        "title": "前部桅杆与云台",
+        "detail": "双目相机随桅杆转动，能够分次拍摄周围地形。拼接时应把每帧的云台角和车体姿态带回同一坐标系。",
+        "partId": "frame",
+        "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "双目导航地形相机与多光谱相机",
+        "detail": "左右导航相机各输出 2048 × 2048 的彩色图像。目标越远，左右视差越小。多光谱相机另有一套滤光组件。",
+        "partId": "instruments",
+        "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "火星磁强计 RoMAG",
+        "detail": "同一地点比较两个探头，有助于考察车体自身的磁场干扰。要恢复地表磁场还需要姿态与磁场清洁度标定。",
+        "partId": "romag",
+        "sourceUrl": "https://doi.org/10.1038/s41550-021-01519-5"
+      },
+      {
+        "title": "火星气象测量仪 MCS",
+        "detail": "风、声、温度和气压记录来自不同高度。对照另一台巡视器的记录时，需要一并核对传感器离地高度和地方时。",
+        "partId": "weather",
+        "sourceUrl": "https://doi.org/10.1093/nsr/nwad056"
+      },
+      {
+        "title": "成分探测仪与二维指向镜",
+        "detail": "激光在目标表面激发等离子体。分析发射谱之前，要用已知谱线检查波长标尺。仪器还可取得短波红外光谱和微观影像。",
+        "partId": "marscode",
+        "sourceUrl": "https://www.mdpi.com/2072-4292/15/6/1494"
+      },
+      {
+        "title": "车载定标靶 MCCT",
+        "detail": "选钛合金标样做波长标定，是因为三个光谱通道中都有可用的钛发射峰。图中圆片颜色与位置不代表具体矿物。",
+        "partId": "standard",
+        "sourceUrl": "https://www.mdpi.com/2072-4292/15/6/1494"
+      },
+      {
+        "title": "低频雷达 CH1",
+        "detail": "15–95 MHz 通道在行进中采集回波。低频天线之间有很强的直达信号，车体和地表多次反射也可能进入后续采样。",
+        "partId": "roper",
+        "sourceUrl": "https://www.mdpi.com/2072-4292/15/4/966"
+      },
+      {
+        "title": "高频雷达 CH2",
+        "detail": "450–2150 MHz 通道工作在 HH、HV、VH、VV 四种收发极化组合。内视图只示意两组正交的渐变槽线。",
+        "partId": "roper-high",
+        "sourceUrl": "https://doi.org/10.1093/nsr/nwaf505"
       }
     ],
     "uncertainties": [
-      "悬架铰点、轮纹、土壤接触参数和太阳翼铰链角未由照片定量辨识。",
-      "无线电和科学仪器的真实视场、遮挡及电缆路径没有从外观推定。"
+      "香港太空馆的 2.6 × 3 × 1.85 m 为整车展开概数。资料未统一给出量测端点，未按这三项强行缩放前伸雷达、后部天线和桅杆。",
+      "主副摇臂画在水平支撑姿势。轮辐和轮印图案、外壳覆盖、蓄热通道、滤光组件与线缆为功能示意，不能据此推断轮地滑移、热阻、相位中心或辐射方向图。",
+      "双目标称基线取 270 mm。2CL 标签内相机中心坐标之差另作计算，不能据此认定安装偏差。标样次序和镜面角用来演示光路。"
     ],
     "sources": [
       {
@@ -43,51 +111,167 @@
       {
         "title": "中国航天科技集团 · 祝融号四展太阳翼与集热器",
         "url": "https://www.spacechina.com/n25/n2014789/n2014809/c3255819/content.html"
+      },
+      {
+        "title": "香港太空馆 · 祝融探火，展开构型与整车尺度",
+        "url": "https://hk.space.museum/tc/web/spm/exhibitions/permanent-exhibition/zhurongroverad.html"
+      },
+      {
+        "title": "曹洪涛等 · 祝融号火星车前进越障性能试验与分析",
+        "url": "https://doi.org/10.3901/JME.2023.18.294"
+      },
+      {
+        "title": "机器人 · 火星车沉陷机理与脱困策略研究，主动悬架机构",
+        "url": "https://html.rhhz.net/jqr/html/20220102.htm"
+      },
+      {
+        "title": "中国科学 · 祝融号火星车热控系统设计与验证",
+        "url": "https://doi.org/10.1360/SST-2021-0490"
+      },
+      {
+        "title": "陈建新等 · 祝融号火星车自主环境感知与避障技术",
+        "url": "https://doi.org/10.1360/SST-2022-0045"
+      },
+      {
+        "title": "Nature Astronomy · 着陆区地貌与六种载荷的科学任务",
+        "url": "https://doi.org/10.1038/s41550-021-01519-5"
+      },
+      {
+        "title": "Nature Astronomy · 祝融号火星地表磁场测量",
+        "url": "https://doi.org/10.1038/s41550-023-02008-7"
+      },
+      {
+        "title": "红外与毫米波学报 · 月球及火星探测任务中光谱技术研究与应用",
+        "url": "https://journal.sitp.ac.cn/hwyhmb/hwyhmbcn/article/html/2021391?st=article_issue"
+      },
+      {
+        "title": "National Science Review · 着陆区表面成分与气象原位分析",
+        "url": "https://doi.org/10.1093/nsr/nwad056"
+      },
+      {
+        "title": "Remote Sensing · MarSCoDe 激光诱导击穿光谱的波长标定",
+        "url": "https://www.mdpi.com/2072-4292/15/6/1494"
+      },
+      {
+        "title": "Remote Sensing · 天问一号火星车雷达数据预处理与信号分析",
+        "url": "https://www.mdpi.com/2072-4292/15/4/966"
+      },
+      {
+        "title": "National Science Review · 高频雷达多极化观测，方法节给出天线高度",
+        "url": "https://doi.org/10.1093/nsr/nwaf505"
+      },
+      {
+        "title": "Scientific Data · 祝融号低频雷达资料处理与特性，图 2 与图 5",
+        "url": "https://doi.org/10.1038/s41597-026-07034-4"
+      },
+      {
+        "title": "Li、Xu · RoPeR_CH1 Codes v1，109 组 2C 雷达资料与相机标签",
+        "url": "https://doi.org/10.6084/m9.figshare.29946872.v1"
+      },
+      {
+        "title": "Zenodo · 祝融号着陆区厘米级岩石三维形态研究数据",
+        "url": "https://doi.org/10.5281/zenodo.7620416"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "巡视器车体",
-      "description": "容纳支持系统与仪器，内部设备采用功能示意。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c6812046/content.html"
+      "name": "车体与前后避障相机",
+      "description": "金色舱体支承近八边形顶板。车头和车尾各有一对基线 100 mm 的鱼眼避障相机。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
     },
     {
       "id": "wheels",
-      "name": "轮系与悬架",
-      "description": "在不平整地表移动，接触刚度和摩擦系数待设定。",
+      "name": "六只开式车轮",
+      "description": "每轮最大外径 300 mm，宽 200 mm，外周有 20 条高 5 mm 的轮刺。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c6812046/content.html"
+      "sourceUrl": "https://doi.org/10.3901/JME.2023.18.294"
+    },
+    {
+      "id": "suspension",
+      "name": "主动悬架与转向叉",
+      "description": "每个车轮能单独转向和驱动。前轮和中轮共用一根副摇臂。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://html.rhhz.net/jqr/html/20220102.htm"
     },
     {
       "id": "solar",
-      "name": "展开太阳翼",
-      "description": "提供表面任务能源，面积与片数在模型中简化。",
+      "name": "四片蝶形太阳翼",
+      "description": "车体两侧各两片翼面。中央顶板还铺有电池片，绕开两扇集热窗。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c6812046/content.html"
+      "sourceUrl": "https://www.spacechina.com/n25/n2014789/n2014809/c3255819/content.html"
+    },
+    {
+      "id": "thermal",
+      "name": "集热窗与相变蓄热板",
+      "description": "双窗有效透光面积合计 0.44 m²。下方吸热板把热量传给安装板内的正十一烷。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/SST-2021-0490"
     },
     {
       "id": "antenna",
-      "name": "通信天线",
-      "description": "与环绕器配合完成中继链路。",
+      "name": "后部定向天线",
+      "description": "后支架把定向反射面举过太阳翼。车前还设有一根短柱状天线。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c6812046/content.html"
-    },
-    {
-      "id": "instruments",
-      "name": "相机与科学仪器",
-      "description": "地形、多光谱、成分、雷达及环境测量功能。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c6812046/content.html"
+      "sourceUrl": "https://www.cast.cn/news/7123"
     },
     {
       "id": "frame",
-      "name": "桅杆与外部支撑",
-      "description": "支撑感知设备，真实结构刚度未由图像推断。",
+      "name": "前部桅杆与云台",
+      "description": "前桅杆举起导航地形相机、多光谱相机及环境传感器。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6759533/c6812046/content.html"
+      "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+    },
+    {
+      "id": "instruments",
+      "name": "双目导航地形相机与多光谱相机",
+      "description": "NaTeCam 双目标称基线 270 mm。中间的 MSCam 用不同波段观察同一目标。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1360/SST-2022-0045"
+    },
+    {
+      "id": "romag",
+      "name": "火星磁强计 RoMAG",
+      "description": "两个三轴磁通门传感器分居桅杆上、下端，间距 675 mm。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1038/s41550-021-01519-5"
+    },
+    {
+      "id": "weather",
+      "name": "火星气象测量仪 MCS",
+      "description": "测风和拾音单元位于约 1.5 m 高处，温度与气压传感器在约 0.6 m 高处。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1093/nsr/nwad056"
+    },
+    {
+      "id": "marscode",
+      "name": "成分探测仪与二维指向镜",
+      "description": "MarSCoDe 的外置光学头上方有一面可转向的镜子。视图中镜面把光路折向车尾。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.mdpi.com/2072-4292/15/6/1494"
+    },
+    {
+      "id": "standard",
+      "name": "车载定标靶 MCCT",
+      "description": "标样装在后方定向天线的支座旁，到指向镜的距离约 1.7 m。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.mdpi.com/2072-4292/15/6/1494"
+    },
+    {
+      "id": "roper",
+      "name": "低频雷达 CH1",
+      "description": "两根单极天线朝车前上方伸出，每根长 1350 mm、直径 12 mm，横向相距 1034 mm。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.mdpi.com/2072-4292/15/4/966"
+    },
+    {
+      "id": "roper-high",
+      "name": "高频雷达 CH2",
+      "description": "收发天线横向相距 420 mm。迎面看，左侧发射端高 345 mm，右侧接收端高 306 mm。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1093/nsr/nwaf505"
     }
   ]
 }

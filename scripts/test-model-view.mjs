@@ -1,9 +1,9 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as THREE from 'three';
 import {loadTypeScript} from './load-typescript.mjs';
 const {initialModelView,partVisible,partDisplacement,updateSectionPlane,orthographicFrame,directionalCameraFrame,viewDirections}=loadTypeScript('src/modelView.ts');
-const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts');
 const vehicles=JSON.parse(await readFile('research/vehicles.json','utf8'));
 const profiles=JSON.parse(await readFile('research/model-research-v8.json','utf8'));
 // The revised Cassini ISS barrels must look across, not along the HGA axis.

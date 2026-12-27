@@ -126,6 +126,7 @@ export default function VikingCameraStudy({onModel}: {onModel: (part: 'cameras' 
       <p>两根直立的镜筒在平台上方，三只浅盘位于支腿末端。模型按组着色，保留整机供位置对照。</p>
       <button type="button" onClick={() => onModel('cameras')}>定位双扫描相机 <ArrowUpRight size={14}/></button>
       <button type="button" onClick={() => onModel('footpads')}>定位三只脚垫 <ArrowUpRight size={14}/></button>
+      <a className="vk-file" href="#/research?view=viking-stereo&pair=survey">加入 1 号相机的全景做双目测距 <ArrowUpRight size={14}/></a>
     </div>
     <details className="vk-notes"><summary>这两幅图在相机里是怎样形成的？</summary>
       <p>相机的反射镜从低仰角向上转动，每个方位采 512 个点。随后镜面复位，相机头转到下一个方位，逐列扫完一幅图。第一幅的名义采样间隔为 0.04°，第二幅换用 0.12°。档案把它们整理成可逐行读取的矩形像元数组。</p>
@@ -134,7 +135,11 @@ export default function VikingCameraStudy({onModel}: {onModel: (part: 'cameras' 
       <a href={study.dictionary} target="_blank" rel="noreferrer">标签字段及角度定义 ↗</a>
     </details>
     <details className="vk-notes"><summary>照片里是哪只脚垫？</summary>
-      <p>飞前新闻资料写的是 3 号脚垫，任务团队希望从压痕和支腿压缩量了解土壤承载情况。后来发布的 PIA00381 图注把右下方标为 2 号脚垫。两份记录的编号有出入，图中标记保留为“脚垫”。</p>
+      <p>首幅右下方是 3 号脚垫。美国地质调查局的任务研究报告图 16A 和图 86A 都列出了原始帧号 12A001/000。
+        图 5 也把 3 号腿画在 2 号相机一侧，与本帧的扫描方位一致。NASA 的任务初报第 32 至 33 页同样写明 3 号。
+        后来的 PIA00381 图注写成 2 号，这里采用带原始帧号的任务记录。</p>
+      <a href={study.footpadFrame} target="_blank" rel="noreferrer">USGS 图 16A · 原始帧号与脚垫编号 ↗</a>
+      <a href={study.earlyResults} target="_blank" rel="noreferrer">NASA 任务初报 · 图 4-1 和图 4-2 ↗</a>
       <a href={study.pressKit} target="_blank" rel="noreferrer">NASA 飞前资料 · First Pictures ↗</a>
       <a href={study.photojournal} target="_blank" rel="noreferrer">NASA/JPL 实拍图注 · PIA00381 ↗</a>
     </details>

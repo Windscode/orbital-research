@@ -2,18 +2,23 @@
 
 个人航天仿真研究站。用任务团队公开的观测、轨迹、图纸和实验记录，检验一个工程判断。
 
-[进入研究站](https://windscode.github.io/orbital-research/) · [按问题选专题](https://windscode.github.io/orbital-research/#/research) · [本版验收](docs/V26_ACCEPTANCE.md) · [源码](https://github.com/Windscode/orbital-research) · v26.0.0 · 2026-12-27
+[进入研究站](https://windscode.github.io/orbital-research/) · [按问题选专题](https://windscode.github.io/orbital-research/#/research) · [本版验收](docs/V27_ACCEPTANCE.md) · [前一轮实测](docs/V26_ACCEPTANCE.md) · [源码](https://github.com/Windscode/orbital-research) · v27.0.0 · 2026-12-27
 
 ## 从一次测量开始
 
 | 问题 | 在浏览器里试一次 | 数据与方法 |
 | --- | --- | --- |
+| 两颗探测器记录同一次磁场转向，时间戳怎么对齐？ | [比较天问一号和 MAVEN](https://windscode.github.io/orbital-research/#/research?view=momag&row=591)，把最近时间改为同行，观察第一次回落过零落在哪两次采样之间。 | [原表和坐标投影](docs/MOMAG_V27.md) |
+| 一条回波能告诉我们火星地下有多深吗？ | [走完三步](https://windscode.github.io/orbital-research/#/research?guide=depth)，先核对轨道、地形杂波，再在祝融号记录上改变对齐、滤波和相对介电常数。 | [祝融号雷达](docs/ROPER_V27.md) |
+| 空间站添了新翼，旧翼的哪些故障仍影响供电？ | [选中 1B 通道](https://windscode.github.io/orbital-research/#/research?view=iss-power&channel=1B)，数改接的电池串，对照分流电流和对应的三维构型。 | [计数与接线](docs/ISS_POWER_V26.md) |
 | 月球背面飞行的 LRO，先见太阳还是先见地球？ | [定位到遮挡附近](https://windscode.github.io/orbital-research/#/lab?experiment=lro&t=2310)，改变球面半径。记录太阳、地球分别露出的时刻。 | [LRO 重建星历与地形](public/repro/lro_pass.py) |
 | 为什么三次观测的拟合残差很小，还是量不准距离？ | [选中露西号飞离时的三次曝光](https://windscode.github.io/orbital-research/#/research?view=lucy&section=stereo&ids=3682,3685,3694&pick=3694)，把最后一幅的卫星中心移动一个像素，再用九幅做同一次扰动。 | [交会、曝光与相机指向](docs/LUCY_V26.md) |
 | 韦布调镜以后，星光去哪了？ | [比较两幅实测波前](https://windscode.github.io/orbital-research/#/lab?experiment=webb)，先固定测光半径改变波长，再单独替换一片主镜的数据。 | [光程差、衍射与几何光路](docs/WEBB_V26.md) |
 | 采样接触前，两张照片里能找到同一块石头吗？ | [选择一个局部窗口](https://windscode.github.io/orbital-research/#/research?view=bennu&section=pairs&pair=69&patch=22)，检查匹配度。改用接触后的帧，寻找失效的对应关系。 | [相机、形状模型与惯性测量](docs/BENNU_V26.md) |
 | 火箭总高和直径能说明助推器的安装方式吗？ | [把长征五号和阿丽亚娜 6 放在同一标尺上](https://windscode.github.io/orbital-research/#/vehicles?exhibit=scale&axis=height&pair=long-march-5,ariane-6&level=1&cut=1)，沿箭体移动截面，核对芯级和助推器。 | [尺寸口径与几何校核](docs/LAUNCHER_REVIEW_V26.md) |
 | 数据采到了，为什么地面没有收到？ | [重放一次合成过站](https://windscode.github.io/orbital-research/#/lab?experiment=relay&case=pass)，改变站高与码率，逐帧查通视、排队和实际接收量。 | [AerospaceSimUE 公开技术解读](https://windscode.github.io/orbital-research/#/project?section=architecture-study) |
+
+还可以从[火震](docs/INSIGHT_V27.md)、[月面负离子](docs/NILS_V27.md)、[火星立体摄影](docs/VIKING_V27.md)、[亚毫米观测](docs/SUBMM_V26.md)或[和平号太阳翼](docs/MCSA_V26.md)的复算笔记进入。
 
 这些链接保留了观测、时刻或实验条件。专题内的文件表和复算说明给出输入版本、坐标约定与误差来源。阅读记录和笔记保存在设备上。
 
@@ -37,7 +42,7 @@
 | 文章内计算 | 五观测加权最小二乘；NASA 三网格 GCI；两自由度模态截断反例；Apollo 11 两舱质量、重心和惯量重构 |
 | 计算算例 | 两热容换热、单面辐射、Sputnik 质量分布；解析对照、稳定性、功率预算、惯性张量、JSON/CSV 和独立 Python 复算 |
 | 研究路线 | 6 个跨学科问题，18 个模型层级、24 个研究步骤、131 项跨目录引用；真实任务影像、输入检查、验收条件与资料包导出 |
-| 阅读工作台 | 53 个跨栏目研究案例、6 组连读指引、按材料找资料、全站搜索、深链接、章节目录、字号切换、书签、笔记、已读状态与本地备份恢复 |
+| 阅读工作台 | 61 个跨栏目研究案例、122 条具有关联说明的延伸阅读、10 组连读指引、按材料找资料、全站搜索、深链接、章节目录、字号切换、书签、笔记、已读状态与本地备份恢复 |
 
 首页使用真实任务影像。阅读页面采用浅色背景，图谱、轨道与三维工作区采用深色背景。页面适配手机、平板和桌面；内容目录、数值实验、项目深度页与 Three.js 按需加载。
 
@@ -85,6 +90,8 @@ Pages 只部署静态网站，没有服务器、账户或数据库。书签与�
 - research/media-*.json：逐图说明、来源、署名与使用条件。
 - research/*review*.json、source-availability*.json：不同轮次的核查记录；较早记录是历史快照。
 - public/data/ 和 public/repro/ 保存观测裁窗、读数、清单与复算程序。
+- [三维注册表](src/modelRegistry.ts)指定型号和构型的加载入口。新增型号需同时提供档案、部件证据、构建方法、图像与检验。执行 `node scripts/export-models.mjs --vehicle 型号标识` 更新单型，整批新增或重排时可用 `npm run models:export`。导出文件保留来源，和页面共用建模实现。
+- [研究目录](src/studyCatalog.ts)和[连读关系](src/research/continuations.ts)按稳定的条目标识连接。更新关联图后运行 `node scripts/reading-thumbnails.mjs --write`。阅读预览不参与数据运算。
 - research/project-public-review-v26.json 记录个人项目的公开范围和复核方法。
 - public/images/、public/fonts/、public/models/：离线资源、字体许可、GLB、模型来源 JSON 与 WebP 预览。
 - scripts/：内容契约、图谱、数值、模型、导航、恢复和构建体积检查。

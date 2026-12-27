@@ -31,6 +31,15 @@ for(const [table,items] of Object.entries(entries))for(const item of items){
 }
 for(const path of ['#/research?read=lesson%2Flunar-limb','#/vehicles?read=lesson%2Flunar-limb','#/knowledge?read=lesson%2Flunar-limb&node=2','#/knowledge?read=lesson%2Flunar-limb%2Fno','#/vehicles?pair=2&model=lro','#/vehicles?model=../not-a-model','https://example.com/#/vehicles?model=lro'])assert.equal(inlineTarget(path),undefined)
 assert.deepEqual(inlineTarget('#/vehicles?model=bepicolombo&part=heatshield&assembly=separated'),{type:'model',id:'bepicolombo',part:'heatshield',assembly:'separated'})
+const contextual='#/research?view=iss-power&channel=1B&sample=5&display=remain'
+for(const link of ['#/vehicles?model=iss&part=irosa-2023&assembly=power-2023&spot=wing-1b','#/vehicles?model=soyuz&part=cabin&cabin=50%2C0%2C24.05&assembly=descent-module']){
+ const d=inlineTarget(link)
+ assert.equal(d.type,'model')
+ const over=modelAddress(contextual,d.id,d.part,d.assembly,d.cabin,d.spot)
+ assert.equal(modelAddress(over),contextual)
+ assert.equal(researchHash('research',{kind:'vehicle',item:{id:d.id}},over),contextual+'&read=vehicle%2F'+d.id)
+}
+for(const suffix of ['spot=ida2','part=crew&spot=a&spot=b','part=crew&spot=a&cabin=0,1,2','part=crew&spot=../x','part=crew&model=mir'])assert.equal(inlineTarget('#/vehicles?model=iss&'+suffix),undefined)
 const tasks=data('tool-tasks-v16'),desks=data('software-field-notes-v24')
 assert.equal(new Set(readingRoutes.map(r=>r.id)).size,readingRoutes.length)
 const linked=new Set()

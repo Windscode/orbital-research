@@ -1,0 +1,31 @@
+{
+  "doi": "10.1038/s43247-025-02399-7",
+  "attribution": "Wieser et al. (2025), Fig. 6",
+  "license": "CC BY 4.0",
+  "source": "https://www.diva-portal.org/smash/get/diva2:2041006/FULLTEXT01.pdf",
+  "pdfSha256": "3cf9f07aefc0d00946053c34db793b971ea5486ce19bec6112435ccad2606e5d",
+  "page": 6,
+  "row": 25,
+  "matches": 15,
+  "largestRoundingError": 0.01112,
+  "changes": "Relative shape digitized at the first 17 consecutive electron curve vertices. Not an official instrument calibration.",
+  "relative": [
+    0.0861959138,
+    0.3459861331,
+    0.2611980567,
+    0.1415609988,
+    0.0762040911,
+    0.0410380697,
+    0.0220980213,
+    0.0118956467,
+    0.0064055219,
+    0.0034485299,
+    0.0018567595,
+    0.0009806194,
+    0.0005470656,
+    0.0002946104,
+    0.0001585925,
+    8.53983e-05,
+    4.59713e-05
+  ]
+}

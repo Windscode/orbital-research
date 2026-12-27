@@ -1,4 +1,5 @@
-import type { Object3D } from 'three'
+import { hinge, setDragonNose } from './dragonHinge'
+export { setDragonNose }
 import { X, Y, step, vec, type Assembly, type Context, type P } from '../modelAssembly'
 import { alloy, at, carbon, glass, iron, range, section, sides, silver, white } from './structure'
 import { aperture, panel, polar, rad, turn } from './capsule'
@@ -194,17 +195,7 @@ function trunk(g:Assembly){
   }
 }
 
-const opening=rad(105)
-const hinge='Dragon-nose-hinge'
-/** An illustrative single-axis motion, bounded to a closed and an open
- * stop. Re-evaluating a fraction is absolute, never cumulative. */
-export function setDragonNose(root:Object3D,fraction:number){
-  const node=root.getObjectByName(hinge)
-  if(!node||!Number.isFinite(fraction))return false
-  node.rotation.x=-opening*Math.min(1,Math.max(0,fraction))
-  node.updateWorldMatrix(true,true)
-  return true
-}
+
 
 function nose(g:Assembly) {
   const joint=g.joint(hinge,[0,3.592,-1.132])

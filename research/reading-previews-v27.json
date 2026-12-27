@@ -1,0 +1,242 @@
+{
+  "tianwen-1.webp": {
+    "source": "/images/fleet-v26/tianwen-1.webp",
+    "input": "87c8e01ff6b4af48d99214b48355d0f38891742912b9fbf756b9dce6b16dfce4",
+    "output": "f4d692cb35a3c9583fe1bb1063df0c0c0019c98865ca180e43a853fc6235eb78"
+  },
+  "iss.webp": {
+    "source": "/images/fleet-v26/iss.webp",
+    "input": "73ce80a4db9627896c2bbbd4380380846cf6a80b5a3979a553e90b0faea2bb85",
+    "output": "b439eda12a61754f6fad4a6823d14ed80e4a41bb77aa61db9168f65d2569da3c"
+  },
+  "zhurong.webp": {
+    "source": "/images/fleet-v26/zhurong.webp",
+    "input": "09340120b23fcf58d32faa966a0b99dff5014d3ade5e8340a589202456f76875",
+    "output": "e0b3b382826243d401e6c810d8b4d6e41db6fc24413cc5e12c2af27d359dadb1"
+  },
+  "viking-1-lander.webp": {
+    "source": "/images/fleet-v26/viking-1-lander.webp",
+    "input": "9166c382deaf4af5ee554706d84e961fc581aa7f84b12202b5b4d145577445da",
+    "output": "bd92f00be8764c5d71cb5e488028ad30fd418fd2025586cf055996e9944135ad"
+  },
+  "mir.webp": {
+    "source": "/images/fleet-v26/mir.webp",
+    "input": "d5a39bf2ff402860228f160e797b8184f5efc87f259a7a66b433e61e4ce5b2d9",
+    "output": "daecd9ba6ff500398c2c96bd8363dff1e27c350dc68a279e4471335a82c60fbd"
+  },
+  "insight.webp": {
+    "source": "/images/fleet-v26/insight.webp",
+    "input": "ece9b9360e9bcf6b94f63727c4ba4517bfcacc19e38059f536f63f2df255dd70",
+    "output": "7275d9f7ce081afc7550bc4f3839e1a4a5b7e162a5b92219eed1b9e59e48b66f"
+  },
+  "change-6.webp": {
+    "source": "/images/fleet-v26/change-6.webp",
+    "input": "572f7b774669952c843a0902ea8ab0c159a19b72a3375b0dc5a746b3b8acb8c0",
+    "output": "639eecc331a35480cc7e5f51d14606cc728eb2d2abbc7a181975f075801fa568"
+  },
+  "herschel.webp": {
+    "source": "/images/fleet-v26/herschel.webp",
+    "input": "257f22565cdde811e41ca755814f725e703f53d7bebacf6610a9c5de61f571f3",
+    "output": "aa2ca909125a5eb2fe4534de1abb1c28da7d26823374127e736161c3e1f59085"
+  },
+  "gaia.webp": {
+    "source": "/images/fleet-v26/gaia.webp",
+    "input": "59a7709b4278014d08507f13878799f7d209c1dfdfa6f08af87b1a92582b1afc",
+    "output": "69cce7ae30a36b19ac739368294d9e1b2daee2cbce51bb1f7f16364321d8ffd6"
+  },
+  "juno.webp": {
+    "source": "/images/fleet-v26/juno.webp",
+    "input": "57418c9d66f58449df47eb2056cad43ec625866ce3aeee88b1f28d78291472d9",
+    "output": "984b75bc9c13ea6b0ab8d1cc9a30d0d39a4df631d34edc3fea6ced7dc2803e73"
+  },
+  "jwst.webp": {
+    "source": "/images/fleet-v26/jwst.webp",
+    "input": "b01341669cf0ede4c3073ab19f662d3d1fc752ce66b55d43be435448a01b1fcf",
+    "output": "979cd4d0a0b7a464c141b220339b53bfa82f5cae14705efce8d6e32ca098b34d"
+  },
+  "new-horizons.webp": {
+    "source": "/images/fleet-v26/new-horizons.webp",
+    "input": "170a14656cce67f4002b8bc8c98867f364d1dfdb6b8d661c265f9d8b4f6b01a4",
+    "output": "f91d248f5bd84cd1c7ce77713b4015fba9fb5133d4968f8871320ee4d7a07000"
+  },
+  "mars-express.webp": {
+    "source": "/images/fleet-v26/mars-express.webp",
+    "input": "1716949273c7ff74336b85e4ca3086ab69e55c1ec1c0beb3b5b856244cd0bae5",
+    "output": "a90110a7244071cadbeb9c8c7792da7116830a295d54892f4942a81cb75e7b69"
+  },
+  "lucy.webp": {
+    "source": "/images/fleet-v26/lucy.webp",
+    "input": "9aec0c0e8e41fc38895187cb3c899cbbb68b7012fa4d6e7483cc33bedbe68aa2",
+    "output": "df981135b9073265cd02b2e9925e274deeb5df85acfdc662cb8ef09c59971ce7"
+  },
+  "huygens.webp": {
+    "source": "/images/fleet-v26/huygens.webp",
+    "input": "c535ae3c8032542e3e01246caa04794eb5b465a9aa4d84d11a39454fbf62bd1e",
+    "output": "b4767393c59400268041b6e4d177f049c27010576e47f4dadb561ce9bbc1d51b"
+  },
+  "samcam-069-thumb.webp": {
+    "source": "/images/bennu-v24/samcam-069-thumb.webp",
+    "input": "978c1ca6b12145ca91fc4a41456b082e8d3a18d7e5f505e259a2d26fbc8529b4",
+    "output": "fc19dbba5327b393665878c518d30c33358a4a9d4fc47cf731cb13a047994810"
+  },
+  "array.webp": {
+    "source": "/images/polar/array.webp",
+    "input": "8967aa5a0fa76405c2f87e1cc74a0bfd2a306817c8c38cd440c70113770e56c1",
+    "output": "fde4b55a0490e8be05463fe8aae082cca5079a01fe0c4006272886cfd69c027e"
+  },
+  "mro.webp": {
+    "source": "/images/fleet-v26/mro.webp",
+    "input": "7a19095532ac363d399c9d48f5cd5c1d2b283429c6f2909a2bef27e52e302196",
+    "output": "875b34b31e9dafbb7c4202c9233c0e10f23c321a1bf795cbb60e59958ff9d457"
+  },
+  "lro.webp": {
+    "source": "/images/fleet-v26/lro.webp",
+    "input": "e17f0067a2d24bd10d161dcb4d3a3c680b7217ca0b9ab59b6966dc75771ea243",
+    "output": "be00b56e67f5f34fa3a2fc9070de467916d9b07baab16e89167a8ce923d1cab5"
+  },
+  "odyssey.webp": {
+    "source": "/images/fleet-v26/odyssey.webp",
+    "input": "7e25c16769a1514f3917521ccce28a95a58980cda764928645e041903e456260",
+    "output": "0bc8d1673c963e4638cbcd8dc9811aa43d7540a799b465fa28d160fb7eaf7c27"
+  },
+  "bepicolombo.webp": {
+    "source": "/images/fleet-v26/bepicolombo.webp",
+    "input": "6079a5deb8ac22d7882c2d9532e6aa0199d37c1072a85898bf6ca6108576784a",
+    "output": "1c3aa59c76910ea1be8b10d45efba0911cdbe73c79b8f47d15f09c5af694cdfa"
+  },
+  "tianzhou.webp": {
+    "source": "/images/fleet-v26/tianzhou.webp",
+    "input": "7717c51b8445571cfb555a23dcda8547f6158fb55bce6bd7b56901058b4b2a77",
+    "output": "5bc485308468c58461a0e0e4d094b70c6f40749b69911152bb8005282343354d"
+  },
+  "queqiao-2.webp": {
+    "source": "/images/fleet-v26/queqiao-2.webp",
+    "input": "0eb9af85f86f21767c6ad946d1d03669e0fd3deef3edf3c0e9ac515eb0eff531",
+    "output": "90c298c09643289600574a837d8a4302c41469db993c4b570c659ad01eedbbd8"
+  },
+  "goldstone-dss14.webp": {
+    "source": "/images/editorial-v23/goldstone-dss14.webp",
+    "input": "d3e80fa31e4a7e0fe1c920775d08f9b0081ff481c4ff1490a288a5bbfde2533b",
+    "output": "7e51cfd6a37deca95784218e3d5f193e848c4b354e439b475b980dd51a01561a"
+  },
+  "jewel-small.webp": {
+    "source": "/images/saturn-v25/jewel-small.webp",
+    "input": "a0df9874e9588ec04b909c1bd8aa762d32140c2b5b84fcadd4d6046d73b525a3",
+    "output": "a7eb906d08ec270bd3e8a5d0451e2725c0f454d43bb8366ef98a203e67ab8a03"
+  },
+  "working.webp": {
+    "source": "/data/soho-recovery/working.webp",
+    "input": "a7e4c5f40f539db14999df7e5c25c64e3632e94510fd1a06ca45e17f6f59123e",
+    "output": "475eaa449f3adbc0e3bee36a952f59ede52d28a790d926bda1622ad9fa883a14"
+  },
+  "radiometer.webp": {
+    "source": "/data/ctim-telemetry/radiometer.webp",
+    "input": "db5c4a2e99a06cf0902c659469c21ceadc81fe9746cab3e1c64c3bb272915d1a",
+    "output": "ee0e0477594fcec82b42786996c9e8b2c200a329e054300ad2aabcff27bd8127"
+  },
+  "voyager-1.webp": {
+    "source": "/images/fleet-v26/voyager-1.webp",
+    "input": "a3de24063c1284f9e2a3553fc985047cd1df8d224e8c70ca260a8646a2ade74a",
+    "output": "3f64954d59c091e7212f57a8b1e20b2fadbdd27014a38d3c6b6715b33415525c"
+  },
+  "instrument.webp": {
+    "source": "/data/project-bearing/instrument.webp",
+    "input": "6bef1efadbd28468bf15240853f784ca545876f326bfbcaa1eb68d4d104a399b",
+    "output": "740136f5041c234ce949bb104e9d4744faf8293d8ba71d37d0c68cde78773984"
+  },
+  "tess.webp": {
+    "source": "/images/fleet-v26/tess.webp",
+    "input": "82988b2c6c16f7696f589fdc36119e3e152d878331cbad71b63ed3ef2951e169",
+    "output": "c4bcb98fc5b1cee3eb02374603492a6a27888c1a00bbdc0cb8d541380c4d0bb2"
+  },
+  "lageos-1.webp": {
+    "source": "/images/fleet-v26/lageos-1.webp",
+    "input": "52f7df4029534a47649d3aa9381087ec7b5b2ce88a97ffb8866a4551bc159eb6",
+    "output": "001b70e56c799b485a883f8db79eb74c2d77825801166643732e253d1f7e5a34"
+  },
+  "rig.webp": {
+    "source": "/data/project-swing/rig.webp",
+    "input": "76119653ccd7f6a59d91643086369270f76c24302fdac081cacf5ba8d74b78b4",
+    "output": "fb1a29e61806f560a7a265d071b7f3a53e052528cc2207afba5534d3c5e1a79e"
+  },
+  "sdo-may14-flare.webp": {
+    "source": "/data/space-weather/sdo-may14-flare.webp",
+    "input": "204a9e2164b743025d0afb05a9937f93298054994d9737def059f379256df14c",
+    "output": "1829b48edc52723afb29ea024a6a866c68c98ef587044cfb47592c112ead5aa4"
+  },
+  "viking-12a001.webp": {
+    "source": "/images/archive/viking-12a001.png",
+    "input": "57d6b1baf9b6749041ec92d9c97acd4d912d05fe4b6a6ef1c8cabb539e3ddf82",
+    "output": "13e0f6d06233dbd713901ebd07e4ffec035438229f67a0ea68eca84542ee5537"
+  },
+  "earth-blue-marble-2004-07.webp": {
+    "source": "/images/lab/earth-blue-marble-2004-07.webp",
+    "input": "c35e7cbf1d87b383ed9844a92de9ba0dbaac7a66e7630136ca65211094fe1cbf",
+    "output": "4c65eb812299ffef4b70d17ff7cafed2ed6a251e7019a1905663db825b475274"
+  },
+  "alarm-table.webp": {
+    "source": "/data/apollo11-descent/alarm-table.webp",
+    "input": "0dd22b6d5e696f7b537afdda57832334dede3e891fe7451b30e157be45052900",
+    "output": "e047d7ca9e8bd2c49f20bae40ed4005285079fc18fd6280d96327628706db3e4"
+  },
+  "rosetta-philae-window.webp": {
+    "source": "/images/archive/rosetta-philae-window.webp",
+    "input": "59446dba1d529d1e20c70205d9cc930ade319ff691edb7acf3f6228a9c917add",
+    "output": "142347dcce4c6c95e664f37e4746b554b075196b5c2a2e4f860ed754925fdbf9"
+  },
+  "probe-layout.webp": {
+    "source": "/data/project-board-thermal/probe-layout.webp",
+    "input": "f7d5889582049cce44527444db623919ebc34441da7592214ef475eb2192e9ec",
+    "output": "cde7331c7dc63a68c77d970cb6710f2579d37543ae2386475a9533b000cac9e9"
+  },
+  "landsat-delta.webp": {
+    "source": "/images/instruments/landsat-delta.webp",
+    "input": "2a21c67e807fbd73eacb19747c77eb56a246fa96e33a238c5d19f64af6cf011c",
+    "output": "2781459e39e30c16dedf3a33bb31e105ed1dba05565beb70ca22a449c6b50112"
+  },
+  "sky-counts.webp": {
+    "source": "/data/swift-grb050315/sky-counts.png",
+    "input": "99588aeea1d368d34a717c3cdff9669cd4190ed5ed74e6297cd4197f66f802b4",
+    "output": "d3c51e7d2c1fa305a286da9569475d5af42eae0a6097c6743273a4d023774244"
+  },
+  "hubble-sm4-costar-removal.webp": {
+    "source": "/images/archive/hubble-sm4-costar-removal.webp",
+    "input": "2cfdd9b8ac09f90eddee8a24617e7c1b6d5c8ed7379cef1b951824dfd0af2358",
+    "output": "9600bc99b068bf57ef84df79072dad0e5c7e061044d50760ed701b761b2bf917"
+  },
+  "clipper-jupiter-concept.webp": {
+    "source": "/images/clipper-jupiter-concept.webp",
+    "input": "c758d5831c184f0887b8247c49a1ad6d7d817ae05856f50230ee438bb3c03fa4",
+    "output": "1bc523b5be287877b61caa5a8a60d72612db7ee687c757e298967e20e93507ac"
+  },
+  "galileo.webp": {
+    "source": "/images/fleet-v26/galileo.webp",
+    "input": "e69e65ecc3610cf8901889d7e28cb43715a43bee695b79553485b8273cda55b5",
+    "output": "8bf92149cb67dfdfdb97fbd65d226655494370aba1913f346e5e1b7fb1f27a3b"
+  },
+  "su2-mach.webp": {
+    "source": "/images/instruments/su2-mach.webp",
+    "input": "c169593dd7dae1be2e61cb628476396bf4334aa97bf25e86e2ab46567314ef8d",
+    "output": "618309557e2e13c8fcca0cfef372de9624550a4f299462137e7a807bfe58e19c"
+  },
+  "mro-groundtrack.webp": {
+    "source": "/images/instruments/mro-groundtrack.webp",
+    "input": "a37e81e323a8d8872b7c4c2d58759510c4a326c9079ef7cc378b2a26c51f8c37",
+    "output": "66586f66d3e9f545d3eb16b78b89a0664ec34afdc31e946f5ffc955f90526db6"
+  },
+  "parker-heatshield-installation.webp": {
+    "source": "/images/archive/parker-heatshield-installation.jpg",
+    "input": "45972c4df7ad961007572a14c2eac5a73986940a68a1eb0ee972e56aa1b3a24f",
+    "output": "0ed0ddb2fe13b80ff90c98e48a728a24e8aa94b8c2b646b64ad62c4e90cb6679"
+  },
+  "sputnik-1.webp": {
+    "source": "/images/fleet-v26/sputnik-1.webp",
+    "input": "a205547c99f7363c9fcf1c5977aea74fe77bdfcfabeebb4fed3c2759109de223",
+    "output": "c825cfa5da3127e322c9043c8c1fcfa954e4c2f8ccde36e3c96a5187a48de9bd"
+  },
+  "apollo-csm.webp": {
+    "source": "/images/fleet-v26/apollo-csm.webp",
+    "input": "b01fd26ed6dd26e78335afa9a2134a26ab077dbb17ef2896a1d3e2d37298fcd9",
+    "output": "ddd5e9b8bcd2ea0d0b6079412b5b831d5358ecc6e6b0c84a422fa72fa023e7ec"
+  }
+}

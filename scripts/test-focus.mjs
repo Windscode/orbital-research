@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { loadTypeScript } from './load-typescript.mjs'
@@ -10,7 +11,6 @@ const { measureMeshes, measureVisible, fitGeometry } =
 const { modelTours } = loadTypeScript('src/modelTours.ts')
 const { initialModelView, partDisplacement, partVisible, viewDirections } =
   loadTypeScript('src/modelView.ts')
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const vehicles = JSON.parse(await readFile('research/vehicles.json', 'utf8'))
 
 let tests = 0,

@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -10,7 +11,6 @@ const frames = read('research/asteroid-frames-v26.json')
 const vehicles = read('research/vehicles.json')
 const measurements = read('public/data/osiris/tag.json')
 const photoSet = read('research/bennu-contact-v24.json').frames
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const { osirisPoseAt, applyOsirisPose, osirisWing, osirisToBennu, osirisAnchors } =
   loadTypeScript('src/osirisPose.ts')
 const near = (x,y,tol=2e-6) => assert.ok(Math.abs(x-y) < tol,`expected ${y}, got ${x}`)

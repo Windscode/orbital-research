@@ -57,6 +57,8 @@
 .mission-lab .model-toolbar{padding:8px 14px}
 .mission-lab .model-toolbar button,.mission-lab .model-controls-v8 label,.mission-lab .model-controls-v8 button{font-size:12px;color:#c2d1e0}
 .mission-lab .model-toolbar button{min-height:34px}
+.mission-lab .model-toolbar button:disabled{background:transparent;border-color:transparent;color:#8795a6;cursor:not-allowed}
+.mission-lab .layer-explainer{padding:6px 15px;margin:0;font-size:12px;color:#b8c8d8;background:var(--mesh-pane)}
 .mission-lab .model-toolbar button.active,.mission-lab .model-toolbar button:hover,.mission-lab .model-section-control button[aria-pressed=true]{background:#40312b;color:var(--mesh-accent);border-color:#805642}
 .mission-lab .model-controls-v8{gap:13px;padding:14px 20px}
 .mission-lab .model-controls-v8 input,.mission-lab .model-controls-v8 input[type=range]{accent-color:var(--mesh-accent)}
@@ -125,7 +127,6 @@
   .mesh-marker span{max-width:111px;white-space:normal}
 }
 .mesh-phases button[aria-pressed=true]{background:#fae4d5;border-color:#fae4d5;color:#1d2937}
-@media(max-width:500px){.mission-lab .mesh-phases{display:grid;grid-template-columns:1fr 1fr}.mesh-phases a{grid-column:1/-1}}
 
 .mesh-leader {
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
@@ -143,3 +144,51 @@
 .dragon-hinge input[type=range]{flex:1;min-width:68px;width:88px;min-height:32px;accent-color:#ffa978;margin:0}
 .dragon-hinge b{min-width:36px;color:#ffb27f;font:600 14px var(--mono);text-align:right}
 @media(max-width:600px){.mesh-phases .dragon-hinge{max-width:none;padding:0 3px}}
+
+/* Preserve the full observation area for touch devices. The compact
+   controls use the same stops as the wide layout and skip absent parts. */
+.mesh-guide>button[aria-pressed=true] {background:#fae4d5;color:#222b33;border-color:#fae4d5}
+.mesh-select-compact,.mesh-guide-compact,.mesh-selection button.mesh-inspect,.mesh-return-scene {display:none}
+.mission-lab :is(.model-viewport,.part-detail) {scroll-margin-top:51px}
+@media(max-width:900px) {
+  .mesh-selection button.mesh-inspect {display:inline-flex;min-height:37px;color:var(--mesh-accent)}
+  .mission-lab .part-detail .mesh-return-scene {display:block;float:right;color:var(--mesh-accent);font:500 13px var(--text);padding:0 4px 10px;margin:0 0 4px 9px}
+  .mission-lab .mesh-parts .part-detail h3 {clear:both}
+  .mesh-tour.mesh-guide>button,.mesh-tour.mesh-phases>button {display:none}
+  .mesh-guide-compact,.mesh-select-compact {display:flex;align-items:center;min-width:0}
+  .mesh-guide-compact {flex:1 0 min(285px,100%);gap:6px}
+  .mesh-guide-compact button {justify-content:center;min-width:40px;min-height:40px}
+  .mesh-select-compact {position:relative;flex:1}
+  .mesh-select-compact select {width:100%;min-width:0;max-width:100%;border:1px solid #43576d;border-radius:5px;appearance:none;background:#1b2a3b;color:#f1f6fc;font:500 14px var(--text);padding:7px 27px 7px 11px;min-height:40px;text-overflow:ellipsis}
+  .mesh-select-compact svg {position:absolute;right:8px;pointer-events:none}
+  .mesh-phases .mesh-select-compact {flex-basis:142px}
+  .mission-lab .mesh-tour a {margin:0 0 0 4px;min-height:32px;width:auto;justify-content:flex-end;gap:2px}
+  .mesh-phases .dragon-hinge {order:5}
+  .mesh-phases {gap:4px 8px}
+  .mission-lab .mesh-title p {font-size:12.5px;line-height:1.55}
+  .mission-lab .mesh-title {padding-bottom:10px}
+  .mesh-guide,.mesh-phases {padding-bottom:6px}
+}
+@media(max-width:620px) {
+ .model-modal.modal:has(.mission-lab){width:100%;max-width:100%;border-width:0;height:100dvh;max-height:100dvh;border-radius:0}
+ .mission-lab .mesh-tour a {font-size:12px}
+ .mesh-phases .mesh-select-compact {flex-basis:124px}
+ .mission-lab .mesh-guide a {margin:0 0 0 auto;min-height:28px}
+ .mesh-guide {row-gap:2px}
+ .mission-lab .model-viewport .model-canvas {height:clamp(241px,42dvh,415px)}
+ .mission-lab .mesh-selection {padding:8px 14px;gap:5px}
+ .mission-lab .mesh-selection button {flex:1;justify-content:center;white-space:nowrap;min-height:38px;padding:3px}
+ .mission-lab .mesh-selection span {font-size:14px}
+ .mission-lab .model-viewport .model-view-presets button {font-size:12px;min-height:38px}
+}
+@media(max-width:360px) {
+ .mission-lab .mesh-selection {padding-inline:10px}
+ .mission-lab .mesh-selection button svg {display:none}
+ .mission-lab .model-viewport .model-view-presets {padding-inline:9px}
+ .mission-lab .model-viewport .model-view-presets button {font-size:11px}
+ .mission-lab .mesh-phases a {font-size:11.5px}
+ .mesh-phases .mesh-select-compact {flex-basis:112px}
+}
+
+.mission-lab .model-viewport .model-placeholder:has(.assembly-retry) img{max-height:calc(100% - 130px)}
+.model-placeholder .assembly-retry{pointer-events:auto;padding:10px 16px;color:#10212c;background:#e5f3ee;border-radius:3px;font-size:14px}

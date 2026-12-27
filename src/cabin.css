@@ -54,7 +54,7 @@
   border-radius: 5px;
   border: 1px solid #34465b;
 }
-.cabin-track button:nth-last-child(2) {
+.cabin-track > div:first-child button:nth-last-child(2) {
   margin-left: auto;
 }
 .cabin-track button[aria-pressed='true'],
@@ -96,8 +96,29 @@
   .cabin-track button {
     padding: 6px 1px;
   }
-  .cabin-track button:nth-last-child(2) {
+  .cabin-track > div:first-child button:nth-last-child(2) {
     grid-column: 1/4;
+    margin-left: 0;
+  }
+}
+
+.cabin-seated > div + div {
+  margin: 10px 0;
+}
+.cabin-seated > div + div button {
+  margin-left: 0;
+  grid-column: auto;
+}
+.cabin-seated > div + div button:last-child {
+  margin-left: auto;
+  width: auto;
+}
+@media (max-width: 615px) {
+  .cabin-seated > div + div {
+    grid-template-columns: repeat(3, 1fr) minmax(76px, 1.2fr);
+    gap: 5px;
+  }
+  .cabin-seated > div + div button:last-child {
     margin-left: 0;
   }
 }

@@ -1,4 +1,13 @@
+import { matchesResearchTerms } from './researchSearch'
 export const studies=[
+ {id:'momag',group:'公开数据',field:'天问一号与 MAVEN · 火星空间环境',title:'火星磁场转向用了多久？',question:'两台磁强计的时间戳相差一秒多。按表格同行或按最近时刻配对，转向时间会差多少？',input:'2021 年 12 月 23 日天问一号 MOMAG、MAVEN MAG 的三轴磁场和三组对照曲线',output:'对齐两条时间轴，重算时钟角，核对数据缺口、首次回落过零与地壳场影响',files:'Source Data · CSV · Python',keywords:'天问一号 MOMAG 磁强计 MAVEN MAG 火星 感应磁层 太阳风 行星际磁场 IMF 磁场分量 时钟角 UTC MSE 地壳场 林仁桐 Lin 空间天气',href:'#/research?view=momag',accent:'copper'},
+ {id:'iss-power',group:'公开数据',field:'国际空间站 · 空间电源',title:'旧翼失效 45 串，为什么只算 22 串？',question:'接入卷展翼后，旧太阳翼的哪些失效电池串仍会影响供电？',input:'NASA 八通道失效图、25 年记录与 1B 左右毯分流电流',output:'点选通道核对接替串数，逐阶段对照 1B 改接前后的电流',files:'NASA · CSV · Python',keywords:'国际空间站 ISS 太阳翼 SAW iROSA 卷展翼 光伏 1B 母线 直流电源 分流电流 电池毯 失效串',href:'#/research?view=iss-power',accent:'copper'},
+ {id:'roper',group:'公开数据',field:'祝融号 · 火星探地雷达',title:'同一段火星地下回波，滤波会改变什么？',question:'低频雷达相邻两道回波错开一个样点，亮带的位置还可靠吗？',input:'109 个 RoPeR 文件的记录目录、Sol 288 和 Sol 94 的低频 2C 产品实部选段',output:'核对自检道和质量标记，按互相关校齐样点，对照两套频率参数换算深度',files:'2C · 2CL · CSV · NumPy',keywords:'祝融号 RoPeR 天问一号 火星车 低频雷达 介电常数 地下 反射 剖面 天线 自检 互相关 时零校正 2C',href:'#/research?view=roper',accent:'copper'},
+ {id:'viking-stereo',group:'公开数据',field:'维京一号 · 火星摄影测量',title:'两台相机相隔 82.2 厘米，能量多远？',question:'同一块岩石在左右图上相差一列，三角测距会变多少？',input:'三对 PDS 地表相机原图、安装几何和 USGS 采样沟标高',output:'沿极线寻找同名点，复算两条视线的交会距离，比较近场点云和远处岩脊',files:'PDS · EDR · 几何表 · Python',keywords:'Viking 1 维京 海盗一号 火星着陆器 基线 照相机 立体摄影测量 双目 地形 采样沟 岩石 JPL USGS 11D185 12D186',href:'#/research?view=viking-stereo',accent:'copper'},
+ {id:'mir-power',group:'公开数据',field:'和平号 · 空间电源',title:'从 38 块接到 84 块，发电量怎么比？',question:'太阳翼的接线和光照条件都变了，怎样解释两次测量的功率差？',input:'NASA 1996 至 1998 年太阳翼飞行数据，实测电流、温度和接线记录',output:'按日期和电路组对照功率，在采样覆盖内重算日照段电量',files:'NASA TM · CSV · Python',keywords:'Mir MCSA GS6 太阳能 太阳翼 光伏 电流 能量 功率 温度 电源 伏安 和平号 俄罗斯 空间站 电量',href:'#/research?view=mcsa',accent:'copper'},
+ {id:'insight-motion',group:'公开数据',field:'洞察号 · 火星地震学',title:'火星地面往哪个方向动？',question:'同一段火震换个频带，水平主轴为什么会转动？',input:'洞察号 S0173a 三轴波形、仪器响应、拾取时刻、机械臂姿态与着陆区测量',output:'复算地速与主轴，核对 21 个部署参考点、机械臂插值和辐射计朝向',files:'miniSEED · StationXML · SPICE · CSV · Python',keywords:'InSight SEIS Mars ELYSE S0173a 火震 地震仪 仪器响应 ObsPy BHU BHV BHW 方向余弦 机械臂 偏振 地表速度 HP3 热流',href:'#/research?view=insight',accent:'copper'},
+ {id:'nils',group:'公开数据',field:'嫦娥六号 · 月面负离子',title:'分开月面负离子谱里的四种信号',question:'同一个飞行时间通道的计数中，有多少能归给氢负离子？',input:'NILS 第三版 48 × 64 实测矩阵、标定响应及论文图 6',output:'选择能档，移除一种响应重新拟合，检查计数区间与拟合残差',files:'CSV · Python · 泊松似然',keywords:'氢负离子 嫦娥六号 NILS 月面 月背 负离子 太阳风 E25 M08 8.5 eV 2619 飞行时间 质量通道 瑞典 CE-6 氢离子反散射',href:'#/research?view=nils',accent:'copper'},
+ {id:'submm',group:'公开数据',field:'星际尘埃 · 亚毫米观测',title:'两台望远镜看同一团星云',question:'把赫歇尔图像模糊到普朗克的分辨率，亮度差还剩多少？',input:'赫歇尔 SPIRE 350 μm 图像与普朗克 HFI 857 GHz 全天图的两个重叠天区',output:'调整波束与背景，逐像元比较亮度、剖面和空间相关性',files:'FITS · HEALPix · CSV · Python',keywords:'普朗克 赫歇尔 星际尘埃 波束 半高全宽 HEALPix 零点 SPIRE HFI Planck Herschel Aquila Polaris 350 μm 857 GHz 背景亮度',href:'#/research?view=submm',accent:'teal'},
  {id:'gaia-scan',group:'公开数据',field:'盖亚 · 天体测量',title:'一颗星两次走过焦面',question:'同一颗星多久以后会走过另一台望远镜的视场？',input:'九颗背景星从 DR3 到 DR4 的对应关系与 517 条过境记录',output:'重放双视场在 106 片 CCD 上的读出，比较相邻过境间隔与自转推算',files:'Gaia DR4 · ADQL · Python',keywords:'盖亚 Gaia ESA DPAC CCD AF9 天体测量 星表 自行 基本角 Gaia DR4 DR3 冥王星 恒星 视场 过境 TDI 门控 焦平面 采样',href:'#/research?view=gaia',accent:'teal'},
  {id:'junocam',group:'公开数据',field:'木卫三 · 自旋成像',title:'木卫三的三条色带',question:'随飞船自旋的相机，为什么会拍出三道错开的亮缘？',input:'朱诺号 28 次读出的三色条带、姿态和 JunoCam 定时核',output:'切换时钟修正，测量 733 处边缘偏差，追溯单像元编码和定标值',files:'PDS · EDR · RDR · SPICE · Python',keywords:'木星 木卫三 朱诺 自旋 Juno Ganymede JunoCam RGB 条带 彩色 飞越 PJ34 色带 CK 反演 光学 导航 指向 时钟 CCD 定时',href:'#/research?view=junocam',accent:'copper'},
  {id:'webb',group:'公开数据',field:'韦布 · 在轨光学',title:'十八片主镜与一颗星',question:'调镜之后，一颗星的光有多少留在测光孔内？',input:'MAST 两次在轨波前、分片掩膜、望远镜公开曲面参数与 NIRCam 视场',output:'单色星像、包围能量、逐片光程差与四镜反射落点',files:'FITS · FFT · CSV · Python',keywords:'韦布 JWST WSS NIRCam Webb PSF STPSF 光学 光线追迹 波前 像差 主镜 衍射 点扩散 镜片 相位 测光孔径',href:'#/lab?experiment=webb',accent:'copper'},
@@ -54,15 +63,14 @@ export const studies=[
  {id:'integrators',group:'估计与验证',field:'数值积分',title:'轨道数值验证台',question:'与开普勒解对照，比较误差、守恒量与计算步数。',input:'三种初值、时间跨度、步长与积分方法',output:'位置误差、能量漂移与步长求精',files:'JSON / CSV',href:'#/lab?experiment=numerical'}
 ];
 export const materialGroups = [
- {id:'records',label:'飞行日志与调查报告',items:['soho-recovery','refuel','mission-desk','apollo-descent','hubble-service','clipper','terra-product','swift-xrt']},
- {id:'observations',label:'仪器文件与台站观测',items:['gaia-scan','junocam','webb','pluto-lorri','hrsc-pass','lucy-flyby','huygens-disr','bennu-touch','polar-burst','sharad-vlr','bepi-geometry','lro-orbit','themis','saturn-rings','soho-recovery','ctim-telemetry','voyager-plasma','tess','laser-ranging','space-weather','mars-seis','viking-camera','terra-product','rosetta-philae','lunar-frames','voyager-light-time','landsat7','swift-xrt','hubble-service','galileo','mro']},
+ {id:'records',label:'飞行日志与调查报告',items:['mir-power','soho-recovery','refuel','mission-desk','apollo-descent','hubble-service','clipper','terra-product','swift-xrt']},
+ {id:'observations',label:'仪器文件与台站观测',items:['momag','iss-power','roper','viking-stereo','mir-power','insight-motion','nils','submm','gaia-scan','junocam','webb','pluto-lorri','hrsc-pass','lucy-flyby','huygens-disr','bennu-touch','polar-burst','sharad-vlr','bepi-geometry','lro-orbit','themis','saturn-rings','soho-recovery','ctim-telemetry','voyager-plasma','tess','laser-ranging','space-weather','mars-seis','viking-camera','terra-product','rosetta-philae','lunar-frames','voyager-light-time','landsat7','swift-xrt','hubble-service','galileo','mro']},
  {id:'bench',label:'地面试验与工程归档',items:['bearing-test','ctim-telemetry','swing-inertia','project-recordings','project-board-probes','naca','hubble-service']},
- {id:'models',label:'计算模型与数值基准',items:['gaia-scan','junocam','webb','pluto-lorri','hrsc-pass','lucy-flyby','huygens-disr','bennu-touch','sharad-vlr','corner-cube','bepi-geometry','lro-orbit','refuel','relay-buffer','station-receipt','soho-recovery','thermal-cycle','thermal','radiation','mass','wls','gci','modes','apollo','integrators','estimation','lunar-frames','voyager-light-time','mro','bearing-test']},
+ {id:'models',label:'计算模型与数值基准',items:['momag','iss-power','roper','viking-stereo','mir-power','insight-motion','nils','submm','gaia-scan','junocam','webb','pluto-lorri','hrsc-pass','lucy-flyby','huygens-disr','bennu-touch','sharad-vlr','corner-cube','bepi-geometry','lro-orbit','refuel','relay-buffer','station-receipt','soho-recovery','thermal-cycle','thermal','radiation','mass','wls','gci','modes','apollo','integrators','estimation','lunar-frames','voyager-light-time','mro','bearing-test']},
 ]
 export function filterStudies(group:string,query:string,material=''){
  const selected=materialGroups.find(m=>m.id===material);
- const terms=query.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
- return studies.filter(s=>{const text=[s.id,s.title,s.question,s.input,s.output,s.files,s.field,s.group,s.keywords].join(' ').normalize('NFKC').toLocaleLowerCase();return (!selected||selected.items.includes(s.id))&&(group==='全部'||s.group===group)&&terms.every(t=>text.includes(t));});
+ return studies.filter(s=>{const text=[s.id,s.title,s.question,s.input,s.output,s.files,s.field,s.group,s.keywords].join(' ');return (!selected||selected.items.includes(s.id))&&(group==='全部'||s.group===group)&&matchesResearchTerms(text,query);});
 }
 
 type SearchPage={id:string;title:string;summary:string;searchText:string;label:string;page:string};
@@ -75,4 +83,18 @@ export function studySearchEntries(extras:SearchPage[]) {
      searchText:[s.field,s.input,s.output,s.files,s.keywords,s.id,alias?.title,alias?.searchText].join(' '),
      label:alias?.label||(page.startsWith('lab')?'交互实验':page.startsWith('project')?'个人项目':s.group==='公开数据'?'公开数据研究':'研究专题')};
  }),...extras.filter(entry=>!indexed.has(entry.page))];
+}
+
+// Select the most specific matching entry. A visitor may reorder the query,
+// retain the lab parameters or open a model on top of the current record.
+const studyRoutes=studies.map(study=>{
+ const [page,query]=study.href.split('?')
+ const keys=[...new URLSearchParams(query)]
+ return {study,page,keys}
+}).sort((a,b)=>b.keys.length-a.keys.length)
+export function studyAt(href:string){
+ const [page,q]=href.split('?')
+ if(!q)return
+ const params=new URLSearchParams(q)
+ return studyRoutes.find(s=>s.page===page&&s.keys.every(([k,v])=>params.get(k)===v))?.study
 }

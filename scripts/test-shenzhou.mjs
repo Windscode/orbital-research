@@ -1,10 +1,10 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {loadTypeScript} from './load-typescript.mjs'
 import {verifyExportedGeometry} from './verify-exported-geometry.mjs'
 
-const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts')
 const {partVisible,initialModelView}=loadTypeScript('src/modelView.ts')
 const {selectConfiguration}=loadTypeScript('src/flightConfigurations.ts')
 const {measureMeshes,measureVisible,fitGeometry}=loadTypeScript('src/meshFraming.ts')

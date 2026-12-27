@@ -5,142 +5,381 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "viking-1-lander",
-    "configuration": "Viking 1 火星着陆后构型 · 六边平台、三腿和双 RTG",
-    "reviewedOn": "2026-11-20",
+    "configuration": "维京一号 · 落地后的硬件，叠合第 280 日采样和第 318 日测距姿态",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "保留已有三腿六边平台、两台 RTG、双扫描相机与取样机械臂。",
-      "补充原始结构说明与内部实验舱边界，不为着陆器添加太阳翼。",
-      "拆分扫描相机与取样臂、三只脚垫与三组支杆，脚垫上表面按着陆后首幅影像表达浅凹形；二者可从实拍读图页直接定位。"
+      "按甲板坐标建立两台扫描仪、卷展采样臂、探头和不对称裙边脚垫，用行程计读数逐腿重算位置。",
+      "复核相机 2 首幅扫描中的 3 号脚垫，并对第 318 日两幅影像的选定视线检验窗口、反射镜和物镜之间的通路。",
+      "保留三台末端发动机的两圈喷口和四只独立滚转推力器，拆分热电发生器与防风罩、采样臂与采集头。"
     ],
     "features": [
       {
-        "title": "三腿六边平台",
-        "detail": "NASA 描述六边铝基座，三条支腿连接短边。模型按这一拓扑表达支撑，足垫尺寸和杆件角度仍简化。",
+        "title": "长短边相间的设备箱",
+        "detail": "三条长梁之间各嵌一条短边，外形接近削去三个角的三角形。上甲板中心是本模型的安装坐标原点。",
+        "partId": "body",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97"
+      },
+      {
+        "title": "六边框架和接头",
+        "detail": "上、下边框经角部支座连接。横截面和紧固件仅用于说明载荷传递关系。",
+        "partId": "frame",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=21"
+      },
+      {
+        "title": "设备舱与四只蓄电池",
+        "detail": "分成两对的镍镉电池补充高峰用电。托盘和控制、记录设备的形状与舱内分布为功能示意。",
+        "partId": "avionics",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102"
+      },
+      {
+        "title": "三条压缩量不同的支腿",
+        "detail": "每条腿有一根吸能主支杆和两根副杆。采用 1、2、3 号行程计各自的读数重算销轴位置。吸能来自蜂窝结构压溃，行程不等于陷入土中的深度。",
         "partId": "legs",
-        "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=216"
       },
       {
-        "title": "双 RTG 电源",
-        "detail": "两台同位素热电发生器位于平台两侧并配有防风结构。模型使用双散热组件，而不是太阳电池翼。",
-        "partId": "service",
-        "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
-      },
-      {
-        "title": "取样臂和实验入口",
-        "detail": "取样臂采集表面物质并送至平台上的实验装置。外部管节与实验入口保留为可选系统，内部实验包只展示功能空间。",
-        "partId": "instruments",
-        "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
-      },
-      {
-        "title": "近场影像中的脚垫",
-        "detail": "三只盘式足垫可和支腿分别着色。上表面的凹陷关系参照首幅扫描，厚度、盘径及足垫编号没有实物定标。",
+        "title": "三只带裙边的脚垫",
+        "detail": "以相机朝前，1 号在身后，2 号与 1 号相机同侧，3 号与 2 号相机同侧。12A001 见 3 号盘。纵、横半径不同，外裙和内盘分别建模。",
         "partId": "footpads",
-        "sourceUrl": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=22"
       },
       {
-        "title": "两台独立扫描相机",
-        "detail": "每根镜筒的上段可绕方位轴转动，内部反射镜完成纵向扫描；小立柱在停用时保护窗口。两台一起突出显示，区分实物需要安装坐标。",
+        "title": "三台发动机与 54 个喷口",
+        "detail": "三条长边各有一台末端下降发动机。每台内圈 6 个喷口向外偏 12°，外圈 12 个向外偏 20°。分散喷流减轻地面冲刷，仍会留下扰动。",
+        "partId": "propulsion",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=56"
+      },
+      {
+        "title": "两只球形贮箱和滚转喷口",
+        "detail": "球形肼贮箱分置两侧，向下降发动机供给单组元推进剂。每侧另有一对控制滚转的小推力器，与三台下降发动机分开计数。",
+        "partId": "tank",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100"
+      },
+      {
+        "title": "腹部着陆雷达与高度计天线",
+        "detail": "单独的高度计天线位于机腹。末端着陆雷达发射四束连续波，利用多普勒频移测速。这里示意四个波束方向，不还原实际电磁口径。",
+        "partId": "radar",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=101"
+      },
+      {
+        "title": "双 SNAP-19 热电发生器",
+        "detail": "取下两侧罩壳可见直立电源和径向翅片。翅片对径与总高按 JPL 的维京型规格，支承平台和散热片剖面作了简化。",
+        "partId": "service",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/D-20757.pdf#page=25"
+      },
+      {
+        "title": "热电发生器防风罩",
+        "detail": "两座有斜顶的防风罩帮助限制热量散失。罩面留出相机参考图案的位置，斜角、缝边和弧度为示意。",
+        "partId": "shields",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102"
+      },
+      {
+        "title": "直传天线和轨道器中继天线",
+        "detail": "S 波段高增益天线用双轴支架瞄向地球。低增益天线也服务于直传，UHF 天线经轨道器中继。反射面口径有记录，方向与焦点为示意。",
+        "partId": "antenna",
+        "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100"
+      },
+      {
+        "title": "样品入口、标靶与地震仪",
+        "detail": "前排有无机成分、分子分析和生物实验的不同入口。甲板格网、参考标靶和放大镜协助读图。维京一号地震仪未能解锁。",
+        "partId": "instruments",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=23"
+      },
+      {
+        "title": "两台逐列扫描的相机",
+        "detail": "1 号在 2 号腿旁，2 号在 3 号腿旁。两台相机的转头分别指向 11D185 和 12D186 中选定的沟壁，反射镜将入射主光线折向下方物镜。两次扫描相隔一段时间。",
         "partId": "cameras",
-        "sourceUrl": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=31"
+      },
+      {
+        "title": "气象支臂和风速探头",
+        "detail": "2 号腿旁有固定后的气象支臂。传感器标称高出甲板 0.7 m，两只加热探头互相垂直，中间的探头提供参考温度。",
+        "partId": "weather",
+        "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Amet.vl1&version=1.0"
+      },
+      {
+        "title": "卷展采样臂",
+        "detail": "两条钢带卷起时压平，伸出后形成管状臂。模型按第 280 日表列的 68.6 英寸伸出量和两个转轴偏置定位，臂根两侧保留观察镜。",
+        "partId": "sampler",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=162"
+      },
+      {
+        "title": "带反铲的样品采集头",
+        "detail": "采集头含固定下颚、活动筛盖、齿和反铲。磁体可吸附磁性颗粒。模型标定至几何前端，接触地面时的翘转与挠曲未计算。",
+        "partId": "collector",
+        "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=24"
       }
     ],
     "uncertainties": [
-      "不根据官方页面存在冲突的质量换算反推质量或惯量。",
-      "RTG 防风罩、内部实验装置和喷口细节未按完整工程图复原。",
-      "成对镜筒的位置为系统示意。归档标签的 Camera 2、飞前目标脚垫与实际照片中的编号不能自动指认到模型个体。"
+      "落地行程、采样臂位置和镜面朝向来自不同时刻，便于比较硬件与影像。未混入巡航轨道器、进入外罩、伞或已抛出的采样头保护筒。",
+      "NASA 简介的脚垫间距为 2.21 m，资料图 11 另记约 8 英尺 4 英寸。这里采用工程图中未压缩时 1.397 m 的水平半径，再对三腿分别求解。两项公开约数都未用作定标。",
+      "首幅照片的归档标签给出相机 2。脚垫编号采用 USGS 图 16A 与 NASA 早期科学报告的 3 号，保留与 NASA 发布图文字的差异。",
+      "飞行设计约束部分外形及安装位置。物镜、窗口、管路、热控外罩、仪器舱和天线朝向可供观察，不能推算飞行件的成像质量、结构强度或散热性能。",
+      "着陆后约 610 kg 的质量不能代替进入质量。维京一号与二号的地震仪状态不同。单项化学响应不足以证明火星存在生命。"
     ],
     "sources": [
       {
-        "title": "NASA · Viking 着陆器结构与科学系统",
+        "title": "NASA · Viking 1 任务时间线",
+        "url": "https://science.nasa.gov/mission/viking-1/"
+      },
+      {
+        "title": "NASA · Viking 飞行器与科学系统",
         "url": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
       },
       {
-        "title": "维京着陆相机资料卷 · 仪器原理、结构和图像归档",
+        "title": "PDS · Viking Lander EDR 图像档案说明",
         "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
       },
       {
-        "title": "NASA/JPL · 维京一号 Camera 2 着陆日图像说明",
+        "title": "NASA · Viking 进入、着陆与实验历史",
+        "url": "https://www.nasa.gov/history/45-years-ago-viking-1-and-2-off-to-mars/"
+      },
+      {
+        "title": "PDS Atmospheres · Viking Lander 气象",
+        "url": "https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/viking/viking_lander.html"
+      },
+      {
+        "title": "PDS · Viking 1 着陆器上下文",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.vl1&version=1.2"
+      },
+      {
+        "title": "PDS · 维京一号图像索引（含带标签原文件）",
+        "url": "https://pds-geosciences.wustl.edu/missions/vlander/cumindex_vl1.html"
+      },
+      {
+        "title": "E. A. Guinness · Viking LCS EDR V1.0",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=VL1%2FVL2-M-LCS-2-EDR-V1.0"
+      },
+      {
+        "title": "PDS · 相机数据字典与时间、角度定义",
+        "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/browse/dd.htm"
+      },
+      {
+        "title": "NASA/JPL · PIA00381 当时的图注",
         "url": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit 飞前操作说明",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf"
+      },
+      {
+        "title": "USGS PP 1389 · 图 1，甲板及着陆后构型",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=21"
+      },
+      {
+        "title": "USGS PP 1389 · 图 2，脚垫俯视和纵剖面",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=22"
+      },
+      {
+        "title": "USGS PP 1389 · 图 3，采样臂与三路样品入口",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=23"
+      },
+      {
+        "title": "USGS PP 1389 · 图 4，采集头、反铲和磁体",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=24"
+      },
+      {
+        "title": "USGS PP 1389 · 图 5，甲板坐标、双扫描仪和采样臂安装位置",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=31"
+      },
+      {
+        "title": "USGS PP 1389 · 图 16A，首幅 12A001/000 中的 3 号脚垫",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=45"
+      },
+      {
+        "title": "USGS PP 1389 · 第 41 页，双圈喷口的尺寸和安装角",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=56"
+      },
+      {
+        "title": "USGS PP 1389 · 第 138 页，采样臂正逆坐标变换",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=153"
+      },
+      {
+        "title": "USGS PP 1389 · 表 39 第 17 项，第 280 日采样过程",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=162"
+      },
+      {
+        "title": "USGS PP 1389 · 图 103，第 318 日影像中的采样沟",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=194"
+      },
+      {
+        "title": "USGS PP 1389 · 图 151 和式 23 至 27，着陆腿的几何关系",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=216"
+      },
+      {
+        "title": "USGS PP 1389 · 表 44，维京一号行程计读数和脚垫位移",
+        "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=221"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 94 页，平台侧梁和箱深",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 97 页，下降、滚转和通信系统",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 98 页，高度计与着陆多普勒雷达",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=101"
+      },
+      {
+        "title": "NASA · Viking Encounter Press Kit，第 99 页，双电源与四只蓄电池",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102"
+      },
+      {
+        "title": "JPL · 着陆装置飞行设计，图 8 英寸尺寸",
+        "url": "https://ntrs.nasa.gov/api/citations/19760021205/downloads/19760021205.pdf#page=11"
+      },
+      {
+        "title": "NASA Langley · 着陆动力学，图 3 支点位置的米制标注",
+        "url": "https://ntrs.nasa.gov/api/citations/19750023452/downloads/19750023452.pdf#page=31"
+      },
+      {
+        "title": "NASA · 维京号资料图 11，脚垫间距的约数",
+        "url": "https://ntrs.nasa.gov/api/citations/19750065009/downloads/19750065009.pdf#page=16"
+      },
+      {
+        "title": "Darnell 与 Wessel · 图 5 的 1975 基准方案，外设位置和贮箱内径",
+        "url": "https://ntrs.nasa.gov/api/citations/19740009428/downloads/19740009428.pdf#page=17"
+      },
+      {
+        "title": "NASA · Viking 1 Early Results，第 32 页的 3 号脚垫说明",
+        "url": "https://ntrs.nasa.gov/api/citations/19760021208/downloads/19760021208.pdf#page=37"
+      },
+      {
+        "title": "NASA · Viking 1 Early Results，第 50 页的风速探头原理",
+        "url": "https://ntrs.nasa.gov/api/citations/19760021208/downloads/19760021208.pdf#page=53"
+      },
+      {
+        "title": "NASA · 着陆相机剖面图 1，扫描镜、物镜和光敏阵列",
+        "url": "https://ntrs.nasa.gov/api/citations/19770004156/downloads/19770004156.pdf#page=24"
+      },
+      {
+        "title": "NASA / JPL D-20757 · 维京型 SNAP-19 与先驱者型外形对照",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/D-20757.pdf#page=25"
+      },
+      {
+        "title": "NASA PDS · Viking 1 气象传感器高度和支臂部署",
+        "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Amet.vl1&version=1.0"
+      },
+      {
+        "title": "PDS · GEOMINFO 视线与安装角修正",
+        "url": "https://pds-geosciences.wustl.edu/viking/vl1_vl2-m-lcs-2-edr-v1/vl_0001/geom/geominfo.htm"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "六角设备平台",
-      "description": "依公开平台构型表达；高度为展示比例，不是实测总高度。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
-    },
-    {
-      "id": "legs",
-      "name": "三条着陆腿",
-      "description": "三组支撑杆连接平台与脚垫。三只足垫可另行选中，吸能行程和杆件安装角采用示意尺寸。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
-    },
-    {
-      "id": "footpads",
-      "name": "三只着陆脚垫",
-      "description": "三只浅盘与三条支腿一一连接。首幅影像露出其中一只的上表面和支杆；各盘在示意模型中没有指定实物编号。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
-    },
-    {
-      "id": "propulsion",
-      "name": "三台末端下降发动机",
-      "description": "按发动机分组，不以多喷嘴数量虚增发动机台数。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/history/45-years-ago-viking-1-and-2-off-to-mars/"
-    },
-    {
-      "id": "tank",
-      "name": "推进剂储箱",
-      "description": "两只末端下降推进剂储箱按官方示意图表达，内部结构未知。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/history/45-years-ago-viking-1-and-2-off-to-mars/"
-    },
-    {
-      "id": "service",
-      "name": "两台 RTG 与防风罩",
-      "description": "侧置电源与罩体，散热翅片和内部材料仅示意。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
-    },
-    {
-      "id": "cameras",
-      "name": "两台扫描相机",
-      "description": "两个相机总成各含固定基座、转动镜头段、窗口与保护柱。12A001-BB1 的标签证实使用 Camera 2。示意摆位没有逐台标定，也未复原光路或当时的视轴。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
-    },
-    {
-      "id": "instruments",
-      "name": "采样臂与实验入口",
-      "description": "采样臂和实验入口表达取样转移关系。平台上的两台扫描相机可单独选中。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm"
-    },
-    {
-      "id": "antenna",
-      "name": "直传与中继天线",
-      "description": "S 波段高增益、低增益与 UHF 中继天线。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.vl1&version=1.2"
-    },
-    {
-      "id": "avionics",
-      "name": "控制与记录设备",
-      "description": "功能块，不声称是飞行件真实安装位置。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.vl1&version=1.2"
+      "name": "长短边相间的设备箱",
+      "description": "三条长梁之间各嵌一条短边，外形接近削去三个角的三角形。上甲板中心是本模型的安装坐标原点。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97",
+      "evidence": "公开结构"
     },
     {
       "id": "frame",
-      "name": "平台承力结构",
-      "description": "示意主平台支撑，不提供可用于强度校核的厚度与材料。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
+      "name": "六边框架和接头",
+      "description": "上、下边框经角部支座连接。横截面和紧固件仅用于说明载荷传递关系。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=21",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "avionics",
+      "name": "设备舱与四只蓄电池",
+      "description": "分成两对的镍镉电池补充高峰用电。托盘和控制、记录设备的形状与舱内分布为功能示意。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "legs",
+      "name": "三条压缩量不同的支腿",
+      "description": "每条腿有一根吸能主支杆和两根副杆。采用 1、2、3 号行程计各自的读数重算销轴位置。吸能来自蜂窝结构压溃，行程不等于陷入土中的深度。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=216",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "footpads",
+      "name": "三只带裙边的脚垫",
+      "description": "以相机朝前，1 号在身后，2 号与 1 号相机同侧，3 号与 2 号相机同侧。12A001 见 3 号盘。纵、横半径不同，外裙和内盘分别建模。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=22",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "propulsion",
+      "name": "三台发动机与 54 个喷口",
+      "description": "三条长边各有一台末端下降发动机。每台内圈 6 个喷口向外偏 12°，外圈 12 个向外偏 20°。分散喷流减轻地面冲刷，仍会留下扰动。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=56",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "tank",
+      "name": "两只球形贮箱和滚转喷口",
+      "description": "球形肼贮箱分置两侧，向下降发动机供给单组元推进剂。每侧另有一对控制滚转的小推力器，与三台下降发动机分开计数。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "radar",
+      "name": "腹部着陆雷达与高度计天线",
+      "description": "单独的高度计天线位于机腹。末端着陆雷达发射四束连续波，利用多普勒频移测速。这里示意四个波束方向，不还原实际电磁口径。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=101",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "service",
+      "name": "双 SNAP-19 热电发生器",
+      "description": "取下两侧罩壳可见直立电源和径向翅片。翅片对径与总高按 JPL 的维京型规格，支承平台和散热片剖面作了简化。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/D-20757.pdf#page=25",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "shields",
+      "name": "热电发生器防风罩",
+      "description": "两座有斜顶的防风罩帮助限制热量散失。罩面留出相机参考图案的位置，斜角、缝边和弧度为示意。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "antenna",
+      "name": "直传天线和轨道器中继天线",
+      "description": "S 波段高增益天线用双轴支架瞄向地球。低增益天线也服务于直传，UHF 天线经轨道器中继。反射面口径有记录，方向与焦点为示意。",
+      "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "instruments",
+      "name": "样品入口、标靶与地震仪",
+      "description": "前排有无机成分、分子分析和生物实验的不同入口。甲板格网、参考标靶和放大镜协助读图。维京一号地震仪未能解锁。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=23",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cameras",
+      "name": "两台逐列扫描的相机",
+      "description": "1 号在 2 号腿旁，2 号在 3 号腿旁。两台相机的转头分别指向 11D185 和 12D186 中选定的沟壁，反射镜将入射主光线折向下方物镜。两次扫描相隔一段时间。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=31",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "weather",
+      "name": "气象支臂和风速探头",
+      "description": "2 号腿旁有固定后的气象支臂。传感器标称高出甲板 0.7 m，两只加热探头互相垂直，中间的探头提供参考温度。",
+      "sourceUrl": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Amet.vl1&version=1.0",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "sampler",
+      "name": "卷展采样臂",
+      "description": "两条钢带卷起时压平，伸出后形成管状臂。模型按第 280 日表列的 68.6 英寸伸出量和两个转轴偏置定位，臂根两侧保留观察镜。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=162",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "collector",
+      "name": "带反铲的样品采集头",
+      "description": "采集头含固定下颚、活动筛盖、齿和反铲。磁体可吸附磁性颗粒。模型标定至几何前端，接触地面时的翘转与挠曲未计算。",
+      "sourceUrl": "https://pubs.usgs.gov/pp/1389/report.pdf#page=24",
+      "evidence": "公开结构"
     }
   ]
 }

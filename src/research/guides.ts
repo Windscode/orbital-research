@@ -89,6 +89,84 @@ export const guides: Guide[] = [
     },
   },
   {
+    id: 'response',
+    title: '仪器改变了什么',
+    question: '同一份记录，换一种校正，结论会差多少？',
+    stages: [
+      [
+        'insight-motion',
+        '从计数恢复地速',
+        '在 P 波后 15 秒内保持窗口不动。先仅切换仪器校正，再仅切换通带，比较两步对主轴方位的影响。',
+      ],
+      [
+        'nils',
+        '读出混在一起的粒子',
+        '查看图 6 对应的 E25 能道，改变最前 17 道的响应假设。分开看氢负离子拟合值、计数区间和偏差。',
+      ],
+      [
+        'submm',
+        '把两台望远镜放到同一尺度',
+        '对着天鹰座同一片尘埃，逐步放宽赫歇尔波束。观察亮度差与相关系数会不会同时接近理想值。',
+      ],
+    ],
+    conclusion:
+      '响应可以改变幅相、把不同成分叠加，或把邻近天区的光混在一起。保留原读数，逐项替换响应假设，才能分清差异来自哪一步。',
+    next: { name: '复查 SEIS 归档计数', href: '#/resources?task=mars-seis' },
+  },
+  {
+    id: 'depth',
+    title: '回波从哪里来',
+    question: '火星雷达剖面上，地表下面的亮线就是地下界面吗？',
+    stages: [
+      [
+        'mro',
+        '先确定脚下是哪片地形',
+        '在 MRO 的轨道记录上把初始状态交给二体模型，比较与导航星历的偏差。定位偏差会让地形对照选错地方。',
+      ],
+      [
+        'sharad-vlr',
+        '找出来自地表的迟到回波',
+        '打开第 1233 道，把实测亮线与地形杂波模拟并列。侧向山坡也可能送回比正下方更晚的回波。',
+      ],
+      [
+        'roper',
+        '从双程时间估一个深度',
+        '换到祝融号第 94 火星日。固定同一道回波，先改变时零对齐，再只改相对介电常数，比较峰值时间与换算深度。',
+      ],
+    ],
+    conclusion:
+      '杂波模拟提供一种可检验的解释。未被模拟解释的亮线还要排查滤波、天线响应和介质假设。轨道与车载雷达的频段、足迹和测区各不相同。',
+    next: { name: '看祝融号低频天线', href: '#/vehicles?model=zhurong' },
+  },
+  {
+    id: 'parallax',
+    title: '从两条视线量距离',
+    question: '把同一个点选偏一像素，测得的距离会变多少？',
+    stages: [
+      [
+        'viking-stereo',
+        '保持两台相机的位置不变',
+        '分别选择近处采样沟和远处岩脊。只把一边的选点移一列，同时记录射线夹角、最近间距和解算距离。',
+      ],
+      [
+        'hrsc-pass',
+        '让飞行器带着相机向前飞',
+        '切换前视和后视线阵，比较同一区域的成像时刻和投影。确认两条视线各自使用的姿态与地表高度。',
+      ],
+      [
+        'lucy-flyby',
+        '让目标也在基线之间移动',
+        '对照三帧和九帧交会，将其中一个亮度中心沿一轴移动一像素。观察间距估计及各帧残差怎样变化。',
+      ],
+    ],
+    conclusion:
+      '估计一像素的代价需要像元角尺度和交会几何。两条射线贴得近，也可能因为几乎平行而量不准距离。对运动目标，多帧还能检验短时静止假设。',
+    next: {
+      name: '在维京一号上找两台相机',
+      href: '#/vehicles?model=viking-1-lander',
+    },
+  },
+  {
     id: 'inertia',
     title: '从外形到转动惯量',
     question: '知道飞行器质量和尺寸，离确定转动惯量还差什么？',
@@ -145,6 +223,34 @@ export const guides: Guide[] = [
     },
   },
   {
+    id: 'power',
+    title: '在轨能量收支',
+    question: '接上更多太阳电池，整圈就能多用这么多电吗？',
+    stages: [
+      [
+        'lro-orbit',
+        '分清有光和能与地球通话',
+        '找到太阳和地球各自重现的时间。把能发电与能通信的时段分开记录，这里的几何来自绕月器。',
+      ],
+      [
+        'mir-power',
+        '把测到的功率放在同一条件下',
+        '换到近地轨道的和平号。依次比较母线功率、接入块数和日照折算，再把一组离散电流按采样时刻积分。',
+      ],
+      [
+        'iss-power',
+        '追踪新旧电路如何接替',
+        '在国际空间站 1B 通道对照失效位置与改接范围，再查分流电流。按串数、按安培、按瓦时比较各需要哪些条件？',
+      ],
+    ],
+    conclusion:
+      '先确定日照窗口，再按实际接线统计有效电路，最后对功率按时间积分。三个场景各自检验一步。某组电路恢复供电，无法直接给出整站新增的可用电量。',
+    next: {
+      name: '查阅和平号的合作太阳翼',
+      href: '#/vehicles?model=mir&part=mcsa',
+    },
+  },
+  {
     id: 'thermal',
     title: '热模型怎样验算',
     question: '一条平滑的温度曲线，足够说明计算正确吗？',
@@ -179,6 +285,15 @@ export function guideHref(id: string) {
 }
 export function readingHref(id: string) {
   const direct: Record<string, string> = {
+    roper: '#/research?view=roper&sol=94',
+    'iss-power': '#/research?view=iss-power&channel=1B',
+    'viking-stereo': '#/research?view=viking-stereo&pair=trenches',
+    'lucy-flyby':
+      '#/research?view=lucy&section=stereo&ids=3682,3685,3694&pick=3694',
+    'hrsc-pass':
+      '#/research?view=hrsc&orbit=17050&ccd=GR&body=mola&image=relief',
+    nils: '#/research?view=nils&energy=25&mass=8',
+    'mir-power': '#/research?view=mcsa&date=1996-06-20&group=6',
     'bennu-touch': '#/research?view=bennu&section=pairs',
     'sharad-vlr': '#/research?view=sharad&trace=1233',
     'saturn-rings': '#/research?view=rings&geometry=1&radius=107000&band=X',

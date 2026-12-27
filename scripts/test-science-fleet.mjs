@@ -1,11 +1,10 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import * as THREE from 'three'
-import { loadTypeScript } from './load-typescript.mjs'
 
 const data = async (file) => JSON.parse(await readFile(new URL('../' + file, import.meta.url), 'utf8'))
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const ids = ['osiris-rex', 'dawn', 'juno', 'kepler', 'lucy', 'insight']
 const catalog = await data('research/vehicles.json')
 const manifests = await data('public/models/index.json')

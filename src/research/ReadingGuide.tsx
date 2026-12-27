@@ -11,6 +11,26 @@ type Props = {
   toggle: (id: string) => void
 }
 const artwork: Record<string, [string, string, string]> = {
+  depth: [
+    '/images/fleet-v26/zhurong.webp',
+    '祝融号火星车与车体前方的雷达天线',
+    '轨研 · 祝融号构型重建',
+  ],
+  parallax: [
+    '/images/fleet-v26/viking-1-lander.webp',
+    '维京一号两台扫描相机的相对位置',
+    '轨研 · 维京一号构型重建',
+  ],
+  response: [
+    '/data/mars-seis/pia23177.webp',
+    '火星地表的 SEIS 防风隔热罩',
+    'NASA / JPL-Caltech',
+  ],
+  power: [
+    '/images/fleet-v26/mir.webp',
+    '和平号与太阳翼的部署外形',
+    '轨研 · 1996 年构型重建',
+  ],
   pixels: [
     '/images/bennu-v24/samcam-070.webp',
     '采样头与夜莺地表的碎石',
@@ -82,7 +102,11 @@ export default function ReadingGuide({
         <div className="ri-essay">
           <figure>
             <img
-              className={g.id === 'signal' ? 'is-render' : ''}
+              className={
+                src.includes('/fleet-v26/') || g.id === 'signal'
+                  ? 'is-render'
+                  : ''
+              }
               src={assetUrl(src)}
               alt={alt}
             />

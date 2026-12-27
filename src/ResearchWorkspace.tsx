@@ -13,6 +13,14 @@ import { onAddress, readView } from './research/routes'
 import './research-navigation.css'
 
 const pages = {
+  momag: lazy(() => import('./momag/MomagObservatory')),
+  'iss-power': lazy(() => import('./issPower/IssPowerStudy')),
+  roper: lazy(() => import('./roper/RoPeRObservatory')),
+  'viking-stereo': lazy(() => import('./viking/StereoStudy')),
+  mcsa: lazy(() => import('./mcsa/McsaStudy')),
+  insight: lazy(() => import('./insight/InsightStudy')),
+  nils: lazy(() => import('./nils/NilsObservatory')),
+  submm: lazy(() => import('./submm/SubmillimetreStudy')),
   gaia: lazy(() => import('./gaia/GaiaObservatory')),
   junocam: lazy(() => import('./junocam/JunoCamObservatory')),
   pluto: lazy(() => import('./pluto/PlutoObservatory')),
@@ -100,6 +108,9 @@ export default function ResearchWorkspace(props: Props) {
   const Page = view !== 'index' && view !== 'routes' ? pages[view] : null
   const hasLocalNav = [
     'index',
+    'momag',
+    'roper',
+    'nils',
     'junocam',
     'pluto',
     'lucy',

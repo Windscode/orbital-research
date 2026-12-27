@@ -5,58 +5,91 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "planck",
-    "configuration": "L2 科学观测构型 · 偏置双反射面、三层 V 形屏、双仪器冷端",
-    "reviewedOn": "2026-12-03",
+    "configuration": "2009 至 2012 年初两台仪器共同巡天的构型，采用发射前光学设计面。",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "单列三个被动辐射屏，并将镜筒缺口、离轴双镜与 LFI 馈源组分开显示。"
+      "依接口文件的光轴、顶点和相对距离构造两片离轴椭球镜，区分光学切口和反射镜外缘。",
+      "以 47 个馈源对应的参考探测器方向通过双反射几何求取焦面位置，并保留两个数据处理时剔除的实物通道。",
+      "按实物照片重建遮光罩低前缘，将圆形电池阵、三层散热屏及其支架分别拆开。"
     ],
     "features": [
       {
-        "title": "温端服务舱与太阳阵列",
-        "detail": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+        "title": "八边形服务舱",
+        "detail": "热端承载平台电子设备、通信与仪器常温单元。侧面散热格栅和接口为分区示意。",
         "partId": "bus",
         "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
       },
       {
-        "title": "第一层 V 形辐射屏",
-        "detail": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
-        "partId": "vg1",
+        "title": "圆形太阳电池阵",
+        "detail": "固定在朝向太阳的一端，既向平台供电，也遮住敏感的载荷。栅线只表示电池分区。",
+        "partId": "solar",
         "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "第一层 V 形辐射屏",
+        "detail": "最靠近温暖的服务舱。屏面向外倾斜，把热辐射导向开放空间。",
+        "partId": "vg1",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
       },
       {
         "title": "第二层 V 形辐射屏",
-        "detail": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
+        "detail": "中间屏与第一层不平行。层间真空与少量支撑共同限制向上一级的热耦合。",
         "partId": "vg2",
-        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
       },
       {
         "title": "第三层 V 形辐射屏",
-        "detail": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
+        "detail": "最冷的一层构成望远镜腔底，与遮光罩一起为被动冷却提供辐射面。",
         "partId": "vg3",
-        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
       },
       {
-        "title": "非对称遮光筒",
-        "detail": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
+        "title": "隔热支柱与背架",
+        "detail": "成对的细支柱穿过三层屏，冷端支撑主镜背面和较低位置的副镜。连接脚按工程图概括。",
+        "partId": "structure",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+      },
+      {
+        "title": "低前缘遮光罩",
+        "detail": "靠副镜的一边较低，保留观天通道。外壁参与辐射散热，反光内衬与镜面彼此独立。",
         "partId": "baffle",
         "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
       },
       {
-        "title": "离轴主镜与副镜",
-        "detail": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
-        "partId": "reflectors",
-        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+        "title": "离轴椭球主镜",
+        "detail": "设计曲率半径 1.440 m。沿局部轴偏置 1038.85 mm 的圆柱切出有效镜面，斜向两端的弦长约 1.887 m。",
+        "partId": "primary",
+        "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
       },
       {
-        "title": "LFI 馈源与 HFI 冷端",
-        "detail": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
+        "title": "偏置椭球副镜",
+        "detail": "投影轮廓为椭圆，曲率半径的绝对值为 643.972 mm。把主镜反射的光束折回两台仪器的共用焦面。",
+        "partId": "secondary",
+        "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
+      },
+      {
+        "title": "HFI 高频馈源",
+        "detail": "36 只前端喇叭分六个频带。中央一排的四只 857 GHz 喇叭夹在两侧的 545 GHz 馈源之间。",
         "partId": "focal-plane",
+        "sourceUrl": "https://inspirehep.net/files/00af055b141f20b9895de1f6e525c0a2#page=6"
+      },
+      {
+        "title": "LFI 低频馈源",
+        "detail": "两只 30 GHz、三只 44 GHz 和六只 70 GHz 喇叭围绕高频焦面。各有两个正交偏振通道，六种喇叭按设计全长区分。",
+        "partId": "lfi",
+        "sourceUrl": "https://irsa.ipac.caltech.edu/data/Planck/release_1/docs/DR1_Explanatory_Supplement.pdf#page=79"
+      },
+      {
+        "title": "冷端支承与波导束",
+        "detail": "共用焦面固定在低导热支腿上，LFI 的 22 路波导分对向下连接常温电子学。走向与热截点为示意。",
+        "partId": "cryo",
         "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
       }
     ],
     "uncertainties": [
-      "反射器的展示面为光学轮廓示意，屏片倾角、冷却管路与馈源的实际波段位置未按工程图测绘。",
-      "热屏的颜色与黑白照片的视觉对比不能换算为温度。HFI 探测器总成用整体冷端示意。"
+      "采用接口文件的 Zbot 706.027 mm 和 Ztop 481.737 mm，与 Tauber 等图 A.1 尺寸线一致。其附表中两段的名称次序不同，未混入飞行拟合值。",
+      "对每个馈源取一条参考方向，LFI 使用 PR3 的 S 路，HFI 使用 PR2 的 a 路或单探测器。以穿过主镜设计中心的光线估计位置，未拟合实际相位中心、波前、偏振或旁瓣。",
+      "光学切口与背板外缘分别依设计表和规格表构造。遮光罩曲线、热屏斜率、波导路径、喇叭口细节与安装位置保留工程近似。"
     ],
     "sources": [
       {
@@ -98,58 +131,133 @@
       {
         "title": "ESA 原始三维外观 · 普朗克空间天文台",
         "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+      },
+      {
+        "title": "ESA · SCI-PT-IIDA-04624 第三版，图 4.4.1-1 与光机尺寸表",
+        "url": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
+      },
+      {
+        "title": "Tauber 等 · 表 1，主副镜面形与夹层厚度",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=4"
+      },
+      {
+        "title": "Tauber 等 · 附录 A 的光轴与焦面几何",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=21"
+      },
+      {
+        "title": "Planck 说明书 · LFI 六型喇叭的法兰、相位中心和全长",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_1/docs/DR1_Explanatory_Supplement.pdf#page=79"
+      },
+      {
+        "title": "Maffei 等 · HFI 馈源口径、低温结构和波束设计",
+        "url": "https://inspirehep.net/files/00af055b141f20b9895de1f6e525c0a2#page=6"
+      },
+      {
+        "title": "NASA / IPAC · PR2 高频仪器逐探测器 RIMO",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/"
+      },
+      {
+        "title": "NASA / IPAC · PR3 低频逐通道表与高频地图波束表",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/"
+      },
+      {
+        "title": "Planck 2015 VII · 图 9，持续随机电报信号影响的两路探测器",
+        "url": "https://www.aanda.org/articles/aa/pdf/2016/10/aa25844-15.pdf#page=9"
+      },
+      {
+        "title": "NASA / IPAC · PR3 全天图像素顺序与强度单位",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/"
+      },
+      {
+        "title": "Bertincourt 等 · HFI 与 SPIRE 在 545 和 857 GHz 的交叉定标",
+        "url": "https://arxiv.org/pdf/1509.01784"
       }
     ]
   },
   "parts": [
     {
       "id": "bus",
-      "name": "温端服务舱与太阳阵列",
-      "description": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+      "name": "八边形服务舱",
+      "description": "热端承载平台电子设备、通信与仪器常温单元。侧面散热格栅和接口为分区示意。",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "圆形太阳电池阵",
+      "description": "固定在朝向太阳的一端，既向平台供电，也遮住敏感的载荷。栅线只表示电池分区。",
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
       "evidence": "公开结构"
     },
     {
       "id": "vg1",
       "name": "第一层 V 形辐射屏",
-      "description": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+      "description": "最靠近温暖的服务舱。屏面向外倾斜，把热辐射导向开放空间。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5",
       "evidence": "公开结构"
     },
     {
       "id": "vg2",
       "name": "第二层 V 形辐射屏",
-      "description": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
+      "description": "中间屏与第一层不平行。层间真空与少量支撑共同限制向上一级的热耦合。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5",
       "evidence": "公开结构"
     },
     {
       "id": "vg3",
       "name": "第三层 V 形辐射屏",
-      "description": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "baffle",
-      "name": "非对称遮光筒",
-      "description": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
-      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "reflectors",
-      "name": "离轴主镜与副镜",
-      "description": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
+      "description": "最冷的一层构成望远镜腔底，与遮光罩一起为被动冷却提供辐射面。",
       "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5",
       "evidence": "公开结构"
     },
     {
-      "id": "focal-plane",
-      "name": "LFI 馈源与 HFI 冷端",
-      "description": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
-      "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5",
+      "id": "structure",
+      "name": "隔热支柱与背架",
+      "description": "成对的细支柱穿过三层屏，冷端支撑主镜背面和较低位置的副镜。连接脚按工程图概括。",
+      "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "baffle",
+      "name": "低前缘遮光罩",
+      "description": "靠副镜的一边较低，保留观天通道。外壁参与辐射散热，反光内衬与镜面彼此独立。",
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle",
       "evidence": "公开结构"
+    },
+    {
+      "id": "primary",
+      "name": "离轴椭球主镜",
+      "description": "设计曲率半径 1.440 m。沿局部轴偏置 1038.85 mm 的圆柱切出有效镜面，斜向两端的弦长约 1.887 m。",
+      "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "secondary",
+      "name": "偏置椭球副镜",
+      "description": "投影轮廓为椭圆，曲率半径的绝对值为 643.972 mm。把主镜反射的光束折回两台仪器的共用焦面。",
+      "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "focal-plane",
+      "name": "HFI 高频馈源",
+      "description": "36 只前端喇叭分六个频带。中央一排的四只 857 GHz 喇叭夹在两侧的 545 GHz 馈源之间。",
+      "sourceUrl": "https://inspirehep.net/files/00af055b141f20b9895de1f6e525c0a2#page=6",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "lfi",
+      "name": "LFI 低频馈源",
+      "description": "两只 30 GHz、三只 44 GHz 和六只 70 GHz 喇叭围绕高频焦面。各有两个正交偏振通道，六种喇叭按设计全长区分。",
+      "sourceUrl": "https://irsa.ipac.caltech.edu/data/Planck/release_1/docs/DR1_Explanatory_Supplement.pdf#page=79",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cryo",
+      "name": "冷端支承与波导束",
+      "description": "共用焦面固定在低导热支腿上，LFI 的 22 路波导分对向下连接常温电子学。走向与热截点为示意。",
+      "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5",
+      "evidence": "工程示意"
     }
   ]
 }

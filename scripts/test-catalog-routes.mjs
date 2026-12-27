@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, access } from 'node:fs/promises'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { build } from 'vite'
 import { loadTypeScript } from './load-typescript.mjs'
 
-const { pageCatalog, readerCatalog, catalogRoutes, fleetRoom } = loadTypeScript('src/catalogRoutes.ts')
+const { pageCatalog, readerCatalog, requestedProfile, catalogRoutes, fleetRoom } = loadTypeScript('src/catalogRoutes.ts')
 const { missionIndex } = loadTypeScript('src/missionIndexData.ts')
 const pages = [
   ['home', 'none', []],
@@ -46,20 +46,26 @@ for (const read of ['about','missing','lesson','vehicle/','resource/x/y','other/
   assert.equal(readerCatalog(new URLSearchParams({read})), 'none')
 }
 assert.equal(readerCatalog(new URLSearchParams('model=voyager-1&part=dish')), 'vehicles')
+for(const pair of [
+ ['model=soyuz&assembly=descent-module','soyuz'],
+ ['read=vehicle%2Fchange-6&model=juno','change-6'],
+ ['read=lesson%2Fgravity&model=juno',null],
+ ['read=vehicle%2Fx%2Fy',null],['read=about&model=juno',null],
+ ['model=../crew',null],['model=%2f',null],['model=__proto__',null],['model=',null],
+])assert.equal(requestedProfile(new URLSearchParams(pair[0])),pair[1],pair[0])
 const kinds = {lesson:'learning',resource:'library',vehicle:'vehicles',briefing:'briefings'}
 const readData = async file => JSON.parse(await readFile(new URL('../research/'+file+'.json',import.meta.url),'utf8'))
 const records = {}
 for (const [kind, file] of Object.entries(kinds)) {
   records[kind] = await readData(file)
   assert.equal(readerCatalog(new URLSearchParams('model=x&read='+kind+'%2Fexample')), kind)
-  assert.ok(catalogRoutes[kind].includes(kind+'s'))
+  if(kind!=='vehicle')assert.ok(catalogRoutes[kind].includes(kind+'s'))
   assert.ok(catalogRoutes[kind].includes('references'))
-  assert.ok(catalogRoutes[kind].every(slice=>catalogRoutes.search.includes(slice)), 'Search results must open without a second catalog request')
 }
-assert.ok(catalogRoutes.search.includes('searchExtras'))
+assert.equal('search' in catalogRoutes,false,'Search must not hydrate full catalog slices')
 
 // Exercise the real Vite transform without writing a build or touching the dev server.
-const virtual = ['references','fleet','route-links','directory','fleet-terms']
+const virtual = ['references','fleet','route-links','directory','fleet-terms','search-headings','search-text','profiles']
 const {output} = await build({
   logLevel:'silent',
   build:{write:false,manifest:false,copyPublicDir:false,rollupOptions:{
@@ -81,6 +87,47 @@ for (const [kind, items] of Object.entries(records)) {
   }
 }
 assert.equal(Object.keys(references).length,count)
+const headings=await index('search-headings'),text=await index('search-text')
+const rowsById=new Map(headings.map(row=>[row.id,row]))
+assert.equal(rowsById.size,headings.length)
+assert.deepEqual(Object.keys(text).sort(),[...rowsById.keys()].sort())
+for(const row of headings){
+  assert.ok(row.title&&row.summary&&row.label&&!('searchText' in row),row.id)
+  assert.equal(['page','plan','image','kind'].filter(key=>row[key]).length,1,row.id)
+  assert.ok(typeof text[row.id]==='string'&&text[row.id].length>0,row.id)
+}
+for (const [id,ref] of Object.entries(references)){
+  const row=rowsById.get(id)
+  assert.equal(row.kind,ref.kind,id)
+  assert.equal(row.title,ref.title,id)
+  assert.equal(readerCatalog(new URLSearchParams({read:row.kind+'/'+id})),row.kind)
+}
+for(const row of headings.filter(row=>row.image)){
+  assert.match(row.image,/^\/(images|data)\//,row.id)
+  await access(new URL('../public'+row.image,import.meta.url))
+}
+assert.ok(headings.filter(row=>row.image).length>=105)
+assert.equal(rowsById.get('study-webb').page,'lab?experiment=webb')
+assert.match(text['study-webb'],/MAST/)
+assert.match(text['aerospace-sim-ue-project'],/Dormand Prince/)
+assert.equal(rowsById.get('ground-replay').plan,'ground-replay')
+assert.ok(headings.some(h=>h.label==='工程图版'))
+assert.ok(gzipSync(JSON.stringify(headings)).length<97000,'Quick search headings should fit under 97 kB over gzip')
+console.log('Search destinations',headings.length,'kinds',new Set(headings.map(row=>row.label)).size)
+const registry=output.find(chunk=>chunk.facadeModuleId==='\0virtual:orbital-profiles')
+assert.equal(registry.dynamicImports.length,records.vehicle.length)
+let biggest=0
+for (const v of records.vehicle){
+  const key='profile-'+v.id
+  const part=output.find(chunk=>chunk.facadeModuleId==='\0virtual:orbital-'+key)
+  assert.ok(part&&registry.dynamicImports.includes(part.fileName),key+' missing')
+  const item=await index(key)
+  assert.deepEqual(item,v,key+' must preserve complete record')
+  assert.equal(requestedProfile(new URLSearchParams({read:'vehicle/'+v.id})),v.id)
+  biggest=Math.max(biggest,Buffer.byteLength(part.code))
+}
+assert.ok(biggest<85000,'Current record should be small enough to open on mobile')
+console.log('Vehicle profiles',records.vehicle.length,'largest in bytes',biggest)
 const missionRows = vehicles => missionIndex(vehicles).map(({vehicle,...row})=>({...row,local:vehicle?.id,year:vehicle?.year,organization:vehicle?.organization}))
 assert.deepEqual(missionRows(fleet),missionRows(records.vehicle),'Mission search, ordering and local model links')
 assert.ok(!fleet.some(v=>v.model||v.publicData||v.inference))
@@ -131,10 +178,10 @@ if (flag !== -1) {
     return key
   }
   const chunks = {
-    lessons:'research/learning.json', resources:'research/library.json', vehicles:'research/vehicles.json',
+    lessons:'research/learning.json', resources:'research/library.json', vehicles:'virtual:orbital-profiles',
     briefings:'research/briefings.json', graph:'research/knowledge-graph.json', workflows:'research/workflows.json',
     dossiers:'research/research-dossiers-v10.json', references:'virtual:orbital-references',
-    routeLinks:'virtual:orbital-route-links', searchExtras:'src/catalogData.ts', mediaItems:named('media'),
+    routeLinks:'virtual:orbital-route-links', searchUI:named('SearchPanel'),searchText:'virtual:orbital-search-text', mediaItems:named('media'),
   }
   function closure(roots) {
     const result = new Set(roots)
@@ -146,6 +193,10 @@ if (flag !== -1) {
   for (const key of Object.values(chunks)) {
     assert.ok(manifest[key]?.isDynamicEntry && !initial.has(key),'Expected deferred '+key)
   }
+  assert.ok(!manifest['research/vehicles.json'],'No page may fetch all unabridged aircraft records')
+  assert.equal(manifest[chunks.vehicles].dynamicImports?.length,records.vehicle.length)
+  const quickSearch = closure([chunks.searchUI])
+  for (const key of Object.values(chunks).filter(key=>key!==chunks.searchUI)) assert.ok(!quickSearch.has(key),'Loaded with search headings: '+key)
   const fullText = Object.keys(kinds).map(kind=>kind+'s')
   const requiredText = {knowledge:'lessons', intelligence:'briefings', tools:'resources', vehicles:'vehicles'}
   const seen = new Set()
@@ -159,7 +210,7 @@ if (flag !== -1) {
     for (const part of fullText) {
       assert.equal(loaded.has(chunks[part]),part===requiredText[route],href+' '+part)
     }
-    assert.ok(!loaded.has(chunks.searchExtras),href+' must not load global search')
+    assert.ok(!loaded.has(chunks.searchUI) && !loaded.has(chunks.searchText),href+' must not load global search')
     let bytes=0, compressed=0
     for (const key of loaded) if (!initial.has(key)) {
       const file = await readFile(join(base,manifest[key].file))

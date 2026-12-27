@@ -5,35 +5,104 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "mir",
-    "configuration": "Mir 扩展舱段构型示意 · 核心舱、Kvant-1 与四个径向模块",
-    "reviewedOn": "2026-10-26",
+    "configuration": "1996 年 8 月 19 日 · 和平号第 21、22 批乘组交接，联盟 TM-23 与 TM-24 分居两端",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "移除类似 ISS 的横贯桁架，重建核心舱、转移节点和径向模块。",
-      "将太阳翼附着于具体模块，并加入航天飞机对接舱与内部乘员支持体积。"
+      "按交接日志恢复三种来船组合，并让两艘联盟 TM 分别与前后接口接合。",
+      "四个径向舱各自还原。晶体号保留部分展开翼，光谱号保留四片完整翼，自然号展开雷达天线。",
+      "按任务技术备忘录恢复美俄合作翼的 42 段、84 块光伏模块和 12 个发电组，以背面橙带标出已接线部分。"
     ],
     "features": [
       {
-        "title": "核心舱与转移节点",
-        "detail": "Mir 的核心舱包含居住和控制区域，多方向接口允许专用实验模块与来访飞船接入。",
+        "title": "先定轴，再找来船",
+        "detail": "以站体坐标为准。前端 −X 对接联盟 TM-24，后端 +X 经量子一号连接 TM-23。四个侧口分别沿 ±Y 和 ±Z。",
+        "partId": "docking",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+      },
+      {
+        "title": "工作舱为什么分成两段",
+        "detail": "小直径段连接球形节点，较粗的后段容纳长期生活设施。整座核心舱的可居住容积约 90 m³。",
         "partId": "body",
-        "sourceUrl": "https://www.esa.int/About_Us/Corporate_news/Mir_FAQs_-_Facts_and_history"
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
       },
       {
-        "title": "径向科学模块",
-        "detail": "Kvant-2、Kristall、Spektr 和 Priroda 在转移节点周围形成三维分支；Kvant-1 位于核心舱轴向后部。",
-        "partId": "instruments",
-        "sourceUrl": "https://www.nasa.gov/history/SP-4225/diagrams/mir/mir-diagram.htm"
+        "title": "从舷窗找到私人空间",
+        "detail": "休息区有睡袋、折椅和舷窗。工作与进餐空间、单车和跑步机是长期驻留的另一部分。",
+        "partId": "crew",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
       },
       {
-        "title": "模块附属太阳翼",
-        "detail": "Mir 的电源翼面分布在多个模块上。这里保留各模块的安装关系，但不重建每次改装后的翼面组合。",
+        "title": "两片主翼之外还有第三片",
+        "detail": "先量两侧主翼总展长 29.73 m，再看朝另一个方向伸出的附加翼。附加翼使面积增加 22 m²。",
         "partId": "solar",
-        "sourceUrl": "https://www.nasa.gov/history/SP-4225/diagrams/mir/mir-diagram.htm"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
+      },
+      {
+        "title": "主轴上多出一个对接口",
+        "detail": "量子一号接在核心舱尾部，原主机的排气路径被挡住。来访飞船改在量子一号外端对接。",
+        "partId": "kvant",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+      },
+      {
+        "title": "三根桁架，三段不同的历史",
+        "detail": "最长的 Sofora 顶端装 VDU。1996 年 6 月又在另一侧装上 Strombus，12 月才将旧 Rapana 移到它的顶端。",
+        "partId": "propulsion",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=131"
+      },
+      {
+        "title": "展开与接线分两次完成",
+        "detail": "5 月已展开 42 段。翻到背面看首批接线的橙带，分属 GS 1、2 和 9–12。其余组到 12 月才接入。",
+        "partId": "mcsa",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+      },
+      {
+        "title": "顺着侧舱走到出舱口",
+        "detail": "从粗大的过渡段经过双翼根部，到最外端的圆形舱门。这里是舱外作业的气闸。",
+        "partId": "kvant-2",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+      },
+      {
+        "title": "辨认光谱号的两类双翼",
+        "detail": "全长 14.4 m。内侧密封段占 8.8 m，另有 5.6 m 非密封段，V 形附加翼沿后者展开。",
+        "partId": "spektr",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=22"
+      },
+      {
+        "title": "找到马鞍形的 Travers 反射面",
+        "detail": "自动展开失败后，航天员于 1996 年 6 月 13 日在舱外手动展开。近处细节可对照同年 9 月的照片。",
+        "partId": "instruments",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=131"
+      },
+      {
+        "title": "为何只剩一片短翼",
+        "detail": "1995 年 5 月，航天员先把一翼转到量子一号，再收起另一翼中的 13 段，为晶体号变换舱位留出净空。",
+        "partId": "kristall",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=120"
+      },
+      {
+        "title": "对接舱侧面的一空一满",
+        "detail": "STS-74 随舱运来两箱太阳翼。1996 年 5 月合作翼被移走，另一套俄制翼仍保留在橙色对接舱外。",
+        "partId": "shuttle-dock",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=38"
+      },
+      {
+        "title": "到站和返回搭了不同的飞船",
+        "detail": "法国航天员克洛迪乘 TM-24 到站，完成“仙后座”实验任务后乘 TM-23 和上一批乘组一起返回。",
+        "partId": "tm23",
+        "sourceUrl": "https://www.esa.int/esapub/bulletin/bullet116/chapter2_bul116.pdf#page=5"
+      },
+      {
+        "title": "交接结束，前端飞船仍在",
+        "detail": "前端的 TM-24 留给新乘组。9 月 3 日，等待中的进步 M-32 才转到站体另一端，接上量子一号。",
+        "partId": "tm24",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=57"
       }
     ],
     "uncertainties": [
-      "几何是扩展阶段的概念组合，不对应精确历史日期；太阳翼曾随任务改装。",
-      "径向模块的外部设备、接头和内部压力结构未按制造图复刻。"
+      "坐标沿用 NASA TM-107502 图 2。把舱长作为装配基准，节点半径、舱间重叠、附件位置与翼面朝向为估算，未重建逐时姿态。",
+      "量子一号按 RP-1357 取长 5.80 m，量子二号翼展取 24 m。SP-4225 另列 6.3 m 和 27.4 m，资料没有给出可统一的端点定义。",
+      "三态只切换在站飞船，未重演自由飞行、天线折收和舱门动作。STS-79 参考照片拍于交接后，图中进步飞船不属于本模型。",
+      "合作翼的橙带表示已接线的发电组。遮挡、温度、母线和线损都会影响输出，不能以接线占比推算实际功率。"
     ],
     "sources": [
       {
@@ -43,51 +112,175 @@
       {
         "title": "ESA · Mir 事实与历史",
         "url": "https://www.esa.int/About_Us/Corporate_news/Mir_FAQs_-_Facts_and_history"
+      },
+      {
+        "title": "NASA TP-1998-208920 · 和平号第 21、22 批乘组交接，第 49–50 页",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=57"
+      },
+      {
+        "title": "NASA RP-1357 · 和平号核心舱参数与原始布局，图 2-11、2-12",
+        "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
+      },
+      {
+        "title": "NASA RP-1357 · 量子、量子二号和晶体号，§3.5–3.7",
+        "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+      },
+      {
+        "title": "NASA RP-1357 · 联盟 TM 参数及构型，图 1-30",
+        "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=68"
+      },
+      {
+        "title": "NASA TM-107502 · 和平号坐标系、美俄合作翼、两批电缆与发电分组",
+        "url": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+      },
+      {
+        "title": "NASA SP-4225 · 和平号各舱照片、压力舱与生活设施，第 166–172 页",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
+      },
+      {
+        "title": "NASA · Walking to Olympus，1991 年 7 月 27 日安装 Sofora，EVA 96",
+        "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=95"
+      },
+      {
+        "title": "NASA · Walking to Olympus，1995 年 5 月 22 日晶体号收拢 13 个翼段，EVA 128",
+        "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=120"
+      },
+      {
+        "title": "NASA · Walking to Olympus，1996 年 6 月与 12 月桁架和电缆，EVA 146、147",
+        "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=131"
+      },
+      {
+        "title": "NASA TP-1998-208920 · 光谱号四翼及分舱，图 4",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=22"
+      },
+      {
+        "title": "NASA TP-1998-208920 · 自然号装载及 Travers 天线，图 11",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=50"
+      },
+      {
+        "title": "NASA TP-1998-208920 · STS-74 送达的对接舱和两个翼箱，图 9",
+        "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=38"
+      },
+      {
+        "title": "NASA · STS-79 拍摄的联盟飞船、量子二号及晶体号局部展开翼",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/sts79/photo/sts-79-photo-8.htm"
+      },
+      {
+        "title": "NASA · STS-79 拍摄的自然号 Travers 天线",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/mir/photo/mir-photo-1.htm"
+      },
+      {
+        "title": "N. Pillet · 联盟 TM 和 MS 推进系统及姿控喷口构型对照",
+        "url": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+      },
+      {
+        "title": "ESA Bulletin 116 · 欧洲载人飞行任务表，第 24 项",
+        "url": "https://www.esa.int/esapub/bulletin/bullet116/chapter2_bul116.pdf#page=5"
+      },
+      {
+        "title": "ESA · 仙后座任务与和平号交接的六名航天员",
+        "url": "https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/cassiopee"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "核心舱",
-      "description": "提供生活空间及指令控制。",
+      "name": "核心舱与尾部设备",
+      "description": "两段直径不同的工作舱通过锥段相连。看尾部两台旧主发动机，量子一号接上后排气方向已被遮挡。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/history/35-years-ago-launch-of-mir-space-stations-first-module/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
     },
     {
       "id": "docking",
-      "name": "多向连接节点",
-      "description": "支持扩展模块与来访飞船对接。",
+      "name": "前端五口节点",
+      "description": "球形过渡舱向外开五个口。前方为来船对接口，另外四个径向口停靠实验舱，后方通向核心舱。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/history/35-years-ago-launch-of-mir-space-stations-first-module/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
     },
     {
       "id": "instruments",
-      "name": "科学模块",
-      "description": "扩展实验与观测能力；这里聚合表达不同模块。",
+      "name": "自然号 Priroda 与雷达",
+      "description": "位于站体 +Z。自然号没有自身展开翼。沿外壳找到大型网状反射面和前方馈源，这是 Travers 雷达天线。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/history/35-years-ago-launch-of-mir-space-stations-first-module/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=50"
     },
     {
       "id": "solar",
-      "name": "太阳翼组",
-      "description": "提供长期在轨电源，不代表单一历史日期的精确数量。",
+      "name": "核心舱三片太阳翼",
+      "description": "两侧主翼在发射时已随舱携带，第三翼后来在轨加装。太阳翼总面积从 76 m² 增至 98 m²。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/history/35-years-ago-launch-of-mir-space-stations-first-module/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
     },
     {
       "id": "propulsion",
-      "name": "轨道与姿态执行系统",
-      "description": "支持轨道保持与姿态管理。",
+      "name": "Sofora、VDU 与实验桁架",
+      "description": "Sofora 长 14.5 m，向站前倾 11°，末端承载姿态控制推进单元 VDU。短桁架 Rapana 和 Strombus 在交接时分列两侧。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.nasa.gov/history/35-years-ago-launch-of-mir-space-stations-first-module/"
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=95"
     },
     {
       "id": "crew",
-      "name": "乘员支持区域",
-      "description": "提供生活与环境保障。",
+      "name": "核心舱工作与居住区",
+      "description": "观察两侧带舷窗的个人休息区、工作台、单车和跑步机。设备位置是依据设施清单安排的示意剖面。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nasa.gov/history/35-years-ago-launch-of-mir-space-stations-first-module/"
+      "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
+    },
+    {
+      "id": "kvant",
+      "name": "量子一号 Kvant",
+      "description": "核心舱后方的天体物理舱也装有姿态控制陀螺。沿舱壁的一侧，能看到从晶体号迁来的折叠翼。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+    },
+    {
+      "id": "mcsa",
+      "name": "美俄合作太阳翼 MCSA",
+      "description": "量子一号沿站体 −Z 方向展开合作翼。背面橙色标出 8 月已经接线的第 1–7、31–42 段。颜色是读图辅助。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+    },
+    {
+      "id": "kvant-2",
+      "name": "量子二号与气闸",
+      "description": "位于站体 +Y，末端设直径 1 m 的出舱口。中间的仪器货物舱可隔离，外侧两翼为本舱供电。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+    },
+    {
+      "id": "spektr",
+      "name": "光谱号 Spektr",
+      "description": "位于站体 −Y。两片主翼接在密封舱，外端 V 形双翼接在非密封段。1996 年四片翼均已展开。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=22"
+    },
+    {
+      "id": "kristall",
+      "name": "晶体号 Kristall",
+      "description": "位于站体 −Z，远端有两处 APAS-89 对接装置。一片翼迁到量子一号，另一片的 28 个翼段中有 13 个已收拢。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=120"
+    },
+    {
+      "id": "shuttle-dock",
+      "name": "航天飞机对接舱",
+      "description": "橙色舱段为接近的航天飞机让出翼面间隙。两端分别连接晶体号和来访航天飞机，交接期间外端空闲。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=38"
+    },
+    {
+      "id": "tm23",
+      "name": "联盟 TM-23 · 后端",
+      "description": "停靠在量子一号尾端，即站体 +X。9 月 2 日载奥努夫里延科、乌萨切夫和法国航天员 Claudie André-Deshays 返回。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=57"
+    },
+    {
+      "id": "tm24",
+      "name": "联盟 TM-24 · 前端",
+      "description": "8 月 19 日接入站体 −X 前端。科尔尊、卡列里和克洛迪抵达，与上一批乘组及香农·露西德会合。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/cassiopee"
     }
   ]
 }

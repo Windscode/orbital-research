@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { near, norm, verifyClearance, measure } from './crew-model-checks.mjs'
 import './test-crew-modern.mjs'
 import './test-crew-early.mjs'
+import './test-crew-soviet.mjs'
 
 {
   const {v,meshes,named,count,verts,box,size,extent}=measure('space-shuttle',0.18)

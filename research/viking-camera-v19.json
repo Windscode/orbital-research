@@ -8,12 +8,14 @@
   "camera": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm",
   "photojournal": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/",
   "pressKit": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf",
+  "footpadFrame": "https://pubs.usgs.gov/pp/1389/report.pdf#page=45",
+  "earlyResults": "https://ntrs.nasa.gov/api/citations/19760021208/downloads/19760021208.pdf#page=37",
   "frames": [
     {
       "product": "12A001-BB1",
       "mediaId": "viking-12a001-bb1",
-      "name": "着陆脚垫",
-      "purpose": "着陆后的首幅影像。相机朝近处地面扫描，画面右下能辨认着陆脚垫。NASA 的图注把发布图的中心放在距相机约 1.4 米处。不同地物远近有别，整张扫描没有统一的米／像元比例。",
+      "name": "3 号脚垫",
+      "purpose": "着陆后的首幅影像。相机朝近处地面扫描，画面右下能辨认 3 号脚垫。NASA 的图注把发布图的中心放在距相机约 1.4 米处。不同地物远近有别，整张扫描没有统一的米／像元比例。",
       "width": 1439,
       "height": 512,
       "startUtc": "11:53:15",
@@ -28,7 +30,7 @@
       "sourceSha256": "a892ecf5edd18b17ed36c2b6227ceb3a7d2c2c4945bc610d54f3578b3d0c9297",
       "pixelSha256": "f43a25754409d448548c2e8f0caa7f290c53ad61e8bf9d26fe165f4adfe74459",
       "landmarks": [
-        {"name":"脚垫","x":1126,"y":366,"dn":80},
+        {"name":"3 号脚垫","x":1126,"y":366,"dn":80},
         {"name":"岩块","x":611,"y":120,"dn":28},
         {"name":"末列缺测","x":1439,"y":256,"dn":0}
       ]

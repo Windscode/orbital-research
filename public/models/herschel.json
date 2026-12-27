@@ -5,58 +5,115 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "herschel",
-    "configuration": "远红外观测构型 · 开放式主镜、副镜三脚架与下方低温仪器舱",
-    "reviewedOn": "2026-12-03",
+    "configuration": "低温舱盖打开后的科学观测构型，选用观测手册表 1.2 的预测工作温度镜面参数。",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "按主副镜口径比绘制反射面，分开真空外壳、液氦箱、固定遮阳板与三套焦面模块。"
+      "改用有中心孔的连续抛物面主镜和凸双曲面副镜，重建六杆支架、三组主镜双脚架与背筋。",
+      "分开固定遮阳屏与下段电池阵，重建低温容器、三层热屏、主氦箱及共用光学台。",
+      "区分 SPIRE 三块测光阵列、两个光谱仪阵列和 HIFI 外置本振，将中波阵列单列为可检查部件。"
     ],
     "features": [
       {
-        "title": "服务舱",
-        "detail": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
+        "title": "八边形服务舱",
+        "detail": "载荷常温电子学、控制与供电设备在平台内分区布置。顶端隔热板和支柱把平台与低温载荷隔开。",
         "partId": "bus",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10"
       },
       {
-        "title": "低温杜瓦瓶外壳",
-        "detail": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
-        "partId": "cryostat",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
-      },
-      {
-        "title": "液氦储箱",
-        "detail": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
-        "partId": "helium-tank",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
-      },
-      {
-        "title": "十二瓣钎焊的碳化硅主镜",
-        "detail": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
-        "partId": "primary",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
-      },
-      {
-        "title": "副镜与三支支撑杆",
-        "detail": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
-        "partId": "secondary",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
-      },
-      {
-        "title": "固定遮阳板与太阳电池",
-        "detail": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
+        "title": "固定遮阳屏上段",
+        "detail": "上段不铺太阳电池，保护望远镜免受直射并减少热辐射。轮廓取自手册正交视图。",
         "partId": "sunshade",
-        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10"
       },
       {
-        "title": "PACS、SPIRE 与 HIFI 焦面组件",
-        "detail": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
+        "title": "下段太阳电池阵",
+        "detail": "面向太阳并为整星供电，同时遮蔽低温容器。网格表示太阳电池分区，未逐片计数。",
+        "partId": "solar",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2007/09/Herschel_s_solar_array_and_sunshade"
+      },
+      {
+        "title": "遮阳屏支架",
+        "detail": "两侧管梁把固定屏与平台、低温舱外结构相连。接头、折边和支杆尺寸按图概括。",
+        "partId": "shade-frame",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=11"
+      },
+      {
+        "title": "HIFI 外置本振",
+        "detail": "七组本振组件各含两条倍频链，由舱壁上的七个窗口把本振信号送入低温端。",
+        "partId": "hifi-lo",
+        "sourceUrl": "https://publications.lib.chalmers.se/records/fulltext/local_131353.pdf#page=2"
+      },
+      {
+        "title": "真空容器与开口",
+        "detail": "一侧辐射散热，朝向暖端的一侧有隔热包覆。科学观测时顶盖已打开，主镜后的会聚光束可以进入低温舱。",
+        "partId": "cryostat",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "三层蒸气冷却屏",
+        "detail": "液氦蒸发后的冷气给仪器及屏层提供不同温级。套叠外形只表示热屏顺序与留空。",
+        "partId": "shields",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "超流氦主箱",
+        "detail": "主箱在光学台下方，标称容积 2367 L。底部另有发射前使用的辅助箱。模型按主箱标称容量约束示意轮廓，未表达剩余液量。",
+        "partId": "helium-tank",
+        "sourceUrl": "https://arxiv.org/pdf/1005.5331#page=2"
+      },
+      {
+        "title": "连续抛物面主镜",
+        "detail": "十二块碳化硅花瓣钎焊后整体磨制，镜面直径 3.5 m。中心开孔按早期接口表约束，允许回程光束穿过。",
+        "partId": "primary",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7"
+      },
+      {
+        "title": "主镜背筋与接缝",
+        "detail": "移开背面包覆可看十二个扇区与加强筋。格筋简化了实物的轻量化结构，接缝止于镜面背后。",
+        "partId": "rear-ribs",
+        "sourceUrl": "https://www.mersen.com/sites/default/files/files_imported/spie-2011-from-herschel-to-gaia-3-meter-class-sic-space-optics-boostec-mersen.pdf#page=5"
+      },
+      {
+        "title": "镜背隔热包覆",
+        "detail": "总装照片中主镜背面有反光隔热材料。薄层分区按镜背轮廓布置，接缝与皱褶为示意。",
+        "partId": "mirror-blanket",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror"
+      },
+      {
+        "title": "双曲面副镜与光阑",
+        "detail": "副镜限制进入焦面的光束外径。中心小锥用来抑制探测器自身辐射反射回焦面。锥形尺寸为示意。",
+        "partId": "secondary",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=8"
+      },
+      {
+        "title": "六杆支撑与双脚架",
+        "detail": "六根碳化硅杆成对连接三个支点与副镜框架。主镜背后由三组钛合金双脚架连接低温容器。",
+        "partId": "hexapod",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7"
+      },
+      {
+        "title": "低温光学台与 HIFI、PACS",
+        "detail": "三台仪器共用低温光学台，HIFI 负责异频光谱。PACS 的两个测光通道按八块与两块子阵列示意。",
         "partId": "instruments",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "SPIRE 焦面单元",
+        "detail": "测光计与傅里叶变换光谱仪分居光学台两侧。绘出 250、500 μm 馈源及两组光谱仪阵列，内部光学件与模块位置示意。",
+        "partId": "spire",
+        "sourceUrl": "https://arxiv.org/pdf/1005.5123#page=2"
+      },
+      {
+        "title": "350 μm 测光阵列",
+        "detail": "SPIRE 的中波阵列有 88 个测光通道，七列分别含 13、12、13、12、13、12、13 个前端馈源。口径与安装细节按照片示意。",
+        "partId": "pmw",
+        "sourceUrl": "https://arxiv.org/pdf/1005.5123#page=3"
       }
     ],
     "uncertainties": [
-      "主副镜口径遵循任务论文，主镜背部加强筋和各仪器安装盒的尺寸属展示示意。",
-      "3.5 m 指主镜的物理直径，3.28 m 为望远镜有效口径；对实际成像分辨率还需读取对应波段与观测模式的波束资料。"
+      "光机处方采用手册 70 K 预测值。主镜中心孔取自 2002 年接口表。几何射线只核验入瞳和方向，未还原飞行温度下的实际面形、像差或波束。",
+      "主箱的旋转轮廓约束标称容积，未扣壁厚和附件。低温舱结构、筋格、仪器安装和电池分区按图近似。",
+      "馈源拓扑可核查。内部中继光学、探测器封装与遮挡示意不适用于反演像元响应、仪器通量或光谱分辨率。"
     ],
     "sources": [
       {
@@ -90,57 +147,192 @@
       {
         "title": "ESA 原始三维外观 · 赫歇尔空间天文台",
         "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
+      },
+      {
+        "title": "ESA · Herschel ends operations as orbiting testbed",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-ends-operations-as-orbiting-testbed"
+      },
+      {
+        "title": "Pilbratt 等 · 任务论文表 1 与低温舱剖视图",
+        "url": "https://arxiv.org/pdf/1005.5331#page=2"
+      },
+      {
+        "title": "ESA · SCI-PT-IIDA-04624 第三版，表 4.3.1-1 早期光机尺寸",
+        "url": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=26"
+      },
+      {
+        "title": "赫歇尔观测手册 · 表 1.2，70 K 工况预测与整机照片",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=8"
+      },
+      {
+        "title": "赫歇尔观测手册 · 镜面、六杆支架及三组钛合金双脚架",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7"
+      },
+      {
+        "title": "赫歇尔观测手册 · 图 1.3，三台仪器、低温容器和热屏",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "赫歇尔观测手册 · 服务舱、下段太阳电池与裸露上段",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10"
+      },
+      {
+        "title": "赫歇尔观测手册 · 图 1.5，星体正交视图及轴系",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=11"
+      },
+      {
+        "title": "ESA · 固定太阳阵与遮阳屏总装",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2007/09/Herschel_s_solar_array_and_sunshade"
+      },
+      {
+        "title": "Boostec · 碳化硅背筋、次镜中心锥与支架",
+        "url": "https://www.mersen.com/sites/default/files/files_imported/spie-2011-from-herschel-to-gaia-3-meter-class-sic-space-optics-boostec-mersen.pdf#page=5"
+      },
+      {
+        "title": "Poglitsch 等 · PACS 焦面阵列与光谱仪",
+        "url": "https://arxiv.org/abs/1005.1487"
+      },
+      {
+        "title": "de Graauw 等 · HIFI 外置本振、七个频段及低温舱接口",
+        "url": "https://publications.lib.chalmers.se/records/fulltext/local_131353.pdf#page=2"
+      },
+      {
+        "title": "Griffin 等 · SPIRE 光机布局及光度计视场",
+        "url": "https://arxiv.org/pdf/1005.5123#page=2"
+      },
+      {
+        "title": "Griffin 等 · 图 3，三块测光阵列的排布与实物",
+        "url": "https://arxiv.org/pdf/1005.5123#page=3"
+      },
+      {
+        "title": "NASA / IPAC · 赫歇尔古尔德带巡天 HGBS",
+        "url": "https://irsa.ipac.caltech.edu/data/Herschel/HGBS/overview.html"
+      },
+      {
+        "title": "André 等 · 古尔德带巡天数据与近邻分子云",
+        "url": "https://irsa.ipac.caltech.edu/data/Herschel/HGBS/docs/aa14666-10.pdf"
+      },
+      {
+        "title": "HGBS · 星图与数据集 DOI",
+        "url": "https://doi.org/10.26131/IRSA72"
+      },
+      {
+        "title": "Könyves 等 · 天鹰座云图和各波段零点",
+        "url": "https://orca.cardiff.ac.uk/id/eprint/85180/1/MG5Konyves_et_al_2015.pdf#page=5"
       }
     ]
   },
   "parts": [
     {
       "id": "bus",
-      "name": "服务舱",
-      "description": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
-      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "cryostat",
-      "name": "低温杜瓦瓶外壳",
-      "description": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
-      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "helium-tank",
-      "name": "液氦储箱",
-      "description": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "primary",
-      "name": "十二瓣钎焊的碳化硅主镜",
-      "description": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete",
-      "evidence": "公开结构"
-    },
-    {
-      "id": "secondary",
-      "name": "副镜与三支支撑杆",
-      "description": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
-      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+      "name": "八边形服务舱",
+      "description": "载荷常温电子学、控制与供电设备在平台内分区布置。顶端隔热板和支柱把平台与低温载荷隔开。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10",
       "evidence": "公开结构"
     },
     {
       "id": "sunshade",
-      "name": "固定遮阳板与太阳电池",
-      "description": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations",
+      "name": "固定遮阳屏上段",
+      "description": "上段不铺太阳电池，保护望远镜免受直射并减少热辐射。轮廓取自手册正交视图。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "solar",
+      "name": "下段太阳电池阵",
+      "description": "面向太阳并为整星供电，同时遮蔽低温容器。网格表示太阳电池分区，未逐片计数。",
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2007/09/Herschel_s_solar_array_and_sunshade",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "shade-frame",
+      "name": "遮阳屏支架",
+      "description": "两侧管梁把固定屏与平台、低温舱外结构相连。接头、折边和支杆尺寸按图概括。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=11",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "hifi-lo",
+      "name": "HIFI 外置本振",
+      "description": "七组本振组件各含两条倍频链，由舱壁上的七个窗口把本振信号送入低温端。",
+      "sourceUrl": "https://publications.lib.chalmers.se/records/fulltext/local_131353.pdf#page=2",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "cryostat",
+      "name": "真空容器与开口",
+      "description": "一侧辐射散热，朝向暖端的一侧有隔热包覆。科学观测时顶盖已打开，主镜后的会聚光束可以进入低温舱。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "shields",
+      "name": "三层蒸气冷却屏",
+      "description": "液氦蒸发后的冷气给仪器及屏层提供不同温级。套叠外形只表示热屏顺序与留空。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "helium-tank",
+      "name": "超流氦主箱",
+      "description": "主箱在光学台下方，标称容积 2367 L。底部另有发射前使用的辅助箱。模型按主箱标称容量约束示意轮廓，未表达剩余液量。",
+      "sourceUrl": "https://arxiv.org/pdf/1005.5331#page=2",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "primary",
+      "name": "连续抛物面主镜",
+      "description": "十二块碳化硅花瓣钎焊后整体磨制，镜面直径 3.5 m。中心开孔按早期接口表约束，允许回程光束穿过。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "rear-ribs",
+      "name": "主镜背筋与接缝",
+      "description": "移开背面包覆可看十二个扇区与加强筋。格筋简化了实物的轻量化结构，接缝止于镜面背后。",
+      "sourceUrl": "https://www.mersen.com/sites/default/files/files_imported/spie-2011-from-herschel-to-gaia-3-meter-class-sic-space-optics-boostec-mersen.pdf#page=5",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "mirror-blanket",
+      "name": "镜背隔热包覆",
+      "description": "总装照片中主镜背面有反光隔热材料。薄层分区按镜背轮廓布置，接缝与皱褶为示意。",
+      "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "secondary",
+      "name": "双曲面副镜与光阑",
+      "description": "副镜限制进入焦面的光束外径。中心小锥用来抑制探测器自身辐射反射回焦面。锥形尺寸为示意。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=8",
+      "evidence": "公开结构"
+    },
+    {
+      "id": "hexapod",
+      "name": "六杆支撑与双脚架",
+      "description": "六根碳化硅杆成对连接三个支点与副镜框架。主镜背后由三组钛合金双脚架连接低温容器。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7",
       "evidence": "公开结构"
     },
     {
       "id": "instruments",
-      "name": "PACS、SPIRE 与 HIFI 焦面组件",
-      "description": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
-      "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2",
+      "name": "低温光学台与 HIFI、PACS",
+      "description": "三台仪器共用低温光学台，HIFI 负责异频光谱。PACS 的两个测光通道按八块与两块子阵列示意。",
+      "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "spire",
+      "name": "SPIRE 焦面单元",
+      "description": "测光计与傅里叶变换光谱仪分居光学台两侧。绘出 250、500 μm 馈源及两组光谱仪阵列，内部光学件与模块位置示意。",
+      "sourceUrl": "https://arxiv.org/pdf/1005.5123#page=2",
+      "evidence": "工程示意"
+    },
+    {
+      "id": "pmw",
+      "name": "350 μm 测光阵列",
+      "description": "SPIRE 的中波阵列有 88 个测光通道，七列分别含 13、12、13、12、13、12、13 个前端馈源。口径与安装细节按照片示意。",
+      "sourceUrl": "https://arxiv.org/pdf/1005.5123#page=3",
       "evidence": "公开结构"
     }
   ]

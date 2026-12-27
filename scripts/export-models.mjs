@@ -1,7 +1,7 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {loadTypeScript} from './load-typescript.mjs';
 import {modelThumbnail} from './model-thumbnail.mjs';
 import {writeScienceFlightPortrait} from './science-flight-portrait.mjs';
 import sharp from 'sharp';
@@ -18,7 +18,6 @@ for(let i=0;i<args.length;i+=2){
 // The exporter only needs Blob -> ArrayBuffer here; no images or browser API.
 globalThis.FileReader=class{result=null;onloadend=null;onerror=null;readAsArrayBuffer(blob){blob.arrayBuffer().then(b=>{this.result=b;this.onloadend?.({target:this});}).catch(e=>this.onerror?.(e));}readAsDataURL(blob){blob.arrayBuffer().then(b=>{this.result=`data:${blob.type};base64,${Buffer.from(b).toString('base64')}`;this.onloadend?.({target:this});});}};
 {
- const {buildVehicleModel}=loadTypeScript(path.join(root,'src','modelGeometry.ts'));
  const vehicles=JSON.parse(await readFile(path.join(root,'research','vehicles.json'),'utf8')).filter(v=>v.model);
  const batch=requestedIds.size?vehicles.filter(v=>requestedIds.has(v.id)):vehicles;
  if(!batch.length || (requestedIds.size && batch.length!==requestedIds.size))throw Error('No matching vehicle model for one or more requested IDs');

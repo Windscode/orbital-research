@@ -1,3 +1,5 @@
+import {mirRemoved} from './crew/mirConfiguration'
+
 export type Configuration = {
   key:string
   label:string
@@ -14,6 +16,19 @@ export const mpoParts=['body','mpo-solar','radiator','antenna','mpo-mag','scienc
 export const wentian=['wentian','wt-airlock','wt-resource','wt-solar','wt-arm']
 export const mengtian=['mengtian','mt-airlock','mt-platform','mt-resource','mt-solar']
 export const flightConfigurations:Record<string, RecordSet>={
+  soyuz:{
+    modes:[
+      {key:'approach',label:'三舱在轨',caption:'2021 年 4 月 9 日，联盟 MS-18 接近国际空间站。顶端是主动对接探杆，中段是返回舱，下端为仪器推进舱。',removed:[]},
+      {key:'descent-module',label:'只看返回舱',caption:'从在轨模型隔离中舱，潜望镜和保温罩仍按接近时显示。真实返回还涉及分舱、抛罩与开伞等动作。',removed:['body','docking','kurs','service','solar','propulsion','dpo']},
+    ],reading:['对照 MS-18 接近照片','https://www.nasa.gov/image-article/soyuz-ms-18-crew-ship-approaches-space-station/']
+  },
+  mir:{
+    modes:[
+      {key:'handover',label:'8 月 19 日交接',caption:'1996 年 8 月 19 日，联盟 TM-24 接上前端，TM-23 仍在量子一号后方。两船同时停靠至 9 月 2 日。',removed:mirRemoved('handover')},
+      {key:'tm23',label:'8 月 18 日',caption:'进步 M-32 离开前端进入等待轨道。此时只有 TM-23 接在量子一号的后端。',removed:mirRemoved('tm23')},
+      {key:'tm24',label:'9 月 2 日',caption:'TM-23 携三名乘员离开，留下前端的 TM-24。第二天，进步 M-32 从等待轨道返回，停靠后端。',removed:mirRemoved('tm24')},
+    ],reading:['对照 NASA 构型图','https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=57']
+  },
   'dragon-2':{
     modes:[
       {key:'approach',label:'接近空间站',caption:'Crew-13 · 2026.10.01。鼻锥打开，对接环、导航设备与前端 Draco 露出。开角按照片示意。',noseDegrees:105,removed:[]},

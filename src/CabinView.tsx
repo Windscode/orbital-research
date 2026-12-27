@@ -1,20 +1,32 @@
 import { useRef } from 'react'
 import { ArrowLeft, Camera, Move } from 'lucide-react'
-import { turnCabin, type CabinPose } from './cabinPath'
+import {
+  seatTargets,
+  lookAtSeatTarget,
+  aimedTarget,
+  changeSeat,
+  turnCabin,
+  type CabinPose,
+} from './cabinPath'
 import './cabin.css'
 
 interface Props {
+  seated?: boolean
   pose: CabinPose
   change: (value: CabinPose) => void
 }
-export function CabinLook({ pose, change }: Props) {
+export function CabinLook({ pose, change, seated }: Props) {
   const drag = useRef<{ x: number; y: number; pose: CabinPose } | null>(null)
   return (
     <div
       className="cabin-look"
       tabIndex={0}
       role="group"
-      aria-label="舱内视场。拖动或使用方向键环顾，按 Home 看向后舱。"
+      aria-label={
+        seated
+          ? '乘员视角。拖动或使用方向键环顾，按 Home 看向控制台。'
+          : '舱内视场。拖动或使用方向键环顾，按 Home 看向后舱。'
+      }
       onPointerDown={(e) => {
         if (!e.isPrimary || e.button !== 0) return
         e.currentTarget.setPointerCapture(e.pointerId)
@@ -42,12 +54,18 @@ export function CabinLook({ pose, change }: Props) {
         e.preventDefault()
         change(
           e.key === 'Home'
-            ? { ...pose, yaw: 0, pitch: 0 }
+            ? seated
+              ? lookAtSeatTarget(pose.depth, '仪表板')
+              : { ...pose, yaw: 0, pitch: 0 }
             : turnCabin(pose, pose.yaw + yaw, pose.pitch + pitch),
         )
       }}
     >
-      <span>舱内布局示意</span>
+      <span>
+        {seated
+          ? ['左席', '中席', '右席'][pose.depth / 50] + ' · 示意视点'
+          : '舱内布局示意'}
+      </span>
       <span>
         <Move size={13} />
         拖动或按方向键环顾
@@ -60,7 +78,53 @@ export function CabinControls({
   change,
   exit,
   save,
+  seated,
 }: { exit: () => void; save: () => void } & Props) {
+  if (seated) {
+    const target = aimedTarget(pose)
+    return (
+      <div className="cabin-track cabin-seated">
+        <div role="group" aria-label="乘员观察方向">
+          {seatTargets.slice(0, 4).map((name) => (
+            <button
+              key={name}
+              aria-pressed={target === name}
+              onClick={() => change(lookAtSeatTarget(pose.depth, name))}
+            >
+              {name}
+            </button>
+          ))}
+          <button onClick={exit}>
+            <ArrowLeft size={15} />
+            返回舱外
+          </button>
+          <button aria-label="保存舱内视图" onClick={save}>
+            <Camera size={16} />
+          </button>
+        </div>
+        <div role="group" aria-label="选择观察座位">
+          {['左席', '中席', '右席'].map((name, i) => (
+            <button
+              key={name}
+              aria-pressed={pose.depth === 50 * i}
+              onClick={() => change(changeSeat(pose, 50 * i))}
+            >
+              {name}
+            </button>
+          ))}
+          <button
+            aria-pressed={target === '潜望镜'}
+            onClick={() => change(lookAtSeatTarget(pose.depth, '潜望镜'))}
+          >
+            看潜望镜
+          </button>
+        </div>
+        <p>
+          视点随座位切换。座椅、眼位和面板按公开照片估计，屏幕未载入飞行数据。
+        </p>
+      </div>
+    )
+  }
   return (
     <div className="cabin-track">
       <div role="group" aria-label="舱内朝向">

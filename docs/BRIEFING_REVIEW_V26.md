@@ -369,9 +369,9 @@ ESA 11 月 25 日图注核到 9 日拍摄、两帧相隔 11 s。巡航机动累�
 
 ### 43　嫦娥六号 NILS 的月面负离子计数怎样读
 
-`[change6-nils-ions]`　发布 2025-06-10　事件 2024-06-02　核查 2026-12-02
+`[change6-nils-ions]`　发布 2025-06-10　事件 2024-06-02　时间线核查 2026-12-02　时长补核 2026-12-27
 
-用大学仓储原文图 3、方法和 Crossref 上线日核对 H⁻ 反散射产额及 O⁻ 上限。重读 v3 的矩阵、README 与压缩包内 loader.py。
+用大学仓储原文图 3、方法和 Crossref 上线日核对 H⁻ 反散射产额及 O⁻ 上限。重读 v3 的矩阵、README 与处理软件。README 的 172 次扫描和 43.3 秒用于描述合并计数。decompose_mass_spectrum.py 取平均 171 次，counts_to_physical.py 与 get_fluxes.py 按每个方向每档 31.25 毫秒和八个方向的几何因子之和换算。两种口径分列，避免重复乘入方向数。
 
 [Wieser 等 · 月表负离子测量论文](https://www.nature.com/articles/s43247-025-02399-7) · [瑞典国家数据服务 · 第三版目录、版本历史与许可](https://researchdata.se/en/catalogue/dataset/2024-442/3) · [NILS · 48 × 64 原始符合计数矩阵](https://api.researchdata.se/dataset/2024-442/3/file/data/nils_exm_matrix_surface.csv) · [Wieser 与 Zhang · 第三版文件说明](https://api.researchdata.se/dataset/2024-442/3/file/documentation/README.txt) · [NILS · 第三版 Python 处理程序与标定](https://api.researchdata.se/dataset/2024-442/3/file/documentation/nils_analysis.zip) · [瑞典空间物理研究所 · 仪器团队说明](https://www.irf.se/en/aktuellt/2025/06-30-svenskt-rymdinstrument-har-upptackt-ny-partikeltyp-pa-manen/) · [数据许可 · CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [DiVA 研究仓储 · Wieser 等论文全文，图 3 与表 1](https://www.diva-portal.org/smash/get/diva2:2041006/FULLTEXT01.pdf) · [Crossref · 论文 DOI 与在线出版记录](https://api.crossref.org/works/10.1038/s43247-025-02399-7)
 

@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -91,7 +92,6 @@ for (let n = 0; n < 155; n++) {
 for (const bin of spectrumBins)
   assert(Math.abs(bin.mean - s.average[bin.index]) < 0.00001);
 
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts');
 const voyager = (await json('research/vehicles.json')).find(
   (r) => r.id === 'voyager-1',
 );

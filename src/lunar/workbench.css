@@ -123,7 +123,7 @@
   .pass-workbench > header h2 {font-size:23px}
   .pass-export {gap:6px;width:100%}
   .pass-export > * {padding:7px 9px;font-size:13px;gap:5px;flex-grow:1;justify-content:center;white-space:nowrap}
-  .pass-instrument {margin-inline:calc(-1 * var(--edge));border-radius:0}
+  .pass-instrument {margin-inline:calc(-1 * var(--page-inset,0px));border-radius:0}
   .moon-view {padding:13px 16px 16px}
   .moon-view button {padding:6px 9px}
   .moon-view .lunar-disc {width:min(66vw,272px)}

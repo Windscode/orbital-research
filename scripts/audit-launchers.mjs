@@ -3,15 +3,14 @@
  * All published dimensions, variants and use of approximate values are documented
  * in docs/LAUNCHER_REVIEW_V26.md. glTF units describe the display scene.
  */
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { loadTypeScript } from './load-typescript.mjs'
 
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const argv = process.argv.slice(2)
 const models = argv.find(a => a.startsWith('--models='))?.slice(9) || 'public/models'
 const strict = argv.includes('--strict')

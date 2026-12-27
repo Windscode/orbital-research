@@ -1,9 +1,4 @@
 import * as THREE from 'three'
-import { dawn } from './asteroids/dawn'
-import { osiris } from './asteroids/osiris'
-import {lucy} from './lucyModel'
-import {insight} from './insightModel'
-import {juno} from './junoModel'
 import type { ModelBuilderContext, Point3 } from './modelTypes'
 
 type Context = ModelBuilderContext
@@ -137,7 +132,7 @@ function tube(
   }
 }
 
-function kepler(c: Context) {
+export function kepler(c: Context) {
   const bus = part(c, 'body', [0.6, -1.45, -0.25])
   c.mesh(bus, new THREE.CylinderGeometry(0.93, 0.81, 0.54, 8), foil, [0, -1.61, 0], true)
   c.mesh(bus, new THREE.CylinderGeometry(0.99, 0.99, 0.08, 8), pale, [0, -1.32, 0], true)
@@ -227,20 +222,4 @@ function kepler(c: Context) {
       0.012,
       pale,
     )
-}
-
-const missions: Record<string, (c: Context) => void> = {
-  'osiris-rex': osiris,
-  dawn,
-  juno,
-  kepler,
-  lucy,
-  insight,
-}
-
-export function buildScienceFlight(c: Context) {
-  const builder = missions[c.vehicle.id]
-  if (!builder) return false
-  builder(c)
-  return true
 }

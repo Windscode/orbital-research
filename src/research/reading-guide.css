@@ -14,6 +14,10 @@
   gap: 4px;
   position: sticky;
   top: 94px;
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 .ri-guides nav button {
   font-size: 15px;
@@ -172,6 +176,8 @@
   }
   .ri-guides nav {
     position: static;
+    max-height: none;
+    overflow: visible;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;

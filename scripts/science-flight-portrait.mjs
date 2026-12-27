@@ -1,47 +1,10 @@
 import * as THREE from 'three'
 import sharp from 'sharp'
 
-const viewpoints = {
-  'mercury': [2.09, 1.39, 2.79],
-  'gemini': [1.92, 1.59, 3.08],
-  'starliner': [-2.32, 1.68, 2.47],
-  'dragon-2': [2.816, 2.2, 0.97],
-  'orion': [-2.92, 2.16, 0.77],
-  'apollo-lm': [1.55, 1.15, 3.3],
-  euclid:[2.13,2.57,-3.8],
-  'space-shuttle':[2.60,2.30,2.18],
-  'apollo-csm':[-1.85,2.43,2.37],
-  jwst:[1.95,1.47,3.61],
-  hubble:[-2.28,2.75,2.87],
-  shenzhou:[1.34,2.12,3.51],
-  mro:[.84,1.87,2.27],
-  tianzhou:[1.67,2.1,4.6],'tiangong-2':[-1.85,2.65,4.6],
-  iss:[.72,1.32,3.32],
-  tiangong:[.65,2.9,2.2],
-  'tianwen-2':[1.86,1.99,2.26],
-  bepicolombo: [-2.2, -3.6, 2.5],
-  lro: [-1.36, 2.66, 2.08],
-  ladee: [1.15,.76,2.22],
-  'queqiao-2': [1.42,1.78,2.31],
-  odyssey: [1.94,1.21,2.91],
-  'lageos-1': [1.47,1.66,1.18],
-  'osiris-rex': [1.10, 2.70, -2.45],
-  dawn: [2.30, 2.50, -1.80],
-  juno: [0.55, 2.48, 1.55],
-  kepler: [1.12, 1.23, 2.54],
-  lucy: [.28,3.18,-1.79],
-  insight: [-.24,2.07,2.63],
-  cassini: [2.01, .95, 2.70],
-  'new-horizons': [2.765, 1.21, 1.66],
-  huygens: [1.62, 1.25, 2.22],
-  'mars-express': [1.04, -.965, -3.7],
-  'venus-express': [1.5, 1.65, 1.58],
-  rosetta: [1.83, 1.87, -1.65],
-  'voyager-1':[1.26,1.41,2.44],galileo:[-2.11,1.07,1.24],
-  gaia: [0.7, 1.65, 3.68],
-  planck: [0.7, 1.4, 2.43],
-  herschel: [1.6, 1.06, 2.05],
-}
+import { loadTypeScript } from './load-typescript.mjs'
+
+// Thumbnail and browser use the same vessel frame and viewing direction.
+const { exteriorViews: viewpoints } = loadTypeScript('src/modelViewpoints.ts')
 
 // Drawing from the exported mesh keeps the thumbnail, internal assemblies
 // and part picker in register. A depth buffer resolves PV cells above their
@@ -54,7 +17,17 @@ export async function writeScienceFlightPortrait(built, id, filename) {
   // Each MARSIS arm alone extends 20 m. Enlarge the bus separately.
   // Huygens, by contrast, completely conceals its landing module before entry.
   const detail = {
+    'viking-1-lander': {label:'VL1  /  STEREO   822 mm',groups:['cameras'],view:[-1.28,.48,3.75]},
+    'tianwen-1': {label:'TW-1   /   MOMAG',groups:['fluxgates'],view:[-.85,.23,3]},
+    'mir': {"label":"MIR   /   TM-24","groups":["docking","tm24"],"view":[2.33,-1.67,3.25]},
+    'herschel': {"label":"SPIRE   /   350 µm   ·   88","groups":["pmw"],"view":[0.56,0.73,3.65],"internal":true},
+    'planck': {"label":"RIMO   /   47 FEEDS","groups":["focal-plane","lfi"],"view":[0,-1.46,3.5]},
+    'soyuz': {"label":"MS-18   /   KURS","groups":["docking","kurs","body"],"view":[0.84,3.8,0.61]},
+    'vostok-1': {"label":"3KA   /   VZOR","groups":["crew","vzor","heatshield"],"view":[-1.55,1.09,2.38]},
     'mercury': {"label":"MA-6   /   RETROPACK","groups":["heatshield","propulsion"],"view":[0.27,-3.33,0.82]},
+    'change-6': {label:'NILS   /   127° ESA',groups:['nils-selector','nils-tof'],view:[3,.06,.13],internal:true},
+    iss: {label:'IDA 2   /   SOFT CAPTURE',groups:['docking'],view:[1.15,3.83,1.1],prefix:'IDA2-'},
+    'zhurong': {label:'NaTeCam   /   270 mm',groups:['instruments'],view:[.67,1.15,2.64]},
     juno: {label:'MWR   /   1.25-22 GHz',groups:['body','vault','hga','propulsion','mwr','junocam','optics','trackers','particles'],view:[.85,.47,2.9]},
     'gaia': {"label":"FOCAL PLANE   /   106 CCD","groups":["focal-plane"],"view":[0,0,3.5],"internal":true},
     'gemini': {"label":"GT VIII   /   ESP","groups":["service","eva","propulsion","oams-8"],"view":[0.64,-3.31,1.17]},
@@ -88,13 +61,13 @@ export async function writeScienceFlightPortrait(built, id, filename) {
   }[id]
   const output = sharp(image).resize(800, 640)
   if (detail) {
-    const meshes = built.meshes.filter((mesh) => detail.groups.includes(mesh.userData.partId) && !detail.omit?.includes(mesh.name))
+    const meshes = built.meshes.filter((mesh) => detail.groups.includes(mesh.userData.partId) && !detail.omit?.includes(mesh.name) && (!detail.prefix || mesh.name.startsWith(detail.prefix)))
     const closeup = await rasterPortrait(built, meshes, detail.view, 246, 138, detail.internal)
     const label = Buffer.from(
       `<svg width="248" height="163" xmlns="http://www.w3.org/2000/svg"><rect x=".5" y=".5" width="247" height="162" rx="2" fill="#101d2d" stroke="#5b6f79"/><path d="M11 143h13" stroke="#d8b57a"/><text x="31" y="148" fill="#d8c6ae" font-family="Consolas,monospace" font-size="13" letter-spacing=".9">${detail.label}</text></svg>`,
     )
-    const top=id==='bepicolombo'||id==='osiris-rex'||id==='cassini'?452:18
-    const left=id==='cassini'||id==='apollo-lm'||id==='new-horizons'||id==='orion'||id==='starliner'||id==='juno'?527:25
+    const top=id==='bepicolombo'||id==='osiris-rex'||id==='cassini'||id==='mir'?452:18
+    const left=id==='iss'?276:id==='cassini'||id==='apollo-lm'||id==='new-horizons'||id==='orion'||id==='starliner'||id==='vostok-1'||id==='juno'||id==='zhurong'?527:25
     output.composite([
       { input: label, left, top },
       { input: closeup, left:left+1, top: top+1 },

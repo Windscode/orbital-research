@@ -182,7 +182,7 @@
       "file": "/models/sputnik-1.glb",
       "preview": "/models/sputnik-1.webp",
       "record": "/models/sputnik-1.json",
-      "bytes": 1083424,
+      "bytes": 1083576,
       "groups": [
         "body",
         "antenna",
@@ -206,6 +206,10 @@
         {
           "title": "NASA · Sputnik 发射与电池寿命",
           "url": "https://www.nasa.gov/history/65-years-ago-sputnik-ushers-in-the-space-age/"
+        },
+        {
+          "title": "NASA SP-2008-4408 · Sputnik 发射器、传感器和天线",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4408pt1.pdf"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -217,7 +221,7 @@
       "file": "/models/explorer-1.glb",
       "preview": "/models/explorer-1.webp",
       "record": "/models/explorer-1.json",
-      "bytes": 176768,
+      "bytes": 177044,
       "groups": [
         "body",
         "antenna",
@@ -233,6 +237,14 @@
         {
           "title": "官方历史 / 结构补充 · Explorer 1 · 探险者一号",
           "url": "https://www.jpl.nasa.gov/missions/explorer-1/"
+        },
+        {
+          "title": "NSSDC 卫星实验数据目录 · 58-001A-01A",
+          "url": "https://ntrs.nasa.gov/api/citations/19750016139/downloads/19750016139.pdf"
+        },
+        {
+          "title": "爱荷华大学 · Van Allen 仪器与研究档案",
+          "url": "https://vanallen.physics.uiowa.edu/spaceflight-missions/explorer-1"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -244,13 +256,18 @@
       "file": "/models/vostok-1.glb",
       "preview": "/models/vostok-1.webp",
       "record": "/models/vostok-1.json",
-      "bytes": 523536,
+      "bytes": 3706820,
       "groups": [
-        "crew",
         "heatshield",
+        "crew",
+        "vzor",
+        "recovery",
+        "avionics",
         "service",
+        "tanks",
         "propulsion",
-        "avionics"
+        "attitude",
+        "antenna"
       ],
       "sources": [
         {
@@ -264,6 +281,30 @@
         {
           "title": "Technik Museum · Vostok 两舱结构",
           "url": "https://www.technik-museum.de/en/discover/exhibits/vostok-1-spaceship/"
+        },
+        {
+          "title": "NASA · 切尔托克《火箭与人》第三卷，东方一号实飞参数",
+          "url": "https://www.nasa.gov/wp-content/uploads/2015/04/636007main_RocketsPeopleVolume3-ebook.pdf"
+        },
+        {
+          "title": "Н. И. Игнатьев · «Дела восточные»，2006 年第 6 期，第 51–52 页",
+          "url": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+        },
+        {
+          "title": "克尔德什应用数学研究所 · 东方一号飞行轨迹重建，图 3",
+          "url": "https://www.keldysh.ru/papers/2025/prep2025_15.pdf"
+        },
+        {
+          "title": "NASA · TP-2006-213725 第一卷，东方号座舱照片 4",
+          "url": "https://ntrs.nasa.gov/api/citations/20060051629/downloads/20060051629.pdf"
+        },
+        {
+          "title": "波罗的海国立技术大学 · Zenit 系列教材 §2.5，同型 TDU-1 参考图",
+          "url": "https://library.voenmeh.ru/cnau/RjJ5Nw2R8VpGKCj.pdf"
+        },
+        {
+          "title": "3КА · 东方号系统配置图与说明",
+          "url": "https://osiktakan.ru/space_ap/vostok_3KA_comp-shem.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -588,14 +629,18 @@
       "file": "/models/soyuz.glb",
       "preview": "/models/soyuz.webp",
       "record": "/models/soyuz.json",
-      "bytes": 911168,
+      "bytes": 3225360,
       "groups": [
         "body",
-        "crew",
-        "service",
-        "solar",
         "docking",
-        "propulsion"
+        "kurs",
+        "crew",
+        "recovery",
+        "cabin",
+        "service",
+        "propulsion",
+        "dpo",
+        "solar"
       ],
       "sources": [
         {
@@ -605,6 +650,82 @@
         {
           "title": "官方历史 / 结构补充 · Soyuz · 联盟飞船",
           "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/PromISSe/Facts_about_the_Soyuz"
+        },
+        {
+          "title": "NASA · Expedition 74，Soyuz MS-29 发射与对接记录",
+          "url": "https://www.nasa.gov/mission/expedition-74/"
+        },
+        {
+          "title": "NASA / Roscosmos · 联盟 MS-18 接近国际空间站，ISS064-E-055954",
+          "url": "https://www.nasa.gov/image-article/soyuz-ms-18-crew-ship-approaches-space-station/"
+        },
+        {
+          "title": "NASA · 联盟 MS-16 离站，ISS064-E-000143",
+          "url": "https://www.nasa.gov/image-article/soyuz-ms-16-crew-ship-departs-space-station/"
+        },
+        {
+          "title": "NASA · 国际空间站伙伴飞船与联盟号分舱说明",
+          "url": "https://www.nasa.gov/international-partner-rockets-and-spacecraft/"
+        },
+        {
+          "title": "ESA · 联盟 TMA 舱段及座舱剖面，ESA-HSO-COU-035",
+          "url": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
+        },
+        {
+          "title": "Roscosmos · 联盟 MS 推进系统与两路 DPO，公开频道第 6646 条",
+          "url": "https://t.me/s/roscosmos_gk?before=6667"
+        },
+        {
+          "title": "N. Pillet · 联盟各型推进布局，图 3.2.6–3.2.9 与 6.1–6.2",
+          "url": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+        },
+        {
+          "title": "ESA · 帕尔米塔诺讲解联盟飞船从发射到对接",
+          "url": "https://blogs.esa.int/luca-parmitano/2019/07/20/from-launch-to-docking/"
+        },
+        {
+          "title": "NASA · 联盟 MS-29 抵达及“码头”节点舱对接记录",
+          "url": "https://www.nasa.gov/news-release/nasa-astronaut-anil-menon-crewmates-arrive-at-space-station/"
+        },
+        {
+          "title": "NASA Johnson · 联盟 MS-19 离站，ISS067-E-000259",
+          "url": "https://www.flickr.com/photos/nasa2explore/51989284353/"
+        },
+        {
+          "title": "NASA · 联盟 MS 首飞的交会和通信设备改动",
+          "url": "https://www.nasa.gov/blogs/spacestation/2016/07/05/crew-will-take-two-day-ride-on-upgraded-soyuz/"
+        },
+        {
+          "title": "NASA · 远征 16 号任务手册，联盟 TMA 软着陆系统",
+          "url": "https://www.nasa.gov/wp-content/uploads/2023/06/expedition16-presskit.pdf"
+        },
+        {
+          "title": "英国国家航天中心 · 1991 年 Kazbek-U 座椅和定制衬垫",
+          "url": "https://www.spacecentre.co.uk/collections/categories/space-oddities/kazbek-u-shock-absorbing-couch/"
+        },
+        {
+          "title": "ESA · 从舱口观察联盟 TMA 训练舱",
+          "url": "https://www.esa.int/media/interior-of-a-soyuz-tma-simulator-en-58273"
+        },
+        {
+          "title": "NASA RP-1357 · 早期联盟号试飞及首次载人发射，§1.3.3",
+          "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=25"
+        },
+        {
+          "title": "NASA · 2021 年 9 月 28 日，MS-18 离开晨曦号",
+          "url": "https://www.nasa.gov/blogs/spacestation/2021/09/28/soyuz-crew-ship-undocks-to-begin-port-relocation/"
+        },
+        {
+          "title": "NASA · 同日 MS-18 转泊科学号",
+          "url": "https://www.nasa.gov/blogs/spacestation/2021/09/28/soyuz-crew-ship-docks-to-new-science-module-port/"
+        },
+        {
+          "title": "NASA · 2021 年 10 月 17 日，MS-18 返回与着陆",
+          "url": "https://www.nasa.gov/blogs/spacestation/2021/10/17/russian-station-veteran-filmmakers-back-on-earth/"
+        },
+        {
+          "title": "ESA · 蒂姆·皮克讲解离轨制动与分舱，第 36 问",
+          "url": "https://blogs.esa.int/tim-peake/2016/03/27/frequently-asked-questions/index.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -681,14 +802,22 @@
       "file": "/models/mir.glb",
       "preview": "/models/mir.webp",
       "record": "/models/mir.json",
-      "bytes": 546216,
+      "bytes": 8086292,
       "groups": [
         "body",
         "docking",
-        "instruments",
         "solar",
+        "crew",
+        "kvant",
         "propulsion",
-        "crew"
+        "mcsa",
+        "kvant-2",
+        "spektr",
+        "instruments",
+        "kristall",
+        "shuttle-dock",
+        "tm23",
+        "tm24"
       ],
       "sources": [
         {
@@ -706,6 +835,78 @@
         {
           "title": "ESA · Mir 事实与历史",
           "url": "https://www.esa.int/About_Us/Corporate_news/Mir_FAQs_-_Facts_and_history"
+        },
+        {
+          "title": "NASA · 20 Years Ago: Space Station Mir Reenters Earth’s Atmosphere",
+          "url": "https://www.nasa.gov/history/20-years-ago-space-station-mir-reenters-earths-atmosphere/"
+        },
+        {
+          "title": "NASA TP-1998-208920 · 和平号第 21、22 批乘组交接，第 49–50 页",
+          "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=57"
+        },
+        {
+          "title": "NASA RP-1357 · 和平号核心舱参数与原始布局，图 2-11、2-12",
+          "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=119"
+        },
+        {
+          "title": "NASA RP-1357 · 量子、量子二号和晶体号，§3.5–3.7",
+          "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=177"
+        },
+        {
+          "title": "NASA RP-1357 · 联盟 TM 参数及构型，图 1-30",
+          "url": "https://ntrs.nasa.gov/api/citations/19950016829/downloads/19950016829.pdf#page=68"
+        },
+        {
+          "title": "NASA TM-107502 · 和平号坐标系、美俄合作翼、两批电缆与发电分组",
+          "url": "https://ntrs.nasa.gov/api/citations/19970025215/downloads/19970025215.pdf#page=4"
+        },
+        {
+          "title": "NASA SP-4225 · 和平号各舱照片、压力舱与生活设施，第 166–172 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=178"
+        },
+        {
+          "title": "NASA · Walking to Olympus，1991 年 7 月 27 日安装 Sofora，EVA 96",
+          "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=95"
+        },
+        {
+          "title": "NASA · Walking to Olympus，1995 年 5 月 22 日晶体号收拢 13 个翼段，EVA 128",
+          "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=120"
+        },
+        {
+          "title": "NASA · Walking to Olympus，1996 年 6 月与 12 月桁架和电缆，EVA 146、147",
+          "url": "https://ntrs.nasa.gov/api/citations/19980004606/downloads/19980004606.pdf#page=131"
+        },
+        {
+          "title": "NASA TP-1998-208920 · 光谱号四翼及分舱，图 4",
+          "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=22"
+        },
+        {
+          "title": "NASA TP-1998-208920 · 自然号装载及 Travers 天线，图 11",
+          "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=50"
+        },
+        {
+          "title": "NASA TP-1998-208920 · STS-74 送达的对接舱和两个翼箱，图 9",
+          "url": "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=38"
+        },
+        {
+          "title": "NASA · STS-79 拍摄的联盟飞船、量子二号及晶体号局部展开翼",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/sts79/photo/sts-79-photo-8.htm"
+        },
+        {
+          "title": "NASA · STS-79 拍摄的自然号 Travers 天线",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/mir/photo/mir-photo-1.htm"
+        },
+        {
+          "title": "N. Pillet · 联盟 TM 和 MS 推进系统及姿控喷口构型对照",
+          "url": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+        },
+        {
+          "title": "ESA Bulletin 116 · 欧洲载人飞行任务表，第 24 项",
+          "url": "https://www.esa.int/esapub/bulletin/bullet116/chapter2_bul116.pdf#page=5"
+        },
+        {
+          "title": "ESA · 仙后座任务与和平号交接的六名航天员",
+          "url": "https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/cassiopee"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -717,7 +918,7 @@
       "file": "/models/iss.glb",
       "preview": "/models/iss.webp",
       "record": "/models/iss.json",
-      "bytes": 3087668,
+      "bytes": 3713812,
       "groups": [
         "body",
         "docking",
@@ -863,6 +1064,38 @@
         {
           "title": "NASA · 运行手册，为什么没有 P2 和 S2",
           "url": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=77"
+        },
+        {
+          "title": "NASA · 2010 参考手册第 62 页，三座加压转接段的尺寸",
+          "url": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=64"
+        },
+        {
+          "title": "NASA JSC 65795 H 版 · 图 4.2.1-1、-2，国际对接适配器的端面间距与包络",
+          "url": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=87"
+        },
+        {
+          "title": "NASA JSC 65795 H 版 · 固定软捕获环与三片导瓣，第 70–76 页",
+          "url": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=96"
+        },
+        {
+          "title": "ESA · 星辰号的锥套、对接面和 8 个锁钩",
+          "url": "https://www.esa.int/esapub/onstation/os7.pdf#page=12"
+        },
+        {
+          "title": "ESA · 2022 年在轨拍摄的 Prichal 与周边舱段",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2022/02/Prichal_module_over_Egypt_Red_Sea"
+        },
+        {
+          "title": "NASA · iROSA 安装支架和侧梁，设计图第 6–9 页",
+          "url": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=6"
+        },
+        {
+          "title": "NASA Glenn · 太阳翼电流串的失效与改接，SPW 2025 第 9–14 页",
+          "url": "https://ntrs.nasa.gov/api/citations/20250003637/downloads/SPW-2025-Revisiting_String_Failures.pdf#page=14"
+        },
+        {
+          "title": "NASA Glenn · 1B 通道改接前后的电流和电池串分布，SPW 2024 第 7、13 页",
+          "url": "https://ntrs.nasa.gov/citations/20240004278"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -1679,7 +1912,7 @@
       "file": "/models/parker-solar-probe.glb",
       "preview": "/models/parker-solar-probe.webp",
       "record": "/models/parker-solar-probe.json",
-      "bytes": 280736,
+      "bytes": 281208,
       "groups": [
         "heatshield",
         "body",
@@ -1696,6 +1929,18 @@
         {
           "title": "官方历史 / 结构补充 · Parker Solar Probe · 帕克太阳探测器",
           "url": "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+        },
+        {
+          "title": "WISPR 仪器组 · 产品级别、单位与近日飞行说明",
+          "url": "https://wispr.nrl.navy.mil/wisprdata/"
+        },
+        {
+          "title": "WISPR 首次近日飞行 · L2 V3 FITS 样本",
+          "url": "https://wispr.nrl.navy.mil/data/rel/fits/L2/20181101/psp_L2_wispr_20181101T000030_V3_2222.fits"
+        },
+        {
+          "title": "NASA · Parker Solar Probe Marks 30th Solar Encounter",
+          "url": "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -1939,7 +2184,7 @@
       "file": "/models/juice.glb",
       "preview": "/models/juice.webp",
       "record": "/models/juice.json",
-      "bytes": 792260,
+      "bytes": 792468,
       "groups": [
         "body",
         "antenna",
@@ -1972,6 +2217,10 @@
         {
           "title": "ESA · Juice 磁强计臂展开与首批数据",
           "url": "https://www.esa.int/ESA_Multimedia/Images/2023/04/Juice_s_first_taste_of_science_from_space"
+        },
+        {
+          "title": "ESA · Successful Earth flyby improves Juice’s course to Jupiter",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/juice/successful-earth-flyby-improves-juice-s-course-to-jupiter"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -2723,14 +2972,25 @@
       "file": "/models/tianwen-1.glb",
       "preview": "/models/tianwen-1.webp",
       "record": "/models/tianwen-1.json",
-      "bytes": 844592,
+      "bytes": 3554788,
       "groups": [
         "body",
+        "separation",
         "solar",
         "antenna",
-        "instruments",
+        "relay",
         "propulsion",
-        "avionics"
+        "tank",
+        "avionics",
+        "instruments",
+        "moric",
+        "mms",
+        "hiric-fpa",
+        "mosir",
+        "momag",
+        "fluxgates",
+        "minpa",
+        "mepa"
       ],
       "sources": [
         {
@@ -2744,6 +3004,74 @@
         {
           "title": "CNSA · 天问一号多目标指向控制",
           "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
+        },
+        {
+          "title": "国家航天局 · 天问一号成功观测到星际天体的尘埃活动",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10749788/content.html"
+        },
+        {
+          "title": "朱新波等 · “天问一号”任务火星环绕器总体设计综述，图 2 及分系统说明",
+          "url": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+        },
+        {
+          "title": "Zou 等 · 天问一号科学目标与载荷，图 1、5 与表 3–9",
+          "url": "https://doi.org/10.1016/j.asr.2020.11.005"
+        },
+        {
+          "title": "国家航天局 · 我国首次火星探测任务着陆火星取得圆满成功",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6812001/content.html"
+        },
+        {
+          "title": "国家航天局 · “天问一号”为什么要进入“停泊轨道”？",
+          "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811408/content.html"
+        },
+        {
+          "title": "王民建等 · “天问一号”环绕器测控数传通信系统设计与验证",
+          "url": "https://jdse.bit.edu.cn/sktcxb/cn/article/id/38ee6c26-c603-4be9-88b5-dda6bc618327"
+        },
+        {
+          "title": "上海市科委转载 · 2021 年 11 月进入遥感使命轨道",
+          "url": "https://stcsm.sh.gov.cn/xwzx/kjzl/20211109/7069e443a2024f14a97f284ca5207b97.html"
+        },
+        {
+          "title": "国家航天局 · 天问一号探测器传回最新图像，图一、图二",
+          "url": "https://www.cnsa.gov.cn/n6759533/c6813038/content.html"
+        },
+        {
+          "title": "国家航天局 · “太空多面手”火星环绕器是怎样炼成的",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html"
+        },
+        {
+          "title": "中国网 · 航天科技集团六院交付的环绕器与着陆巡视器发动机清单",
+          "url": "https://guoqing.china.com.cn/2020-07/23/content_76304849.htm"
+        },
+        {
+          "title": "中科院长春光机所 · 高分辨率相机的离轴光学与两种探测器",
+          "url": "https://ciomp.cas.cn/yw/202007/t20200723_7932296.html"
+        },
+        {
+          "title": "HiRIC 研制团队 · 高分辨率相机指标与性能测试，表 1",
+          "url": "https://doi.org/10.1007/s11214-021-00844-5"
+        },
+        {
+          "title": "Li 等 · HiRIC 精密地形制图，图 2 及表 I",
+          "url": "https://doi.org/10.1109/TGRS.2022.3194081"
+        },
+        {
+          "title": "MOSIR 团队 · 飞行测高验证及交叉偶极天线，图 2",
+          "url": "https://doi.org/10.3390/rs13245049"
+        },
+        {
+          "title": "Chen 等 · MOMAG 伸杆的设计、试验与在轨展开，图 1、5、16 及表 1",
+          "url": "https://doi.org/10.52396/JUSTC-2022-0001"
+        },
+        {
+          "title": "Liu 等 · 天问一号火星磁强计，图 2",
+          "url": "https://doi.org/10.26464/epp2020058"
+        },
+        {
+          "title": "Lin 等 · 天问一号与 MAVEN 联合观测火星感应磁层，图 1、2 及源数据",
+          "url": "https://doi.org/10.1038/s41467-026-76861-1"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -2755,14 +3083,22 @@
       "file": "/models/zhurong.glb",
       "preview": "/models/zhurong.webp",
       "record": "/models/zhurong.json",
-      "bytes": 690816,
+      "bytes": 3662668,
       "groups": [
         "body",
         "wheels",
+        "suspension",
         "solar",
+        "thermal",
+        "antenna",
+        "roper",
+        "roper-high",
         "frame",
         "instruments",
-        "antenna"
+        "romag",
+        "weather",
+        "marscode",
+        "standard"
       ],
       "sources": [
         {
@@ -2780,6 +3116,70 @@
         {
           "title": "中国航天科技集团 · 祝融号四展太阳翼与集热器",
           "url": "https://www.spacechina.com/n25/n2014789/n2014809/c3255819/content.html"
+        },
+        {
+          "title": "国家航天局、中国科学院 · 联合发布中国首次火星探测火星全球影像图",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10010282/n10010308/c10015468/content.html"
+        },
+        {
+          "title": "香港太空馆 · 祝融探火，展开构型与整车尺度",
+          "url": "https://hk.space.museum/tc/web/spm/exhibitions/permanent-exhibition/zhurongroverad.html"
+        },
+        {
+          "title": "曹洪涛等 · 祝融号火星车前进越障性能试验与分析",
+          "url": "https://doi.org/10.3901/JME.2023.18.294"
+        },
+        {
+          "title": "机器人 · 火星车沉陷机理与脱困策略研究，主动悬架机构",
+          "url": "https://html.rhhz.net/jqr/html/20220102.htm"
+        },
+        {
+          "title": "中国科学 · 祝融号火星车热控系统设计与验证",
+          "url": "https://doi.org/10.1360/SST-2021-0490"
+        },
+        {
+          "title": "陈建新等 · 祝融号火星车自主环境感知与避障技术",
+          "url": "https://doi.org/10.1360/SST-2022-0045"
+        },
+        {
+          "title": "Nature Astronomy · 着陆区地貌与六种载荷的科学任务",
+          "url": "https://doi.org/10.1038/s41550-021-01519-5"
+        },
+        {
+          "title": "Nature Astronomy · 祝融号火星地表磁场测量",
+          "url": "https://doi.org/10.1038/s41550-023-02008-7"
+        },
+        {
+          "title": "红外与毫米波学报 · 月球及火星探测任务中光谱技术研究与应用",
+          "url": "https://journal.sitp.ac.cn/hwyhmb/hwyhmbcn/article/html/2021391?st=article_issue"
+        },
+        {
+          "title": "National Science Review · 着陆区表面成分与气象原位分析",
+          "url": "https://doi.org/10.1093/nsr/nwad056"
+        },
+        {
+          "title": "Remote Sensing · MarSCoDe 激光诱导击穿光谱的波长标定",
+          "url": "https://www.mdpi.com/2072-4292/15/6/1494"
+        },
+        {
+          "title": "Remote Sensing · 天问一号火星车雷达数据预处理与信号分析",
+          "url": "https://www.mdpi.com/2072-4292/15/4/966"
+        },
+        {
+          "title": "National Science Review · 高频雷达多极化观测，方法节给出天线高度",
+          "url": "https://doi.org/10.1093/nsr/nwaf505"
+        },
+        {
+          "title": "Scientific Data · 祝融号低频雷达资料处理与特性，图 2 与图 5",
+          "url": "https://doi.org/10.1038/s41597-026-07034-4"
+        },
+        {
+          "title": "Li、Xu · RoPeR_CH1 Codes v1，109 组 2C 雷达资料与相机标签",
+          "url": "https://doi.org/10.6084/m9.figshare.29946872.v1"
+        },
+        {
+          "title": "Zenodo · 祝融号着陆区厘米级岩石三维形态研究数据",
+          "url": "https://doi.org/10.5281/zenodo.7620416"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -2819,7 +3219,7 @@
       "file": "/models/change-5.glb",
       "preview": "/models/change-5.webp",
       "record": "/models/change-5.json",
-      "bytes": 439408,
+      "bytes": 439740,
       "groups": [
         "body",
         "legs",
@@ -2865,6 +3265,14 @@
         {
           "title": "Zhang et al. · 论文配套数据 v1, Zenodo 17529967（2025-11-05）",
           "url": "https://zenodo.org/records/17529967"
+        },
+        {
+          "title": "国家航天局 · 嫦娥五号探测器实施动力下降并成功着陆",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6810683/content.html"
+        },
+        {
+          "title": "国家航天局 · 嫦娥五号任务月球样品交接仪式在京举行",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810939/content.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -2876,27 +3284,38 @@
       "file": "/models/change-6.glb",
       "preview": "/models/change-6.webp",
       "record": "/models/change-6.json",
-      "bytes": 495336,
+      "bytes": 4800524,
       "groups": [
         "body",
+        "propulsion",
         "legs",
-        "instruments",
         "solar",
         "stage-2",
         "docking",
-        "antenna"
+        "antenna",
+        "instruments",
+        "drill",
+        "drill-core",
+        "lrpr",
+        "pcam",
+        "minerals",
+        "inrri",
+        "dorn",
+        "nils",
+        "nils-selector",
+        "nils-tof"
       ],
       "sources": [
         {
-          "title": "官方任务 / 技术资料 · 嫦娥六号",
+          "title": "国家航天局 · 嫦娥六号返回器着陆与任务回顾",
           "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
         },
         {
-          "title": "官方历史 / 结构补充 · 嫦娥六号",
+          "title": "国家航天局 · 交接月球背面样品 1935.3 克",
           "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10567320/content.html"
         },
         {
-          "title": "官方历史 / 结构补充 · 嫦娥六号",
+          "title": "国家航天局 · 轨道器测控数传与工程图像",
           "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10569593/content.html"
         },
         {
@@ -2906,6 +3325,74 @@
         {
           "title": "中国科学院 · 嫦娥六号继承载荷与国际载荷",
           "url": "https://www.cas.cn/cm/202406/t20240603_5016504.shtml"
+        },
+        {
+          "title": "国家航天局 · 嫦娥六号着陆月背南极–艾特肯盆地",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
+        },
+        {
+          "title": "国家航天局 · 着陆缓冲、太阳翼和定向天线展开",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
+        },
+        {
+          "title": "国家航天局 · 钻取、表取与密封封装",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545860/content.html"
+        },
+        {
+          "title": "国家航天局 · 3000 N 发动机与月背起飞",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10543020/content.html"
+        },
+        {
+          "title": "国家航天局 · 月轨交会、三套抱爪与三根连杆",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10546600/content.html"
+        },
+        {
+          "title": "辽宁省政府 · 中科院金属所研制的钻具结构",
+          "url": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+        },
+        {
+          "title": "中国数字科技馆 · 四自由度机械臂与甲乙两种采样器",
+          "url": "https://www.cdstm.cn/gallery/zhuanti/rd/art/2024/art_c3c82f07f2094ba78cd9c918d194e22d.html"
+        },
+        {
+          "title": "Canu-Blot 等 · NILS 仪器结构、坐标与实验室标定，图 4、6–8",
+          "url": "https://doi.org/10.1007/s11214-025-01162-w"
+        },
+        {
+          "title": "Wieser 等 · 嫦娥六号测得的月表负离子，图 2、5–6",
+          "url": "https://doi.org/10.1038/s43247-025-02399-7"
+        },
+        {
+          "title": "瑞典研究数据门户 · NILS 月面方向能量与质量矩阵，第 3 版",
+          "url": "https://researchdata.se/en/catalogue/dataset/2024-442/3"
+        },
+        {
+          "title": "Yan 等 · 表 2，着陆相机和全景相机参数",
+          "url": "https://doi.org/10.1038/s41467-025-59443-5"
+        },
+        {
+          "title": "中科院上海技术物理所 · 月球矿物光谱分析仪与两种探测模式",
+          "url": "https://sitp.cas.cn/xwzx/kydt/202406/t20240605_7184636.html"
+        },
+        {
+          "title": "Communications Earth & Environment · 嫦娥六号月壤雷达观测",
+          "url": "https://doi.org/10.1038/s43247-025-02631-4"
+        },
+        {
+          "title": "Remote Sensing · 嫦娥五号 LRPR 的非等间距天线布局，图 2",
+          "url": "https://www.mdpi.com/2072-4292/14/14/3378"
+        },
+        {
+          "title": "法国国家空间研究中心 · DORN 双层硅探测器",
+          "url": "https://cnes.fr/projets/dorn/instruments"
+        },
+        {
+          "title": "IN2P3 · DORN 研制期外形与远近两组视场，第 17–21 页",
+          "url": "https://indico.in2p3.fr/event/29399/contributions/125045/attachments/79234/115893/DORN_Reseau_IN2P3_Juillet_2023.pdf#page=18"
+        },
+        {
+          "title": "Wang 等 · INRRI 光学结构、遮挡分析与首次在轨测距",
+          "url": "https://doi.org/10.34133/space.0301"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -2957,7 +3444,7 @@
       "file": "/models/hayabusa2.glb",
       "preview": "/models/hayabusa2.webp",
       "record": "/models/hayabusa2.json",
-      "bytes": 605600,
+      "bytes": 606320,
       "groups": [
         "body",
         "solar",
@@ -2982,6 +3469,22 @@
         {
           "title": "JAXA · Hayabusa2 结构标注图",
           "url": "https://www.isas.jaxa.jp/visit/pdf/en/Hayabusa2_1_2.pdf"
+        },
+        {
+          "title": "JAXA DARTS · ONC 成像资料级别与单位",
+          "url": "https://data.darts.isas.jaxa.jp/pub/hayabusa2/onc_bundle/browse/index.html.en"
+        },
+        {
+          "title": "JAXA · 2018-06-05 接近龙宫的 W1 相机 PDS4 标签",
+          "url": "https://data.darts.isas.jaxa.jp/pub/pds4/data/hyb2/hyb2_onc/data_iof/approach/20180605/hyb2_onc_20180605_094045_w1f_l2d.xml"
+        },
+        {
+          "title": "JAXA · Asteroid Torifune flyby results，7 月 6 日速报",
+          "url": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20260706_rev_en.pdf#page=3"
+        },
+        {
+          "title": "JAXA ISAS · Threading the needle，隼鸟二号飞掠复盘",
+          "url": "https://cosmos.isas.jaxa.jp/threading-the-needle-the-team-that-turned-hayabusa2-into-a-record-breaking-flyby-spacecraft/"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -2993,7 +3496,7 @@
       "file": "/models/slim.glb",
       "preview": "/models/slim.webp",
       "record": "/models/slim.json",
-      "bytes": 318796,
+      "bytes": 318960,
       "groups": [
         "body",
         "legs",
@@ -3026,6 +3529,10 @@
         {
           "title": "JAXA DARTS · SLIM 任务资料",
           "url": "https://darts.isas.jaxa.jp/en/missions/slim"
+        },
+        {
+          "title": "JAXA · SLIM 着陆结果，推定接地点示意",
+          "url": "https://www.jaxa.jp/projects/files/youtube/ml_slim_lev1_lev2/jaxa_doc01_20240125-a.pdf#page=16"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -3101,7 +3608,7 @@
       "file": "/models/chandrayaan-3.glb",
       "preview": "/models/chandrayaan-3.webp",
       "record": "/models/chandrayaan-3.json",
-      "bytes": 594048,
+      "bytes": 594212,
       "groups": [
         "body",
         "legs",
@@ -3126,6 +3633,10 @@
         {
           "title": "ISRO · Chandrayaan-3 结构、推进与载荷",
           "url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html"
+        },
+        {
+          "title": "ISRO · Chandrayaan-3 “Hop” Experiment Reveals Hidden Lunar Secrets",
+          "url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan_3Hop_Experiment_Reveals.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -3137,7 +3648,7 @@
       "file": "/models/mangalyaan.glb",
       "preview": "/models/mangalyaan.webp",
       "record": "/models/mangalyaan.json",
-      "bytes": 515560,
+      "bytes": 515768,
       "groups": [
         "body",
         "solar",
@@ -3154,6 +3665,10 @@
         {
           "title": "官方历史 / 结构补充 · Mars Orbiter Mission · Mangalyaan",
           "url": "https://www.issdc.gov.in/marsmission.html"
+        },
+        {
+          "title": "印度空间部 · 2022 年冬季议会答复，Mars Orbiter Mission",
+          "url": "https://www.isro.gov.in/media_isro/pdf/docs/UsefulLinks/ParliamentQuestions/Parliament_Winter_Session_2022.pdf#page=38"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -3165,7 +3680,7 @@
       "file": "/models/luna-9.glb",
       "preview": "/models/luna-9.webp",
       "record": "/models/luna-9.json",
-      "bytes": 145624,
+      "bytes": 145768,
       "groups": [
         "body",
         "frame",
@@ -3198,6 +3713,10 @@
         {
           "title": "NASA APOD · Luna 9 着陆与四瓣展开",
           "url": "https://apod.nasa.gov/apod/ap960825.html"
+        },
+        {
+          "title": "NASA · Beyond Earth，Luna 9，PDF 第 75 至 76 页",
+          "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -3294,7 +3813,7 @@
       "file": "/models/pioneer-10.glb",
       "preview": "/models/pioneer-10.webp",
       "record": "/models/pioneer-10.json",
-      "bytes": 197916,
+      "bytes": 198044,
       "groups": [
         "body",
         "antenna",
@@ -3336,6 +3855,10 @@
         {
           "title": "NASA NSSDCA历史目录 · Pioneer 10发射日期",
           "url": "https://ntrs.nasa.gov/api/citations/19900020099/downloads/19900020099.pdf"
+        },
+        {
+          "title": "NASA · Pioneer 10 Sends Last Signal",
+          "url": "https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -3423,7 +3946,7 @@
       "file": "/models/landsat-1.glb",
       "preview": "/models/landsat-1.webp",
       "record": "/models/landsat-1.json",
-      "bytes": 420752,
+      "bytes": 421096,
       "groups": [
         "body",
         "solar",
@@ -3449,6 +3972,14 @@
         {
           "title": "USGS · MSS Collection 2 Level-1",
           "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-landsat-archives-landsat-1-5-multispectral-scanner"
+        },
+        {
+          "title": "USGS LandsatLook · 达拉斯区域当日 MSS 目录记录",
+          "url": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l1/items/LM01_L1TP_028037_19720725_20200909_02_T2"
+        },
+        {
+          "title": "USGS · 达拉斯早期 MSS 假彩色影像及图例",
+          "url": "https://www.usgs.gov/media/images/landsat-1-first-light-image-over-dallas-texas"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -3460,19 +3991,24 @@
       "file": "/models/viking-1-lander.glb",
       "preview": "/models/viking-1-lander.webp",
       "record": "/models/viking-1-lander.json",
-      "bytes": 602144,
+      "bytes": 2618244,
       "groups": [
         "body",
+        "frame",
+        "avionics",
         "legs",
         "footpads",
-        "service",
-        "cameras",
-        "instruments",
         "propulsion",
         "tank",
-        "avionics",
+        "radar",
+        "service",
+        "shields",
         "antenna",
-        "frame"
+        "instruments",
+        "cameras",
+        "weather",
+        "sampler",
+        "collector"
       ],
       "sources": [
         {
@@ -3518,6 +4054,110 @@
         {
           "title": "NASA · Viking Encounter Press Kit 飞前操作说明",
           "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf"
+        },
+        {
+          "title": "USGS PP 1389 · 图 1，甲板及着陆后构型",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=21"
+        },
+        {
+          "title": "USGS PP 1389 · 图 2，脚垫俯视和纵剖面",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=22"
+        },
+        {
+          "title": "USGS PP 1389 · 图 3，采样臂与三路样品入口",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=23"
+        },
+        {
+          "title": "USGS PP 1389 · 图 4，采集头、反铲和磁体",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=24"
+        },
+        {
+          "title": "USGS PP 1389 · 图 5，甲板坐标、双扫描仪和采样臂安装位置",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=31"
+        },
+        {
+          "title": "USGS PP 1389 · 图 16A，首幅 12A001/000 中的 3 号脚垫",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=45"
+        },
+        {
+          "title": "USGS PP 1389 · 第 41 页，双圈喷口的尺寸和安装角",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=56"
+        },
+        {
+          "title": "USGS PP 1389 · 第 138 页，采样臂正逆坐标变换",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=153"
+        },
+        {
+          "title": "USGS PP 1389 · 表 39 第 17 项，第 280 日采样过程",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=162"
+        },
+        {
+          "title": "USGS PP 1389 · 图 103，第 318 日影像中的采样沟",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=194"
+        },
+        {
+          "title": "USGS PP 1389 · 图 151 和式 23 至 27，着陆腿的几何关系",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=216"
+        },
+        {
+          "title": "USGS PP 1389 · 表 44，维京一号行程计读数和脚垫位移",
+          "url": "https://pubs.usgs.gov/pp/1389/report.pdf#page=221"
+        },
+        {
+          "title": "NASA · Viking Encounter Press Kit，第 94 页，平台侧梁和箱深",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97"
+        },
+        {
+          "title": "NASA · Viking Encounter Press Kit，第 97 页，下降、滚转和通信系统",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=100"
+        },
+        {
+          "title": "NASA · Viking Encounter Press Kit，第 98 页，高度计与着陆多普勒雷达",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=101"
+        },
+        {
+          "title": "NASA · Viking Encounter Press Kit，第 99 页，双电源与四只蓄电池",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=102"
+        },
+        {
+          "title": "JPL · 着陆装置飞行设计，图 8 英寸尺寸",
+          "url": "https://ntrs.nasa.gov/api/citations/19760021205/downloads/19760021205.pdf#page=11"
+        },
+        {
+          "title": "NASA Langley · 着陆动力学，图 3 支点位置的米制标注",
+          "url": "https://ntrs.nasa.gov/api/citations/19750023452/downloads/19750023452.pdf#page=31"
+        },
+        {
+          "title": "NASA · 维京号资料图 11，脚垫间距的约数",
+          "url": "https://ntrs.nasa.gov/api/citations/19750065009/downloads/19750065009.pdf#page=16"
+        },
+        {
+          "title": "Darnell 与 Wessel · 图 5 的 1975 基准方案，外设位置和贮箱内径",
+          "url": "https://ntrs.nasa.gov/api/citations/19740009428/downloads/19740009428.pdf#page=17"
+        },
+        {
+          "title": "NASA · Viking 1 Early Results，第 32 页的 3 号脚垫说明",
+          "url": "https://ntrs.nasa.gov/api/citations/19760021208/downloads/19760021208.pdf#page=37"
+        },
+        {
+          "title": "NASA · Viking 1 Early Results，第 50 页的风速探头原理",
+          "url": "https://ntrs.nasa.gov/api/citations/19760021208/downloads/19760021208.pdf#page=53"
+        },
+        {
+          "title": "NASA · 着陆相机剖面图 1，扫描镜、物镜和光敏阵列",
+          "url": "https://ntrs.nasa.gov/api/citations/19770004156/downloads/19770004156.pdf#page=24"
+        },
+        {
+          "title": "NASA / JPL D-20757 · 维京型 SNAP-19 与先驱者型外形对照",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/D-20757.pdf#page=25"
+        },
+        {
+          "title": "NASA PDS · Viking 1 气象传感器高度和支臂部署",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Amet.vl1&version=1.0"
+        },
+        {
+          "title": "PDS · GEOMINFO 视线与安装角修正",
+          "url": "https://pds-geosciences.wustl.edu/viking/vl1_vl2-m-lcs-2-edr-v1/vl_0001/geom/geominfo.htm"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -3728,7 +4368,7 @@
       "file": "/models/tess.glb",
       "preview": "/models/tess.webp",
       "record": "/models/tess.json",
-      "bytes": 192636,
+      "bytes": 192948,
       "groups": [
         "body",
         "solar",
@@ -3753,6 +4393,14 @@
         {
           "title": "NASA · 科学产品",
           "url": "https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html"
+        },
+        {
+          "title": "NASA HEASARC · TESS Telescope Information",
+          "url": "https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html"
+        },
+        {
+          "title": "NASA TESS Science Support Center · TESS reaches 1,000 confirmed exoplanets!",
+          "url": "https://heasarc.gsfc.nasa.gov/docs/tess/tess-reaches-1000-confirmed-exoplanets.html"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -4083,7 +4731,7 @@
       "file": "/models/kepler.glb",
       "preview": "/models/kepler.webp",
       "record": "/models/kepler.json",
-      "bytes": 348388,
+      "bytes": 348568,
       "groups": [
         "body",
         "baffle",
@@ -4128,6 +4776,10 @@
         {
           "title": "NASA · 对照用的原始三维外观模型",
           "url": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Kepler%20%28A%29"
+        },
+        {
+          "title": "NASA · Goodnight Kepler: Final Commands for Space Telescope",
+          "url": "https://science.nasa.gov/universe/exoplanets/goodnight-kepler-final-commands-for-space-telescope/"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -4809,15 +5461,20 @@
       "file": "/models/planck.glb",
       "preview": "/models/planck.webp",
       "record": "/models/planck.json",
-      "bytes": 793268,
+      "bytes": 2451704,
       "groups": [
         "bus",
+        "solar",
         "vg1",
         "vg2",
         "vg3",
+        "structure",
         "baffle",
-        "reflectors",
-        "focal-plane"
+        "primary",
+        "secondary",
+        "focal-plane",
+        "lfi",
+        "cryo"
       ],
       "sources": [
         {
@@ -4859,6 +5516,46 @@
         {
           "title": "ESA 原始三维外观 · 普朗克空间天文台",
           "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+        },
+        {
+          "title": "ESA · SCI-PT-IIDA-04624 第三版，图 4.4.1-1 与光机尺寸表",
+          "url": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
+        },
+        {
+          "title": "Tauber 等 · 表 1，主副镜面形与夹层厚度",
+          "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=4"
+        },
+        {
+          "title": "Tauber 等 · 附录 A 的光轴与焦面几何",
+          "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=21"
+        },
+        {
+          "title": "Planck 说明书 · LFI 六型喇叭的法兰、相位中心和全长",
+          "url": "https://irsa.ipac.caltech.edu/data/Planck/release_1/docs/DR1_Explanatory_Supplement.pdf#page=79"
+        },
+        {
+          "title": "Maffei 等 · HFI 馈源口径、低温结构和波束设计",
+          "url": "https://inspirehep.net/files/00af055b141f20b9895de1f6e525c0a2#page=6"
+        },
+        {
+          "title": "NASA / IPAC · PR2 高频仪器逐探测器 RIMO",
+          "url": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/"
+        },
+        {
+          "title": "NASA / IPAC · PR3 低频逐通道表与高频地图波束表",
+          "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/"
+        },
+        {
+          "title": "Planck 2015 VII · 图 9，持续随机电报信号影响的两路探测器",
+          "url": "https://www.aanda.org/articles/aa/pdf/2016/10/aa25844-15.pdf#page=9"
+        },
+        {
+          "title": "NASA / IPAC · PR3 全天图像素顺序与强度单位",
+          "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/"
+        },
+        {
+          "title": "Bertincourt 等 · HFI 与 SPIRE 在 545 和 857 GHz 的交叉定标",
+          "url": "https://arxiv.org/pdf/1509.01784"
         }
       ],
       "classification": "研究示意模型，非制造CAD"
@@ -4870,15 +5567,24 @@
       "file": "/models/herschel.glb",
       "preview": "/models/herschel.webp",
       "record": "/models/herschel.json",
-      "bytes": 372616,
+      "bytes": 4085352,
       "groups": [
         "bus",
+        "sunshade",
+        "solar",
+        "shade-frame",
+        "hifi-lo",
         "cryostat",
+        "shields",
         "helium-tank",
         "primary",
+        "rear-ribs",
+        "mirror-blanket",
         "secondary",
-        "sunshade",
-        "instruments"
+        "hexapod",
+        "instruments",
+        "spire",
+        "pmw"
       ],
       "sources": [
         {
@@ -4912,6 +5618,78 @@
         {
           "title": "ESA 原始三维外观 · 赫歇尔空间天文台",
           "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
+        },
+        {
+          "title": "ESA · Herschel ends operations as orbiting testbed",
+          "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-ends-operations-as-orbiting-testbed"
+        },
+        {
+          "title": "Pilbratt 等 · 任务论文表 1 与低温舱剖视图",
+          "url": "https://arxiv.org/pdf/1005.5331#page=2"
+        },
+        {
+          "title": "ESA · SCI-PT-IIDA-04624 第三版，表 4.3.1-1 早期光机尺寸",
+          "url": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=26"
+        },
+        {
+          "title": "赫歇尔观测手册 · 表 1.2，70 K 工况预测与整机照片",
+          "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=8"
+        },
+        {
+          "title": "赫歇尔观测手册 · 镜面、六杆支架及三组钛合金双脚架",
+          "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7"
+        },
+        {
+          "title": "赫歇尔观测手册 · 图 1.3，三台仪器、低温容器和热屏",
+          "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+        },
+        {
+          "title": "赫歇尔观测手册 · 服务舱、下段太阳电池与裸露上段",
+          "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10"
+        },
+        {
+          "title": "赫歇尔观测手册 · 图 1.5，星体正交视图及轴系",
+          "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=11"
+        },
+        {
+          "title": "ESA · 固定太阳阵与遮阳屏总装",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2007/09/Herschel_s_solar_array_and_sunshade"
+        },
+        {
+          "title": "Boostec · 碳化硅背筋、次镜中心锥与支架",
+          "url": "https://www.mersen.com/sites/default/files/files_imported/spie-2011-from-herschel-to-gaia-3-meter-class-sic-space-optics-boostec-mersen.pdf#page=5"
+        },
+        {
+          "title": "Poglitsch 等 · PACS 焦面阵列与光谱仪",
+          "url": "https://arxiv.org/abs/1005.1487"
+        },
+        {
+          "title": "de Graauw 等 · HIFI 外置本振、七个频段及低温舱接口",
+          "url": "https://publications.lib.chalmers.se/records/fulltext/local_131353.pdf#page=2"
+        },
+        {
+          "title": "Griffin 等 · SPIRE 光机布局及光度计视场",
+          "url": "https://arxiv.org/pdf/1005.5123#page=2"
+        },
+        {
+          "title": "Griffin 等 · 图 3，三块测光阵列的排布与实物",
+          "url": "https://arxiv.org/pdf/1005.5123#page=3"
+        },
+        {
+          "title": "NASA / IPAC · 赫歇尔古尔德带巡天 HGBS",
+          "url": "https://irsa.ipac.caltech.edu/data/Herschel/HGBS/overview.html"
+        },
+        {
+          "title": "André 等 · 古尔德带巡天数据与近邻分子云",
+          "url": "https://irsa.ipac.caltech.edu/data/Herschel/HGBS/docs/aa14666-10.pdf"
+        },
+        {
+          "title": "HGBS · 星图与数据集 DOI",
+          "url": "https://doi.org/10.26131/IRSA72"
+        },
+        {
+          "title": "Könyves 等 · 天鹰座云图和各波段零点",
+          "url": "https://orca.cardiff.ac.uk/id/eprint/85180/1/MG5Konyves_et_al_2015.pdf#page=5"
         }
       ],
       "classification": "研究示意模型，非制造CAD"

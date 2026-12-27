@@ -5,35 +5,122 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "tianwen-1",
-    "configuration": "着陆巡视器分离后的环绕器示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "着陆巡视器分离后的天问一号环绕器。选取全球遥感阶段，展示分布在不同舱面的七类科学载荷、太阳翼与通信设备。米制模型保留已核实的局部尺度。",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "六面平台、双翼与侧向大天线形成独立轮廓",
-      "相机、雷达和磁场测量臂从通用仪器箱中分开"
+      "六面柱体、中央承力锥筒和上下接口分别建模。上方不再搭载着陆巡视器。",
+      "按照两套独立相机与一台光谱分析仪的任务分工打开遥感舱口，单独拆看 HiRIC 错列焦面。",
+      "分开表示雷达四根主天线、甚低频天线、磁强计伸杆和两只磁通门探头。",
+      "按环绕器的 21 台发动机区分三个推力量级，定向反射器与中继设备独立。"
     ],
     "features": [
       {
-        "title": "环绕器与着陆任务分离",
-        "detail": "本模型只显示环绕器，祝融号和进入舱不再附在其上。",
+        "title": "六面柱体与遥感舱口",
+        "detail": "六面柱体包住承力锥筒。对照载荷布置图辨认前缘开口，再转到背面看定向天线。舱板尺寸按图估计。",
         "partId": "body",
-        "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
       },
       {
-        "title": "多目标指向",
-        "detail": "太阳翼对日、高增益天线对地、中继链路对巡视器是不同指向需求。",
+        "title": "承力锥筒与分离接口",
+        "detail": "隐藏外舱后观察锥筒、上下两道承力环和贮箱之间的关系。连接件与加强筋表示传力路径，数量和间距未按施工图校准。",
+        "partId": "separation",
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "双翼与太阳跟踪驱动",
+        "detail": "磁强计团队的图 1 可辨识两组翼板及三角翼架。翼面角用于看清铰链与连线，不对应某一时刻的太阳方向。",
+        "partId": "solar",
+        "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "对地定向天线",
+        "detail": "从背面看反射器支承和指向转轴，再从正面看馈源与副反射器。地面展开试验需平衡约 80 千克的天线组件。",
         "partId": "antenna",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html"
       },
       {
-        "title": "七类环绕载荷",
-        "detail": "相机、光谱、雷达和粒子磁场仪器分工不同，不能用模型中的可见孔径计数科学仪器总数。",
+        "title": "X 频段中继天线",
+        "detail": "总体论文列出 X 中继天线的展开与指向驱动。此处用独立支架和辐射面提示其功能，面阵形式、安装坐标和指向均为示意。",
+        "partId": "relay",
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "HiRIC 高分辨率相机",
+        "detail": "按焦距与 f/12 换算，等效入瞳约 387 毫米。镜筒比入瞳大，二者均不能直接当作主镜直径。只画光学入口与外支承。",
         "partId": "instruments",
-        "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+        "sourceUrl": "https://doi.org/10.1007/s11214-021-00844-5"
+      },
+      {
+        "title": "HiRIC 错列焦面",
+        "detail": "每条全色线有 6144 个 8.75 微米像元。按焦距折算，0.47° 约对应 38.1 毫米。焦面图中的色带宽度和间隔为辨读而放大。",
+        "partId": "hiric-fpa",
+        "sourceUrl": "https://doi.org/10.1109/TGRS.2022.3194081"
+      },
+      {
+        "title": "MoRIC 中分辨率相机",
+        "detail": "找出大镜筒旁的小相机。它独立成像，不属于高分相机焦面上两块辅助面阵。相机外形参照载荷论文图 5。",
+        "partId": "moric",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "MMS 矿物光谱分析仪",
+        "detail": "可见到近红外通道覆盖 0.45–1.05 微米，另一通道覆盖 1.00–3.40 微米。示意入口与机匣，不推算矿物含量。",
+        "partId": "mms",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "MOSIR 次表层探测雷达",
+        "detail": "低频探测可选 10–15 或 15–20 MHz，高频探测使用 30–50 MHz。天线长度自各自出口量起，不能用两端间距除以二。",
+        "partId": "mosir",
+        "sourceUrl": "https://doi.org/10.3390/rs13245049"
+      },
+      {
+        "title": "MOMAG 三段磁强计伸杆",
+        "detail": "地面试验展开用时平均 4.3 秒，角度平均 134.96°。模型取名义 135°，从收拢方向量起。地面均值与在轨用时需分开。",
+        "partId": "momag",
+        "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "内、外磁通门探头",
+        "detail": "伸杆团队报告，外探头位置的器体磁干扰由约 1250 nT 降至 6 nT 以下。不能将这次展开前后的幅值变化解释成火星环境突变。",
+        "partId": "fluxgates",
+        "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "MINPA 离子与中性粒子分析仪",
+        "detail": "从罩体下方的环形入口辨认 MINPA。形状参照实物，省略内部静电光学、飞行时间通道和真实角响应。",
+        "partId": "minpa",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "MEPA 能量粒子分析仪",
+        "detail": "与 MINPA 比较视场入口和安装面。粒子能谱还取决于阈值、能量响应和标定，模型只表示望远镜入口与外壳。",
+        "partId": "mepa",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "主发动机与姿轨控喷口",
+        "detail": "环绕器共有 21 台发动机。着陆巡视器另配 7500 牛变推力主机，已随两器分离离开。这里按推力量级分组，安装方位为示意。",
+        "partId": "propulsion",
+        "sourceUrl": "https://guoqing.china.com.cn/2020-07/23/content_76304849.htm"
+      },
+      {
+        "title": "表面张力贮箱与气路",
+        "detail": "总体设计论文列出表面张力贮箱、复合材料气瓶、阀门和减压器。管线、容积与实际推进剂分配未获核实。",
+        "partId": "tank",
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "航电设备与控制执行机构",
+        "detail": "隐藏侧壁，观察锥筒与外板之间的设备架和飞轮示意。舱内盒体、接口和飞轮位置不代表飞行接线图。",
+        "partId": "avionics",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
       }
     ],
     "uncertainties": [
-      "雷达臂和磁强计臂外伸位置为辨认关系，未读取安装矩阵。",
-      "本图不显示真实观测时刻的太阳翼、天线转角。"
+      "整机包络、太阳翼展、外包覆层、天线切边与展开姿态按照片及工程图估计。未指定轨道历元、火星日照或地球方向。",
+      "机体系 +Z 朝向火星。天线束宽、推力器指向、舱内接口与贮箱排列均不用于遮挡、链路、姿控或质量特性计算。",
+      "磁强计伸杆采用名义展开角。雷达主臂从出口量起，短甚低频天线位置和长度为示意。焦面排布保留阵列相对位置，未复刻离轴镜组。"
     ],
     "sources": [
       {
@@ -43,51 +130,192 @@
       {
         "title": "CNSA · 天问一号多目标指向控制",
         "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
+      },
+      {
+        "title": "朱新波等 · “天问一号”任务火星环绕器总体设计综述，图 2 及分系统说明",
+        "url": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "Zou 等 · 天问一号科学目标与载荷，图 1、5 与表 3–9",
+        "url": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "国家航天局 · 我国首次火星探测任务着陆火星取得圆满成功",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6812001/content.html"
+      },
+      {
+        "title": "国家航天局 · “天问一号”为什么要进入“停泊轨道”？",
+        "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811408/content.html"
+      },
+      {
+        "title": "王民建等 · “天问一号”环绕器测控数传通信系统设计与验证",
+        "url": "https://jdse.bit.edu.cn/sktcxb/cn/article/id/38ee6c26-c603-4be9-88b5-dda6bc618327"
+      },
+      {
+        "title": "上海市科委转载 · 2021 年 11 月进入遥感使命轨道",
+        "url": "https://stcsm.sh.gov.cn/xwzx/kjzl/20211109/7069e443a2024f14a97f284ca5207b97.html"
+      },
+      {
+        "title": "国家航天局 · 天问一号探测器传回最新图像，图一、图二",
+        "url": "https://www.cnsa.gov.cn/n6759533/c6813038/content.html"
+      },
+      {
+        "title": "国家航天局 · “太空多面手”火星环绕器是怎样炼成的",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html"
+      },
+      {
+        "title": "中国网 · 航天科技集团六院交付的环绕器与着陆巡视器发动机清单",
+        "url": "https://guoqing.china.com.cn/2020-07/23/content_76304849.htm"
+      },
+      {
+        "title": "中科院长春光机所 · 高分辨率相机的离轴光学与两种探测器",
+        "url": "https://ciomp.cas.cn/yw/202007/t20200723_7932296.html"
+      },
+      {
+        "title": "HiRIC 研制团队 · 高分辨率相机指标与性能测试，表 1",
+        "url": "https://doi.org/10.1007/s11214-021-00844-5"
+      },
+      {
+        "title": "Li 等 · HiRIC 精密地形制图，图 2 及表 I",
+        "url": "https://doi.org/10.1109/TGRS.2022.3194081"
+      },
+      {
+        "title": "MOSIR 团队 · 飞行测高验证及交叉偶极天线，图 2",
+        "url": "https://doi.org/10.3390/rs13245049"
+      },
+      {
+        "title": "Chen 等 · MOMAG 伸杆的设计、试验与在轨展开，图 1、5、16 及表 1",
+        "url": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "Liu 等 · 天问一号火星磁强计，图 2",
+        "url": "https://doi.org/10.26464/epp2020058"
+      },
+      {
+        "title": "Lin 等 · 天问一号与 MAVEN 联合观测火星感应磁层，图 1、2 及源数据",
+        "url": "https://doi.org/10.1038/s41467-026-76861-1"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "环绕器总线",
-      "description": "容纳航电及支持系统，内部布局未公开复刻。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+      "name": "六面柱体与遥感舱口",
+      "description": "朝火星的一侧给高分相机留出深舱口。两侧展开太阳翼，上端保留着陆巡视器分离接口。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+    },
+    {
+      "id": "separation",
+      "name": "承力锥筒与分离接口",
+      "description": "中央锥筒把上方的着陆巡视器接口连到下方的运载火箭接口。分离后可以看到敞开的上口。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
     },
     {
       "id": "solar",
-      "name": "太阳翼",
-      "description": "为火星轨道工作供电，展开几何归一化。",
+      "name": "双翼与太阳跟踪驱动",
+      "description": "两侧各三块翼板，驱动机构带动翼板转向太阳。与翼展方向平行的细杆属于雷达。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+      "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
     },
     {
       "id": "antenna",
-      "name": "深空与中继通信",
-      "description": "支持对地数据传输及巡视器中继任务。",
+      "name": "对地定向天线",
+      "description": "直径约 2.5 米的高增益反射面通过双轴驱动跟踪地球，为科学数据下传提供增益。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html"
+    },
+    {
+      "id": "relay",
+      "name": "X 频段中继天线",
+      "description": "环绕器与巡视器之间另有中继链路。对地数传和飞越巡视区时的中继有各自的可见窗口。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
     },
     {
       "id": "instruments",
-      "name": "七类科学载荷",
-      "description": "开展形貌、成分、场与粒子等环绕探测。",
+      "name": "HiRIC 高分辨率相机",
+      "description": "从大口径遮光筒往里看，光束进入离轴光学系统。焦距 4640 毫米，在 265 千米高度重点区域的全色像元约覆盖 0.5 米。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+      "sourceUrl": "https://doi.org/10.1007/s11214-021-00844-5"
+    },
+    {
+      "id": "hiric-fpa",
+      "name": "HiRIC 错列焦面",
+      "description": "三组线阵各有一条全色线和四条多光谱线。中间一组沿航向错开 0.47°，另有两块面阵分居两侧。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1109/TGRS.2022.3194081"
+    },
+    {
+      "id": "moric",
+      "name": "MoRIC 中分辨率相机",
+      "description": "独立的 4096 × 3072 像元彩色相机在 400 千米高度可覆盖约 400 千米宽的地表，适合查看区域背景。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+    },
+    {
+      "id": "mms",
+      "name": "MMS 矿物光谱分析仪",
+      "description": "离轴三反望远镜将不同波长的光送到分光系统。推扫时，沿狭缝的位置对应地表位置，另一维记录光谱。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+    },
+    {
+      "id": "mosir",
+      "name": "MOSIR 次表层探测雷达",
+      "description": "两根 5 米臂与太阳翼平行，另两根 4.5 米臂沿器体 X 轴伸出，组成交叉偶极。侧面另设甚低频接收天线。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.3390/rs13245049"
+    },
+    {
+      "id": "momag",
+      "name": "MOMAG 三段磁强计伸杆",
+      "description": "三段碳纤维杆由弹簧铰链同步展开。2021 年 5 月 25 日，在轨约用 4.6 秒将外探头送到 3.19 米处。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+    },
+    {
+      "id": "fluxgates",
+      "name": "内、外磁通门探头",
+      "description": "两只探头在末段杆上，相隔 0.90 米。近、远读数的差别可帮助估计器体磁场对测量的影响。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+    },
+    {
+      "id": "minpa",
+      "name": "MINPA 离子与中性粒子分析仪",
+      "description": "顶部的分析仪分时测量离子与中性粒子。中性粒子经过电离后才能共用后端探测系统。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+    },
+    {
+      "id": "mepa",
+      "name": "MEPA 能量粒子分析仪",
+      "description": "另一侧的锥形入口属于单望远镜粒子探测器。反符合探测器帮助剔除从其他方向穿入的粒子事件。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
     },
     {
       "id": "propulsion",
-      "name": "轨道机动系统",
-      "description": "支持深空修正、火星捕获和轨道调整。",
+      "name": "主发动机与姿轨控喷口",
+      "description": "中心是 3000 牛主发动机，另有 8 台 120 牛和 12 台 25 牛发动机。2021 年 2 月 10 日近火制动时主机工作约 15 分钟。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+      "sourceUrl": "https://guoqing.china.com.cn/2020-07/23/content_76304849.htm"
+    },
+    {
+      "id": "tank",
+      "name": "表面张力贮箱与气路",
+      "description": "主机周围是推进剂贮箱。增压气路与推进剂供给管路分开表示，便于辨认承力锥筒内侧的空间。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
     },
     {
       "id": "avionics",
-      "name": "自主飞行管理",
-      "description": "管理长时延条件下的事件与状态，算法为未知边界。",
+      "name": "航电设备与控制执行机构",
+      "description": "控制系统在近火制动时稳定推力方向，遥感时协调相机、太阳翼和对地天线的指向。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
     }
   ]
 }

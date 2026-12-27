@@ -19,7 +19,7 @@ import { cachedResource } from './cachedResource'
 import { useOptionalResource } from './useOptionalResource'
 import ArchiveSources from './ArchiveSources'
 import type { ResearchMedia } from './media'
-import { useMediaViewer } from './MediaContext'
+import { photoIndex, useMediaViewer } from './MediaContext'
 import { matchesResearchTerms } from './researchSearch'
 import './vehicle-directory.css'
 
@@ -167,9 +167,6 @@ function readFilters() {
 }
 const termsIndex = cachedResource(
   async () => (await import('virtual:orbital-fleet-terms')).default,
-)
-const photoIndex = cachedResource(
-  async () => (await import('./media')).mediaItems,
 )
 function fitsEra(year: number, era: string) {
   switch (era) {

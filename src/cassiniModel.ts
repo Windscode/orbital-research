@@ -2,7 +2,7 @@ import * as T from 'three'
 import { OuterProbe, radial, sides, tau } from './outerProbeParts'
 import { type Pt, X, Y, Z, vec, neg, off, unit, alloy, silver, white, blue, foil, bronze, carbon, black } from './esaProbeParts'
 import type { ModelBuilderContext } from './modelTypes'
-import { entryShell } from './huygensModel'
+import { entryShell } from './cassini/huygensShell'
 
 type Group = T.Group
 type Struts = [Pt,Pt][]

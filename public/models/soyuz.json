@@ -5,85 +5,215 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "soyuz",
-    "configuration": "现代联盟三舱组合；双太阳翼展开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "联盟 MS-18 · 2021 年 4 月 9 日接近国际空间站“晨曦”舱，三名乘员，翼展 10.6 m",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "区分球形轨道舱、钟形返回舱和仪器推进舱",
-      "对接装置、太阳翼与主喷口归入相应功能组"
+      "按 MS-18 接近图和同代离站照片重排交会天线、外伸探杆、舷窗、潜望镜与展开翼。",
+      "将仪器推进舱的主发动机、28 台 DPO 和返回舱自己的 8 个喷口分开辨认。",
+      "恢复两处轴向通行口、三张减振座椅、返回舱底部的软着陆火箭与两套伞包。",
+      "在返回舱开出两个舷窗孔。中席和两个侧席各自可对准仪表板、潜望镜、舷窗与舱口。"
     ],
     "features": [
       {
-        "title": "三舱排列",
-        "detail": "从前到后为轨道舱、返回舱、服务舱；仅中间的返回舱回到地面。",
+        "title": "先找轨道舱的两个方向",
+        "detail": "沿飞行器轴线看，前端对接盖通向空间站，后方的小通道进入返回舱。侧面圆形舱门也在这个舱段。",
         "partId": "body",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+        "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
       },
       {
-        "title": "双翼供电",
-        "detail": "两翼从服务舱展开，不将光伏板安装在返回舱上。",
-        "partId": "solar",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
-      },
-      {
-        "title": "对接端",
-        "detail": "对接装置在轨道舱前端，乘员返回舱不是最前面的球舱。",
+        "title": "探杆怎样拉近两艘飞行器",
+        "detail": "这时探杆尚未收回。接触后先由探杆导向并拉近，再由对接环周围的八个锁钩完成硬连接。",
         "partId": "docking",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+        "sourceUrl": "https://blogs.esa.int/luca-parmitano/2019/07/20/from-launch-to-docking/"
+      },
+      {
+        "title": "按来船正面的照片找天线",
+        "detail": "两面白色反射天线与对接环偏置。MS 首飞引入升级的自动交会天线和数字视频传输。",
+        "partId": "kurs",
+        "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2016/07/05/crew-will-take-two-day-ride-on-upgraded-soyuz/"
+      },
+      {
+        "title": "只有中舱回到地面",
+        "detail": "沿潜望镜筒找两侧的舷窗和下方的热盾。服务舱主发动机完成离轨制动后，三舱才分开。随后只有中舱载着乘员着陆。",
+        "partId": "crew",
+        "sourceUrl": "https://www.nasa.gov/international-partner-rockets-and-spacecraft/"
+      },
+      {
+        "title": "换到侧席，向中间看潜望镜",
+        "detail": "座椅衬垫按乘员体形制作。左右席看向同一个目镜时视线斜交，舷窗也会落在不同位置。用“乘员视角”切换座位对照。眼位和内饰由馆藏及训练舱照片估读。",
+        "partId": "cabin",
+        "sourceUrl": "https://www.spacecentre.co.uk/collections/categories/space-oddities/kazbek-u-shock-absorbing-couch/"
+      },
+      {
+        "title": "把姿控、伞降和最后缓冲分开",
+        "detail": "返回舱侧面喷口在伞降前控制姿态。底面六台软着陆火箭参考 TMA 任务手册，目标是降低触地速度。",
+        "partId": "recovery",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/06/expedition16-presskit.pdf"
+      },
+      {
+        "title": "从返回舱下缘跟到白色尾裙",
+        "detail": "转接段把返回舱连到仪器段，主推进装置在末端。太阳翼的两个根部都在仪器推进舱。",
+        "partId": "service",
+        "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
+      },
+      {
+        "title": "从背架辨认四块折叠板",
+        "detail": "先看正面的电池片，再转到背面的菱形加强杆。对照离站照片，四块板沿翼展方向依次连接。",
+        "partId": "solar",
+        "sourceUrl": "https://www.nasa.gov/image-article/soyuz-ms-16-crew-ship-departs-space-station/"
+      },
+      {
+        "title": "从尾面八台找到前方二十台",
+        "detail": "围绕主机的四对喷口属于交会和姿控系统。其余二十台分布在转接段的四个位置。",
+        "partId": "dpo",
+        "sourceUrl": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+      },
+      {
+        "title": "尾面中央的单台主机",
+        "detail": "喷管缩入安装环内。周边贮箱用来说明主机和小推力系统共用仪器推进舱的空间关系。",
+        "partId": "propulsion",
+        "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
       }
     ],
     "uncertainties": [
-      "联盟各代型号传感器、对接装置与太阳翼细节并不完全相同。",
-      "太阳翼面板分缝和座椅几何只服务结构辨认。"
+      "用 7.2 m 约束尾部安装环到对接面的距离，前伸约 0.58 m 的探杆另计。取点及伸出量由构型图估读。",
+      "过渡段分界、通行口、座椅、仪表和着陆火箭参考 TMA 资料。DPO 数量按 MS 复核，喷口朝向与管路仅作示意。",
+      "1967 年首次载人飞行、1996 年和平号旁的 TM、2021 年 MS-18 和 2026 年 MS-29 分属不同任务。模型只复原 MS-18 当年 4 月的接近构型。",
+      "座椅外形参考 1991 年实物，仪表和内衬参考 TMA 训练舱。眼位、闭锁件、色彩和按键均为示意，不能据此评估 MS-18 乘员视野或人机工效。"
     ],
     "sources": [
       {
         "title": "ESA · Soyuz 三舱结构",
         "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      },
+      {
+        "title": "NASA / Roscosmos · 联盟 MS-18 接近国际空间站，ISS064-E-055954",
+        "url": "https://www.nasa.gov/image-article/soyuz-ms-18-crew-ship-approaches-space-station/"
+      },
+      {
+        "title": "NASA · 联盟 MS-16 离站，ISS064-E-000143",
+        "url": "https://www.nasa.gov/image-article/soyuz-ms-16-crew-ship-departs-space-station/"
+      },
+      {
+        "title": "NASA · 国际空间站伙伴飞船与联盟号分舱说明",
+        "url": "https://www.nasa.gov/international-partner-rockets-and-spacecraft/"
+      },
+      {
+        "title": "ESA · 联盟 TMA 舱段及座舱剖面，ESA-HSO-COU-035",
+        "url": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
+      },
+      {
+        "title": "Roscosmos · 联盟 MS 推进系统与两路 DPO，公开频道第 6646 条",
+        "url": "https://t.me/s/roscosmos_gk?before=6667"
+      },
+      {
+        "title": "N. Pillet · 联盟各型推进布局，图 3.2.6–3.2.9 与 6.1–6.2",
+        "url": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+      },
+      {
+        "title": "ESA · 帕尔米塔诺讲解联盟飞船从发射到对接",
+        "url": "https://blogs.esa.int/luca-parmitano/2019/07/20/from-launch-to-docking/"
+      },
+      {
+        "title": "NASA · 联盟 MS-29 抵达及“码头”节点舱对接记录",
+        "url": "https://www.nasa.gov/news-release/nasa-astronaut-anil-menon-crewmates-arrive-at-space-station/"
+      },
+      {
+        "title": "NASA Johnson · 联盟 MS-19 离站，ISS067-E-000259",
+        "url": "https://www.flickr.com/photos/nasa2explore/51989284353/"
+      },
+      {
+        "title": "NASA · 联盟 MS 首飞的交会和通信设备改动",
+        "url": "https://www.nasa.gov/blogs/spacestation/2016/07/05/crew-will-take-two-day-ride-on-upgraded-soyuz/"
+      },
+      {
+        "title": "NASA · 远征 16 号任务手册，联盟 TMA 软着陆系统",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/06/expedition16-presskit.pdf"
+      },
+      {
+        "title": "英国国家航天中心 · 1991 年 Kazbek-U 座椅和定制衬垫",
+        "url": "https://www.spacecentre.co.uk/collections/categories/space-oddities/kazbek-u-shock-absorbing-couch/"
+      },
+      {
+        "title": "ESA · 从舱口观察联盟 TMA 训练舱",
+        "url": "https://www.esa.int/media/interior-of-a-soyuz-tma-simulator-en-58273"
+      },
+      {
+        "title": "ESA · 蒂姆·皮克讲解离轨制动与分舱，第 36 问",
+        "url": "https://blogs.esa.int/tim-peake/2016/03/27/frequently-asked-questions/index.html"
       }
     ]
   },
   "parts": [
     {
       "id": "body",
-      "name": "轨道舱",
-      "description": "提供额外在轨活动空间与前部对接区域。",
+      "name": "轨道舱 BO",
+      "description": "前部轨道舱提供在轨活动空间。侧舱门供地面进出，舱内另有储物柜和长椅。前端通往空间站，后端与返回舱相通。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
     },
     {
       "id": "crew",
-      "name": "返回舱",
-      "description": "乘员返回地球的压力舱。",
+      "name": "返回舱 SA 与潜望镜",
+      "description": "中间的钟形舱承担发射和返回阶段的载人任务。壳体有两侧舷窗、前方的潜望镜和底部烧蚀热盾。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      "sourceUrl": "https://www.nasa.gov/international-partner-rockets-and-spacecraft/"
     },
     {
       "id": "service",
-      "name": "仪器推进舱",
-      "description": "承载在轨设备、推进和太阳翼连接结构。",
+      "name": "仪器推进舱 PAO",
+      "description": "由前向后依次为转接段、仪器段和推进段。白色圆筒及后端外扩部分为散热面和连接结构。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
     },
     {
       "id": "solar",
-      "name": "双侧太阳翼",
-      "description": "为在轨工作供电，展开长度按可视化简化。",
+      "name": "双翼与折叠框架",
+      "description": "两翼展开宽 10.6 m。每翼分四块，背面可以看见菱形加强杆和铰接边。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      "sourceUrl": "https://www.nasa.gov/image-article/soyuz-ms-16-crew-ship-departs-space-station/"
     },
     {
       "id": "docking",
-      "name": "对接装置",
-      "description": "支持空间站接近和机械连接。",
+      "name": "SSVP 主动对接端",
+      "description": "主动端在轨道舱前方。对接前探杆伸出，进入被动端的锥形导向口后收回，再由机构锁紧。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      "sourceUrl": "https://blogs.esa.int/luca-parmitano/2019/07/20/from-launch-to-docking/"
     },
     {
       "id": "propulsion",
-      "name": "轨道与姿态推进",
-      "description": "承担轨道机动、制动与姿态调整。",
+      "name": "主发动机与贮箱",
+      "description": "轴线主发动机负责轨道修正和离轨。尾部围绕喷管的贮箱按剖面示意，管线未按实物复原。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
+    },
+    {
+      "id": "dpo",
+      "name": "交会与姿态控制发动机",
+      "description": "MS 版在转接段布置 20 台 DPO，尾面布置 8 台。与 TM 版大小两种推力的混合布置有区别。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+    },
+    {
+      "id": "cabin",
+      "name": "三人座椅与控制台",
+      "description": "三张座椅各有成形衬垫、脚兜和减振支撑。进入乘员视角，对比不同座位看向潜望镜或舷窗的方向。以训练舱照片估计布局，屏幕没有飞行读数。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.esa.int/media/interior-of-a-soyuz-tma-simulator-en-58273"
+    },
+    {
+      "id": "recovery",
+      "name": "返回姿控、伞包与着陆火箭",
+      "description": "过氧化氢喷口控制返回姿态。主伞与备用伞各有伞包。热盾抛离后，靠近地面时才使用底部的固体着陆火箭。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/international-partner-rockets-and-spacecraft/"
+    },
+    {
+      "id": "kurs",
+      "name": "Курс-НА 交会设备",
+      "description": "轨道舱外的交会天线提供相对测量。图中两面白色反射天线、深色圆面和对接灯按接近照片布置。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.nasa.gov/image-article/soyuz-ms-18-crew-ship-approaches-space-station/"
     }
   ]
 }

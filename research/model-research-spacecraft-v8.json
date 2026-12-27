@@ -83,35 +83,79 @@
   },
   {
     "id": "vostok-1",
-    "configuration": "返回舱与设备舱连接的在轨组合",
-    "reviewedOn": "2026-10-26",
+    "configuration": "东方一号 · 3КА № 3，1961 年 4 月 12 日在轨，TDU-1 制动前",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "用球形返回舱、双锥设备区和连接支架替换通用锥舱",
-      "补充舷窗、舱口与制动系统位置关系"
+      "以球形返回舱为基准重建三个等通径开口。座椅朝向 1 号舱口，检修舱盖上的光学筒对准脚边。",
+      "按图恢复双锥设备舱、球瓶环、连接带、太阳敏感器、散热百叶和三种不同走向的天线。",
+      "区分在轨冷气姿控和 TDU-1 制动时的稳定喷口，分开展示个人伞和返回舱主伞。"
     ],
     "features": [
       {
-        "title": "球形返回舱",
-        "detail": "球形密封舱与下方设备舱分开建组；只返回球舱。",
+        "title": "三个舱口各有用途",
+        "detail": "乘员出入、打开返回舱伞舱、进入设备区检修各有一处舱口。带舷窗的两块舱盖分别靠近航天员的头和脚。",
         "partId": "crew",
-        "sourceUrl": "https://www.technik-museum.de/en/discover/exhibits/vostok-1-spaceship/"
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
       },
       {
-        "title": "设备舱分离",
-        "detail": "设备舱和返回舱的接口在拆分视图中可见；实际飞行曾因连线未断出现分离异常。",
+        "title": "热防护覆盖整个球舱",
+        "detail": "沿开口观察承压边界与外表面的间距。模型用迎风和背风厚度的线性过渡表达厚度变化。",
+        "partId": "heatshield",
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "从脚边观察地球",
+        "detail": "整流罩脱落时，航天员脚边舷窗的 Взор 得以向外观察。窄筒从座舱内一直通向检修舱盖。",
+        "partId": "vzor",
+        "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      },
+      {
+        "title": "座椅前方的机械地球仪",
+        "detail": "看仪表板中央附近的小球，再找两侧的控制台和姿态手柄。地球仪朝向及仪表读数为示意。",
+        "partId": "avionics",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20060051629/downloads/20060051629.pdf"
+      },
+      {
+        "title": "人和飞船分别回收",
+        "detail": "约 7 km 高度抛盖，约 2 秒后加加林弹射。大伞筒留在球舱内，返回舱主伞约在 2.5 km 高度展开。",
+        "partId": "recovery",
+        "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      },
+      {
+        "title": "分清舱间球瓶的用途",
+        "detail": "十六个球瓶中既有姿控气源，也有生命保障气源。现有资料未能逐个对应管路和介质。",
+        "partId": "tanks",
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "在轨先定向再制动",
+        "detail": "模型把两套各八个冷气喷口放在设备舱外侧。看向太阳的敏感器辅助自动定向。",
+        "partId": "attitude",
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "两舱之间留有哪些连接",
+        "detail": "制动结束后，设备舱没有立刻和球舱完全脱开。沿球舱下缘找连接带与电缆束。",
         "partId": "service",
         "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
       },
       {
-        "title": "制动与再入",
-        "detail": "制动推进分组位于设备段，返回后与返回舱分离，不能与着陆缓冲功能混为一谈。",
+        "title": "主喷管外还有稳定喷口",
+        "detail": "单台主机沿轴线布置。周边小喷口在制动工作时稳定姿态。内部参考图来自同型 TDU-1 在后续航天器上的资料。",
         "partId": "propulsion",
-        "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+        "sourceUrl": "https://library.voenmeh.ru/cnau/RjJ5Nw2R8VpGKCj.pdf"
+      },
+      {
+        "title": "按方向找天线",
+        "detail": "球舱外的折返杆、设备舱侧面展开的带状天线与尾部的遥测天线对应不同链路。",
+        "partId": "antenna",
+        "sourceUrl": "https://www.keldysh.ru/papers/2025/prep2025_15.pdf"
       }
     ],
     "uncertainties": [
-      "本模型没有重演 1961 年分离异常。",
-      "舱内座椅、气瓶及热防护层厚度是功能示意。"
+      "切尔托克给出 4.3 m 和 2.5 m，另一份资料给出 4.4 m 和 2.43 m。模型取前者作船体长和法兰外径，设备舱锥壳取 2.43 m。两组数字缺少共同基准线。",
+      "舱口方位、天线数量与长度、球瓶位置、配色和内部安装按公开图估读。TDU-1 内部和稳定喷口参考 Zenit 教材同型件，未核实本批次加工尺寸。",
+      "模型没有模拟制动后两舱分离延迟、航天员弹射动力学和两条实际着陆轨迹。"
     ],
     "sources": [
       {
@@ -121,6 +165,30 @@
       {
         "title": "ESA · Vostok 1 飞行与舱段分离",
         "url": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      },
+      {
+        "title": "NASA · 切尔托克《火箭与人》第三卷，东方一号实飞参数",
+        "url": "https://www.nasa.gov/wp-content/uploads/2015/04/636007main_RocketsPeopleVolume3-ebook.pdf"
+      },
+      {
+        "title": "Н. И. Игнатьев · «Дела восточные»，2006 年第 6 期，第 51–52 页",
+        "url": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "克尔德什应用数学研究所 · 东方一号飞行轨迹重建，图 3",
+        "url": "https://www.keldysh.ru/papers/2025/prep2025_15.pdf"
+      },
+      {
+        "title": "NASA · TP-2006-213725 第一卷，东方号座舱照片 4",
+        "url": "https://ntrs.nasa.gov/api/citations/20060051629/downloads/20060051629.pdf"
+      },
+      {
+        "title": "波罗的海国立技术大学 · Zenit 系列教材 §2.5，同型 TDU-1 参考图",
+        "url": "https://library.voenmeh.ru/cnau/RjJ5Nw2R8VpGKCj.pdf"
+      },
+      {
+        "title": "3КА · 东方号系统配置图与说明",
+        "url": "https://osiktakan.ru/space_ap/vostok_3KA_comp-shem.html"
       }
     ]
   },
@@ -421,40 +489,142 @@
   },
   {
     "id": "soyuz",
-    "configuration": "现代联盟三舱组合；双太阳翼展开",
-    "reviewedOn": "2026-10-26",
+    "configuration": "联盟 MS-18 · 2021 年 4 月 9 日接近国际空间站“晨曦”舱，三名乘员，翼展 10.6 m",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "区分球形轨道舱、钟形返回舱和仪器推进舱",
-      "对接装置、太阳翼与主喷口归入相应功能组"
+      "按 MS-18 接近图和同代离站照片重排交会天线、外伸探杆、舷窗、潜望镜与展开翼。",
+      "将仪器推进舱的主发动机、28 台 DPO 和返回舱自己的 8 个喷口分开辨认。",
+      "恢复两处轴向通行口、三张减振座椅、返回舱底部的软着陆火箭与两套伞包。",
+      "在返回舱开出两个舷窗孔。中席和两个侧席各自可对准仪表板、潜望镜、舷窗与舱口。"
     ],
     "features": [
       {
-        "title": "三舱排列",
-        "detail": "从前到后为轨道舱、返回舱、服务舱；仅中间的返回舱回到地面。",
+        "title": "先找轨道舱的两个方向",
+        "detail": "沿飞行器轴线看，前端对接盖通向空间站，后方的小通道进入返回舱。侧面圆形舱门也在这个舱段。",
         "partId": "body",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+        "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
       },
       {
-        "title": "双翼供电",
-        "detail": "两翼从服务舱展开，不将光伏板安装在返回舱上。",
-        "partId": "solar",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
-      },
-      {
-        "title": "对接端",
-        "detail": "对接装置在轨道舱前端，乘员返回舱不是最前面的球舱。",
+        "title": "探杆怎样拉近两艘飞行器",
+        "detail": "这时探杆尚未收回。接触后先由探杆导向并拉近，再由对接环周围的八个锁钩完成硬连接。",
         "partId": "docking",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+        "sourceUrl": "https://blogs.esa.int/luca-parmitano/2019/07/20/from-launch-to-docking/"
+      },
+      {
+        "title": "按来船正面的照片找天线",
+        "detail": "两面白色反射天线与对接环偏置。MS 首飞引入升级的自动交会天线和数字视频传输。",
+        "partId": "kurs",
+        "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2016/07/05/crew-will-take-two-day-ride-on-upgraded-soyuz/"
+      },
+      {
+        "title": "只有中舱回到地面",
+        "detail": "沿潜望镜筒找两侧的舷窗和下方的热盾。服务舱主发动机完成离轨制动后，三舱才分开。随后只有中舱载着乘员着陆。",
+        "partId": "crew",
+        "sourceUrl": "https://www.nasa.gov/international-partner-rockets-and-spacecraft/"
+      },
+      {
+        "title": "换到侧席，向中间看潜望镜",
+        "detail": "座椅衬垫按乘员体形制作。左右席看向同一个目镜时视线斜交，舷窗也会落在不同位置。用“乘员视角”切换座位对照。眼位和内饰由馆藏及训练舱照片估读。",
+        "partId": "cabin",
+        "sourceUrl": "https://www.spacecentre.co.uk/collections/categories/space-oddities/kazbek-u-shock-absorbing-couch/"
+      },
+      {
+        "title": "把姿控、伞降和最后缓冲分开",
+        "detail": "返回舱侧面喷口在伞降前控制姿态。底面六台软着陆火箭参考 TMA 任务手册，目标是降低触地速度。",
+        "partId": "recovery",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/06/expedition16-presskit.pdf"
+      },
+      {
+        "title": "从返回舱下缘跟到白色尾裙",
+        "detail": "转接段把返回舱连到仪器段，主推进装置在末端。太阳翼的两个根部都在仪器推进舱。",
+        "partId": "service",
+        "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
+      },
+      {
+        "title": "从背架辨认四块折叠板",
+        "detail": "先看正面的电池片，再转到背面的菱形加强杆。对照离站照片，四块板沿翼展方向依次连接。",
+        "partId": "solar",
+        "sourceUrl": "https://www.nasa.gov/image-article/soyuz-ms-16-crew-ship-departs-space-station/"
+      },
+      {
+        "title": "从尾面八台找到前方二十台",
+        "detail": "围绕主机的四对喷口属于交会和姿控系统。其余二十台分布在转接段的四个位置。",
+        "partId": "dpo",
+        "sourceUrl": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+      },
+      {
+        "title": "尾面中央的单台主机",
+        "detail": "喷管缩入安装环内。周边贮箱用来说明主机和小推力系统共用仪器推进舱的空间关系。",
+        "partId": "propulsion",
+        "sourceUrl": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
       }
     ],
     "uncertainties": [
-      "联盟各代型号传感器、对接装置与太阳翼细节并不完全相同。",
-      "太阳翼面板分缝和座椅几何只服务结构辨认。"
+      "用 7.2 m 约束尾部安装环到对接面的距离，前伸约 0.58 m 的探杆另计。取点及伸出量由构型图估读。",
+      "过渡段分界、通行口、座椅、仪表和着陆火箭参考 TMA 资料。DPO 数量按 MS 复核，喷口朝向与管路仅作示意。",
+      "1967 年首次载人飞行、1996 年和平号旁的 TM、2021 年 MS-18 和 2026 年 MS-29 分属不同任务。模型只复原 MS-18 当年 4 月的接近构型。",
+      "座椅外形参考 1991 年实物，仪表和内衬参考 TMA 训练舱。眼位、闭锁件、色彩和按键均为示意，不能据此评估 MS-18 乘员视野或人机工效。"
     ],
     "sources": [
       {
         "title": "ESA · Soyuz 三舱结构",
         "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/The_Russian_Soyuz_spacecraft"
+      },
+      {
+        "title": "NASA / Roscosmos · 联盟 MS-18 接近国际空间站，ISS064-E-055954",
+        "url": "https://www.nasa.gov/image-article/soyuz-ms-18-crew-ship-approaches-space-station/"
+      },
+      {
+        "title": "NASA · 联盟 MS-16 离站，ISS064-E-000143",
+        "url": "https://www.nasa.gov/image-article/soyuz-ms-16-crew-ship-departs-space-station/"
+      },
+      {
+        "title": "NASA · 国际空间站伙伴飞船与联盟号分舱说明",
+        "url": "https://www.nasa.gov/international-partner-rockets-and-spacecraft/"
+      },
+      {
+        "title": "ESA · 联盟 TMA 舱段及座舱剖面，ESA-HSO-COU-035",
+        "url": "https://wsn.spaceflight.esa.int/docs/Factsheets/35%20Soyuz%20LR.pdf"
+      },
+      {
+        "title": "Roscosmos · 联盟 MS 推进系统与两路 DPO，公开频道第 6646 条",
+        "url": "https://t.me/s/roscosmos_gk?before=6667"
+      },
+      {
+        "title": "N. Pillet · 联盟各型推进布局，图 3.2.6–3.2.9 与 6.1–6.2",
+        "url": "https://kosmonavtika.com/vaisseaux/soyouz/tech/kdu/kdu.html"
+      },
+      {
+        "title": "ESA · 帕尔米塔诺讲解联盟飞船从发射到对接",
+        "url": "https://blogs.esa.int/luca-parmitano/2019/07/20/from-launch-to-docking/"
+      },
+      {
+        "title": "NASA · 联盟 MS-29 抵达及“码头”节点舱对接记录",
+        "url": "https://www.nasa.gov/news-release/nasa-astronaut-anil-menon-crewmates-arrive-at-space-station/"
+      },
+      {
+        "title": "NASA Johnson · 联盟 MS-19 离站，ISS067-E-000259",
+        "url": "https://www.flickr.com/photos/nasa2explore/51989284353/"
+      },
+      {
+        "title": "NASA · 联盟 MS 首飞的交会和通信设备改动",
+        "url": "https://www.nasa.gov/blogs/spacestation/2016/07/05/crew-will-take-two-day-ride-on-upgraded-soyuz/"
+      },
+      {
+        "title": "NASA · 远征 16 号任务手册，联盟 TMA 软着陆系统",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/06/expedition16-presskit.pdf"
+      },
+      {
+        "title": "英国国家航天中心 · 1991 年 Kazbek-U 座椅和定制衬垫",
+        "url": "https://www.spacecentre.co.uk/collections/categories/space-oddities/kazbek-u-shock-absorbing-couch/"
+      },
+      {
+        "title": "ESA · 从舱口观察联盟 TMA 训练舱",
+        "url": "https://www.esa.int/media/interior-of-a-soyuz-tma-simulator-en-58273"
+      },
+      {
+        "title": "ESA · 蒂姆·皮克讲解离轨制动与分舱，第 36 问",
+        "url": "https://blogs.esa.int/tim-peake/2016/03/27/frequently-asked-questions/index.html"
       }
     ]
   },
@@ -2466,35 +2636,122 @@
   },
   {
     "id": "tianwen-1",
-    "configuration": "着陆巡视器分离后的环绕器示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "着陆巡视器分离后的天问一号环绕器。选取全球遥感阶段，展示分布在不同舱面的七类科学载荷、太阳翼与通信设备。米制模型保留已核实的局部尺度。",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "六面平台、双翼与侧向大天线形成独立轮廓",
-      "相机、雷达和磁场测量臂从通用仪器箱中分开"
+      "六面柱体、中央承力锥筒和上下接口分别建模。上方不再搭载着陆巡视器。",
+      "按照两套独立相机与一台光谱分析仪的任务分工打开遥感舱口，单独拆看 HiRIC 错列焦面。",
+      "分开表示雷达四根主天线、甚低频天线、磁强计伸杆和两只磁通门探头。",
+      "按环绕器的 21 台发动机区分三个推力量级，定向反射器与中继设备独立。"
     ],
     "features": [
       {
-        "title": "环绕器与着陆任务分离",
-        "detail": "本模型只显示环绕器，祝融号和进入舱不再附在其上。",
+        "title": "六面柱体与遥感舱口",
+        "detail": "六面柱体包住承力锥筒。对照载荷布置图辨认前缘开口，再转到背面看定向天线。舱板尺寸按图估计。",
         "partId": "body",
-        "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
       },
       {
-        "title": "多目标指向",
-        "detail": "太阳翼对日、高增益天线对地、中继链路对巡视器是不同指向需求。",
+        "title": "承力锥筒与分离接口",
+        "detail": "隐藏外舱后观察锥筒、上下两道承力环和贮箱之间的关系。连接件与加强筋表示传力路径，数量和间距未按施工图校准。",
+        "partId": "separation",
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "双翼与太阳跟踪驱动",
+        "detail": "磁强计团队的图 1 可辨识两组翼板及三角翼架。翼面角用于看清铰链与连线，不对应某一时刻的太阳方向。",
+        "partId": "solar",
+        "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "对地定向天线",
+        "detail": "从背面看反射器支承和指向转轴，再从正面看馈源与副反射器。地面展开试验需平衡约 80 千克的天线组件。",
         "partId": "antenna",
-        "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html"
       },
       {
-        "title": "七类环绕载荷",
-        "detail": "相机、光谱、雷达和粒子磁场仪器分工不同，不能用模型中的可见孔径计数科学仪器总数。",
+        "title": "X 频段中继天线",
+        "detail": "总体论文列出 X 中继天线的展开与指向驱动。此处用独立支架和辐射面提示其功能，面阵形式、安装坐标和指向均为示意。",
+        "partId": "relay",
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "HiRIC 高分辨率相机",
+        "detail": "按焦距与 f/12 换算，等效入瞳约 387 毫米。镜筒比入瞳大，二者均不能直接当作主镜直径。只画光学入口与外支承。",
         "partId": "instruments",
-        "sourceUrl": "https://www.nssdc.ac.cn/nssdc_zh/html/task/tianwen1.html"
+        "sourceUrl": "https://doi.org/10.1007/s11214-021-00844-5"
+      },
+      {
+        "title": "HiRIC 错列焦面",
+        "detail": "每条全色线有 6144 个 8.75 微米像元。按焦距折算，0.47° 约对应 38.1 毫米。焦面图中的色带宽度和间隔为辨读而放大。",
+        "partId": "hiric-fpa",
+        "sourceUrl": "https://doi.org/10.1109/TGRS.2022.3194081"
+      },
+      {
+        "title": "MoRIC 中分辨率相机",
+        "detail": "找出大镜筒旁的小相机。它独立成像，不属于高分相机焦面上两块辅助面阵。相机外形参照载荷论文图 5。",
+        "partId": "moric",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "MMS 矿物光谱分析仪",
+        "detail": "可见到近红外通道覆盖 0.45–1.05 微米，另一通道覆盖 1.00–3.40 微米。示意入口与机匣，不推算矿物含量。",
+        "partId": "mms",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "MOSIR 次表层探测雷达",
+        "detail": "低频探测可选 10–15 或 15–20 MHz，高频探测使用 30–50 MHz。天线长度自各自出口量起，不能用两端间距除以二。",
+        "partId": "mosir",
+        "sourceUrl": "https://doi.org/10.3390/rs13245049"
+      },
+      {
+        "title": "MOMAG 三段磁强计伸杆",
+        "detail": "地面试验展开用时平均 4.3 秒，角度平均 134.96°。模型取名义 135°，从收拢方向量起。地面均值与在轨用时需分开。",
+        "partId": "momag",
+        "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "内、外磁通门探头",
+        "detail": "伸杆团队报告，外探头位置的器体磁干扰由约 1250 nT 降至 6 nT 以下。不能将这次展开前后的幅值变化解释成火星环境突变。",
+        "partId": "fluxgates",
+        "sourceUrl": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "MINPA 离子与中性粒子分析仪",
+        "detail": "从罩体下方的环形入口辨认 MINPA。形状参照实物，省略内部静电光学、飞行时间通道和真实角响应。",
+        "partId": "minpa",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "MEPA 能量粒子分析仪",
+        "detail": "与 MINPA 比较视场入口和安装面。粒子能谱还取决于阈值、能量响应和标定，模型只表示望远镜入口与外壳。",
+        "partId": "mepa",
+        "sourceUrl": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "主发动机与姿轨控喷口",
+        "detail": "环绕器共有 21 台发动机。着陆巡视器另配 7500 牛变推力主机，已随两器分离离开。这里按推力量级分组，安装方位为示意。",
+        "partId": "propulsion",
+        "sourceUrl": "https://guoqing.china.com.cn/2020-07/23/content_76304849.htm"
+      },
+      {
+        "title": "表面张力贮箱与气路",
+        "detail": "总体设计论文列出表面张力贮箱、复合材料气瓶、阀门和减压器。管线、容积与实际推进剂分配未获核实。",
+        "partId": "tank",
+        "sourceUrl": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "航电设备与控制执行机构",
+        "detail": "隐藏侧壁，观察锥筒与外板之间的设备架和飞轮示意。舱内盒体、接口和飞轮位置不代表飞行接线图。",
+        "partId": "avionics",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
       }
     ],
     "uncertainties": [
-      "雷达臂和磁强计臂外伸位置为辨认关系，未读取安装矩阵。",
-      "本图不显示真实观测时刻的太阳翼、天线转角。"
+      "整机包络、太阳翼展、外包覆层、天线切边与展开姿态按照片及工程图估计。未指定轨道历元、火星日照或地球方向。",
+      "机体系 +Z 朝向火星。天线束宽、推力器指向、舱内接口与贮箱排列均不用于遮挡、链路、姿控或质量特性计算。",
+      "磁强计伸杆采用名义展开角。雷达主臂从出口量起，短甚低频天线位置和长度为示意。焦面排布保留阵列相对位置，未复刻离轴镜组。"
     ],
     "sources": [
       {
@@ -2504,6 +2761,70 @@
       {
         "title": "CNSA · 天问一号多目标指向控制",
         "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811445/content.html"
+      },
+      {
+        "title": "朱新波等 · “天问一号”任务火星环绕器总体设计综述，图 2 及分系统说明",
+        "url": "https://doi.org/10.3969/j.issn.1009-8518.2021.03.001"
+      },
+      {
+        "title": "Zou 等 · 天问一号科学目标与载荷，图 1、5 与表 3–9",
+        "url": "https://doi.org/10.1016/j.asr.2020.11.005"
+      },
+      {
+        "title": "国家航天局 · 我国首次火星探测任务着陆火星取得圆满成功",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6812001/content.html"
+      },
+      {
+        "title": "国家航天局 · “天问一号”为什么要进入“停泊轨道”？",
+        "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6811408/content.html"
+      },
+      {
+        "title": "王民建等 · “天问一号”环绕器测控数传通信系统设计与验证",
+        "url": "https://jdse.bit.edu.cn/sktcxb/cn/article/id/38ee6c26-c603-4be9-88b5-dda6bc618327"
+      },
+      {
+        "title": "上海市科委转载 · 2021 年 11 月进入遥感使命轨道",
+        "url": "https://stcsm.sh.gov.cn/xwzx/kjzl/20211109/7069e443a2024f14a97f284ca5207b97.html"
+      },
+      {
+        "title": "国家航天局 · 天问一号探测器传回最新图像，图一、图二",
+        "url": "https://www.cnsa.gov.cn/n6759533/c6813038/content.html"
+      },
+      {
+        "title": "国家航天局 · “太空多面手”火星环绕器是怎样炼成的",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6809975/content.html"
+      },
+      {
+        "title": "中国网 · 航天科技集团六院交付的环绕器与着陆巡视器发动机清单",
+        "url": "https://guoqing.china.com.cn/2020-07/23/content_76304849.htm"
+      },
+      {
+        "title": "中科院长春光机所 · 高分辨率相机的离轴光学与两种探测器",
+        "url": "https://ciomp.cas.cn/yw/202007/t20200723_7932296.html"
+      },
+      {
+        "title": "HiRIC 研制团队 · 高分辨率相机指标与性能测试，表 1",
+        "url": "https://doi.org/10.1007/s11214-021-00844-5"
+      },
+      {
+        "title": "Li 等 · HiRIC 精密地形制图，图 2 及表 I",
+        "url": "https://doi.org/10.1109/TGRS.2022.3194081"
+      },
+      {
+        "title": "MOSIR 团队 · 飞行测高验证及交叉偶极天线，图 2",
+        "url": "https://doi.org/10.3390/rs13245049"
+      },
+      {
+        "title": "Chen 等 · MOMAG 伸杆的设计、试验与在轨展开，图 1、5、16 及表 1",
+        "url": "https://doi.org/10.52396/JUSTC-2022-0001"
+      },
+      {
+        "title": "Liu 等 · 天问一号火星磁强计，图 2",
+        "url": "https://doi.org/10.26464/epp2020058"
+      },
+      {
+        "title": "Lin 等 · 天问一号与 MAVEN 联合观测火星感应磁层，图 1、2 及源数据",
+        "url": "https://doi.org/10.1038/s41467-026-76861-1"
       }
     ]
   },
@@ -4484,58 +4805,91 @@
   },
   {
     "id": "planck",
-    "configuration": "L2 科学观测构型 · 偏置双反射面、三层 V 形屏、双仪器冷端",
-    "reviewedOn": "2026-12-03",
+    "configuration": "2009 至 2012 年初两台仪器共同巡天的构型，采用发射前光学设计面。",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "单列三个被动辐射屏，并将镜筒缺口、离轴双镜与 LFI 馈源组分开显示。"
+      "依接口文件的光轴、顶点和相对距离构造两片离轴椭球镜，区分光学切口和反射镜外缘。",
+      "以 47 个馈源对应的参考探测器方向通过双反射几何求取焦面位置，并保留两个数据处理时剔除的实物通道。",
+      "按实物照片重建遮光罩低前缘，将圆形电池阵、三层散热屏及其支架分别拆开。"
     ],
     "features": [
       {
-        "title": "温端服务舱与太阳阵列",
-        "detail": "电子设备位于温端平台，底面的阵列面向太阳供电。望远镜与探测器在另一侧，经多级被动与主动冷却工作。",
+        "title": "八边形服务舱",
+        "detail": "热端承载平台电子设备、通信与仪器常温单元。侧面散热格栅和接口为分区示意。",
         "partId": "bus",
         "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
       },
       {
-        "title": "第一层 V 形辐射屏",
-        "detail": "最接近温端的屏截住部分热辐射。倾斜的屏间通道向太空开放，热量可从侧面辐射离开。",
-        "partId": "vg1",
+        "title": "圆形太阳电池阵",
+        "detail": "固定在朝向太阳的一端，既向平台供电，也遮住敏感的载荷。栅线只表示电池分区。",
+        "partId": "solar",
         "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+      },
+      {
+        "title": "第一层 V 形辐射屏",
+        "detail": "最靠近温暖的服务舱。屏面向外倾斜，把热辐射导向开放空间。",
+        "partId": "vg1",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
       },
       {
         "title": "第二层 V 形辐射屏",
-        "detail": "位于上下两层之间；分开它能看到各屏拥有不同的倾角，避免相邻屏面对面紧贴。",
+        "detail": "中间屏与第一层不平行。层间真空与少量支撑共同限制向上一级的热耦合。",
         "partId": "vg2",
-        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
       },
       {
         "title": "第三层 V 形辐射屏",
-        "detail": "最靠近望远镜的一层进一步隔断来自温舱的热。仪器的 20 K、0.1 K 温级还需主动制冷链。",
+        "detail": "最冷的一层构成望远镜腔底，与遮光罩一起为被动冷却提供辐射面。",
         "partId": "vg3",
-        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/planck/sophisticated-spacecraft"
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
       },
       {
-        "title": "非对称遮光筒",
-        "detail": "沿筒口转一圈可见一侧低、一侧高。外形允许倾斜视线扫天，并帮助抑制视场外热源的杂散辐射。",
+        "title": "隔热支柱与背架",
+        "detail": "成对的细支柱穿过三层屏，冷端支撑主镜背面和较低位置的副镜。连接脚按工程图概括。",
+        "partId": "structure",
+        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+      },
+      {
+        "title": "低前缘遮光罩",
+        "detail": "靠副镜的一边较低，保留观天通道。外壁参与辐射散热，反光内衬与镜面彼此独立。",
         "partId": "baffle",
         "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/03/The_Planck_primary_mirror_surrounded_by_the_baffle"
       },
       {
-        "title": "离轴主镜与副镜",
-        "detail": "主、副镜在离轴光路中反射微波。1.5 m 指视线投影下的口径，倾斜主镜本身的长轴更长。",
-        "partId": "reflectors",
-        "sourceUrl": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=5"
+        "title": "离轴椭球主镜",
+        "detail": "设计曲率半径 1.440 m。沿局部轴偏置 1038.85 mm 的圆柱切出有效镜面，斜向两端的弦长约 1.887 m。",
+        "partId": "primary",
+        "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
       },
       {
-        "title": "LFI 馈源与 HFI 冷端",
-        "detail": "焦面中央为高频仪器，外周安放低频馈源。11 个 LFI 喇叭接入 22 个辐射计，可测量相互正交的偏振分量。",
+        "title": "偏置椭球副镜",
+        "detail": "投影轮廓为椭圆，曲率半径的绝对值为 643.972 mm。把主镜反射的光束折回两台仪器的共用焦面。",
+        "partId": "secondary",
+        "sourceUrl": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
+      },
+      {
+        "title": "HFI 高频馈源",
+        "detail": "36 只前端喇叭分六个频带。中央一排的四只 857 GHz 喇叭夹在两侧的 545 GHz 馈源之间。",
         "partId": "focal-plane",
+        "sourceUrl": "https://inspirehep.net/files/00af055b141f20b9895de1f6e525c0a2#page=6"
+      },
+      {
+        "title": "LFI 低频馈源",
+        "detail": "两只 30 GHz、三只 44 GHz 和六只 70 GHz 喇叭围绕高频焦面。各有两个正交偏振通道，六种喇叭按设计全长区分。",
+        "partId": "lfi",
+        "sourceUrl": "https://irsa.ipac.caltech.edu/data/Planck/release_1/docs/DR1_Explanatory_Supplement.pdf#page=79"
+      },
+      {
+        "title": "冷端支承与波导束",
+        "detail": "共用焦面固定在低导热支腿上，LFI 的 22 路波导分对向下连接常温电子学。走向与热截点为示意。",
+        "partId": "cryo",
         "sourceUrl": "https://cosmos.lbl.gov/PDFs/lfi_instrument_description_%2817-04-2009%29.pdf#page=5"
       }
     ],
     "uncertainties": [
-      "反射器的展示面为光学轮廓示意，屏片倾角、冷却管路与馈源的实际波段位置未按工程图测绘。",
-      "热屏的颜色与黑白照片的视觉对比不能换算为温度。HFI 探测器总成用整体冷端示意。"
+      "采用接口文件的 Zbot 706.027 mm 和 Ztop 481.737 mm，与 Tauber 等图 A.1 尺寸线一致。其附表中两段的名称次序不同，未混入飞行拟合值。",
+      "对每个馈源取一条参考方向，LFI 使用 PR3 的 S 路，HFI 使用 PR2 的 a 路或单探测器。以穿过主镜设计中心的光线估计位置，未拟合实际相位中心、波前、偏振或旁瓣。",
+      "光学切口与背板外缘分别依设计表和规格表构造。遮光罩曲线、热屏斜率、波导路径、喇叭口细节与安装位置保留工程近似。"
     ],
     "sources": [
       {
@@ -4577,63 +4931,160 @@
       {
         "title": "ESA 原始三维外观 · 普朗克空间天文台",
         "url": "https://scifleet.esa.int/downloads/planck/planck.obj"
+      },
+      {
+        "title": "ESA · SCI-PT-IIDA-04624 第三版，图 4.4.1-1 与光机尺寸表",
+        "url": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=33"
+      },
+      {
+        "title": "Tauber 等 · 表 1，主副镜面形与夹层厚度",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=4"
+      },
+      {
+        "title": "Tauber 等 · 附录 A 的光轴与焦面几何",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5242545/aa12911-09.pdf#page=21"
+      },
+      {
+        "title": "Planck 说明书 · LFI 六型喇叭的法兰、相位中心和全长",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_1/docs/DR1_Explanatory_Supplement.pdf#page=79"
+      },
+      {
+        "title": "Maffei 等 · HFI 馈源口径、低温结构和波束设计",
+        "url": "https://inspirehep.net/files/00af055b141f20b9895de1f6e525c0a2#page=6"
+      },
+      {
+        "title": "NASA / IPAC · PR2 高频仪器逐探测器 RIMO",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/"
+      },
+      {
+        "title": "NASA / IPAC · PR3 低频逐通道表与高频地图波束表",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/"
+      },
+      {
+        "title": "Planck 2015 VII · 图 9，持续随机电报信号影响的两路探测器",
+        "url": "https://www.aanda.org/articles/aa/pdf/2016/10/aa25844-15.pdf#page=9"
+      },
+      {
+        "title": "NASA / IPAC · PR3 全天图像素顺序与强度单位",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/"
+      },
+      {
+        "title": "Bertincourt 等 · HFI 与 SPIRE 在 545 和 857 GHz 的交叉定标",
+        "url": "https://arxiv.org/pdf/1509.01784"
       }
     ]
   },
   {
     "id": "herschel",
-    "configuration": "远红外观测构型 · 开放式主镜、副镜三脚架与下方低温仪器舱",
-    "reviewedOn": "2026-12-03",
+    "configuration": "低温舱盖打开后的科学观测构型，选用观测手册表 1.2 的预测工作温度镜面参数。",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "按主副镜口径比绘制反射面，分开真空外壳、液氦箱、固定遮阳板与三套焦面模块。"
+      "改用有中心孔的连续抛物面主镜和凸双曲面副镜，重建六杆支架、三组主镜双脚架与背筋。",
+      "分开固定遮阳屏与下段电池阵，重建低温容器、三层热屏、主氦箱及共用光学台。",
+      "区分 SPIRE 三块测光阵列、两个光谱仪阵列和 HIFI 外置本振，将中波阵列单列为可检查部件。"
     ],
     "features": [
       {
-        "title": "服务舱",
-        "detail": "在整个低温装置下方，承载平台设备和部分温端电子学。低温观测所需的探测器位于上方科学载荷。",
+        "title": "八边形服务舱",
+        "detail": "载荷常温电子学、控制与供电设备在平台内分区布置。顶端隔热板和支柱把平台与低温载荷隔开。",
         "partId": "bus",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10"
       },
       {
-        "title": "低温杜瓦瓶外壳",
-        "detail": "真空容器及辐射隔热结构包围液氦储箱与仪器焦面。分开外壳可查看近似的储箱与仪器平台位置。",
-        "partId": "cryostat",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
-      },
-      {
-        "title": "液氦储箱",
-        "detail": "液氦供给低温系统；其耗尽为科学任务划下物理边界。模型只示意储箱所处区域，不能据其容积计算冷剂余量。",
-        "partId": "helium-tank",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
-      },
-      {
-        "title": "十二瓣钎焊的碳化硅主镜",
-        "detail": "十二块基体钎焊后共同加工并镀覆，正面为连续反射面。镜面背部用加强筋提示花瓣结构，不存在逐瓣在轨指向。",
-        "partId": "primary",
-        "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_spacecraft_assembly_complete"
-      },
-      {
-        "title": "副镜与三支支撑杆",
-        "detail": "副镜以约 30.8 cm 口径置于三支撑上，将光束折回主镜中心孔并送往后方仪器。可从顶部比较两镜直径。",
-        "partId": "secondary",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
-      },
-      {
-        "title": "固定遮阳板与太阳电池",
-        "detail": "高大的侧板为望远镜挡住直射太阳光；朝阳面的电池承担供电。地面照片可用于检查遮阳板与镜面的位置关系。",
+        "title": "固定遮阳屏上段",
+        "detail": "上段不铺太阳电池，保护望远镜免受直射并减少热辐射。轮廓取自手册正交视图。",
         "partId": "sunshade",
-        "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/herschel-operations"
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10"
       },
       {
-        "title": "PACS、SPIRE 与 HIFI 焦面组件",
-        "detail": "PACS、SPIRE 支持远红外成像及相应光谱模式；HIFI 以外差方式测量高频谱线。三组方位在此用于定位不同的档案产品。",
+        "title": "下段太阳电池阵",
+        "detail": "面向太阳并为整星供电，同时遮蔽低温容器。网格表示太阳电池分区，未逐片计数。",
+        "partId": "solar",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2007/09/Herschel_s_solar_array_and_sunshade"
+      },
+      {
+        "title": "遮阳屏支架",
+        "detail": "两侧管梁把固定屏与平台、低温舱外结构相连。接头、折边和支杆尺寸按图概括。",
+        "partId": "shade-frame",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=11"
+      },
+      {
+        "title": "HIFI 外置本振",
+        "detail": "七组本振组件各含两条倍频链，由舱壁上的七个窗口把本振信号送入低温端。",
+        "partId": "hifi-lo",
+        "sourceUrl": "https://publications.lib.chalmers.se/records/fulltext/local_131353.pdf#page=2"
+      },
+      {
+        "title": "真空容器与开口",
+        "detail": "一侧辐射散热，朝向暖端的一侧有隔热包覆。科学观测时顶盖已打开，主镜后的会聚光束可以进入低温舱。",
+        "partId": "cryostat",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "三层蒸气冷却屏",
+        "detail": "液氦蒸发后的冷气给仪器及屏层提供不同温级。套叠外形只表示热屏顺序与留空。",
+        "partId": "shields",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "超流氦主箱",
+        "detail": "主箱在光学台下方，标称容积 2367 L。底部另有发射前使用的辅助箱。模型按主箱标称容量约束示意轮廓，未表达剩余液量。",
+        "partId": "helium-tank",
+        "sourceUrl": "https://arxiv.org/pdf/1005.5331#page=2"
+      },
+      {
+        "title": "连续抛物面主镜",
+        "detail": "十二块碳化硅花瓣钎焊后整体磨制，镜面直径 3.5 m。中心开孔按早期接口表约束，允许回程光束穿过。",
+        "partId": "primary",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7"
+      },
+      {
+        "title": "主镜背筋与接缝",
+        "detail": "移开背面包覆可看十二个扇区与加强筋。格筋简化了实物的轻量化结构，接缝止于镜面背后。",
+        "partId": "rear-ribs",
+        "sourceUrl": "https://www.mersen.com/sites/default/files/files_imported/spie-2011-from-herschel-to-gaia-3-meter-class-sic-space-optics-boostec-mersen.pdf#page=5"
+      },
+      {
+        "title": "镜背隔热包覆",
+        "detail": "总装照片中主镜背面有反光隔热材料。薄层分区按镜背轮廓布置，接缝与皱褶为示意。",
+        "partId": "mirror-blanket",
+        "sourceUrl": "https://www.esa.int/ESA_Multimedia/Images/2009/02/Herschel_telescope_mirror"
+      },
+      {
+        "title": "双曲面副镜与光阑",
+        "detail": "副镜限制进入焦面的光束外径。中心小锥用来抑制探测器自身辐射反射回焦面。锥形尺寸为示意。",
+        "partId": "secondary",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=8"
+      },
+      {
+        "title": "六杆支撑与双脚架",
+        "detail": "六根碳化硅杆成对连接三个支点与副镜框架。主镜背后由三组钛合金双脚架连接低温容器。",
+        "partId": "hexapod",
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7"
+      },
+      {
+        "title": "低温光学台与 HIFI、PACS",
+        "detail": "三台仪器共用低温光学台，HIFI 负责异频光谱。PACS 的两个测光通道按八块与两块子阵列示意。",
         "partId": "instruments",
-        "sourceUrl": "https://herschel.ssdc.asi.it/documents/pilbratt_2010_arXiv.pdf#page=2"
+        "sourceUrl": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "SPIRE 焦面单元",
+        "detail": "测光计与傅里叶变换光谱仪分居光学台两侧。绘出 250、500 μm 馈源及两组光谱仪阵列，内部光学件与模块位置示意。",
+        "partId": "spire",
+        "sourceUrl": "https://arxiv.org/pdf/1005.5123#page=2"
+      },
+      {
+        "title": "350 μm 测光阵列",
+        "detail": "SPIRE 的中波阵列有 88 个测光通道，七列分别含 13、12、13、12、13、12、13 个前端馈源。口径与安装细节按照片示意。",
+        "partId": "pmw",
+        "sourceUrl": "https://arxiv.org/pdf/1005.5123#page=3"
       }
     ],
     "uncertainties": [
-      "主副镜口径遵循任务论文，主镜背部加强筋和各仪器安装盒的尺寸属展示示意。",
-      "3.5 m 指主镜的物理直径，3.28 m 为望远镜有效口径；对实际成像分辨率还需读取对应波段与观测模式的波束资料。"
+      "光机处方采用手册 70 K 预测值。主镜中心孔取自 2002 年接口表。几何射线只核验入瞳和方向，未还原飞行温度下的实际面形、像差或波束。",
+      "主箱的旋转轮廓约束标称容积，未扣壁厚和附件。低温舱结构、筋格、仪器安装和电池分区按图近似。",
+      "馈源拓扑可核查。内部中继光学、探测器封装与遮挡示意不适用于反演像元响应、仪器通量或光谱分辨率。"
     ],
     "sources": [
       {
@@ -4667,6 +5118,78 @@
       {
         "title": "ESA 原始三维外观 · 赫歇尔空间天文台",
         "url": "https://scifleet.esa.int/downloads/herschel/herschel.obj"
+      },
+      {
+        "title": "ESA · Herschel ends operations as orbiting testbed",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/herschel-ends-operations-as-orbiting-testbed"
+      },
+      {
+        "title": "Pilbratt 等 · 任务论文表 1 与低温舱剖视图",
+        "url": "https://arxiv.org/pdf/1005.5331#page=2"
+      },
+      {
+        "title": "ESA · SCI-PT-IIDA-04624 第三版，表 4.3.1-1 早期光机尺寸",
+        "url": "https://research.uleth.ca/spire/documents/pdf/iida_v3.pdf#page=26"
+      },
+      {
+        "title": "赫歇尔观测手册 · 表 1.2，70 K 工况预测与整机照片",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=8"
+      },
+      {
+        "title": "赫歇尔观测手册 · 镜面、六杆支架及三组钛合金双脚架",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=7"
+      },
+      {
+        "title": "赫歇尔观测手册 · 图 1.3，三台仪器、低温容器和热屏",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=9"
+      },
+      {
+        "title": "赫歇尔观测手册 · 服务舱、下段太阳电池与裸露上段",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10"
+      },
+      {
+        "title": "赫歇尔观测手册 · 图 1.5，星体正交视图及轴系",
+        "url": "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=11"
+      },
+      {
+        "title": "ESA · 固定太阳阵与遮阳屏总装",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2007/09/Herschel_s_solar_array_and_sunshade"
+      },
+      {
+        "title": "Boostec · 碳化硅背筋、次镜中心锥与支架",
+        "url": "https://www.mersen.com/sites/default/files/files_imported/spie-2011-from-herschel-to-gaia-3-meter-class-sic-space-optics-boostec-mersen.pdf#page=5"
+      },
+      {
+        "title": "Poglitsch 等 · PACS 焦面阵列与光谱仪",
+        "url": "https://arxiv.org/abs/1005.1487"
+      },
+      {
+        "title": "de Graauw 等 · HIFI 外置本振、七个频段及低温舱接口",
+        "url": "https://publications.lib.chalmers.se/records/fulltext/local_131353.pdf#page=2"
+      },
+      {
+        "title": "Griffin 等 · SPIRE 光机布局及光度计视场",
+        "url": "https://arxiv.org/pdf/1005.5123#page=2"
+      },
+      {
+        "title": "Griffin 等 · 图 3，三块测光阵列的排布与实物",
+        "url": "https://arxiv.org/pdf/1005.5123#page=3"
+      },
+      {
+        "title": "NASA / IPAC · 赫歇尔古尔德带巡天 HGBS",
+        "url": "https://irsa.ipac.caltech.edu/data/Herschel/HGBS/overview.html"
+      },
+      {
+        "title": "André 等 · 古尔德带巡天数据与近邻分子云",
+        "url": "https://irsa.ipac.caltech.edu/data/Herschel/HGBS/docs/aa14666-10.pdf"
+      },
+      {
+        "title": "HGBS · 星图与数据集 DOI",
+        "url": "https://doi.org/10.26131/IRSA72"
+      },
+      {
+        "title": "Könyves 等 · 天鹰座云图和各波段零点",
+        "url": "https://orca.cardiff.ac.uk/id/eprint/85180/1/MG5Konyves_et_al_2015.pdf#page=5"
       }
     ]
   },

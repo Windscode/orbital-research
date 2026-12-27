@@ -1,4 +1,4 @@
-import {cabinStart} from './cabinPath'
+import {cabinStart,seatStart} from './cabinPath'
 import type {ModelViewState,ViewPreset} from './modelView'
 
 interface Tour {
@@ -15,7 +15,149 @@ const euclidBench=['baseplate','relays','dichroic']
 const euclidVIS=['vis-fold','vis','fgs','vis-shutter']
 const euclidNISP=['nisp','nisp-filters','nisp-grisms','nisp-array']
 const euclidBus=['avionics','tank']
+const ce6SensorSection=['body','legs','solar','propulsion','antenna','stage-2','docking','instruments','drill','drill-core','pcam','minerals','lrpr','dorn','inrri','nils']
 export const modelTours:Record<string,Story>={
+  'viking-1-lander':{
+    reading:['用双相机测量采样沟与岩脊','#/research?view=viking-stereo'],
+    steps:[
+      {label:'双目基线',state:{selected:'cameras'},focus:'cameras'},
+      {label:'扫描窗口',state:{selected:'cameras',isolated:true,spot:'windows'},focus:'cameras'},
+      {label:'三只脚垫',state:{selected:'footpads',hidden:['sampler','collector']},focus:'footpads'},
+      {label:'吸能支腿',state:{selected:'legs',hidden:['sampler','collector','tank','shields','service']},focus:'legs'},
+      {label:'第 280 日伸臂',state:{selected:'sampler'},focus:'sampler'},
+      {label:'采集头与反铲',state:{selected:'collector',isolated:true},focus:'collector'},
+      {label:'甲板样品入口',state:{selected:'instruments',hidden:['antenna','sampler','collector']},focus:'instruments'},
+      {label:'下降喷口',state:{selected:'propulsion',hidden:['sampler','collector']},focus:'propulsion'},
+      {label:'取下防风罩',state:{selected:'service',hidden:['shields','antenna']},focus:'service'},
+    ],
+  },
+  iss:{
+    reading:['查 1B 通道的分流电流','#/research?view=iss-power&channel=1B'],
+    steps:[
+      {label:'前向对接环 IDA-2',state:{selected:'docking',spot:'ida2'},focus:'docking'},
+      {label:'天顶对接环 IDA-3',state:{selected:'docking',spot:'ida3'},focus:'docking'},
+      {label:'三个加压转接段',state:{selected:'docking',spot:'pma',isolated:true},focus:'docking'},
+      {label:'穹顶舱的七扇窗',state:{selected:'cupola'},focus:'cupola'},
+      {label:'移动基座与机械臂',state:{selected:'canadarm'},focus:'canadarm'},
+      {label:'气闸与舱门',state:{selected:'quest'},focus:'quest'},
+      {label:'原有八组太阳翼',state:{selected:'solar',isolated:true},focus:'solar'},
+      {label:'1B 主翼与卷展翼',state:{selected:'irosa-2023',spot:'wing-1b'},focus:'irosa-2023'},
+      {label:'两侧热控散热器',state:{selected:'radiators'},focus:'radiators'},
+    ],
+  },
+  mir:{
+    reading:['复算太阳翼电量','#/research?view=mcsa'],
+    steps:[
+      {label:'前端节点',state:{selected:'docking',hidden:['solar','instruments','kvant-2','kristall','shuttle-dock','spektr']},focus:'docking'},
+      {label:'后端 TM-23',state:{selected:'tm23',hidden:['solar','mcsa','propulsion']},focus:'tm23'},
+      {label:'前端 TM-24',state:{selected:'tm24',hidden:['instruments','kvant-2']},focus:'tm24'},
+      {label:'核心舱内部',state:{selected:'crew',isolated:true},focus:'crew'},
+      {label:'航天飞机对接舱',state:{selected:'shuttle-dock'},focus:'shuttle-dock'},
+      {label:'光谱号四翼',state:{selected:'spektr',isolated:true},focus:'spektr'},
+      {label:'美俄合作太阳翼',state:{selected:'mcsa',isolated:true},focus:'mcsa'},
+      {label:'舱外桁架',state:{selected:'propulsion',hidden:['solar','mcsa','spektr','kvant-2']},focus:'propulsion'},
+    ]
+  },
+  'vostok-1':{
+    reading:['与联盟号比较尺寸','#/vehicles?exhibit=scale&pair=vostok-1,soyuz'],
+    steps:[
+      {label:'三处舱盖',state:{selected:'crew'},focus:'crew'},
+      {label:'球壳的开口',state:{selected:'heatshield',isolated:true},focus:'heatshield'},
+      {label:'对地定向',state:{selected:'vzor',hidden:['crew','heatshield','antenna','recovery']},focus:'vzor'},
+      {label:'弹射座椅与回收伞',state:{selected:'recovery',isolated:true},focus:'recovery'},
+      {label:'仪表板与摄像机',state:{selected:'avionics',isolated:true},focus:'avionics'},
+      {label:'舱间球瓶',state:{selected:'tanks',hidden:['crew','heatshield','antenna','avionics','vzor','recovery']},focus:'tanks'},
+      {label:'冷气姿控',state:{selected:'attitude'},focus:'attitude'},
+      {label:'制动装置',state:{selected:'propulsion',isolated:true},focus:'propulsion'},
+    ]
+  },
+  soyuz:{
+    reading:['与东方一号比较尺寸','#/vehicles?exhibit=scale&pair=soyuz,vostok-1'],
+    steps:[
+      {label:'对接探杆',state:{selected:'docking'},focus:'docking'},
+      {label:'交会天线',state:{selected:'kurs',hidden:['solar','dpo']},focus:'kurs'},
+      {label:'返回舱外形',state:{selected:'crew',isolated:true},focus:'crew'},
+      {label:'三人座椅',state:{selected:'cabin',isolated:true},focus:'cabin'},
+      {label:'乘员视角',state:{selected:'cabin',cabin:seatStart}},
+      {label:'伞包与着陆火箭',state:{selected:'recovery',isolated:true},focus:'recovery'},
+      {label:'主机与贮箱',state:{selected:'propulsion',isolated:true},focus:'propulsion'},
+      {label:'姿控推力器',state:{selected:'dpo',hidden:['solar']},focus:'dpo'},
+      {label:'太阳翼框架',state:{selected:'solar'},focus:'solar'},
+    ]
+  },
+  'tianwen-1':{
+    reading:['对齐天问与 MAVEN 的磁场','#/research?view=momag'],
+    steps:[
+      {label:'三段伸杆的展开方向',focus:'momag',state:{selected:'momag',hidden:['solar','mosir']}},
+      {label:'两只探头相距 90 厘米',focus:'fluxgates',state:{selected:'fluxgates',isolated:true}},
+      {label:'两对正交的雷达天线',focus:'mosir',state:{selected:'mosir',hidden:['solar','momag','fluxgates','antenna']}},
+      {label:'两台相机看向火星',focus:'instruments',state:{selected:'instruments',hidden:['mosir']}},
+      {label:'高分相机的错列焦面',focus:'hiric-fpa',state:{selected:'hiric-fpa',isolated:true,mode:'internal'}},
+      {label:'光谱仪的狭长入口',focus:'mms',state:{selected:'mms',hidden:['mosir']}},
+      {label:'顶部的粒子入口',focus:'minpa',state:{selected:'minpa',hidden:['mosir','relay']}},
+      {label:'背侧的粒子望远镜',focus:'mepa',state:{selected:'mepa',hidden:['solar','antenna','mosir']}},
+      {label:'对地反射面与馈源',focus:'antenna',state:{selected:'antenna',hidden:['mosir','solar']}},
+      {label:'着陆巡视器分离以后',focus:'separation',state:{selected:'separation',hidden:['mosir','solar','momag','fluxgates','antenna']}},
+      {label:'主机与 20 台小推力器',focus:'propulsion',state:{selected:'propulsion',hidden:['solar','mosir','antenna','momag','fluxgates']}},
+    ]
+  },
+  zhurong:{
+    reading:['比较两段火星雷达回波','#/research?view=roper'],
+    steps:[
+      {label:'朝前上方的低频天线',focus:'roper',state:{selected:'roper',hidden:['solar']}},
+      {label:'两种离地高度',focus:'roper-high',state:{selected:'roper-high',hidden:['roper','wheels']}},
+      {label:'十字极化天线',focus:'roper-high',state:{selected:'roper-high',spot:'polarization',mode:'internal',isolated:true}},
+      {label:'270 毫米双目基线',focus:'instruments',state:{selected:'instruments'}},
+      {label:'桅杆上的两台磁强计',focus:'romag',state:{selected:'romag',hidden:['instruments','weather','solar']}},
+      {label:'看指向镜的倾角',focus:'marscode',state:{selected:'marscode'}},
+      {label:'转向车尾的标样',focus:'standard',state:{selected:'standard',hidden:['solar','frame','instruments','romag','weather','antenna']}},
+      {label:'两扇集热窗',focus:'thermal',state:{selected:'thermal',hidden:['frame','romag','weather','instruments','antenna','solar']}},
+      {label:'安装板里的蓄热层',focus:'thermal',direction:'bottom',state:{selected:'thermal',spot:'storage',isolated:true,mode:'internal'}},
+      {label:'前中轮共用副摇臂',focus:'suspension',state:{selected:'suspension',hidden:['solar','body','thermal','roper','roper-high','frame','instruments','romag','weather','marscode','standard','antenna']}},
+      {label:'看轮刺与辐条',focus:'wheels',state:{selected:'wheels',isolated:true}},
+    ],
+  },
+  'change-6':{
+    reading:['分解月表负离子谱','#/research?view=nils'],
+    steps:[
+      {label:'两种表取工具',focus:'instruments',state:{selected:'instruments',isolated:true}},
+      {label:'钻孔旁的十二副天线',focus:'lrpr',state:{selected:'lrpr',hidden:['legs','solar']}},
+      {label:'钻杆中的取芯袋',focus:'drill-core',state:{selected:'drill-core',mode:'internal',isolated:true}},
+      {label:'265 毫米双目基线',focus:'pcam',state:{selected:'pcam'}},
+      {label:'NILS 入口与散热板',focus:'nils',state:{selected:'nils'}},
+      {label:'负离子转过 127°',focus:'nils-selector',state:{selected:'nils-selector',mode:'internal',hidden:ce6SensorSection}},
+      {label:'30 毫米飞行区',focus:'nils-tof',state:{selected:'nils-tof',mode:'internal',hidden:ce6SensorSection}},
+      {label:'DORN 的两排入口',focus:'dorn',state:{selected:'dorn'}},
+      {label:'月轨交会的三根连杆',focus:'docking',state:{selected:'docking'}},
+      {label:'移开上升器看反射器',focus:'inrri',state:{selected:'inrri',hidden:['stage-2','docking']}},
+    ],
+  },
+  herschel:{
+    reading:['比较两台望远镜的星图','#/research?view=submm&field=polaris'],
+    steps:[
+      {label:'副镜与六杆',focus:'primary',state:{selected:'secondary',hidden:['sunshade','solar','shade-frame']}},
+      {label:'连续主镜',state:{selected:'primary',isolated:true}},
+      {label:'十二块镜背',state:{selected:'rear-ribs',mode:'internal',isolated:true}},
+      {label:'遮阳屏两面',state:{selected:'sunshade',hidden:['bus','hifi-lo','cryostat','primary','secondary','hexapod','mirror-blanket','rear-ribs','helium-tank','shields','instruments','spire','pmw']}},
+      {label:'超流氦主箱',state:{selected:'helium-tank',isolated:true,mode:'internal'}},
+      {label:'共用光学台',state:{selected:'instruments',mode:'internal',hidden:['bus','sunshade','solar','shade-frame','hifi-lo','cryostat','shields','helium-tank','primary','rear-ribs','mirror-blanket','secondary','hexapod']}},
+      {label:'HIFI 本振',state:{selected:'hifi-lo',isolated:true}},
+      {label:'SPIRE 焦面',focus:'spire',state:{selected:'spire',mode:'internal',hidden:['bus','sunshade','solar','shade-frame','hifi-lo','cryostat','shields','helium-tank','primary','rear-ribs','mirror-blanket','secondary','hexapod','instruments']}},
+      {label:'88 个测光通道',state:{selected:'pmw',mode:'internal',isolated:true}},
+    ],
+  },
+  planck:{
+    reading:['比较两台望远镜的星图','#/research?view=submm'],
+    steps:[
+      {label:'低前缘开口',state:{selected:'baffle'}},
+      {label:'主镜与副镜',state:{selected:'primary',hidden:['baffle','solar','bus','vg1','vg2','vg3']}},
+      {label:'副镜的切口',state:{selected:'secondary',isolated:true}},
+      {label:'双仪器焦面',focus:'lfi',state:{selected:'lfi',hidden:['baffle','primary','secondary','vg1','vg2','vg3','bus','solar','structure','cryo']}},
+      {label:'36 只高频馈源',state:{selected:'focal-plane',isolated:true}},
+      {label:'三级热屏',state:{selected:'vg3',hidden:['baffle','primary','secondary','focal-plane','lfi']}},
+      {label:'向阳电池阵',state:{selected:'solar'}},
+    ],
+  },
   gaia:{
     reading:['重放双视场过境','#/research?view=gaia'],
     steps:[
@@ -108,7 +250,7 @@ export const modelTours:Record<string,Story>={
       {label:'三层天线',state:{selected:'antenna',hidden:['service']},direction:'iso',focus:'antenna'},
       {label:'粒子仪入口',state:{selected:'plasma',isolated:true},direction:'front',focus:'plasma'},
       {label:'十二片探测膜',state:{selected:'dust',isolated:true},direction:'bottom',focus:'dust'},
-      {label:'两片参考膜',state:{selected:'dust',isolated:true},direction:'top',focus:'dust'},
+      {label:'两片参考膜',state:{selected:'dust',spot:'reference',isolated:true},direction:'top',focus:'dust'},
       {label:'两对大喷口',state:{selected:'propulsion',isolated:true},direction:'iso',focus:'propulsion'},
       {label:'单台电源',state:{selected:'service',isolated:true},direction:'iso',focus:'service'}
     ]
@@ -208,7 +350,7 @@ export const modelTours:Record<string,Story>={
     ]
   },
   insight:{
-    reading:['读 S0173a 波形','#/resources?task=mars-seis'],
+    reading:['测量着陆区与查阅火震','#/research?view=insight&panel=site'],
     steps:[
       {label:'双翼与部署区',state:{selected:'solar'},direction:'top'},
       {label:'机械臂关节',state:{selected:'ida'},focus:'ida'},
@@ -281,7 +423,7 @@ export const modelTours:Record<string,Story>={
     reading:['读三座测站的回波','#/lab?experiment=laser-ranging'],
     steps:[
       {label:'极点的一枚锗',state:{selected:'infrared'},direction:'top'},
-      {label:'另三枚在哪里',state:{selected:'infrared'},direction:'bottom'},
+      {label:'另三枚在哪里',state:{selected:'infrared',spot:'south'},direction:'bottom'},
       {label:'拆开黄铜芯',state:{selected:'core',explode:.83,hidden:['infrared']}}
     ]
   },
@@ -308,4 +450,16 @@ export const modelTours:Record<string,Story>={
       {label:'反作用轮组',state:{selected:'wheels',mode:'xray',explodeOnly:'wheels',explode:.65}}
     ]
   }
+}
+
+// A part may have two different faces or contain several widely spaced
+// instruments. A named stop is resolved only within that part's own tour.
+export function openingStop(story:Story|undefined,part:string|undefined,cabin:boolean,spot?:string){
+  if(!story||!part)return
+  const candidates=story.steps.filter(step=>step.state.selected===part&&!!step.state.cabin===cabin)
+  return (spot?candidates.find(s=>s.state.spot===spot):undefined)??
+    candidates.find(s=>!s.state.spot)??candidates[0]
+}
+export function matchesStop(step:Tour,view:Pick<ModelViewState,'selected'|'cabin'|'spot'>){
+  return step.state.selected===view.selected&&!!step.state.cabin===!!view.cabin&&step.state.spot===view.spot
 }

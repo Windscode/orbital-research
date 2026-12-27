@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import * as T from 'three'
@@ -16,7 +17,6 @@ const {
   fixed,
   pairWith,
 } = loadTypeScript('src/wingScale.ts')
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const read = (file) =>
   JSON.parse(readFileSync('research/' + file + '.json', 'utf8'))
 const vehicles = read('vehicles')

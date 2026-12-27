@@ -1,11 +1,27 @@
 import { useEffect, useState } from 'react'
-import { History, LibraryBig } from 'lucide-react'
+import type { Continuation } from './research/continuations'
+import { ArrowUpRight, History, LibraryBig } from 'lucide-react'
 import { assetUrl } from './assetUrl'
 
 const plates = {
-  ring: {name:'B 环深处的两路接收信号',kind:'卡西尼 · 无线电科学',href:'#/research?view=rings&radius=107000&field=tau',img:'/images/saturn-v25/jewel-small.webp'},
-  star: {name:'圈选 M67 的共同自行',kind:'Gaia DR3 · 目录数据',href:'#/resources?bench=gaia-archive',img:'/images/software-v25/m67-field.webp'},
-  frame: {name:'读一帧土星的原始与标定像元',kind:'VICAR · 影像样本',href:'#/resources?bench=jpl-vicar',img:'/data/software-v25/iss-iof.webp'},
+  ring: {
+    name: 'B 环深处的两路接收信号',
+    kind: '卡西尼 · 无线电科学',
+    href: '#/research?view=rings&radius=107000&field=tau',
+    img: '/images/saturn-v25/jewel-small.webp',
+  },
+  star: {
+    name: '圈选 M67 的共同自行',
+    kind: 'Gaia DR3 · 目录数据',
+    href: '#/resources?bench=gaia-archive',
+    img: '/images/software-v25/m67-field.webp',
+  },
+  frame: {
+    name: '读一帧土星的原始与标定像元',
+    kind: 'VICAR · 影像样本',
+    href: '#/resources?bench=jpl-vicar',
+    img: '/data/software-v25/iss-iof.webp',
+  },
   pixels: {
     name: '采样头触地前的一帧',
     kind: '观测原件 · SamCam',
@@ -103,13 +119,35 @@ export default function ReadingConnections({
   page,
   href,
   title,
+  study,
 }: {
+  study?: string
   page: string
   href: string
   title: string
 }) {
   const [tab, setTab] = useState<'related' | 'recent'>('related'),
     [visits, setVisits] = useState<Visit[]>(readLog)
+  const [collection, setCollection] = useState<{
+    id: string
+    links: Continuation[]
+  } | null>(null)
+  useEffect(() => {
+    if (!study) return
+    let active = true
+    import('./research/continuations')
+      .then(({ continueStudy }) => {
+        if (active) setCollection({ id: study, links: continueStudy(study) })
+      })
+      .catch(() => {
+        if (active) setCollection({ id: study, links: [] })
+      })
+    return () => {
+      active = false
+    }
+  }, [study])
+  const suggestions =
+    collection && collection.id === study ? collection.links : []
   useEffect(() => {
     if (!title || !href.startsWith('#/')) return
     setVisits((old) => {
@@ -131,11 +169,17 @@ export default function ReadingConnections({
     <aside className="reading-connections" aria-label="延伸阅读与本页足迹">
       <div className="connections-head">
         <div>
-          <button onClick={() => setTab('related')} aria-pressed={tab === 'related'}>
+          <button
+            onClick={() => setTab('related')}
+            aria-pressed={tab === 'related'}
+          >
             <LibraryBig size={17} />
-            相关案卷
+            {study ? '接着研究' : '相关案卷'}
           </button>
-          <button onClick={() => setTab('recent')} aria-pressed={tab === 'recent'}>
+          <button
+            onClick={() => setTab('recent')}
+            aria-pressed={tab === 'recent'}
+          >
             <History size={17} />
             本次阅读
           </button>
@@ -156,19 +200,49 @@ export default function ReadingConnections({
         )}
       </div>
       {tab === 'related' ? (
-        <div className="connections-plates">
-          {(related[page] || related.home).map((k) => {
-            const p = plates[k]
-            return (
-              <a key={k} href={p.href}>
-                <img src={assetUrl(p.img)} alt="" loading="lazy" />
+        <div
+          className={
+            suggestions.length
+              ? 'connections-plates has-studies'
+              : 'connections-plates'
+          }
+        >
+          {study && study !== collection?.id ? (
+            <span className="connections-pending" role="status">
+              正在读取相关研究…
+            </span>
+          ) : suggestions.length ? (
+            suggestions.map((p) => (
+              <a key={p.id} href={p.href} className="continuation">
+                <img
+                  className={p.model ? 'study-model' : ''}
+                  src={assetUrl(p.img)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span>
                   <small>{p.kind}</small>
                   <strong>{p.name}</strong>
+                  <em>{p.reason}</em>
                 </span>
+                <ArrowUpRight size={17} aria-hidden="true" />
               </a>
-            )
-          })}
+            ))
+          ) : (
+            (related[page] || related.home).map((k) => {
+              const p = plates[k]
+              return (
+                <a key={k} href={p.href}>
+                  <img src={assetUrl(p.img)} alt="" loading="lazy" />
+                  <span>
+                    <small>{p.kind}</small>
+                    <strong>{p.name}</strong>
+                  </span>
+                </a>
+              )
+            })
+          )}
         </div>
       ) : (
         <div className="connections-log">

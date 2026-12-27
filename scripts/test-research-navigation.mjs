@@ -7,7 +7,7 @@ import ts from 'typescript';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),require=createRequire(import.meta.url);
 async function moduleFrom(file){const source=await readFile(path.join(root,file),'utf8');let js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;js=js.replace(/from ['"]react['"]/g,`from ${JSON.stringify(pathToFileURL(require.resolve('react')).href)}`);return import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);}
 const {parseResearchHash,researchHash,findResearchDetail,validateStudyEntries,createStudyRecordStore,STUDY_KEY}=await moduleFrom('src/reading.ts');
-const {rankResearchSearch,searchExcerpt}=await moduleFrom('src/researchSearch.ts');
+const {rankResearchSearch,searchExcerpt,matchesResearchTerms,highlightedSegments}=await moduleFrom('src/researchSearch.ts');
 const read=async name=>JSON.parse(await readFile(path.join(root,'research',name+'.json'),'utf8'));
 const data={lessons:await read('learning'),resources:await read('library'),vehicles:await read('vehicles'),briefings:await read('briefings')};
 let count=0;
@@ -23,9 +23,33 @@ assert.deepEqual(validateStudyEntries({'frames-and-time':good,broken:{...good,no
 const items=[{id:'body',title:'任务设计',summary:'通用任务',searchText:'NAIF SPICE 教程',label:'知识库'},{id:'title',title:'NAIF SPICE',summary:'坐标与时间',searchText:'轨道',label:'工具与数据'},{id:'image',title:'Apollo LM',summary:'月面影像',searchText:'NASA',label:'影像图鉴'}];
 assert.equal(searchExcerpt(items[0],'ＳＰＩＣＥ'),'NAIF SPICE 教程');assert.equal(searchExcerpt(items[1],'spice'),items[1].summary);
 assert.deepEqual(rankResearchSearch(items,'ＳＰＩＣＥ').map(x=>x.id),['title','body']);assert.deepEqual(rankResearchSearch(items,'apollo NASA').map(x=>x.id),['image']);assert.deepEqual(rankResearchSearch(items,'Apollo missing'),[]);assert.deepEqual(rankResearchSearch(items,'  '),items);
+const missions=[
+ {id:'webb',title:'詹姆斯·韦布',summary:'主镜拼接',searchText:'波前 JWST',label:'飞行器档案'},
+ {id:'change-6',title:'嫦娥六号',summary:'月背',searchText:'太阳风 NILS',label:'飞行器档案'},
+ {id:'study-nils',title:'月面离子',summary:'嫦娥六号记录的负离子',searchText:'NILS',label:'公开数据研究'}]
+for(const q of ['韦伯 波前','JWST','ｗｅｂｂ','Webb 主镜'])assert.deepEqual(rankResearchSearch(missions,q).map(h=>h.id),['webb'])
+for(const q of ['嫦娥６号','ＣＥ－６','chang’e-6','CE6 NILS'])assert.deepEqual(rankResearchSearch(missions,q).map(h=>h.id),['change-6','study-nils'])
+assert.deepEqual(rankResearchSearch(missions,'嫦娥五号'),[])
+assert.equal(rankResearchSearch(missions,'study-nils')[0].id,'study-nils')
 assert.equal(rankResearchSearch([...items,{id:'long',title:'Artemis II 月球科学归档发布：影像已开放，SPICE 内核仍待确认',summary:'SPICE 数据归档',searchText:'',label:'研究情报'}],'SPICE')[0].id,'title');
 assert.equal(findResearchDetail('#/knowledge?read=lesson%2Forbit-propagation%2Fextra',data),null);
 
+for(const query of ['ISS','mir','CE6','TW-1','Webb','JWST','Viking 1','lro']){
+ const noise='Mission mirror ACSce6a TW-10 webbing jwstx Viking 10 ELROI'
+ assert.equal(matchesResearchTerms(noise,query),false,query)
+ assert.deepEqual(rankResearchSearch([{...items[0],title:noise,searchText:noise}],query),[],query)
+ assert.deepEqual(highlightedSegments(noise,query),[noise],query)
+}
+for(const [query,line] of [['International Space Station 太阳翼','国际空间站太阳翼'],['Viking 1 视差','维京一号双目视差'],['祝融号','ZHURONG'],['MIR','和平号'],['天问２号','TW-2'],['海盗1号','VIKING 1'],['CE-6','嫦娥六号'],['ISS','ISS电源'],['MRO','火星勘测轨道器']]){
+ assert.ok(matchesResearchTerms(line,query),query)
+ const tags=highlightedSegments(line,query)
+ assert.equal(tags.join(''),line)
+ assert.ok(tags.length>=3)
+}
+assert.deepEqual(highlightedSegments('投影 1㎜，ISS 任务','mm 国际空间站'),['投影 1','㎜','，','ISS',' 任务'])
+assert.deepEqual(highlightedSegments('Mission / ＩＳＳ','ISS'),['Mission / ','ＩＳＳ',''])
+assert.deepEqual(highlightedSegments('嫦娥六号','CE-6'),['','嫦娥六号',''])
+assert.deepEqual(highlightedSegments('C++ (with Qt)','C++'),['','C++',' (with Qt)'])
 // Two stores share one persisted snapshot, as independent browser tabs do.
 function storageFixture(seed={}){
   const values=new Map([[STUDY_KEY,JSON.stringify(seed)]]);

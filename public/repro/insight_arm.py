@@ -206,6 +206,44 @@ def survey():
             "hp3OriginalFromSeisSiteHorizontalM": horizontal("seisGround", "hp3Ground")}
 
 
+def kinematic_chain(records, et):
+    """Read the local offsets in SPK segment frames, including camera support.
+
+    The CK supplies orientations, not joint positions. The IDC reference
+    rotation is relative to the elbow, while its origin is *offset from
+    the wrist* in the end-effector frame. Preserve both relationships.
+    """
+    names = {point: key for key, point in JOINTS.items()}
+    names.update({-189000: "lander", -189100: "payload", -189131: "idcRef"})
+    links = {}
+    order = ("payload", "shoulder", "elevation", "elbow", "wrist",
+             "grapple", "scoop", "blade", "idcRef", "idc")
+    points = {key: point for point, key in names.items()}
+    t0, t1 = next(iter(records.values()))["timesSclk"]
+    trials = []
+    for f in (0., .1, .25, .5, .75, .9, 1.):
+        epoch = sp.sct2e(-189, (1-f)*t0 + f*t1)
+        trials.append({"fraction": f, "utc": sp.et2utc(epoch, "ISOC", 6) + "Z",
+                       "sm": {key: (sp.spkpos(str(points[key]), epoch, SM, "NONE", "-189000")[0] * 1000).tolist()
+                              for key in order}})
+    for key in order:
+        number = points[key]
+        _, descriptor, _ = sp.spksfs(number, et, 100)
+        _, ids = sp.dafus(descriptor, 2, 6)
+        _, centre, frame_id = (int(x) for x in ids[:3])
+        frame = sp.frmnam(frame_id)
+        vector = sp.spkpos(str(number), et, frame, "NONE", str(centre))[0] * 1000
+        links[key] = {"point": number, "parent": names[centre],
+                      "frame": frame, "offset": vector.tolist()}
+    return {
+        "convention": "Origins and offsets from the SPK in metres. Fixed rotations map child axes into parent axes. CK quaternions map reference axes into joint axes. Checkpoints use SCLK fractions.",
+        "links": links,
+        "fixed": {a: {"parent": b, "matrix": checked_rotation(sp.pxform(a, b, et)).tolist()}
+                  for a, b in [("INSIGHT_PAYLOAD", SM), ("INSIGHT_IDA_EFFECTOR", "INSIGHT_IDA_WRIST")]},
+        "checkpoints": trials
+    }
+
+
 def calculate(files):
     et = sp.str2et(P_PICK)
     records, times = raw_bracket(files[CK], et)
@@ -253,6 +291,7 @@ def calculate(files):
         "bracketUtc": [sp.et2utc(t, "ISOC", 6) + "Z" for t in times],
         "sampleSeparationSeconds": float(times[1] - times[0]),
         "rawCk": records, "endpointDifferenceM": deltas,
+        "kinematics": kinematic_chain(records, et),
         "frame": SM, "origin": -189000, "units": "m",
         "naifPoints": JOINTS, "mechanicalCoordinates": {k: p.tolist() for k, p in xyz.items()},
         "rotationFrames": {"INSIGHT_" + ROTATIONS[k]: m.tolist() for k, m in arms.items()},

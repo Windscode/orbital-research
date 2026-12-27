@@ -1,3 +1,4 @@
+import {plateEdge} from './insight/outline'
 import * as THREE from 'three'
 import type {ModelBuilderContext as Context,Point3 as P} from './modelTypes'
 import {Part,add,col,cross,move,reference,signs,span,unit,X,Y,Z,zero,type Pose} from './modelDetail'
@@ -24,11 +25,6 @@ const polar=(angle:number,r:number,h=0):P=>[cos(angle)*r,h,sin(angle)*r]
 const ring=(origin:P,r:number,y:number,a:number)=>add(origin,polar(a,r,y))
 const support=(a:number)=>reference(zero,polar(a,1),Y,polar(a+PI/2,1))
 const axis=(v:P,axis:P=Y)=>(h:number)=>move(v,axis,h)
-const plateEdge=[
-  [.78,-.305],[.78,.42],[.651,.703],[.492,.832],[.245,.923],[.128,.949],
-  [-.167,.949],[-.386,.892],[-.577,.755],[-.705,.576],[-.78,.355],[-.78,-.329],
-  [-.684,-.611],[-.489,-.793],[-.222,-.898],[.22,-.898],[.492,-.796],[.678,-.612],
-]
 const lip=(y:number,t=1)=>plateEdge.map(([x,z]):P=>[x*t,y,z*t])
 const stowSeis:P=[.032,0,.364]
 

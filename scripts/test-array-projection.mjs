@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
@@ -22,7 +23,6 @@ const {
   rowPage,
   bestCamera,
 } = loadTypeScript('src/optics/array.ts')
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const model = buildVehicleModel(
   read('vehicles').find((v) => v.id === 'lageos-1'),
   new THREE.Plane(),

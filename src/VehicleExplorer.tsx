@@ -1,3 +1,5 @@
+import { layerSettings } from './modelLayers'
+import { cabinAddress, readCabin, type CabinPose } from './cabinPath'
 import { CabinControls, CabinLook } from './CabinView'
 import AssetDownload from './AssetDownload'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -6,6 +8,9 @@ import {
   ArrowUpRight,
   Box,
   Camera,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
   Crosshair,
   Eye,
   EyeOff,
@@ -28,8 +33,8 @@ import {
 } from './modelView'
 import { useVehicleScene } from './useVehicleScene'
 import type { Vehicle } from './types'
-import { vehicleImages } from './media'
-import { useMediaViewer } from './VisualMedia'
+import { useOptionalResource } from './useOptionalResource'
+import { photoIndex, useMediaViewer } from './MediaContext'
 import './hubble-servicing.css'
 import './rosetta-model.css'
 import {
@@ -38,7 +43,7 @@ import {
   selectConfiguration,
   type Configuration,
 } from './flightConfigurations'
-import { modelTours } from './modelTours'
+import { modelTours, matchesStop, openingStop } from './modelTours'
 import './model-lab.css'
 
 const modes: { id: ModelMode; label: string; icon: typeof Box }[] = [
@@ -68,13 +73,22 @@ export default function VehicleExplorer({
   onRead,
   initialPart,
   initialAssembly,
+  initialCabin,
+  initialSpot,
   onPartChange,
 }: {
   vehicle: Vehicle
   onRead: () => void
   initialPart?: string
   initialAssembly?: string
-  onPartChange?: (id?: string, assembly?: string) => void
+  initialCabin?: string
+  initialSpot?: string
+  onPartChange?: (
+    id?: string,
+    assembly?: string,
+    inside?: string,
+    spot?: string,
+  ) => void
 }) {
   const host = useRef<HTMLDivElement>(null)
   const sidePanel = useRef<HTMLDivElement>(null)
@@ -125,12 +139,8 @@ export default function VehicleExplorer({
           (!!tour || vehicle.model?.kind === 'rocket')
   // On a shared detail link use the cutaway, neighbours and camera which
   // expose that part. Avoid entering a cabin or replaying a time sequence.
-  const shot = tour?.steps.find(
-    (step) =>
-      step.state.selected === selectedOnOpen &&
-      (step.focus || step.state.isolated) &&
-      !step.state.cabin,
-  )
+  const openingPose = readCabin(vehicle.id, selectedOnOpen, initialCabin)
+  const shot = openingStop(tour, selectedOnOpen, !!openingPose, initialSpot)
   const [view, setView] = useState<ModelViewState>(() => ({
       ...initialModelView,
       mode: isShellHidden(selectedOnOpen || '') ? 'xray' : 'solid',
@@ -139,9 +149,15 @@ export default function VehicleExplorer({
       hidden: isHuygens ? revealHuygens(selectedOnOpen) : [],
       grid: false,
       ...shot?.state,
+      ...(openingPose ? { cabin: openingPose } : {}),
+      ...(vehicle.id === 'lageos-1' && selectedOnOpen === 'infrared'
+        ? { labels: false }
+        : {}),
       ...(isDragon && byItself(selectedOnOpen) ? { isolated: true } : {}),
     })),
-    [ortho, setOrtho] = useState(false),
+    [ortho, setOrtho] = useState(
+      vehicle.id === 'lageos-1' && selectedOnOpen === 'infrared',
+    ),
     [tab, setTab] = useState<'parts' | 'research'>('parts'),
     [query, setQuery] = useState('')
   const isRosetta = vehicle.id === 'rosetta',
@@ -158,13 +174,32 @@ export default function VehicleExplorer({
     [view, assembly],
   )
   const openImage = useMediaViewer()
-  const remember = (id?: string) =>
+  const remember = (id?: string, cabin?: CabinPose, spot?: string) =>
     onPartChange?.(
       id,
       assembly ? (assembly === series.modes[0] ? '' : assembly.key) : undefined,
+      cabin ? cabinAddress(cabin) : undefined,
+      spot,
     )
+  // Persist a settled view without writing history for every pointer event.
+  useEffect(() => {
+    if (!view.cabin) return
+    const timer = setTimeout(() => {
+      if (
+        new URLSearchParams(location.hash.split('?')[1]).get('model') ===
+        vehicle.id
+      )
+        remember(view.selected, view.cabin)
+    }, 140)
+    return () => clearTimeout(timer)
+  }, [view.cabin, view.selected, vehicle.id])
   const patch = (value: Partial<ModelViewState>) =>
-    setView((old) => ({ ...old, cabin: undefined, ...value }))
+    setView((old) => ({
+      ...old,
+      cabin: undefined,
+      ...(value.selected !== undefined ? { spot: undefined } : {}),
+      ...value,
+    }))
   const choose = (id: string) => {
     remember(id || undefined)
     patch({
@@ -195,10 +230,13 @@ export default function VehicleExplorer({
       )
   }, [selectedOnOpen, isHuygens])
   const scene = useVehicleScene(host, vehicle, sceneView, choose)
+  const visibility = layerSettings(sceneView, scene.layers)
   const framed = useRef(false)
   useEffect(() => {
     if (!scene.ready || framed.current) return
     framed.current = true
+    if (vehicle.id === 'lageos-1' && selectedOnOpen === 'infrared')
+      scene.api.current.projection(true)
     if (isRosetta && ['philae', 'payload'].includes(selectedOnOpen || ''))
       scene.api.current.preset('rear-quarter', 'body')
     else if (shot) scene.api.current.preset(shot.direction || 'iso', shot.focus)
@@ -234,6 +272,20 @@ export default function VehicleExplorer({
     ['scintillator', 'polar'].includes(view.selected)
       ? ['读取伽马暴记录', '#/research?view=polar']
       : tour?.reading
+  const stops =
+    tour?.steps.filter(
+      (step) => !assembly?.removed.includes(step.state.selected),
+    ) ?? []
+  const activeStop = stops.findIndex((step) => matchesStop(step, view))
+  const inspectSelected = () => {
+    setTab('parts')
+    requestAnimationFrame(() => {
+      const target =
+        sidePanel.current?.querySelector<HTMLElement>('.part-detail')
+      target?.focus({ preventScroll: true })
+      target?.scrollIntoView({ block: 'start' })
+    })
+  }
   const selectedFeatures =
     review?.features.filter((feature) => feature.partId === view.selected) || []
   const carriedParts = assembly
@@ -253,6 +305,7 @@ export default function VehicleExplorer({
     if (lastPart(id)) return
     const hiding = !view.hidden.includes(id)
     if (hiding && id === view.selected) remember()
+    else if (view.cabin) remember(view.selected)
     patch({
       hidden: hiding
         ? [...view.hidden, id]
@@ -278,7 +331,7 @@ export default function VehicleExplorer({
     setView(next)
     setQuery('')
     setTab('parts')
-    remember(next.selected)
+    remember(next.selected, next.cabin, next.spot)
     requestAnimationFrame(() =>
       scene.api.current.preset(direction || 'iso', focus),
     )
@@ -349,10 +402,11 @@ export default function VehicleExplorer({
       scene.api.current.preset('rear-quarter', 'body'),
     )
   }
+  const photos = useOptionalResource(photoIndex, isHuygens || isRosetta)
+  const relatedPhotos =
+    photos.data?.filter((m) => m.vehicleIds?.includes(vehicle.id)) ?? []
   const departure = isRosetta
-    ? vehicleImages('rosetta').find(
-        (image) => image.id === 'rosetta-philae-descent',
-      )
+    ? relatedPhotos.find((image) => image.id === 'rosetta-philae-descent')
     : undefined
   const coreVisible =
     isHuygens && huygensShells.every((id) => view.hidden.includes(id))
@@ -390,7 +444,7 @@ export default function VehicleExplorer({
     )
   }
   const huygensPhoto = isHuygens
-    ? vehicleImages('huygens').find(
+    ? relatedPhotos.find(
         (photo) =>
           photo.id ===
           (experimentVisible
@@ -440,7 +494,12 @@ export default function VehicleExplorer({
             <p>{activeConfiguration || '公开构型的简化研究模型'}</p>
           </div>
           <span>
-            {vehicle.year} <b>/</b>{' '}
+            {vehicle.id === 'soyuz'
+              ? '系列始于 1967'
+              : vehicle.id === 'mir'
+                ? '1996 年 8–9 月'
+                : vehicle.year}{' '}
+            <b>/</b>{' '}
             {assembly
               ? model.parts.length - assembly.removed.length
               : model.parts.length}{' '}
@@ -453,6 +512,31 @@ export default function VehicleExplorer({
             role="group"
             aria-label="飞行构型"
           >
+            <label className="mesh-select-compact">
+              <select
+                value={assembly.key}
+                aria-label="切换飞行构型"
+                disabled={!scene.ready}
+                onChange={(event) => {
+                  const choice = series.modes.find(
+                    (mode) => mode.key === event.target.value,
+                  )
+                  if (choice) setConfiguration(choice)
+                }}
+              >
+                {!series.modes.includes(assembly) && (
+                  <option value={assembly.key} disabled>
+                    {assembly.label}
+                  </option>
+                )}
+                {series.modes.map((mode) => (
+                  <option key={mode.key} value={mode.key}>
+                    {mode.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={16} />
+            </label>
             {series.modes.map((mode) => (
               <button
                 key={mode.key}
@@ -499,10 +583,57 @@ export default function VehicleExplorer({
           </div>
         )}
         {tour && (
-          <div className="mesh-tour" role="group" aria-label="重点结构">
+          <div
+            className="mesh-tour mesh-guide"
+            role="group"
+            aria-label="重点结构"
+          >
+            {stops.length > 0 && (
+              <div className="mesh-guide-compact">
+                <button
+                  aria-label="上一处重点结构"
+                  disabled={!scene.ready || activeStop === 0}
+                  onClick={() =>
+                    explore(
+                      stops[activeStop < 0 ? stops.length - 1 : activeStop - 1],
+                    )
+                  }
+                >
+                  <ChevronLeft size={19} />
+                </button>
+                <label className="mesh-select-compact">
+                  <select
+                    value={activeStop}
+                    aria-label="选择重点结构"
+                    disabled={!scene.ready}
+                    onChange={(event) =>
+                      explore(stops[Number(event.target.value)])
+                    }
+                  >
+                    <option disabled value="-1">
+                      重点结构　{stops.length} 处
+                    </option>
+                    {stops.map((step, i) => (
+                      <option key={step.label} value={i}>
+                        {String(i + 1).padStart(2, '0')}　{step.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown size={16} />
+                </label>
+                <button
+                  aria-label="下一处重点结构"
+                  disabled={!scene.ready || activeStop === stops.length - 1}
+                  onClick={() => explore(stops[activeStop + 1])}
+                >
+                  <ChevronRight size={19} />
+                </button>
+              </div>
+            )}
             {tour.steps.map((step) => (
               <button
                 key={step.label}
+                aria-pressed={matchesStop(step, view)}
                 disabled={
                   !scene.ready ||
                   !!assembly?.removed.includes(step.state.selected)
@@ -513,12 +644,20 @@ export default function VehicleExplorer({
               </button>
             ))}
             {reading && (
-              <a href={reading[1]}>
+              <a className="mesh-read-guide" href={reading[1]}>
                 {reading[0]}
                 <ArrowUpRight size={14} />
               </a>
             )}
           </div>
+        )}
+        {photos.failed && (
+          <p role="status">
+            未能载入任务照片。
+            <button type="button" onClick={photos.retry}>
+              重试
+            </button>
+          </p>
         )}
         {isHuygens && (
           <div className="rosetta-model-config">
@@ -560,9 +699,7 @@ export default function VehicleExplorer({
               <button
                 type="button"
                 className="rosetta-release-photo"
-                onClick={() =>
-                  openImage(huygensPhoto, vehicleImages('huygens'))
-                }
+                onClick={() => openImage(huygensPhoto, relatedPhotos)}
               >
                 <img src={huygensPhoto.src} alt="" loading="lazy" />
                 {experimentVisible
@@ -646,7 +783,12 @@ export default function VehicleExplorer({
             </button>
           </div>
         )}
-        <div className="model-viewport">
+        <div
+          className="model-viewport"
+          tabIndex={-1}
+          aria-label="三维观察区"
+          role="region"
+        >
           <div className="model-canvas" ref={host} />
           {(!scene.ready || scene.error) && (
             <div className="model-placeholder">
@@ -655,10 +797,23 @@ export default function VehicleExplorer({
                 alt={vehicle.name + ' 静态构型'}
               />
               <p>{scene.error || '正在构建三维部件…'}</p>
+              {scene.retry && (
+                <button
+                  type="button"
+                  className="assembly-retry"
+                  onClick={scene.retry}
+                >
+                  重新加载模型
+                </button>
+              )}
             </div>
           )}
           {view.cabin && scene.ready ? (
-            <CabinLook pose={view.cabin} change={(cabin) => patch({ cabin })} />
+            <CabinLook
+              seated={vehicle.id === 'soyuz'}
+              pose={view.cabin}
+              change={(cabin) => patch({ cabin })}
+            />
           ) : (
             <>
               <div
@@ -701,6 +856,7 @@ export default function VehicleExplorer({
         </div>
         {view.cabin ? (
           <CabinControls
+            seated={vehicle.id === 'soyuz'}
             pose={view.cabin}
             change={(cabin) => patch({ cabin })}
             exit={reset}
@@ -711,6 +867,9 @@ export default function VehicleExplorer({
             {selected && (
               <div className="mesh-selection">
                 <span>{selected.name}</span>
+                <button className="mesh-inspect" onClick={inspectSelected}>
+                  看说明
+                </button>
                 <button
                   onClick={() => scene.api.current.preset('iso', selected.id)}
                 >
@@ -730,12 +889,31 @@ export default function VehicleExplorer({
                 </button>
               </div>
             )}
+            {view.mode === 'internal' &&
+              !visibility.canReveal &&
+              visibility.hasOuter && (
+                <p role="status" className="layer-explainer">
+                  所选部件只有外部结构，已保留外形。
+                </p>
+              )}
             <div className="model-toolbar">
               <div>
                 {modes.map((item) => (
                   <button
                     key={item.id}
                     className={view.mode === item.id ? 'active' : ''}
+                    disabled={
+                      view.mode !== item.id &&
+                      ((item.id === 'internal' && !visibility.canReveal) ||
+                        (item.id === 'xray' && !visibility.hasOuter))
+                    }
+                    title={
+                      item.id === 'internal' && !visibility.canReveal
+                        ? visibility.hasOuter
+                          ? '当前部件未单独重建内构'
+                          : '当前显示的都是内部零件'
+                        : undefined
+                    }
                     onClick={() => patch({ mode: item.id })}
                     aria-pressed={view.mode === item.id}
                   >
@@ -974,7 +1152,18 @@ export default function VehicleExplorer({
               </p>
             )}
             {selected ? (
-              <div className="part-detail" aria-live="polite">
+              <div className="part-detail" tabIndex={-1} aria-live="polite">
+                <button
+                  className="mesh-return-scene"
+                  onClick={() => {
+                    const target =
+                      host.current?.closest<HTMLElement>('.model-viewport')
+                    target?.focus({ preventScroll: true })
+                    target?.scrollIntoView({ block: 'start' })
+                  }}
+                >
+                  回到模型 ↑
+                </button>
                 <span className="eyebrow">
                   {selected.evidence}　/　
                   {String(model.parts.indexOf(selected) + 1).padStart(2, '0')}

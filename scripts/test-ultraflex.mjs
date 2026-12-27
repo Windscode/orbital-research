@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
@@ -8,7 +9,6 @@ import {inspectAssembly,near,vec} from './check-model-mechanics.mjs'
 
 const json=path=>JSON.parse(readFileSync(path,'utf8'))
 const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex')
-const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts')
 const {initialModelView,partVisible}=loadTypeScript('src/modelView.ts')
 const {modelTours}=loadTypeScript('src/modelTours.ts')
 const record=(file,id)=>json('research/'+file+'.json').find(x=>x.id===id)

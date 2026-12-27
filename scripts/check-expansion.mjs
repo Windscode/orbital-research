@@ -1,8 +1,9 @@
+import { buildVehicleModel, cameraFrame, registeredModels } from './model-workshop.mjs'
+import { verifyExportedGeometry } from './verify-exported-geometry.mjs'
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {loadTypeScript} from './load-typescript.mjs';
 import * as THREE from 'three';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -136,9 +137,9 @@ await test('all engineering resources expose the expanded selection fields', () 
   }
 });
 
-const { buildVehicleModel, cameraFrame } = loadTypeScript(path.join(root,'src','modelGeometry.ts'));
 let framedModels = 0, framedViews = 0, projectedCorners = 0, largestScreenCoordinate = 0;
 await test(cameraTestLabel, () => {
+  assert.deepEqual([...registeredModels].sort(),vehicles.filter(v=>v.model).map(v=>v.id).sort(),'Every archive record needs one registered model');
   assert.equal(typeof cameraFrame, 'function', 'cameraFrame export is missing');
   const aspects = [.45, .7, 1, 2.5], explosionLevels = [0, 1.25, 2.5];
   const directions = [
@@ -221,6 +222,7 @@ await test('all vehicle dossiers provide a model, public references, and complet
 for (const v of vehicles.filter(v => v.model)) await test(`finite geometry, transforms and part selection: ${v.id}`, () => {
   const built = buildVehicleModel(v, new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0));
   try {
+    if (!skipModelFiles) verifyExportedGeometry(v,built);
     array(built.parts, `${v.id}: generated parts`); array(built.meshes, `${v.id}: meshes`);
     unique(built.parts.map(p => p.id), `${v.id}: generated groups`);
     const partIds = new Set(built.parts.map(p => p.id));

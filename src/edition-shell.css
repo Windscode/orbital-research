@@ -274,3 +274,47 @@
     font-size: 13px;
   }
 }
+
+.connections-plates .continuation {
+  display:grid;
+  grid-template-columns:clamp(88px,8vw,136px) minmax(0,1fr) auto;
+  gap:clamp(12px,1.4vw,22px);
+  padding-block:8px;
+  align-items:center;
+}
+.connections-plates .continuation img {
+  border:0;
+  height:auto;
+  width:100%;
+  aspect-ratio:1.18;
+  border-radius:3px;
+}
+.connections-plates .continuation .study-model {
+  object-fit:contain;
+  padding:5px;
+  background:#102031;
+}
+.connections-plates .continuation strong {
+  font-size:clamp(16px,1.25vw,18px);
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.connections-plates .continuation small {font-weight:550;line-height:1.5}
+.connections-plates .continuation em {
+  font-style:normal;
+  color:#39534a;
+  font-size:13px;
+  line-height:1.65;
+}
+.connections-plates .continuation svg {color:#365b50}
+@media(max-width:960px) {
+ .connections-plates.has-studies {grid-template-columns:1fr;gap:5px}
+ .connections-plates .continuation + .continuation {border-top:1px solid #bfccc5;padding-top:15px}
+ .connections-plates .continuation img {max-height:85px}
+}
+@media(max-width:520px) {
+ .connections-plates .continuation {grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
+ .connections-plates .continuation strong {font-size:15px}
+ .connections-plates .continuation svg{display:none}
+ .connections-plates .continuation img{margin-top:2px}
+}

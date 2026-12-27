@@ -1,5 +1,9 @@
 import { createContext, lazy, Suspense, useContext, useState } from 'react'
 import type { ResearchMedia } from './media'
+import { cachedResource } from './cachedResource'
+export const photoIndex = cachedResource(
+  async () => (await import('./media')).mediaItems,
+)
 const ArchiveDialog = lazy(() =>
   import('./VisualMedia').then((m) => ({ default: m.ArchiveDialog })),
 )

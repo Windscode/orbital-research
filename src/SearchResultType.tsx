@@ -26,20 +26,26 @@ const icons: Record<string, typeof BookOpen> = {
   飞行器档案: Box,
   研究情报: Newspaper,
   情报来源: FileText,
+  机构原模: Box,
+  'ESA 发布模型': Box,
+  工程图版: Layers,
+  工程实例: ChartNoAxesCombined,
   影像图鉴: Camera,
 }
 export default function SearchResultType({
   id,
   label,
+  vehicle,
   image,
 }: {
   id: string
   label: string
+  vehicle?: boolean
   image?: string
 }) {
   const src =
     image ||
-    (label === '飞行器档案'
+    (vehicle
       ? assetUrl('/models/' + id + '.webp')
       : label === '工具与数据' && identities.has(id)
         ? assetUrl('/images/software-marks/' + id + '.webp')

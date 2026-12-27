@@ -5,35 +5,127 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "change-6",
-    "configuration": "月背着陆—上升组合体 · 采样机构、通信与科学载荷示意",
-    "reviewedOn": "2026-10-26",
+    "configuration": "月背采样期间的着陆器与上升器 · 表取、钻取及月面科学载荷",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "采用独立上升器、双太阳翼及四腿平台，补入机械臂、钻具和交会接口。",
-      "增加中继通信天线以及 NILS 等国际载荷功能外包络，区别于嫦娥五号并列返回器展示。"
+      "按着陆后、上升前的组合体绘制。三根捕获连杆留在上升器，月面平台保留支架、钻具和反射器。",
+      "表取臂末端保留两件工具，钻具用局部剖件展示取芯袋的位置。按论文区分月壤雷达的十副主列天线和两副偏置天线。",
+      "将 NILS 外壳、选能器、飞行时间单元分开。全景相机、氡探测仪和角反射器也可独立检查。"
     ],
     "features": [
       {
-        "title": "采样与科学设备",
-        "detail": "继承的相机、矿物光谱与月壤结构探测设备为采样环境提供观测。模型将采样机构与仪器包分别命名。",
-        "partId": "instruments",
-        "sourceUrl": "https://www.cas.cn/cm/202406/t20240603_5016504.shtml"
+        "title": "月背着陆平台",
+        "detail": "着陆腿承受触地冲击，平台还须为月面起飞提供支承。移开上升器可看见独立支点与中央开敞区。",
+        "partId": "body",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
       },
       {
-        "title": "NILS 载荷",
-        "detail": "NILS 用于月表负离子和电子相关测量。显示的设备包仅表示其在着陆器上的功能存在，不是探头内部光学或电场结构。",
-        "partId": "instruments",
-        "sourceUrl": "https://nssc.cas.cn/xwdt2015/xwsd2015/202406/t20240607_7186465.html"
+        "title": "四套缓冲支腿",
+        "detail": "主发动机关机后，支腿缓冲剩余的下落速度。图中的四垫共面，不能据此推断落点坡度或各腿压缩行程。",
+        "partId": "legs",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
       },
       {
-        "title": "上升与样品接口",
-        "detail": "着陆器留在月面，上升器携样品进入交会阶段。模型把上升器和样品接口独立分组，避免理解为整体着陆器返回地球。",
+        "title": "着陆变推力发动机",
+        "detail": "下降时需要一边减速一边调整推力。7500 N 是发动机的级别，不能当作末段持续推力。",
+        "partId": "propulsion",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
+      },
+      {
+        "title": "双侧太阳翼",
+        "detail": "两侧翼面各经根部铰接到平台。分片与电池纹理参照 DORN 集成示意，展示角度未套用实际太阳方位。",
+        "partId": "solar",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
+      },
+      {
+        "title": "定向中继天线",
+        "detail": "图中两个回转关节只说明如何改变指向。判断可用时段还须分别检查中继星到着陆区、到地面站的可见性。",
+        "partId": "antenna",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
+      },
+      {
+        "title": "表取臂与双采样器",
+        "detail": "四自由度机械臂携带两种末端采样器和微小相机。铲口朝下的姿态用来比较两种取样方式，未对应某次采样编号。",
+        "partId": "instruments",
+        "sourceUrl": "https://www.cdstm.cn/gallery/zhuanti/rd/art/2024/art_c3c82f07f2094ba78cd9c918d194e22d.html"
+      },
+      {
+        "title": "钻取装置",
+        "detail": "沿支座向下看，最外层钻杆旋转切入月壤，取芯管留在内侧。模型以触地前后为参照，未画入月面下的地层。",
+        "partId": "drill",
+        "sourceUrl": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+      },
+      {
+        "title": "钻杆内的取芯袋",
+        "detail": "把三层的截面错开，能直接看到柔性取芯袋贴靠的位置。此处只截取一小段，壁厚、半径与开口角供辨识。",
+        "partId": "drill-core",
+        "sourceUrl": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+      },
+      {
+        "title": "月壤结构探测仪 LRPR",
+        "detail": "每组有 132 个有向收发组合。六号论文明确沿用五号布局，主列第 7、8 副之间留宽缝，另两副旁置。",
+        "partId": "lrpr",
+        "sourceUrl": "https://doi.org/10.1038/s43247-025-02631-4"
+      },
+      {
+        "title": "双目全景相机 PCAM",
+        "detail": "左、右焦距分别为 50.8 和 50.9 mm。立体量测还要校正相机姿态、镜头畸变和照片之间的对应关系。",
+        "partId": "pcam",
+        "sourceUrl": "https://doi.org/10.1038/s41467-025-59443-5"
+      },
+      {
+        "title": "月球矿物光谱分析仪与着陆相机",
+        "detail": "侧面转动的是月球矿物光谱分析仪。另在底板画出下视着陆相机 LCAM，它提供下降影像，焦距 15.4 mm。",
+        "partId": "minerals",
+        "sourceUrl": "https://sitp.cas.cn/xwzx/kydt/202406/t20240605_7184636.html"
+      },
+      {
+        "title": "月表负离子分析仪 NILS",
+        "detail": "整机外包络 99 × 167 × 240 mm。入口指向近水平，扫描时由偏转电极选取月面或天空方向进入的粒子。",
+        "partId": "nils",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "NILS 偏转与选能",
+        "detail": "仪器使用 48 档选能电压。不同质量的粒子可能通过同一档，鉴别它们还要测量通过下一段的时间。",
+        "partId": "nils-selector",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "NILS 飞行时间单元",
+        "detail": "两次表面作用产生的次级电子分别进入两个电子倍增器。用时间差估计速度，还须考虑加速电压、散射损失和计时响应。",
+        "partId": "nils-tof",
+        "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "氡探测仪 DORN",
+        "detail": "两片硅的信号用于辨别带电粒子本底。两组视场覆盖不同范围的月面与天空，入口处还设有微小的定标源。",
+        "partId": "dorn",
+        "sourceUrl": "https://cnes.fr/projets/dorn/instruments"
+      },
+      {
+        "title": "激光角反射器 INRRI",
+        "detail": "光学头最大视场全角 120°。上升器离开后，论文给出的整器无遮挡半锥角为 42°。LOLA 于 2024 年 7 月 31 日首次成功观测。",
+        "partId": "inrri",
+        "sourceUrl": "https://doi.org/10.34133/space.0301"
+      },
+      {
+        "title": "携样上升器",
+        "detail": "2024 年 6 月 4 日 7 时 38 分（北京时间）上升器从月背起飞。采样平台及其侧面的 NILS 留在月面。",
         "partId": "stage-2",
-        "sourceUrl": "https://www.cas.cn/cm/202406/t20240603_5016504.shtml"
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10543020/content.html"
+      },
+      {
+        "title": "三根连杆与样品容器",
+        "detail": "6 月 6 日北京时间 14 时 48 分完成对接，15 时 24 分样品容器转入返回器。对接和转移相隔 36 分钟。",
+        "partId": "docking",
+        "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10546600/content.html"
       }
     ],
     "uncertainties": [
-      "中继天线姿态、各国际载荷的精确安装坐标和内部布置仍属示意。",
-      "模型不含鹊桥二号、轨道器和地球返回器，不能将其视为整项任务的完整飞行组合体。"
+      "以米建模。平台尺寸、隔热层褶皱、翼面分段、安装站位及机械臂姿态据图估计，不能用来反演真实机构干涉、质心或采样点。",
+      "上升前并列展示钻具与表取臂，隐藏上升器可观察留在月面的设备。钻杆伸出量、容器位置和天线指向没有对应到某一秒的遥测。",
+      "NILS 内外电极用等截面弧片近似，彩线示意典型粒子路径。DORN、INRRI 的视场和 LRPR 的天线相位中心需以各自标定资料为准。"
     ],
     "sources": [
       {
@@ -43,6 +135,70 @@
       {
         "title": "中国科学院 · 嫦娥六号继承载荷与国际载荷",
         "url": "https://www.cas.cn/cm/202406/t20240603_5016504.shtml"
+      },
+      {
+        "title": "国家航天局 · 着陆缓冲、太阳翼和定向天线展开",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
+      },
+      {
+        "title": "国家航天局 · 钻取、表取与密封封装",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545860/content.html"
+      },
+      {
+        "title": "国家航天局 · 3000 N 发动机与月背起飞",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10543020/content.html"
+      },
+      {
+        "title": "国家航天局 · 月轨交会、三套抱爪与三根连杆",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10546600/content.html"
+      },
+      {
+        "title": "辽宁省政府 · 中科院金属所研制的钻具结构",
+        "url": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+      },
+      {
+        "title": "中国数字科技馆 · 四自由度机械臂与甲乙两种采样器",
+        "url": "https://www.cdstm.cn/gallery/zhuanti/rd/art/2024/art_c3c82f07f2094ba78cd9c918d194e22d.html"
+      },
+      {
+        "title": "Canu-Blot 等 · NILS 仪器结构、坐标与实验室标定，图 4、6–8",
+        "url": "https://doi.org/10.1007/s11214-025-01162-w"
+      },
+      {
+        "title": "Wieser 等 · 嫦娥六号测得的月表负离子，图 2、5–6",
+        "url": "https://doi.org/10.1038/s43247-025-02399-7"
+      },
+      {
+        "title": "瑞典研究数据门户 · NILS 月面方向能量与质量矩阵，第 3 版",
+        "url": "https://researchdata.se/en/catalogue/dataset/2024-442/3"
+      },
+      {
+        "title": "Yan 等 · 表 2，着陆相机和全景相机参数",
+        "url": "https://doi.org/10.1038/s41467-025-59443-5"
+      },
+      {
+        "title": "中科院上海技术物理所 · 月球矿物光谱分析仪与两种探测模式",
+        "url": "https://sitp.cas.cn/xwzx/kydt/202406/t20240605_7184636.html"
+      },
+      {
+        "title": "Communications Earth & Environment · 嫦娥六号月壤雷达观测",
+        "url": "https://doi.org/10.1038/s43247-025-02631-4"
+      },
+      {
+        "title": "Remote Sensing · 嫦娥五号 LRPR 的非等间距天线布局，图 2",
+        "url": "https://www.mdpi.com/2072-4292/14/14/3378"
+      },
+      {
+        "title": "法国国家空间研究中心 · DORN 双层硅探测器",
+        "url": "https://cnes.fr/projets/dorn/instruments"
+      },
+      {
+        "title": "IN2P3 · DORN 研制期外形与远近两组视场，第 17–21 页",
+        "url": "https://indico.in2p3.fr/event/29399/contributions/125045/attachments/79234/115893/DORN_Reseau_IN2P3_Juillet_2023.pdf#page=18"
+      },
+      {
+        "title": "Wang 等 · INRRI 光学结构、遮挡分析与首次在轨测距",
+        "url": "https://doi.org/10.34133/space.0301"
       }
     ]
   },
@@ -50,51 +206,128 @@
     {
       "id": "body",
       "name": "月背着陆平台",
-      "description": "承担采样与月面科学任务，布局为功能示意。",
+      "description": "甲板上方的桁架承托上升器，中间留出发动机下方的空间。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
-    },
-    {
-      "id": "stage-2",
-      "name": "上升器",
-      "description": "携样品进入月球轨道并参与交会。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
     },
     {
       "id": "legs",
-      "name": "着陆支腿",
-      "description": "支撑月面作业，接触参数不由外观推定。",
+      "name": "四套缓冲支腿",
+      "description": "每个圆形脚垫上方有一根主支柱和两条斜撑。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
     },
     {
-      "id": "instruments",
-      "name": "采样与科学载荷",
-      "description": "实施月背采样和相关测量。",
+      "id": "propulsion",
+      "name": "着陆变推力发动机",
+      "description": "平台底部是 7500 N 级变推力发动机，其喷口与上升器喷口分属两层。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
-    },
-    {
-      "id": "antenna",
-      "name": "对地与中继通信",
-      "description": "通过地面站及中继星实现任务测控。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10569593/content.html"
-    },
-    {
-      "id": "docking",
-      "name": "样品转移接口",
-      "description": "支持月轨交会与样品交接。",
-      "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
     },
     {
       "id": "solar",
-      "name": "太阳能资源",
-      "description": "配合月面和在轨作业，模型翼面数量及位置简化。",
+      "name": "双侧太阳翼",
+      "description": "月面作业前需检查太阳翼展开状态。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10545947/content.html"
+    },
+    {
+      "id": "antenna",
+      "name": "定向中继天线",
+      "description": "月球遮住地球，着陆器借鹊桥二号转发指令与科学数据。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10541444/content.html"
+    },
+    {
+      "id": "instruments",
+      "name": "表取臂与双采样器",
+      "description": "腕端的 T 形支座把铲挖工具和旋挖、抓取工具接在同一条臂上。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cdstm.cn/gallery/zhuanti/rd/art/2024/art_c3c82f07f2094ba78cd9c918d194e22d.html"
+    },
+    {
+      "id": "drill",
+      "name": "钻取装置",
+      "description": "2.5 m 是三层钻具的设计长度，钻进深度须另外测定。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+    },
+    {
+      "id": "drill-core",
+      "name": "钻杆内的取芯袋",
+      "description": "局部剖件由外向内依次为外钻杆、包裹取芯管的袋和取芯管。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024060509252237693/index.shtml"
+    },
+    {
+      "id": "lrpr",
+      "name": "月壤结构探测仪 LRPR",
+      "description": "钻取区旁有 12 副雷达天线。每副轮流发射，其余 11 副接收。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1038/s43247-025-02631-4"
+    },
+    {
+      "id": "pcam",
+      "name": "双目全景相机 PCAM",
+      "description": "两条相机光轴相隔 265 mm。指向同一片采样区，左右影像中同一块岩石的位置略有差异。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1038/s41467-025-59443-5"
+    },
+    {
+      "id": "minerals",
+      "name": "月球矿物光谱分析仪与着陆相机",
+      "description": "光谱仪的二维指向机构可以扫描整片采样区，也能对准选中的采样点。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://sitp.cas.cn/xwzx/kydt/202406/t20240605_7184636.html"
+    },
+    {
+      "id": "nils",
+      "name": "月表负离子分析仪 NILS",
+      "description": "在着陆器 −Y 侧找到入口栅网、打开的舱门和倾斜散热板。仪器视轴指向 −Y。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+    },
+    {
+      "id": "nils-selector",
+      "name": "NILS 偏转与选能",
+      "description": "沿橙线经过入口偏转板、抑制电子的磁场区，进入中心半径 23 mm 的 127° 静电分析器。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+    },
+    {
+      "id": "nils-tof",
+      "name": "NILS 飞行时间单元",
+      "description": "钨起始片约 9 × 25 mm，青线连接相隔 30 mm 的起止位置。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.1007/s11214-025-01162-w"
+    },
+    {
+      "id": "dorn",
+      "name": "氡探测仪 DORN",
+      "description": "上下两排共 8 个单元。每个单元内背靠背放置两片硅探测器。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://cnes.fr/projets/dorn/instruments"
+    },
+    {
+      "id": "inrri",
+      "name": "激光角反射器 INRRI",
+      "description": "八个角锥的入射面直径各 12.7 mm。高 51 mm 的支座把光学头抬离甲板。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://doi.org/10.34133/space.0301"
+    },
+    {
+      "id": "stage-2",
+      "name": "携样上升器",
+      "description": "上升器下方单独安装一台 3000 N 发动机，月面起飞后工作约 6 分钟。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10543020/content.html"
+    },
+    {
+      "id": "docking",
+      "name": "三根连杆与样品容器",
+      "description": "月轨交会时，轨道器的三套 K 形抱爪对准上升器连接面上的三根连杆。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10546600/content.html"
     }
   ]
 }

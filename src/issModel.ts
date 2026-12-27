@@ -203,6 +203,87 @@ function mainSpine(g:Section){
   }
 }
 
+// JSC 65795 Rev. H, figs. 4.2.1-1/-2, 4.2.1.2.1-1 to -6 and
+// 4.2.1.2.2-1. Local +Y points from the PMA to the approaching vehicle.
+// Hard-capture faces are 0.642 m apart. The rear mating hardware and
+// the forward petals account for the longer (1.077 m) free envelope.
+// Radial fittings, petal cutouts and clocking are illustrative.
+function stationAdapter(id:Section){
+  const hard=.642,soft=hard-.006,lip=soft+.2,rear=lip-1.077
+  const shell=id.ink(ice,'adapter-shell'),hcs=id.ink(silver,'hard-ring')
+  const scs=id.ink(brass,'fixed-ring'),guides=id.ink('#647f97','guide-petals')
+  const inset=id.ink(steel,'recesses'),hooks=id.ink(titanium,'capture-hooks')
+  const fittings=id.ink(silver),targets=id.ink(black,'targets')
+  const ring=(g:Batch,y:number,lo:number,hi:number)=>repeat(48,i=>{
+    const a=i*T/48,b=(i+1)*T/48
+    g.face(polar(y,lo,a),polar(y,lo,b),polar(y,hi,b),polar(y,hi,a))
+  })
+  const shoe=(g:Batch,angle:number,r:number,y:number,radial:number,axial:number,width:number)=>{
+    g.prism(polar(y,r,angle),polar(0,radial,angle),[0,axial,0],polar(0,width,angle+PI/2))
+  }
+  id.node.userData={role:'IDA',hardPlane:hard,softPlane:soft,guideTip:lip}
+  shell.barrel(0,.53,.768,.792,false,48)
+  shell.barrel(.53,hard-.012,.792,.727,false,48)
+  hcs.barrel(0,.04,.801,.801,false,48)
+  hcs.barrel(hard-.021,hard,.728,.728,false,48)
+  ring(hcs,hard,.628,.728)
+  ring(inset,hard+.0008,.632,.646)
+  inset.barrel(.079,soft-.057,.578,.58,false,48)
+  inset.barrel(.078,.083,.579,.579,true,36)
+  // Central cap at the end of the illustrated passage. It recedes
+  // behind the fixed ring instead of closing the outer mating face.
+  fittings.barrel(.083,.095,.411,.405,true,36)
+  fittings.barrel(.095,.117,.034,.034,true,12)
+  scs.barrel(soft-.058,soft,.62155,.62155,false,48)
+  scs.barrel(soft-.058,soft,.58,.58,false,48)
+  ring(scs,soft,.58,.62155)
+  ring(hcs,soft-.057,.578,.631)
+  repeat(12,i=>{
+    const a=(i+.5)*T/12
+    shoe(shell,a,.799,.284,.088,.35,.242)
+    shoe(inset,a,.682,hard+.002,.049,.004,.17)
+    for(const s of signs)shoe(hooks,a+s*.061,.6875,hard+.012,.032,.024,.067)
+    shoe(fittings,a,.844,.262,.033,.057,.139)
+  })
+  // Two pin / socket pairs on the 1.375 m bolt circle. The outlying
+  // pin and socket prevent an arbitrary 120-degree clocking.
+  for(const a of [PI/2+.0364,-PI/6]){
+    fittings.tube(polar(hard,.6875,a),polar(hard+.048,.6875,a),.018,.015,10)
+    fittings.tube(polar(hard+.048,.6875,a),polar(hard+.063,.6875,a),.015,.006,10)
+    const socket=PI-a
+    inset.tube(polar(hard,.6875,socket),polar(hard+.003,.6875,socket),.022,.022,12)
+  }
+  repeat(3,j=>{
+    const a=T*j/3
+    // Narrow annular strips and four triangular openings in each guide,
+    // on the 45° inner cone, from 1200 to 800 mm diameter.
+    const at=(t:number,h:number):P=>polar(soft+h,.60-h,a+t*deg)
+    const ribbon=(a:number,b:number,h0:number,c:number,d:number,h1:number)=>
+      guides.face(at(a,h0),at(b,h0),at(d,h1),at(c,h1))
+    for(const s of signs){
+      repeat(5,i=>ribbon(s*6*i,s*6*(i+1),0,s*5.76*i,s*5.76*(i+1),.012))
+      ribbon(s*26.5,s*28.8,.012,s*7.6,s*9.8,.186)
+      ribbon(s*.95,s*3,.012,s*10,s*12,.151)
+      ribbon(s*.95,s*1.65,.012,s*.95,s*1.65,.186)
+      repeat(3,i=>ribbon(s*3.3*i,s*3.3*(i+1),.186,s*3*i,s*3*(i+1),.2))
+    }
+    ribbon(-1,1,.012,-1,1,.186)
+    shoe(hooks,a+PI/3,.551,soft-.037,.091,.07,.158)
+    shoe(inset,a+PI/3,.502,soft-.034,.019,.04,.105)
+    // Rear prongs of the adapter overlap the mating collar on the PMA.
+    const tip=polar(rear,.678,a+PI/3)
+    for(const s of signs){
+      const base=polar(.017,.737,a+PI/3+s*.152)
+      hooks.tube(base,tip,.024,.018,10,true,Y)
+    }
+    // Stand-offs with optical targets on the adapter's perimeter.
+    const q=[PI/2,PI,PI*1.25][j]
+    hooks.rod(polar(.32,.778,q),polar(.32,1.139,q),.045)
+    targets.tube(polar(.279,1.139,q),polar(.361,1.139,q),.055,.055,12)
+    fittings.tube(polar(.361,1.139,q),polar(.365,1.139,q),.031,.031,12)
+  })
+}
+
 function adapters(g:Section){
   // 28 in eccentricity. PMA-1 joins Unity and Zarya. PMA-2 / IDA-2 and
   // PMA-3 / IDA-3 project forward and to zenith from Harmony respectively.
@@ -212,20 +293,18 @@ function adapters(g:Section){
     const pos=(t:number):P=>[0,1.86*t,delta*t]
     repeat(5,i=>{
       const t=i/5
-      m.ink(ebony,'offset-sleeve').tube(pos(t),pos(t+.2),1.02-.265*t,1.02-.265*(t+.2),24,false,Y)
-      m.ink(titanium).tube(pos(t),pos(t+.025),1.056-.265*t,1.056-.265*t,24,false,Y)
+      // 2010 Reference Guide p.62, 1.90 / 1.37 m at the shell end rings.
+      m.ink(ebony,'offset-sleeve').tube(pos(t),pos(t+.2),.95-.265*t,.95-.265*(t+.2),36,false,Y)
+      m.ink(titanium).tube(pos(t),pos(t+.025),.99-.265*t,.99-.265*t,36,false,Y)
+      if(i<4)for(const s of signs){
+        const a=plus(pos(t),X,s*(.981-.265*t))
+        const b=plus(pos(t+.2),X,s*(.981-.265*(t+.2)))
+        m.ink(steel).rod(a,b,.029)
+      }
     })
-    m.ink(steel).tube(pos(.95),pos(1),.794,.794,24,true,Y)
+    m.ink(steel).tube(pos(.915),pos(1),.776,.776,36,true,Y)
     if(name==='PMA1')continue
-    const id=m.child('IDA'+name.at(-1),pos(1))
-    id.ink(ice).barrel(0,.84,.84,.99,true)
-    id.ink(steel).barrel(.84,1,.945,.945,true)
-    id.ink(black,'entry-hatch').barrel(1,1.015,.78,.78,true)
-    id.ink(silver).barrel(1.015,1.0668,.59,.59,true)
-    repeat(12,i=>{
-      const a=i*T/12
-      id.ink(i%3?white:gold).box(polar(.65,1.025,a),[.23,.37,.22])
-    })
+    stationAdapter(m.child('IDA'+name.at(-1),pos(1)))
   }
 }
 
@@ -386,12 +465,40 @@ function russianArrays(g:Section,p:P,half:number,width:number,fold=false,yaw=0){
     rails.rod(at(n,-.5),at(n,.5),.038)
   }
 }
-function russianDock(g:Section,p:P,n:P,open=false){
-  const at=(r:number)=>plus(p,n,r)
-  g.ink(ice).tube(at(-.446),at(-.14),.86,.77,18)
-  g.ink(steel).tube(at(-.14),at(-.062),.796,.796,20)
-  g.ink(silver,'port-rim').tube(at(-.062),p,.712,.712,20)
-  if(open)g.ink(black,'docking-cone').tube(at(.006),at(.013),.495,.495,20)
+// Station side of the probe and drogue mechanism. Open outlines denote
+// the position of a docking seat, not an occupancy record. The four
+// lateral Prichal interfaces have distinct closed covers in this view.
+function russianDock(g:Section,p:P,n:P,profile:'joined'|'seat'|'side'='joined'){
+  const at=(r:number)=>plus(p,n,r),joined=profile==='joined'
+  g.ink(ice).tube(at(-.446),at(-.14),.86,.77,24,joined)
+  g.ink(steel).tube(at(-.14),at(-.062),.796,.796,24,joined)
+  if(joined){
+    g.ink(silver,'port-rim').tube(at(-.062),p,.712,.712,24)
+    return
+  }
+  const u=unit(cross(n,n[0]===0?X:Y)),v=cross(n,u)
+  const point=(a:number,r:number,t=0)=>plus(plus(at(t),u,r*cos(a)),v,r*sin(a))
+  const side=profile==='side',rim=g.ink(silver,'port-rim')
+  const outer=side?.739:.65,inner=side?.581:.4
+  rim.tube(at(-.062),p,outer,outer,32,false)
+  rim.tube(at(-.1),p,inner,inner,32,false)
+  repeat(32,i=>{
+    const a=i*T/32,b=(i+1)*T/32
+    rim.face(point(a,inner),point(a,outer),point(b,outer),point(b,inner))
+    rim.face(point(b,inner,-.062),point(b,.796,-.062),point(a,.796,-.062),point(a,inner,-.062))
+  })
+  if(side){
+    g.ink(linen,'side-cover').tube(at(-.069),at(-.013),.582,.58,32)
+    g.ink(titanium).tube(at(-.013),p,.25,.25,24)
+    return
+  }
+  g.ink(titanium,'drogue').tube(at(-.281),at(-.1),.077,.4,32,false)
+  g.ink(black,'docking-cone').tube(at(-.29),at(-.24),.09,.09,16)
+  repeat(8,j=>{
+    const a=T*(j+.5)/8
+    g.ink(brass,'locks').tube(point(a,.699,-.11),point(a,.699,-.035),.042,.042,8)
+    rim.rod(point(a,.607,-.045),point(a,.722,-.045),.027)
+  })
 }
 function rusBody(g:Section,points:number[][],shade:string){
   for(let i=1;i<points.length;i++){
@@ -421,8 +528,8 @@ function rosCore(g:Section,n:Section){
   const service=g.child('Zvezda',[0,sm,ros],aft)
   russianDock(service,O,aft)
   rusBody(service,[[.419,.86],[1,1.364],[1.99,1.364],[2.53,1.16],[3.19,1.46],
-    [5.5,1.46],[6.64,2.1],[8.37,2.1],[10.71,2.1],[11.88,1.9],[12.55,.812]],ice)
-  russianDock(service,[0,13.1,0],Y,true)
+    [5.5,1.46],[6.64,2.1],[8.37,2.1],[10.71,2.1],[11.88,1.9],[12.711,.812]],ice)
+  russianDock(service,[0,13.1,0],Y,'seat')
   for(const s of signs){
     russianDock(service,[0,1.46,s*1.546],[0,0,s])
     service.ink(black).tube([s*1.13,11.3,0],[s*1.13,12.53,0],.217,.39,14)
@@ -442,7 +549,7 @@ function rosCore(g:Section,n:Section){
   for(const [m,len,r] of [[poisk,4.9,1.275],[rassvet,6,1.175]] as const){
     russianDock(m,O,aft)
     rusBody(m,[[.43,.77],[1.11,r],[len/2,r],[len-.99,r],[len-.42,.792]],white)
-    russianDock(m,[0,len,0],Y,true)
+    russianDock(m,[0,len,0],Y,'seat')
     if(m===poisk)for(const s of signs)cbm(m,[s*(r+.06),len*.51,0],[s,0,0],.525)
     else for(const a of [.65,PI-.65])m.ink(titanium).rod(polar(1.09,r,a),polar(5,r,a),.081)
   }
@@ -456,12 +563,24 @@ function rosCore(g:Section,n:Section){
   n.ink(titanium).box([1.425,hub+1.425,top-2.25],[.694,.694,.715])
   arm(n,'ERA',[1.596,hub+1.596,top-2.25],[1,1,0],[.36,.33,-.86],[-.32,-.4,-.89],11.3)
   const sphere=n.child('Prichal',[0,hub,top-14.97])
-  const rings=Array.from({length:13},(_,i)=>{
-    const t=-1.3464+i*2.6928/12
-    return [1.63*sin(t),1.63*cos(t)]
-  })
-  rusBody(sphere,rings,white)
-  for(const d of [X,L,Y,aft,Z,down])russianDock(sphere,times(d,1.87),d,d!==Z)
+  const wall=sphere.ink(white,'node-shell'),seams=sphere.ink(ice,'seams')
+  for(const d of [X,L,Y,aft,Z,down]){
+    // Six annular spherical patches leave all six seats clear. A closed
+    // sphere would obstruct the throat of the nadir docking cone.
+    const u=d[1]===0?Y:X,v=cross(d,u)
+    const point=(a:number,t:number)=>{
+      const lo=Math.asin(.764/1.63),hi=Math.atan(1/Math.max(Math.abs(sin(a)),Math.abs(cos(a))))
+      const e=lo+(hi-lo)*t,r=1.63*sin(e)
+      return plus(plus(times(d,1.63*cos(e)),u,r*cos(a)),v,r*sin(a))
+    }
+    repeat(32,i=>{
+      const a=T*i/32,b=T*(i+1)/32
+      repeat(4,j=>wall.face(point(a,j/4),point(a,(j+1)/4),point(b,(j+1)/4),point(b,j/4)))
+      if(i%4===0)repeat(4,j=>seams.rod(point(a,j/4),point(a,(j+1)/4),.022))
+    })
+    sphere.ink(titanium,'node-collars').tube(times(d,1.391),times(d,1.486),.747,.89,32,false)
+    russianDock(sphere,times(d,1.87),d,d===Z?'joined':d===down?'seat':'side')
+  }
 }
 
 // S0 and two strings of 1,3,4,5,6. The alpha joints sit between 3 and
@@ -678,12 +797,16 @@ const channelList=[
 ] as const
 function legacyWing(m:Section){
   const mast=m.ink(silver,'mast'),hardware=m.ink(gold,'blanket-boxes'),trim=m.ink(brass,'guides')
-  m.ink(ice,'mast-canister').barrel(1.87,3.26,.485,.485,true,18)
+  const foot=m.ink(ice,'mast-canister')
+  foot.barrel(1.87,2.66,.485,.485,true,24)
+  for(const y of [1.96,2.19,2.59])mast.barrel(y,y+.043,.512,.512,false,24)
+  foot.barrel(2.645,2.773,.522,.512,false,24)
+  // Four chords enter the canister just inside its upper rim.
   const half=.322
   // Four longitudinal chords and diagonals. Mesh pattern is schematic.
   for(const s of signs)for(const j of signs){
     const x=half*s,z=half*j
-    mast.rod([x,2.86,z],[x,36.37,z],.042)
+    mast.rod([x,2.62,z],[x,36.37,z],.042)
     repeat(32,i=>{
       const a=2.86+i*33.51/32,b=2.86+(i+1)*33.51/32
       const nx=s===j?-x:x,nz=s===j?z:-z
@@ -692,72 +815,125 @@ function legacyWing(m:Section){
     })
   }
   m.ink(ice,'mast-cap').barrel(36.19,36.5,.417,.417,true,16)
+  // STS-117 press kit pp.46–47. SSU and power cabling at the base,
+  // blanket restraints either side of the mast. Cable paths are schematic.
+  const harness=m.ink('#9f7031','ribbon-cables')
+  const unit=m.ink(titanium,'shunt-unit')
+  unit.box([0,2.076,-.55],[.87,.391,.532])
+  for(let k=-3;k<=3;k++)mast.box([k*.112,2.076,-.824],[.057,.35,.026])
   const a=rootY+.26,b=36.29,w=4.747
   for(const s of signs){
     const x=s*3.323
     for(const y of [rootY+.131,36.369]){
       const length=sawWidth*.5-.32
       hardware.box([s*(length/2+.32),y,0],[length,.262,.243])
-      mast.rod([s*.26,y,.085],[s*2.4,y,.085],.074)
+      for(const side of signs){
+        mast.rod([s*.26,y,.134*side],[s*2.4,y,.134*side],.069)
+      }
       trim.box([x,y,.134],[w,.049,.055])
+      repeat(8,i=>{
+        const end=x+(i-3.5)*.626
+        mast.box([end,y,-.126],[.078,.251,.052])
+        trim.box([end,y,.129],[.036,.235,.046])
+      })
     }
     const backing=m.ink('#a5693d','polyimide-back')
     backing.rect([x,(a+b)/2,-.026],[w,0,0],[0,b-a,0])
-    // Eighty-two strings per wing, represented as 41 paired folds on
-    // each blanket. No individual cell response is encoded in the drawing.
+    // 41 strings on each blanket. The two longitudinally adjacent folds
+    // of a string share one electrical label. The small grid represents
+    // banks of cells without instantiating 32,800 individual cells.
     const pitch=(b-a)/41
     repeat(41,i=>{
       const y=a+(i+.5)*pitch
       const bank=m.ink(i%4===0?'#394858':'#293c52','silicon-cells')
-      bank.rect([x,y,.024],[w,0,0],[0,pitch-.024,0])
-      trim.rect([x,y,.026],[w,0,0],[0,.029,0])
-      trim.rect([x,y-pitch*.5,.024],[w,0,0],[0,.043,0])
+      for(const j of signs)bank.rect([x,y+j*pitch*.25,.024],[w,0,0],[0,pitch*.5-.029,0])
+      trim.rect([x,y,.026],[w,0,0],[0,.023,0])
+      trim.rect([x,y-pitch*.5,.026],[w,0,0],[0,.035,0])
       m.ink('#764c34','back-traces').rect([x,y-pitch*.5,-.031],[w,0,0],[0,.042,0])
     })
-    for(let j=-4;j<=4;j++){
-      const cx=x+j*w/8
-      trim.rect([cx,(a+b)/2,.035],[j%2?.037:.064,0,0],[0,b-a,0])
-      hardware.rect([cx,(a+b)/2,-.038],[j%2?.019:.031,0,0],[0,b-a,0])
+    for(let j=-2;j<=2;j++){
+      const cx=x+j*w/4
+      trim.rect([cx,(a+b)/2,.035],[j%2?.034:.055,0,0],[0,b-a,0])
+      hardware.rect([cx,(a+b)/2,-.038],[j%2?.019:.03,0,0],[0,b-a,0])
     }
     for(const j of signs){
       const edge=x+j*(w/2+.036)
       hardware.box([edge,(a+b)/2,0],[.071,b-a+.17,.086])
-      trim.rod([edge,a,.085],[edge,b,.085],.019)
+      trim.rod([edge,a-.097,.085],[edge,b+.056,.085],.019)
+      // NTRS 20250003637 p.10. The return paths are shared near
+      // the roots. The inboard and outboard runs are kept distinct.
+      harness.box([edge,(a+b)/2,-.049],[.09,b-a,.014])
+      const socket:P=[edge,rootY+.13,-.174]
+      unit.box(socket,[.188,.143,.146])
+      const port:P=[s*.375,2.148,-.57-.14*j]
+      const elbow:P=[edge-s*.11,rootY-.073,port[2]]
+      harness.rod(socket,elbow,.041)
+      harness.rod(elbow,port,.046)
     }
   }
 }
+const cant=10*deg,rollY=2.51,rollZ=1.04
 function rollOut(m:Section){
   // NTRS 20190032191 p. 5 for the cant. Flown blanket dimensions from
   // the 2023-06-15 EVA report replace the pre-flight diagram's estimates.
   const rails=m.ink(gold,'edge-booms'),frame=m.ink(ice,'mounting-frame')
-  const length=18.2,width=6
+  const length=18.2,width=6,boomRadius=6.5*.0254/2
+  const plates=m.ink(titanium,'mod-kit')
+  const leads=m.ink('#b98540','jumpers')
+  // Coordinates of lifting pads on the original mast in the canted
+  // local frame. The brackets rotate together with the beta gimbal.
+  const pad=(x:number,y:number,z:number):P=>[x,
+    (y-rollY)*cos(cant)+(z-rollZ)*sin(cant),
+    -(y-rollY)*sin(cant)+(z-rollZ)*cos(cant)]
   m.ink('#966141','backsheet').rect([0,length*.5,-.023],[width,0,0],[0,length,0])
   for(const s of signs){
     const x=s*1.517
     const face=m.ink('#552e35','rollout-cells')
     face.rect([x,length/2,0],[2.966,0,0],[0,length,0])
-    repeat(22,i=>{
-      const pitch=length/22
-      m.ink(i%3?'#743934':'#874d40','rollout-cells')
-        .rect([x,(i+.5)*pitch,.008],[2.882,0,0],[0,pitch-.04,0])
-      rails.rect([x,i*pitch,.018],[2.938,0,0],[0,.05,0])
+    // NASA Glenn SPW 2024 slide 7 (NTRS 20240004278). Two banks,
+    // each laid out as three columns of 32 module positions. The gaps
+    // are graphic separators, not a model of individual cell gaps.
+    repeat(32,i=>{
+      const pitch=length/32
+      for(const j of [-1,0,1]){
+        m.ink(i%3?'#743934':'#874d40','rollout-cells')
+          .rect([x+j*.963,(i+.5)*pitch,.008],[.939,0,0],[0,pitch-.023,0])
+      }
+      rails.rect([x,i*pitch,.018],[2.938,0,0],[0,.023,0])
     })
-    for(const j of [-1,0,1]){
-      rails.rect([x+j*.731,length/2,.021],[.042,0,0],[0,length,0])
+    for(const j of signs){
+      rails.rect([x+j*.4815,length/2,.021],[.021,0,0],[0,length,0])
     }
-    rails.tube([s*3.013,0,0],[s*3.013,length,0],.075,.075,8)
+    rails.tube([s*3.013,0,0],[s*3.013,length,0],boomRadius,boomRadius,12)
     frame.rod([s*.029,0,.057],[s*.029,length,.057],.039)
     for(const y of [0,length])rails.tube([s*.079,y,0],[s*3.14,y,0],.132,.132,12)
     frame.tube([s*3.08,length,0],[s*3.19,length,0],.209,.209,12)
     frame.box([s*1.54,-.094,-.072],[2.94,.24,.217])
-    // The boom is already canted. Convert a point on the original root
-    // back to this local frame for the triangular mounting kit.
-    for(const u of [.44,2.656]){
-      const base:P=[s*.366,-.642,-.861]
-      frame.rod(base,[s*u,0,0],.082)
-      frame.rod([s*.338,-.534,-.293],[s*u,0,0],.058)
+    // Fig.6: short lateral brackets, longer paired struts inward
+    // toward the base, and a centre member held at the upper rim.
+    const key:P=[s*.486,-.107,-.235]
+    const lower=pad(s*.321,1.998,.366)
+    const upper=pad(s*.428,2.537,.234)
+    for(const support of [lower,upper]){
+      frame.rod(support,key,.04)
+      plates.box(support,[.158,.126,.134])
     }
+    plates.box(key,[.138,.14,.177])
+    frame.rod(key,[s*.49,-.11,-.045],.062)
+    frame.rod(key,pad(s*.33,2.648,.348),.035)
+    // Fold seam, end restraint and power leads are a structural key,
+    // not a count of flight connectors or a recovered cable drawing.
+    plates.box([s*2.995,-.09,0],[.184,.314,.278])
+    for(const x of [.27,.58,.91]){
+      plates.box([s*x,-.165,-.159],[.213,.172,.116])
+      leads.rod([s*x,-.174,-.196],[s*x,-.293,-.26],.019)
+    }
+    const path:P[]=[[s*.917,-.268,-.253],[s*.901,-.405,-.377],
+      pad(s*.699,2.147,.385),pad(s*.644,2.066,.23),pad(s*.426,2.139,.274)]
+    for(let j=1;j<path.length;j++)leads.rod(path[j-1],path[j],.026)
   }
+  frame.rod(pad(0,2.695,.485),[0,-.087,-.19],.048)
+  plates.box([0,-.118,-.206],[1.206,.115,.144])
   m.ink(steel,'centre-hinge').box([0,-.036,0],[.38,.49,.44])
 }
 function power(c:C){
@@ -770,8 +946,8 @@ function power(c:C){
     a.node.userData={role:'SAW',channel:label}
     if(oldWing)a.batches=oldWing.batches
     else{legacyWing(a);oldWing=a}
-    const b=epochs.get(year)!.child(label+'-iROSA',[x,sign*2.51,height+1.04],[0,sign,0])
-    b.node.rotateX(10*deg)
+    const b=epochs.get(year)!.child(label+'-iROSA',[x,sign*rollY,height+rollZ],[0,sign,0])
+    b.node.rotateX(cant)
     b.node.userData={role:'iROSA',channel:label,year}
     if(newWing)b.batches=newWing.batches
     else{rollOut(b);newWing=b}

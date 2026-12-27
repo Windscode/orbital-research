@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as T from 'three'
@@ -6,10 +7,9 @@ import {verifyExportedGeometry} from './verify-exported-geometry.mjs'
 import {inspectAssembly,near} from './check-model-mechanics.mjs'
 
 const json=path=>JSON.parse(readFileSync(path,'utf8'))
-const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts')
 const {modelTours}=loadTypeScript('src/modelTours.ts')
 
-export function telescope(id,scale){
+export function telescope(id,scale,category='spacecraft'){
   const row=file=>json('research/'+file+'.json').find(item=>item.id===id)
   const vehicle=row('vehicles')
   const model=buildVehicleModel(vehicle,new T.Plane())
@@ -23,7 +23,7 @@ export function telescope(id,scale){
   assert.deepEqual(printed.sources,vehicle.sources)
   for(const m of [...vehicle.model.parts,...vehicle.dimensions,...vehicle.systems,...vehicle.publicData])
     assert.ok(sources.has(m.sourceUrl),'Unlisted source '+m.sourceUrl)
-  for(const file of ['model-research-v8','model-research-spacecraft-v8'])
+  for(const file of ['model-research-v8','model-research-'+category+'-v8'])
     assert.deepEqual(row(file),vehicle.model.review)
   for(const item of vehicle.model.review.features){
     assert.ok(ids.includes(item.partId)&&sources.has(item.sourceUrl))

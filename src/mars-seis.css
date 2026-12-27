@@ -1,3 +1,4 @@
+.seis-next{padding:12px 0 20px;font-weight:650;font-size:14px}.seis-next a{line-height:2.2;text-decoration:underline;text-underline-offset:4px}
 .mars-seis-study{border-top:1px solid #c8c9b6;background:#faf8f0;color:#392f2b;--seis-rule:#d1c2b2;--seis-inset:clamp(16px,3vw,36px)}
 .seis-intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(190px,.8fr);align-items:center;gap:clamp(14px,3vw,36px);padding:var(--seis-inset);background:#eee6d7}
 .seis-intro h3{font:600 clamp(23px,3vw,37px)/1.4 Georgia,"Songti SC",serif;margin:5px 0 11px;color:#462e25}

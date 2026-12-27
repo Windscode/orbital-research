@@ -6,7 +6,6 @@ import './styles.css';
 import './expansion.css';
 import './visual-refresh.css';
 import './reading.css';
-import './search-refinement.css';
 import './research-hub.css';
 import './numerical-lab.css';
 import './design-v7.css';

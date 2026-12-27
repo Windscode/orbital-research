@@ -1,4 +1,12 @@
 const direct = [
+  'momag',
+  'iss-power',
+  'roper',
+  'viking-stereo',
+  'mcsa',
+  'insight',
+  'nils',
+  'submm',
   'gaia',
   'junocam',
   'pluto',

@@ -6,11 +6,12 @@
   "review": {
     "id": "iss",
     "configuration": "2026 年 11 月 5 日 · 八组传统主翼与八组卷展翼，常驻舱段按 Prichal 接入后的布局",
-    "reviewedOn": "2026-12-26",
+    "reviewedOn": "2026-12-27",
     "changes": [
       "以命运号为参照重建两侧节点、实验舱和俄段连接。把宁静号、穹顶舱及其附属舱放在团结号左舷一侧。",
       "区分综合桁架的 11 个横向分段和 Z1，分别制作主散热翼、光伏散热器及三套机械臂。",
-      "在八组原有主翼上按供电通道分批加装卷展翼。比较 2021、2023、2026 年时只切换已完成的安装批次。"
+      "在八组原有主翼上按供电通道分批加装卷展翼。比较 2021、2023、2026 年时只切换已完成的安装批次。",
+      "按 JSC 65795 的两个测量端点区分固定捕获环与安装总高。补上星辰号尾部锥套、节点环座、旧翼排线、分流单元与卷展翼安装支架。"
     ],
     "features": [
       {
@@ -20,10 +21,10 @@
         "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
       },
       {
-        "title": "为什么两端环心错开",
-        "detail": "PMA 的两端环保持平行，中心相差约 0.71 米。顺着前向和天顶两个转接段，可以分辨深色的 PMA 和末端浅色的国际对接适配器。",
+        "title": "沿转接段找三个导瓣",
+        "detail": "转接段两端环心错开约 0.71 m。看向和谐号前方的固定捕获环，三片镂空导瓣围出入口。转向天顶口，可见相同布局。",
         "partId": "docking",
-        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=49"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=96"
       },
       {
         "title": "在舱外更换实验件",
@@ -104,10 +105,10 @@
         "sourceUrl": "https://ntrs.nasa.gov/api/citations/20170001359/downloads/20170001359.pdf#page=5"
       },
       {
-        "title": "对准最外侧的两条通道",
-        "detail": "新翼架在旧翼迎光侧，根部连接到原有机构。对比两种翼面的宽度与倾角，能看到旧翼仍有一部分露在外面。",
+        "title": "一座桅筒托住两种翼面",
+        "detail": "旧桅筒外多了一套斜撑，新翼在旧电池毯前方展开。侧视能看清根部的横梁、支架和两侧卷展梁。",
         "partId": "irosa-2021",
-        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=5"
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=6"
       },
       {
         "title": "同一批翼跨过站心",
@@ -131,7 +132,8 @@
     "uncertainties": [
       "供电通道的前后排列采用 NASA 影像工作图第 5 页。外侧桁架和翼根可转动，参考朝向仅用于辨认通道。铁红色区分卷展翼，蓝灰色标记旧电池毯。",
       "模型保留主要接口和大致比例。分段边界、支架厚度、线束、受压结构内部和外载荷只作示意。桁架与太阳翼没有按当时的姿态遥测转动。",
-      "加拿大臂、欧洲机械臂和希望号主臂均采用固定示意姿态。未复原欧洲机械臂启用过程、日方可拆小臂或 2023 年俄段舱外设备转移。"
+      "加拿大臂、欧洲机械臂和希望号主臂均采用固定示意姿态。未复原欧洲机械臂启用过程、日方可拆小臂或 2023 年俄段舱外设备转移。",
+      "两座 IDA 参考同一版设计文件。传感器、舱盖深度与方位角只标示构造。Prichal 的四个侧向口用封盖区分，不按星辰号的标准接口测量。"
     ],
     "sources": [
       {
@@ -245,6 +247,38 @@
       {
         "title": "NASA · 运行手册，为什么没有 P2 和 S2",
         "url": "https://www.nasa.gov/wp-content/uploads/2018/04/iss-operating_an_outpost-tagged.pdf#page=77"
+      },
+      {
+        "title": "NASA · 2010 参考手册第 62 页，三座加压转接段的尺寸",
+        "url": "https://www.nasa.gov/wp-content/uploads/2022/06/508318main_iss_ref_guide_nov2010.pdf#page=64"
+      },
+      {
+        "title": "NASA JSC 65795 H 版 · 图 4.2.1-1、-2，国际对接适配器的端面间距与包络",
+        "url": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=87"
+      },
+      {
+        "title": "NASA JSC 65795 H 版 · 固定软捕获环与三片导瓣，第 70–76 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=96"
+      },
+      {
+        "title": "ESA · 星辰号的锥套、对接面和 8 个锁钩",
+        "url": "https://www.esa.int/esapub/onstation/os7.pdf#page=12"
+      },
+      {
+        "title": "ESA · 2022 年在轨拍摄的 Prichal 与周边舱段",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2022/02/Prichal_module_over_Egypt_Red_Sea"
+      },
+      {
+        "title": "NASA · iROSA 安装支架和侧梁，设计图第 6–9 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=6"
+      },
+      {
+        "title": "NASA Glenn · 太阳翼电流串的失效与改接，SPW 2025 第 9–14 页",
+        "url": "https://ntrs.nasa.gov/api/citations/20250003637/downloads/SPW-2025-Revisiting_String_Failures.pdf#page=14"
+      },
+      {
+        "title": "NASA Glenn · 1B 通道改接前后的电流和电池串分布，SPW 2024 第 7、13 页",
+        "url": "https://ntrs.nasa.gov/citations/20240004278"
       }
     ]
   },
@@ -259,8 +293,8 @@
     {
       "id": "docking",
       "name": "加压转接段与对接适配器",
-      "description": "PMA-1 连接团结号与曙光号。PMA-2、PMA-3 分别从和谐号向前和向天顶伸出，末端各有一套 IDA。",
-      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20250002285/downloads/ISS%20MMOD%20paper%20final%202025-03-04%20v8.pdf#page=3",
+      "description": "PMA-1 把团结号接到曙光号。和谐号前向、天顶两端的 PMA-2、3 各装有一座 IDA，三片导瓣朝内收拢。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20150014481/downloads/20150014481.pdf#page=87",
       "evidence": "公开结构"
     },
     {
@@ -350,15 +384,15 @@
     {
       "id": "solar",
       "name": "八组传统太阳翼",
-      "description": "每组由桅杆撑开两条柔性电池毯。图中八组全部保留，供电通道由 1A 到 4B。",
+      "description": "每根桅杆撑开两条柔性电池毯，排线沿两边回到翼根。看旧翼时可以暂时隐藏卷展翼，比较两者覆盖范围。",
       "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/05/169469main-sts-117-press-kit-final.pdf#page=50",
       "evidence": "公开结构"
     },
     {
       "id": "irosa-2021",
       "name": "卷展翼 · 2021 年首批",
-      "description": "首批两组都装在左舷 P6。2B 于 6 月 20 日展开，4B 于 6 月 25 日展开。",
-      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2021/06/25/spacewalkers-complete-second-roll-out-solar-array-installation/",
+      "description": "左舷 P6 的 2B、4B 最早改装。成对斜撑把卷展翼连到原有桅筒，根部横梁向两侧伸出。",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=6",
       "evidence": "公开结构"
     },
     {

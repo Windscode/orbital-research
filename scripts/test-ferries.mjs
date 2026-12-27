@@ -1,3 +1,4 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import * as T from 'three'
@@ -5,7 +6,6 @@ import sharp from 'sharp'
 import { loadTypeScript } from './load-typescript.mjs'
 import { verifyExportedGeometry } from './verify-exported-geometry.mjs'
 
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const { cabinFor, turnCabin, cabinCamera, cabinStart } =
   loadTypeScript('src/cabinPath.ts')
 const { initial, calculate, transferCsv, transferHash, loadTransfer, fields } =

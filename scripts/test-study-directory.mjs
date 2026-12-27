@@ -8,6 +8,9 @@ const {researchView}=loadTypeScript('src/research/routes.ts')
 const unique=arr=>assert.equal(new Set(arr).size,arr.length)
 const keySet=studies.map(s=>s.id)
 const plain=readFilters('')
+for(const [query,id] of [['祝融号','roper'],['CE6','nils'],['海盗一号','viking-stereo'],['Webb','webb'],['MIR','mir-power'],['International Space Station','iss-power'],['TW-1 磁强计','momag']]){
+ assert.ok(studyList({...plain,query},[]).some(s=>s.id===id),query)
+}
 assert.equal(studyHash(plain),'#/research')
 assert.equal(isFiltered(plain),false)
 assert.equal(researchView('#/research?topic=thermal-power-coupling'),'routes')

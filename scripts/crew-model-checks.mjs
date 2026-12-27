@@ -1,10 +1,9 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import * as THREE from 'three'
-import { loadTypeScript } from './load-typescript.mjs'
 import { verifyExportedGeometry } from './verify-exported-geometry.mjs'
 
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const vehicles=JSON.parse(readFileSync('research/vehicles.json','utf8'))
 const near=(a,b,eps=0.00001)=>assert.ok(Math.abs(a-b)<eps,a+' != '+b+' ± '+eps)
 const norm=v=>new THREE.Vector3(...v).normalize()

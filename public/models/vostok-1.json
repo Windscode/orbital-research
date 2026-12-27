@@ -5,35 +5,79 @@
   "physicalScaleKnown": false,
   "review": {
     "id": "vostok-1",
-    "configuration": "返回舱与设备舱连接的在轨组合",
-    "reviewedOn": "2026-10-26",
+    "configuration": "东方一号 · 3КА № 3，1961 年 4 月 12 日在轨，TDU-1 制动前",
+    "reviewedOn": "2026-12-27",
     "changes": [
-      "用球形返回舱、双锥设备区和连接支架替换通用锥舱",
-      "补充舷窗、舱口与制动系统位置关系"
+      "以球形返回舱为基准重建三个等通径开口。座椅朝向 1 号舱口，检修舱盖上的光学筒对准脚边。",
+      "按图恢复双锥设备舱、球瓶环、连接带、太阳敏感器、散热百叶和三种不同走向的天线。",
+      "区分在轨冷气姿控和 TDU-1 制动时的稳定喷口，分开展示个人伞和返回舱主伞。"
     ],
     "features": [
       {
-        "title": "球形返回舱",
-        "detail": "球形密封舱与下方设备舱分开建组；只返回球舱。",
+        "title": "三个舱口各有用途",
+        "detail": "乘员出入、打开返回舱伞舱、进入设备区检修各有一处舱口。带舷窗的两块舱盖分别靠近航天员的头和脚。",
         "partId": "crew",
-        "sourceUrl": "https://www.technik-museum.de/en/discover/exhibits/vostok-1-spaceship/"
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
       },
       {
-        "title": "设备舱分离",
-        "detail": "设备舱和返回舱的接口在拆分视图中可见；实际飞行曾因连线未断出现分离异常。",
+        "title": "热防护覆盖整个球舱",
+        "detail": "沿开口观察承压边界与外表面的间距。模型用迎风和背风厚度的线性过渡表达厚度变化。",
+        "partId": "heatshield",
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "从脚边观察地球",
+        "detail": "整流罩脱落时，航天员脚边舷窗的 Взор 得以向外观察。窄筒从座舱内一直通向检修舱盖。",
+        "partId": "vzor",
+        "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      },
+      {
+        "title": "座椅前方的机械地球仪",
+        "detail": "看仪表板中央附近的小球，再找两侧的控制台和姿态手柄。地球仪朝向及仪表读数为示意。",
+        "partId": "avionics",
+        "sourceUrl": "https://ntrs.nasa.gov/api/citations/20060051629/downloads/20060051629.pdf"
+      },
+      {
+        "title": "人和飞船分别回收",
+        "detail": "约 7 km 高度抛盖，约 2 秒后加加林弹射。大伞筒留在球舱内，返回舱主伞约在 2.5 km 高度展开。",
+        "partId": "recovery",
+        "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      },
+      {
+        "title": "分清舱间球瓶的用途",
+        "detail": "十六个球瓶中既有姿控气源，也有生命保障气源。现有资料未能逐个对应管路和介质。",
+        "partId": "tanks",
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "在轨先定向再制动",
+        "detail": "模型把两套各八个冷气喷口放在设备舱外侧。看向太阳的敏感器辅助自动定向。",
+        "partId": "attitude",
+        "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "两舱之间留有哪些连接",
+        "detail": "制动结束后，设备舱没有立刻和球舱完全脱开。沿球舱下缘找连接带与电缆束。",
         "partId": "service",
         "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
       },
       {
-        "title": "制动与再入",
-        "detail": "制动推进分组位于设备段，返回后与返回舱分离，不能与着陆缓冲功能混为一谈。",
+        "title": "主喷管外还有稳定喷口",
+        "detail": "单台主机沿轴线布置。周边小喷口在制动工作时稳定姿态。内部参考图来自同型 TDU-1 在后续航天器上的资料。",
         "partId": "propulsion",
-        "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+        "sourceUrl": "https://library.voenmeh.ru/cnau/RjJ5Nw2R8VpGKCj.pdf"
+      },
+      {
+        "title": "按方向找天线",
+        "detail": "球舱外的折返杆、设备舱侧面展开的带状天线与尾部的遥测天线对应不同链路。",
+        "partId": "antenna",
+        "sourceUrl": "https://www.keldysh.ru/papers/2025/prep2025_15.pdf"
       }
     ],
     "uncertainties": [
-      "本模型没有重演 1961 年分离异常。",
-      "舱内座椅、气瓶及热防护层厚度是功能示意。"
+      "切尔托克给出 4.3 m 和 2.5 m，另一份资料给出 4.4 m 和 2.43 m。模型取前者作船体长和法兰外径，设备舱锥壳取 2.43 m。两组数字缺少共同基准线。",
+      "舱口方位、天线数量与长度、球瓶位置、配色和内部安装按公开图估读。TDU-1 内部和稳定喷口参考 Zenit 教材同型件，未核实本批次加工尺寸。",
+      "模型没有模拟制动后两舱分离延迟、航天员弹射动力学和两条实际着陆轨迹。"
     ],
     "sources": [
       {
@@ -43,44 +87,103 @@
       {
         "title": "ESA · Vostok 1 飞行与舱段分离",
         "url": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      },
+      {
+        "title": "NASA · 切尔托克《火箭与人》第三卷，东方一号实飞参数",
+        "url": "https://www.nasa.gov/wp-content/uploads/2015/04/636007main_RocketsPeopleVolume3-ebook.pdf"
+      },
+      {
+        "title": "Н. И. Игнатьев · «Дела восточные»，2006 年第 6 期，第 51–52 页",
+        "url": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+      },
+      {
+        "title": "克尔德什应用数学研究所 · 东方一号飞行轨迹重建，图 3",
+        "url": "https://www.keldysh.ru/papers/2025/prep2025_15.pdf"
+      },
+      {
+        "title": "NASA · TP-2006-213725 第一卷，东方号座舱照片 4",
+        "url": "https://ntrs.nasa.gov/api/citations/20060051629/downloads/20060051629.pdf"
+      },
+      {
+        "title": "波罗的海国立技术大学 · Zenit 系列教材 §2.5，同型 TDU-1 参考图",
+        "url": "https://library.voenmeh.ru/cnau/RjJ5Nw2R8VpGKCj.pdf"
+      },
+      {
+        "title": "3КА · 东方号系统配置图与说明",
+        "url": "https://osiktakan.ru/space_ap/vostok_3KA_comp-shem.html"
       }
     ]
   },
   "parts": [
     {
       "id": "crew",
-      "name": "球形返回舱",
-      "description": "提供单人乘员空间和再入压力边界。",
+      "name": "三处舱盖与舷窗",
+      "description": "1 号舱口装入弹射座椅，2 号盖下是返回舱伞舱，3 号供装配检修。1 号和 3 号盖各有一个舷窗，另有一处侧窗。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
     },
     {
       "id": "heatshield",
-      "name": "再入热防护层",
-      "description": "保护返回舱，材质分层与厚度在模型中不作精确复刻。",
+      "name": "球形返回舱与热防护",
+      "description": "外径 2.3 m 的球形返回舱由承压壳与热防护层组成。外层在迎风处厚约 110 mm、背风处约 40 mm，模型按这两个数值平滑过渡。",
       "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
     },
     {
       "id": "service",
-      "name": "设备舱",
-      "description": "承担飞船在轨支持与设备安装。",
+      "name": "设备舱与散热百叶",
+      "description": "两个截锥以大端相接。前端承托球舱，后端留有 TDU-1 的圆柱形安装腔。散热器和百叶位于后锥面。",
       "evidence": "公开结构",
-      "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      "sourceUrl": "https://osiktakan.ru/space_ap/vostok_3KA_comp-shem.html"
     },
     {
       "id": "propulsion",
-      "name": "制动推进系统",
-      "description": "在返回前改变轨道，使返回舱进入大气。",
+      "name": "TDU-1 制动装置",
+      "description": "设备舱内只有一套 TDU-1。主喷管提供离轨冲量，外围小喷口用于制动时稳定姿态。喷管封片和内部件参考同型装置。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://library.voenmeh.ru/cnau/RjJ5Nw2R8VpGKCj.pdf"
+    },
+    {
+      "id": "avionics",
+      "name": "仪表板与摄像机",
+      "description": "仪表板上的机械地球仪用于跟踪地面位置。右手侧为姿态手柄，左手侧为控制台。座椅前方和侧前方各有一台摄像机。",
+      "evidence": "工程示意",
+      "sourceUrl": "https://ntrs.nasa.gov/api/citations/20060051629/downloads/20060051629.pdf"
+    },
+    {
+      "id": "vzor",
+      "name": "Взор 对地定向装置",
+      "description": "整流罩脱落后，航天员可通过脚边舷窗里的 Взор 观察地球。模型画出光学筒和视标，未计算镜面成像。",
       "evidence": "公开结构",
       "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
     },
     {
-      "id": "avionics",
-      "name": "姿态与时序控制",
-      "description": "协调制动、舱段分离与回收流程。",
-      "evidence": "工程示意",
-      "sourceUrl": "https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1"
+      "id": "recovery",
+      "name": "弹射座椅与两套回收设备",
+      "description": "航天员借助弹射座椅离舱。座椅上端有个人主伞，靠背后为备用伞。旁边的大伞筒属于返回舱。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+    },
+    {
+      "id": "tanks",
+      "name": "舱间球瓶组",
+      "description": "舱间支架上的球瓶与制动系统内部的增压瓶分开。外环按总数排列，颜色不区分介质。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+    },
+    {
+      "id": "attitude",
+      "name": "冷气姿控与太阳敏感器",
+      "description": "自动系统以太阳为定向参考，人工定向可观察地球。在轨姿控用压缩氮气，制动段还要靠 TDU 的稳定喷口。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://epizodsspace.airbase.ru/bibl/nauka_i_tehnika/2006/6/dela.pdf"
+    },
+    {
+      "id": "antenna",
+      "name": "通信、指令与遥测天线",
+      "description": "球舱一端有超短波天线和指令接收天线。设备舱另有“曙光”通信天线、“信号”天线及“Трал”遥测天线。",
+      "evidence": "公开结构",
+      "sourceUrl": "https://www.keldysh.ru/papers/2025/prep2025_15.pdf"
     }
   ]
 }

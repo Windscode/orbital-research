@@ -53,3 +53,9 @@
 /public/data/pluto/** -text -whitespace
 /public/data/junocam/** -text -whitespace
 /public/data/gaia/** -text -whitespace
+/public/data/iss-power/** -text -whitespace
+/public/data/viking/** -text -whitespace
+/public/data/roper/** -text -whitespace
+/public/data/mcsa/** -text -whitespace
+/public/data/submm/** -text -whitespace
+/public/data/momag/** -text -whitespace

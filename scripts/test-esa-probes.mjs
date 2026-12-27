@@ -1,10 +1,9 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import * as T from 'three'
-import { loadTypeScript } from './load-typescript.mjs'
 import { verifyExportedGeometry } from './verify-exported-geometry.mjs'
 
-const { buildVehicleModel } = loadTypeScript('src/modelGeometry.ts')
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
 const vehicles = read('research/vehicles.json')
 const manifest = read('public/models/index.json').models

@@ -1,9 +1,9 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import {verifyExportedGeometry} from './verify-exported-geometry.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {loadTypeScript} from './load-typescript.mjs'
-const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts')
 const {lageosLayout}=loadTypeScript('src/lageosModel.ts')
 const {measureMeshes,fitGeometry}=loadTypeScript('src/meshFraming.ts')
 const vehicles=JSON.parse(readFileSync('research/vehicles.json','utf8'))

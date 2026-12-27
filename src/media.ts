@@ -1,3 +1,4 @@
+import {compareMedia} from './mediaOrder'
 import {assetUrl} from './assetUrl';
 export type MediaKind = '实拍影像' | '官方示意' | '原理图解' | '观测数据图' | '生成概念';
 export interface ResearchMedia {
@@ -11,11 +12,7 @@ export interface ResearchMedia {
   thumbnail?:string; screen?:string; width?:number; height?:number;
 }
 const documents=import.meta.glob('../research/media-*.json',{eager:true,import:'default'});
-const editorialOrder=['sdo-may14-flare','viking-12a001-bb1','insight-seis-shield','webb-lights-out-inspection','apollo11-eagle-descent','clipper-array-deployed','landsat7-pearl-delta-scene','diagram-six-dof-coupling'];
-export const mediaItems=(Object.values(documents).flatMap(value=>Array.isArray(value)?value:[]) as ResearchMedia[]).map(item=>({...item,src:assetUrl(item.src)})).sort((a,b)=>{
-  const ai=editorialOrder.indexOf(a.id),bi=editorialOrder.indexOf(b.id);
-  return (ai<0?100:ai)-(bi<0?100:bi);
-});
+export const mediaItems=(Object.values(documents).flatMap(value=>Array.isArray(value)?value:[]) as ResearchMedia[]).map(item=>({...item,src:assetUrl(item.src)})).sort(compareMedia);
 export const vehicleImages=(id:string)=>mediaItems.filter(m=>m.vehicleIds?.includes(id));
 export const lessonImages=(id:string)=>mediaItems.filter(m=>m.lessonIds?.includes(id));
 export const conceptImage=mediaItems.find(m=>m.id==='concept-spacecraft-study');

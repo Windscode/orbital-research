@@ -1,10 +1,10 @@
+import { buildVehicleModel } from './model-workshop.mjs'
 import {verifyExportedGeometry} from './verify-exported-geometry.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {loadTypeScript} from './load-typescript.mjs'
 
-const {buildVehicleModel}=loadTypeScript('src/modelGeometry.ts')
 const fleet=JSON.parse(readFileSync('research/vehicles.json','utf8'))
 const entries=fleet.filter(v=>v.id==='tianwen-2')
 assert.equal(entries.length,1)
